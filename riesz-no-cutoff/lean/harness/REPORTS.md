@@ -1716,3 +1716,7 @@ Strict Lean, standard axioms: `mid_primitive_second_row` obtains actual shlP row
 ### Dot P — 2026-12-25 20:09 UTC — N4 unconditional unshifted proper i-projection
 
 Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual p=shlP, A and LU unshifted proper i-projection at C(J+1)L²B^d sqrt(h)r^d in second norm, all primitive-side inputs discharged. Divide by L for the exact manuscript LB^d sqrt(h)r^d term. No open theorem used.
+
+### Dot P — 2026-12-25 20:12 UTC — N4 scalar derivative centering
+
+Strict Lean and standard axioms: `mid_scalar_derivative_center` differentiates an exactly centered scalar kernel under the finite law and proves its actual centered derivative integral is zero.
