@@ -3641,3 +3641,8 @@ Use only cross entries for a full-norm lower bound; no diagonal budget. Source c
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperClosure
 Exact unconditional second half of corollary_short for t log N unbounded. Source a8c5cb37 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortCorollaryReduction
+The first half is reduced to ShortBoundedScaleFiniteInput: when t log N is bounded and does not tend to zero, construct one finite-regularity product law and an increasing subsequence with a uniform positive averaged affinity deficit. Unbounded case follows from the smooth separation. A smooth grid alone cannot give this bounded-scale deficit: its width exponent grows, so t times the active log mesh tends to zero when t log N stays bounded. At finite rank, full population comparison is O(t^4) and cross entries avoid the diagonal error. Finite order common-law construction is in progress. Source 791db41c passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
