@@ -942,3 +942,7 @@ Part B, VarSup/Eventually. C1 proved varSup_eventually μ B h for any finite cho
 ### 2026-12-25 16:56 UTC — Control convolution on squared kernel integrals by the Schur bound
 
 Part B, VarSup/Schur. C4 proved varSup_schur μ P Q hp hq hs R hr with the exact R² factor via Hölder and Tonelli. Default heartbeats. Slot and axiom check passed with propext, Classical.choice, Quot.sound. C3 on higher powers, C2 series, coordinator assembling the real-square statement and fixed-data extraction.
+
+### 2026-12-25 16:57 UTC — Prove the Hilbert–Schmidt square of the integrated Vlasov kernel
+
+Part B, VarSup/FrameSquare. varSup_frame_square_HS hf hΦ hα uses only BaseProfile α T f, IsVlasovFrame α T f Φ and 2 < α < 3. For some δ ∈ (0,T] and every 0 < t ≤ δ the ordinary real convolution of the TeX P against f₀ is a Hilbert–Schmidt kernel. Independent audit checked the exact two real time integrals and intermediate phase integral. This closes the P² estimate of TeX 2917–2954. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
