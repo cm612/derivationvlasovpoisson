@@ -2068,3 +2068,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:36 UTC — N7 physical fully integrated scalar column
 
 `mid_N7_triple_actual`: fixed i, integrate k and j in true second-mark derivative kernel with physical A and centered outer force; (C κ L J² B^(2d) M₁/N²)² from exact scalar chord cancellation. Integrate i once more by uniform second norm without loss. M3 primitive Hessian first row and legitimacy explicit. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:37 UTC — N7 actual ik-column
+
+`mid_N7_ik_actual`: true A common velocity translation/enlarged physical majorant and centered outer force, either source, fixed j. Exact cancellation and transfer yield (C κ L J² B^(2d) R/N²)², R=(h/r)M₁ in M3; paper κ X M₁/N. All geometry and physical rows discharged, only M3 observable-side regularity/first row explicit. Strict Lean and standard axioms. All seven physical table columns now available at uniform conditional-row level, next exact table composition.
