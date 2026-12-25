@@ -3215,3 +3215,8 @@ Summable affinity averages at original sparse counts select a single smooth datu
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/JointKernelJets
 A measurable force with weighted convolution bounds gives joint phase-position jets without derivative loss. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedKernelJets
+The general weighted convolution preserves joint time-continuity of all parameter-position jets. Pinned Lake build and standard-only axiom check passed.
+
