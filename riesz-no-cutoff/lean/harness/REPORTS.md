@@ -2286,3 +2286,8 @@ Two-sided centering transfers the dimension-free Hilbert–Schmidt bound to the 
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortOperatorCutoff
 The genuine uncut generator differs from the regularized generator by the omitted-core Schur cost. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortOperatorContinuity
+The uncut short-strip generator is operator-norm continuous by uniform regularized approximation. Pinned Lake build and standard-only axiom check passed.
+
