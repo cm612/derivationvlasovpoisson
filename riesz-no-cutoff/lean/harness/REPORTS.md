@@ -3190,3 +3190,8 @@ The optional mixture changes the exact Fisher matrix by a vanishing Hilbert–Sc
 ### 2026-12-25 20:49 UTC — W2 Part B: exact corollary_dense closing term
 `RieszChaos.ProofsB.dense_corollary_proof` has definitionally the frozen type. Its short horizon and positive Fisher margin are common before choosing the supplied profile family; the same sparse original-N product construction proves both conclusions for both reference laws. Pinned Lake build and axiom audit passed: only propext, Classical.choice, Quot.sound. Frozen file untouched; import this module and use the closing term when integrating. Continuing with the announced subcritical `theorem_variant_tv`, leaving the finite variant to W1.
 
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelTailConvergence
+Outside the unit ball, the actual uncut or cutoff subcritical kernel differs from Coulomb by at most 2−α once ρ≤1/2. Pinned Lake build and standard-only axiom check passed.
+
