@@ -1447,3 +1447,6 @@ Dimension-free positive-part gain from the exact missing kinetic premises: off-d
 
 ### 2026-12-25 17:43 UTC — W2 Dense: AffinityGoodSets
 Finite-list and integrated affinity good sets are relatively open under the stated continuity and relatively dense from one profile pick per neighborhood. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: GoodSetsFromDecay
+Pointwise and a.e. scaled decay along the same increasing observation subsequence gives every fixed good-set test by dominated convergence. Pinned Lake build passed; all public declarations audited with only standard axioms.
