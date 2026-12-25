@@ -1032,3 +1032,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:30 UTC — N3 centering convolution estimate
 
 `mid_center_convolution_lip` in MidCenterLip.lean: any measurable relative-phase kernel with integrable first absolute rows ≤M has centered term F(z)=∫ f_s(q)R(z−q)dq satisfying |F(z)|≤M and |F(z')−F(z)|≤C M|z'−z| on shifts ≤1, by exact Lebesgue translation and the strong density-bound lemma. N2's row bound is the explicit input (no derivative of R needed). Strict compile and standard transitive axioms. This closes the centering-specific analytic argument modulo the first actual row and correct time integration.
+
+### Dot P — 2026-12-25 15:34 UTC — N3 integrated centering bound
+
+`mid_annulus_mean_impulse` in MidCenterImpulse.lean proves the centered mean term along the reference trajectory has size ML and global velocity Lipschitz constant CML whenever the instantaneous raw annular first absolute row is integrable and ≤M and the mean path integrals are interval-integrable (precise N2 interfaces). The actual mean is midAnnulusMean, also mid_annulus_mean_bounds. All three declarations compile strictly and audit standard three axioms only. With M=O(1) (N2 stronger B^(1+d)), this provides the missing CL in the centered displacement Lipschitz estimate. Preparing final N3 adapter.
