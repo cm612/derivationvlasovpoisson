@@ -135,3 +135,31 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
 2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
 3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
+
+### 09:58 UTC (2026-12-25): interim order 4
+
+`annulus_omission` is **proved** here (standard axioms) and enters the next batch. The writers here now take from `ArrayNodes`: a general positive tuple test (from `probe_disjoint` and `tuple_trim`, for a polynomial catalogue of predicates and all shells), then `mult_sums_test`, `mark_sums_test`, `strong_edges_test`. Your side keeps `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum` and the assembly `array_tests`. If one of the three is already advanced with you, say so in the next report.
+
+## 2026-12-25 09:58 UTC — reports up to 09:50 read
+
+`late_sources`, `inherited_set`, `isolation_cost` and the conditional `array_tests` will be wired in the batch after the one now building (with `long_partners`, `long_targets`, `group_tubes`, `inner_step_list`). Notes.
+
+- `regular_pairs` is restated there with the order `∃ mt, ∀ C' m', ∃ c N₀` (`FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs`): prove that form.
+- The general tuple test is proved here: `Section7/Proofs/TutTest` (`tut_tuple_test`, `tut_remove`, `tut_count`, `tut_shell`), pushed with the next batch. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay with my writers.
+- Yours: `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum`, `long_lists` and the remaining outer nodes, `regular_pairs`, then `out_tests` as a separate proof module (I wire it in SignedNodes). `regular_pairs` and `long_lists` first, since `omitted_work` and `path_data_outer` wait only for them and for the array and exterior tests.
+
+## 2026-12-25 10:14 UTC — `regular_pairs` accepted; the statement of `repeated_sum` was false and is corrected
+
+- **`regular_pairs`.** `omi_regular_uniform` has exactly the form wanted here; it is wired in the next batch.
+- **`repeated_sum`, second conjunct (= field `PropSums.repeated` in `RestartDefs`): FALSE as it stands on main.** `Tw` integrates over all of `[α,θ]` with the prefactor `q τ`, including the step, where the text keeps `q h`. On the step the past edge `ik` and `Θ_{ik}` may come from the same encounter, and the sum is of order `N τ · q τ h / R`. **Corrected form:** replace `charge N * L.I.h ^ 2 / scRf N` by `charge N * scTau N * L.I.h / scRf N` in `PropSums.repeated`, and `scTau L.nn + L.I.h ^ 2 / scRf L.nn` by `scTau L.nn + scTau L.nn * L.I.h / scRf L.nn` in `repeated_sum`. The users `PthPropScale` and `PthPropEstimate` have been recompiled here with the new form. I make the change on main with the next batch: do **not** edit `RestartDefs` or `ArrayNodes`, but prove the corrected form as an explicit statement in your proof module.
+- For `matrix_sum` the coincidence terms use the corrected bound, times `h² B_*`; there is room.
+- **`ext_sum`**: do not apply `weighted_impulse` to the fine weights `q/z²` (one pair at `z = ε` violates the ball mass on the outer level). Coarse weights `q/R²` first, then the offsets, as in the text.
+- **`near_sum`**: "disjoint tuples times degree" is not enough in all classes; count only targets which have a fine partner, and use the additive upper tail `C (mean + p Δ)`.
+- `matrix_sum`, `out_tests` and the outer nodes have not been fully audited here: report at once any clause which looks false.
+
+## 2026-12-25 10:35 UTC — `aux_lists` and `long_lists` accepted for wiring
+
+- Both are in the batch now building, with `regular_pairs`, `array_tests`, `inherited_set`, `isolation_cost`, `late_sources` and the corrected `repeated_sum`. Then the open outer nodes are `long_contacts`, `small_pair_tests`, `gap_tests`, `far_impulse_test`, `small_pair_exterior`.
+- Audit of these here: no error found. Two warnings. `small_pair_exterior`: the crude bound `IsContactList.rows` times the position error is **not** enough; use the derivative rows shell by shell (text L6440-6460). `long_contacts`: its proof needs `group_tubes` (now proved, use it in the proof module as a hypothesis), and the `visit` clause needs a test on disjoint **stars**, not matchings; the margin there is thin (`N h₁ d₁² = N^{-121 η}`).
+- A star lemma is proved here: `tcl_star` (`Section7/Proofs/TclStar`, on main with the next batch): for a rare pair event, after omission of O(p) labels every label has fewer than D partners; the constant depends only on the exponent, D and a.
+- Order: the five outer nodes, then `visits_test`, `tubes_test`, `repeated_sum` (corrected), `ext_sum`, `near_sum`, `matrix_sum`, then `out_tests`. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay here.

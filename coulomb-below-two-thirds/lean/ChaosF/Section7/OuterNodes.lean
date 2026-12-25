@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.OutLongExtDisp
 public import ChaosF.Section7.Proofs.OutAllowance
 public import ChaosF.Section3.Proofs.WsAll
 public import ChaosF.Section7.Proofs.OutAffineCover
@@ -96,14 +97,14 @@ theorem far_centred_ref (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
         ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.path E back u (Z i)).1 - (I.path E back u (Z k)).1) - ChaosF.E E.f u (I.path E back u (Z i)).1‖ ≤ C * r₀ :=
   ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha
 
-/-- **The exterior displacement on longer steps** (L6256-6276): with position errors `≤ N^{-c₀} d`, for a target whose omitted sources cost `≤ Λ h (q/d² + h)`: the rows of the derivative times `o(d)`, the omitted sources, and `ext:max` for the reference array. -/
+/-- **The exterior displacement on longer steps** (L6256-6276): with position errors `≤ N^{-c₀} d`, for a target `i` whose centred exterior impulse on the reference array is `≤ Λ h a₀` (`ext:max`, imposed on the targets of `S₁` from both endpoints, L3601-3602 and L3614-3616) and whose omitted sources cost `≤ Λ h (q/d² + h)`: the rows of the derivative times `o(d)`, the omitted sources, and `ext:max` for the reference array. -/
 theorem long_ext_disp (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T →
-      ∀ Z : ℝ → Config N, E.Solution Z → ∀ S₁ : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (Cl * logScale N ^ ml) m₁ S₁ → ∀ back,
-        ExteriorImpulseBounds (Cl * logScale N ^ ml) I.h I.d (I.from' back) (I.to' back) (fun u i => outRow (outForce χ E.ζ (E.ε N) I.d) E.f u (I.ref E Z back u) Finset.univ i) →
-        ∀ i ∈ S₁, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₁ i ≤ Cl * logScale N ^ ml * (I.h * (charge N / I.d ^ 2 + I.h)) →
-          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ C * logScale N ^ m * (I.h ^ 2 * (I.h + a0 I.d N)) := by
-  sorry
+      ∀ Z : ℝ → Config N, E.Solution Z → ∀ S₁ : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (Cl * logScale N ^ ml) m₁ S₁ → ∀ back, ∀ i ∈ S₁,
+        (∀ t ∈ Icc I.a I.b, ‖impulseVec I.h (I.from' back) t (fun u => outRow (outForce χ E.ζ (E.ε N) I.d) E.f u (I.ref E Z back u) Finset.univ i)‖ ≤ Cl * logScale N ^ ml * (I.h * a0 I.d N)) →
+        I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₁ i ≤ Cl * logScale N ^ ml * (I.h * (charge N / I.d ^ 2 + I.h)) →
+          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ C * logScale N ^ m * (I.h ^ 2 * (I.h + a0 I.d N)) :=
+  ChaosF.Proofs.out_long_ext_disp χ hχ T pad Cf cf Cl c₀ hc₀ ml m₁
 
 /-- **The far reference force above `D` on an outer step** (L6340-6388): conditional Bernstein for the impulses projected to the ball of radius `h D/p`; the discarded parts come from slow encounters in the list, counted by `SmallTests.degree`. -/
 theorem far_impulse_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a Cl : ℝ) (ha : 0 < a) (ml : ℕ) :

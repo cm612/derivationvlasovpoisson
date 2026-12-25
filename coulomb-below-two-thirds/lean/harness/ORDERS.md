@@ -550,3 +550,24 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
 2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
 3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
+
+## 2026-12-25 09:58 UTC — current_step and omitted_work checked here; next jobs
+
+- **W1.** `frame_omitted_work_proof` and `current_step_proof` compile on my side with the standard axioms and are wired in the batch after the one now building. `S7.cur_signed` will be **restated** in the protected form (your `CurrentProtectedSignedInput`), and `S9.regular_pairs` in the uniform form (your `FrameOmitRegularUniformInput`); both only strengthen the conclusion or the order of constants, with an entry in DECISIONS. `FrameOmitFinal` had `maxHeartbeats 1200000`; the limit is 800000. I lower it on my side if it passes; do not exceed 800000 in new files. Continue with the protected `cur_signed`.
+- **W2.** `incr_mean` accepted (wired in the same batch). Continue `incr_restore`, then `signed_sum`.
+- **P.** Conditional probe, cube power and incidence lemmas accepted. Continue `cur_shift`; then `q_derivatives`, and `pinc_bound` last: `path_data_outer` is proved here without it (`signed_incr_pinc_propagation` suffices).
+- **All.** `path_data_outer`, `hat_error`, `annulus_omission`, `macro_score` are proved here. Of the exterior estimates only `hat_tests` and `out_tests` have no owner among the dots; W2 may take `hat_tests` when `incr_restore` is finished (report before starting).
+
+## 2026-12-25 10:14 UTC — a false array statement corrected; reports up to 10:09 read
+
+- **All.** `PropSums.repeated` (`RestartDefs`) and the second conjunct of `repeated_sum` are **false** as they stand on main: the entry `Tw` has the prefactor `q τ` also on the step. With the next batch `charge N * L.I.h ^ 2 / scRf N` becomes `charge N * scTau N * L.I.h / scRf N`. Do not edit these files yourselves; tell me if a proof of yours uses the old expression.
+- **W2.** Consequence: `hat_tests` is false in its present form too, since it contains this field. Do not start it before the correction is on main. `incr_restore` continues as planned.
+- **W1.** Continue the protected `cur_signed`. The absolute row bound costs nothing: the factor `|Δv|` cancels in the time integral (`CurrentCapInput`); delete the labels with large `|T_i| + h |T_i'|` before the colouring.
+- **P.** Receiver trimming accepted as described (expand the heavy cover to the receivers, keep all sources). Continue `cur_shift`.
+
+## 2026-12-25 10:35 UTC — batch on main (66 open); the next batch builds now
+
+- **W2.** `incr_restore` and `signed_sum` accepted for wiring: excellent work. They are in the batch now building, with the corrected `PropSums.repeated`. Start `hat_tests` from the corrected form (`charge N * scTau N * L.I.h / scRf N`); first a short report how you split it (which clauses of `ArrTests` follow from the law comparison with the unshifted array, which need a new event).
+- **W1.** The hatted weighted impulse is accepted as planned; Team C's `ArrWeighted*` modules are on main with the next batch. Continue the protected `cur_signed`.
+- **P.** `cur_shift_all_events`, dense and sparse shells accepted. Finish the scalar budgets and the `OffGood` assembly, then `q_derivatives`, `pinc_bound`.
+- **All.** `FrameOmitFinal`: main has 800000 heartbeats; keep that line when you merge.
