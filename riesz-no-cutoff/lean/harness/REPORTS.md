@@ -1989,3 +1989,6 @@ The actual lattice parameter block is globally continuous after coordinate clipp
 
 ### 2026-12-25 19:01 UTC — W2 Part B: Dense/GridAmplitudeSeries
 The exact sparse powers m^(-D−j) give geometric summability of each lattice derivative order. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ShortFramePullback
+Exact time Fisher Gram pullback on the actual physical observation interval, with no artificial extension of the profile through T+1. Pinned Lake build and standard-only axiom check passed.
