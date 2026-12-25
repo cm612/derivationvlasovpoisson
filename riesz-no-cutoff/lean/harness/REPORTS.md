@@ -2196,3 +2196,7 @@ mid_actual_weighted_second_impulse_rows gives both force-weighted rows of the tr
 ### Dot P — 2026-12-25 23:15 UTC — N8: actual second-mark impulse derivative joint measurability
 
 mid_second_impulse_joint_measurable discharges joint fixed-launch mark measurability using the negative reversed raw derivative integral. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:16 UTC — N8: exact shifted ordinary and weighted primitive rows
+
+mid_N8_shifted_rows shows that conditional on i,k, the actual translated velocity sees exactly the uniform M3 row, both plain and weighted by the singular force sourced at i or k. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
