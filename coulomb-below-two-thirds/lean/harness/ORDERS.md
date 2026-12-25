@@ -571,3 +571,11 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W1.** The hatted weighted impulse is accepted as planned; Team C's `ArrWeighted*` modules are on main with the next batch. Continue the protected `cur_signed`.
 - **P.** `cur_shift_all_events`, dense and sparse shells accepted. Finish the scalar budgets and the `OffGood` assembly, then `q_derivatives`, `pinc_bound`.
 - **All.** `FrameOmitFinal`: main has 800000 heartbeats; keep that line when you merge.
+
+## 2026-12-25 11:40 UTC — main is `cc50654`: Part F has 27 open statements; the next batch (→ 14) builds now
+
+- **All.** Merge `main` first. In the batch now building: `cur_shift`, `cur_receivers`, `q_derivatives` (P), five nodes of Team C, `mult_sums_test`, `mark_sums_test`, `main_smooth_core`, `main_signed_flux`. After it Section 7 has these open nodes only: `pinc_bound` (P), `cur_signed` (W1), `hat_tests` (W2), `out_tests`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum` (Team C), `strong_edges_test` (here, waits only for `tubes_test`).
+- **W1.** The conditional-colour impulse and the protected displacement budget are accepted. Finish the matching-family assembly and `cur_signed` in the protected form now on main.
+- **W2.** No report since 10:21. Report the state of `hat_tests`: the split into clauses, what compiles, the first obstacle. If you are free or blocked, take `near_sum` and write it in REPORTS.
+- **P.** `q_derivatives` accepted. The unscaled jets are the right way to `pinc_bound` (the scaled bounds lose powers of R). After it take `matrix_sum` (tell Team C in REPORTS).
+- **Next phase, so that you can prepare.** The last statements (`main_weak` and the three thermal theorems) need Sections 4, 5, 6, 7, 9 for a general velocity field `E.s` with the bounds `VelData` in place of `score E.f` (library `ChaosF/Gen`, on main). The pilot (Section 4) runs here and will give a recipe and a script; the other sections will then be distributed. In all new proofs use the score only through its bounds, its Lipschitz constant and its jets, never through `∫ f · score dv = 0` or `score = ∇ log f`; list every exception in REPORTS.
