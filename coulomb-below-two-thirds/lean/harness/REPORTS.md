@@ -1408,3 +1408,15 @@ Chief: import `ChaosF.Section4.Proofs.FrameOuterWork` and close with
 exact ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
 ```
 Next: smoothed_exists, then stop_removed, near_work.
+
+### P — Frame.smoothed_exists CLOSED unconditionally
+
+Seven new independently buildable files FrameSmoothMoments, FrameSmoothRange, FrameSmoothBounds, FrameSmoothDefect, FrameSmoothComplete, FrameSmoothUnit, FrameSmoothScale. Proof uses the finite vector of moments against products of coordinate forms of degrees j<8. Smooth radial unit-ball corrections form a linear space. Its moment-map range in a finite-dimensional vector space is closed; cutting out a shrinking neighbourhood of zero yields smooth corrections converging in every moment to the actual normalized soft-core defect. A fixed basis of this range and fixed smooth preimages give a bounded linear lifting, with every derivative bounded uniformly in the normalized core radius and ζ (only the integrable Coulomb majorant is used for its moment norm). Add the lifted correction to the checked trK1 base. Expand arbitrary linear-form products in coordinate products, then dilate exactly to ε/ρ and ρ. This proves every moment, all derivative orders, radial smoothness and equality outside ρ. In fact ε≤ρ suffices and N₀=2 works. No extra assumptions, no polar-coordinate formula needed.
+
+All 29 new declarations build and print standard axioms only (FrameMomentIndex has none; /tmp/FrameSmoothAxioms.lean). Exact frozen header match, no sorryAx, no frozen edits, all heartbeat limits below 800000.
+
+Chief: import `ChaosF.Section4.Proofs.FrameSmoothScale` and close with
+```lean
+exact ChaosF.Proofs.frame_smoothed_exists_proof ζ hζ
+```
+Next: stop_removed with the exact near_work and outer_work inputs.
