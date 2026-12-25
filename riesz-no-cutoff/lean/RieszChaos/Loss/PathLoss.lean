@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Loss.PathLossGaussianSupport
+public import RieszChaos.ProofsB.GaussianHeadline
 public import RieszChaos.ProofsB.BackwardTerminal
 public import RieszChaos.Proofs.GaussianMGF
 public import RieszChaos.ProofsB.MassPathLoss
@@ -86,7 +87,7 @@ theorem theorem_pathloss_gaussian {T : ℝ} {f : ℝ → Phase → ℝ}
           PathLossFiniteBound f (fun _ => 0) .gaussian S c C tStar ∧
           PathLossLiminfTV f (fun _ => 0) .gaussian S a γ ∧
           PathLossLiminfPathMax f (fun _ => 0) .gaussian S a := by
-  sorry
+  exact theorem_pathloss_gaussian_closed hbase
 
 /-- **Open headline node B12 (mixture reference law).**
 Theorem 12 (`theo:pathloss`) of `Coulomb-subcritical-rev1.tex`,
