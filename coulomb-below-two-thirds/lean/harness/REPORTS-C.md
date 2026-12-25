@@ -1107,3 +1107,7 @@ Part B, VarSup/DysonRep. Coordinator varSup_dyson_rep A K ha hm h n from a conti
 ### 2026-12-25 17:28 UTC — Transfer the square integrable kernel expansion to the operator
 
 Part B, VarSup/SeriesHS. C5 varSup_series_HS h hT A hm D hD hA hfin B ha hu hr under the majorant and coefficient hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:31 UTC — Establish Schur control for the represented generator
+
+Part B, VarSup/GeneratorRep. C4 varSup_generator_rep hf D hα A heq from the profile, propagator and continuous extension agreement. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
