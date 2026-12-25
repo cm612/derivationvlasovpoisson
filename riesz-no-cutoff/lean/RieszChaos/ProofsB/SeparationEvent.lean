@@ -337,50 +337,50 @@ lemma m3_energy_expectation (hbase : PathLossProfile T f) :
 theorem gaussianInitialEnergyTail_of_profile (hbase : PathLossProfile T f) :
     GaussianInitialEnergyTail (f := f) := by
   obtain ⟨C0, hC00, henergy⟩ := m3_energy_expectation hbase
-  refine ⟨2 * C0, by positivity, fun N hN => ?_⟩
+  refine ⟨C0, hC00, fun N hN => ?_⟩
   let μN : Measure (Config N) := initialProductLaw (f 0) N
   haveI hprobN : IsProbabilityMeasure μN :=
     m3_isProbabilityMeasure_initialProductLaw_zero hbase N
   obtain ⟨hEint, hEle⟩ := henergy N hN
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-  have hεpos : (0 : ℝ) < (N : ℝ) ^ 2 / 2 := by positivity
+  have hεpos : (0 : ℝ) < (N : ℝ) ^ 2 := by positivity
   have hE_nonneg : 0 ≤ᵐ[μN] fun Z : Config N => rieszEnergy 2 N Z :=
     Eventually.of_forall fun Z => rieszEnergy_nonneg (by norm_num) N Z
   have hmarkov := mul_meas_ge_le_integral_of_nonneg hE_nonneg hEint
-    ((N : ℝ) ^ 2 / 2)
-  have hsub : {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} ⊆
-      {Z0 : Config N | (N : ℝ) ^ 2 / 2 ≤ rieszEnergy 2 N Z0} := by
+    ((N : ℝ) ^ 2)
+  have hsub : {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} ⊆
+      {Z0 : Config N | (N : ℝ) ^ 2 ≤ rieszEnergy 2 N Z0} := by
     intro Z0 hZ0
     exact le_of_lt (by simpa using hZ0)
-  have hmono : μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} ≤
-      μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 ≤ rieszEnergy 2 N Z0} :=
+  have hmono : μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} ≤
+      μN.real {Z0 : Config N | (N : ℝ) ^ 2 ≤ rieszEnergy 2 N Z0} :=
     measureReal_mono hsub
-  have hmarkov_sw : ((N : ℝ) ^ 2 / 2) *
-      μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 ≤ rieszEnergy 2 N Z0} ≤
+  have hmarkov_sw : ((N : ℝ) ^ 2) *
+      μN.real {Z0 : Config N | (N : ℝ) ^ 2 ≤ rieszEnergy 2 N Z0} ≤
       ∫ Z : Config N, rieszEnergy 2 N Z ∂μN := by
     simpa [mul_comm] using hmarkov
-  have hstep : ((N : ℝ) ^ 2 / 2) *
-      μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} ≤
+  have hstep : ((N : ℝ) ^ 2) *
+      μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} ≤
       C0 * (N : ℝ) := by
-    calc ((N : ℝ) ^ 2 / 2) *
-          μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0}
-        ≤ ((N : ℝ) ^ 2 / 2) *
-          μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 ≤ rieszEnergy 2 N Z0} :=
+    calc ((N : ℝ) ^ 2) *
+          μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0}
+        ≤ ((N : ℝ) ^ 2) *
+          μN.real {Z0 : Config N | (N : ℝ) ^ 2 ≤ rieszEnergy 2 N Z0} :=
           mul_le_mul_of_nonneg_left hmono (by positivity)
       _ ≤ ∫ Z : Config N, rieszEnergy 2 N Z ∂μN := hmarkov_sw
       _ ≤ C0 * (N : ℝ) := hEle
-  have hdiv : μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} ≤
-      (C0 * (N : ℝ)) / ((N : ℝ) ^ 2 / 2) := by
+  have hdiv : μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} ≤
+      (C0 * (N : ℝ)) / ((N : ℝ) ^ 2) := by
     rw [le_div_iff₀ hεpos]
-    calc μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} *
-          ((N : ℝ) ^ 2 / 2)
-        = ((N : ℝ) ^ 2 / 2) *
-            μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} := by ring
+    calc μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} *
+          ((N : ℝ) ^ 2)
+        = ((N : ℝ) ^ 2) *
+            μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} := by ring
       _ ≤ C0 * (N : ℝ) := hstep
-  have hcoef : (C0 * (N : ℝ)) / ((N : ℝ) ^ 2 / 2) = (2 * C0) / (N : ℝ) := by
+  have hcoef : (C0 * (N : ℝ)) / ((N : ℝ) ^ 2) = C0 / (N : ℝ) := by
     field_simp [hNpos.ne']
-  have hfinal : μN.real {Z0 : Config N | (N : ℝ) ^ 2 / 2 < rieszEnergy 2 N Z0} ≤
-      (2 * C0) / (N : ℝ) := by
+  have hfinal : μN.real {Z0 : Config N | (N : ℝ) ^ 2 < rieszEnergy 2 N Z0} ≤
+      C0 / (N : ℝ) := by
     simpa [hcoef] using hdiv
   simpa [μN] using hfinal
 

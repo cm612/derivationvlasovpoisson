@@ -13,6 +13,7 @@ public import RieszChaos.ProofsB.QuadraticFormGaussian
 public import RieszChaos.ProofsB.ReplacementStep
 public import RieszChaos.ProofsB.GaussianCLTAssembly
 public import RieszChaos.ProofsB.GaussianLossMain
+public import RieszChaos.ProofsB.GaussianLossAssembly
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
 public import RieszChaos.ProofsB.IndependentFlowSupport

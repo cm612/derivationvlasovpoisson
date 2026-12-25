@@ -205,16 +205,16 @@ def GaussianSeparationEvent {f : ℝ → Phase → ℝ} (tStar : ℝ) : Prop :=
         C / (N : ℝ)
 
 /-- Stronger/probabilistic reformulation of the separation input: the initial
-iid energy exceeds `N²/2` with probability `O(1/N)`.  By
-`minSeparationAtLeast_flow_of_energy_le_half`, this implies
+iid energy exceeds `N²` with probability `O(1/N)`.  By
+`minSeparationAtLeast_flow_of_energy_le`, this implies
 `GaussianSeparationEvent` (up to the null collision set).  This is the exact
-form in which the TeX initial-energy estimate would be used. -/
+form in which the TeX initial-energy estimate is used. -/
 def GaussianInitialEnergyTail {f : ℝ → Phase → ℝ} : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧
     ∀ (N : ℕ), 2 ≤ N →
       (initialProductLaw (f 0) N).real
         {Z0 : Config N |
-          (N : ℝ) ^ 2 / 2 < ProofsB.rieszEnergy 2 N Z0} ≤
+          (N : ℝ) ^ 2 < ProofsB.rieszEnergy 2 N Z0} ≤
         C / (N : ℝ)
 
 /-- Identification in `L²(f_0)` of the terminal backward test with the adjoint
