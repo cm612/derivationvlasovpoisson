@@ -3688,3 +3688,9 @@ Retried verification of exact source SHA256 06111e5fe2da15e147c1fabfaded7a240f5f
 Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
 
 
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FinitePhysicalChart
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
