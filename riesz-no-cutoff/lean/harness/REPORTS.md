@@ -1676,3 +1676,6 @@ Uniform positive-part posterior transfer under the actual infinite product param
 
 ### 2026-12-25 17:54 UTC — W2 Dense: LocalFromPositiveBlocks
 Exact local summability certificate from the one-law positive-part blocks. Still open: supply all analytic block fields (in particular the Fisher score comparison), pointwise transport continuity and joint measurability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ProfileSeries
+Absolute summability at every derivative order yields an actual convergent smooth perturbation series via the closed jet embedding. Pinned Lake build and standard-only axiom check passed.
