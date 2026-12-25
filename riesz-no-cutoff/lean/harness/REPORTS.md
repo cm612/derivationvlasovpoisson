@@ -986,3 +986,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_fixed_distribution_of_average` has the exact frozen conclusion under the explicit averaged affinity input with exponent -3cL_N/2. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — interpolate the affinities from the time grid
+
+`infoGram_affinity_of_grid` propagates grid bounds with the exact additive price C sqrt(N δ) of the W1 modulus. Pinned Lean checked; transitive axioms standard only.
+
