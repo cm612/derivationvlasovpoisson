@@ -26,6 +26,7 @@ public import RieszChaos.ProofsB.ECM1PboundAssembly
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
 public import RieszChaos.ProofsB.ExactCoulombIdentityReduction
 public import RieszChaos.ProofsB.ExactCoulombIdentityDiagonal
+public import RieszChaos.ProofsB.ECClosing
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
 public import RieszChaos.ProofsB.M2TruncatedQuadraticAvg
 public import RieszChaos.ProofsB.M3QuadMeasurable
