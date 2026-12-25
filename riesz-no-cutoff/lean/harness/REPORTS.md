@@ -2637,3 +2637,9 @@ Controls the genuine singular field difference quotient by the reference-density
 ### 2026-12-25 19:56 UTC — W2 Part B: InfoGram/LogQuotientForceError
 Only continuity of the velocity score is needed for the first force quotient; the field quotient contributes the derivative. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortIntegratedEntryDifference
+Splits the actual time-integrated entry a.e. using joint L1 bounds, without assuming unconditional pairwise time integrability at collisions. Pinned Lake build and standard-only axiom check passed.
+
