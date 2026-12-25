@@ -1099,3 +1099,7 @@ Part B, VarSup/CountRep. C2 varSup_count_rep A K ha hr hm G hg hfin hle. Slot bu
 ### 2026-12-25 17:28 UTC — Preserve uniform Schur control under time integration
 
 Part B, VarSup/TimeRep. Coordinator varSup_time_rep A K ha hm ht h hr. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:28 UTC — Represent the positive degree propagator terms
+
+Part B, VarSup/DysonRep. Coordinator varSup_dyson_rep A K ha hm h n from a continuous family whose negative has a uniform kernel. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
