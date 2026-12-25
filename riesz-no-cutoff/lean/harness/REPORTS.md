@@ -1450,3 +1450,6 @@ Finite-list and integrated affinity good sets are relatively open under the stat
 
 ### 2026-12-25 17:43 UTC — W2 Dense: GoodSetsFromDecay
 Pointwise and a.e. scaled decay along the same increasing observation subsequence gives every fixed good-set test by dominated convergence. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:25 UTC — W2: Dense/MarginalEventAffinity
+General dominated-law likelihood-event bound using the genuine RN affinity (not the frozen helper lacking measurable density). Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
