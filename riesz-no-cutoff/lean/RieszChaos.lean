@@ -44,8 +44,11 @@ public import RieszChaos.ProofsB.S2.S2Shift
 public import RieszChaos.ProofsB.S3.GoodInputsS2
 public import RieszChaos.ProofsB.S4.S4Statements
 public import RieszChaos.ProofsB.S5.S5Induction
+public import RieszChaos.ProofsB.S5.S5BackgroundHu
+public import RieszChaos.ProofsB.S5.S5TestedHu
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
+public import RieszChaos.ProofsB.S9.MicJWeighted
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.StrongProfile.SFConvMain
