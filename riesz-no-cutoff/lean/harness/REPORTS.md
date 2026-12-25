@@ -1692,3 +1692,7 @@ Strict Lean and standard axioms: `mid_actual_i_projection` proves both actual un
 ### Dot P — 2026-12-25 20:02 UTC — N4 real primitive-row adapter
 
 Strict Lean; standard axioms: `mid_second_row_real` converts any measurable squared row with ENNReal M1 bound into real integral row and integrability at the exact same scale.
+
+### Dot P — 2026-12-25 20:04 UTC — N4 fixed-cutoff primitive directional derivative
+
+Strict Lean and standard axioms: `mid_primitive_direction_bound` gives a uniform bound C(r)h‖v‖ for actual primitive pair derivative applied to ((0,v),0). This discharges the mathematical fixed-cutoff derivative bound required for IBP, with no contribution of C(r) to quantitative estimates.
