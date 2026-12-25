@@ -1060,3 +1060,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:44 UTC — N4 raw projected moment inequality
 
 `mid_projection_raw_moment` in MidProjectionNorm.lean is the exact squared N4 combinatorial estimate for any bounded j-centered V: E|N^-2 Σ'V|² ≤240 [N^-1||V||² + ||E_i V||² + ||E_k V||² + N||E_{i,k} V||²]. All norms in the unshifted independent law, no N loss, no assumptions on individual projections besides bounded measurable V. Strict Lean module and standard transitive axiom audit pass. The remaining N4 task is the analytic four row estimates.
+
+### Dot P — 2026-12-25 15:46 UTC — N4 full translated kernel row
+
+`mid_translated_full_moment` in MidTranslatedFull.lean proves the actual inner-product kernel V=U(i,k)⋅g(i+δ(i,k),j) measurable, bounded, centered in j and norm²≤(G R)² under product law for uniform g-row L²≤G and U-row L²≤R. Integrate j first with arbitrary i,k-dependent translation; no independence of shift. R=C₂/L for N4. Both declarations standard axioms and strict build. Remaining single/double projections.
