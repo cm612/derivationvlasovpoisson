@@ -994,3 +994,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:09 UTC — exact third-order log mixture bound
 
 `w1_mix_log_jets` and `w1_mix_param_opnorm`: the first three scalar derivatives of log(A exp u+B) have norm ≤1, uniformly over positive mixtures; after subtracting the scalar log at the base point, the composition estimate gives operator norm ≤6 D^j for log-jet input D^j. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This eliminates the mixture-specific part of eq:param-der; nonlinear parameter jets remain.
+
+### W1 — 2026-12-25 17:11 UTC — exact fixedQ/posterior reduction
+
+`w1_fixedQ_parameter_from_jets`, `w1_perturb_posterior_from_jets` compile with only the three standard axioms. The actual `fixedQ` choices (including N=1) satisfy the exact `PosteriorDerivativeBounds` from initial `paramLogDerivativeBound` and nonlinear `W1ParameterLogJets` on the doubled box, with the uniform constant K₀+6K³ when D=K m⁹. Thus the remaining parameter estimate is precisely the nonlinear propagated log-jet input, not mixture regularity, initial normalization, dimensions or coordinate conversion.
