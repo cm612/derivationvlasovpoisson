@@ -34,7 +34,7 @@ structure FrameFineLocalCerts {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos→Pos
 
 theorem frame_fine_pi_singleton {N : ℕ} (F : Pred) (A : ℝ) (m : ℕ) (s t : ℝ)
     (Z : Config N) (Em : ℝ→ℝ) : frameFinePi F A m s Z Em (Icc t t)=0 := by
-  simp [frameFinePi,Pred.Pi,Pred.work,Pred.workAt,Icc_self]
+  simp [frameFinePi,Pred.Pi,Pred.work,Pred.workAt,Set.Icc_self]
 
 set_option maxHeartbeats 700000 in
 /-- The clipped outer and inner forecast arrays telescope exactly at
@@ -55,8 +55,10 @@ theorem frame_fine_local_to_restart {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
   have ha : 0<a := by unfold a; omega
   have hb : 0<b := by unfold b; omega
   have havg : avgLen E.T N=(a:ℝ)*outerLen E.T N := rfl
+  have hτ0 : 0≤(N:ℝ)^(-c)*(likelihoodScale N*scTau N) := by unfold likelihoodScale scTau powScale; positivity
+  have hs0 : 0≤(N:ℝ)^(-c)*(likelihoodScale N*sch1 N) := by unfold likelihoodScale sch1 powScale; positivity
   by_cases hp : p=0
-  · refine ⟨⟨fun _=>0,fun _=>0,fun _ _=>0,by simp; positivity,rfl,?_,?_,?_,?_⟩⟩ <;>
+  · refine ⟨⟨fun _=>0,fun _=>0,fun _ _=>0,by rw [abs_zero]; exact hτ0,rfl,?_,?_,?_,?_⟩⟩ <;>
       intro j hj <;> change j<p at hj <;> omega
   have hp₁ : 0<p := Nat.pos_of_ne_zero hp
   have hjo (j : ℕ) (hj : j<p) : g*a+j<m ∧ (g*a+j)/a=g := frame_fine_local_index m a g ha j hj
@@ -102,7 +104,8 @@ theorem frame_fine_local_to_restart {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
   · intro j hj
     have hj' : j<p := hj
     have h := hCert.outer (g*a+j) (hjo j hj').1
-    simp only [(hjo j hj').2] at h
+    have hdiv : (g*a+j)/nAvg E.T N=g := (hjo j hj').2
+    simp only [hdiv] at h
     unfold fo cu eo
     rw [(hOuterEnds j hj').1,(hOuterEnds j hj').2]
     exact h
@@ -112,7 +115,7 @@ theorem frame_fine_local_to_restart {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
       unfold cu fi ei
       rw [if_pos rfl,(hIstartEnd j hj').1]
     rw [he,sub_self,abs_zero]
-    positivity
+    exact hs0
   · intro j hj
     have hj' : j<p := hj
     change fi j (q j)=0
@@ -126,10 +129,9 @@ theorem frame_fine_local_to_restart {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
     have hk := hInnerIdx j i hi'
     have hkdiv : k/b=g*a+j := hk.2
     have hmod : k%b=i := by
-      have h := Nat.mod_add_div k b
-      rw [hkdiv,Nat.mul_comm b (g*a+j)] at h
-      unfold k at h
-      omega
+      show ((g*a+j)*b+i)%b=i
+      rw [Nat.add_comm,Nat.add_mul_mod_self_right]
+      exact Nat.mod_eq_of_lt (lt_of_lt_of_le hi' (min_le_left _ _))
     have hPrev : ei j i=frameFinePrevMark E.T N k := by
       by_cases hz : i=0
       · unfold ei frameFinePrevMark; rw [hz,if_pos rfl]

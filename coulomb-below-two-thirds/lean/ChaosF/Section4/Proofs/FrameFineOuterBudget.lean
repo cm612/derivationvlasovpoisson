@@ -49,7 +49,7 @@ theorem frame_fine_outer_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
       _ = p/h*((O.card:ℝ)*h1) := by ring
       _ ≤ p/h*(2*τ) := mul_le_mul_of_nonneg_left hp' (by positivity)
       _ = 2*(p*τ)*(1/h) := by ring
-      _ ≤ 2*(p*τ)*(1/h+1/hc) := by gcongr
+      _ ≤ 2*(p*τ)*(1/h+1/hc) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (by positivity)
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right (one_le_pow₀ hL (n:=ml)) (show 0≤2*(p*τ)*(1/h+1/hc) by positivity)
         nlinarith only [h]

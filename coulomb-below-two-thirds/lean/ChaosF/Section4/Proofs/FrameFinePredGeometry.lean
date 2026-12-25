@@ -122,7 +122,7 @@ theorem frame_fine_inner_geom {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Prof)
   · by_cases hmod : j%nInner T N=0
     · have he : ap=a := if_pos hmod
       rw [he]; exact ⟨hAstart,le_rfl⟩
-    · have hjpos : 0<j := by by_contra! h; have : j=0 := by omega; simp [this] at hmod
+    · have hjpos : 0<j := Nat.pos_of_ne_zero (fun h0 => hmod (by rw [h0, Nat.zero_mod]))
       have hnat : jo*nInner T N≤j-1 := by
         have h := Nat.mod_add_div j (nInner T N)
         rw [Nat.mul_comm (nInner T N) (j/nInner T N)] at h
@@ -138,7 +138,7 @@ theorem frame_fine_inner_geom {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Prof)
   · by_cases hmod : j%nInner T N=0
     · rw [show ap=a from if_pos hmod,sub_self]
       unfold scH powScale; positivity
-    · have hjpos : 0<j := by by_contra! h; have : j=0 := by omega; simp [this] at hmod
+    · have hjpos : 0<j := Nat.pos_of_ne_zero (fun h0 => hmod (by rw [h0, Nat.zero_mod]))
       unfold ap frameFinePrevTime a
       rw [if_neg hmod,startOf,startOf,Nat.cast_sub (by omega : 1≤j),Nat.cast_one]
       have hh := hI.2

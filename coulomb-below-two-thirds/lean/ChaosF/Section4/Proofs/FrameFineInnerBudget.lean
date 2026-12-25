@@ -61,6 +61,7 @@ theorem frame_fine_inner_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
     nlinarith only [h₁,h₂]
   have hgroup : (k:ℝ)/b+2≤4*τ/H := by
     have h := (one_le_div hH).mpr hHτ
+    rw [mul_div_assoc] at hkb ⊢
     linarith
   let f := fun j : ℕ=>(((R.inner E Z te j).touched Z).card:ℝ)
   have hf : ∀ j,0≤f j := fun _=>by unfold f; positivity

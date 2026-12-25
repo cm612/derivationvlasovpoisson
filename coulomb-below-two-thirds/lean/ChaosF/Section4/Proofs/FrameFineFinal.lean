@@ -1,4 +1,5 @@
 module
+public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.FrameFineInputs
 public import ChaosF.Section4.Proofs.FrameFinePower
 public import ChaosF.Section4.Proofs.TestedAnd

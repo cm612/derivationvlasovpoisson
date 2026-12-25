@@ -9,15 +9,15 @@ open Set Finset Classical MeasureTheory ChaosF.S6
 set_option backward.isDefEq.respectTransparency false
 
 def FrameFineOuterMarkerAt {N : ℕ} (F : Pred) (P : Prof) (A : ℝ) (m : ℕ) (a b c : ℝ) (Z : Config N) : Prop :=
-  let Π := frameFinePi F A m a Z
-  |Π (outMark P N a) (Icc b F.θ)-Π (outMark P N b) (Icc b F.θ)|≤(N:ℝ)^(-c)*(likelihoodScale N*sch1 N) ∧
-  |Π (outMark P N a) (Icc a b)-Π (fun _=>0) (Icc a b)|≤(N:ℝ)^(-c)*(likelihoodScale N*sch1 N) ∧
-  |Π (outMark P N a) (Icc a F.θ)-Π (fun _=>0) (Icc a F.θ)|≤(N:ℝ)^(-c)*(likelihoodScale N*scTau N)
+  let Pj := frameFinePi F A m a Z
+  |Pj (outMark P N a) (Icc b F.θ)-Pj (outMark P N b) (Icc b F.θ)|≤(N:ℝ)^(-c)*(likelihoodScale N*sch1 N) ∧
+  |Pj (outMark P N a) (Icc a b)-Pj (fun _=>0) (Icc a b)|≤(N:ℝ)^(-c)*(likelihoodScale N*sch1 N) ∧
+  |Pj (outMark P N a) (Icc a F.θ)-Pj (fun _=>0) (Icc a F.θ)|≤(N:ℝ)^(-c)*(likelihoodScale N*scTau N)
 
 def FrameFineInnerMarkerAt {N : ℕ} (F : Pred) (A : ℝ) (m : ℕ) (a b T' c : ℝ) (Em : ℝ→ℝ) (Z : Config N) : Prop :=
-  let Π := frameFinePi F A m a Z
-  |Π Em (Icc b T')-Π (inMark a b) (Icc b T')|≤(N:ℝ)^(-c)*(likelihoodScale N*scH N) ∧
-  |Π Em (Icc a b)-Π (fun _=>0) (Icc a b)|≤(N:ℝ)^(-c)*(likelihoodScale N*scH N)
+  let Pj := frameFinePi F A m a Z
+  |Pj Em (Icc b T')-Pj (inMark a b) (Icc b T')|≤(N:ℝ)^(-c)*(likelihoodScale N*scH N) ∧
+  |Pj Em (Icc a b)-Pj (fun _=>0) (Icc a b)|≤(N:ℝ)^(-c)*(likelihoodScale N*scH N)
 
 def FrameFineInitialAt {N : ℕ} (F : Pred) (A : ℝ) (m : ℕ) (c : ℝ) (Z : Config N) : Prop :=
   |frameFinePi F A m F.α Z (fun _=>0) (Icc F.α F.θ)|≤(N:ℝ)^(-c)*(likelihoodScale N*scTau N)

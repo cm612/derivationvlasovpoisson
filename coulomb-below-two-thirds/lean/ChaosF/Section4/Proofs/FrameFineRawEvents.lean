@@ -42,9 +42,9 @@ structure FrameFineRawEvents {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos→Pos)
       frameFineWorkAt R E Kt Z te S j|≤
       Λcur*(I.P*sStar2 E N)+(N:ℝ)^(-d)*(likelihoodScale N*scH N)
 
+set_option maxHeartbeats 700000 in
 /-- From raw bounds to a common error for each local restart, with
 the initial marker paid once per averaging interval. -/
-set_option maxHeartbeats 700000 in
 theorem frame_fine_cert_from_events {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos→Pos) (P : Prof) (Bs : ℕ→ℝ)
     (A : ℝ) (m₀ : ℕ) (Z : ℝ→Config N) (te : ℝ) (S : ℕ→Finset (Fin N))
     (Λo Λi Λcur Λ d c : ℝ)
@@ -84,7 +84,7 @@ theorem frame_fine_cert_from_events {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
       _ ≤ _ := mul_le_mul_of_nonneg_right hpow hX
   have hfirst (jo : ℕ) (hjo : jo<nSteps (outerLen E.T N) te) :
       jo*nInner E.T N<nSteps (innerLen E.T N) te :=
-    frame_fine_first_index _ _ te _ hl hni' hpart hjo
+    frame_fine_first_index _ _ te _ hl hni' hpart jo hjo
   have hQuot (jo : ℕ) : jo*nInner E.T N/nInner E.T N=jo := Nat.mul_div_cancel _ hni'
   refine ⟨?_,?_,?_⟩
   · intro g hg F
