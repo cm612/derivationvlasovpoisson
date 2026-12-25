@@ -1154,3 +1154,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated nine modules under `ProofsB/StrongProfile/Exp/`, using the production Jet port. Ten weight declarations already present in `Short/SPJetSchwartz*` were reused rather than duplicated. The `spExp_exists_local_strongSolution` sorry was not copied.
 - Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20207 jobs. All 75 new declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Strong/flat profile existence remains open: self-consistent all-order field bootstrap and higher log bounds are the exact gap; `α=2` is separate. Accepted `smy3ageoj/m1`; continuation `smy3ccba7`.
+
+
+## 2026-12-25 — N2 force-weighted bounds CLOSED; assigned N2 components complete
+
+- Branch/code: `team-b/main` `42dd608369e6b4337c2e6618073191d9ebe9d1ed`.
+- Proved `RieszChaos.N2.n2_force_L1`: `ForceWeightedL1Bound` for `n2A` and `n2LU` at `C N^η B^(2d)`, and for `partialVA` at `C N^η (B^d + ν⁻¹ B^(2d))`, uniformly over compact `ShellMidScaleData K sc`, `z∈K`, and `s∈[0,T]`.
+- The predicate includes genuine integrability and both weighted row/column L¹ bounds, hence all E_k/E_i analogues. The proof uses the uniform two-time visit bound, convolution/centring, accepted flow-Lipschitz derivative machinery and logarithmic/N^η absorption, not second derivatives.
+- Integrated 15 modules under `ProofsB/N2Force/`; split the two multi-proof oversized sources at checked declaration boundaries and kept the final single-proof assembly intact.
+- Checks: independent clean strict rebuild of all 13 new sources, production strict build, and full `lake build RieszChaos`: 20243 jobs. All 54 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The 116-module final closure excludes `Estimates/Mid`.
+- Accepted `smy3a83q9/m1`; run ended solved. N2's assigned row/derivative/force-weighted components are now complete. This does not prove `lemma_mid`; N3–N9 remain reserved and were not started.
