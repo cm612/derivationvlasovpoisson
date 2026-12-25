@@ -4449,3 +4449,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantSelectedProfile.lean` — common selected profile comparison. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantCommonSelection.lean` — common measurable family selection. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantBackgroundSeriesUniform.lean` — uniform background derivative budgets. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
