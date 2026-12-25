@@ -1276,3 +1276,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:11 UTC — N8 radial outer bound including d=0
 
 `mid_annulus_real_nonneg`, `mid_kout_spatial_nonneg` in MidN8OuterRadial.lean generalize the checked IndEbRad calculation to include d=0 (the proof used only d<1/2). Thus the Coulomb endpoint outer row squared is C b^-1, not a weakened power. No shared-file edits. Strict compile and both axiom audits standard. Also rebuilt the merged main + midpoint/IndEbRad/IndDbBall root DAG: 203 modules, zero failures, via strict pinned Lean.
+
+### Dot P — 2026-12-25 17:13 UTC — N8 uniform outer spatial constant
+
+`mid_kout_spatial_explicit` in MidN8OuterUniform.lean exposes the explicit outer second-row constant max(M,0) Cr+1 in the spatial marginal bound M and radial Cr, hence a single constant for all times rather than separate existential constants. Includes d=0. Strict build and standard axioms.
