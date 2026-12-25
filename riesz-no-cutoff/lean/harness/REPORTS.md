@@ -1398,3 +1398,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent source rebuild with both strict options and production build; full `lake build RieszChaos`: 20837 jobs. All 20 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat override is declaration-local 790000. No frozen statement changed and no fixed power of N is lost.
 - The 721-line single-proof transition module is recorded as a size exception in `DEVLOG.md`; the other two modules are below 450 lines.
 - Open/assigned: `smy3m5o5y/m3` continues only the S5 variation initial values, `smy3mcd6x/m2` the two-preimage estimates, and `smy3mp6fb` the E4 support/final assembly. Full geometric S5FiberInput assembly remains open. Questions for chief: none.
+
+## 2026-12-25 — S5 initial variation: additive bound and formal obstruction
+
+- Branch/code: `team-b/main` `8e8b4b743cdad4f53ac2ae37d357666caf0bc30d`.
+- Accepted and integrated `smy3m5o5y/m3`: exact t=0 background/tested reductions, separate ambient-derivative cases at u=0, the defect/delta decomposition, and an unconditional initial estimate `variationSize ≤ C1 |Δ| + C2 (1+|v|)` with explicit profile-only constants for actual background and tested paths.
+- Proved the formal obstruction: at `Δ=0`, `0<u<1`, the pure `C0|Δ|` initial bound forces both independentVariation and independentTimeTranslationDefect to vanish. Also integrated a concrete twisted-free characteristic family showing that ambient `deriv` at s=0 can be the junk value 0 despite a nonzero one-sided Vlasov field.
+- **Open statement issue, not a claimed refutation:** the pure delta_zero/tau_zero input is not closed. `S5InitialVariationInput.of_defect_zero` is conditional support only. The member's time-dependent toy calculation is not a compiled Riesz-flow counterexample and was not accepted as proof that the actual predicate is false. Replacement `smy3ncls7` adjudicates the simplest actual case N=1, s=0, i=j=0.
+- Checks: independent source rebuild with both strict options and production build; full `lake build RieszChaos`: 20845 jobs. All 32 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
+- `smy3m5o5y` ended with four accepted support directions: explicit C1, local order-two differences, good-event measurability, and initial-variation support. Full S5VariationInput, S5FiberInput, S5(ii), lemma_sign and E4/hInc remain open. Questions for chief: none beyond the recorded open issue.
