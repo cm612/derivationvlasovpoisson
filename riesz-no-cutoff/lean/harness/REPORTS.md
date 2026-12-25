@@ -3340,3 +3340,8 @@ Uniform first-derivative convergence survives a free auxiliary observation param
 ### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/SelfFieldEachTime
 The weighted variant derivative estimate allows a time-dependent majorant at each iteration step. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
 
+
+
+### 2026-12-25 21:22 UTC — W2 Part B: VariantSub/JointPicardDefinitions
+The corrected joint Picard declarations expose the actual variant flow and weights. Fresh isolated pinned Lake test exited 0; source scan finds no sorry, admit, axiom or unsafe. Separate Lean axiom checks for the structure, force and path bound show only propext, Classical.choice, Quot.sound. The previous failed draft was never published.
+
