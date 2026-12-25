@@ -146,7 +146,7 @@ private lemma out_o_unit_colour {N : ℕ} {P : Prof} {Bs : ℕ → ℝ} {T pad C
   have hG_eq (i j k : Fin N) : G i j k = Tw F L b Z (Icc F.α F.θ) i k := rfl
   simpa only [W, hG_eq, M, X, mul_assoc] using hrec
 
-private lemma out_o_unit_tw_le {N : ℕ} {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf : ℝ}
+lemma out_o_unit_tw_le {N : ℕ} {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf : ℝ}
     {F : Pred} {L : Restart N} {b : Bool} (Z : Config N)
     (h : F.Setup (L.I.from' b) P Bs T pad Cf cf N) (ho : ∃ B, L.Ok F B) (i k : Fin N) :
     Tw F L b Z (Icc L.I.b L.T') i k ≤ Tw F L b Z (Icc F.α F.θ) i k := by
