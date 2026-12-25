@@ -1244,3 +1244,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:58 UTC — N7 i-column assembly
 
 `mid_N7_i` in MidN7I.lean combines the exact second-chord weighted projection with the linear velocity-IBP projection bound P: ≤2(P+C₂²M/N²)². With Y=(j,m), P=κ L²B^d G/N, M=κ(h/r)M₂ this is exactly the i-column. The missing explicit input is the L² bound P for the velocity-IBP transferred derivative of A plus density score (the N2 derivative row is not yet on Team B branch); no replacement stronger hypothesis in the frozen statement. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 16:59 UTC — N7 j-column
+
+`mid_N7_j` in MidN7J.lean proves at fixed i,k the precise ≤(‖t‖ D S κ)² conditional squared norm, with S the bounded velocity score, κ the outer force row, and D the first row of the p chord. The explicitly required hIBP identity is the physical tilde-g projection integrating the j velocity derivative onto the score; the g term has zero projection. Integrating i,k using N2 C₂ gives κ C₂ D/N. Strict build, standard axioms.
