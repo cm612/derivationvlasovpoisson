@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section4.Proofs.ContactBlockFinal
+public import ChaosF.Section4.Proofs.ContactClassAssembly
 public import ChaosF.Section3.WorkBounds
 public import ChaosF.Section4.Proofs.ContactUniformAssembly
 public import ChaosF.Section4.Proofs.RegularComponents
@@ -114,8 +116,8 @@ theorem class_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te, let D := R.block E Z te l
         ∀ (n : ℕ) (u : Fin n → ℝ) (y : Fin n → Pos) (i : Fin n → Fin N) (B V₀ V₁ M : ℝ), (n : ℝ) ≤ (N : ℝ) ^ 10 → 1 ≤ M →
           (∀ j, u j ∈ Icc 0 D.tf ∧ i j ∈ R.U E Z te l ∧ ‖(D.γ (u j) (i j)).1 - y j‖ ≤ 3 * rc' N ∧ SpeedClass N B V₀ V₁ (D.γ (u j) (i j)).2) → ContactTubes u y (hc' N / B) (20 * rc' N) M V₀ V₁ →
-            (n : ℝ) ≤ C * logScale N ^ m * (M * (likelihoodScale N * (1 + scBigH N / hc' N))) := by
-  sorry
+            (n : ℝ) ≤ C * logScale N ^ m * (M * (likelihoodScale N * (1 + scBigH N / hc' N))) :=
+  ChaosF.Proofs.class_contacts_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif
 
 /-- **The contacts of regular labels with `𝓤`, summed over the inner steps of a block**: one contact for each regular label and step; the deletions of `tube_count` at the start of each step, the fast labels (`speed_tail`) and the exceptional components
 cost `Λ p` per step, `h_c' ≤ h`; the others are divided into `O(L)` speed classes of the member of `𝓤`; only `O(1)` steps meet an interval of length `h_c'`, so `ContactTubes` holds with `M = Λ`; `class_contacts`. -/
@@ -123,8 +125,8 @@ theorem block_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
         ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l),
-          ((Finset.univ.filter fun i => i ∉ (R.inner E Z te j).J ∧ ∃ i' ∈ (R.inner E Z te j).J, ((R.inner E Z te j).graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
-  sorry
+          ((Finset.univ.filter fun i => i ∉ (R.inner E Z te j).J ∧ ∃ i' ∈ (R.inner E Z te j).J, ((R.inner E Z te j).graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) :=
+  ChaosF.Proofs.block_contacts_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif
 
 /-! ## Tests for the pairs, at the start of a step -/
 

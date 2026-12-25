@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.Sparse
+public import ChaosF.Section3.Proofs.MkRepsD
 public import ChaosF.Section3.Proofs.VelC6
 public import ChaosF.Section3.WorkBounds
 public import ChaosF.Section3.Proofs.EncCount
@@ -23,8 +25,8 @@ theorem sparse_and_marked (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : �
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → D.Ready T pad Cf cf m₀ m₁ K CR f →
       ∀ H : Entries N, H.IsHistory D → ∀ n t, H.Prefix D n t →
         Sparse.sparseSum D.ζ D.par (H.before D n) (H.entry D) D.γ t (logScale N ^ mf * D.par.Rflat N) ≤ (N : ℝ) ^ (-c) * D.k ∧
-        ((Finset.univ.filter fun j => H.Marked D n t j ∧ j ∉ D.O).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k := by
-  sorry
+        ((Finset.univ.filter fun j => H.Marked D n t j ∧ j ∉ D.O).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k :=
+  ChaosF.Proofs.mk_sparse_and_marked Work.signed_score_bumps Sparse.sparse_part Work.fixed_bounds ζ hζ T pad Cf cf m₀ m₁ mf K CR hK hCR
 
 /-- **The mixed impulse, `II:eq:Y`** (L2098-2491), with `Λ = C L^m`: medium and secondary sources up to their entry (`α = a_*`); primary sources up to individual stops before which the
 position error is at most `N^{-c₁} B_g`, for all speeds at `g = c_*`, and for speeds at most `U_{c,2}(g)` at each level `g ≥ c_*` (`α = 2 c_*`). -/
