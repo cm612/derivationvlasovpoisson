@@ -4421,3 +4421,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantPropagatorSmall.lean` — short-time propagator norm. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantPureCertificate.lean` — pure information certificate. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantActualPureCertificate.lean` — actual pure information certificate. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
