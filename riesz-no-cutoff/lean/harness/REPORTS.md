@@ -2172,3 +2172,7 @@ mid_N8_conditional_force_actual specializes the complement estimate to the genui
 ### Dot P — 2026-12-25 23:10 UTC — N8: actual mutual outer force legitimacy and translation invariance
 
 mid_mutual_outer_facts proves measurable, symmetric norm and velocity-translation invariance of the actual sharp outer force, pointwise B^(-2+d) and domination by full Riesz norm. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:12 UTC — physical N8 mutual outer-force term
+
+`mid_N8_mutual_actual` integrates all three proper projections with the physical |AK^B| row, including the unchanged force under N3 common translation; full term is 240 N^-1 (M₂ C₂ B^(-2+d)/N)^2. All N2 and force inputs discharged, only precise M3 rows remain explicit. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound]. N7 dependency replay: 343 modules, zero failures.
