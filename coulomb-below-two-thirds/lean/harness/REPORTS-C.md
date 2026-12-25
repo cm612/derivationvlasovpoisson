@@ -1197,3 +1197,7 @@ Part B, VarSup/UniformRates. Coordinator varSup_uniform_rates hα hf hd g hzero 
 ### 2026-12-25 17:49 UTC — Quantify the square moment bound for the majorant series
 
 Part B, VarSup/CommonSeries. C3 varSupMajorant_bound under row smallness and a finite square moment. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the square bound before the probability measure
+
+Part B, VarSup/CommonSquare. Coordinator varSup_common_square hα hT hR with shared two-edge and row bounds. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
