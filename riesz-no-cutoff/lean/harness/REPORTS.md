@@ -1385,3 +1385,7 @@ split the active block out of the infinite series and identify its exact normali
 ### W2 — 2026-12-25 17:07 UTC — cor:dense PositiveDistance
 
 Positive-part HS norm is the distance to the negative semidefinite cone, yielding the dimension-free lower perturbation bound. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense SignedSymmetry
+
+Signed conjugation gives exactly equal positive and negative HS masses. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
