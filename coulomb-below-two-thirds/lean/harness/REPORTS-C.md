@@ -878,3 +878,7 @@ The translated tail is unconditional via `w2_hat_on_to_assembly (out_o_hat_tail 
 ### 2026-12-25 16:42 UTC — Bound the time-dependent cycle by a product of three singular weights
 
 Part B, VarSup/CycleBound. `varSupCycle_bound h hs ht hu hv` uses the explicit VarSupRows assumptions on a symmetric kernel. Three rotations allow the smallest of the three inverse time powers to be used. The cube identity also holds on the diagonal in the extended nonnegative reals. Default heartbeats, strict slot and axioms passed with propext, Classical.choice and Quot.sound. No open node used. C2/C4 velocity estimates, C6 expansion, coordinator checks integration.
+
+### 2026-12-25 16:42 UTC — Expand the averaged cycle into four time integrals
+
+Part B, VarSup/CycleExpansion. `varSupCycle_expand μ ν K hK` and `varSupKernel_integral_meas ν K hK` for jointly measurable nonnegative kernels with s-finite measures. No open assumptions beyond these parameters. Default heartbeats. Strict slot build and axioms passed with propext, Classical.choice and Quot.sound. C6 completed expansion, coordinator checks its application, C2/C4 velocity estimates.
