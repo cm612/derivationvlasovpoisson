@@ -1021,3 +1021,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_initial_score` computes the Fisher score in each direction from the within-box derivative of the log normalizer. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the bound on each optional-mixture entry
+
+`infoGram_mixture_entry` bounds the Gram entry cost by twice the mixture fraction times a bound on the score product. Pinned Lean build and transitive standard-axiom audit passed.
+
