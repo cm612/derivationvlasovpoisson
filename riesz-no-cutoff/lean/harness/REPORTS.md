@@ -3565,3 +3565,8 @@ Closing term: `exact RieszChaos.ProofsB.variant_tv_proof χ hχ α ρ hα_range 
 ### 2026-12-25 21:46 UTC — W2 Part B: fixed-distribution uniform Coulomb blocks
 Returning to the explicit inputs of `theorem_fixed_distribution`. For the same canonical grid, eventually in the mesh the spectrum and full-particle pure Fisher separation hold uniformly for all t in [T/2,T]. Choose the physical-grid and error thresholds at T/2. Exact source 9f138bbf passed pinned Lake (19688 jobs) and its separate standard-only axiom audit. Frozen statements untouched.
 
+
+
+### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricMesh
+Exact source 2a3e2e32 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
