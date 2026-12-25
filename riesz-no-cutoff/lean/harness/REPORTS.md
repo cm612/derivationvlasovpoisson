@@ -2492,3 +2492,9 @@ Bounds the true pure finite-dimensional Fisher gap against the negative first-or
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortEncounterPullback
 Transfers crossing-set volume to an initial-law probability lower bound under the actual measure-preserving flow. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortTwoBallCrossings
+The physical short interval suffices for the two-velocity-ball crossing probability. Pinned Lake build and standard-only axiom check passed.
+
