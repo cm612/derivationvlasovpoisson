@@ -1588,3 +1588,11 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:23 UTC — actual centered fderiv joint measurability
 
 `mid_actual_centered_time_derivative_measurable` proves actual centered fderiv jointly measurable in clamped time and both marks by the verified physical derivative-under-centering identity. Thus no separate joint regularity hypothesis is needed to integrate the velocity derivative in time. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:24 UTC — true centered derivative fixed-cutoff domination
+
+`mid_centered_derivative_uniform` obtains the actual global cutoff-dependent derivative bound for centeredKernel via the exact mean derivative formula. Used for dominated differentiation/time Fubini only, never the sharp row scales. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:25 UTC — actual time differentiation of A/LU
+
+`mid_actual_impulse_velocity_derivative` proves the first starting-velocity derivative of the actual weighted centered time impulse equals the time integral of the actual centered kernel fderiv, for every measurable clock bounded by one on [0,L]. The derivative, integrability, joint measurability and fixed-cutoff domination are all discharged. Thus this applies exactly to A and LU, not just an abstract derivative identity. Strict build, standard axioms.
