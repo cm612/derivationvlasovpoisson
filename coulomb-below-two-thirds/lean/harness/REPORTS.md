@@ -2669,3 +2669,10 @@ W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their com
 
 `w2_hat_matrix_prior` constructs the exact P input with the same frozen list; `w2_hat_matrix_field` uses P's theorem. Remaining dependencies are near, partner and repeated, not a separate matrix estimate. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the translated matrix clause into hat_tests
+
+`w2_hat_tests_with_matrix` obtains the exact frozen conclusion from W1's four propagation clauses, Team C's four remaining MarkSums fields and the translated OutTests. Both the StrongEdges and distinct PropSums.mat premises have been eliminated. No SignedNodes edit. Pinned Lean build and transitive standard-axiom audit passed.
+
