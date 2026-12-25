@@ -1139,3 +1139,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterUnion
 
 `infoGram_encounter_union` turns the frequency-uniform single-clock volume bound into a t r² union bound using only geometric separation. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterPullback
+
+`infoGram_encounter_pullback` transfers measurable crossing-region mass through the Vlasov frame under common compact density bounds. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
