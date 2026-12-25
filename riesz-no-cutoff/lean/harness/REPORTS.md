@@ -3460,3 +3460,8 @@ Exact source blob c504b2b7 passed a fresh direct pinned 8570-job build of the tw
 ### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/PicardFiberUniqueness
 Exact source blob be198c77 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
 
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ShortJointFamily
+Exact source blob 04ee7b1f passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
