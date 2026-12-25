@@ -1056,3 +1056,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:45 UTC — N4 exact projected moment bound
 
 `mid_projection_moment` in MidProjectionMoment.lean proves squared L² estimate for N^-2 distinct-triple sum of V centered in j: ≤24 [N^-1 ||W||² + ||K−J||² + ||I−J||² + N||J||²] with W,I,K,J canonical projections. Exact law μ^⊗N. Reuses checked BeTriple and BeMomentsPair, and exact single-mark variance; all label multiplicities and integrability checked without power loss. Strict build + standard axiom audit. Next compare W,P,Q norms to V,I,K,J by projection contraction, then the N4-specific translated row estimates.
+
+### Dot P — 2026-12-25 15:44 UTC — N4 raw projected moment inequality
+
+`mid_projection_raw_moment` in MidProjectionNorm.lean is the exact squared N4 combinatorial estimate for any bounded j-centered V: E|N^-2 Σ'V|² ≤240 [N^-1||V||² + ||E_i V||² + ||E_k V||² + N||E_{i,k} V||²]. All norms in the unshifted independent law, no N loss, no assumptions on individual projections besides bounded measurable V. Strict Lean module and standard transitive axiom audit pass. The remaining N4 task is the analytic four row estimates.
