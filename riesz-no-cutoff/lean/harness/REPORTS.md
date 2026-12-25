@@ -2140,3 +2140,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 23:02 UTC — N7 N7 j-column using actual integrated impulse second row
 
 `MidRawTableRowConditional`: N7 j-column using actual integrated impulse second row; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:03 UTC — N7 full N7 moment with sharp j-product-row input
+
+`MidN7TotalRowConditionalRates`: full N7 moment with sharp j-product-row input; strict Lean and standard transitive axioms.
