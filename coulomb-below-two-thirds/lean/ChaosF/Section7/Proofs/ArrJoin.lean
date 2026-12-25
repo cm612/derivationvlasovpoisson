@@ -30,7 +30,7 @@ private theorem arr_join_sample_inter {N : ℕ} {μ : Measure (Config N)} {a : �
 theorem arr_join {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf a : ℝ} {Q R V : arr_Query}
     (hQ : OnArray P Bs T pad Cf cf (a+1) Q) (hR : OnArray P Bs T pad Cf cf (a+1) R)
     (h : ∀ {N : ℕ}, 2 ≤ N → ∀ (F : Pred) (L : Restart N) (back : Bool) (Z : Config N)
-      (Λ A B C c d : ℝ) (S₀ S : Finset (Fin N)), S ⊆ S₀ → 0 < c → 0 < d →
+      (Λ A B C c d : ℝ) (S₀ S : Finset (Fin N)), S ⊆ S₀ → 0 ≤ L.I.h → 0 ≤ L.I.d → 0 ≤ L.h' → 0 ≤ L.ℓ → 0 < c → 0 < d →
       0 < A → 0 < B → A ≤ C → B ≤ C → Q F L back Z Λ A c S₀ S →
       R F L back Z Λ B d S₀ S → V F L back Z Λ C (min c d) S₀ S) :
     OnArray P Bs T pad Cf cf a V := by
@@ -75,8 +75,13 @@ theorem arr_join {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf a : ℝ} {Q R V : ar
     have hS₂' : S ⊆ S₀ \ O₂ := fun i hi =>
       Finset.mem_sdiff.mpr ⟨(Finset.mem_sdiff.mp (hS hi)).1, fun hn =>
         (Finset.mem_sdiff.mp (hS hi)).2 (Finset.mem_union_right _ hn)⟩
+    have hpos : 0 ≤ L.I.h ∧ 0 ≤ L.I.d ∧ 0 ≤ L.h' ∧ 0 ≤ L.ℓ := by
+      rcases hok.level with ⟨h₁,h₂,h₃,h₄⟩ | ⟨h₁,h₂,h₃,h₄⟩ <;>
+        rw [h₁,h₂,h₃,h₄] <;> simp only [hMark,sch1,scd1,scH,scd,scTau,powScale] <;>
+        refine ⟨?_,?_,?_,?_⟩ <;> positivity
+    obtain ⟨hh,hd₀,hh',hl⟩ := hpos
     exact h hN₂ F L back Z (Ct*logScale N^mt) _ _ _ c d S₀ S
-      (fun i hi => (Finset.mem_sdiff.mp (hS hi)).1) hc hd hLA hLB
+      (fun i hi => (Finset.mem_sdiff.mp (hS hi)).1) hh hd₀ hh' hl hc hd hLA hLB
       ((le_add_of_nonneg_right hLB.le).trans hsum)
       ((le_add_of_nonneg_left hLA.le).trans hsum) (hS₁ S hS₁') (hS₂ S hS₂')
 
