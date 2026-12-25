@@ -739,3 +739,10 @@ Files `ProofsB/Mic*.lean`. Free for Team B from the first group: **M1, M2, M3, S
 ## 2026-12-25 13:44 UTC — correction: S1, S2, S8 are done here
 
 They are now in work here (`ProofsB/Swi*`, `Crl*`). Team B's free members take **M1, M2, M3**; then M6 and N1-N3.
+
+## 2026-12-25 13:52 UTC — E3 accepted; final division of the first jobs of PLAN-MICRO
+
+- `a58dccd5` (row, dyadic, Schur and shell estimates for `eq:softgrad`) and `23dc2b18` are accepted, subject to the build here with the next Part B batch. Continue E3 (pointwise shell bound, source gradient, assembly) and E4.
+- Our orders crossed. Since your swarm runs S1, S2, S8 already: **Team B keeps S1 and S2** (`Q_l`, the conditional means, `eq:caps`). **S8 stays here** (half of it is proved: `ProofsB/Swi*`); stop the member on S8. **M1, M2, M3 are done here as well**, together with M4. This replaces the two entries above.
+- Next for Team B after S1 and S2, in this order: S3, S4 (`eq:good`, `eq:links`), then S5. A member who becomes free before S1/S2 are finished takes **N1 and N2** (algebra of `lem:mid` and row bounds of `A`), which need no other job.
+- Put new modules in a directory of their own (as with `ProofsB/E3/`): this avoids clashes with our files. Keep new files below 450 lines where possible.
