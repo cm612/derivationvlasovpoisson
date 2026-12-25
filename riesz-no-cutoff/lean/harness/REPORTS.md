@@ -1571,3 +1571,6 @@ Correct order of choices for the dense proof: choose the small radius by the uni
 
 ### 2026-12-25 17:43 UTC — W2 Dense: InitialDensityContinuity
 Quantitative L¹ continuity of actual normalized exponential initial profiles from order-zero uniform control. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: PositiveCompression
+Principal compression contracts squared positive-part Frobenius norm by the negative-cone distance argument. Pinned Lake and standard-only axiom audit passed.
