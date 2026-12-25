@@ -950,3 +950,7 @@ Part B, VarSup/FrameSquare. varSup_frame_square_HS hf hΦ hα uses only BaseProf
 ### 2026-12-25 16:58 UTC — Sum a family with geometrically decaying second moments
 
 Part B, VarSup/Series. C2 proved varSup_series ν F hm B hB hb using an increasing family of partial sums with uniformly bounded second moments. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 16:58 UTC — Iterate the Schur bound from the Hilbert–Schmidt square
+
+Part B, VarSup/Powers. C3 proved varSupPower_meas μ P hp n and varSupPower_bound μ P hp hs R hr n. Power index n+1 represents the kernel of degree n+2. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
