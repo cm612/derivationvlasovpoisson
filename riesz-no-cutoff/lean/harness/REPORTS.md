@@ -1392,3 +1392,7 @@ MidScalarChord.lean proves the full scalar velocity chord (no displacement small
 ### Dot P — 2026-12-25 18:09 UTC — i-projection after integration by parts
 
 MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection estimate (C P)², multiplying the transferred coefficient's first row by the p second row. The precise remaining input is the physical IBP identity with its differentiated coefficient W; no supremum bound enters the rate. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 18:11 UTC — scalar second chord
+
+`mid_scalar_second_chord` in MidScalarSecondChord.lean proves the exact second-order Taylor integral of the scalar p kernel along the actual shift, without a displacement-smallness assumption. Strict build, standard axioms. Next use centered A to cancel the linear response in the k projection.
