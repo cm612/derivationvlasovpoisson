@@ -3545,3 +3545,8 @@ Exact source blob 7e58d18b passed the fresh direct pinned 19274-job build of the
 ### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockRegularity
 Exact source blob 3fdf1486 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
 
+
+
+### 2026-12-25 21:43 UTC — W2 Part B: VariantSub/FixedBlockPosteriorTransfer
+Exact source 8f81a17c passed the fresh isolated pinned 19366-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. This turns any fixed Coulomb grid block into large-N posterior inputs for the actual subcritical flows. Frozen statements unchanged.
+
