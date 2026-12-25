@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.LngALaunchTests
 public import ChaosF.Section9.Proofs.LngAForest
 public import ChaosF.Section9.Proofs.LngAPairs
 public import ChaosF.Section9.Proofs.LngBOccupation
@@ -83,8 +84,8 @@ theorem launch_tests (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
       ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.mc = mc → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
         ∀ β : ℝ, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
           ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
-            ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.β = β → D.k = k → D.γ 0 = Z → Closed D O ∧ (O ⊆ D.O → Closed D D.O → LaunchTests P D ∧ SourceTests P D) := by
-  sorry
+            ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.β = β → D.k = k → D.γ 0 = Z → Closed D O ∧ (O ⊆ D.O → Closed D D.O → LaunchTests P D ∧ SourceTests P D) :=
+  ChaosF.Proofs.lngA_launch_tests T pad Cf cf a ha m
 
 /-- **The tests for prescribed lists**, one and two visits and velocity restrictions (L10150-10204, L10640-10690). -/
 theorem list_visits (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
