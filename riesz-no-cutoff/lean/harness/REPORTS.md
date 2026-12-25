@@ -1974,3 +1974,6 @@ The time-integrated kernel is represented by a bounded L² operator with its exa
 
 ### 2026-12-25 18:54 UTC — W2 Dense: GridBumpJets
 All actual bump derivatives are supported in the open phase balls. Pointwise disjointness gives a uniform m^(3+r) sum of rth jet norms, with no factor from the number of centres. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: ActivePicardInput
+The actual finite lattice perturbation on every admissible frozen background meets the exact existence input and has exactly the normalized exponential initial density. Pinned Lake build and standard-only axiom check passed.
