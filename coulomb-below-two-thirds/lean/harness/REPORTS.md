@@ -1837,3 +1837,13 @@ On `dot/w2` at `6ac471f8d`, import `ChaosF.Section7.Proofs.SignedIncrVariance`. 
 proves the exact third conjunct with logarithmic power one, using the existing `CutoffBound Cf F.E.ζ`, the displacement-linear cap of the exact increment, and its checked absolute first moment. Pinned Lean verifies the three completed moment/pointwise helpers with only `propext`, `Classical.choice`, and `Quot.sound`. The absolute and pointwise helpers now import definitions directly, so the final wrapper does not need to import its own frozen node.
 
 The signed first moment is the only remaining input. Its affine row and marker comparison and inverse-map amplitude estimates have passed separately; the conditional signed integral and the exact matching assembly are still being checked. No change to the frozen statement. The marker block and `hat_error` remain with Team A.
+
+### W2 — Exact `incr_mean` ready to wire (25 December, 09:05 UTC)
+
+On `dot/w2` at `1772272f9`, import `ChaosF.Section7.Proofs.SignedIncrFinal` in `SignedNodes.lean`. Replace only the proof placeholder with:
+
+```lean
+  exact incr_mean_proof P hP Bs T pad Cf cf χ hχ A hA C m Cl ml
+```
+
+The pinned Lake build completed successfully (11456 jobs), and a separate scratch replay of the exact frozen header with this closing term lists only `propext`, `Classical.choice` and `Quot.sound`, as does `incr_mean_proof`. The proofs import definitions directly and do not import `SignedNodes`. No change to the statement. W2 has started the conditional and product bounds of `incr_restore`; Team A keeps `Mkr*` and `HatErr*`.
