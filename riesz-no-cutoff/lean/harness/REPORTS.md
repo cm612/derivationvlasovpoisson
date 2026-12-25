@@ -2882,3 +2882,9 @@ Actual nonlinear short Vlasov solutions agree with every compatible supplied pro
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/ClosureFromCanonicalGrid
 Closes the frozen category and random conclusions at a chosen common horizon from one exact canonical sparse-grid analytic certificate. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortRetainedCrossExplicit
+Both the positive cross coefficient and the mesh cutoff are explicit and independent of the particular profile. Pinned Lake build and standard-only axiom check passed.
+
