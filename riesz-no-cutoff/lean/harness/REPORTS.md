@@ -1260,3 +1260,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:03 UTC — N7 i,j,k column
 
 `mid_N7_ijk` in MidN7IJK.lean proves (κ C₂² M₁/N²)²=(κ X D/N)², by the first j row of the quadratic p chord and the actual A² product moment, after the linear term cancels in k. The physical hcancel identity and remainder envelope are explicit, not new axioms. Strict build and standard axioms. All seven conditional analytic column interfaces now checked; package the eight projected moments next.
+
+### Dot P — 2026-12-25 17:05 UTC — N7 exact seven-column scale assembly
+
+`mid_N7_of_rows` in MidN7Assembly.lean proves the physical-scale squared estimate 768(C mid2Second)² for N^-2 times the distinct four-mark sum, from the exact eight raw projections of the table `midN7Table` on the original product law. The two repeated contributions are absorbed by a fixed factor 2, including the N^(3/2) last projection; no fixed N power. Strict compile and both standard-axiom audits. This closes N7's abstract assembly; the explicit analytic hypotheses of the seven column lemmas and their product-law instantiation remain.
