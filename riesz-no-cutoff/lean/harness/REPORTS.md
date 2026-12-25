@@ -1706,3 +1706,6 @@ Supremum estimate for log transport from the field’s log-density stability. Pi
 
 ### 2026-12-25 18:12 UTC — W2 Dense: InverseBallistic
 Uniform backward characteristic error relative to free transport, including unbounded velocities. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: FiniteLogDistance
+Conservation of log-density on its own flow and global finiteness of the log-distance. Pinned Lake build and standard-only axiom check passed.
