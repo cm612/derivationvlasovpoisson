@@ -2036,3 +2036,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:23 UTC — N7 scalar quadratic chord
 
 `mid_scalar_second_chord_bound`: scalar true Taylor remainder envelope by squared shift and whole Hessian chord, no comparison with velocity width. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:23 UTC — N7 scalar remainder first row
+
+`mid_scalar_remainder_row`: true scalar remainder first partner row ≤ |t|² M₁, from M3 Hessian first row, no fixed-power loss. Strict Lean and standard axioms.
