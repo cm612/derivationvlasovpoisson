@@ -2850,3 +2850,7 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W2 — 2026-12-25 15:36 UTC — exact translated propagation exterior field
 
 `w2_hat_prop_ext` supplies `PropSums.ext` for the frozen translated law, with its original scale and no additional hypotheses. The conditional colour proof freezes exterior labels and transfers the near contribution; the thin far contribution uses the translated pair control. Pinned `lake build` and transitive audit succeeded (`propext`, `Classical.choice`, `Quot.sound`).
+
+### W2 — 2026-12-25 15:36 UTC — integrate the exterior propagation field
+
+`w2_hat_tests_with_ext` plugs the exact exterior propagation witness into the frozen-type translated assembly, alongside the checked coarse, strong-edge and conditional matrix inputs. The remaining team inputs, including partner, are still explicit. Pinned `lake build` and transitive standard-only axiom audit passed.
