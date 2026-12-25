@@ -1865,3 +1865,13 @@ For `incr_restore`, the nested basepoint, multiplier, and suffix-shift bounds ar
 ```
 
 Pinned Lean replay of the exact frozen header, as well as the supplied proof, lists only `propext`, `Classical.choice`, and `Quot.sound`. The restart budget and matching-list budget are independent. The proof uses the same simultaneous conditional product estimate for both conclusions, with Dirac laws at fixed offsets in the one-edge case. No frozen statement was edited. W2 is now on `signed_sum`, starting with the per-receiver cap for the same retained set used for the signed tail.
+
+### W2 — Exact `signed_sum` ready to wire (25 December, 10:21 UTC)
+
+Import `ChaosF.Section7.Proofs.SignedIncrReceiverFinal` at `6fb34516a6d0df28883b89e6487993157c88a8de`. The exact closing term is:
+
+```lean
+  exact signed_sum_with_receivers P Bs T pad Cf cf χ hP hχ A hA Cl ml
+```
+
+Pinned replay of the unchanged frozen header, including the absolute receiver row bound on the same retained set, lists only `propext`, `Classical.choice`, and `Quot.sound`. The row cap charges at most one visited edge per matching, and the nonvisit support proof needs only the actual order-zero suffix shift. Neither `incr_restore` nor `signed_sum` uses the old repeated-array expression. W2 is waiting for the corrected `hat_tests` statement on main before starting it.
