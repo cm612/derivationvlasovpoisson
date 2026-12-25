@@ -1007,3 +1007,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_fixed_finite_of_grid_averages` selects one smooth datum and uses the time modulus, summable grid failure probabilities, and the mesh inequality. Construction of the law and analytic average remain explicit. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — reduce both frozen short-time conclusions to averaged estimates
+
+`infoGram_short_of_average` proves both exact short-time statements with explicit averaged subsequence and summability inputs; uses dominated convergence and same-datum subsequence selection. Pinned Lean checked; transitive axioms standard only.
+
