@@ -17,15 +17,16 @@ noncomputable def pth_ref_ann (b : Bool) (i j : Fin N) :=
   ∫ u in L.I.a..L.I.b, charge N * ‖radialForce χ (F.E.K N) (dPlus L.I.h N / 4)
     ((L.I.ref F.E Z b u i).1 - (L.I.ref F.E Z b u j).1)‖
 
-theorem pth_ref_force {pad Cf cf : ℝ} (hE : F.E.Good pad Cf cf)
+theorem pth_ref_force_radius (r : ℝ) {pad Cf cf : ℝ} (hE : F.E.Good pad Cf cf)
     (hN : 2 ≤ N) (ht : L.I.InTime F.E.T) (hh : 0 < L.I.h)
     (hZ : F.E.Solution Z) (hχ : RadialCutoff χ) (b : Bool) (i : Fin N)
     (t : ℝ) (ht' : t ∈ Icc L.I.a L.I.b) :
-    ‖(Z t i).2 - (L.I.ref F.E Z b t i).2‖ ≤ extA F L χ b (Z (L.I.from' b)) i +
+    ‖(Z t i).2 - (L.I.ref F.E Z b t i).2‖ ≤ sSup ((fun v =>
+      ‖farImp F.E L.I χ r b (Z (L.I.from' b)) v i‖) '' Icc L.I.a L.I.b) +
       (∑ j ∈ Finset.univ.erase i, L.I.fdiff F.E Z (F.E.K N) b i j) +
-      ∑ j ∈ Finset.univ.erase i, pth_ref_ann F L Z χ b i j := by
+      ∑ j ∈ Finset.univ.erase i, (∫ u in L.I.a..L.I.b, charge N *
+        ‖radialForce χ (F.E.K N) (r / 4) ((L.I.ref F.E Z b u i).1 - (L.I.ref F.E Z b u j).1)‖) := by
   let V := Finset.univ.erase i
-  let r := dPlus L.I.h N
   let x := fun (j : Fin N) u => (L.I.ref F.E Z b u i).1 - (L.I.ref F.E Z b u j).1
   let f := fun (j : Fin N) u => F.E.K N ((Z u i).1 - (Z u j).1) - F.E.K N (x j u)
   let g := fun (j : Fin N) u => radialForce χ (F.E.K N) (r / 4) (x j u)
@@ -54,5 +55,14 @@ theorem pth_ref_force {pad Cf cf : ℝ} (hE : F.E.Good pad Cf cf)
   change ‖(L.I.dev F.E Z b t i).2‖ ≤ _
   rw [hv]
   exact pth_ref_prefix L.I ht hh b t ht' V f g Y hf hg hY
+
+theorem pth_ref_force {pad Cf cf : ℝ} (hE : F.E.Good pad Cf cf)
+    (hN : 2 ≤ N) (ht : L.I.InTime F.E.T) (hh : 0 < L.I.h)
+    (hZ : F.E.Solution Z) (hχ : RadialCutoff χ) (b : Bool) (i : Fin N)
+    (t : ℝ) (ht' : t ∈ Icc L.I.a L.I.b) :
+    ‖(Z t i).2 - (L.I.ref F.E Z b t i).2‖ ≤ extA F L χ b (Z (L.I.from' b)) i +
+      (∑ j ∈ Finset.univ.erase i, L.I.fdiff F.E Z (F.E.K N) b i j) +
+      ∑ j ∈ Finset.univ.erase i, pth_ref_ann F L Z χ b i j :=
+  pth_ref_force_radius F L Z χ (dPlus L.I.h N) hE hN ht hh hZ hχ b i t ht'
 
 end ChaosF.Proofs
