@@ -1790,3 +1790,7 @@ Grid selection allows each realization its own time-modulus constant, avoiding a
 ### W1 — 2026-12-25 — finite variant effective ensemble reduction
 
 `W1VariantEffectiveEnsemble` states the exact missing analytic common-law effective posterior gain with constants c,c₀ independent of L. `w1_variant_finite_of_effective_ensemble` proves the exact frozen conclusion from it. The entire remainder (regularity, measurability, posterior gain) is explicit, no extra time modulus input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — derivative interpolation for parameter limits
+
+Dimension-free first derivative interpolation from uniform value and Lipschitz derivative, to pass bounded fourth jets to third derivatives of the nonlinear Picard limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
