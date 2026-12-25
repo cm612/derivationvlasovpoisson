@@ -70,6 +70,8 @@ public import RieszChaos.ProofsB.S10.R1.R1Bochner
 public import RieszChaos.ProofsB.S10.R1.R1Moment
 public import RieszChaos.ProofsB.S10.R1.R1S9Adapter
 public import RieszChaos.ProofsB.S11.Weighted.WeightedCoulomb
+public import RieszChaos.ProofsB.S11Main
+public import RieszChaos.ProofsB.S11.Adapters.Field
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.StrongProfile.SFConvMain
