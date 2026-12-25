@@ -2128,3 +2128,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 23:00 UTC — N7 full physical first-mark outer-force contribution
 
 `MidN7FirstActual`: full physical first-mark outer-force contribution; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:01 UTC — N7 exact second derivative identity through Riesz map
+
+`MidRieszSecondDerivative`: exact second derivative identity through Riesz map; strict Lean and standard transitive axioms.
