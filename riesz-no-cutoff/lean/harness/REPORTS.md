@@ -4109,3 +4109,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_physical_comp: uniform inverse-distance majorant for two actual K_N factors` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open; these are analytic ingredients of the variant HS remainder and retained-scale crossing lower bound.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_power_difference and w1_variant_normal_kernel_difference: normalized Riesz/Coulomb difference dominated by (2−α)|z|^(-3/2)` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open; these are analytic ingredients of the variant HS remainder and retained-scale crossing lower bound.
