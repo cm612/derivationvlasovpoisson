@@ -11,7 +11,7 @@ open scoped ENNReal
 /-- Second moment of the positive time-occupation envelope itself.
 Unlike the vector integral, this majorant supports arbitrary subintervals
 and time weights bounded by one, without using cancellation. -/
-theorem signed_dyadic_envelope_square
+theorem signed_dyadic_envelope_square_explicit
     {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
@@ -19,14 +19,13 @@ theorem signed_dyadic_envelope_square
       CoulombCutoff.initialMeasure (f t)
         {w' | ‖w.1 - w'.1‖ ≤ y ∧ ‖(φ s t w).1 - (φ s t w').1‖ ≤ r} ≤
         ENNReal.ofReal (B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (s - t) ^ 3))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {d q : ℝ}, 0 < d → d ≤ 1 → 0 ≤ q →
+    ∀ {d q : ℝ}, 0 < d → d ≤ 1 → 0 ≤ q →
       ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad → e ∈ paddedWindow T pad →
       c < e → e - c ≤ u₀ → e - c ≤ 1 → d ≤ e - c → ∀ z : Phase,
         ∃ K : ℕ, 4/d ≤ (2:ℝ)^K ∧
           (∫ z', (q*((e-c) + ∫ u in Ioc c e, iq_Ac K φ a c e z z' u))^2
             ∂(RepulsiveChaos.markLaw f a)) ≤
-              C*q^2*(e-c)*(1+|Real.log d|)^3 := by
-  refine ⟨2 * (1 + 18432 * B), by positivity, ?_⟩
+              (2 * (1 + 18432 * B))*q^2*(e-c)*(1+|Real.log d|)^3 := by
   intro d q hd hd1 hq a c e ha hc he hce hl hl1 hdl z
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   refine ⟨K,hK1,?_⟩
@@ -83,5 +82,23 @@ theorem signed_dyadic_envelope_square
         ∫ z', (∫ u in Ioc c e, iq_Ac K φ a c e z z' u) ^ 2 ∂(RepulsiveChaos.markLaw f a) := hsplit
     _ ≤ 2 * (1 + 18432 * B) * q ^ 2 * (e - c) * (1 + |Real.log d|) ^ 3 := key
 
+
+/-- Existential form of the dyadic envelope moment. -/
+theorem signed_dyadic_envelope_square
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
+    (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
+      0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
+      CoulombCutoff.initialMeasure (f t)
+        {w' | ‖w.1 - w'.1‖ ≤ y ∧ ‖(φ s t w).1 - (φ s t w').1‖ ≤ r} ≤
+        ENNReal.ofReal (B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (s - t) ^ 3))) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {d q : ℝ}, 0 < d → d ≤ 1 → 0 ≤ q →
+      ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad → e ∈ paddedWindow T pad →
+      c < e → e - c ≤ u₀ → e - c ≤ 1 → d ≤ e - c → ∀ z : Phase,
+        ∃ K : ℕ, 4/d ≤ (2:ℝ)^K ∧
+          (∫ z', (q*((e-c) + ∫ u in Ioc c e, iq_Ac K φ a c e z z' u))^2
+            ∂(RepulsiveChaos.markLaw f a)) ≤
+              C*q^2*(e-c)*(1+|Real.log d|)^3 := by
+  exact ⟨2*(1+18432*B),by positivity,signed_dyadic_envelope_square_explicit hf hφ hB H2⟩
 
 end ChaosF.S7
