@@ -1332,3 +1332,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:43 UTC — N9 arbitrary-decay actual P exceptional set
 
 `mid_uniform_P_tail` in MidUniformPTail.lean proves for any a>0 the actual half-threshold event |P_r|>N^(-δ/8)/2 has probability ≤C_a N^-a uniformly in compact shell z and time. Chooses integer l≥4a/δ, uses proved high moment and indc_markov. Strict build and standard axioms. Thus the P-event is no longer a conditional input for N9. Relevant IndCShell root rebuilt, 130 modules, zero failures.
+
+### Dot P — 2026-12-25 17:45 UTC — N9 actual uniform shell-source norm
+
+`mid_uniform_B_norm` in MidUniformB.lean gives the actual eLpNorm(B_N(b_{s,r}),2)≤C r^(-1/2+d(z)) uniformly in z,N,s. Uses proved indc_var_thm with d=2−α (no strict upper d<1/2 required for that shell estimate), so no N^η loss. Strict compile, standard axioms.
