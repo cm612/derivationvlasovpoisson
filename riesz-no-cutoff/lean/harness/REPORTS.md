@@ -1119,3 +1119,20 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Renamed only the physical copies `m6CanonP_contDiff_phase_bridge` and `gradL2_le_of_gradNorm_bound_const_bridge` to avoid same-name independent duplicates. Root-imported `E3GradClosing` and `PhysicalGradMeas`.
 - Checks: independent clean rebuild of all 40 original sources, strict production build, and full `lake build RieszChaos`: 20151 jobs. All 191 exported declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The closing static closure has 231 modules and excludes `Soft/ExactCoulomb`.
 - Accepted `smy39bepq/m1,m2`; run ended solved. E3 is complete. E4 hInc/hRes/suprema and the exact-Coulomb identity remain open; continuation `smy3ac72m`.
+
+
+## 2026-12-25 — S5 derivative/determinant support integrated; part (ii) still conditional
+
+- Branch/code: `team-b/main` `46f8554893d5106ba9dcbf6430d11dbc3792bcac`.
+- Proved the scaled free-transport/update decomposition, one-variable `prediction_eq_links_step_fst`, one-step `scaledPathDerivInput_sumUpdate`, independent constant-path inputs, tested-cost absorption, zero-trace/divergence determinant identities, and the explicit determinant perturbation/`N⁻¹⁰⁰⁰` assembly from a determinant-one limit and entrywise convergence.
+- Integrated four modules under `ProofsB/S5/`; the new one-particle `freeFlow` was renamed `predictionFreeFlow` only to avoid the existing configuration-level definition. No statement was weakened.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20167 jobs. All 53 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- This is not complete S5 part (ii): higher-order force inputs, uniform scaled-phase persistence, independent-flow derivative base and limiting variational convergence remain open. Accepted `smy39tf1n/m2`; continuation `smy3c5f10` has three members on those inputs.
+
+## 2026-12-25 — Corrected conditional S10 recurrence and row assembly
+
+- Branch/code: `team-b/main` `46f8554893d5106ba9dcbf6430d11dbc3792bcac`.
+- Proved exact background/tested recurrence unrolling, the `N⁻¹⁰⁰` geometric tail, deterministic r≥2 operator estimate, conditional `eq_trpred_good`, and `eq_row_of_rowInputs` with the bare force of j removed. The actual matrix now has zero diagonal, with `predictionBStar_predictionJMatrix_eq_erase`; S9 expectation inputs use the off-diagonal phase kernel.
+- Integrated four modules under `ProofsB/S10/`. An earlier submission without the diagonal exception was rejected before integration; the corrected statement was independently checked against TeX 1576 and S9.
+- Checks: clean strict rebuild of all four corrected modules, production strict build, full `lake build RieszChaos`: 20167 jobs. All 60 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Not unconditional `eq:trpred`/`eq:row`: S5 variation, S9 eq:J, Wbp/r=0/r=1/r≥2/tail expectation fields remain explicit. Accepted `smy39gqqx/m1`; continuation `smy3c5f4t` has four members on those row components.
