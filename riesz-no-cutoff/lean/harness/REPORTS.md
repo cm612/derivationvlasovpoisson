@@ -1739,3 +1739,6 @@ The category argument needs continuity only at times in the enumerated observati
 
 ### 2026-12-25 18:12 UTC — W2 Dense: SeriesNeighbourhood
 All tails of the sparse parameter series stay in any specified perturbation neighbourhood after a uniform starting index. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: ProjectionLoss
+The partial-observation projection costs at most O((1−p)m³), exponentially small on the chosen windows. Pinned Lake build and standard-only axiom check passed.
