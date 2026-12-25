@@ -1068,3 +1068,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:50 UTC — N4 weighted projection lemma
 
 `mid_weighted_projection_l2` in MidWeightedProjection.lean: under arbitrary product probability law μ⊗ν, bounded measurable weight a≥0 of mass ≤L and uniformly bounded-in-x j-row second norm ≤R give ||∫a(x)D(x,j)dμ||²≤L²R². Proof is weighted Cauchy-Schwarz via quadratic positivity and Fubini. This is exactly the single projection estimate with a=|AU|/N and row R=M₂, in either integrated mark; no fixed powers lost. Strict module and standard axioms.
+
+### Dot P — 2026-12-25 15:49 UTC — N4 dominated signed projection
+
+`mid_dominated_projection_l2` in MidDominatedProjection.lean applies the weighted row result to an arbitrary signed increment bounded by a(x)D(x,j), where a,D≥0. Thus actual signed translated differences need only the majorant, not exact factorization. Strict Lean build and standard transitive axioms.
