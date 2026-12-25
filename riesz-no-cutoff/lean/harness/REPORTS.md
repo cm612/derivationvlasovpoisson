@@ -3220,3 +3220,8 @@ A measurable force with weighted convolution bounds gives joint phase-position j
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedKernelJets
 The general weighted convolution preserves joint time-continuity of all parameter-position jets. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedVariantKernel
+The whole allowed subcritical exponent and cutoff family satisfies one weighted convolution bound. Pinned Lake build and standard-only axiom check passed.
+
