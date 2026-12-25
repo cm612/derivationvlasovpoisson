@@ -965,3 +965,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_mixture_HS_bound` proves squared cost O((m^24/N)^2) from m^6 coordinates and the entry bound of order m^18/N. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — derive the fixed-data event bound from affinity
+
+`infoGram_fixed_event` gives the likelihood-event comparison on the actual fixed-data laws, with density formulas and a collision-free representative. Pinned Lean checked; transitive axioms standard only.
+
