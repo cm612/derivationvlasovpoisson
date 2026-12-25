@@ -1136,3 +1136,21 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated four modules under `ProofsB/S10/`. An earlier submission without the diagonal exception was rejected before integration; the corrected statement was independently checked against TeX 1576 and S9.
 - Checks: clean strict rebuild of all four corrected modules, production strict build, full `lake build RieszChaos`: 20167 jobs. All 60 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Not unconditional `eq:trpred`/`eq:row`: S5 variation, S9 eq:J, Wbp/r=0/r=1/r≥2/tail expectation fields remain explicit. Accepted `smy39gqqx/m1`; continuation `smy3c5f4t` has four members on those row components.
+
+
+## 2026-12-25 — E4 physical force/triple/repeated-pair and cancellation components
+
+- Branch/code: `team-b/main` `de290e32f5d83dd24f62f9571f456fa7a6f89161`.
+- Proved physical `regularisedForceKernel` row/column squared `R⁻¹` bounds, `physIncrement_triple_centred_sq_le_of_soft`, projection and repeated-pair residual estimates, `soft_be_ibp`, the exact overall-mean/pairing cancellation, and `physIncrement_kernelPairing_sq_le`.
+- Integrated eleven declaration-sized modules under `ProofsB/E4Inc/`; merged `All*` artifacts were replaced by imports of the already integrated physical chain. No hInc statement or auxiliary predicate was changed.
+- Checks: independent clean strict rebuild of the 15-module submitted/reused chain, production strict build, full `lake build RieszChaos`: 20207 jobs. All 16 new declarations audit without `sorryAx`; the 83 declarations across the submitted/reused review chain are also clean, with standard theorem axioms.
+- This is not `ExactCoulombTruncatedIncrementBound`: free-transport/quadratic/field assembly and final beG/E3 instantiation remain open. Accepted `smy3ac72m/m1`; continuation `smy3ccb77`.
+
+## 2026-12-25 — Non-Gaussian exponential-datum route to strong profiles
+
+- Branch/code: `team-b/main` `de290e32f5d83dd24f62f9571f456fa7a6f89161`.
+- Proved for `spExpDatum = Z⁻¹ exp(-⟨z⟩)`: positivity, unit mass, all-order derivative decay, static Schwartz/log-derivative bounds and bounded Lipschitz velocity score; given-field transport and decay; first-order score control; conditional jet Schwartz and classical Riesz–Vlasov solution; and the proved dilation reduction to `StrongProfile`.
+- Part F was checked directly: its thermal datum has an unbounded Gaussian velocity logarithm and its local/global existence is for Coulomb `α=2`, so it does not directly close this Riesz `1<α<2` node or the score requirements.
+- Integrated nine modules under `ProofsB/StrongProfile/Exp/`, using the production Jet port. Ten weight declarations already present in `Short/SPJetSchwartz*` were reused rather than duplicated. The `spExp_exists_local_strongSolution` sorry was not copied.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20207 jobs. All 75 new declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Strong/flat profile existence remains open: self-consistent all-order field bootstrap and higher log bounds are the exact gap; `α=2` is separate. Accepted `smy3ageoj/m1`; continuation `smy3ccba7`.
