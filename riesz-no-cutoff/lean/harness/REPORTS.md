@@ -1435,3 +1435,6 @@ MVT on parallel segments gives a uniform transverse score gap from bounded log-p
 
 ### 2026-12-25 17:43 UTC — W2 Dense: TransverseVelocity
 Embed the scalar transverse construction into Euclidean phase velocities with explicit bounded separation. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: UniformScorePair
+Uniform initial normalized score pair on the entire bounded CbSmoothProfile family; sign and compressed encounter estimates at positive times are not assumed proved. Pinned Lake build passed; all public declarations audited with only standard axioms.
