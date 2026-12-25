@@ -1636,3 +1636,7 @@ Strict Lean, standard axioms: `mid_weighted_impulse_domination` integrates both 
 ### Dot P — 2026-12-25 19:39 UTC — N2 actual centered impulse derivative domination
 
 Strict Lean, standard axioms: `mid_centered_impulse_domination` integrates the genuine first-mark derivative (either row) against the physical shell sums, adding only the exact centering cost C(J+1)L²B^d.
+
+### Dot P — 2026-12-25 19:41 UTC — N2 actual force-weighted impulse derivative rows
+
+Strict Lean; standard axioms only for `mid_actual_weighted_impulse_rows`. Both true centered A/LU first derivative orientations now have weighted integrability and C(J+1)(c^(-ε) B^(2−α)+ν⁻¹B^(4−2α)+L²B^d), arbitrary ζ and ε>0; this is the paper row B^d+ν⁻¹B^(2d) once ε and dyadic logarithms are budgeted.
