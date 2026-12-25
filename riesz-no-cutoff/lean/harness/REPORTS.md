@@ -1668,3 +1668,7 @@ Strict Lean and standard axioms: `mid_velocity_transfer_row` obtains the exact C
 ### Dot P — 2026-12-25 19:50 UTC — N4 actual transferred A/LU rows
 
 Strict Lean, standard axioms: `mid_actual_transfer_rows` establishes C(J+1)L²B^d for both true A and LU transferred coefficients. Division by L now supplies the exact C(J+1)LB^d i-projection input, without invoking unproved derivative rows.
+
+### Dot P — 2026-12-25 19:52 UTC — N4/N7 fixed-cutoff IBP legitimacy
+
+Strict Lean, standard axioms: `mid_bounded_vector_ibp` discharges all three coordinate integrability conditions from measurable fixed-cutoff bounds on p,U and velocity derivatives under the probability profile law. These bounds do not enter the quantitative projection rate.
