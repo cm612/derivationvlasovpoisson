@@ -2732,3 +2732,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_partner_reduce` has the exact weighted partner conclusion at budget 14(1+Cstar)^4 τ² from the pair/triple tests, with graph on Zh and weights on Z. The near tests use ordinary visits at κ+1; the far weighted conditional class test is next. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — reuse the ordinary partner estimate up to the coarse radius
+
+`w2_hat_partner_bound_small` transfers both weighted tests via the κ+1 Fine inclusion with the physical price held fixed. Pinned Lean build and standard-only transitive axiom audit passed.
+
