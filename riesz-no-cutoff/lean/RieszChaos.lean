@@ -37,6 +37,8 @@ public import RieszChaos.ProofsB.N1.N1FTC
 public import RieszChaos.ProofsB.N1.N1Sum
 public import RieszChaos.ProofsB.N2.N2Main
 public import RieszChaos.ProofsB.S1.Results
+public import RieszChaos.ProofsB.S4.S4Statements
+public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.StrongProfile.SFConvMain
