@@ -1568,3 +1568,20 @@ only propext, Classical.choice, Quot.sound. No frozen statement or other
 writer's file changed. Next: translate to the physical normalization,
 prove the cubic trapezoid defect replacement and sum the two endpoint
 tests (each on its own exceptional list); `central_shell` remains open.
+
+### P — 2026-12-25 04:00 UTC: scaled row estimate and cubic defect
+
+Checked `CentralRowScale`, `CentralRowActual`, `CentralTrapLocal`,
+`CentralTrapCubic`, `CentralTrapScale`, `CentralTrapWeight`,
+`CentralTrapSecant`, and `CentralTrapSum`. The clipped row replacements
+now use the manuscript's exact `rowD,rowZ,rowB,rowU,coefC` maps, over
+all sources before removing irrelevant edges. The raw trapezoid defect
+uses Hessian symmetry and a third derivative remainder on the segment;
+the clipped defect has its cubic bound and a globally capped secant
+with quadratic smallness, even when one endpoint lies outside the
+support. The normalized sum lemma establishes the largest-edge argument
+with a polynomial factor 2K(L+1)^3, with no assumption on absolute edge
+sizes. All 26 declarations compiled and passed transitive axiom audit
+(standard three only). Remaining: join the two edge arrays via a disjoint
+sum, transfer the cubic defect to the actual row errors and finish
+the weighted endpoint summation with separate exceptional lists.
