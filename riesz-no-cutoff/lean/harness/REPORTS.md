@@ -2010,3 +2010,7 @@ Zeroth rank bound constant now precedes ell, datum and all ranks. Lean checked w
 ### W1 — 2026-12-25 20:12 UTC
 
 Bounded primitive and first/top variational majorant algebra, uniform in rank. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Actual signed-clock first and top path estimates assembled from phase/full fields on symmetric time window. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
