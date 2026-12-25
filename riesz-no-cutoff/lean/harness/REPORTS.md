@@ -1526,3 +1526,6 @@ Actual Vlasov two-characteristic position comparison, with explicit common horiz
 
 ### 2026-12-25 17:29 UTC — W2: Dense/FrameConvolution
 Closes the spatial two-time convolution in the actual kinetic frame, with no new analytic hypotheses beyond the Lipschitz field. The bound is 648π/(d+|t−s|‖v−w‖), uniform on the explicit horizon. Remaining Dense diagonal tasks are clipping/compression and the outer time, velocity and score integrations; this is not a full corollary_dense proof. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: VariantSub/RetainedScales
+Exact shell retention, cutoff avoidance and positive weight exp(−2), with omitted-floor cases treated correctly. Pinned Lake build and all theorem axiom checks passed.
