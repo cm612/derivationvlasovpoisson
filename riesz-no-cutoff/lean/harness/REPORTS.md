@@ -3240,3 +3240,8 @@ Uniform inverse-map differences control transported density errors in the manusc
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/VariantFieldStability
 The variant self-field is uniformly Lipschitz in weighted phase-density differences. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/FixedProfileKernelStability
+For fixed weighted phase profiles, the variant self-field converges uniformly to the Coulomb field with a common error tending to zero. Pinned Lake build and standard-only axiom check passed.
+
