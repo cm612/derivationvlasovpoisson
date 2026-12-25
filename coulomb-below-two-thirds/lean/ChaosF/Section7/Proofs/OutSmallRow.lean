@@ -14,7 +14,7 @@ namespace ChaosF.Proofs
 
 open Set Finset S6 S7
 
-private lemma out_small_row_grid {N : ℕ} (hN : 2 ≤ N) {a b : ℝ}
+lemma out_small_row_grid {N : ℕ} (hN : 2 ≤ N) {a b : ℝ}
     (ha : (N : ℝ)⁻¹ ≤ a) (hab : a ≤ b) (hb : b ≤ 4 * (N : ℝ) ^ 2) :
     ∃ R : Finset ℝ, (R.card : ℝ) ≤ 12 * logScale N ∧
       (∀ r ∈ R, r ∈ Icc a b) ∧ ∀ r ∈ Icc a b, ∃ q ∈ R, r ≤ q ∧ q ≤ 2 * r := by
@@ -55,7 +55,7 @@ private lemma out_small_row_grid {N : ℕ} (hN : 2 ≤ N) {a b : ℝ}
     exact ⟨f j, mem_image.mpr ⟨j, mem_range.mpr (Nat.lt_succ_of_le hj), rfl⟩, hl,
       (min_le_right _ _).trans (by simpa only [max_eq_right hr.1] using hu)⟩
 
-private lemma out_small_row_cover_sum {ι κ : Type} (A : Finset ι) (G : Finset κ)
+lemma out_small_row_cover_sum {ι κ : Type} (A : Finset ι) (G : Finset κ)
     (W : ι → ℝ) (hW : ∀ k ∈ A, 0 ≤ W k) (P : κ → ι → Prop)
     [∀ p k, Decidable (P p k)] (hcover : ∀ k ∈ A, ∃ p ∈ G, P p k) :
     (∑ k ∈ A, W k) ≤ ∑ p ∈ G, ∑ k ∈ A.filter (P p), W k := by
@@ -67,20 +67,20 @@ private lemma out_small_row_cover_sum {ι κ : Type} (A : Finset ι) (G : Finset
     (single_le_sum (f := fun p => if P p k then W k else 0)
       (fun p _ => by split_ifs <;> first | exact hW k hk | exact le_rfl) hp)
 
-private lemma out_small_row_shell {N : ℕ} (hN : 2 ≤ N) (I : Step N) (E : Env) (b : Bool)
+lemma out_small_row_shell {N : ℕ} (hN : 2 ≤ N) (I : Step N) (E : Env) (b : Bool)
     (Z : Config N) (S A : Finset (Fin N)) (i : Fin N) (hi : i ∈ S) (hA : A ⊆ S.erase i)
-    (Λ U Y V : ℝ) (hΛ : 0 ≤ Λ) (hU : 0 < U) (hh : 0 < I.h) (hd : 0 < I.d)
-    (hY : Y ∈ Icc I.d I.h) (hV : 0 < V) (hYV : Y / I.h ≤ 2 * V)
+    (d : ℝ) (hid : I.d ≤ d) (Λ U Y V : ℝ) (hΛ : 0 ≤ Λ) (hU : 0 < U) (hh : 0 < I.h) (hd : 0 < d)
+    (hY : Y ∈ Icc d I.h) (hV : 0 < V) (hYV : Y / I.h ≤ 2 * V)
     (h : SmallTests E I b Λ S Z)
     (hy : Fin N → ℝ) (hu : Fin N → ℝ)
-    (hydef : ∀ k ∈ A, hy k = max I.d (I.pr E b (Z i) (Z k)))
+    (hydef : ∀ k ∈ A, hy k = max d (I.pr E b (Z i) (Z k)))
     (hudef : ∀ k ∈ A, hu k = max (hy k / I.h) ‖(Z i).2 - (Z k).2‖)
-    (hlower : ∀ k ∈ A, I.d * U ≤ hy k * hu k)
+    (hlower : ∀ k ∈ A, d * U ≤ hy k * hu k)
     (hbin : ∀ k ∈ A, hy k ≤ Y ∧ Y ≤ 2 * hy k ∧ hu k ≤ V ∧ V ≤ 2 * hu k) :
     (∑ k ∈ A, charge N / (hy k * hu k)) ≤
-      Λ * (charge N / (I.d * U) + 64 * I.h * Y * V ^ 3) := by
+      Λ * (charge N / (d * U) + 64 * I.h * Y * V ^ 3) := by
   let q := charge N
-  let w₀ := q / (I.d * U)
+  let w₀ := q / (d * U)
   let w₁ := 4 * q / (Y * V)
   have hq : 0 ≤ q := by unfold q charge; positivity
   have hY0 := hd.trans_le hY.1
@@ -92,7 +92,7 @@ private lemma out_small_row_shell {N : ℕ} (hN : 2 ≤ N) (I : Step N) (E : Env
     have hv : ‖(Z i).2 - (Z k).2‖ ≤ hu k := by rw [hudef k hk]; exact le_max_right _ _
     exact mem_filter.mpr ⟨hA hk, hpr.trans (hbin k hk).1, (hv.trans (hbin k hk).2.2.1).trans (by linarith only [hV])⟩
   have hcard : (A.card : ℝ) ≤ Λ * (1 + N * I.h * Y ^ 2 * (2 * V) ^ 4) :=
-    (Nat.cast_le.mpr (Finset.card_le_card hsub)).trans (h.degree i hi Y hY (2 * V) hYV)
+    (Nat.cast_le.mpr (Finset.card_le_card hsub)).trans (h.degree i hi Y ⟨hid.trans hY.1,hY.2⟩ (2 * V) hYV)
   have hw (k : Fin N) (hk : k ∈ A) : q / (hy k * hu k) ≤ min w₀ w₁ := by
     have hy0 : 0 < hy k := hd.trans_le (by rw [hydef k hk]; exact le_max_left _ _)
     have hu0 : 0 < hu k := (div_pos hy0 hh).trans_le (by rw [hudef k hk]; exact le_max_left _ _)
@@ -219,7 +219,7 @@ theorem out_small_row (pad Cf cf Cl : ℝ) (hCl : 0 < Cl) (ml : ℕ) :
     by_cases hYn : p.1 / I.h ≤ 2 * p.2
     · have hsh := out_small_row_shell hN I E b Z S (A.filter (P p)) i hi
         (fun k hk => (mem_filter.mp (mem_filter.mp hk).1).1)
-        Λ U p.1 p.2 hΛ hU hh hd ⟨hy'.1, hy'.2.trans hD'h⟩ (hd.trans_le hv'.1) hYn htest
+        I.d le_rfl Λ U p.1 p.2 hΛ hU hh hd ⟨hy'.1, hy'.2.trans hD'h⟩ (hd.trans_le hv'.1) hYn htest
         y u (fun _ _ => rfl) (fun _ _ => rfl) (fun k hk => hLower k (mem_filter.mp hk).1)
         (fun k hk => (mem_filter.mp hk).2)
       have hmass : 64 * I.h * p.1 * p.2 ^ 3 ≤ 4096 * L ^ 6 * R := by

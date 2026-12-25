@@ -12,27 +12,27 @@ open Set MeasureTheory
 
 /-- Capping the reference separation below at the step radius gives the
 same dwell estimate with the capped radius and its effective speed. -/
-theorem out_small_dwell (pad Cf cf : ℝ) (hCf : 0 < Cf) :
-    ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N →
+theorem out_imp_dwell (pad Cf cf : ℝ) (hCf : 0 < Cf) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ I : Step N, I.Scales → ∀ d : ℝ, I.d ≤ d →
       ∀ E : Env, E.Good pad Cf cf → I.InTime E.T → ∀ b : Bool, ∀ z z' : Phase,
-        ‖z.2‖ ≤ 2 * logScale N ^ 2 → ‖z'.2‖ ≤ 2 * logScale N ^ 2 →
-        let y := max I.d (I.pr E b z z')
+        let y := max d (I.pr E b z z')
         let u := max (y / I.h) ‖z.2 - z'.2‖
-        (∫ t in I.a..I.b, charge N / max I.d ‖(I.path E b t z).1 - (I.path E b t z').1‖ ^ 2) ≤
+        (∫ t in I.a..I.b, charge N / max d ‖(I.path E b t z).1 - (I.path E b t z').1‖ ^ 2) ≤
           32 * (charge N / (y * u)) := by
   obtain ⟨N₁, hsmall⟩ := ratio_small_steps Cf hCf
   obtain ⟨N₂, hcore⟩ := miss_core_small
   refine ⟨max N₁ N₂, ?_⟩
-  intro N hN hN2 I hI _ E hE ht b z z' _ _ y u
-  obtain ⟨hh, hh1, hd, _, _⟩ := miss_step_scales I hN2 hI
+  intro N hN hN2 I hI d hid E hE ht b z z' y u
+  obtain ⟨hh, hh1, hid₀, _, _⟩ := miss_step_scales I hN2 hI
+  have hd := hid₀.trans_le hid
   obtain ⟨hsm1, hsm2⟩ := hsmall N (by omega) hN2 I hI
-  have hεd : E.ε N ≤ I.d :=
-    (hcore N (by omega) hN2 E.β hE.beta I hI).trans (by linarith only [hd])
+  have hεd : E.ε N ≤ d :=
+    (hcore N (by omega) hN2 E.β hE.beta I hI).trans (by linarith only [hd,hid])
   have hy : 0 < y := hd.trans_le (le_max_left _ _)
   have hu : 0 < u := (div_pos hy hh).trans_le (le_max_left _ _)
   have hq : 0 ≤ charge N := by unfold charge; positivity
   obtain ⟨_, _, hmin, _, hgap⟩ := ratio_time_gap_speed I E hE ht hN2 hh hh1 hsm1 hsm2 b z z'
-  let ρ := fun t => max I.d ‖(I.path E b t z).1 - (I.path E b t z').1‖
+  let ρ := fun t => max d ‖(I.path E b t z).1 - (I.path E b t z').1‖
   have hρ (t : ℝ) : ratioRho I E b z z' t ≤ ρ t := max_le_max hεd le_rfl
   have hyρ (t : ℝ) (ht' : t ∈ Icc I.a I.b) : y ≤ ρ t :=
     max_le (le_max_left _ _) ((hmin t ht').trans (hρ t))
@@ -89,5 +89,16 @@ theorem out_small_dwell (pad Cf cf : ℝ) (hCf : 0 < Cf) :
   exact hBound.trans (by
     rw [show 8 * (2 : ℝ) * charge N / (y * u) = 16 * (charge N / (y * u)) by ring]
     exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity))
+
+theorem out_small_dwell (pad Cf cf : ℝ) (hCf : 0 < Cf) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N →
+      ∀ E : Env, E.Good pad Cf cf → I.InTime E.T → ∀ b : Bool, ∀ z z' : Phase,
+        ‖z.2‖ ≤ 2 * logScale N ^ 2 → ‖z'.2‖ ≤ 2 * logScale N ^ 2 →
+        let y := max I.d (I.pr E b z z')
+        let u := max (y / I.h) ‖z.2 - z'.2‖
+        (∫ t in I.a..I.b, charge N / max I.d ‖(I.path E b t z).1 - (I.path E b t z').1‖ ^ 2) ≤
+          32 * (charge N / (y * u)) := by
+  obtain ⟨n,h⟩ := out_imp_dwell pad Cf cf hCf
+  exact ⟨n,fun N hn hN I hs _ E hE ht b z w _ _ => h N hn hN I hs I.d le_rfl E hE ht b z w⟩
 
 end ChaosF.Proofs
