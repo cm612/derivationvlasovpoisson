@@ -2816,3 +2816,9 @@ Differentiates the actual original-N mixed density, giving exact scalar weightin
 ### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveTimeGram
 The a.e. transported score representatives give the exact time Fisher Gram identity. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalMixtureBudget
+One vanishing optional mixture error retains both common spectrum and positive Fisher gain, without amplifying by the observed fraction. Pinned Lake build and standard-only axiom check passed.
+
