@@ -1553,3 +1553,6 @@ The bound after averaging is under a single infinite product of parameter blocks
 
 ### 2026-12-25 17:35 UTC — W2: Dense/PosteriorPositiveRate
 Invoke the checked marginal posterior theorem with the exact positive-part Fisher-gap lower bound, retaining constants uniform across inactive coordinates. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: VariantSub/TVFromEffectiveWindow
+The exact variant-TV conclusion now follows from the effective-window exponential average (rather than assuming affinity convergence), with a single smooth datum and simultaneous reference choices. Pinned Lake build and standard-only axiom checks passed.
