@@ -2934,3 +2934,7 @@ Checked translated positive class `w2_hat_positive_test` with one shell enlargem
 ### W2 — 2026-12-25 16:24 UTC — HatPropRepeatBound
 
 Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary geometry and exact translated fine predicate. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:28 UTC — all four translated marker fields on one witness
+
+`w2_hat_tests_with_all_markers` plugs in Team C/C6's `arr_hat_marker_partner` (9b046d2b), in addition to slow, fourth and third, with one common deletion witness. Pinned ordinary Lake finished 12936 jobs; axiom check is propext, Classical.choice, Quot.sound only. Exact remaining inputs at this layer: translated propagation near and repeated, and translated OutTests. Continue finishing those without a frozen edit.
