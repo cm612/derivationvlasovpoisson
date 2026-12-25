@@ -1901,3 +1901,14 @@ The entire frozen receiver theorem compiles with standard axioms only. Import `C
 The three new checked modules are `CurReceiverFarEvent.lean` (`cur_receiver_far_event`: all prefix times on the hatted array from the true instantaneous far law, using the relative exceptional duration (hN^{-4})); `CurReceiverDisplacement.lean` (`cur_receiver_displacement`: actual omitted-partner prefix and twice-integrated position and derivative); `CurReceiverRoot.lean` (`cur_receivers_proof`: intersection on a single hatted law and union of omissions, with full rows and arbitrary-source columns). All strict pinned Lean compilation commands and independent import-based `#print axioms` commands exited 0; all three declarations have exactly `[propext, Classical.choice, Quot.sound]`.
 
 Thus all three assigned current-step nodes `cur_cap`, `cur_slow`, `cur_receivers` are ready for the chief's one-line wrappers. Starting `cur_shift` per 08:28 orders. The first checked module `CurShiftCostScales.lean` proves `cur_shift_cost_scales`, the three paper displacement costs together save the common power (3135\eta) relative to (ph), uniformly in the full BetaRange (limiting term (Nh^3r_c)). Its strict Lean compile and independent axiom audit also pass with the three standard axioms.
+
+### P — 2026-12-25 09:01 UTC — cur_shift deterministic comparison checkpoint
+
+Six new independently checked modules:
+- `CurShiftRadial`, `CurShiftExterior`: inverse-cube weighted Lipschitz bound for exactly the truncated exterior force, with the translated argument in the cutoff transition included.
+- `CurShiftNearKernel`: the compactly supported near remainder and its instantaneous O(r) mark-law mass.
+- `CurShiftAcceleration`: definitions `curNearImp`, `curFrozenAcc`, and `cur_shift_acc_majorant` for the actual shifted launch and hatted frozen acceleration.
+- `CurShiftPosition`: `cur_shift_position_error`, the twice-integrated bound L9725, with costs h²R(2Cf+C∑Bker)+h∑curNearImp, using the full actual path rather than a ballistic substitution.
+- `CurShiftWorkCompare`: `cur_shift_work_compare`, the fine-work difference on two fast paths with the same score coefficient, charging the shell of the smaller actual radius and using the integrable core occupation profile. Its bound is 224 A H d times the sum of q/z² over shells visited by either curve.
+
+Strict pinned Lean compilation (-DautoImplicit=false -DrelaxedAutoImplicit=false -j1) and independent import-based #print axioms for all nine newly defined declarations passed (exactly propext, Classical.choice, Quot.sound). Frozen nodes unchanged. Remaining for cur_shift: fast-path specialization, conditional weighted-visit counts on the offset launch and hatted array (particularly the near-impulse triple), and multiplier removal with a common omitted set.
