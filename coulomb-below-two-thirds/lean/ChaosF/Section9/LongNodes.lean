@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section9.Proofs.LngAForest
+public import ChaosF.Section9.Proofs.LngAPairs
+public import ChaosF.Section9.Proofs.LngBOccupation
 public import ChaosF.Section9.Proofs.LngBRegular
 public import ChaosF.Section9.Proofs.LngBStrong
 public import ChaosF.Section3.Proofs.RegSystemVirial
@@ -94,15 +97,15 @@ theorem list_visits (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ)
 theorem list_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
-        (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → PartnerVisit P D ∧ SourceVisit P D ∧ CentreVisit P D := by
-  sorry
+        (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → PartnerVisit P D ∧ SourceVisit P D ∧ CentreVisit P D :=
+  ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ
 
 /-- **The rooted forest estimate** at the longer scales (L11010-11030); `γ` does not depend on `CR`. -/
 theorem list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
-        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D := by
-  sorry
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D :=
+  ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ
 
 /-- **The force tests above `b`** (L10056, L11196-11208): Bernstein at a polynomial mesh of times, signed and absolute, for all labels. -/
 theorem force_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -136,8 +139,8 @@ theorem long_occupation (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ)
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f →
       ∀ H : Entries N, IsHistory D H → ∀ n t, Current D H n t → ((before D H n).card : ℝ) ≤ D.k → ∀ i ∈ before D H n, ∀ t₁ ∈ Icc 0 t, ∀ t₂ ∈ Icc t₁ t,
         ∫ u in t₁..t₂, ∑ j ∈ Finset.univ.filter (fun j => j ∉ before D H n), ((1 + D.r u i j / D.ε) ^ 2)⁻¹ ≤
-          C * ((t₂ - t₁) + logScale N ^ m * (D.ε / sc xr N + N * sc (3 * (xT + xD)) N * D.ε / sc xo N)) := by
-  sorry
+          C * ((t₂ - t₁) + logScale N ^ m * (D.ε / sc xr N + N * sc (3 * (xT + xD)) N * D.ε / sc xo N)) :=
+  ChaosF.Proofs.lngB_occupation long_regular ζ hζ T pad Cf cf
 
 /-- **Exterior impulses** (L10206-10256): all terms but the deferred ones cost `≤ C₁ k T'`, with `C₁` independent of the constant `C_*'` of the stop.  The pairs regular on their old block are paid by the bounds of Section 3 on it. -/
 theorem long_exterior (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :

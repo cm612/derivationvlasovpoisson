@@ -20,20 +20,19 @@ lemma lngA_box_measurable (r V : ℝ) :
     ((continuous_snd.comp continuous_fst).sub (continuous_snd.comp continuous_snd)).norm
   exact ((isClosed_le hx continuous_const).inter (isClosed_le hv continuous_const)).measurableSet
 
-theorem lngA_box_cost (T pad Cf cf : ℝ) (m₀ : ℕ) :
+theorem lngA_box_cost_sharp (T pad Cf cf : ℝ) (m₀ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
         RepulsiveChaos.markLaw f t₀ {z |
           ‖z.1 - z'.1‖ ≤ (m₀ : ℝ) * (200 * sc (xT + xr) N) ∧
-          ‖z.2 - z'.2‖ ≤ (m₀ : ℝ) * (100 * sc xr N)} ≤ ENNReal.ofReal (C / N) := by
+          ‖z.2 - z'.2‖ ≤ (m₀ : ℝ) * (100 * sc xr N)} ≤ ENNReal.ofReal (C * sc (-1 - 62 * eta) N) := by
   let B := |Cf| * ((sp_C0 * ((m₀ : ℝ) * 200) ^ 3) * (sp_C0 * ((m₀ : ℝ) * 100) ^ 3))
   have hC0 := sp_C0_nonneg
   have hB : 0 ≤ B := by dsimp [B]; positivity
   refine ⟨B + 1, by linarith, ?_⟩
   intro f hf φ hφ N hN t₀ ht z'
   have hn : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-  have hn1 : 1 ≤ (N : ℝ) := by exact_mod_cast (show 1 ≤ N by omega)
   let r := (m₀ : ℝ) * (200 * sc (xT + xr) N)
   let V := (m₀ : ℝ) * (100 * sc xr N)
   have hr : 0 ≤ r := by dsimp [r, sc]; positivity
@@ -64,12 +63,39 @@ theorem lngA_box_cost (T pad Cf cf : ℝ) (m₀ : ℕ) :
       ring
     rw [he']
     ring
-  rw [he]
-  have hrate : 3 * xT + 6 * xr ≤ -1 := by norm_num [xT, xr, eta]
-  calc
-    _ ≤ B * (N : ℝ) ^ (-1 : ℝ) :=
-      mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 hrate) hB
-    _ = B / N := by rw [Real.rpow_neg_one, div_eq_mul_inv]
-    _ ≤ _ := div_le_div_of_nonneg_right (by linarith) hn.le
+  have hrate : 3 * xT + 6 * xr = -1 - 62 * eta := by norm_num [xT, xr, eta]
+  rw [he, hrate]
+  exact mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg hn.le _)
+
+theorem lngA_box_cost (T pad Cf cf : ℝ) (m₀ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+      ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
+      ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
+        RepulsiveChaos.markLaw f t₀ {z |
+          ‖z.1 - z'.1‖ ≤ (m₀ : ℝ) * (200 * sc (xT + xr) N) ∧
+          ‖z.2 - z'.2‖ ≤ (m₀ : ℝ) * (100 * sc xr N)} ≤ ENNReal.ofReal (C / N) := by
+  obtain ⟨C, hC, hcost⟩ := lngA_box_cost_sharp T pad Cf cf m₀
+  refine ⟨C, hC, ?_⟩
+  intro f hf φ hφ N hN t₀ ht z'
+  refine (hcost f hf φ hφ N hN t₀ ht z').trans (ENNReal.ofReal_le_ofReal ?_)
+  have hn1 : 1 ≤ (N : ℝ) := by exact_mod_cast (show 1 ≤ N by omega)
+  have hrate : -1 - 62 * eta ≤ (-1 : ℝ) := by norm_num [eta]
+  unfold sc
+  rw [div_eq_mul_inv, ← Real.rpow_neg_one]
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 hrate) hC.le
+
+/-- The launch box in the orientation of the ordered-pair witness relation. -/
+theorem lngA_launch_box (T pad Cf cf : ℝ) (m₀ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+      ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
+      ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z : Phase,
+        RepulsiveChaos.markLaw f t₀ {y |
+          ‖z.1 - y.1‖ ≤ (m₀ : ℝ) * (200 * sc (xT + xr) N) ∧
+          ‖z.2 - y.2‖ ≤ (m₀ : ℝ) * (100 * sc xr N)} ≤
+          ENNReal.ofReal (C * sc (-1 - 62 * eta) N) := by
+  obtain ⟨C, hC, hcost⟩ := lngA_box_cost_sharp T pad Cf cf m₀
+  refine ⟨C, hC, ?_⟩
+  intro f hf φ hφ N hN t₀ ht z
+  simpa only [norm_sub_rev] using hcost f hf φ hφ N hN t₀ ht z
 
 end ChaosF.Proofs

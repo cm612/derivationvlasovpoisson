@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.OmiBounded
 public import ChaosF.Section9.Proofs.OmiMixed
 public import ChaosF.Section9.Proofs.OmiFar
 public import ChaosF.Section9.Proofs.OmiProjection
@@ -50,8 +51,8 @@ theorem mixed_pairs (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
 theorem bounded_set (m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, Cutoff E.ζ → BetaRange E.β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (Z : ℝ → Config N), E.Solution Z → ∀ a b : ℝ, a ≤ b → b ≤ a + 1 → ∀ B : Finset (Fin N), B.card ≤ m₁ → ∀ E' : ℝ,
       (∫ u in a..b, ∑ i ∈ B, ‖charge N • ∑ i' ∈ Finset.univ.filter (fun i' => i' ∉ B), E.K N ((Z u i).1 - (Z u i').1)‖) ≤ E' →
-        (∫ u in a..b, ∑ i ∈ B, ∑ i' ∈ B.filter (fun i' => i < i'), Fω E (Z u) i i') ≤ C * logScale N * ((charge N / E.ε N) + Real.sqrt ((charge N / E.ε N)) * E' + (charge N / E.ε N) * (b - a)) := by
-  sorry
+        (∫ u in a..b, ∑ i ∈ B, ∑ i' ∈ B.filter (fun i' => i < i'), Fω E (Z u) i i') ≤ C * logScale N * ((charge N / E.ε N) + Real.sqrt ((charge N / E.ε N)) * E' + (charge N / E.ε N) * (b - a)) :=
+  ChaosF.Proofs.omi_bounded_set m₁
 
 /-- **Pairs outside `𝓤`** (L11240-11276): for lists missing `≤ Λ P_I` labels, the sum over all steps of `F ω` over the omitted pairs at distance `< d_-` without a label in `𝓤`: bounded omitted components (their number is counted by
 `contact_count`), and the exceptional regular components, `≤ Λ p` labels on each step, with the regular crossings of Section 3. -/

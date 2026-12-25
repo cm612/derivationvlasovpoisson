@@ -224,3 +224,19 @@ Five more closures passed independent comparison and a separate complete-file Le
 * bounded_set uses `ChaosF.Proofs.omi_bounded_set m₁` uniformly in the cutoff.
 
 All five had only the three standard axioms in the isolated check. The current build flagged edits during compilation of OmiBounded and LngABoxCost. A second pass is queued. C1 is bounding simultaneous disjoint tuples for the launch tests. C2 is comparing the two exterior cutoffs using pointwise ball counts in the annulus. C3 is proving the strong-group mass bound, then returning to capacities. C4 needs the shift events, C5 the convexity of the sums of top projections, C6 the predictor dependencies. The Section 7 dependency build is still running.
+
+## 2026-12-25 00:10 UTC — four further Section 9 closures
+
+The 00:04 order arrived after the isolated checks and the regular Lake rebuild. The rebuild completed all 10454 jobs, including both full Section 9 node files. The independent check compared the statements and hypotheses with the earlier main, built both files and checked the terms. All eleven Section 9 closures and 94 declarations in the helper batch printed only propext, Classical.choice and Quot.sound. No open-node hypotheses remain in these terms. No heartbeat increases. No new statement issue.
+
+* list_pairs uses `ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ`.
+* list_forest uses `ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ`.
+* long_occupation uses `ChaosF.Proofs.lngB_occupation long_regular ζ hζ T pad Cf cf`.
+* bounded_set uses `ChaosF.Proofs.omi_bounded_set m₁`.
+* long_regular, also closed upstream, uses `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf`.
+
+The chief also closed far_centred_row with `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` and far_centred_ref with `ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha` on main. This gives 13 closures including those two. Our Section 7 dependency build is still in progress. The change of FrameDefs to import MixedDefs on incoming main was not in the above build. We will recheck after merging.
+
+Added in Section9/Proofs — LngACentreUnion, LngACentreVisit, LngAForest, LngAForestChain, LngAForestGrid, LngAForestLoss, LngAForestMass, LngAForestProb, LngAForestRoot, LngAForestSum, LngAForestTypes, LngALaunchClose, LngALaunchCover, LngALaunchMean, LngALaunchPack, LngALaunchRare, LngALaunchSize, LngALaunchTubeBall, LngAPairs, LngAPartnerCount, LngAPartnerMass, LngAPartnerVisit, LngASlow, LngASlowMass, LngASlowRare, LngASlowTree, LngASourceApprox, LngASourceBound, LngASourceCode, LngASourceCount, LngASourceGrid, LngASourceMeas, LngASourceRound, LngASourceScale, LngASourceUnion, LngASourceVisit, LngBExtPre, LngBExtShell, LngBExtShellScale, LngBExtSplit, LngBOccGlobal, LngBOccHigh, LngBOccShort, LngBOccWindow, LngBOccupation, LngCForestDet, LngCForestTree, LngCLaunchCut, LngCLaunchReach, LngCLaunchSlow, LngCSlowDet, OmiBounded. Updated LngABoxCost, LngAMeet and LngBRegular.
+
+C1 continues the three slow encounter witness counts. C2 is bounding old regular crossings for long_exterior. C3 is finishing the phase-centre count and returns to slab capacity. C4 continues shift events, C5 top projection convexity, C6 predictor imports. Subsequent isolated results will be identified separately as requested.
