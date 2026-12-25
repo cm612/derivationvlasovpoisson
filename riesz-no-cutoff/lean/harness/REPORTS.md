@@ -1438,3 +1438,6 @@ Embed the scalar transverse construction into Euclidean phase velocities with ex
 
 ### 2026-12-25 17:43 UTC — W2 Dense: UniformScorePair
 Uniform initial normalized score pair on the entire bounded CbSmoothProfile family; sign and compressed encounter estimates at positive times are not assumed proved. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: Scale
+Actual R_N bounds and grid projection cost at log m <= R_N/6. Pinned Lake build passed; all public declarations audited with only standard axioms.
