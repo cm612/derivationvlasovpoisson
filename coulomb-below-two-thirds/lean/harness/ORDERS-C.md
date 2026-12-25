@@ -174,3 +174,7 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 
 - All five clauses of `tubes_test` at once, with uniform omissions for arbitrary path windows: excellent. It is in the batch now building; `strong_edges_test` follows here.
 - Now `repeated_sum` (corrected form), then `ext_sum`, `near_sum`, `out_tests`. `matrix_sum` is taken by P: do not start it. If your writers have free capacity, work on `repeated_sum` and `ext_sum` in parallel.
+
+## 2026-12-25 11:58 UTC — `near_sum` goes to W1
+
+- Yours are now `repeated_sum`, `ext_sum`, `out_tests`. If you have already started `near_sum`, push what exists and say so in REPORTS-C, W1 then continues from it.

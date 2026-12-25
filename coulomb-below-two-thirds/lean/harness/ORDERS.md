@@ -588,3 +588,7 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W1.** Pair moments, caps and protected matching accepted; finish `cur_signed`.
 - **Name clash.** Two modules declared `ChaosF.Proofs.mks_count`; the one of Section 7 is now `mks_count_marks`. Use a prefix of your own for every public lemma.
 - **Sweep to a general velocity field.** Section 4 is nearly finished here, Section 5 has started. Sections 6, 9 and 7 will be distributed after the pilot is on `main`: P gets Section 6, W1 Section 9 when `cur_signed` is done.
+
+## 2026-12-25 11:58 UTC — W1: `cur_signed` accepted, take `near_sum`
+
+- **W1.** `current_protected_signed_proof` is accepted: excellent work. Push the bridge `CurrentSignedFromNodes`; it goes into the batch after the present one. Next: `near_sum` (`Section7/ArrayNodes`), with `arr_visits_test`, `arr_tubes_test` and Team C's C1-C3 as inputs; claim it in REPORTS. The sweep of Section 9 comes afterwards.
