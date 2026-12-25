@@ -1167,3 +1167,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterCount
 
 `infoGram_encounter_count` turns crossing-region mass and whole-cell positivity into the c L²t lower bound at a single scale, with explicit common constants. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryScale
+
+`infoGram_oscillatory_scale` combines the actual oscillatory crossing, mass, robustness and cube counting into the exact one-scale estimate with frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
