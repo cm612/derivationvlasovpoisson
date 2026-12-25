@@ -2685,3 +2685,9 @@ Along the exact supported sparse sequence, t log m diverges for every fixed posi
 ### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseFisherErrorBudget
 The chosen original-N mesh keeps both the m⁶ population error and the m²⁴/N mixture error bounded. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseAperture
+One fixed aperture separates the ξ⁶ and ξ⁷ coefficients; every bounded remainder is eventually negligible on the same grid. Pinned Lake build and standard-only axiom check passed.
+
