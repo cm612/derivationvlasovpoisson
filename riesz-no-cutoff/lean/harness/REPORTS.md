@@ -2558,3 +2558,9 @@ The exact positive-cutoff kernel restricted to the physical short strip is joint
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientRemainder
 A uniformly Lipschitz logarithm gives a first density-quotient error linear in the parameter increment. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientContraction
+A bounded difference between two approximate linear score trajectories is controlled by its residual on a short interval. Pinned Lake build and standard-only axiom check passed.
+
