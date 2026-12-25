@@ -3520,3 +3520,8 @@ Exact source blob 4a3dd957 passed the fresh direct pinned 19274-job build of the
 ### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/GridProfileData
 Exact source blob 84cdc438 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
 
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/ActiveChartJets
+Exact source blob 1db6aa30 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
