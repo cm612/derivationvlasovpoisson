@@ -2864,3 +2864,9 @@ Every compact physical crossing state pulls back into a uniform compact initial 
 ### 2026-12-25 20:11 UTC — W2 Part B: Dense/CommonFrameAnySmaller
 Common field and score caps need the compatible family only on the final short observation interval. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ActiveDerivativeTransfer
+Equality throughout the doubled box transfers all three within-box log derivative bounds and the exact score to the canonical profiles. Pinned Lake build and standard-only axiom check passed.
+
