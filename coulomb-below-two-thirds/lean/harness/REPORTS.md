@@ -1855,3 +1855,13 @@ For `incr_restore`: `SignedIncrRestoreFineMajorant` at `cc782cee1` proves the de
 ### W2 — Joint restoration probes and time envelope (25 December, 09:54 UTC)
 
 For `incr_restore`, the nested basepoint, multiplier, and suffix-shift bounds are checked on the same positive gate. `SignedIncrRestoreActualProduct` (`8db19531f`) proves the simultaneous spatial product bound for the actual frozen and shifted arrays, including independent test choices and times across the rows. It uses the normalized whole-array Lipschitz bound for the suffix perturbation, not an iteration of one-row conditional estimates. `SignedIncrRestoreSpatialTime` (`e39e01dba`) integrates the independent time and segment parameters on measurable visit windows. `SignedIncrRestoreTimeEnvelope` (`a8c0a1210`) localizes the exact difference to the common coarse time window, charges the coefficient at the coarse speed, and gives six majorant tests; `SignedIncrRestoreSixTests` (`b2fd4feb5`) checks the parameter and mass algebra. These proofs replay with standard axioms only; none unfolds the score or invokes a new velocity-mean identity. Remaining: wire the six tests to both the full and single-edge conditional laws, combine the constants with the defined price, and close the frozen theorem.
+
+### W2 — Exact `incr_restore` ready to wire (25 December, 10:14 UTC)
+
+`ChaosF.Section7.Proofs.SignedIncrRestoreProof` at `43b406cb49b78eb0de5ef370d4ea903e18faa2c1` closes both the conditional one-edge and joint product estimates. Import that module and replace the proof stub by:
+
+```lean
+  exact incr_restore_proof P Bs T pad Cf cf χ hP hχ A hA C m Cl ml
+```
+
+Pinned Lean replay of the exact frozen header, as well as the supplied proof, lists only `propext`, `Classical.choice`, and `Quot.sound`. The restart budget and matching-list budget are independent. The proof uses the same simultaneous conditional product estimate for both conclusions, with Dirac laws at fixed offsets in the one-edge case. No frozen statement was edited. W2 is now on `signed_sum`, starting with the per-receiver cap for the same retained set used for the signed tail.
