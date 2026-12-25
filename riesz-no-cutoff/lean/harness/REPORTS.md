@@ -4001,3 +4001,7 @@ Actual K_N field step with same-order local scale majorants, uniform in all kern
 ### W1 — 2026-12-25 20:41 UTC
 
 First and higher variational inequalities for the actual K_N parametric paths on both time signs. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+Actual variant density pullback on clamped inverse path costs linear top derivative, uniform before the kernel/datum. Lean checked with three standard axioms. Actual finite variant ensemble still open.
