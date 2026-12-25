@@ -3977,3 +3977,7 @@ Uniform K_N field amplitude, differentiability and time-continuous Jacobian from
 ### W1 — 2026-12-25 20:34 UTC
 
 Actual flow exists, measure-preserving, and transport closes weighted C1 ball with factors two and four, at a common time. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:34 UTC
+
+Actual weighted C1 Picard iterates and flows for every admissible kernel and datum, common positive T chosen before α,ρ,χ and datum; uniform field amplitude/Jacobian, measure preservation, weight and contraction comparison. Next convergence and higher regularity. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
