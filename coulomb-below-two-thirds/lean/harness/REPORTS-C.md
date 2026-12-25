@@ -1209,3 +1209,7 @@ Part B, VarSup/CommonMajorant. Coordinator varSup_common_majorant hα hτ D R hD
 ### 2026-12-25 17:49 UTC — Choose the generator bound before the Vlasov profile
 
 Part B, VarSup/CommonGenerator. C5 varSup_common_generator hα E S hE hS from common field and score bounds. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the uniform row bound before the Vlasov frame
+
+Part B, VarSup/CommonRows. C4 varSup_common_rows hα hT L C hL hC given common field Lipschitz and density decay bounds. Local 350000 and 480000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
