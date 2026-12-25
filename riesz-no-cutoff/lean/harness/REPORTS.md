@@ -1232,3 +1232,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:51 UTC — N7/N4 exact translated difference row
 
 `mid_translated_difference_row` in MidTranslatedDifference.lean derives ∫_j ‖g(i+t,j)−g(i,j)‖² ≤ ‖t‖² M² from the uniform *derivative* second row M, using the actual unit-parameter chord at arbitrarily large relative t and no Taylor approximation. The explicit derivative row and its measurable dependence are the M3/M5-type analytic inputs. Strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:54 UTC — N7 first table column
+
+`mid_N7_empty` in MidN7Empty.lean proves the exact full-kernel bound (κ C₂ M₂/N)² of the unintegrated four-label squared norm, for the true A/N velocity shift and outer force at either source. Inputs are the N2 checked A row, the uniform derivative chord row (proved last checkpoint) and the outer force row κ. Strict compile and standard transitive axioms. No fixed N loss.
