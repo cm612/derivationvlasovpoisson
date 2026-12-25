@@ -2608,3 +2608,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:52 UTC — W2: exact translated direct field
 
 `w2_hat_strong_direct_base`: The boundary and far class counts, weighted together, retain the requested factor h. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
+
+### 2026-12-25 14:52 UTC — W2: all four translated StrongEdges fields
+
+`w2_hat_strong_edges`: One actual OffGood law and one common deletion witness for third, partner, source and direct. The partner proof uses the verified ordinary-boundary transfer without any fixed power loss. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
