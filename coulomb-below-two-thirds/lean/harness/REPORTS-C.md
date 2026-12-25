@@ -1019,3 +1019,7 @@ Part B, VarSup/SumHS. C2 proved varSup_sum_HS μ B hb G hg hfin hle. Default hea
 ### 2026-12-25 17:11 UTC — Choose a smooth dyadic block above the encounter cutoff
 
 Part B, VarSup/Block. varSup_block hα D m₀ and varSup_posterior_lower ha hb hm h combine the smooth amplitude and scale selection with the infimum on the doubled box. The lower bound on the information matrix still enters explicitly. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:12 UTC — Sum the signed kernel expansion from degree two
+
+Part B, VarSup/Remainder. varSup_remainder h hT A hm D hD hA hfin proves absolute summability almost everywhere and the Hilbert–Schmidt property of the sum under the explicit majorant bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
