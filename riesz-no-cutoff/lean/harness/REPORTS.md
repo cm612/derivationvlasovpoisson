@@ -1295,3 +1295,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The proof uses the recovered WB layer, uniform `WBu` closure/composition bounds, `predictionQ_eq_decomp`, and separate inner/transition/outer iterated-derivative estimates for the scaled force.
 - Integrated 24 modules under `ProofsB/S5/ForceDeriv/`, retaining the original four interfaces as re-export umbrellas after checked declaration/documentation/context splits. Full `lake build RieszChaos`: 20539 jobs. All 153 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
 - Accepted `smy3frxz8/m1`; run ended solved. S5 part (ii) is not complete: the separate finite-step geometric/contraction estimates remain with `smy3gowwb`.
+
+## 2026-12-25 — S11 truncated-kernel expectation bounds CLOSED; weighted zero input open
+
+- Branch/code: `team-b/main` `caa24b67dc2d90b8cc1a2082ccb6d103b38695c2`.
+- Proved `fiber_expect_bound`, `fiber_weighted_expect_bound_subcritical` at the exact old statement, and the separate `fiber_weighted_expect_bound_coulomb`, including integrability, `S5FiberInput`, one-particle measures, and the exact `C N^η R_*^d(a+u)^(-1+d)` scale. Coulomb logarithms are absorbed into arbitrary `N^η` without a fixed-power loss.
+- Integrated 26 modules under `ProofsB/S11/Weighted/`, preserving all 120 declarations and the original interfaces after checked declaration/documentation splits. Full `lake build RieszChaos`: 20591 jobs. All 120 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
+- Accepted `smy3h3qst/m1` and the separately rebuilt adapter support from `smy3h3qst/m2`. The unweighted product-law field and its S5-free zero-offset case are proved in the reviewed adapter artifacts; those adapters are not yet production-integrated.
+- **STATEMENT_ISSUE (auxiliary only):** the live `S11Input.m1_weighted` quantifies over arbitrary `j`-independent `ζ` without `Measurable ζ`, so its outer integrability claim is not derivable for nonmeasurable centres. Correct that auxiliary field during final assembly; applications with `ζ = position (Z p)`, `p ≠ j`, are measurable. No frozen statement changes.
+- `FiberWeightedBoundZero` remains an explicit open input, assigned to `smy3ik1bm`. S11 and `eq:transcost` are not called complete.
