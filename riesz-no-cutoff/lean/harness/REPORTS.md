@@ -2176,3 +2176,8 @@ The supported positive-block input reduces to exact Fisher and posterior certifi
 ### 2026-12-25 19:19 UTC — W2 Part B: Dense/LocalActiveBlock
 Freezing all other scales yields an admissible background and the exact normalized active family throughout the doubled parameter cube. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedGridIndex
+The retained lattice is the exact principal submatrix of the original grid, via an injective index map. Pinned Lake build and standard-only axiom check passed.
+
