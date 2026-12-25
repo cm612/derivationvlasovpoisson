@@ -318,3 +318,13 @@ The independently audited import for inner_pairs is `ChaosF.Section9.Proofs.OmiI
 Added Section7/Proofs/PthShiftSmall and Section9/Proofs/OmiInnerPair, OmiInnerCap, OmiInnerIntegral, OmiInnerSum, OmiInnerPartition, OmiInnerGain, OmiInnerPairs and LngCShellAssemble. The latter specializes assembly to shellB given local slab estimates and a weight budget. All sixteen public declarations and both isolated node checks use only propext, Classical.choice and Quot.sound. Full Lake checks pending. No heartbeat increase or new statement issue.
 
 C1 splits regular components, C2 continues the sparse estimate, C3 the local shell capacities, C4 the matching probe, C5 the corrected top projections and C6 path_diff.
+
+## 2026-12-25 01:27 UTC — coef_change, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthCoefChange`. The closing term is `ChaosF.Proofs.pth_coef_change P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The isolated whole PathNodes file using RestartDefs with PredDefs in place of PredNodes passed the independent audit. Only propext, Classical.choice and Quot.sound for the node and all 29 public declarations checked in this batch. Official PathNodes build pending. No heartbeat changes. PthPathDiff sets backward.isDefEq.respectTransparency false.
+
+The squared estimate is 16 Λ₁² Λ₀ τ h. With c = 1/100 the remaining squared margins after log absorption are 9944 η and 51241 η. The coefficient argument is at L8362–8380 in the current TeX. The reference to L8330–8352 is stale. No change of statement requested.
+
+Added Section7/Proofs/PthCoefChange, PthCoefDev, PthCoefGain, PthCoefSum, PthCoefSupport, PthPathDiff, ArrProbeVolume, OutAffineProjection, OutAffineLabel and Section9/Proofs/LngCShellLocal, OmiRegularSplit. The two affine modules and ArrProbeVolume built in Lake. ArrProbeVolume takes the fixed-family probe volume estimate explicitly. LngCShellLocal requires slab witnesses with budget, capacity and support estimates.
+
+C1 compares the two suffix weights, C2 continues long_inherited, C3 the local capacities, C4 the matching probability, C5 the labelled affine partition and C6 the single-orientation path difference.
