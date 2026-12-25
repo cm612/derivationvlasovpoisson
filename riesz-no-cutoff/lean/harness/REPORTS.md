@@ -1280,3 +1280,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:13 UTC — N8 uniform outer spatial constant
 
 `mid_kout_spatial_explicit` in MidN8OuterUniform.lean exposes the explicit outer second-row constant max(M,0) Cr+1 in the spatial marginal bound M and radial Cr, hence a single constant for all times rather than separate existential constants. Includes d=0. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:15 UTC — N8 exact outer centering variance
+
+`mid_centered_vector_row` in MidN8CenteredRow.lean proves the real vector variance identity ∫‖F−EF‖²=∫‖F‖²−‖EF‖², from integrability and second moment. Hence the centered outer row inherits the actual radial bound without any factor. Strict build and standard axioms.
