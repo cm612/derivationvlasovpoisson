@@ -2825,3 +2825,10 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W1 — 2026-12-25 15:29 UTC — near/repeated: predicate-independent finite reindexing
 
 `W1HatFiniteIndex.lean` passes pinned Lean 4.37.0 with the actual Mathlib cache and `#print axioms` returns only propext, Classical.choice, Quot.sound for `w1_hat_repeated_index_generic` and `w1_hat_tube_weights_generic`. These are exact generic identities for any fine predicate (not a translated/untranslated surrogate): the repeated three-label weights are reindexed on injective Fin 3 tuples, and the weighted tube count is exactly q/z² times the fine-pair cardinality. They require no model-specific imports, so are checked independently of the missing SignedDefs/RestartDefs oleans. The active near/repeated drafts now use these helpers and have no RList hypothesis: the final wrappers `w1_hat_prop_near` and `w1_hat_prop_repeated` have precisely the stronger arr_hat_On form requested by W2 (only the price and row hypotheses). The direct import check still lacks SignedDefs.olean; a narrower genuine-source build of SignedDefs/RestartDefs is running, and the public Lake cache has no artifacts for this repository revision. No unverified module pushed.
+
+
+
+### W2 — 2026-12-25 15:34 UTC — join the fixed-colour exterior cap and translated test
+
+`w2_hat_ext_fixed` combines the original cap/selection and the translated class test on a measurable joint good event. The actual external cost remains unchanged. Pinned Lean build and transitive standard-only axiom audit passed.
+
