@@ -2858,3 +2858,9 @@ Assembles DenseGridAnalyticInput on the actual supported sparse sequence from ex
 ### 2026-12-25 20:11 UTC — W2 Part B: Dense/ShortFrameBackwardCompact
 Every compact physical crossing state pulls back into a uniform compact initial phase region. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CommonFrameAnySmaller
+Common field and score caps need the compatible family only on the final short observation interval. Pinned Lake build and standard-only axiom check passed.
+
