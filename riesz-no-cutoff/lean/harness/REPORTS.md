@@ -2244,3 +2244,7 @@ mid_annulus_raw_reg proves the raw annular cutoff is C1 globally, including zero
 ### Dot P — 2026-12-25 23:32 UTC — N9: uniform raw annulus full pair derivative for legitimacy
 
 mid_annulus_raw_grad_uniform gives the uniform rough bound needed by differentiation under a fixed-law mean, not used in quantitative estimates. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:33 UTC — N9: differentiate and continuously average under fixed transported law
+
+mid_fixedlaw_reg proves continuity, phase differentiability and continuous phase derivative under a fixed finite transported law. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
