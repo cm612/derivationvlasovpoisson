@@ -185,3 +185,7 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - Yours are `ext_sum` and `out_tests`: work on both in parallel, with separate writers and file prefixes. `near_sum` is with W1, `matrix_sum` with P, `hat_tests` with W2: do not start them. If `out_tests` needs one of them, take it as an explicit hypothesis with the exact statement of the node.
 - `out_tests` has not been fully audited here: before the long estimates check every clause on the extreme parameters, and report at once any clause which looks false, with the parameters.
 - Use the score only through its bounds, its Lipschitz constant and its jets; list every exception in REPORTS-C.
+
+## 2026-12-25 12:45 UTC — shared input for `out_tests`
+
+- W2 will push a pullback module for `hat_tests` (measurable witness through the exact joint law of the array and the translated one). If `out_tests` needs the same step, reuse it from `dot/w2` and do not write a second one. W2 has also checked that the scalar margin of `OutTests.const` fits (`N τ^4 R = N^(97305 η)`, below p by `3010 η`), provided the translated pair/row budget is `O_L(N τ^3)`; prove this budget first.
