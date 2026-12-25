@@ -1136,3 +1136,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:09 UTC — N3 actual N2 impulse unconditional
 
 `mid_N2_A_bounds` in MidN3Final.lean proves the true N2.n2A measurable and |A|≤C c^(-1+d)/ν, common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν), uniformly in all marks, on the physical scales of N3. No extra row or time-integrability input remains, nor N loss. It uses the checked N2 law adapter and sharpened instantaneous row bound. Helper mid_N2_A_measurable. Both strict build, standard transitive axioms. Combined with previous mid_translation_scale_small, mid_common_translation_product and mid_enlarge_shell, the analytic common-translation job is now ready for N4–N7.
+
+### Dot P — 2026-12-25 16:09 UTC — N3 final actual translation law
+
+`mid_N2_translation` in MidN3Translation.lean closes the requested common-velocity translation for exact N2.n2A, with bounded cost in original product law and c/2 shell-displacement allowance at every λ∈[0,1]. Hypotheses are only the actual midpoint smallness with fixed constants, physical scales and strong profile/reference frame; no analytic placeholders. Strict Lean and standard axioms. N3 complete at fixed scales. Eventual compact-shell specialization follows the frozen mid0First strict margin.
