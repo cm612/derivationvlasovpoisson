@@ -1480,3 +1480,7 @@ MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocit
 ### Dot P — 2026-12-25 18:46 UTC — actual low-velocity phase visit
 
 `mid_phase_visit` proves the exact a³b³ probability of the physical simultaneous spatial/velocity visit by the time-s law, using shifted measure preservation, uniform phase density and exact product closed-ball volume. In particular b=2ν gives the ν³ volume required for the ∂ᵥ cutoff row and discarded low velocities. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:47 UTC — exact derivative chain for physical annulus
+
+MidAnnulusChain.lean proves global differentiability of the actual velocity cutoff, local spatial annulus amplitude, and `mid_annulus_chain_bound` for the product composed with differentiable relative position/velocity maps. The two terms have their exact local supports: spatial C |Y|^(-1−α)‖DY‖; velocity C ν⁻¹ |Y|^(-α)‖DW‖ only on ν≤|W|≤2ν. Includes both transition boundaries; arbitrary base velocity. Strict build and standard axioms for all three declarations.
