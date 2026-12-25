@@ -3090,3 +3090,8 @@ Uniform oriented Coulomb encounters need the actual profile only up to the physi
 ### 2026-12-25 20:42 UTC — W2 Part B: Dense/CanonicalActiveParameters
 W1's verified nonlinear parameter jets give the full pure and mixture derivative bounds on the actual supported grid. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ClosedBoxScoreContinuity
+Uniform Hessian bounds give continuous actual closed-box score coordinates even on the parameter faces. Pinned Lake build and standard-only axiom check passed.
+
