@@ -914,3 +914,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### 2026-12-25 14:42 UTC — W2: Fisher spectral comparison
 
 `infoGram_quad_integral` and `infoGram_spectral_of_frame` give the integral of the squared score combination and its exact Loewner sandwich. Build and standard-axiom check passed. Next: actual centered frame and information estimate.
+
+### 2026-12-25 14:43 UTC — W2: `eq:average` reduction
+
+`infoGram_average_of_gap` applies the proved full-posterior lemma to a uniform information gap, retaining the factor tending to one and all scale assumptions. No new probability hypothesis is used beyond the exact posterior inputs and the gap. Lean build and standard-axiom check passed. Next: identify the information gap from the evolved score frame.
