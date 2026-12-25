@@ -3120,3 +3120,8 @@ Uniform coordinate scores and Hessians yield density and derivative envelopes. P
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/RelativeFieldChange
 Relative log-density changes give a dominated pointwise change of the actual uncut field. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/VelocityScoreParameterContinuity
+Uniform spatial score Lipschitz bounds turn relative log-density continuity into physical-score continuity. Pinned Lake build and standard-only axiom check passed.
+
