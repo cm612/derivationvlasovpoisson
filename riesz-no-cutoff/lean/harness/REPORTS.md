@@ -3175,3 +3175,8 @@ Both actual canonical pure Fisher matrices are the exact initial and evolved cen
 ### 2026-12-25 20:47 UTC — W2 Part B: Dense/PhysicalScorePair
 A single physical phase-time neighborhood works for all oriented initial score pairs across the compatible profile ball. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:47 UTC — W2 Part B: Dense/PhysicalRetainedGrid
+Both crossed and same-group lattice bounds hold on the same genuine uncut propagator with explicit uniform constants. Pinned Lake build and standard-only axiom check passed.
+
