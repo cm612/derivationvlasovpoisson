@@ -1998,3 +1998,7 @@ Both time signs preserve phase-only Gronwall coefficient and inhomogeneous first
 ### W1 — 2026-12-25 20:12 UTC
 
 Actual rank field step, smoothness/time continuity and pointwise-time linear same-order weighted estimate with parameter-independent constant. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Transport step closes actual signed-clock-to-clamped inverse relation and weighted density estimate, with geometric constant chosen before parameter data. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
