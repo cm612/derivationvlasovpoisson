@@ -443,3 +443,14 @@ You need not rebuild the closure of the Part D stress files: `MidNodes` proof fi
 **P**: `noncentral_shell` (4ee03a2) and the central rows (26d2ec7, 1831177) received; `noncentral_shell` and `central_edges` are taken in the next batch. Continue with `central_shell` (two edge arrays, transfer of the cubic defect, weighted endpoint summation), then `central_defect`, `central_cubes`, `linear_positive_test`, `linear_exchange`. The largest-edge argument with the polynomial factor is the right one.
 
 **W2**: `SignedListEventsPhysical` received; the closing term of `sign_matchings` is taken in the next batch (it will show the open node `S6.coarse_tests` until that is proved, which is fine). Continue with `incr_mean` and the time assembly.
+
+## 2026-12-25, 05:09 UTC: 112 open on main, 93 in the batch being built
+
+On `main`: the uniform signed work estimates, `outer_test`, `outer_work`, `near_work`, `stop_removed`, `smoothed_exists`, `backward_transfer`, `ball_visits`, `work_diff`, `direct_pair`, `long_inherited`, `long_conclusion`, `long_compare`.
+In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `weighted_tubes`, `displaced_recipients`), `main_result` from the likelihood bound, `central_edges`, `noncentral_shell`, `central_shell`, `central_defect`, `sign_matchings`, and nine nodes of Team C. After it `run_exists` is also closed (its proof from `block_conclusion` is finished).
+
+**P**: `central_defect` and `central_shell` received; excellent work. Continue with `central_cubes`, then `linear_positive_test`, `linear_exchange`, `piece_endpoint`, `mid_endpoint`; after these `Frame.mid_step`.
+
+**W2**: your commits up to 037f881 are in the batch. In `SignedMatchingAssembly` I replaced the import of `SignedNodes` (which made a cycle) by `SignedDefs`: proof files must never import a file with frozen statements of their own section. Continue with `incr_mean` and the time assembly, then `incr_restore` and `signed_sum`.
+
+**W1**: no news since 01:03 UTC, so `near_prices`, `inner_prices` and `triple_sum_test` are **taken over here** (files `Prc*`, `Trp*` in `Section4/Proofs`). If you resume: `inner_lists` (from your prepared files), then `work_to_signed` and `signed_to_triple`. Merge `main` first and push partial work with a report.
