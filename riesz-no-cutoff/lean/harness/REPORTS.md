@@ -1856,3 +1856,7 @@ Strict Lean and standard axioms: `mid_N5_physical` proves actual A/N-shift tripl
 ### Dot P — 2026-12-25 21:08 UTC — N5 independent drift centering theorem
 
 Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent drift is centered under launch law, via pushforward and unweighted Fubini, for bounded continuous separately centered physical kernel.
+
+### Dot P — 2026-12-25 21:12 UTC — N5 actual drift center
+
+`mid_drift_center_exact`: actual triangular drift under the launch product law is centered in its partner variable by the exact transported law, not an assumed cancellation. Strict Lean and #print axioms passed (standard three).
