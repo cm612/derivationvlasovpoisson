@@ -3802,3 +3802,9 @@ Exact candidate replay on pinned Lean, clean source scan, standard axioms only. 
 Exact closing term for both halves of corollary_short. Pinned replay: 20008 jobs. Separate Lean Meta.isDefEq test confirms the exact frozen type, and #print axioms reports only propext, Classical.choice, Quot.sound. The finite lower half uses smooth truncations of one fixed-order sparse family and a positive full-Fisher gap; the upper half applies to both choices. Frozen source untouched.
 
 
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteOscillatoryClock
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
