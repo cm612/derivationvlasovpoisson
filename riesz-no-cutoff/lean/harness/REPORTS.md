@@ -1076,3 +1076,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:51 UTC — N4 double projection change of variables
 
 `mid_double_projection_majorant` in MidDoubleProjection.lean removes arbitrary common-velocity shift at bounded cost in the exact two-phase reference law; then integrates enlarged weight A in k and derivative D in i. If their respective first rows are L,R, the double integral is ≤C L R, no power loss. This applies for each λ in the chord formula to L=B^(2d)/N, R=M₁. Strict module build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:56 UTC — N4 exact chord identity
+
+`mid_velocity_chord` and `mid_velocity_chord_inner` in MidChord.lean establish the true translated observable difference as an integral of its velocity derivative over 0≤λ≤1, including the exact N^-1 factor for impulse A/N and arbitrary large displacement relative to r/h. No Taylor smallness imposed. Both strict module and standard transitive axiom checks pass.
