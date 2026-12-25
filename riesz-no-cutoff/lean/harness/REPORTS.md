@@ -2930,3 +2930,9 @@ A common strictly positive spectral interval follows from compact density caps a
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/UniformTransportDensityCap
 Normalized densities throughout the admissible profile ball have one global upper bound, preserved under exact transport. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ActiveBumpNorm
+The centered lattice vector has norm at most the square root of its uncentered second moment. Pinned Lake build and standard-only axiom check passed.
+
