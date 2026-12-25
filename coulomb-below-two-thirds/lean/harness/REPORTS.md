@@ -2552,3 +2552,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: exact third-edge field
 
 `w2_hat_strong_third_base`: Joint translated triple count and ordinary near-degree removal preserve the strong third budget. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: short boundary transfer
+
+`w2_hat_strong_boundary_transfer`: Past radius at most a boundary bin and the short clock imply ordinary Fine at κ+1. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
