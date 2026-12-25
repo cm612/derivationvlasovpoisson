@@ -1074,3 +1074,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:41 UTC — normalizing partition jets at every parameter order
 
 `w1_partition_taylor_all` strengthens the already verified initial partition construction to C^∞ in the active parameters on the open 3a box and integrates every affine exponential Taylor jet with relative operator norm bound (C(0)m³)^j Z, without dimension loss. This includes the fourth parameter derivative needed for compactness in the manuscript iteration. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:43 UTC — dimension-free mixed phase/parameter bump covector
+
+`w1_param_covector_phase_jets`: the ℓ-dimensional parameter covector z↦∑ h_i(z)e_i^* is C^{M+10}, with every phase derivative order r bounded by C(r)m^{3+r} in operator norm, hence C(r)m^9 through r=6. Strict Lean and axioms: only standard three. This is the sharper dimension-independent version of the initial mixed derivative ingredient used in eq:param-der.
