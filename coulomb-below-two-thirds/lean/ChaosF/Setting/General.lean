@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Final.Extras
+public import ChaosF.Final.ExtrasDefs
 
 /-! # Part F: the objects of the setting for an arbitrary pair force `K : ℝ³ → ℝ³`
 

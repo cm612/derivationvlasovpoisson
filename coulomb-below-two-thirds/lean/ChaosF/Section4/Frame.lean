@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section5.MidNodes
+public import ChaosF.Section5.Proofs.MidFrameRoot
 public import ChaosF.Section4.Proofs.FrameFineFinal
 public import ChaosF.Section4.Proofs.FrameFineLocalFromNodes
 public import ChaosF.Section6.RestartNodes
@@ -117,8 +119,8 @@ theorem mid_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.frame_mid_step_proof χ hχ Bs T pad Cf cf a ha r hr S5.canon_lists S5.mid_endpoint S5.mid_transport contact_lists
 
 /-! ## Sections 6 to 8 -/
 
