@@ -1660,3 +1660,7 @@ Strict Lean and standard axioms: `mid_impulse_joint_measurable` proves joint pha
 ### Dot P — 2026-12-25 19:48 UTC — N4/N7 joint measurability of transferred coefficient
 
 Strict Lean, standard axioms: `mid_velocity_transfer_measurable` follows from joint measurability of U and its velocity derivative under the actual continuous profile score.
+
+### Dot P — 2026-12-25 19:49 UTC — N4/N7 transferred coefficient first row
+
+Strict Lean and standard axioms: `mid_velocity_transfer_row` obtains the exact C(M+D) rate and integrability of the physical score/divergence coefficient using only first rows of U and its derivative.
