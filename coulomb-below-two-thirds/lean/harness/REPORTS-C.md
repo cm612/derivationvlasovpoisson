@@ -1229,3 +1229,7 @@ Part B, VarSup/GramError. Coordinator varSup_gram_error v U J H K M hk hm compar
 ### 2026-12-25 17:53 UTC — Compress a Hilbert–Schmidt operator without dimension loss
 
 Part B, VarSup/Compression. C4 varSup_compression v B hb hv R hR, cost B² for the squared norm. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Convert the smallest-scale entry bounds into the supercritical power
+
+Part B, VarSup/ScaleGap. C2 varSup_scale_gap hα a b M ha hb with ≥ a m^10 entries of size ≥ b m^(α−7) and fixed squared error. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
