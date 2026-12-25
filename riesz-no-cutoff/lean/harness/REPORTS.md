@@ -916,3 +916,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 14:53 UTC — N3 product-law change of variables
 
 `RieszChaos.ProofsB.mid_common_translation_product` in MidShiftProduct.lean: exact joint two-phase reference measure `(vlasovMeasure f s).prod (vlasovMeasure f s)` under a common bounded velocity shift, depending on both phase marks, with Lipschitz smallness only on the common-velocity fibre at fixed positions and relative velocity. The result bounds all nonnegative measurable tests at constant cost, uniform in the reference time. Helpers `mid_velocity_shear_integral`, `mid_common_translation_pair`, `mid_phase_pair_integral`. Four axioms audits standard only, strict module checks pass; source data unchanged. Next the actual impulse bounds/variation and majorant.
+
+### Dot P — 2026-12-25 15:00 UTC — N3 co-moving variations
+
+`mid_common_velocity_variation` in MidVariation.lean, with `mid_flow_lip` and `mid_single_velocity_variation`: for every launch time, common increment a changes the relative positions by at most C u³‖a‖ and relative velocities by C u²‖a‖. Absolute velocities unrestricted; free part cancels exactly. Strict Lean compile and all three transitive axiom checks pass, standard axioms only.
