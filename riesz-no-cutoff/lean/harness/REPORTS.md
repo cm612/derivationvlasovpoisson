@@ -1727,3 +1727,6 @@ Normalized exponential data satisfy a uniform global log continuity estimate in 
 
 ### 2026-12-25 18:12 UTC — W2 Dense: InitialLogLipschitz
 Uniform global Lipschitz bound for the initial log-density. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: AffinityContinuityFromLogs
+Pointwise profile continuity for the actual marginal affinity from transported log-density bounds. Pinned Lake build and standard-only axiom check passed.
