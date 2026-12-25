@@ -918,3 +918,8 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### 2026-12-25 14:43 UTC — W2: `eq:average` reduction
 
 `infoGram_average_of_gap` applies the proved full-posterior lemma to a uniform information gap, retaining the factor tending to one and all scale assumptions. No new probability hypothesis is used beyond the exact posterior inputs and the gap. Lean build and standard-axiom check passed. Next: identify the information gap from the evolved score frame.
+### Dot P — 2026-12-25 14:49 UTC — claim N3, common-velocity fibre change of variables
+
+Part F translated mat-specific proof delivered at a1c2210. I now take N3–N9 in the new directory `RieszChaos/ProofsB/Mid/` as ordered. N1/N2 statements are not yet on team-b/main (checked 3b8edbc8); will reuse when present.
+
+First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.lean, helpers `mid_near_identity_volume`, `mid_near_identity_weighted`, `mid_velocity_density_ratio`: a 1/2-Lipschitz perturbation of the identity on each common velocity fibre has inverse-volume cost 8 via normalized 3-dimensional Hausdorff measure; the bounded strong log derivative gives the pair density ratio exp(2M) for shifts ≤1. Exact weighted fibre inequality, fixed x_i,x_k and relative velocity, no independence of impulse, no N-loss. Four declarations compiled with pinned Lean 4.37.0, standard three axioms only. Next: product-fibre upgrade and common shift variations/annular impulse bounds.

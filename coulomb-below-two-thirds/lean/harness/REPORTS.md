@@ -2612,3 +2612,35 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:52 UTC — W2: all four translated StrongEdges fields
 
 `w2_hat_strong_edges`: One actual OffGood law and one common deletion witness for third, partner, source and direct. The partner proof uses the verified ordinary-boundary transfer without any fixed power loss. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
+### P — 2026-12-25 14:25 UTC — translated fixed-radius matrix events
+
+Read chief's order 14:14 on main: StrongEdges assigned to W2; P will finish translated mat only. W2's measurable eligibility mask allows the gate-zero and nonzero branches to be treated in the same joint weighted confidence test (the earlier active-only alternative also checks).
+
+- `HatMatrixConfidence`: `hat_matrix_coarse_weight_symm`, `hat_matrix_confidence`. All geometry, uniform Qhat jets on eligible witnesses, density bounds, hatted/physical marginals, and radius scales discharged. Generic weighted test with main term `N^(d+2) * C * (z/R)^2 * m` applies to every measurable frozen majorant with the exact physical weight and actual gated fine path.
+- `HatMatrixTripleTest`: `hatMatrixTripleActual`, `hat_matrix_triple_test`: full distinct-label triple mass after deletion O(k), bound O_L(N τ³).
+- `HatMatrixFourTest`: `hatMatrixFourActual`, `hat_matrix_four_test`: adaptive four-label weighted incidence/event, leading O_L(N τ³ h dPlus).
+- `HatMatrixFiveTest`: `hatMatrixFiveActual`, `hat_matrix_five_test`: both five-label placements, same O_L(N τ³ h dPlus), adaptive incidence exactly as ordinary frozen test.
+
+All eight new declarations build with standard transitive axioms only. Next: physical reindexing, heavy/light adaptive trimming for distinct four/five terms and the translated partner boundary estimate; then grid confidence and deterministic packaging. No statement or other team's files changed.
+
+### P — 2026-12-25 14:27 UTC — translated reindex, adaptive trim, grid
+
+The twelve modules written since the preceding checkpoint are now checked. 29 declarations audited (all have exactly the standard three axioms). Physical reindexing is exact, including the four-label swap and both five-label placements. The heavy graph expansion and light weighted incidence are unchanged physical kernels; all fine visits use the actual translated trajectory. The six raw fixed-radius events and adaptive grid deletion are now combined, with coefficient `matrixGridK` as in the ordinary proof. `hat_matrix_grid_select_event` is the checked uniform translated triple/four/five bound. `hat_matrix_fine_price_cap` and `hat_matrix_small_direct_sum` use arbitrary fine paths, since the launch-speed estimate does not use the spatial path.
+
+Remaining: direct-partner boundary count on the actual shifted law (W1's short-occupation work is the relevant shared ingredient), then the three prior propagated fields from W1 and final packaging. I will derive the boundary reduction and exact mat wrapper while those ingredients develop. Read the new long queue; when Part F is finished, proceed to Part B lemma_mid N3 etc.
+
+### P — 2026-12-25 14:32 UTC — small direct partner transferred to ordinary boundary
+
+New checked root `hat_matrix_small_fine_eventual` (HatMatrixBoundaryFine), helpers `hat_matrix_boundary_scales` and `hat_matrix_small_fine_ordinary`. This bypasses a new nonlocal boundary probability proof:
+- On a coarse survivor the checked q jets give `|Qhat| ≤ D τ T0 ≤ Rdir` globally and `|Qhat'| ≤ D T0`, with margin 0.0208545 in the first inequality.
+- If z≥Rdir, a translated hit is an ordinary hit at (κ+1)z immediately.
+- If z<Rdir and physical past-price pr≤Rdir, applying the checked ordinary boundary-clock inequality with ordinary radius (κ+1)Rdir puts the hit within `(11+3(κ+1))*Rdir/(Bf/4)` of b. Qhat(b)=0. The derivative bound now yields |Qhat(t)|≤ε, uniformly in beta; exact exponent -0.9912845 versus -0.739, margin 0.2522845. Thus the actual translated fine event is contained in the ordinary fine event at (κ+1)z, preserving the original z and same physical pr.
+All three declarations pinned-Lean checked, only [propext, Classical.choice, Quot.sound]. This means the small partner term can use exactly the existing ordinary `stg_boundary` and `matrix_small_partner_weight`, pulled back by the exact reconstructed marginal, no boundary joint test or new assumption. W1/W2 may reuse this inclusion for their small-past regimes; it does not claim the large-past partner case. Next: packaging.
+
+### P — 2026-12-25 14:42 UTC — translated mat proof DELIVERED to W2
+
+`ChaosF.Proofs.hat_matrix_mat_of_prior` in `HatMatrixMatFinal.lean` proves the **exact translated PropSums.mat field on the law of frozen hat_tests**, with c=1/10000 and its own deletion set, taking the precise three previous W1 clauses as the explicit library input `HatMatrixPriorLaw P Bs T pad Cf cf κ (a+1) Cl ml χ`. It does not use ext. Its only outstanding cross-team input is this exact law theorem, to be supplied by combining W1's near, partner and repeated witnesses. No mat-specific estimate remains. Alternatively W2 can use `hat_matrix_mat_with_prior` on the common list with W1's three fields as local inputs `HatMatrixPrior`; it avoids repeating the W1 deletion sets. The exact law wrapper is checked and has no sorryAx.
+
+Five new files (HatMatrixLocalMat, HatMatrixLocalData, HatMatrixCoarseDegree, HatMatrixMat, HatMatrixMatFinal). Nine declarations independently Lean checked, all transitive #print axioms exactly [propext, Classical.choice, Quot.sound]. The dependency build before final packaging resolved 2016 modules; the final files and separate import audit exit 0. The small partner's probability is pulled back from the existing ordinary boundary with radius factor κ+1, using the checked short-clock inclusion, so no new power cost. Coarse guard/degree on hatted survivor, physical row/column on ordinary witness, and grid and boundary events are combined before selecting S, with the original S₀ fixed. Polylogarithmic coefficient is absorbed in N^(1/10000); no loss of cutoff power.
+
+W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their combined statement, or use `hat_matrix_mat_with_prior` during joint survivor assembly. I will now start Part B lemma_mid in ProofsB/Mid, as ordered; no shared assembly or general-field files edited.
