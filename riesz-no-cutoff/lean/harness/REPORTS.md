@@ -1827,3 +1827,6 @@ Uniform classical existence, short-time actual characteristics and field, spatia
 
 ### 2026-12-25 18:31 UTC — W2 Dense: LogTransportUniqueness
 The logarithmic transport metric propagates zero difference over any common finite window by slabs, without a continuity assumption on a supremum over velocity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: SmoothDatumFrame
+Every smooth fixed datum gives the genuine short-time Coulomb frame through the existing soft-frame construction, on the identical physical interval. Pinned Lake build and standard-only axiom check passed.
