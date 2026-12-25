@@ -1924,3 +1924,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:33 UTC — N6 four-mark marginal law
 
 `mid_map_quad`: exact law of four independent marks in iterated product form. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:35 UTC — N6 four-mark coefficient
+
+`mid_N6_quad_coeff` integrates the actual four distinct labels, with arbitrary nonnegative remainder/force and impulse-square rows. Integrates m, then j, then k, force sourced at either i or j. No extra N. Strict Lean and standard transitive axioms.
