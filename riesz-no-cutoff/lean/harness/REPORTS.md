@@ -1941,3 +1941,6 @@ Transport the exact radial product to the earlier physical time and put the subs
 
 ### 2026-12-25 18:45 UTC — W2 Dense: outer-ball frame bounds
 The same verified window and caps apply on the whole supplied outer ball, including all doubled local parameter boxes that stay there. The earlier inner-ball statement is preserved. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: EncounterMatrix
+The actual signed encounter matrix is self-adjoint, and the filtered grid sum is exactly the squared Frobenius norm of its off-diagonal block. Pinned Lake build and standard-only axiom check passed.
