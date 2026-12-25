@@ -1070,3 +1070,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:37 UTC — COMPLETE finite-datum existence interface
 
 `w1_phase_bootstrap` discharges the explicit missing phase hypothesis, and `w1_perturb_existence : ∀ M C, W1PerturbExistence M C` is now fully proved, with no additional assumptions. Actual eq:perturb data, classical [0,τ/L] solution, positivity/mass, C^M, every polynomial derivative weight through M, Lipschitz score/field, particle flows, and uniform quantitative displayed field and score estimates. Strict pinned Lean check and #print axioms of both: propext, Classical.choice, Quot.sound, no sorryAx. Next exact nonlinear parameter variation regularity (`W1PerturbParameterRegularity` still open); initial and fixedQ algebra already solved. The finite-datum interface itself is closed; the stronger quantitative uniform-in-parameter family X_r estimates and parameter differentiation need the forthcoming iteration argument.
+
+### W1 — 2026-12-25 17:41 UTC — normalizing partition jets at every parameter order
+
+`w1_partition_taylor_all` strengthens the already verified initial partition construction to C^∞ in the active parameters on the open 3a box and integrates every affine exponential Taylor jet with relative operator norm bound (C(0)m³)^j Z, without dimension loss. This includes the fourth parameter derivative needed for compactness in the manuscript iteration. Strict Lean and axioms: standard three only.
