@@ -2044,3 +2044,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:26 UTC — N7 ik common translated chord
 
 `mid_ik_chord_transfer`: exact nonnegative integral transfer of the force-weighted whole quadratic chord using common velocity shift bounded cost and physical squared-impulse majorant. Force norm remains unchanged under common velocity translation. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:27 UTC — N7 fully integrated scalar cancellation
+
+`mid_N7_triple_transferred`: true scalar difference multiplied by score/outer force, at fixed i. Integration in k cancels its linear response, yielding (S κ C₂² M₁/N²)² from true scalar remainder first row. Strict Lean and standard transitive axioms.
