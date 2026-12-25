@@ -1411,3 +1411,6 @@ Use the summable time-integral budget to obtain convergence for almost every tim
 
 ### 2026-12-25 17:43 UTC — W2 Dense: CategoryClosure
 Exact likelihood-event monotonicity and residual-set closure from finite-time and integrated good sets. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: ProfileJets
+Embed the actual bounded-smooth profile topology into the countable product of bounded derivative jets. Pinned Lake build passed; all public declarations audited with only standard axioms.
