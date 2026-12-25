@@ -1670,3 +1670,6 @@ The actual observed probability-law affinity is at most 1. Pinned Lake build and
 
 ### 2026-12-25 17:54 UTC — W2 Dense: ScaledSummability
 Quadratic sparse-window information yields fixed-time rescaled summability, with no uniform lower bound on observation time. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: PositiveProductRate
+Uniform positive-part posterior transfer under the actual infinite product parameter law, without assuming an averaged-affinity bound. Pinned Lake build and standard-only axiom check passed.
