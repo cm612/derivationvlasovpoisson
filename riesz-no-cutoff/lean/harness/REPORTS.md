@@ -1982,3 +1982,7 @@ Same projection estimates on an arbitrary time subset, no extension of path outs
 ### W1 — 2026-12-25 20:04 UTC
 
 Defines exact rescaled joint Picard data and regularity/majorant predicates for the Volterra rank induction. No additional axiom or new hypothesis on frozen headline. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Actual rank regularity propagates with bounded same-order density jets, and order-zero weighted bound is independent of rank. Initial regularity and initial bound also closed. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
