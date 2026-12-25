@@ -1233,3 +1233,7 @@ Part B, VarSup/Compression. C4 varSup_compression v B hb hv R hR, cost B² for t
 ### 2026-12-25 17:53 UTC — Convert the smallest-scale entry bounds into the supercritical power
 
 Part B, VarSup/ScaleGap. C2 varSup_scale_gap hα a b M ha hb with ≥ a m^10 entries of size ≥ b m^(α−7) and fixed squared error. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Derive the full Fisher gap from the encounter and score estimates
+
+Part B, VarSup/FisherGap. Coordinator varSup_fisher_gap hα hT L H E S hL hH hE hS a b B K ha hb hB. Shared δ and m₀ fixed before profiles and parameters. Under common operator profile bounds, initial score Gram identity with upper spectral bound, bounded reference Gram error and the explicit smallest-scale entries, obtains posteriorFullHSSq ≥ (a b²/4) m^(2(α−2)). These are hypotheses, not an unconditional information estimate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
