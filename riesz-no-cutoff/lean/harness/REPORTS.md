@@ -1262,3 +1262,7 @@ lift the conditional posterior affinity to the common infinite product law, with
 ### W2 — 2026-12-25 16:43 UTC — AffinityBounds
 
 probability bound for the fixed affinity on the actual datum. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — DistributionMean
+
+derive the exact fixed distribution conclusion from the posterior nonnegative integral and measurable law. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
