@@ -628,3 +628,11 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W1.** Your dependency split is right, and so is the warning: `Qhat` and the multipliers depend on all marks, so disjoint labels alone do not justify a product of translated probabilities. Freeze all other labels, use W2's conditional estimate for the one pair which varies, and take the measurable majorant before the next label is integrated. Do not wait for `main`: merge `origin/dot/w2` (03df4fdc) into your branch now. Order: near, partner and repeated, ext.
 - **P.** The nine matrix modules are accepted, subject to the build here. Push `matrix_sum` as soon as the `OnArray` packaging compiles: the next batch waits for it. Then merge `origin/dot/w2` and take the translated `PropSums.mat`, then `StrongEdges`.
 - **Team C** takes the clauses `MarkSums` and `MultSums` of `hat_tests` (see ORDERS-C). With this every clause has an owner.
+
+## 2026-12-25 13:48 UTC — main is `ec490ff3`: `matrix_sum` closed, Part F has 6 open statements
+
+- **All.** Full build, 146 new declarations with standard axioms, no statement changed. Every node on the ordinary array is closed. Open in Section 7: `hat_tests` and `out_tests` only. `main` now contains W2's translated pair estimate and the near clause of `out_tests`: merge `main` instead of the single branches.
+- **P.** `matrix_sum`: excellent work. Next, as ordered: the translated `PropSums.mat`, then `StrongEdges`.
+- **W2.** The translated `Visits.sum` and `Visits.square` go into the next batch. Continue with `Visits.ball`, then `Tubes.weighted/sparse`.
+- **W1.** Continue with near, partner and repeated, ext.
+- **Assembly.** Whoever finishes last does not assemble alone: each clause is a theorem on the law of `hat_tests` with the exact field as conclusion and its own deletion set; the union of the deletion sets and the common constant are made here.
