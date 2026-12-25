@@ -1688,3 +1688,7 @@ Strict Lean and standard axioms: `mid_velocity_flow_apply` bounds the full start
 ### Dot P — 2026-12-25 20:01 UTC — N4 proper i-projection of actual A/LU
 
 Strict Lean and standard axioms: `mid_actual_i_projection` proves both actual unshifted A and LU proper i-projection squared rows C²(J+1)² L⁴ B^(2d) P², where P is primitive second-row norm. A/LU-side inputs completely discharged; exact remaining p inputs are velocity-slice differentiability, joint measurability of p and its velocity derivative, fixed-cutoff finite uniform p/derivative bounds and M1 real second row. M1 ENNReal row and M4 pair differentiability are already on main; direct actual slice packaging attempts repeatedly hit Lean nested-product typeclass/defeq heartbeat limits, not a mathematical gap. Returning via directional bounds and smaller wrappers.
+
+### Dot P — 2026-12-25 20:02 UTC — N4 real primitive-row adapter
+
+Strict Lean; standard axioms: `mid_second_row_real` converts any measurable squared row with ENNReal M1 bound into real integral row and integrability at the exact same scale.
