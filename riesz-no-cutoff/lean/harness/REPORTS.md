@@ -1248,3 +1248,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:59 UTC — N7 j-column
 
 `mid_N7_j` in MidN7J.lean proves at fixed i,k the precise ≤(‖t‖ D S κ)² conditional squared norm, with S the bounded velocity score, κ the outer force row, and D the first row of the p chord. The explicitly required hIBP identity is the physical tilde-g projection integrating the j velocity derivative onto the score; the g term has zero projection. Integrating i,k using N2 C₂ gives κ C₂ D/N. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:00 UTC — N7 i,k column
+
+`mid_N7_ik` in MidN7IK.lean proves (κ X M₁/N)² at fixed j when the canceled linear term leaves the second-chord first-row weight with joint i,k integral C₂²(h/r)M₁/N². This precise hweight input is the N3 double common-translation estimate with enlarged-shell majorants and one derivative row; outer force F may depend on i,j. It remains to instantiate hweight with the actual shifted A² and M₁ physical row. Strict build and standard axioms.
