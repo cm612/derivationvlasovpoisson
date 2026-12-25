@@ -2221,3 +2221,8 @@ A stable separated crossing contributes a signed raw grid entry using only the s
 ### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortEncounterCount
 An exact short-strip crossing region yields its one-scale raw grid Frobenius bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortFieldParameter
+A dominated parameter derivative passes through the actual singular Coulomb field without any force regularization. Pinned Lake build and standard-only axiom check passed.
+
