@@ -2690,3 +2690,10 @@ W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their com
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_PartnerBound` is the exact analogue of `arr_DBound` for any suffix visit predictor: the original physical prices and matrix weights are unchanged. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — reindex the translated direct pair price
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_index` records an exact equality with the two-label test. Pinned build and transitive standard-axiom audit passed.
+
