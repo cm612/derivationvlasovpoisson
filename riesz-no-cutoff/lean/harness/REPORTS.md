@@ -2000,3 +2000,8 @@ An actual pulled-back parameter score satisfying the integral equation is the li
 ### 2026-12-25 19:05 UTC — W2 Part B: Dense/SparseWindowSequence
 Strict sparse observation populations enforce the exact separation and budget exponents. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/DiagonalActualBound
+Physical Vlasov regularized same-group kernel has an aperture-seven L² bound, plus bounded remainder. Pinned Lake build and standard-only axiom check passed.
+
