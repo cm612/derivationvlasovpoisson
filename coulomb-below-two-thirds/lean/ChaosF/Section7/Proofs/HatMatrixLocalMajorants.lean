@@ -68,4 +68,31 @@ theorem hat_matrix_triple_major_facts {N : ℕ} (F : Pred) (L : Restart N) (back
     (fun w=>mul_nonneg (div_nonneg (by unfold charge; positivity) (sq_nonneg _)) (hQ₀ w))
     (fun w x=>congrArg (fun b=>charge N/z^2*b) (hQf w x))
 
+/-- Five-label envelope: all physical auxiliary edges are unchanged
+when only the partner offset is varied. -/
+theorem hat_matrix_five_major_facts {N : ℕ} (F : Pred) (L : Restart N) (back third : Bool)
+    (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf Λ : ℝ) (hF : F.Setup (L.I.from' back) P Bs T pad Cf cf N)
+    (hL : L.Ok F Λ) (hpad : scTau N≤pad/2) (z : ℝ) :
+    let Q := fun w : Fin 5→Phase=>charge N/z^2*matrixFiveAux F L back third w
+    let A := matrixCoarseWeight F N (L.I.from' back) Cf
+    Measurable (hatMatrixActualWeight N 3 Q) ∧ (∀ w,0≤hatMatrixActualWeight N 3 Q w) ∧
+    Measurable (hatMatrixCoarseMajor N 3 A Q) ∧
+    ∀ w (ξ : Pos),hatMatrixCoarseMajor N 3 A Q (Function.update w 1 ((w 1).1,ξ))=hatMatrixCoarseMajor N 3 A Q w := by
+  intro Q A
+  let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
+  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+    ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
+  obtain ⟨hAm,_,_⟩ := matrix_coarse_weight_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl
+  obtain ⟨hBm,hB₀,_⟩ := matrix_theta_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl
+  obtain ⟨hCm,hC₀,_,_⟩ := matrix_step_kernel_facts L back P Bs T pad Cf cf Λ hF hL hpad (μ:=μ) rfl
+  have ht : L.I.InTime F.E.T := ⟨hF.ok.start.trans hL.start,hL.order,hL.suffix.trans (hL.stop.trans hF.ok.stop),hL.len⟩
+  have hDm := matrix_near_price_meas L.I F.E back hF.env ht
+  obtain ⟨ht₀,hth,_,_,_,_⟩ := pth_prop_time hF.two L hL.level
+  have hD₀ := matrix_near_price_nonneg L.I F.E back (ht₀.trans_le hth) hL.order
+  obtain ⟨hQm,hQ₀,hQf⟩ := matrix_five_weight_facts (logScale N^2) (matrixTheta F N (L.I.from' back))
+    (L.I.Bker F.E back L.I.d) (matrixNearPrice L.I F.E back) third hBm hCm hDm hB₀ (fun z w=>(hC₀ _ _).1) hD₀
+  exact hat_matrix_major_facts N 3 A Q hAm (measurable_const.mul hQm)
+    (fun w=>mul_nonneg (div_nonneg (by unfold charge; positivity) (sq_nonneg _)) (hQ₀ w))
+    (fun w x=>congrArg (fun b=>charge N/z^2*b) (hQf w x))
+
 end ChaosF.Proofs
