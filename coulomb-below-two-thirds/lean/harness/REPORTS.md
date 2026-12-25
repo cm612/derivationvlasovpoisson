@@ -2066,3 +2066,12 @@ PincTimeBound proves the actual unscaled pinc zeroth and time-derivative budgets
 ### P — 2026-12-25 10:51 UTC — PINC UNscaled full-flow jets
 
 PincFullFlowJets.lean (pinc_full_flow_jets) is compiled with strict pinned Lean and independently #print axioms audited: [propext, Classical.choice, Quot.sound]. It proves actual full-phase C³ and uniform unscaled jets through order three on every travel time ≤ fixed lag v, with constant (B+1)v^{-3}. This removes the inappropriate R^{-j} loss. Next compose the full launch flow with velocity-component fixed shift, integrate through order two using frozen_integral_spatial_jets and signed_incr_spatial_jet_measurable, and prove the exact pinc_bound. PincVelocityJets draft exists locally but remains unverified; do not merge it yet.
+
+### P — 2026-12-25 11:30 UTC: unscaled pinc velocity and integral jet calculus
+
+Checked new `ChaosF.Section7.Proofs.PincGenericJets`:
+- `ChaosF.S7.pinc_velocity_composition_jets`: the difference of velocity components after a fixed phase translation along two C³ phase maps, with the launch velocity frozen, has uniform jets of orders 0, 1, 2 bounded by `2*(max 1 C+1)^3*‖w‖`. No scale enters this estimate.
+- `ChaosF.S7.pinc_integral_composition_jets`: integrate the velocity difference over the actual suffix; its spatial jets of positive orders through two are bounded by `K*τ*W`. Time is clamped solely for measurability; the integral is on the unchanged interval. The constant initial position impulse makes no contribution to positive-order jets.
+
+Pinned Lean 4.37.0 / Mathlib v4.37.0, strict direct compilation:
+`lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/PincGenericJets.olean ChaosF/Section7/Proofs/PincGenericJets.lean` exit 0. Independent `#print axioms` for both declarations: exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`. Only standard axiom dependencies. Still assembling the physical interval and flow identity with these lemmas and `pinc_full_flow_jets` / `pinc_time_bound`; the frozen `pinc_bound` is unchanged. The cloud checkout reset and the required 1,274 dependency modules are being replayed. No score identity used, no shared files changed.
