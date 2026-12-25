@@ -1,5 +1,17 @@
 module
 
+public import ChaosF.Section7.ArrayNodes
+public import ChaosF.Section7.OuterNodes
+public import ChaosF.Section6.Proofs.CurrentStepFinal
+public import ChaosF.Section7.SignedNodes
+public import ChaosF.Section7.PathNodes
+public import ChaosF.Section6.Proofs.RstOuter
+public import ChaosF.Section6.Proofs.RstInner
+public import ChaosF.Section6.CanonDefs
+public import ChaosF.Section7.Proofs.MkrMatchings
+public import ChaosF.Section7.Proofs.MkrRestoreProd
+public import ChaosF.Section7.Proofs.MkrMean
+public import ChaosF.Section7.Proofs.MkrNodes
 public import ChaosF.Section6.Proofs.PairCap
 public import ChaosF.Section6.Proofs.PiAdd
 public import ChaosF.Section6.Proofs.TestedFamily
@@ -22,9 +34,6 @@ open MeasureTheory Set Classical
 open scoped ENNReal
 
 namespace S6
-
-/-- The predictor sum on the canonical list. -/
-noncomputable def Pred.PiC (F : Pred) {N : ℕ} (A : ℝ) (m₁ : ℕ) (s : ℝ) (Z : Config N) (Em : ℝ → ℝ) (J : Set ℝ) : ℝ := F.Pi s Z Em J (F.canon s Z A m₁)
 
 /-! ## Rules used in the assembly -/
 
@@ -59,8 +68,10 @@ theorem marker_outer (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
       ∀ b₁ ∈ Icc a F.θ, b₁ - a ≤ sch1 N → ∃ G : Set (Config N), SampleGood a₀ 1 (productLaw F.E.f a N) G ∧ ∀ Z ∈ G, let Pj := F.PiC A m₁ a Z
         |Pj (outMark P N a) (Icc b₁ F.θ) - Pj (outMark P N b₁) (Icc b₁ F.θ)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sch1 N) ∧
         |Pj (outMark P N a) (Icc a b₁) - Pj (fun _ => 0) (Icc a b₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sch1 N) ∧
-        |Pj (outMark P N a) (Icc a F.θ) - Pj (fun _ => 0) (Icc a F.θ)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) := by
-  sorry
+        |Pj (outMark P N a) (Icc a F.θ) - Pj (fun _ => 0) (Icc a F.θ)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) :=
+  S6.marker_outer_proof P hP Bs T pad Cf cf
+    ⟨fun A hA C m => S7.marker_mean_proof P Bs T pad Cf cf hP A hA C m, fun A hA C m => S7.marker_restore_proof P hP Bs T pad Cf cf A hA C m,
+    fun A hA => S7.marker_matchings_proof P Bs T pad Cf cf hP A hA⟩
 
 /-- **Inner markers.**  `E_a` is the indicator of the preceding inner step `[a', a]`, or zero; the suffix ends at `T̂ ≤ a + h₁`. -/
 theorem marker_inner (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
@@ -68,8 +79,10 @@ theorem marker_inner (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
       ∀ a' ∈ Icc F.α a, a - a' ≤ scH N → ∀ b₁ ∈ Icc a F.θ, b₁ - a ≤ scH N → ∀ T' ∈ Icc b₁ F.θ, T' - a ≤ sch1 N → ∀ Ea : ℝ → ℝ, (Ea = inMark a' a ∨ Ea = fun _ => 0) →
         ∃ G : Set (Config N), SampleGood a₀ 1 (productLaw F.E.f a N) G ∧ ∀ Z ∈ G, let Pj := F.PiC A m₁ a Z
           |Pj Ea (Icc b₁ T') - Pj (inMark a b₁) (Icc b₁ T')| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) ∧
-          |Pj Ea (Icc a b₁) - Pj (fun _ => 0) (Icc a b₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+          |Pj Ea (Icc a b₁) - Pj (fun _ => 0) (Icc a b₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  S6.marker_inner_proof P hP Bs T pad Cf cf
+    ⟨fun A hA C m => S7.marker_mean_proof P Bs T pad Cf cf hP A hA C m, fun A hA C m => S7.marker_restore_proof P hP Bs T pad Cf cf A hA C m,
+    fun A hA => S7.marker_matchings_proof P Bs T pad Cf cf hP A hA⟩
 
 /-! ## The two arrays -/
 
@@ -83,8 +96,10 @@ theorem outer_restart (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a�
           let a := startOf (outerLen T N) jo
           let b₁ := endOf (outerLen T N) te jo
           |F.PiC A m₁ a (Z a) (outMark P N b₁) (Icc b₁ F.θ) - F.PiC A m₁ b₁ (Z b₁) (outMark P N b₁) (Icc b₁ F.θ)| ≤
-            C * logScale N ^ m * (R.outerP E Z te jo * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * sch1 N) := by
-  sorry
+            C * logScale N ^ m * (R.outerP E Z te jo * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * sch1 N) :=
+  ChaosF.Proofs.rst_outer_restart P hP Bs T pad Cf cf a₀ ha₀ r
+    (fun a₀ ha₀ A hA => S7.path_data_outer P Bs T pad Cf cf P.χ hP hP.χ a₀ ha₀ r hr A hA)
+    (S7.suffix_outer P Bs T pad Cf cf P.χ hP hP.χ)
 
 /-- **Inner restart**: the same on an inner step, with the marker of the step itself, up to the end of its outer step. -/
 theorem inner_restart (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a₀ : ℝ) (ha₀ : 0 < a₀) (r : RunConst) (hr : r.Pos) :
@@ -95,8 +110,10 @@ theorem inner_restart (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a�
           let F : Pred := ⟨E, Kt, KR, P, startOf (avgLen T N) (j / nInner T N / nAvg T N), endOf (avgLen T N) te (j / nInner T N / nAvg T N)⟩
           let T' := endOf (outerLen T N) te (j / nInner T N)
           |F.PiC A m₁ I.a (Z I.a) (inMark I.a I.b) (Icc I.b T') - F.PiC A m₁ I.b (Z I.b) (inMark I.a I.b) (Icc I.b T')| ≤
-            C * logScale N ^ m * (I.P * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            C * logScale N ^ m * (I.P * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.rst_inner_restart P hP Bs T pad Cf cf a₀ ha₀ r
+    (fun a₀ ha₀ => S7.path_data_inner P Bs T pad Cf cf P.χ hP hP.χ a₀ ha₀ r hr)
+    (S7.suffix_inner P Bs T pad Cf cf P.χ hP hP.χ)
 
 /-- **The current inner step** (L9660-9907): the predictor sum launched at `a`, without marker, on `[a, b₁]`, against the reference work of the fine force on the lists of the step.  The slow pairs, which the cutoff `ω` leaves out, and the
 one-variable projections are included in the error. -/
@@ -108,8 +125,12 @@ theorem current_step (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a₀
           let F : Pred := ⟨E, Kt, KR, P, startOf (avgLen T N) (j / nInner T N / nAvg T N), endOf (avgLen T N) te (j / nInner T N / nAvg T N)⟩
           ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₂ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₂ S' →
             |F.PiC A m₁ I.a (Z I.a) (fun _ => 0) (Icc I.a I.b) - I.work E (fineK E Kt N) S' (I.ref E Z false)| ≤
-              C₁ * logScale N ^ m₃ * (I.P * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              C₁ * logScale N ^ m₃ * (I.P * sStar2 E N) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.current_step_proof S7.inner_step_list
+      (fun P Bs T pad Cf cf hP χ hχ => S7.cur_shift P Bs T pad Cf cf χ hP hχ)
+      (fun P Bs T pad Cf cf hP χ hχ => S7.cur_signed P Bs T pad Cf cf χ hP hχ)
+      S7.cur_slow S7.annulus_omission
+      (fun P Bs T pad Cf cf hP χ hχ => S7.cur_cap P Bs T pad Cf cf χ hP hχ) P hP Bs T pad Cf cf a₀ ha₀ r hr
 
 end S6
 

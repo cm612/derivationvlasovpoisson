@@ -2,7 +2,9 @@ module
 
 public import ChaosF.Section3.Proofs.RfRow
 public import ChaosF.Section3.Proofs.RfPairs
-public import ChaosF.Section3.WorkBounds
+public import ChaosF.Section3.WorkUnif
+public import ChaosF.Section3.Proofs.WsAll
+public import ChaosF.Section3.Proofs.WkFixedUnif
 public import ChaosF.Section9.Proofs.LngCCapFast
 
 /-! The high-speed part of weighted coverage with the work estimates discharged. -/
@@ -25,7 +27,7 @@ theorem lngC_cap_fast_unif
         ∀ Q : Pm, C * logScale N ^ m ≤ Q.Lv N → ∀ M ≥ 7,
         ∀ z ∈ Icc z₀ (261/1000 + xD), ∀ U : ℝ, sc xr N / 4 ≤ U →
           logScale N ^ 4 * sc eW N ≤ U → U ≤ (N:ℝ)^5 → lngC_Tubes Q M D H t z U :=
-  lngC_cap_fast_shells (rf_row_final rf_pairs_piece) Work.signed_scalar_unif
-    Work.fixed_bounds_unif ζ hζ T pad Cf cf r hr z₀ hz₀
+  lngC_cap_fast_shells (rf_row_final rf_pairs_piece) ws_signed_all
+    fixed_unif ζ hζ T pad Cf cf r hr z₀ hz₀
 
 end ChaosF.Proofs
