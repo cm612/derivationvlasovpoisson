@@ -1992,3 +1992,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:05 UTC — N7 actual k-column
 
 `mid_N7_k_actual`: physical shifted vector difference with true A and outer force at fixed i. The k projection cancels the exact linear response and costs (C κ C₂² M/N²)², M=(h/r)M₂, i.e. manuscript κ X M₂/N before square. Both force sources; M3 Hessian second row/regularity only. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:10 UTC — N7 scalar primitive chord L1
+
+`mid_scalar_chord_first_row`: true shifted primitive difference first partner row ≤ |t| D, no small shift assumption. Strict Lean and standard transitive axioms.
