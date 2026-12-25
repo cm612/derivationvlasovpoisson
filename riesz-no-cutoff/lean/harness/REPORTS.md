@@ -1770,3 +1770,7 @@ Actual full-product variant derivative and its O(N) replacement-budget expectati
 ### W1 — 2026-12-25 — variant Newton flow modification
 
 Both regimes of actual K_N flow: globally invertible modification, joint measurability, volume preservation, unchanged law, norm continuity on actual good trajectories. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant affinity pullback
+
+Exact variant affinity pullback for zero and positive cutoffs using globally invertible flow; no likelihood surrogate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
