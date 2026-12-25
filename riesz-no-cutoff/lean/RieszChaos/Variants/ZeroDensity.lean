@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Target1Closed
+public import RieszChaos.ProofsB.I1ZeroEmpirical
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
@@ -234,7 +235,13 @@ theorem exists_zeroEmpiricalLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
     {m : ℕ} (φ : Fin m → ProcessTest f T) :
     Nonempty (ZeroEmpiricalLimitModel D W φ) := by
-  sorry
+  obtain ⟨L⟩ := RieszChaos.I1.exists_zeroEmpiricalLimitModel_I1 D W φ
+  refine ⟨⟨L.path, L.measurable, ?_⟩⟩
+  intro t
+  filter_upwards [L.ae_eq t] with ω hω
+  rw [show RieszChaos.I1.zEmpLimitAt D W φ ω t =
+      RieszChaos.zeroEmpiricalLimitAt D W φ ω t from rfl] at hω
+  exact hω
 
 /-- The empirical limiting path-valued random variable determined by an
 arbitrary continuous modification `L`. -/
