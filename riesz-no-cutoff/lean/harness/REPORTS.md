@@ -1576,3 +1576,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:17 UTC — unconditional centered instantaneous derivative first rows
 
 `midCenteredDerivNorm` and `mid_actual_centered_derivative_rows` prove the actual N2 centered first-starting-velocity derivative has both integrable first rows bounded by C(J+1)(u B^d+ν² B^(1+d)). All physical inputs discharged, including exact derivative centering; no hypothesis or fixed exponent loss. Integration over u≤L, with B≤L and ν≤1, gives the required L² B^d scale for derivative of A once derivative-through-time-integral is checked. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:20 UTC — parameterized center measurability
+
+`mid_measurable_center` proves joint measurable centering for a time/phase-pair kernel in a separable complete normed space and the fixed law. This includes the space of velocity derivative operators, and avoids re-elaborating their physical formula during the integral. Strict build and standard axioms.
