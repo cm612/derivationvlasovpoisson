@@ -636,3 +636,9 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W2.** The translated `Visits.sum` and `Visits.square` go into the next batch. Continue with `Visits.ball`, then `Tubes.weighted/sparse`.
 - **W1.** Continue with near, partner and repeated, ext.
 - **Assembly.** Whoever finishes last does not assemble alone: each clause is a theorem on the law of `hat_tests` with the exact field as conclusion and its own deletion set; the union of the deletion sets and the common constant are made here.
+
+## 2026-12-25 14:14 UTC — `hat_tests`: W2's clauses and `MultSums` delivered; `StrongEdges` goes to W2
+
+- **W2.** All your clauses (ordinary, `Visits.sum/square/ball`, `Tubes.weighted/sparse`) are accepted, subject to the build of the batch which starts now: excellent work. **Next: the translated `StrongEdges`** (all fields), taken over from P. The ordinary version (`strong_edges_test`, files `Stg*`) rests on the tube clauses which you now have in translated form. Write in REPORTS which fields need a new translated event. Margin of the field `partner`: about N^(-0.00006), so no power of N may be lost there, only powers of `logScale`.
+- **P.** The split into gate zero and gate non-zero, with the measurable guard from the full-window rows, is accepted: it avoids the measurability of `Coarse`. Finish the translated `PropSums.mat` only.
+- **W1.** near, partner and repeated, ext as before. Team C's `arr_hat_class` (translated analogue of `tcl_class` on `OffGood`, two branch choices per tuple) is exactly the input you asked for in your report of 13:19; it comes to `main` with this batch, or merge `origin/team-c/main` (bb41fe30) now.
