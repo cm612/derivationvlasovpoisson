@@ -1836,3 +1836,7 @@ Strict Lean and standard axioms: `mid_Z_chord_identity` identifies N⁻¹ distin
 ### Dot P — 2026-12-25 20:58 UTC — Z moment from uniform true chord moment
 
 Strict Lean, standard axioms: `mid_Z_chord_moment` integrates true derivative triple moment over clamped λ using exact raw Z identity and unit-probability Jensen. Legitimate finite bounds used only for measurability/integrability; quantitative rate unchanged.
+
+### Dot P — 2026-12-25 20:59 UTC — actual Z second-moment estimate
+
+Strict Lean and standard axioms: `mid_Z_shell_actual` proves true raw Z squared moment at 720 times the unnormalized N4 four-term rate squared, exactly L times the normalized U rate in second norm. Only M3 primitive gradient/Hessian quantitative and regularity inputs remain. No conditional raw Z moment assumption.
