@@ -2296,3 +2296,7 @@ MidN8MarkedForceStatement is a definition of the precise remaining claim, not a 
 ### Dot P — 2026-12-25 23:42 UTC — N9: actual retained impulse instantaneous velocity transfer
 
 mid_retained_transfer combines the checked instantaneous first rows and derivative rows with IBP transfer; only the harmless shell count remains. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:42 UTC — N9: actual retained triple second norm
+
+mid_retained_T_actual proves the true retained T second norm with the correct C sqrt(h) r^d and N^-1/2 G c^(-1/2+d) factors, modulo the precise M3 g second row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
