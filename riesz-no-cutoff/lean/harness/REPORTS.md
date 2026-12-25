@@ -2268,3 +2268,7 @@ mid_A_clamped_joint_reg proves the actual globally clamped impulse jointly C1 th
 ### Dot P — 2026-12-25 23:36 UTC — N9: measurable global clamp for transport kernels
 
 mid_clamp_kernel_measurable derives global time and phase measurability from continuity on full transport interval. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:36 UTC — N9: genuine shifted correction measurable and transport differentiable
+
+mid_raw_correction_actual_reg discharges exact raw certificate measZ and tdZ using the checked joint regularity of p and A. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
