@@ -1476,3 +1476,7 @@ MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocit
 ### Dot P — 2026-12-25 18:44 UTC — physical weighted derivative shell
 
 `mid_force_weighted_spatial_derivative_shell` proves the actual force-weighted spatial derivative shell majorant: ∫ |K(ζ−x)| ∫₀ᴸ u a^(-1−α) 1_{|Y_u|≤a} du ≤ C a^(2−α−ε), for arbitrary 0<ε<1 and arbitrary fixed ζ, uniformly across the actual flow. Thus summing gives B^d with only the permitted arbitrary N^η from the smallest shell radius, including α=2. Strict build and standard axioms. Velocity derivative piece follows from the previous weighted absolute shell with ν⁻¹.
+
+### Dot P — 2026-12-25 18:46 UTC — actual low-velocity phase visit
+
+`mid_phase_visit` proves the exact a³b³ probability of the physical simultaneous spatial/velocity visit by the time-s law, using shifted measure preservation, uniform phase density and exact product closed-ball volume. In particular b=2ν gives the ν³ volume required for the ∂ᵥ cutoff row and discarded low velocities. Strict build and standard axioms.
