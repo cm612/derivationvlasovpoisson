@@ -2438,3 +2438,8 @@ The actual short-time uncut Coulomb adjoint remainder has the complete uniform H
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/InitialGridSquare
 The exact initial bump denominators are bounded above and below from local density caps alone. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortGridSpectral
+Both Gram matrices have common spectral bounds without an extended profile horizon. Pinned Lake build and standard-only axiom check passed.
+
