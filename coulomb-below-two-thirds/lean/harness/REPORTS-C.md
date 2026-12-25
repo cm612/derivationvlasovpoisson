@@ -825,3 +825,7 @@ Section7/Proofs/OutOImpSum.lean and OutOTailTest.lean give the full tail clause 
 ### 2026-12-25 16:01 UTC — Select light and heavy five-label matrix configurations
 
 Section7/Proofs/OutOMatFive{Light,Heavy,Selected}.lean supply `out_o_mat_five_light_bound`, `out_o_mat_five_heavy_event` and `out_o_mat_five_selected`. These are intermediate estimates, with prices and degree bounds explicit where used. No open theorem inputs. Four public declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 750000 in Light and Selected. No statement change. C3 continues uniform selection, C2 the four-label estimate, C6 partner, C1, C4 and C5 finished their latest inputs.
+
+### 2026-12-25 16:02 UTC — Assemble the outer tests conditional on the matrix clause
+
+Section7/Proofs/OutOAssemble.lean supplies `ChaosF.Proofs.out_o_assemble P hP Bs T pad Cf cf κ a χ hχ hκ ha hmat`, where hmat is exactly OnArray at a+1 of out_o_Matrix κ. The shared witness combines the other three clauses with this explicit input. This remains conditional. Both declarations checked via the slot with propext, Classical.choice and Quot.sound, no local overrides or statement issue. C2 and C3 continue the four- and five-label tests, C6 partner. C1, C4 and C5 have finished the earlier assignments.
