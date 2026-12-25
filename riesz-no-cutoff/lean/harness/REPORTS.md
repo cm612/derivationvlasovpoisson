@@ -3345,3 +3345,8 @@ The weighted variant derivative estimate allows a time-dependent majorant at eac
 ### 2026-12-25 21:22 UTC — W2 Part B: VariantSub/JointPicardDefinitions
 The corrected joint Picard declarations expose the actual variant flow and weights. Fresh isolated pinned Lake test exited 0; source scan finds no sorry, admit, axiom or unsafe. Separate Lean axiom checks for the structure, force and path bound show only propext, Classical.choice, Quot.sound. The previous failed draft was never published.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardReg
+Initial and iterative rank regularity of joint transport. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
