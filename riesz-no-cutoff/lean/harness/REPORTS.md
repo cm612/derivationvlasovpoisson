@@ -1132,3 +1132,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:06 UTC — N3 instantaneous row uniform in inner radius
 
 `mid_N2_raw_row_uniform` in MidN2RowUniform.lean sharpens Team B's instantaneous raw shell sum: row L¹≤C B^(1+d), with no shell-count/log loss, using the geometric sum mid_shell_cube_sum_uniform (≤16 B^(1+d)). Applies at all launched and actual times. Both declarations strict compile and standard transitive axioms. Removes the explicit first-row hypothesis from N3 after converting physical-law integration.
+
+### Dot P — 2026-12-25 16:09 UTC — N3 actual N2 impulse unconditional
+
+`mid_N2_A_bounds` in MidN3Final.lean proves the true N2.n2A measurable and |A|≤C c^(-1+d)/ν, common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν), uniformly in all marks, on the physical scales of N3. No extra row or time-integrability input remains, nor N loss. It uses the checked N2 law adapter and sharpened instantaneous row bound. Helper mid_N2_A_measurable. Both strict build, standard transitive axioms. Combined with previous mid_translation_scale_small, mid_common_translation_product and mid_enlarge_shell, the analytic common-translation job is now ready for N4–N7.
