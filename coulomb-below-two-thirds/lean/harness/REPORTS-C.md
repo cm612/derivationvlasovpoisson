@@ -882,3 +882,7 @@ Part B, VarSup/CycleBound. `varSupCycle_bound h hs ht hu hv` uses the explicit V
 ### 2026-12-25 16:42 UTC — Expand the averaged cycle into four time integrals
 
 Part B, VarSup/CycleExpansion. `varSupCycle_expand μ ν K hK` and `varSupKernel_integral_meas ν K hK` for jointly measurable nonnegative kernels with s-finite measures. No open assumptions beyond these parameters. Default heartbeats. Strict slot build and axioms passed with propext, Classical.choice and Quot.sound. C6 completed expansion, coordinator checks its application, C2/C4 velocity estimates.
+
+### 2026-12-25 16:43 UTC — Integrate the four-edge cycle on the whole time interval
+
+Part B, VarSup/CycleFinite. Under VarSupRows μ K α T R, 2 < α < 3, 0 < T and R finite, `varSupCycle_finite h hα hT hR` proves finiteness for the time-integrated kernel. The physical row and product estimates are still needed. Default heartbeats. Strict slot compilation and axiom checks passed with propext, Classical.choice and Quot.sound. Coordinator converts the bound to IsHilbertSchmidtKernel. C2/C4 velocity estimates.
