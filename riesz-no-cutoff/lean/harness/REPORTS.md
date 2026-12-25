@@ -1970,3 +1970,7 @@ Restrict rescaled joint fourth derivatives to original parameter and fixed phase
 ### W1 — 2026-12-25 20:04 UTC
 
 Reverse clock on actual path differentiates to precisely signed force and reindexes timed jets. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Phase projection preserves timed jets, and full first derivative is bounded by max(1,phase derivative) using fixed parameter. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
