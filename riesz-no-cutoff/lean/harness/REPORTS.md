@@ -1728,3 +1728,7 @@ Strict Lean, standard axioms: `mid_primitive_derivative_center` proves exact sec
 ### Dot P — 2026-12-25 20:15 UTC — N4 actual weighted A/LU centering
 
 Strict Lean, standard axioms: `mid_impulse_center_exact` proves exact second-label centering for true arbitrary bounded measurable time-weighted impulse, with Fubini justified at fixed cutoff.
+
+### Dot P — 2026-12-25 20:17 UTC — N4 exact linear application centering adapters
+
+Strict Lean, standard axioms for `mid_linear_center_apply` and `mid_centered_vector_apply`: centered operator applied to arbitrary fixed vector and fixed operator applied to centered vector, by continuous linear integral commutation.
