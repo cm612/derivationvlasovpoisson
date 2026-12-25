@@ -2930,3 +2930,7 @@ Retained-list near finish `w2_hat_near_finish_after_tests`; deletion set is inde
 ### W2 — 2026-12-25 16:24 UTC — HatPropRepeatPositive
 
 Checked translated positive class `w2_hat_positive_test` with one shell enlargement and unchanged powers. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropRepeatBound
+
+Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary geometry and exact translated fine predicate. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
