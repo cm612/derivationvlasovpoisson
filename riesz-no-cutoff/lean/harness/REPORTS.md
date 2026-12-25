@@ -1746,3 +1746,7 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 — uniform variant force moment
 
 `w1_variant_force_row` proves a single first-force moment bound for the actual Q_t of any finite variant datum, uniform in N, α∈(1,2], ρ≥0, both reference choices and time. Includes Borel norm and the Coulomb+1 pointwise majorant, no assumption of uniform score or field constants. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — heterogeneous reference product law
+
+Exact heterogeneous product density, pair marginals, one-coordinate W replacement; standard axioms. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
