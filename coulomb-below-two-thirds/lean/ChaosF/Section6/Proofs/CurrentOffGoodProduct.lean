@@ -1,4 +1,5 @@
 module
+public import ChaosF.Section6.Proofs.CurrentProbabilityCore
 public import ChaosF.Section6.Proofs.CurrentOffsetJoint
 public import ChaosF.Section6.Proofs.OffsetsToProduct
 
@@ -130,25 +131,20 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
     have h : (Measure.pi fun _ : Fin N=>F.hatLaw N s) univ=1 := measure_univ
     rwa [hHat,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ] at h
   let d : ℝ≥0∞ := ENNReal.ofReal (Real.exp (-a*likelihoodScale N))
-  have hbound (Zh : Config N) : p Zh*(Measure.pi fun i=>F.offLaw N s (Zh i)) {ξ | (Zh,ξ)∉G}≤
-      d*p Zh+Ghᶜ.indicator p Zh := by
+  let bad := fun Zh : Config N=>(Measure.pi fun i=>F.offLaw N s (Zh i)) {ξ | (Zh,ξ)∉G}
+  have hbad (Zh : Config N) : bad Zh≤1 := by
     haveI : ∀ i,IsProbabilityMeasure (F.offLaw N s (Zh i)) := fun i=>hOprob (Zh i)
-    by_cases hz : Zh∈Gh
-    · rw [Set.indicator_of_notMem (show Zh∉Ghᶜ from fun h=>h hz),add_zero,mul_comm d]
-      exact mul_le_mul_left' (hGin Zh hz) _
-    · rw [Set.indicator_of_mem (show Zh∈Ghᶜ from hz)]
-      exact (mul_le_mul_left' prob_le_one _).trans (by rw [mul_one]; exact le_add_self)
+    exact prob_le_one
+  have hcoarse : ∫⁻ Zh in Ghᶜ,p Zh≤d := by
+    rw [←withDensity_apply _ hGh.compl,←hHat]
+    exact hGhb
   have hmass' : (ν.prod μ) Hᶜ≤ENNReal.ofReal (2*Real.exp (-a*likelihoodScale N)) := by
     rw [hmass]
-    refine (lintegral_mono hbound).trans ?_
-    rw [lintegral_add_left (measurable_const.mul hpM),lintegral_const_mul _ hpM,hpint,mul_one,
-      lintegral_indicator hGh.compl,←withDensity_apply _ hGh.compl,←hHat]
-    -- use the coarse exceptional probability
-    exact (show d+(Measure.pi fun _ : Fin N=>F.hatLaw N s) Ghᶜ≤
-      ENNReal.ofReal (2*Real.exp (-a*likelihoodScale N)) from by
-      calc
-        _ ≤ d+d := add_le_add le_rfl hGhb
-        _ = _ := by unfold d; rw [←ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le]; congr 1; ring)
+    refine (current_conditional_bad_bound volume p bad Gh hGh d hpM hpint hbad hGin hcoarse).trans_eq ?_
+    unfold d
+    rw [←ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le]
+    congr 1
+    ring
   have hstrict : ENNReal.ofReal (2*Real.exp (-a*likelihoodScale N))<
       ENNReal.ofReal (4*Real.exp (-a*likelihoodScale N)) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0<4*Real.exp (-a*likelihoodScale N))).2 (by linarith [Real.exp_pos (-a*likelihoodScale N)])

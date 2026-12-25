@@ -1,4 +1,5 @@
 module
+public import ChaosF.Section6.Proofs.CurrentProbabilityCore
 public import ChaosF.Section6.Proofs.CurrentPointAssembly
 public import ChaosF.Section6.Proofs.CurrentOffGoodProduct
 public import ChaosF.Section6.Proofs.CurrentOffGoodAnd
@@ -19,13 +20,6 @@ def CurrentAnnulusInput : Prop :=
         ((Dᶜ.filter fun i=>∃ k∈D,∃ u∈Icc I.a I.b,
           ‖(I.path E back u (Z i)).1-(I.path E back u (Z k)).1‖<dPlus I.h N).card:ℝ)≤
         C*logScale N^m*(likelihoodScale N+∑ k∈D,(1+‖(Z k).2‖))
-
-theorem current_sample_inter {N : ℕ} {μ : Measure (Config N)} (a : ℝ) (hp : 1≤likelihoodScale N)
-    {G H : Set (Config N)} (hG : SampleGood (a+1) 1 μ G) (hH : SampleGood (a+1) 1 μ H) :
-    SampleGood a 1 μ (G∩H) := by
-  refine ⟨hG.1.inter hH.1,?_⟩
-  rw [compl_inter,one_mul]
-  exact (measure_union_le _ _).trans ((by simpa only [one_mul] using add_le_add hG.2 hH.2).trans (current_two_exp hp))
 
 set_option maxHeartbeats 700000 in
 /-- Combine the offset tests on the same coarse marks, then the slow
