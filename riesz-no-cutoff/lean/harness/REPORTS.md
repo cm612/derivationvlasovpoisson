@@ -3250,3 +3250,8 @@ For fixed weighted phase profiles, the variant self-field converges uniformly to
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorFlow
 Both singular and regular variant Newton flows satisfy the same measurable and volume-preserving posterior transport interface. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorMeasure
+The general flow interface gives the exact posterior density and affinity identities. Pinned Lake build and standard-only axiom check passed.
+
