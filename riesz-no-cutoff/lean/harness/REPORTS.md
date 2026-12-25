@@ -951,3 +951,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_common_frame` gives common initial/evolved frame constants c/4 and 9C/4 from the half-norm perturbation. The transport bound is explicit. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — prove the pointwise optional-mixture weight bound
+
+`infoGram_mixture_weight` bounds the nonnegative lost score mass by δ(f+W), without a separate lower bound on f. Pinned Lean checked; transitive axioms standard only.
+
