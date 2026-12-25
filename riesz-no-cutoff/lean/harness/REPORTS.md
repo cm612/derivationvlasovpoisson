@@ -1529,3 +1529,6 @@ Closes the spatial two-time convolution in the actual kinetic frame, with no new
 
 ### 2026-12-25 17:29 UTC — W2: VariantSub/RetainedScales
 Exact shell retention, cutoff avoidance and positive weight exp(−2), with omitted-floor cases treated correctly. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/ClipAffinity
+Clipped rescaled true marginal affinities dominate all fixed likelihood thresholds eventually. No measurable threshold-event family is assumed. Pinned Lake build and standard-only axiom checks passed.
