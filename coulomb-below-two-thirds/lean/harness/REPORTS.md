@@ -2600,3 +2600,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: physical visit on the translated clock
 
 `w2_hat_strong_near`: The guarded translated fine visit supplies a physical reference encounter at the same suffix time. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: far direct-pair count
+
+`w2_hat_strong_far`: The suffix window and original coarse cylinder keep the class cost at N² max(y,R) z² u³ times the degree. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
