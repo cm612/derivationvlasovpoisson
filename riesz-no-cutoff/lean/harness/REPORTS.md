@@ -3305,3 +3305,8 @@ The weighted variant force estimates give one uniform inverse-characteristic Pic
 ### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/TVFromPosteriorInformation
 An exact finite-block information interface suffices for the full sparse TV conclusion, with both Q choices and the same selected datum. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
 
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/PhysicalFieldJets
+The genuine variant field has weighted phase jets and joint time continuity at each supplied rank. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
