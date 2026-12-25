@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Final.Proofs.ExaFinal
 public import ChaosF.Setting.General
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
@@ -28,8 +29,8 @@ noncomputable def exampleWeight (z : Phase) : ℝ := Real.exp (-Real.sqrt (1 + �
 
 /-- On a short interval the solution issued from the normalised `exampleWeight` is a datum of the theorem, and it is not stationary. -/
 theorem main_example : ∃ (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ), ChaosData T pad C₀ c₀ f ∧
-    (∀ z, f 0 z = (∫ w, exampleWeight w)⁻¹ * exampleWeight z) ∧ ∃ t ∈ Icc 0 T, ∃ z, f t z ≠ f 0 z := by
-  sorry
+    (∀ z, f 0 z = (∫ w, exampleWeight w)⁻¹ * exampleWeight z) ∧ ∃ t ∈ Icc 0 T, ∃ z, f t z ≠ f 0 z :=
+  ChaosF.Proofs.exa_example
 
 /-! ## A tagged particle (L186-189) -/
 

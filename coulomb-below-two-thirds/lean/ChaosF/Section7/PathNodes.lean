@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.PthUnclipped
 public import ChaosF.Section7.Proofs.ErrLeDvv
 public import ChaosF.Section7.Proofs.SmallUpToAdd
 public import ChaosF.Section7.RestartDefs
@@ -28,8 +29,8 @@ variable (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (χ : ℝ → ℝ)
 
 /-- **Unclipped predictors** (L8263-8300): if the multiplier is positive the denominator of the predictor is one. -/
 theorem unclipped (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z _ _ _ _ _ _ _ S =>
-    ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 < mu F L Z back i j → F.den (L.I.from' back) (Z (L.I.from' back)) i j = 1 ∧ F.den (L.I.from' back) (Z (L.I.from' back)) j i = 1 := by
-  sorry
+    ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 < mu F L Z back i j → F.den (L.I.from' back) (Z (L.I.from' back)) i j = 1 ∧ F.den (L.I.from' back) (Z (L.I.from' back)) j i = 1 :=
+  ChaosF.Proofs.pth_unclipped P Bs T pad Cf cf χ hP hχ
 
 /-- **The variation `Q`** (L8990-9010): for a positive multiplier it is small compared to `ρ`, its velocity is small compared to `b`, and it vanishes at `b₁`. -/
 theorem shift_small (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ _ _ _ c _ S =>

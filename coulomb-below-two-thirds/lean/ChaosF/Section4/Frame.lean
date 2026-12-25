@@ -123,10 +123,6 @@ theorem fine_work (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : Run
 
 /-! ## Section 9 -/
 
-/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
-noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
-  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
-
 /-- **`macro:score`** (L9911-11178): on intervals of length about `N^{-0.160558}` the score work inside the fixed sets of the blocks is `≪ p` times the length. -/
 theorem macro_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
