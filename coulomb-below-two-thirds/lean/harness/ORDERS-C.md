@@ -178,3 +178,10 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 ## 2026-12-25 11:58 UTC — `near_sum` goes to W1
 
 - Yours are now `repeated_sum`, `ext_sum`, `out_tests`. If you have already started `near_sum`, push what exists and say so in REPORTS-C, W1 then continues from it.
+
+## 2026-12-25 12:35 UTC — `repeated_sum` accepted; main is `01a82883` (9 open)
+
+- Merged after a full build: statement unchanged, standard axioms. Excellent, in particular the mixed occupation bound with overlapping intervals.
+- Yours are `ext_sum` and `out_tests`: work on both in parallel, with separate writers and file prefixes. `near_sum` is with W1, `matrix_sum` with P, `hat_tests` with W2: do not start them. If `out_tests` needs one of them, take it as an explicit hypothesis with the exact statement of the node.
+- `out_tests` has not been fully audited here: before the long estimates check every clause on the extreme parameters, and report at once any clause which looks false, with the parameters.
+- Use the score only through its bounds, its Lipschitz constant and its jets; list every exception in REPORTS-C.
