@@ -1830,3 +1830,6 @@ The logarithmic transport metric propagates zero difference over any common fini
 
 ### 2026-12-25 18:31 UTC — W2 Dense: SmoothDatumFrame
 Every smooth fixed datum gives the genuine short-time Coulomb frame through the existing soft-frame construction, on the identical physical interval. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: CutoffCompression
+Bessel bounds the squared HS compression by dimension times squared operator norm; a six-dimensional grid and cutoff m⁻⁴ therefore cost O(m⁻²) in the squared norm. Pinned Lake build and standard-only axiom check passed.
