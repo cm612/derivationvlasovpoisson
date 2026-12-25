@@ -2408,3 +2408,8 @@ The bounded spatial probability yields the inverse-distance composition majorant
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortSpatialMarginal
 The exact short-time phase measure gives the true spatial marginal for every measurable nonnegative test. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4PhysicalComp
+The actual short Coulomb kernel composition has the uniform physical inverse-distance majorant. Pinned Lake build and standard-only axiom check passed.
+
