@@ -926,3 +926,7 @@ Part B, VarSup/BadGrid. C5 proved varSup_bad_grid μ g A u b hb h for a measurab
 ### 2026-12-25 16:54 UTC — Bound supercritical grid losses by an inverse square
 
 Part B, VarSup/Scale. C3 proved varSup_scale hc hd hA hB and the growth limits for L_N and log N. For 0<c<d the N exp(11 exp(c L_N)) loss with a constant is absorbed by exp(−B exp(d L_N)), leaving N⁻². Default heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). C1 Borel–Cantelli, C2 series, C4 Schur, C6 interpolation done, coordinator on the physical and grid assemblies.
+
+### 2026-12-25 16:55 UTC — Prove both kernel estimates in the initial Vlasov frame
+
+Part B, VarSup/Physical. varSup_frame_rows hf hΦ hα supplies VarSupRows for every time in a common short interval with finite R. Only BaseProfile, IsVlasovFrame and 2 < α < 3 are needed. Used pushforward and two-time composition, with the diagonal times handled separately. Local 480000 heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
