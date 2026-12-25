@@ -1540,3 +1540,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:05 UTC — actual N2 impulse free drift
 
 `mid_N2_free_drift` proves the exact D₀A=U−R identity for the actual N2 triangular centered impulse along the true independent characteristics, in HasDerivWithinAt form on the physical interval [0,T], including both endpoints. Strict build and standard axioms; no extra smoothness hypothesis.
+
+### Dot P — 2026-12-25 19:06 UTC — free drift of actual globally clamped A
+
+`mid_A_clamped_free_drift` proves the actual clamped extension's free-flow derivative over the entire profile interval [0,T+1] even when the future clock window reaches T+1. On [0,T] it agrees with the original N2 A (checked earlier). Thus no uncontrolled continuation of the Vlasov characteristics is needed for the observable's regularity. Strict build, standard axioms.
