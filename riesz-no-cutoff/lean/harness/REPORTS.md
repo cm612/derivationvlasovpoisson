@@ -3540,3 +3540,8 @@ Exact source blob 88c52313 passed the fresh direct pinned 19274-job build of the
 ### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockReferenceError
 Exact source blob 7e58d18b passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
 
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockRegularity
+Exact source blob 3fdf1486 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
