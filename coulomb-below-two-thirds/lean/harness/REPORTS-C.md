@@ -1011,3 +1011,7 @@ Part B, VarSup/PosteriorCube. varSup_posteriorCubeBound hk S D a t ha hS hD with
 ### 2026-12-25 17:11 UTC — Prove joint measurability of the signed pulled-back generator
 
 Part B, VarSup/FrameGenerator. varSupGenerator_meas hf hΦ hα for the clamped representative. varSupGenerator_eq hs x z removes the clamp on the profile interval. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Prove convergence and the Hilbert–Schmidt property under a square majorant
+
+Part B, VarSup/SumHS. C2 proved varSup_sum_HS μ B hb G hg hfin hle. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
