@@ -1388,3 +1388,7 @@ MidScalarChord.lean proves the full scalar velocity chord (no displacement small
 ### Dot P — 2026-12-25 18:09 UTC — N9 retained T projected variance
 
 `mid_T_norm_of_rows` in MidRetainedT.lean proves the actual N^-2 ordered triple g·R statistic squared norm ≤240(P+Gκ/√N)². Both j and k exact centerings are proved from the physical kernel rows; the full row integrates j then k. Only the explicit i-projection bound P (from velocity IBP) remains to instantiate. With κ=c^(-1/2+d), P=sqrt(h)r^d this is exactly the N9 retained T scale. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:09 UTC — i-projection after integration by parts
+
+MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection estimate (C P)², multiplying the transferred coefficient's first row by the p second row. The precise remaining input is the physical IBP identity with its differentiated coefficient W; no supremum bound enters the rate. Strict compile and standard axioms.
