@@ -1169,3 +1169,7 @@ Part B, VarSup/Modulus. Coordinator varSup_affinity_modulus hS hf hd hq hr hmq h
 Closed ChaosF.S7.out_tests with the term
 `ChaosF.Proofs.out_o_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha`.
 Only the public import of OutOFinal and the body of out_tests changed. No extra hypotheses, default heartbeats. Slot build of the entire SignedNodes file passed, 740/740 modules in the dependency run. Independent comparison to origin/main, whole-file build review and exact-type Lean check passed; #print axioms ChaosF.S7.out_tests gives [propext, Classical.choice, Quot.sound]. The separate hat_tests assembly remains with W2. All four markers and the four translated inputs are already pushed. C1 and C3 now work on the initial rate, coordinator on the reference rate, C2 C4 C5 C6 next family and information estimates. No closure claimed for Part B.
+
+### 2026-12-25 17:43 UTC — Integrate the initial product rate against the singular field
+
+Part B, VarSup/RateIntegral. C1 varSup_rate_integral hα hf hd N hN C hr, given positive C¹ density and spatial row control. Local 450000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
