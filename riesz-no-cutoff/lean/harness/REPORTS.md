@@ -1738,3 +1738,7 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 18:34 UTC — exact Newton reference path derivative
 
 `w1_fixedQ_product_path_budget` controls the actual product-density derivative by C times the actual density and the linear-N force budget, for pure and mixture. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. Final occupation assembly underway.
+
+### W1 — 2026-12-25 18:39 UTC — CLOSED eq:aff-mod
+
+`w1_fixed_affinity_transport` and `w1_theorem_fixed_affinity_modulus` prove the full original frozen statement, without additional hypotheses. The one-line integration is `exact RieszChaos.ProofsB.w1_theorem_fixed_affinity_modulus x hx choice` after importing `RieszChaos.ProofsB.InfoData.AffinityModulus`; the root is owned by Team A. Pinned Lean and #print axioms confirm exactly propext, Classical.choice, Quot.sound (no sorryAx). Proof: common Newton pullback and null-collision modification, relative product derivative, reference force expectation O(N), occupation integral L¹ transport, scalar square-root comparison. Both Q choices and full closed time interval.
