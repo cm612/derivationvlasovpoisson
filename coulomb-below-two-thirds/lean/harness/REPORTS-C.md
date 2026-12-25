@@ -1039,3 +1039,7 @@ Part B, VarSup/Posterior. varSup_posterior (postα := α) c C hc hC proves both 
 ### 2026-12-25 17:13 UTC — Resample one coordinate in the infinite parameter law
 
 Part B, VarSup/Resample. C6 proved varSup_update μ j by finite cylinders. The background remains the full product space. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
+
+### 2026-12-25 17:14 UTC — Lift an active-block estimate to the fixed infinite law
+
+Part B, VarSup/BlockLaw. varSup_law_bound ell D j F hF b h lifts a uniform conditional bound with a fixed background to the entire product law. varSup_law_box ell D gives simultaneous support. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
