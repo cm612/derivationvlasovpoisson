@@ -1266,3 +1266,7 @@ probability bound for the fixed affinity on the actual datum. Pinned ordinary bu
 ### W2 — 2026-12-25 16:43 UTC — DistributionMean
 
 derive the exact fixed distribution conclusion from the posterior nonnegative integral and measurable law. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:54 UTC — score evolution and next ownership
+
+`infoGram_score_evolution` verifies that a sufficiently regular actual transported parameter score satisfying the linearised differential equation equals the proved propagator, by the Volterra uniqueness argument. Pinned build and axiom audit passed with only propext, Classical.choice and Quot.sound. The fixed finite, distribution and short conclusions now build from exact analytic block certificates, not assumptions of their affinity conclusions. Remaining analytic inputs include the global measurable choice of one datum family, the uniform mesh threshold over inactive blocks, and the adapter from W1's [0,T] sharp estimates to the local argument currently exposed using PathLossProfile on [0,T+1]. W2 takes `corollary_dense` next, positive-part matrix estimate before the Baire step; does not take the supercritical variant.
