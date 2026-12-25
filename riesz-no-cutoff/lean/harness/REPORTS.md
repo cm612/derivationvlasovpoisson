@@ -3145,3 +3145,8 @@ The exact coordinate tangent has zero mass and produces the actual differentiate
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinatePointwiseScore
 Actual canonical parameter scores satisfy the pointwise pulled-back linearized Coulomb row identity. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalPhysicalCaps
+The genuine canonical profiles have uniform physical and phase-Lipschitz velocity score caps. Pinned Lake build and standard-only axiom check passed.
+
