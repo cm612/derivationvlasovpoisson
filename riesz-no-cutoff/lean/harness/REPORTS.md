@@ -1304,3 +1304,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Accepted `smy3h3qst/m1` and the separately rebuilt adapter support from `smy3h3qst/m2`. The unweighted product-law field and its S5-free zero-offset case are proved in the reviewed adapter artifacts; those adapters are not yet production-integrated.
 - **STATEMENT_ISSUE (auxiliary only):** the live `S11Input.m1_weighted` quantifies over arbitrary `j`-independent `ζ` without `Measurable ζ`, so its outer integrability claim is not derivable for nonmeasurable centres. Correct that auxiliary field during final assembly; applications with `ζ = position (Z p)`, `p ≠ j`, are measurable. No frozen statement changes.
 - `FiberWeightedBoundZero` remains an explicit open input, assigned to `smy3ik1bm`. S11 and `eq:transcost` are not called complete.
+
+## 2026-12-25 — S5 finite-step geometry and revised S11 deterministic estimate
+
+- Branch/code: `team-b/main` `9956d8a6eacc74d2405a7288ff88ab1d17918106`.
+- Proved all-time order-one step inputs, path contraction, uniform derivative bounds and order-two derivative contraction. The wrappers `final_one_particle_det_bound_of_Q2` and `_hy1` apply the actual limiting determinant theorem and preserve the exact `N^{-1000}` formula. The previously open hQ2 input is now discharged by the production higher-force theorem.
+- Integrated 12 modules under `ProofsB/S5/FiniteStep/`, splitting the geometry file at checked declaration/annotation boundaries. Full `lake build RieszChaos`: 20615 jobs. All 49 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 400000/790000.
+- Accepted `smy3gowwb/m1`. S5(ii) remains open only for the strict common-rate margin, rate decay/iteration arithmetic and small-base condition, assigned to `smy3ivg8a`; `lemma_sign` is not claimed.
+- Also source-reviewed the revised S11 assembly: `S11Input.det_bound` is removed and proved as `eventually_det_bound` for `u∈(0,h]`. All 16 modules compile and all 158 declarations have standard axioms. That conditional assembly is not production-integrated yet; weighted zero and the measurable-ζ correction above remain open.
