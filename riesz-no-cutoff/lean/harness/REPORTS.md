@@ -1504,3 +1504,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:55 UTC — integrated singular annular row
 
 `mid_shell_row_of_visit` proves genuine integrability and the bound M 2^p J (2B)^(3−p) on the closed annular weight |Y|^-p intersected with an arbitrary measurable velocity/event restriction, given actual one-time ball volume M a³. Full range 0≤p≤3, including p=3 (logarithmic count only). Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:56 UTC — actual clamped raw derivative measurability
+
+`mid_raw_derivative_clamped_measurable` proves joint measurability of the true starting-velocity fderiv of N2's physical pulled-back raw annulus over time and both marks. Uses Mathlib's parameterised fderiv measurability with explicit parameter product (time, starting position, second mark). Earlier elaboration timeout resolved by explicit types rather than changing the statement. Strict build, standard axioms.
