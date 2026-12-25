@@ -1818,3 +1818,6 @@ Positive-part gain from the ξ⁶ cross block, a ξ⁷ diagonal budget, and a bo
 
 ### 2026-12-25 18:25 UTC — W2 Dense: CutoffRows
 Uniform one-sided force-core bounds for the genuine Coulomb minus smooth-cutoff force, including its reflected column. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:28 UTC — W2 Dense: ProfilePicardInput
+Put every normalized exponential profile in the exact constructive Vlasov input, by cancelling the artificial sine and using zero active parameters. The 16 fixed seminorms suffice. Pinned Lake build and standard-only axiom check passed.
