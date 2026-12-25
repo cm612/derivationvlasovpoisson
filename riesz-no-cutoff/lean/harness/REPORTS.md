@@ -2453,3 +2453,8 @@ The exact short propagator differs from identity by a uniform linear-time operat
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortObservationFactor
 The observed-population correction has the exact finite-grid squared Hilbert–Schmidt cost. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortPulledJointMeasurable
+The actual singular short-time pulled-back kernel is jointly measurable on the physical time strip. Pinned Lake build and standard-only axiom check passed.
+
