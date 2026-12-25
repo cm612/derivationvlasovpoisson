@@ -2809,3 +2809,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_ext_palette` generalizes ordinary finite palette averaging to a measurable sample space. Its 1024 threshold and all exceptional label coefficients are unchanged. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:29 UTC — sum the exterior weights over translated pairs
+
+`w2_hat_ext_pairs` passes the translated pair test through the actual coarse incidence and keeps the original N τ³ sq bound and polynomial coefficient. Pinned Lean build and standard-only transitive axiom audit passed.
+
