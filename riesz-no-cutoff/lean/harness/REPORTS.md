@@ -4045,3 +4045,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_fixed_point_of_data` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Actual variant regularity ingredients; finite variant headline remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_initial_weight_constants` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Actual variant regularity ingredients; finite variant headline remains open.
