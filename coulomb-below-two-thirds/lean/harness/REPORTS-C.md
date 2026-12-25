@@ -1189,3 +1189,7 @@ Part B, VarSup/ReferenceRate. Coordinator varSup_reference_deriv and varSup_refe
 ### 2026-12-25 17:46 UTC — Control the field and spatial row by a common decay constant
 
 Part B, VarSup/FieldRow. C5 varSup_field_row hα C hc for any positive measurable density obeying the chosen decay bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–6 and coordinator next family and information gap. No closure of theorem_variant_supercritical.
+
+### 2026-12-25 17:46 UTC — Choose the two integrated rate constants before the particle number
+
+Part B, VarSup/UniformRates. Coordinator varSup_uniform_rates hα hf hd g hzero hT hreg he hp hdec from the initial datum, zero-cutoff classical equation, positive probability densities, uniform rapid decay. The scratch exact specialization to the VariantPower target now derives the time modulus and affinity measurability for both choices; all axioms standard. Still assumes a smooth family, measurable initial and profile densities (nonnegative initial family), and VarSupInformation on doubled boxes. Definitions remain in the frozen VariantPower and Fixed nodes; extraction still needed for a direct import. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–6 and coordinator next family and information gap. No closure of theorem_variant_supercritical.
