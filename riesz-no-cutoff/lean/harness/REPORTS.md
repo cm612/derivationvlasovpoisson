@@ -1044,3 +1044,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:38 UTC — N4 projection decomposition
 
 `mid_projection_centered` in MidProjection.lean proves the actual Hoeffding decomposition for any bounded measurable kernel V(i,j,k) centered in j. Define I=∫i V, K=∫k V, J=∫ik V, W=V−I−K+J. W centered in all three marks; I,K,J keep exact j-centering; ∫k I=J. Measurability, bounds, and Fubini checked. All five declarations audit standard three axioms, strict module compile passes. Next use BeTriple / BeMomentsPair to sum the four degenerate terms with the exact label powers.
+
+### Dot P — 2026-12-25 15:39 UTC — N4 one-label projection variance
+
+`mid_single_moment` in MidSingleMoment.lean proves exact covariance cancellation for independent product labels: E(Σj J(Zj))²=N E J² for bounded measurable centered J. This gives √N for the double-projected N4 term after multiplicity; no union bound. Strict build and standard transitive axioms.
