@@ -47,12 +47,26 @@ theorem frame_fine_outer_geom {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Prof)
   have hparent := frame_fine_interval (avgLen T N) te hApos hte.1 _ hg
   have hchild := frame_fine_interval (outerLen T N) te ho hte.1 j hj
   have hnest := frame_fine_nested (outerLen T N) (avgLen T N) te _ ho ha heq j
-  have hOk : F.Ok N Bs := ⟨hKt,hKR,hparent.1,hparent.2.1,hparent.2.2.1.trans (hte.2.trans_eq hET.symm),
-    hparent.2.2.2.trans hA.2⟩
-  have hsetup (s : ℝ) (hs : s∈Icc F.α F.θ) : F.Setup s P Bs T pad Cf cf N := ⟨hE,hET,rfl,hOk,hs,hN⟩
-  have hab : a≤b := hchild.2.1
-  exact ⟨hsetup a ⟨hnest.1,hab.trans hnest.2⟩,hsetup b ⟨hnest.1.trans hab,hnest.2⟩,
-    hsetup F.α ⟨le_rfl,hOk.order⟩,hab,hchild.2.2.2.trans hO.2,hnest.2⟩
+  have hFstart : 0 ≤ F.α := by simpa [F, frameFinePred, startOf] using hparent.1
+  have hForder : F.α ≤ F.θ := by
+    simpa [F, frameFinePred, startOf, endOf, Nat.cast_add, Nat.cast_one] using hparent.2.1
+  have hFstop : F.θ ≤ E.T := by
+    have h := hparent.2.2.1.trans (hte.2.trans_eq hET.symm)
+    simpa [F, frameFinePred, endOf, Nat.cast_add, Nat.cast_one] using h
+  have hFlength : F.θ-F.α ≤ scTau N := by
+    have h := hparent.2.2.2.trans hA.2
+    simpa [F, frameFinePred, startOf, endOf, Nat.cast_add, Nat.cast_one] using h
+  have hOk : F.Ok N Bs := ⟨by simpa [F,frameFinePred] using hKt,by simpa [F,frameFinePred] using hKR,
+    hFstart,hForder,by simpa [F,frameFinePred] using hFstop,hFlength⟩
+  have hsetup (s : ℝ) (hs : s∈Icc F.α F.θ) : F.Setup s P Bs T pad Cf cf N := by
+    exact ⟨by simpa [F,frameFinePred] using hE,by simpa [F,frameFinePred] using hET,rfl,hOk,hs,hN⟩
+  have hab : a≤b := by simpa [a,b,startOf,endOf,Nat.cast_add,Nat.cast_one] using hchild.2.1
+  have hαa : F.α≤a := by simpa [F,frameFinePred,a,startOf] using hnest.1
+  have hbθ : b≤F.θ := by simpa [F,frameFinePred,b,endOf,Nat.cast_add,Nat.cast_one] using hnest.2
+  have hlen : b-a≤sch1 N := by
+    simpa [a,b,startOf,endOf,Nat.cast_add,Nat.cast_one] using hchild.2.2.2.trans hO.2
+  exact ⟨hsetup a ⟨hαa,hab.trans hbθ⟩,hsetup b ⟨hαa.trans hab,hbθ⟩,
+    hsetup F.α ⟨le_rfl,hOk.order⟩,hab,hlen,hbθ⟩
 
 set_option maxHeartbeats 700000 in
 /-- The inner interval has the same fixed predictor as its parent
@@ -78,21 +92,33 @@ theorem frame_fine_inner_geom {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Prof)
     ap∈Icc F.α a ∧ a-ap≤scH N ∧ b∈Icc a F.θ ∧ b-a≤scH N ∧ T'∈Icc b F.θ ∧ T'-a≤sch1 N ∧
     (Em=inMark ap a ∨ Em=fun _=>0) := by
   intro jo F a b T' ap Em
-  have hi : 0<innerLen T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
+  have hi : 0< innerLen T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
   have hk : 0<nInner T N := by omega
   have hjo : jo<nSteps (outerLen T N) te := frame_fine_slot _ _ te _ hi hpart hk j hj
   obtain ⟨hsetupA,hsetupB,hsetupParent,habO,hlenO,hstop⟩ :=
     frame_fine_outer_geom E Kt KR P Bs T pad Cf cf te hE hET hN hte hKt hKR hna hO hA jo hjo
   have hchild := frame_fine_interval (innerLen T N) te hi hte.1 j hj
   have hnest := frame_fine_nested (innerLen T N) (outerLen T N) te _ hi hk hpart j
-  have hAstart : F.α≤a := hsetupA.mem.1.trans hnest.1
-  have hab : a≤b := hchild.2.1
-  have hbθ : b≤F.θ := hnest.2.trans hstop
-  have hsetup (s : ℝ) (hs : s∈Icc F.α F.θ) : F.Setup s P Bs T pad Cf cf N :=
-    ⟨hE,hET,rfl,hsetupA.ok,hs,hN⟩
-  have hlenT : T'-a≤sch1 N := by linarith [hnest.1,hlenO]
+  have hnestA : startOf (outerLen T N) jo ≤ a := by
+    simpa [jo,a,startOf] using hnest.1
+  have hnestB : b ≤ T' := by
+    simpa [jo,b,T',endOf,Nat.cast_add,Nat.cast_one] using hnest.2
+  have hparentA : F.α ≤ startOf (outerLen T N) jo := by
+    simpa [F] using hsetupA.mem.1
+  have hparentB : T' ≤ F.θ := by
+    simpa [F,T'] using hstop
+  have hAstart : F.α≤a := hparentA.trans hnestA
+  have hab : a≤b := by simpa [a,b,startOf,endOf,Nat.cast_add,Nat.cast_one] using hchild.2.1
+  have hbθ : b≤F.θ := hnestB.trans hparentB
+  have hsetup (s : ℝ) (hs : s∈Icc F.α F.θ) : F.Setup s P Bs T pad Cf cf N := by
+    exact ⟨by simpa [F,frameFinePred] using hE,by simpa [F,frameFinePred] using hET,rfl,
+      by simpa [F] using hsetupA.ok,hs,hN⟩
+  have hlenO' : T'-startOf (outerLen T N) jo≤sch1 N := by simpa [T'] using hlenO
+  have hlenT : T'-a≤sch1 N := by linarith [hnestA,hlenO']
+  have hlen : b-a≤scH N := by
+    simpa [a,b,startOf,endOf,Nat.cast_add,Nat.cast_one] using hchild.2.2.2.trans hI.2
   refine ⟨hjo,hsetup a ⟨hAstart,hab.trans hbθ⟩,hsetup b ⟨hAstart.trans hab,hbθ⟩,?_,?_,⟨hab,hbθ⟩,
-    hchild.2.2.2.trans hI.2,⟨hnest.2,hstop⟩,hlenT,?_⟩
+    hlen,⟨hnestB,hparentB⟩,hlenT,?_⟩
   · by_cases hmod : j%nInner T N=0
     · have he : ap=a := if_pos hmod
       rw [he]; exact ⟨hAstart,le_rfl⟩
@@ -108,7 +134,7 @@ theorem frame_fine_inner_geom {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Prof)
       have hprevA : ap≤a := by
         unfold ap frameFinePrevTime a; rw [if_neg hmod,startOf,startOf]
         exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.sub_le j 1) hi.le
-      exact ⟨hsetupA.mem.1.trans hprev,hprevA⟩
+      exact ⟨hparentA.trans hprev,hprevA⟩
   · by_cases hmod : j%nInner T N=0
     · rw [show ap=a from if_pos hmod,sub_self]
       unfold scH powScale; positivity

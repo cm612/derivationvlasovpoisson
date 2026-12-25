@@ -60,7 +60,7 @@ theorem frame_fine_inner_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
     have h₂ := mul_le_mul_of_nonneg_left ht hb'.le
     nlinarith only [h₁,h₂]
   have hgroup : (k:ℝ)/b+2≤4*τ/H := by
-    have h := (le_div_iff₀ hH).2 hHτ
+    have h := (one_le_div hH).mpr hHτ
     linarith
   let f := fun j : ℕ=>(((R.inner E Z te j).touched Z).card:ℝ)
   have hf : ∀ j,0≤f j := fun _=>by unfold f; positivity
@@ -75,7 +75,7 @@ theorem frame_fine_inner_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
     calc
       _ ≤ ((k:ℝ)/b+2)*B := hTouch
       _ ≤ (4*τ/H)*B := mul_le_mul_of_nonneg_right hgroup hB₀
-      _ = 4*Cl*L^ml*(p*τ)*(1/H+1/Hc) := by unfold B; field_simp; ring
+      _ = 4*Cl*L^ml*(p*τ)*(1/H+1/Hc) := by unfold B; field_simp
       _ ≤ _ := by
         have h := one_div_le_one_div_of_le hh hhH
         gcongr
@@ -90,7 +90,8 @@ theorem frame_fine_inner_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
     refine hBase.trans ?_
     calc
       _ = 2*(p*τ)*(1/h) := by ring
-      _ ≤ 2*(p*τ)*(1/h+1/Hc) := by gcongr; positivity
+      _ ≤ 2*(p*τ)*(1/h+1/Hc)  := by
+        exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (one_div_nonneg.mpr hc.le)) (by positivity)
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right hLp (show 0≤2*(p*τ)*(1/h+1/Hc) by positivity)
         nlinarith only [h]

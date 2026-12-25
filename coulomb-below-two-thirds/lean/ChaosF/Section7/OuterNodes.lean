@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.OutAllowance
+public import ChaosF.Section3.Proofs.WsAll
 public import ChaosF.Section7.Proofs.OutAffineCover
 public import ChaosF.Section7.Proofs.OutFarRef
 public import ChaosF.Section7.Proofs.OutFarRow
@@ -131,8 +133,8 @@ theorem isolation_cost (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ :
 theorem long_allowance (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ (jo : ℕ) (J : Finset (Fin N)) (I : Step N), IsLong R E Z te J jo I →
-        I.InTime T ∧ likelihoodScale N * (I.h / scH N) ≤ I.P ∧ I.P ≤ C * logScale N ^ m * pPlus I.h N := by
-  sorry
+        I.InTime T ∧ likelihoodScale N * (I.h / scH N) ≤ I.P ∧ I.P ≤ C * logScale N ^ m * pPlus I.h N :=
+  ChaosF.Proofs.out_long_allowance_of ChaosF.Proofs.ws_signed_all T pad Cf cf a ha r hr
 
 /-- **The gap and the rows at the radius `r`** (L8630-8675), on outer steps: `N² h Z₀² (Z₀/r)² ≪ p`, so `≤ Λ p` labels meet the weak visits; the capped rows and columns have means `≤ Λ`. -/
 theorem gap_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :

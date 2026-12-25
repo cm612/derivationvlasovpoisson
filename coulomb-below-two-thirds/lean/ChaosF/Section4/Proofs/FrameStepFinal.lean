@@ -80,7 +80,7 @@ theorem frame_step_comparison_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (
   have hI : I.Inner := ⟨rfl,rfl⟩
   have hP : I.P=likelihoodScale N+(I.touched Z).card := rfl
   have hpP : likelihoodScale N≤I.P := by rw [hP]; exact le_add_of_nonneg_right (Nat.cast_nonneg _)
-  have hmu : 1 ≤ muPlus (scH N) N := by unfold muPlus; exact le_add_of_nonneg_right (by unfold hc scD scH scW powScale; positivity)
+  have hmu : 1 ≤ muPlus (scH N) N := by unfold muPlus; exact le_add_of_nonneg_right (by unfold ChaosF.hc scD scH scW powScale; positivity)
   have hpp : likelihoodScale N≤pPlus (scH N) N := le_mul_of_one_le_right (by linarith) hmu
   have hTouch := (hContact R hRun j hj).2.2.1
   have hP' : I.P≤CP*logScale N^mc*pPlus (scH N) N := by

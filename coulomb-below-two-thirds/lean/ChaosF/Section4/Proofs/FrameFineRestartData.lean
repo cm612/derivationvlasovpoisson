@@ -81,7 +81,7 @@ theorem frame_fine_restart_bound {N : ℕ} (R : Run N) (E : Env) (Kt : Pos→Pos
   have hss : 0≤ss := by unfold ss sStar2 charge Env.ε coreRadius; positivity
   have ha : 0<a := by unfold a; omega
   have hb : 0<b := by unfold b; omega
-  have hl : 0<innerLen E.T N := (half_pos hh).trans_le hI.1
+  have hl : 0< innerLen E.T N := (half_pos hh).trans_le hI.1
   have hmap (j : ℕ) (hj : j<n) : j/b<m := frame_fine_slot _ _ te _ hl hpart₂ hb j hj
   let B := fun j=>Λ*R.outerP E Z te j*ss+(N:ℝ)^(-c)*(p*h1)
   let C := fun (_j : ℕ)=>(N:ℝ)^(-c)*(p*h1)

@@ -43,7 +43,7 @@ inner forecast, not a newly sampled predictor. -/
 theorem frame_fine_local_to_restart {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos→Pos) (P : Prof)
     (A : ℝ) (m₀ : ℕ) (Z : ℝ→Config N) (te : ℝ) (hte : 0≤te) (S : ℕ→Finset (Fin N)) (Λ c : ℝ)
     (hni : 1≤nInner E.T N) (hna : 1≤nAvg E.T N)
-    (hI : 0<innerLen E.T N) (hO : 0<outerLen E.T N)
+    (hI : 0< innerLen E.T N) (hO : 0<outerLen E.T N)
     (hpart : outerLen E.T N=(nInner E.T N:ℝ)*innerLen E.T N)
     (hCert : FrameFineLocalCerts R E Kt KR P A m₀ Z te S Λ c) (g : ℕ) :
     Nonempty (FrameFineRestartData R E Kt Z te S g Λ c) := by

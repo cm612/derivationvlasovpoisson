@@ -29,7 +29,7 @@ theorem frame_fine_outer_budget {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Con
   let hc := hc' N
   let L := logScale N
   have hL : 1≤L := mid_logScale_one_le N hN
-  have hl : 0<innerLen E.T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
+  have hl : 0< innerLen E.T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
   have hp : 0≤p := by unfold p likelihoodScale; positivity
   have hh : 0<h := by unfold h scH powScale; positivity
   have hh1 : 0<h1 := by unfold h1 sch1 powScale; positivity

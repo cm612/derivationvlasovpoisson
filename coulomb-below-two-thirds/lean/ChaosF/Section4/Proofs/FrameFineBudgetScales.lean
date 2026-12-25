@@ -24,15 +24,22 @@ theorem frame_fine_omission_small (C : ℝ) (hC : 0≤C) (m : ℕ) :
   refine ⟨n₀,?_⟩
   intro E pad Cf cf hE N hN hN2
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
-  have hL : 0≤logScale N := by unfold logScale RepulsiveChaos.logScale; exact Real.log_nonneg (by have h : (2:ℝ)≤N := by exact_mod_cast hN2; linarith)
+  have hL : 0≤logScale N := by
+    unfold logScale RepulsiveChaos.logScale
+    apply Real.log_nonneg
+    have h : (2:ℝ)≤N := by exact_mod_cast hN2
+    linarith
   obtain ⟨h₁,h₂⟩ := frame_fine_omission_rates E hE N hN2
   calc
     _ ≤ C*logScale N^m*(2*powScale (-60) N) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     _ = ((2*C)*logScale N^m*(N:ℝ)^(-(30*eta)))*powScale (-30) N := by
       have he : (N:ℝ)^(-(30*eta))*powScale (-30) N=powScale (-60) N := by
-        unfold powScale; rw [←Real.rpow_add hn]; congr 1; norm_num [eta]
+        unfold powScale; rw [←Real.rpow_add hn]; congr 1 <;> norm_num [eta]
       rw [←he]; ring
-    _ ≤ _ := by simpa only [one_mul] using mul_le_mul_of_nonneg_right (hsmall N hN) (show 0≤powScale (-30) N by unfold powScale; positivity)
+    _ ≤ _ := by
+      unfold logScale
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right (hsmall N hN)
+        (show 0≤powScale (-30) N by unfold powScale; positivity)
 
 end ChaosF.Proofs

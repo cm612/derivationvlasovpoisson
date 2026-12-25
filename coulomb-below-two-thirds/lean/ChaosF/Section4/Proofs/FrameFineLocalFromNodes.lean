@@ -131,7 +131,7 @@ theorem frame_fine_local_of_nodes
     _ _ _ _ d c hE h2 (by simpa only [hET] using hte') hKt' hKR'
     (by simpa only [hET]) (by simpa only [hET]) (by simpa only [hET]) (by simpa only [hET])
     (by simpa only [hET]) (by simpa only [hET]) hΛo hΛi hPow' hAdd hEvents
-  have hIpos : 0<innerLen T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hIlen.1
+  have hIpos : 0< innerLen T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hIlen.1
   have hOpos : 0<outerLen T N := (by unfold sch1 powScale; positivity : 0<sch1 N/2).trans_le hOlen.1
   exact frame_fine_local_to_restart R E Kt KR P A m₀ Z te hte'.1 S' _ c
     (by simpa only [hET]) (by simpa only [hET]) (by simpa only [hET]) (by simpa only [hET])

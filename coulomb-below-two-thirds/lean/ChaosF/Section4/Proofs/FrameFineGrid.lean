@@ -11,7 +11,7 @@ averaging interval, not just the four parameters of the inner step.
 The finite inner grid includes all such endpoints. -/
 theorem frame_fine_grid_lift (T a : ℝ) (hT : 0<T) :
     ∃ n₀ : ℕ,∀ E : Env,E.T=T→∀ N≥n₀,2≤N→
-      (scH N/2≤innerLen T N) →
+      (scH N/2≤ innerLen T N) →
       ∀ t : ℝ→ℕ→ℝ,∀ Q : ℝ→ℕ→Config N→Prop,
       (∀ te∈Icc 0 T,∀ j<nSteps (innerLen T N) te,t te j∈Icc 0 te ∧
         ∃ G : Set (Config N),SampleGood (a+1) 1 (productLaw E.f (t te j) N) G ∧ ∀ Z∈G,Q te j Z) →

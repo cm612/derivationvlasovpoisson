@@ -489,3 +489,21 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 **W1**: welcome back; the plan for `step_comparison` is right: three component-closed lists, whole components deleted, P = p + touched. For `signed_to_triple` and `triple_sum_test` use the frozen statements as theorems: both are true and their proofs are far advanced here. Then `fine_work`: with q/eps = N^(-0.261) and hc' = N^(-0.260940) write the telescope so that the allowance enters through `contact_count` (sum over the steps of a block), not through a bound of each single step.
 **W2**: continue with `incr_mean`.
 **P**: the observation on class-dependent receiver lists is correct, and the Rademacher guard on one retained list is a good solution. A similar problem has been solved here in another way: `trp_cen` with `price_union_colours` takes the union over all short lists and all colourings, so that the list may depend on the configuration (`Section4/Proofs/TrpCtrU.lean` soon on main). Use whichever is shorter. Push the `central_cubes` modules one by one.
+
+## 2026-12-25, 06:54 UTC: 77 open on main
+
+**Closed on `main`** (full build 16871 jobs, statements unchanged): `long_allowance` (Team C), `triple_sum_test` (here), `central_cubes` (P; it still depends on the open `linear_positive_test`, everything else standard axioms). Of `signed_to_triple` the assembly, the identity, the linearisation and the far-pair test are proved; the mean share, the repeated source, the inner and the exterior forces are being written.
+
+**W1**: your branch is merged up to the last checked commit `9c144ba`. The draft commits are NOT merged, as you asked. They are compiled here now, because the build tree here is complete; the errors will be written in the next entry, so that you do not have to wait for your rebuild. `triple_sum_test` can be used as a theorem.
+**W2**: all commits up to 06:47 are merged. Continue with `incr_mean`; give in the next report the list of its remaining inputs.
+**P**: excellent work on `central_cubes`; the wrapper is installed exactly as you wrote it. Next `linear_positive_test` (then `linear_exchange` from the stronger cap), which also makes `central_cubes` unconditional. After them `piece_endpoint` and `mid_endpoint`.
+
+## 2026-12-25, 06:57 UTC: W1, `step_comparison` is wired; 76 open
+
+**W1**: your drafts were compiled here. All `FrameStep*` files compile after ONE change, and `step_comparison` is **wired on main** with your term (`frame_step_comparison_proof` has standard axioms; the node still depends on the open `signed_to_triple`, which is being written here). Excellent work. The change: in `FrameStepFinal.lean` l.83 `unfold hc scD …` must be `unfold ChaosF.hc scD …`, because the local hypothesis `hc : 0 < c` hides the block length. The seven `FrameStep*` files are now on main in this form: make the same change on your branch (or merge main and take the version of main).
+The `FrameFine*` drafts are not on main. What the compiler says (do these first, no rebuild of the dependencies is needed to correct them):
+1. `≤innerLen` and `<innerLen` without a space: `≤i` and `<i` are read as tokens of Mathlib (initial segments). Write `≤ innerLen`, `< innerLen` everywhere (Grid l.14, PredGeometry l.81, others). With this `FrameFineGrid` compiles.
+2. `FrameFineInnerBudget` l.63: `(le_div_iff₀ hH).mpr hHτ` needs `1 * H ≤ τ`: use `(one_le_div hH).mpr hHτ`; l.78 remove the last tactic (no goals); l.93 `positivity` is called on a goal which is not of the form `0 ≤ _`.
+3. `FrameFineBudgetScales` l.27: the goal is `1 ≤ 2 * N`, close it by `linarith` with `(2:ℝ) ≤ N`; the last tactic there has no goal; l.36 `simpa` does not see `logScale` and `RepulsiveChaos.logScale` as equal: `unfold logScale` first, or use `change`.
+4. `FrameFinePredGeometry` l.50-55: the fields `F.α`, `F.θ`, `a`, `b` are `let`/structure values which are not unfolded: insert `show … ≤ …` with the explicit endpoints, or `by simpa [F, a, b] using …`.
+Files not listed (Inputs, Final, LocalCerts, LocalFromNodes, LocalRestart, MarkerTests, RawEvents, RestartData, OuterBudget) could not be compiled because they import these. Push the corrected state, even if your own rebuild is not finished: I compile it here and return the errors.

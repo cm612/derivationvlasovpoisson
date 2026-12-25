@@ -60,7 +60,7 @@ theorem frame_fine_cert_from_events {N : ℕ} (R : Run N) (E : Env) (Kt KR : Pos
         frameFinePi F A m₀ s Z Em (Icc x z)=frameFinePi F A m₀ s Z Em (Icc x y)+frameFinePi F A m₀ s Z Em (Icc y z))
     (hEvents : FrameFineRawEvents R E Kt KR P A m₀ Z te S Λo Λi Λcur d) :
     FrameFineLocalCerts R E Kt KR P A m₀ Z te S Λ c := by
-  have hl : 0<innerLen E.T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
+  have hl : 0< innerLen E.T N := (by unfold scH powScale; positivity : 0<scH N/2).trans_le hI.1
   have hOpos : 0<outerLen E.T N := (by unfold sch1 powScale; positivity : 0<sch1 N/2).trans_le hO.1
   have hni' : 0<nInner E.T N := by omega
   have hna' : 0<nAvg E.T N := by omega

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.CentralCubeRoot
 public import ChaosF.Section5.Proofs.CentralDefectRoot
 public import ChaosF.Section5.Proofs.CentralShell
 public import ChaosF.Section5.Proofs.NoncentralShell
@@ -349,7 +350,16 @@ theorem central_cubes (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
               rowD a' Q.ell (Q.tc N) i * (min 1 (rowU a' Q.ell (Q.tc N) i) + min 1 (rowU a' Q.ell (Q.tc N) j))) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if i ∈ 𝒜 ∨ j ∈ 𝒜 then Q.U N * Q.I E N A I.b (w i) (w j) * (1 + rowZ a' Q.ell (Q.tc N) i + rowZ a' Q.ell (Q.tc N) j +
               (‖coefC (clipPhi χ Q.ell) a' i‖ + ‖coefC (clipPhi χ Q.ell) a' j‖) / Q.ell) else 0) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+  apply Proofs.central_cubes_from_positive χ hχ Bs T pad Cf cf a A CM ha hA
+  obtain ⟨Cp,hCp,mp,hp⟩ := linear_positive_test Bs T pad Cf cf (a+4) A CM (by positivity) hA
+  obtain ⟨dp,hdp,Np,hp'⟩ := hp 1 0
+  refine ⟨Cp,hCp,mp,dp,hdp,Np,?_⟩
+  intro E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  obtain ⟨G,hG,hGw⟩ := hp' E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  refine ⟨G,hG,?_⟩
+  intro w hw
+  obtain ⟨D,hD,hpos,hdiag,_⟩ := hGw w hw
+  exact ⟨D,hD,hpos,hdiag⟩
 
 /-- **`central:theta`, `central:defect`** (L5180-5236), on lists missing `O_L(p_+)` labels. -/
 theorem central_defect (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
