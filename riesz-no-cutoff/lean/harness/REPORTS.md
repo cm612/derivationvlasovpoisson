@@ -1872,3 +1872,51 @@ Bound the square of the genuine regularised J kernel on a retained block by the 
 
 ### 2026-12-25 18:39 UTC — W2 Dense: ClosureFromLocalBlocks
 Exact frozen dense conclusion over the user’s k, r and D is reduced to one measured local affinity certificate. Uniform profile frame bounds and time measurability are proved, not assumed. No frozen node edited. Pinned Lake build and standard-only axiom check passed.
+
+### W1 — 2026-12-25 — exact inverse parameter reduction
+
+`w1_parameter_upgrade_of_inverse_upgrade` and `w1_perturb_parameter_regularity_of_inverse_upgrade` reduce exact posterior parameter regularity to inverse-characteristic C³ and the three uniform jets on the doubled box, for the actual common-time Lipschitz classical family. No other nonlinear parameter upgrade needed. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — effective variant polynomial exponent
+
+`w1_variant_effective_to_polynomial` converts the effective minimum (including zero cutoff and exact exponent 2) to the precise N^(-10P-10) averaged target by selecting one fixed L. The actual ensemble mean still remains. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference weight path rate
+
+Exact derivative of polynomial reference weight W along Newtonian paths, with |rate|≤8(1+|acceleration|). Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference law force row
+
+`w1_fixedQ_force_row` gives a uniform one-coordinate force moment for both actual reference choices using rapid decay and mass. No product-wide enlargement factor. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — exact affinity pullback
+
+`w1_affinity_pullback` proves the exact Hellinger integral in initial coordinates using collision-free modification and measure preservation. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference factor and product derivatives
+
+Exact product relative derivative and actual pure/mixture reference path rate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — affinity modulus from L1 transport
+
+`w1_fixed_affinity_modulus_of_transport` gives the exact frozen conclusion from the named transport L¹ input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — derivative occupation majorant
+
+Integrated continuous majorant without assuming continuous derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — linear N reference force budget
+
+`w1_forceBudget_reference` proves the actual ordered force-budget expectation at most C N, by the iid pair marginal and uniform force row. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 18:34 UTC — exact Newton reference path derivative
+
+`w1_fixedQ_product_path_budget` controls the actual product-density derivative by C times the actual density and the linear-N force budget, for pure and mixture. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. Final occupation assembly underway.
+
+### W1 — 2026-12-25 18:39 UTC — CLOSED eq:aff-mod
+
+`w1_fixed_affinity_transport` and `w1_theorem_fixed_affinity_modulus` prove the full original frozen statement, without additional hypotheses. The one-line integration is `exact RieszChaos.ProofsB.w1_theorem_fixed_affinity_modulus x hx choice` after importing `RieszChaos.ProofsB.InfoData.AffinityModulus`; the root is owned by Team A. Pinned Lean and #print axioms confirm exactly propext, Classical.choice, Quot.sound (no sorryAx). Proof: common Newton pullback and null-collision modification, relative product derivative, reference force expectation O(N), occupation integral L¹ transport, scalar square-root comparison. Both Q choices and full closed time interval.
+
+### W1 — 2026-12-25 — uniform variant force moment
+
+`w1_variant_force_row` proves a single first-force moment bound for the actual Q_t of any finite variant datum, uniform in N, α∈(1,2], ρ≥0, both reference choices and time. Includes Borel norm and the Coulomb+1 pointwise majorant, no assumption of uniform score or field constants. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
