@@ -2328,3 +2328,7 @@ mid_N8_mutual_soft_actual extends the earlier sharp outer estimate to the true m
 ### Dot P — 2026-12-25 23:48 UTC — N8: exact soft mutual-force decomposition
 
 mid_mutual_soft_split and mid_mutual_small_support respect both cutoff transitions and identify the exact inner and slow omitted components. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:49 UTC — N8: discarded slow force full velocity ball shell row
+
+mid_slow_force_shell_row proves the B^(1+d) nu^3 row with dyadic count for the entire low-speed ball, not just the derivative transition. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
