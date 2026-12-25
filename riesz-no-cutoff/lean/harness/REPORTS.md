@@ -1472,3 +1472,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:42 UTC — localized actual annular derivatives
 
 MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocity_cutoff_derivative`: spatial derivative ≤C |Y|^(-1−α) supported on c≤|Y|≤2B; velocity derivative ≤C/ν supported on ν≤|W|≤2ν. The soft cutoff's exact transition region and zero velocity are handled; off support the derivative vanishes by local constancy/cancellation. Strict build, both standard axioms. Next physical flow variation and row integration.
+
+### Dot P — 2026-12-25 18:44 UTC — physical weighted derivative shell
+
+`mid_force_weighted_spatial_derivative_shell` proves the actual force-weighted spatial derivative shell majorant: ∫ |K(ζ−x)| ∫₀ᴸ u a^(-1−α) 1_{|Y_u|≤a} du ≤ C a^(2−α−ε), for arbitrary 0<ε<1 and arbitrary fixed ζ, uniformly across the actual flow. Thus summing gives B^d with only the permitted arbitrary N^η from the smallest shell radius, including α=2. Strict build and standard axioms. Velocity derivative piece follows from the previous weighted absolute shell with ν⁻¹.
