@@ -2212,3 +2212,7 @@ mid_N8_force_split_triple proves the exact expression using complementary center
 ### Dot P — 2026-12-25 23:27 UTC — N8: normalized discrepancy derivative sum assembly
 
 mid_N8_DA_assembly converts two per-triple conditional coefficient first norms exactly to N times their sum after N^-2 normalization. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:28 UTC — N9: exact cancellation algebra for a true shifted derivative
+
+mid_shifted_transport_balance verifies the cancellation of retained force, with D0A=U-R. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
