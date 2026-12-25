@@ -2324,3 +2324,7 @@ mid_mutual_soft_outer_facts retains the soft cutoff transition in K^B, with the 
 ### Dot P — 2026-12-25 23:48 UTC — N8: genuine soft outer force projection estimate
 
 mid_N8_mutual_soft_actual extends the earlier sharp outer estimate to the true manuscript soft K^B; use this in final residual splitting. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: exact soft mutual-force decomposition
+
+mid_mutual_soft_split and mid_mutual_small_support respect both cutoff transitions and identify the exact inner and slow omitted components. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
