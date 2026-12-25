@@ -1535,3 +1535,6 @@ Clipped rescaled true marginal affinities dominate all fixed likelihood threshol
 
 ### 2026-12-25 17:35 UTC — W2: Dense/LocalAffinitySelection
 Single local perturbation law: fixed-time summability of expected rescaled actual affinities yields joint almost-sure scaled decay at listed and Lebesgue-a.e. times. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/CategoryFromAffinity
+The residual conclusion follows directly from affinity continuity and local scaled decay by open tests and Baire, no time-continuity/atom condition on event probabilities. Pinned Lake build and standard-only axiom checks passed.
