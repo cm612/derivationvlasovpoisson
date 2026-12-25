@@ -1152,3 +1152,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:15 UTC — N4 derivative chord envelope
 
 `mid_chord_norm_le`, `mid_unit_chord_row` in MidChordBound.lean bound the full translated difference by |t| times the average derivative norm, and show this unit-time average preserves the uniform second-row bound exactly. Both standard axioms. After Team B moved Mid declarations into scale modules, rebuilt the entire dependency closure of MidN3Translation, MidN4Assembly and MidChordBound with timestamp dependency invalidation: 155 modules, zero failures (includes actual N2 L¹/L²). No stale duplicate declaration imports.
+
+### Dot P — 2026-12-25 16:17 UTC — N6 centered vector subset variance
+
+`mid_vector_subset_moment` in MidVectorMoment.lean proves the exact independent conditional sum identity E||Σ_{k∈S} A(Z_k)||²=|S| E||A||² for any subset S and centered bounded measurable vector A, including after fixing i,j,m. This supplies √N C₂ rather than N C₂ in the N6 linear term. Strict Lean and standard transitive axioms.
