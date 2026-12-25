@@ -3230,3 +3230,8 @@ The whole allowed subcritical exponent and cutoff family satisfies one weighted 
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedSelfField
 The exact variant self-field inherits the weighted time-continuous nonlinear parameter and phase jets. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedTransportDifference
+Uniform inverse-map differences control transported density errors in the manuscript's phase weight. Pinned Lake build and standard-only axiom check passed.
+
