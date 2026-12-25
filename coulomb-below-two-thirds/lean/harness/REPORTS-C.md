@@ -707,3 +707,9 @@ For pairs with minimum separation through D′, the secant error is bounded by t
 **Isolated check only for gap_tests.** Import `ChaosF.Section7.Proofs.OutGapTests`, use `ChaosF.Proofs.out_gap_tests T pad Cf cf a ha`. No open inputs. Added Section7/Proofs/OutGap{Caps,Cover,Mean,Pair,Tests} and OutSmallBallTail. Exported arr_visit_fin_two from ArrVisitMean. Local maxHeartbeats 700000 on out_gap_cap_mean. Whole scratch OuterNodes and independent audit passed. The node and all ten helper checks use only propext, Classical.choice, Quot.sound.
 
 The strict violations are covered by a disjoint-pair test including the core. The power of N in N² h Z₀⁴/r² is −64110η. The second capped-kernel deletion ensures full rows for retained labels, as required. No new statement issues. C1–C3 available for summation support, C4 triple, C5 degree and C6 slow-pair clauses of small_pair_tests, coordinator far_impulse_test. Full library rebuild still running.
+
+### 2026-12-25 11:01 UTC
+
+**Isolated check only for far_impulse_test.** Import `ChaosF.Section7.Proofs.OutFarImpulse`, use `ChaosF.Proofs.out_far_impulse_test χ hχ T pad Cf cf a Cl ha ml`. No open inputs. Added Section7/Proofs/OutFarImpulse and OutImp{Bias,Discard,Fixed,Modulus,Moment,Pair,Rate,Tail,Trim}. Whole scratch OuterNodes and independent audit passed. The node and all 15 new public declarations use only propext, Classical.choice, Quot.sound. No heartbeat changes or new statement issues.
+
+The proof truncates the whole pair integral at 512 h D/p. Its second moment V controls the conditional centring error by NV/b at threshold b. Discarded terms have yu < D and are controlled by isolation and the two-variable degree bins. Interpolation is on the original untruncated integral. C1–C3 available for summation support, C4 triple, C5 degree, C6 slow-pair and coordinator combination for small_pair_tests. Full library rebuild continues.
