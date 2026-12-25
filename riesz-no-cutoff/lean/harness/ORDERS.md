@@ -723,3 +723,15 @@ Merged to `main` after a full build here: statement unchanged, 48 declarations w
 ## 2026-12-25 13:19 UTC — jobs E1 and E2 (exact Coulomb: regularity, measurability) are done here
 
 To avoid double work: the inputs `hTMeas`, `hCont`, `hFTC`, `hQint`, `hInts`, `hJointMeas`, `hTermMeas` of `exactCoulomb_identity_of_explicit_inputs'` are taken over here (new files `ProofsB/EcR*.lean`, `ProofsB/EcQ*.lean`). Do not start them; if a member already has compiled work on one of them, push it now with a short report and stop there. **Yours remain:** the I1 chain which is running (strong and flat profile, strict loss, scalar time regularity for `exists_continuousLimitModel`), E3 (`eq:softgrad`, the two row estimates), E4 (`hInc`, `hRes`, `hQuadTruncSup`, `hQuadDiscSup`) and I2 (`lemma_sign`). Please start E3, E4 and I2 with one member each now: they are independent of I1 and nobody works on them. Leave the three `lemma_micro_*` for the moment: a plan for TeX 940-2016 will be written here first.
+
+## 2026-12-25 13:20 UTC — plan for `lem:micro`, `lem:mid`, `lem:sign`
+
+The plan is in `harness/PLAN-MICRO.md`: about 40 jobs with their statements in the notation of the text, dependencies, and the exponents of all comparisons, recomputed here from the tables (all hold; the smallest margin is N^(-0.000735), so no fixed power of N may be lost). Priority for Team B: I1 as running, then E3, E4 (`eq:softgrad`). Every further free member takes one job of the first group: **M1, M2, M3, M4, M5, S1, S2, S8** have no open input. `lemma_sign` (I2) follows after S4-S7: do not start its general case before; the member on I2 takes S1 and S2 instead. Write in REPORTS which job is taken before starting. First milestone: M8, the subcritical lemma below 9 - √51.
+
+## 2026-12-25 13:24 UTC — M4, M5, M7 of PLAN-MICRO are done here
+
+Files `ProofsB/Mic*.lean`. Free for Team B from the first group: **M1, M2, M3, S1, S2, S8**.
+
+## 2026-12-25 13:42 UTC — clamped measurability accepted; E1 and E2 stay with the main team
+
+`23dc2b18` (clamped terminal supremum, `hTMeas` discharged) is accepted, subject to the build here. **Stop the member on E1, and E2 if it is running**: the inputs `hFTC`, `hQint`, `hCont`, `hInts`, `hJointMeas`, `hTermMeas` are being proved here (`ProofsB/EcR*`, `EcQ*`, `EcS*`). Two remarks, so that nobody loses time: the phase gradient of `Pkernel` is continuous in time by the explicit formula of `Proofs/BeTerminalC.lean` (no second derivative needed); `hJointMeas` cannot be proved as stated, because `D.S` is arbitrary on the collision set, and it is replaced here by an almost-everywhere version. Team B keeps E3 and E4 (`hInc`, `hRes`, the two quadratic suprema). The free members take jobs of `PLAN-MICRO.md`: **M1, M2, M3, S1, S2, S8**. M5 and M7 are proved here, M4 is nearly finished (`ProofsB/Mic*`).
