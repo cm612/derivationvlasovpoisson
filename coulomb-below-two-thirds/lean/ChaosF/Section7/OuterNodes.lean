@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.OutAffineCover
 public import ChaosF.Section7.Proofs.OutFarRef
 public import ChaosF.Section7.Proofs.OutFarRow
 public import ChaosF.Section7.Proofs.SquareInherit
@@ -52,8 +53,8 @@ theorem affine_cover (n : ℕ) : ∃ m : ℕ, ∀ CK C₀ : ℝ, 0 < CK → 0 < 
       (∀ i, ∀ u ∈ Icc a b, HasDerivWithinAt (fun u => X u i) (V u i) (Icc a b) u ∧ HasDerivWithinAt (fun u => V u i) (q • ∑ j ∈ Finset.univ.erase i, K (X u i - X u j) + F u i) (Icc a b) u) →
       (∀ i, ContinuousOn (fun u => F u i) (Icc a b)) → (∫ u in a..b, ∑ i, ‖F u i‖) ≤ C₀ * d / h → (∀ u ∈ Icc a b, ∀ i j, ‖X u i - X u j‖ ≤ M * d) →
         ∃ 𝒮 : Fin n → Finset Seg, (∀ i, ((𝒮 i).card : ℝ) ≤ C * Real.log M ^ m ∧ (∀ u ∈ Icc a b, ∃ σ ∈ 𝒮 i, σ.Near (C * d) u (X u i)) ∧
-          ∀ σ ∈ 𝒮 i, σ.lo ∈ Icc a b ∧ σ.hi ∈ Icc a b ∧ ∃ u ∈ Icc a b, ‖σ.v‖ ≤ ‖V u i‖ + C * d / h) := by
-  sorry
+          ∀ σ ∈ 𝒮 i, σ.lo ∈ Icc a b ∧ σ.hi ∈ Icc a b ∧ ∃ u ∈ Icc a b, ‖σ.v‖ ≤ ‖V u i‖ + C * d / h) :=
+  ChaosF.Proofs.out_affine_cover n
 
 /-- **The tube tests of the set `J`** (L6146-6180, 6242-6256): the regular groups of Section 3 meeting `J ∖ 𝓤` have exterior impulse `O_L(p H + P_I (h + s²(1/U_m + h/h_s)))`; hence `Λ P_I` segments, counted with their speeds, cover the true trajectories
 of the labels of `J ∖ 𝓤` within `C d`. -/
