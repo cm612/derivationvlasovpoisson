@@ -3275,3 +3275,8 @@ The posterior cube bound holds for the regular-cutoff flow as well as the singul
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorLarge
 The large-population Gaussian posterior estimate uses only the exact, kernel-independent transport interface. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/Posterior
+The full posterior affinity lemma holds for the actual subcritical variants, including positive cutoff. Pinned Lake build and standard-only axiom check passed.
+
