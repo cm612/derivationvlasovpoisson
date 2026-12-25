@@ -2448,3 +2448,8 @@ Both Gram matrices have common spectral bounds without an extended profile horiz
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortPropagatorSmall
 The exact short propagator differs from identity by a uniform linear-time operator bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortObservationFactor
+The observed-population correction has the exact finite-grid squared Hilbert–Schmidt cost. Pinned Lake build and standard-only axiom check passed.
+
