@@ -2332,3 +2332,7 @@ mid_mutual_soft_split and mid_mutual_small_support respect both cutoff transitio
 ### Dot P — 2026-12-25 23:49 UTC — N8: discarded slow force full velocity ball shell row
 
 mid_slow_force_shell_row proves the B^(1+d) nu^3 row with dyadic count for the entire low-speed ball, not just the derivative transition. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:49 UTC — N8: physical inner and slow mutual force rows
+
+mid_mutual_small_rows instantiates the exact inner and slow c^(1+d) and nu^3 B^(1+d) rows under the actual law. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
