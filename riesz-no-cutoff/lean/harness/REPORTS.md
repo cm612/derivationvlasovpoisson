@@ -1452,3 +1452,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:36 UTC — actual unweighted ball impulse first row
 
 `mid_ball_impulse_L1` proves integrability and exact first norm ≤C L a^(3−α) for the actual absolute ball impulse. One-time Vlasov visit volume and product Fubini; no use of the weaker second row. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:37 UTC — enlarged dyadic first row
+
+`mid_enlarged_impulse_L1` gives exact first norm of the physical enlarged dyadic majorant C L J B^(3−α) and genuine integrability, using the one-time visit row with a finite sum. Thus all three enlarged uncentered rows (L¹, L², force-weighted L¹) have the correct manuscript scales, with the sole harmless shell-count factor. Strict build and standard axioms.
