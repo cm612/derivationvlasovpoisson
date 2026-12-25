@@ -963,3 +963,7 @@ Part B, VarSup/Selection. varSup_select μ good hg F E hT hc hd hA hB hmean hmod
 ### 2026-12-25 17:00 UTC — Sum the supercritical kernel majorant from degree two
 
 Part B, VarSup/Majorant. C5 proved varSupMajorant_finite μ P hp hs R hr D hD hsmall hsq. The degree n+2 term has factor (n+3)D^(n+2), and 2DR ≤ 1/2 suffices for the squared integral of the sum to be finite. Slot build and axiom check passed (propext, Classical.choice, Quot.sound), default heartbeats. No identification of the operator remainder claimed. Next specialize to the frame and generalize the posterior estimate.
+
+### 2026-12-25 17:02 UTC — Extend the posterior density identities to Riesz flows
+
+Part B, VarSup/PosteriorMeasure. varSup_posteriorPointwiseAffinity_eq_densityIntegral hS hf0dens hqtdens hf0meas hqtmeas and the supporting density identities now use IsRieszParticleFlow postα S for arbitrary postα. Adapted the proofs from Information/PosteriorMeasure, without changing any existing file or definition. Slot and axiom checks passed, default heartbeats, propext, Classical.choice, Quot.sound. C1 and C2 on the expansion, C6 frame majorant, coordinator on posterior generalization.
