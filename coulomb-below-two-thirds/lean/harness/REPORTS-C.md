@@ -817,3 +817,40 @@ Section7/Proofs/OutOMatKernel.lean and OutOMatGap.lean supply the kernel and gap
 ### 2026-12-25 15:59 UTC — Prove the fixed radius five-label outer matrix estimate
 
 Section7/Proofs/OutOMatFive.lean supplies `ChaosF.Proofs.out_o_mat_five_event P Bs T pad Cf cf κ hκ` at fixed radius with the price restricted to pr ≤ rr. The free leaf mean is O(q h r). Eight public declarations passed isolated compilation and #print axioms with propext, Classical.choice and Quot.sound. Two local maxHeartbeats settings of 750000. No open theorem input. Uniform selection and deterministic expansion remain. No new statement issue. C3 continues five labels, C2 four labels, C6 partner. C1, C4 and C5 have delivered their current proofs.
+
+### 2026-12-25 16:01 UTC — Complete the outer impulse and derivative tail
+
+Section7/Proofs/OutOImpSum.lean and OutOTailTest.lean give the full tail clause `ChaosF.Proofs.out_o_tail_test P hP Bs T pad Cf cf κ a χ hχ hκ ha Cl ml Ct mt`. The constant exponent is eta. The scaled terms have exponents −119326.5 and −300582 against −119268 for p h. This covers both placements, both components, the repeated labels and both derivative rows on a common retained set. The helper out_o_imp_sum also works for general y given the stated control, repeated price and deterministic scale and bias bounds. No open input in out_o_tail_test. Three public declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound, no overrides. No statement issue. C2 and C3 continue the matrix tests, C6 partner, C1, C4 and C5 have delivered their last inputs.
+
+### 2026-12-25 16:01 UTC — Select light and heavy five-label matrix configurations
+
+Section7/Proofs/OutOMatFive{Light,Heavy,Selected}.lean supply `out_o_mat_five_light_bound`, `out_o_mat_five_heavy_event` and `out_o_mat_five_selected`. These are intermediate estimates, with prices and degree bounds explicit where used. No open theorem inputs. Four public declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 750000 in Light and Selected. No statement change. C3 continues uniform selection, C2 the four-label estimate, C6 partner, C1, C4 and C5 finished their latest inputs.
+
+### 2026-12-25 16:02 UTC — Assemble the outer tests conditional on the matrix clause
+
+Section7/Proofs/OutOAssemble.lean supplies `ChaosF.Proofs.out_o_assemble P hP Bs T pad Cf cf κ a χ hχ hκ ha hmat`, where hmat is exactly OnArray at a+1 of out_o_Matrix κ. The shared witness combines the other three clauses with this explicit input. This remains conditional. Both declarations checked via the slot with propext, Classical.choice and Quot.sound, no local overrides or statement issue. C2 and C3 continue the four- and five-label tests, C6 partner. C1, C4 and C5 have finished the earlier assignments.
+
+### 2026-12-25 16:04 UTC — Prove the outer four-label matrix test at the restart radius
+
+Section7/Proofs/OutOMatFour{Mean,Event,Trim,Selected}.lean and OutOMatFour.lean supply `ChaosF.Proofs.out_o_mat_four_test P hP Bs T pad Cf cf κ a hκ ha`. The cost N τ³ h r has exponent −19132.5 in eta units before the outer τ. No open theorem input. All nine public declarations passed isolated checks with propext, Classical.choice and Quot.sound. Local maxHeartbeats 700000 in Mean and Event, 650000 in OutOMatFour. No new statement issue. C1 handles deterministic expansion, C2 finished this clause, C3 continues five labels, C6 is on partner and C4–C5 delivered their latest inputs.
+
+### 2026-12-25 16:08 UTC — matrix bounds and selection
+
+Orders of 16:05 read. The two preceding local commits were held for the new order and pushed with this report.
+
+* Section7/Proofs/OutOMatFiveLocal.lean supplies out_o_mat_five_local at a fixed radius under explicit light and heavy bounds. OutOMatFiveHeavy and OutOMatFiveLight restrict the capped-row premise to S₀ and use the appropriate near predicate. All seven public declarations in these files passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 750000 in Local and Light.
+* Section7/Proofs/OutOMatScales.lean and OutOMatPay.lean supply out_o_mat_displacement hn L ho and out_o_mat_pay. The displacement q/Z₀ has exponent −289384.5. The unit and four-label costs after scaling have exponent at most −119326.5. The five-label incidence term after τ h² is at most −120994 at β = 739/1000. The target p h is −119268 in eta units. Both declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. No override or open input.
+
+C1 continues deterministic expansion, C3 uniform selection, C6 partner. C2, C4 and C5 have delivered their latest files. No statement issue. The translated OutTests assembly will use separate inputs for W2.
+
+### 2026-12-25 16:15 UTC — Combine the six estimates for the outer matrix test
+
+C3 supplied the two five-label placements and their joint witness with the four other estimates. Use `out_o_mat_inputs_test P hP Bs T pad Cf cf κ a hκ ha`. Files OutOMatFiveGrid, OutOMatFiveTest, OutOMatInputs, OutOMatInputTest. Local limits 750000 in the first two and 650000 in the last. Slot compilation and axiom checks passed with only propext, Classical.choice and Quot.sound. No open hypotheses or statement issues. Independent audit matched the inputs to the matrix expansion and checked the three previously delivered mark fields and full impulse tail. C1 handles deterministic reduction and its translated version, C6 partner, C2–C5 next the translated inputs. Coordinator assembles the ordinary node.
+
+### 2026-12-25 16:17 UTC — Prove the outer matrix clause and assemble one product-law witness
+
+The proof term for SignedNodes.out_tests is `ChaosF.Proofs.out_o_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha`. It combines `out_o_mat_test P hP Bs T pad Cf cf κ (a+1) hκ (by linarith)` with the other three clauses. No open hypotheses. Files OutOMatDetPoint, OutOMatDetRows, OutOMatDetTw, OutOMatDet, OutOMatCompare, OutOMatDev, OutOMatAbsorb, OutOMatLog, OutOMatFinish and OutOFinal. Local limits 650000 in OutOMatDet and OutOMatFinish. Slot builds and axiom checks passed with only propext, Classical.choice and Quot.sound. Whole SignedNodes compilation and node audit still pending, so the closing edit follows separately. C1 and C3 work on translated conditional prices and five labels, C6 finishes partner, C2/C4/C5 next on translated fields. No statement issues.
+
+### 2026-12-25 16:22 UTC — Prove the translated partner clause of MarkSums
+
+W2 can use `ChaosF.Proofs.arr_hat_marker_partner P hP Bs T pad Cf cf κ a χ hχ hκ ha` from ArrHatPartnerFinal. The near proof uses vanishing at the initial time and the short suffix estimate with 2^k branch choices on k pairs, then the reference class below the fine radius. The far proof uses the translated class. Together with slow, fourth and third, all four requested marker fields are now available on arr_hat_On. No open hypotheses. Files ArrHatPartner (600000), ArrHatPartnerFar, ArrHatPartnerHitSum, ArrHatPartnerHits (700000 each), ArrHatPartnerNear and ArrHatPartnerMass (740000 each), ArrHatPartnerTime (390000), ArrHatPartnerFinal (580000), ArrHatPartnerGuard, ArrHatPartnerNearEvent and ArrHatPartnerNearGeom (default). All caps local. All modules compiled. Independent auditor verified the exact field against the frozen OffGood law and the exact out_tests term, with only propext, Classical.choice and Quot.sound. No statement issues. C1 conditional pair prices, C2 four labels, C3 five labels. C4–C6 next translated receiver, repeated and constant terms. Whole SignedNodes verification in progress.
