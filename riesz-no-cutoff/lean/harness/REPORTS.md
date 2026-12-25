@@ -1098,3 +1098,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:49 UTC — nonlinear parameter stability input
 
 `w1_field_log_stability` gives exact linear Coulomb force stability from a uniform log-density difference P: force difference ≤(8πR+2)P for mass-one profiles and spatial density bound R. `w1_initial_log_parameter_lipschitz` proves uniform initial log parameter Lipschitz constant D m³ by the exact operator jets and convex box mean value theorem. Strict Lean, three standard axioms. These inputs permit actual nonlinear parameter stability without a dimension or exponential-in-parameter factor.
+
+### W1 — 2026-12-25 17:52 UTC — nonlinear parameter stability on a short window
+
+`w1_nonlinear_log_stability` proves the actual coupled nonlinear force and inverse-flow differences are linear in the initial uniform log-density difference P. If (8πR+2) B exp(KT) T≤1/2, log-profile difference ≤2P, field difference ≤2(8πR+2)P and inverse-flow difference ≤2 exp(KT)T(8πR+2)P. Uses the full time-window bounded supremum, not a continuity assertion about suprema over unbounded spatial points. Strict Lean standard axioms only. Current next: specialize to uniform τ/L and actual parameters.
