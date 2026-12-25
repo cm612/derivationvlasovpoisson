@@ -954,3 +954,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 16:39 UTC — inverse flow variation and velocity displacement
 
 `PerturbFlowJet.lean` checked on pinned actual project dependencies. `CoulombCutoff.w1_inverse_flow_jet_close` and `w1_inverse_velocity_displacement` have precisely three standard axioms. With ||DF||≤K, the actual inverse flow derivative minus identity is bounded by K t exp(K t); the inverse velocity displacement is ≤ R t under the bounded force. For t≤τ/L and K=O(L), this costs O(τ) in the derivative and O(τ/L) in velocity, enough for the sharp oscillatory score estimate. No altered statements. Next expose global clamped field derivative hypotheses of the constructed C1 solution and combine with initial log derivative.
+
+### W1 — 2026-12-25 16:40 UTC — global clamped-field hypotheses for score transport
+
+`PerturbGlobalField.lean` checks on pinned actual project imports; `w1_perturb_classical_global` depends only on propext, Classical.choice, Quot.sound. Exposes the same exact uniform local C1 solution with globally clamped field, joint continuity of field and derivative, differentiability in space, and all three quantitative field bounds globally in t. Enables the inverse variation lemma with K=1+CL directly, without spurious global assumptions. Neither the frozen statement nor external files changed. Next combine with initial oscillatory remainder for velocity score.
