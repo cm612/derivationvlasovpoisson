@@ -1361,3 +1361,7 @@ convert the two posterior rates to the exact frozen short-time conclusions. Norm
 ### W2 — 2026-12-25 17:03 UTC — ObservationRate
 
 use analytic block certificates at varying short times on the same data law. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortFromBlocks
+
+verify both exact corollary_short conclusions from the analytic block certificates, without assuming an averaged-affinity inequality. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. This is the exact conditional closure; existence of the analytic certificates from fully regular fixed perturbation families is not yet claimed.
