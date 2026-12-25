@@ -970,3 +970,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 16:50 UTC — exact multivariate exponential Taylor jets
 
 `PerturbAffineJets.lean` checked on pinned Mathlib: `w1LinPower_norm`, `w1_expAffine_taylor`, `w1_expAffine_jet_norm` only the three standard axioms. For arbitrary parameter dimension, exact formal derivative series of exp(b+Qη) is exp(b+Qη) times the j-fold tensor of Q, with operator norm ≤ exp(b+Qη)||Q||^j, no dimension loss. This is the initial eq:param-der mechanism, suitable for dominated integration of the normalising partition and uniform log-derivative bounds. Actual nonlinear parameter evolution remains to be treated. Eq:perturb displayed score/field estimates already fully closed 42f7fae0.
+
+### W1 — 2026-12-25 16:55 UTC — uniform high phase jets of the initial potential
+
+`PerturbPhaseGrowth.lean`: actual pinned Lean check, all four declarations standard axioms only (`w1_jb_temperate`, `w1_perturb_base_temperate`, `w1_perturb_potential_smooth`, `w1_perturb_potential_jet_growth`). The exact perturbation log-potential has C^(M+10) regularity and polynomial bounds on all phase derivatives through M+10 with constants uniform in m,ell,η and the frozen blocks (allowed to depend on L and order). Uses the amplitude m^(-D) and summed pointwise bump-jet bounds with *no dimension factor*. Next exponentiation and polynomial-to-rapid decay, then propagation. Separately the exact multivariate partition Taylor proof is under check; initial parameter jets will follow without nonlinear PDE differentiation.
