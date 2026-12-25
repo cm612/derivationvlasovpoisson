@@ -1300,3 +1300,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:23 UTC — N9 separate truncation residual inequality
 
 `mid_separate_trunc` in MidSeparateTrunc.lean proves the exact residual bound e₁+e₂+b√δP+t(√δP+√δZ) for the two truncated observables. In particular B, the large shell source, multiplies only the P-event, not the Z-event; the difference of cutoff derivatives multiplies T on the two exceptional sets. Integrability of the residual is proved. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:25 UTC — N9 exact path and first-norm truncation calculus
+
+`mid_trunc_abs_le_abs`, `mid_transport_add`, `mid_transport_derivative_add` in MidTruncCalculus.lean: the actual M7 cutoff Λλ is an absolute-value contraction, and the sum of two transport-differentiable observables has the exact sum derivative along the actual particle paths off collision. This supplies both the first norm and separate cutoff calculus. All three strict build, standard axioms.
