@@ -1302,3 +1302,38 @@ choose the smooth active scale exp(ε log N/log log N) with the correct amplitud
 ### W2 — 2026-12-25 16:56 UTC — GridCertificate
 
 identify the two actual score Grams, their common spectral bounds and the unmixed information gain. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+### W1 — 2026-12-25 16:36 UTC — classical local eq:perturb and uniform field estimates CLOSED
+
+`PerturbLocal.lean` passes pinned actual project single-file check: `w1_perturb_contDiff`, `w1_perturb_initial_local`, `w1_riesz_coulomb_field`, `w1_fixedClassical_of_localClass`, `w1_perturb_classical_uniform` each has only propext, Classical.choice, Quot.sound. For every parameter in the doubled box, the exact eq:perturb initial datum is C^(M+10), positive, mass one, uniformly exponentially velocity-tailed, and yields an actual classical Coulomb Vlasov solution on [0,τ/L] with characteristic transport, positive profile, mass one, ||ρ||∞+||E||∞≤C and ||∇E||∞≤CL, constants uniform in L,m,ell,η and frozen blocks. This proves the C1 existence and field part of eq:perturb (not full frozen W1PerturbExistence: higher phase derivative tails, score Lipschitz and sharp oscillatory score transport remain). Quantitative log-Hölder iteration avoids the exponential-in-L loss via the linear density estimate. Next inverse jet and score comparison, followed by higher/parameter derivatives.
+
+### W1 — 2026-12-25 16:39 UTC — inverse flow variation and velocity displacement
+
+`PerturbFlowJet.lean` checked on pinned actual project dependencies. `CoulombCutoff.w1_inverse_flow_jet_close` and `w1_inverse_velocity_displacement` have precisely three standard axioms. With ||DF||≤K, the actual inverse flow derivative minus identity is bounded by K t exp(K t); the inverse velocity displacement is ≤ R t under the bounded force. For t≤τ/L and K=O(L), this costs O(τ) in the derivative and O(τ/L) in velocity, enough for the sharp oscillatory score estimate. No altered statements. Next expose global clamped field derivative hypotheses of the constructed C1 solution and combine with initial log derivative.
+
+### W1 — 2026-12-25 16:40 UTC — global clamped-field hypotheses for score transport
+
+`PerturbGlobalField.lean` checks on pinned actual project imports; `w1_perturb_classical_global` depends only on propext, Classical.choice, Quot.sound. Exposes the same exact uniform local C1 solution with globally clamped field, joint continuity of field and derivative, differentiability in space, and all three quantitative field bounds globally in t. Enables the inverse variation lemma with K=1+CL directly, without spurious global assumptions. Neither the frozen statement nor external files changed. Next combine with initial oscillatory remainder for velocity score.
+
+### W1 — 2026-12-25 16:44 UTC — exact covector comparison and velocity score identification
+
+`PerturbScoreAlgebra.lean` checked against pinned actual project imports, all three declarations standard axioms only: `w1_score_covector_transport`, `w1_velocity_score_dual`, `w1_velocity_coord_dual`. The exact three-term transported covector error is ≤ R U + |a|Δ + |a−b| (initial remainder times flow jet, inverse jet deviation, phase change), and the actual Riesz velocity score is the Riesz vector of the velocity restriction of the phase log derivative. This is independent of the high-order bootstrap. Combining these estimates on the actual short-time flow now under check in PerturbScore.lean.
+
+### W1 — 2026-12-25 16:46 UTC — all displayed quantitative eq:perturb estimates CLOSED
+
+`PerturbScore.lean` passes pinned actual project single-file checks: `w1_perturb_score_on_flow`, `w1_perturb_classical_score_uniform` have exactly propext, Classical.choice, Quot.sound. For every exact perturbation and doubled-box parameter, classical solution/transport on [0,τ/L], positive unit mass, bounded density and E, ∇E≤CL and the actual velocity score ψ_t = L cos(Lv₁)e₁ + O(1+τL), all uniform in m,ell,L,η and frozen values. Quantitative variation uses the entire inverse phase jet O(τ) (sufficient instead of the finer O(LT²) velocity jet), velocity shift O(τ/L), and exact initial oscillatory remainder. This certifies every displayed field/score estimate after eq:perturb. Remaining for W1PerturbExistence: C^M propagated phase derivatives with rapid decay, bounded-Lipschitz score, and particle flows (already existing IsRieszParticleFlow); parameter derivative iteration still open. Next those high-order and param-der inputs; no change to frozen interface.
+
+### W1 — 2026-12-25 16:50 UTC — exact multivariate exponential Taylor jets
+
+`PerturbAffineJets.lean` checked on pinned Mathlib: `w1LinPower_norm`, `w1_expAffine_taylor`, `w1_expAffine_jet_norm` only the three standard axioms. For arbitrary parameter dimension, exact formal derivative series of exp(b+Qη) is exp(b+Qη) times the j-fold tensor of Q, with operator norm ≤ exp(b+Qη)||Q||^j, no dimension loss. This is the initial eq:param-der mechanism, suitable for dominated integration of the normalising partition and uniform log-derivative bounds. Actual nonlinear parameter evolution remains to be treated. Eq:perturb displayed score/field estimates already fully closed 42f7fae0.
+
+### W1 — 2026-12-25 16:55 UTC — uniform high phase jets of the initial potential
+
+`PerturbPhaseGrowth.lean`: actual pinned Lean check, all four declarations standard axioms only (`w1_jb_temperate`, `w1_perturb_base_temperate`, `w1_perturb_potential_smooth`, `w1_perturb_potential_jet_growth`). The exact perturbation log-potential has C^(M+10) regularity and polynomial bounds on all phase derivatives through M+10 with constants uniform in m,ell,η and the frozen blocks (allowed to depend on L and order). Uses the amplitude m^(-D) and summed pointwise bump-jet bounds with *no dimension factor*. Next exponentiation and polynomial-to-rapid decay, then propagation. Separately the exact multivariate partition Taylor proof is under check; initial parameter jets will follow without nonlinear PDE differentiation.
+
+### W1 — 2026-12-25 16:56 UTC — initial high-order rapid decay CLOSED
+
+`PerturbPhaseDecay.lean` checked against actual project imports. `w1_perturb_initial_rapid_decay` has exactly the three standard transitive axioms. For every j≤M+10 and weight k, the actual normalised perturbation satisfies sup_z ⟨z⟩^k ||D^j f₀(z)||≤C_(L,j,k), uniformly in m,ell,η and frozen block values. This uses exact polynomial potential bounds, Faà di Bruno and x^n e^(−x)≤n!, plus the uniform lower normalisation constant. The required initial X_r estimates are now certified through more than the full M orders. Propagation of these finite phase norms and score Lipschitz remains; the actual initial-data partition Taylor series is also now checked and will be pushed separately.
+
+### W1 — 2026-12-25 16:57 UTC — exact parameter partition Taylor series CLOSED
+
+`PerturbPartition.lean` passes pinned actual Part B imports; `w1_partition_taylor` and `w1ParamLinear_norm` have standard axioms only. On an actual open neighbourhood of the doubled box the normalising integral Z(η) is C³ with exact integrated affine-exponential Taylor tensors. Relative norm bound ||D^j Z|| ≤ (C(0)m³)^j Z for j≤3, with no dimension loss; integrable domination is uniform via exp(1+4 C(0)) exp(−⟨z⟩). This gives the hard differentiation-under-integral step for initial param-der. Next positive partition log composition and doubled-box coordinate derivatives, then mixture transport and nonlinear differentiated iteration.
