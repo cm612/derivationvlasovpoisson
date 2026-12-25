@@ -3155,3 +3155,8 @@ The genuine canonical profiles have uniform physical and phase-Lipschitz velocit
 ### 2026-12-25 20:44 UTC — W2 Part B: InfoGram/ShortTimeFisherRealization
 Bounded pointwise scores and true joint rows realize the exact L² time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: InfoGram/ActualCoordinateTimeGram
+The genuine nonlinear coordinate derivatives coincide with the uncut propagator and yield the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
+
