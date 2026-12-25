@@ -136,3 +136,8 @@ Files `Section3/Proofs/Ln*.lean`; the inequality for three points is `la_tri` in
 
 The backward displacement hypothesis allowed a remainder `ez` of any sign, which makes the statement false (REPORTS, commit f6b22b7: a large negative remainder at a third label cancels the positive budget).
 In the paper (L4974-5005) the remainder R_i is a nonnegative quantity (`w:all`). The hypothesis `∀ i ∈ S, 0 ≤ ez i` is added. `central_shell` is not concerned: there both remainders bound norms. Lean statement only; nothing changes in the text.
+
+## 2026-12-25, 04:07 UTC: `0 ≤ B` in `S7.weighted_impulse` (remark of Team C)
+
+The mass bound for balls of radius `y ≥ r₀` allowed a negative `B`, for which the shell estimate of the difference `D` fails (REPORTS-C, 25 December).
+In the paper (L6690-6800) this constant is `p B`, a nonnegative quantity. The hypothesis `0 ≤ B` is added. Lean statement only; nothing changes in the text.

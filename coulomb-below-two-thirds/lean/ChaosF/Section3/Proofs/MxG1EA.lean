@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 
 open ChaosF MeasureTheory Set Classical Filter Topology
 
-lemma mx_ftc {F : Pos → ℝ} (hF : ContDiff ℝ (⊤ : ℕ∞) F) (x' d : Pos) :
+lemma mx_g1_ftc {F : Pos → ℝ} (hF : ContDiff ℝ (⊤ : ℕ∞) F) (x' d : Pos) :
     F (x' + d) - F x' = ∫ s in (0:ℝ)..(1:ℝ), fderiv ℝ F (x' + s • d) d := by
   have hline : ∀ s : ℝ, HasDerivAt (fun s : ℝ => x' + s • d) d s := by
     intro s
@@ -87,7 +87,7 @@ lemma mx_mixed_symm {Ψ : Pos × Pos → ℝ} (hΨ : ContDiff ℝ (⊤ : ℕ∞)
     hCA.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
   exact hsym _ _
 
-lemma mx_ind_int (x' d : Pos) (r : ℝ) :
+lemma mx_g1_ind_int (x' d : Pos) (r : ℝ) :
     IntervalIntegrable (fun s : ℝ => if ‖x' + s • d‖ ≤ r then (1:ℝ) else 0) volume (0:ℝ) (1:ℝ) := by
   refine (intervalIntegrable_const (c := (1:ℝ))).mono_fun ?_ ?_
   · exact (Measurable.ite (measurableSet_le (by fun_prop) measurable_const)
@@ -164,7 +164,7 @@ lemma mx_om_diff_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ (hh A0 bb W : ℝ) (x x' v : 
   have hΦ : ContDiff ℝ (⊤ : ℕ∞) (fun y : Pos => mx_om hh A0 bb W y v) :=
     mx_h_contDiff.comp ((contDiff_norm_sq ℝ).mul contDiff_const)
   have hx : x' + (x - x') = x := by abel
-  have hftc := mx_ftc hΦ x' (x - x')
+  have hftc := mx_g1_ftc hΦ x' (x - x')
   rw [hx] at hftc
   have hp : 0 < mx_pw hh A0 bb W v := mx_pw_pos hh A0 bb W hh0 hA hb hW v
   have hpt : ∀ s : ℝ, ‖fderiv ℝ (fun y : Pos => mx_om hh A0 bb W y v) (x' + s • (x - x')) (x - x')‖
@@ -193,7 +193,7 @@ lemma mx_om_diff_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ (hh A0 bb W : ℝ) (x x' v : 
           mul_le_mul_of_nonneg_left hi (by positivity)
   have hbound := intervalIntegral.norm_integral_le_of_norm_le zero_le_one
     (ae_of_all _ (fun s _ => hpt s))
-    ((mx_ind_int x' (x - x') (2 * mx_pw hh A0 bb W v)).const_mul (|C| * ‖x - x'‖ / mx_pw hh A0 bb W v))
+    ((mx_g1_ind_int x' (x - x') (2 * mx_pw hh A0 bb W v)).const_mul (|C| * ‖x - x'‖ / mx_pw hh A0 bb W v))
   rw [intervalIntegral.integral_const_mul, Real.norm_eq_abs] at hbound
   rw [hftc]
   exact hbound
@@ -295,7 +295,7 @@ lemma mx_b_diff : ∃ C : ℝ, 0 ≤ C ∧ ∀ (hh A0 bb W : ℝ) (x x' v K : Po
     rw [e]
     exact (hΨd.comp (contDiff_id.prodMk contDiff_const)).clm_apply contDiff_const
   have hx : x' + (x - x') = x := by abel
-  have hftc := mx_ftc hF x' (x - x')
+  have hftc := mx_g1_ftc hF x' (x - x')
   rw [hx] at hftc
   have hpt : ∀ s : ℝ, ‖fderiv ℝ (fun y : Pos => fderiv ℝ (fun v' => mx_om hh A0 bb W y v') v K)
       (x' + s • (x - x')) (x - x')‖ ≤ |C| * ‖x - x'‖ * √(mx_c W v) * ‖K‖ / mx_pw hh A0 bb W v *
@@ -333,7 +333,7 @@ lemma mx_b_diff : ∃ C : ℝ, 0 ≤ C ∧ ∀ (hh A0 bb W : ℝ) (x x' v K : Po
             (if ‖x' + s • (x - x')‖ ≤ 2 * mx_pw hh A0 bb W v then (1:ℝ) else 0) :=
           mul_le_mul_of_nonneg_left hind (mul_nonneg (abs_nonneg _) hA0)
       _ = _ := by ring
-  have hint := (mx_ind_int x' (x - x') (2 * mx_pw hh A0 bb W v)).const_mul
+  have hint := (mx_g1_ind_int x' (x - x') (2 * mx_pw hh A0 bb W v)).const_mul
     (|C| * ‖x - x'‖ * √(mx_c W v) * ‖K‖ / mx_pw hh A0 bb W v)
   have hbound := intervalIntegral.norm_integral_le_of_norm_le zero_le_one
     (ae_of_all _ fun s _ => hpt s) hint
