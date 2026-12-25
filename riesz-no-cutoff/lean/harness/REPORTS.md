@@ -1244,3 +1244,20 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved `scaledPathDerivInput_sumUpdate_ball` with the identical Dnew formula, preserving the global `ScaledPathDerivInput` predicate while requiring hRow only on the scaled ball. Proved the local good-row/ball bounds and the order-one local base with `D 1 = 2 + 9*rowBoundLocalGood`, replacing the crude global row constant by the good-event one.
 - Integrated seven modules under `ProofsB/S5/Regularity/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20353 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Accepted `smy3dm8w0/m1`; run ended solved. Remaining S5 inputs are the higher-order force (`smy3frxz8`) and finite-step geometric estimates (`smy3fhvku`), not characteristic regularity or the local row bound.
+
+
+## 2026-12-25 — E4 physical hInc adapter CLOSED conditionally
+
+- Branch/code: `team-b/main` `40ff8f360abb1acd038d6755b112269ed143ea51`.
+- Proved `exactCoulombTruncatedIncrementBound_of_physFreeQuad`: the actual `ExactCoulombTruncatedIncrementBound D T` follows from exactly `ExactCoulombPhysFreeQuadBound D T`, the free-transport/quadratic/pair-block remainder.
+- The five-term assembly uses E3 gradient/row estimates, accepted projection/triple/pairing bounds, and log absorption into the frozen `C(1+log N)^k * exactCoulombErrorFactor * min(√Δ,Δ/√d)` form. hfree is not the full target restated and no beG sup bound is used.
+- Integrated ten adapter modules under `ProofsB/E4Inc/`, splitting four multi-proof files at checked declaration boundaries and making only the new cross-module helpers public. All 63 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Full `lake build RieszChaos`: 20383 jobs.
+- Accepted `smy3ccb77/m2`; run ended solved. hInc remains conditional on the free/quadratic input, assigned to `smy3g2vac`.
+
+## 2026-12-25 — E4 sharp repeated-pair and quadratic support recovered
+
+- Branch/code: `team-b/main` `40ff8f360abb1acd038d6755b112269ed143ea51`.
+- Proved `physIncrement_forceRepeatedPair_regularised_residual_sq_le` with the sharp `N⁻²a⁻¹` scale, `triple_add_quad_eq_residual_add_compSym`, the composition/transpose HS bounds, `pairKernelAverage_compSym_sq_le`, and `physIncrement_pairBlock_quad_sq_le`.
+- These results give the exact residual `−Q T^d + (2/N) Q T^a` decomposition. The report identifies the remaining analytic gap as a sharper projection-structure estimate for `Q ∘ T^d`, not a beG bound; the weaker generic pair-block estimate alone is insufficient.
+- Integrated four modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20383 jobs. The 32 reviewed quadratic/ledger declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Recovered from the exhausted `smy3egyp6` run and accepted as support, not as `ExactCoulombPhysFreeQuadBound` or hInc. Replacement `smy3g2vac` takes that projection/free-transport estimate only.
