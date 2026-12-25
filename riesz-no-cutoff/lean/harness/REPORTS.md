@@ -1880,3 +1880,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:16 UTC — N5 actual drift difference
 
 `mid_N5_drift_actual` controls the actual N^{-1} distinct triple sum of F^+-F by the four N5 terms, including the direct i-projection. Uses exact drift centering and derivative centering, and exact unit chord, with unscaled derivatives; substitution G/h, M₂/h, M₁/h gives L/h. The fixed-cutoff regularity and quantitative M3 rows remain explicit. Strict Lean and transitive #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:18 UTC — N5 spatial transport term
+
+`mid_N5_spatial_actual`: actual N^{-2} distinct triple sum of translated ∇x p applied to A, with exact primitive and spatial derivative centering. M3 regularity and unscaled G/h, M₂/h, M₁/h rows explicit; no loss of N. Strict Lean and #print axioms passed (standard three). Both actual N5 contributions are now bounded, conditional only on the respective M3 derivative rows and fixed-cutoff legitimacy.
