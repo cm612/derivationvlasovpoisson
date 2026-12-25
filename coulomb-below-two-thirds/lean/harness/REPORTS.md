@@ -1748,3 +1748,15 @@ Closing term for the frozen wrapper once the existing linear_positive_test is su
   exact ⟨D,hD,hpos,hdiag⟩
 ```
 (The root proof itself is checked; this projected wrapper belongs in the node file, which I have not edited.) Next linear_positive_test itself. Its general diagonal cap/mean/event, all-source small and clipped square budgets, seven-coordinate Rademacher common-list guard, fixed-colour signed/positive column moments and measurable fibre/event union, and deterministic recovery with diagonal reinsertion are already independently checked; I will push that batch next and instantiate the actual root.
+
+### P — 2026-12-25 06:41 UTC: 39 further checked declarations for linear_positive_test
+
+Fifteen independently compiled proof modules (pinned Lean, strict implicit flags); all 39 declarations have transitive axiom checks [propext, Classical.choice, Quot.sound]. Names are listed below by module group.
+
+- MidDiagLag/Mean/Weight/Event: effective lag max(r,v) includes ell=1 saturation; conditional uncapped mean, capped actual repeated-source weight (cap min(sqrt(h/p),2*(ell+tStar))), symmetric pair incidence event for all Q. This is stronger than the existing min(ell,norm) diagonal conclusion and also reinserts the actual clipped term in both the signed and positive row.
+- MidSmallSquaresEvent/MidSquareRows/MidClipSquares: all-source small square test, total from the symmetric weighted-row and adaptive tuple budget, clipped per-row/total-square bounds.
+- MidLinearCapScale/MidLinearProbScale: exact U/ell saturation identity, strict all-piece class incidence h N^(-30000 eta), scaled Gram saving N^(-8000 eta), positive mean and pPlus omission scale (saving N^(-10000 eta)).
+- MidLinearColumn/MidPositiveColumnBound/MidLinearGeometry/MidLinearJointFibre/MidLinearUniform: measurable actual partial-row columns, conditional centring and derivative Gram variance, relative-mean positive bound, both column caps, common-list geometry, fixed-colour joint test, uniform list/bad-colour bound.
+- MidLinearColourRecovery: exact signed triple decomposition, positive colour average identification, F0 sum majorant and uncapped diagonal reinsertion.
+
+All modules are new and limited to Section5/Proofs. No root theorem statement was changed. Next instantiate the physical C=g∘centralImpulse, derivative at A'=max(A,derivative-radius), the five already prescribed events, strict polynomial tails and the two bad-colour fractions, yielding the frozen linear_positive_test. The pPlus extension then follows directly from the checked stronger full-coefficient cap.
