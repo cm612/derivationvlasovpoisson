@@ -1159,3 +1159,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryStable
 
 `infoGram_oscillatory_stable` extends the oscillatory crossing gain to nearby points in initial coordinates; its velocity error is O(r), while its relative spatial tolerance remains fixed. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterSupport
+
+`infoGram_oscillatory_initial_support` and its two support lemmas put the box and its flow pullback in compact sets independent of frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
