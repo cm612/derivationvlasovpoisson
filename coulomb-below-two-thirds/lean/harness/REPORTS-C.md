@@ -262,3 +262,5 @@ Added in Section9/Proofs — LngAReadyBox, LngAReadyGrid, LngAReadyLen, LngARead
 The proof uses real k = P.CR * likelihoodScale N as permitted by the statement. The finite catalogue covers each long start and every slab start up to its endpoint. Each event supplies the launch tube bound there. Force events and the all-label box are intersected with the required confidence losses.
 
 C1 handles the deferred integral and C2 the old-block envelope for long_exterior. C3 continues capacity estimates, C4 shift events, C5 top projections and C6 the predictor estimate.
+
+The chief confirmed launch_tests on main at 00:35 UTC as this report was being prepared. Fourteen Team C closures confirmed.
