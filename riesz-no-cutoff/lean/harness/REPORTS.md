@@ -1384,3 +1384,7 @@ MidScalarChord.lean proves the full scalar velocity chord (no displacement small
 ### Dot P — 2026-12-25 18:06 UTC — N9 actual retained-force second row
 
 `mid_retained_norm_le_outer`, `mid_retained_second_row` in MidRetainedRow.lean prove the actual retained annular R (centered in k) has squared row ≤C c^(-1+2d) uniformly over time and source position/velocity. Uses sharp outer cut pointwise domination including both transition cutoffs, explicit radial bound and exact centering variance; d=0 included. Both declarations standard axioms and strict build. This is the retained T full-row input.
+
+### Dot P — 2026-12-25 18:09 UTC — N9 retained T projected variance
+
+`mid_T_norm_of_rows` in MidRetainedT.lean proves the actual N^-2 ordered triple g·R statistic squared norm ≤240(P+Gκ/√N)². Both j and k exact centerings are proved from the physical kernel rows; the full row integrates j then k. Only the explicit i-projection bound P (from velocity IBP) remains to instantiate. With κ=c^(-1/2+d), P=sqrt(h)r^d this is exactly the N9 retained T scale. Strict build, standard axioms.
