@@ -1674,3 +1674,7 @@ Exact next dyadic scale in the marginal window, satisfying the parameter width, 
 ### W1 — 2026-12-25 18:09 UTC — finite variant, exact event-affinity closure
 
 Taking `theorem_variant_finite` (W2 is working on dense and the subsequence variant). `w1_variant_event_affinity` proves the exact likelihood event comparison for both cutoff regimes and both reference choices, using collision-free modification only in the singular regime and genuine global inverse-flow density in the regular regime. `w1_variant_finite_of_uniform_affinity` proves the full frozen conclusion from a uniform affinity bound C N^{-3P/2}. Both strictly checked with standard axioms. W2 work exchanged by actual nonforce merge daac7a7c; no main merge. Next adapt the exact averaged-affinity/grid selection to the variant, then the analytic exponent/regularity input.
+
+### W1 — 2026-12-25 18:15 UTC — finite variant selection on all sufficiently large time grids
+
+`W1VariantFiniteLaw` is an actual probability ensemble of fixed initial densities with N-dependent K_N profiles. `w1_variant_finite_from_grid_means` derives the exact frozen finite variant likelihood bound from the measurable mean affinity, summable grid budget and actual time modulus. Reuses W2's generic grid-selection lemma through the checked exchange, with no fixed-kernel assumptions. Strict Lean and standard axioms only.
