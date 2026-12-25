@@ -1324,3 +1324,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:39 UTC — N9 actual compact-uniform high moment of P
 
 `mid_uniform_P_moment` in MidUniformMoment.lean proves for every integer l≥1, one constant uniform in z∈K and s∈[0,T], `eLpNorm(P_r,2l) ≤ C_l N^(-δ/4)`, for the actual clamped triangular correction `mshPClamp`. Uses the *proved* indc_mom_thm with indf_M1L2, fixed-d selection with N^(δ/8) loss, and both h and inverse-moment strict hypotheses in ShellMidScaleData. No new analytic assumptions. Strict build and transitive standard axioms; rebuilt relevant pinned DAG 247 modules, zero failures.
+
+### Dot P — 2026-12-25 17:41 UTC — N8/N9 uniform residual power comparison
+
+`mid_uniform_raw_residual` in MidResidualBudget.lean bounds all eq:mid1–3 quantities, baseline h^-1/2 r^d, r^d, sqrt(h)r^d and extra DB^d+r^dL²B^d+C₁M₁ by C(h^-1/2 r^d+N^-δ H), from the exact frozen shell data. In particular C₁M₁ is absorbed into C₁ h r^(-1+d) once h≤1. Uniform in z, exact scale comparisons with no fixed N loss. Both declarations standard axioms and strict compilation.
