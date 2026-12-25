@@ -3969,3 +3969,7 @@ Physical phase-only version of actual variant timed jet and same-order field bou
 ### W1 — 2026-12-25 20:34 UTC
 
 Actual inverse bracket ratio at most 21/20 on a common short interval under force amplitude bound; full tenth-power weight costs at most two. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:34 UTC
+
+Uniform K_N field amplitude, differentiability and time-continuous Jacobian from weighted C1 class. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
