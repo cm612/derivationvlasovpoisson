@@ -1337,3 +1337,7 @@ identify the two actual score Grams, their common spectral bounds and the unmixe
 ### W1 — 2026-12-25 16:57 UTC — exact parameter partition Taylor series CLOSED
 
 `PerturbPartition.lean` passes pinned actual Part B imports; `w1_partition_taylor` and `w1ParamLinear_norm` have standard axioms only. On an actual open neighbourhood of the doubled box the normalising integral Z(η) is C³ with exact integrated affine-exponential Taylor tensors. Relative norm bound ||D^j Z|| ≤ (C(0)m³)^j Z for j≤3, with no dimension loss; integrable domination is uniform via exp(1+4 C(0)) exp(−⟨z⟩). This gives the hard differentiation-under-integral step for initial param-der. Next positive partition log composition and doubled-box coordinate derivatives, then mixture transport and nonlinear differentiated iteration.
+
+### W2 — 2026-12-25 17:03 UTC — AffinityTV
+
+check one-minus-affinity against total variation for the exact density laws. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
