@@ -2516,3 +2516,9 @@ Converts a crossing cutoff lower bound into the actual uncut retained cross-entr
 ### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortRetainedOffDiagonal
 Sums the true two-velocity-group cross entries and proves the short retained-grid logarithmic lower bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedSameGroups
+The retained same-side filter is exactly the union of the two same-group products. Pinned Lake build and standard-only axiom check passed.
+
