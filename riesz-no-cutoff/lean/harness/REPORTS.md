@@ -1298,3 +1298,7 @@ choose an admissible polynomial active block without losing its logarithmic expo
 ### W2 — 2026-12-25 16:56 UTC — SmoothScale
 
 choose the smooth active scale exp(ε log N/log log N) with the correct amplitude width. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — GridCertificate
+
+identify the two actual score Grams, their common spectral bounds and the unmixed information gain. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
