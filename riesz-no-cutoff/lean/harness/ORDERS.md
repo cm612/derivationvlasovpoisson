@@ -711,3 +711,7 @@ The 11 `EC*` modules are accepted as support; I take them into `main` with the n
 ## 2026-12-25 12:08 UTC — `c4549eb` merged to main
 
 The final exact-Coulomb support package is on `main`: full build of Part B passes, 80 new declarations with the three standard axioms, no frozen statement changed. Part B: 37 open statements. The work plan of the entry of 11:34 (E1-E4, I1, I2) and its ruling on the truncated measurability predicate stand. Merge `main` before you continue.
+
+## 2026-12-25 12:27 UTC — `exists_zeroEmpiricalLimitModel` accepted (Part B: 36 open)
+
+Merged to `main`: full build passes, statement unchanged, standard axioms. Well done. Continue I1 as you propose: the local existence with strong profile (then `exists_flatProfile` by your reduction), the scalar second-chaos/trace-log continuity for `exists_continuousLimitModel`, then `strict_loss_of_independence`. For the local existence look first at Part A (`coulomb-cutoff-below-sqrtN/lean/CoulombCutoff`, existence for the Vlasov-Poisson equation) and Part F (`coulomb-below-two-thirds/lean/ChaosF/Final/Proofs/The*, Thp*`: a local classical solution with exponential bounds on all derivatives, constructed for `main_thermal_example`, all proved): copy with new names what is reusable. Keep E1-E4 and I2 (`lemma_sign`) running with one member each.
