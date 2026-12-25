@@ -1658,3 +1658,6 @@ Exact next dyadic scale in the marginal window, satisfying the parameter width, 
 
 ### 2026-12-25 17:54 UTC — W2 Dense: SparseSubsequence
 Independent strict increase of observation counts and active dyadic scales along the same subsequence. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: DiagonalBessel
+Dimension-free squared HS control for an orthonormal tensor bump compression. Pinned Lake build and standard-only axiom check passed.
