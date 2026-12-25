@@ -4121,3 +4121,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_quantitative_family: genuine common-profile family with arbitrarily small normalized oscillatory score error clock` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_kernel_homogeneous and w1_variant_scaled_impulse_compare: physical normalized error 1536(2−α)r^(1−α), cutoff inactive` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open.
