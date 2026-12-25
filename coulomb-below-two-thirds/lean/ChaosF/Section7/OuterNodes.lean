@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section7.Proofs.OutSmallTests
+public import ChaosF.Section7.Proofs.OutFarImpulse
+public import ChaosF.Section7.Proofs.OutGapTests
+public import ChaosF.Section7.Proofs.OutSmallExterior
+public import ChaosF.Section7.Proofs.OutLongContacts
 public import ChaosF.Section7.Proofs.OutLongLists
 public import ChaosF.Section7.Proofs.OutIsolation
 public import ChaosF.Section7.Proofs.OutInheritedSet
@@ -76,8 +81,8 @@ theorem group_tubes (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Po
 theorem long_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ (jo : ℕ) (J : Finset (Fin N)) (I : Step N), IsLong R E Z te J jo I → Inherited E Z I (outU R E Z te jo) c₀ (Cl * logScale N ^ ml) →
-        ∃ S : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (C * logScale N ^ m) m₁ S := by
-  sorry
+        ∃ S : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (C * logScale N ^ m) m₁ S :=
+  ChaosF.Proofs.out_long_contacts group_tubes T pad Cf cf a ha r hr Cl c₀ hc₀ ml
 
 /-! ## The smallest pairs -/
 
@@ -85,8 +90,8 @@ theorem long_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
 theorem small_pair_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
-        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ SmallTests E I back (C * logScale N ^ m) Dᶜ Z := by
-  sorry
+        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ SmallTests E I back (C * logScale N ^ m) Dᶜ Z :=
+  ChaosF.Proofs.out_small_pair_tests T pad Cf cf a ha
 
 /-- **The centred force above `r₀ = D p^{1/3}`** at a fixed time: `≤ C r₀` for all labels (variance `q/r₀`, single terms `q/r₀²`, and `p q = r₀³`). -/
 theorem far_centred_row (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -115,8 +120,8 @@ theorem long_ext_disp (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl
 theorem far_impulse_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a Cl : ℝ) (ha : 0 < a) (ml : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.h = sch1 N → I.d = scd1 N → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ S : Finset (Fin N), SmallTests E I back (Cl * logScale N ^ ml) S Z → ∀ i ∈ S,
-        (∀ k, k ∉ S → ∀ u ∈ Icc I.a I.b, I.h ≤ ‖(I.path E back u (Z i)).1 - (I.path E back u (Z k)).1‖) → ∀ t ∈ Icc I.a I.b, ‖farImp E I χ (scD N) back Z t i‖ ≤ C * logScale N ^ m * (I.h * scD N) := by
-  sorry
+        (∀ k, k ∉ S → ∀ u ∈ Icc I.a I.b, I.h ≤ ‖(I.path E back u (Z i)).1 - (I.path E back u (Z k)).1‖) → ∀ t ∈ Icc I.a I.b, ‖farImp E I χ (scD N) back Z t i‖ ≤ C * logScale N ^ m * (I.h * scD N) :=
+  ChaosF.Proofs.out_far_impulse_test χ hχ T pad Cf cf a Cl ha ml
 
 /-- **The exterior bound for small pairs** (L6404-6460): at an isolated member `i` of a small pair the exterior displacement error is at most `N^{-40 η} r_e` (the margin of the scales is `6·10^{-5}`; `ratio_bound` needs `30 η`).  The far part is `far_centred_ref`. -/
 theorem small_pair_exterior (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
@@ -125,8 +130,8 @@ theorem small_pair_exterior (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
         (∀ u ∈ Icc I.a I.b, ∀ i, let r₀ := scD N * likelihoodScale N ^ (1 / 3 : ℝ)
           ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.ref E Z back u i).1 - (I.ref E Z back u k).1) - ChaosF.E E.f u (I.ref E Z back u i).1‖ ≤ Cl * r₀) →
         ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → Small E I back (Z (I.from' back) i) (Z (I.from' back) j) → Isolated E I Z S₀ i →
-          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ powScale (-40) N * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) := by
-  sorry
+          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ powScale (-40) N * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) :=
+  ChaosF.Proofs.out_small_pair_exterior χ hχ T pad Cf cf Cl c₀ hc₀ ml m₁
 
 /-- **Isolation** (L6392-6404): the labels outside `S₀`, `≤ Λ P_I` in number and of total scaled length `≤ Λ P_I`, approach at most `Λ P_I` members of small pairs of `S₀` within `h`: cover their paths by `Λ P_I` balls of radius `h` and use `SmallTests.ball`. -/
 theorem isolation_cost (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
@@ -147,8 +152,8 @@ theorem gap_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.h = sch1 N → I.d = scd1 N → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         (∀ i ∈ Dᶜ, ∀ l ∈ Dᶜ, i ≠ l → ∀ y, scrr N ≤ y → I.pr E back (Z i) (Z l) ≤ y → scZ0 N ≤ y * max (y / I.h) ‖(Z i).2 - (Z l).2‖) ∧
-        ∀ i ∈ Dᶜ, ∑ l ∈ Finset.univ.erase i, min 1 (I.Bker E back (scrr N) (Z i) (Z l)) ≤ C * logScale N ^ m ∧ ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back (scrr N) (Z l) (Z i)) ≤ C * logScale N ^ m := by
-  sorry
+        ∀ i ∈ Dᶜ, ∑ l ∈ Finset.univ.erase i, min 1 (I.Bker E back (scrr N) (Z i) (Z l)) ≤ C * logScale N ^ m ∧ ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back (scrr N) (Z l) (Z i)) ≤ C * logScale N ^ m :=
+  ChaosF.Proofs.out_gap_tests T pad Cf cf a ha
 
 /-- **The lists on the auxiliary intervals** (assembly): `inherited_set` from the inner lists, `group_tubes`, `long_contacts` (list `S₁`), then the labels of `small_pair_tests`, `capped_kernel_rows`, `near_prices` in both directions and `isolation_cost` are removed
 with their components (`S₀`); `long_ext_disp`, `small_pair_exterior`, `ratio_bound`, `square_estimate`, `miss_sum` give `StepList`. -/

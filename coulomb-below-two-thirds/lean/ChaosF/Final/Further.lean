@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Final.Proofs.FluxF6B
+public import ChaosF.Final.Proofs.SgfForm
+public import ChaosF.Final.Proofs.SgaIF
+public import ChaosF.Final.Proofs.SmcStmt
 public import ChaosF.Final.Proofs.TheExample
 public import ChaosF.Final.Statement
 public import ChaosF.Final.Extras
@@ -68,8 +72,22 @@ theorem main_smooth_core (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : 
         General.FluxConclusion K β T C f N hN ∧
         ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ →
           (productLaw f 0 N) {Z₀ : Config N | ¬ General.WeakGood K T C f φ Z₀} ≤
-            ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
-  sorry
+            ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) :=
+  by
+  obtain ⟨χ, hχ⟩ := RepulsiveChaos.radialCutoff_exists
+  have hsmall := small_input χ hχ ζ hζ
+  obtain ⟨C, c, hC', hc', h⟩ := smc_smooth_core ζ hζ β hβ T pad C₀ c₀ C₁ K₀ hT hpad hC hc hC₁ hK₀
+    (main_result ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc)
+    (main_trajectories ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc)
+    (main_weak ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀)
+    (ChaosF.Proofs.flf_fix ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc stop_removed)
+    (ChaosF.Proofs.fli_int ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc stop_removed
+      (fun T pad Cf cf a ha => ChaosF.Proofs.trj_near ζ hζ T pad Cf cf a ha
+        (fun a' ha' => hsmall T pad Cf cf a' ha')
+        (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha))
+      (fun T pad Cf cf a ha => ChaosF.Proofs.trw_far T pad Cf cf a ha))
+  exact ⟨C, c, hC', hc', fun f hf N hN K hK =>
+    h f hf N hN K ⟨hK.smooth, hK.radial, hK.eq_core, hK.bounded⟩⟩
 
 /-! ## The signed effect of the flux (L11641-11667) -/
 
@@ -82,8 +100,16 @@ def SignedFluxConclusion (ζ : ℝ → ℝ) (β T C : ℝ) (f φ : ℝ → Phase
 theorem main_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK₀ : 0 < K₀) :
     ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
-      ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ (N : ℕ) (hN : 2 ≤ N), SignedFluxConclusion ζ β T C f φ N hN := by
-  sorry
+      ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ (N : ℕ) (hN : 2 ≤ N), SignedFluxConclusion ζ β T C f φ N hN :=
+  by
+  have hMarg : ChaosF.Proofs.sgf_MargKL ζ β T pad C₀ c₀ := by
+    obtain ⟨C, c, hC1, -, h⟩ := main_result ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
+    exact ⟨C, hC1, fun f hf N hN t ht => ChaosF.Proofs.flx_marg_kl ζ hζ β hf hN ht (h f hf N hN)⟩
+  obtain ⟨C, hC', h⟩ := ChaosF.Proofs.sga_signed_flux_general ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀
+    (main_result ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc)
+    (main_weak ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀)
+    (ChaosF.Proofs.sga_quad_of ζ hζ β hβ T pad C₀ c₀ hMarg ChaosF.Proofs.sgf_form)
+  exact ⟨C, hC', fun f hf φ hφ N hN => h f hf φ hφ N hN⟩
 
 /-! ## The limit of the fluctuations (`weak:clt`) -/
 
