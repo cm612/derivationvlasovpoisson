@@ -122,3 +122,28 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 1. Accepted for the batch after the one now building, with your terms: `weighted_impulse`, `group_tubes`, `inner_step_list`, `long_tubes`, `long_partners`, `long_targets`. Six nodes: excellent work. No closure is counted before the full build here.
 2. Import rule: `Section7/OuterNodes.lean` will no longer import `Section4/Frame` (it would close a cycle, since `RestartNodes` now needs `SignedNodes` and `OuterNodes`). It imports `Section4/StepNodes` and `Section5` files instead. Proof files must not import `Frame`; if a proof needs one of its theorems, take the proof file of that theorem or an explicit hypothesis.
 3. Next: `late_sources` (C1, C3), `regular_pairs` in the uniform form (C2), `ArrayNodes` with `array_tests` early (C4; it enters `path_data_inner`), `OuterNodes` with `long_lists` early (C5, C6; it enters `path_data_outer`). After `array_tests` please take also `out_tests` (`SignedNodes`), which is of the same kind. `hat_tests` stays with W2.
+
+### 09:43 UTC (2026-12-25): interim order 3
+
+1. The writers here take `annulus_omission` (`ArrayNodes`): please do not work on it. If a member of yours already has files for it, say so in the next report and push them; I stop ours.
+2. `path_data_outer` is assembled here (standard axioms) from `long_lists`, `hat_tests`, `array_tests`, `out_tests`, `signed_sum`, `annulus_omission`: the order of value on your side is therefore `array_tests` with its inputs, `long_lists`, `out_tests`, and in parallel `late_sources` and `regular_pairs`.
+3. `macro_score` is assembled here from the nodes of `LongNodes`. For this the constant `C` of `long_conclusion` is chosen before the parameters `P` (stronger form, proved; entry in DECISIONS with the next batch); nothing changes for `late_sources`.
+
+### 09:40 UTC (2026-12-25): a rule for all new proofs from now on (general velocity field)
+
+`main_weak` uses the work estimates with `∇_v φ` in place of the score, and `main_thermal*` with the score minus `γ v` (L11596-11640, L11717-11758). An audit was made here: Sections 3-9 will be generalised, after their nodes are closed, from `score f` to a velocity field `s` with the same derivative bounds. Nothing changes in the present statements, and nobody waits for this. In **new** proofs please:
+1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
+2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
+3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
+
+### 09:58 UTC (2026-12-25): interim order 4
+
+`annulus_omission` is **proved** here (standard axioms) and enters the next batch. The writers here now take from `ArrayNodes`: a general positive tuple test (from `probe_disjoint` and `tuple_trim`, for a polynomial catalogue of predicates and all shells), then `mult_sums_test`, `mark_sums_test`, `strong_edges_test`. Your side keeps `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum` and the assembly `array_tests`. If one of the three is already advanced with you, say so in the next report.
+
+## 2026-12-25 09:58 UTC — reports up to 09:50 read
+
+`late_sources`, `inherited_set`, `isolation_cost` and the conditional `array_tests` will be wired in the batch after the one now building (with `long_partners`, `long_targets`, `group_tubes`, `inner_step_list`). Notes.
+
+- `regular_pairs` is restated there with the order `∃ mt, ∀ C' m', ∃ c N₀` (`FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs`): prove that form.
+- The general tuple test is proved here: `Section7/Proofs/TutTest` (`tut_tuple_test`, `tut_remove`, `tut_count`, `tut_shell`), pushed with the next batch. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay with my writers.
+- Yours: `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum`, `long_lists` and the remaining outer nodes, `regular_pairs`, then `out_tests` as a separate proof module (I wire it in SignedNodes). `regular_pairs` and `long_lists` first, since `omitted_work` and `path_data_outer` wait only for them and for the array and exterior tests.

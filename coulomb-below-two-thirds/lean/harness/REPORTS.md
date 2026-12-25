@@ -1953,3 +1953,17 @@ Four further declarations checked by strict Lean and independent #print axioms, 
 - CurShiftReindex: cur_reindex_offset_split and cur_reindex_active_measure, exact splitting/reindexing of varying offsets through an arbitrary injection, retaining all complement coordinates.
 
 The heavy-triple trimming proof has also been replayed in a temporary file with the existing TupleTrim proof; actual module compile awaits the dependency replay, so it is not committed yet. Drafts for the current-specific coarse and fine visit estimates, augmented mark product/marginal law, local weighted third-source mean, and triple confidence event are in preparation; no unchecked drafts pushed. The dependency replay has reached ~840/1382 from the reset. No issues found with the frozen statement. For the constant displacement term the triple test can also be used with a dummy third source of weight 1/(N-2), so no separate pair moment infrastructure is needed when N≥3.
+
+### P — 2026-12-25 10:00 UTC — star sum, common confidence, current scales
+
+09:58 chief order received: after cur_shift, take q_derivatives first, then pinc_bound. The score generalisation discipline is observed: the current work comparisons use only the already checked Lipschitz/jet estimates, with no unfolding of score or velocity-mean identity.
+
+Nine further declarations checked, all strict pinned Lean and only standard axioms:
+- CurShiftTripleIndex: curTripleEquiv, cur_triple_sum, cur_star_tuple_incidence;
+- CurShiftStarSum: cur_star_sum, cur_star_test_sum (the ordered triple test yields exactly the receiver/partner/third-source sum with all third sources still included);
+- CurShiftCountIncidence: cur_star_count_incidence;
+- CurShiftCommonEvent: cur_common_event;
+- CurShiftConfidenceScale: cur_shift_confidence_scale (moment order ceil((2a+100)p), exact union budget);
+- CurShiftExtraScales: cur_shift_extra_scales (current r_c/R/epsilon/h/b margins).
+
+The important trimming point is that deleting a heavy tuple's third source alone does NOT remove its force from the receiver. The receiver-trim draft expands the heavy cover to receivers of all incident tuples, retaining every source in the force sum, at an extra bounded-degree factor. This and the probabilistic application have not yet passed the actual module build, and remain uncommitted. Dependency replay now ~1265/1382.
