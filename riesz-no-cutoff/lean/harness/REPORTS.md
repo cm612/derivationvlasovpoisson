@@ -1432,3 +1432,6 @@ Radial integration gives 224*pi*xi^2*log m for the time/velocity integral. The e
 
 ### 2026-12-25 17:43 UTC — W2 Dense: TransverseScalar
 MVT on parallel segments gives a uniform transverse score gap from bounded log-profile perturbations. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TransverseVelocity
+Embed the scalar transverse construction into Euclidean phase velocities with explicit bounded separation. Pinned Lake build passed; all public declarations audited with only standard axioms.
