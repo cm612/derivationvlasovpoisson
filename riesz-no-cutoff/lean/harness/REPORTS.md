@@ -1393,3 +1393,7 @@ Signed conjugation gives exactly equal positive and negative HS masses. Pinned c
 ### W2 — 2026-12-25 17:07 UTC — cor:dense OffDiagonal
 
 The off-diagonal block supplies a positive-part lower bound that survives its HS remainder. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense BaireSelection
+
+Select both increasing accuracy labels and increasing observation counts in the relative dense Gδ argument. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
