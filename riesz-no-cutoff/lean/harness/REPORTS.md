@@ -3981,3 +3981,7 @@ Actual flow exists, measure-preserving, and transport closes weighted C1 ball wi
 ### W1 — 2026-12-25 20:34 UTC
 
 Actual weighted C1 Picard iterates and flows for every admissible kernel and datum, common positive T chosen before α,ρ,χ and datum; uniform field amplitude/Jacobian, measure preservation, weight and contraction comparison. Next convergence and higher regularity. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+General order-M version of the C³ buffered limit, with uniform convergence of derivative sequence retained for passing polynomial phase weights. Lean checked with three standard axioms. Actual finite variant ensemble still open.
