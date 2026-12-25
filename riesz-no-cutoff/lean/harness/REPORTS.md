@@ -1544,3 +1544,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:06 UTC — free drift of actual globally clamped A
 
 `mid_A_clamped_free_drift` proves the actual clamped extension's free-flow derivative over the entire profile interval [0,T+1] even when the future clock window reaches T+1. On [0,T] it agrees with the original N2 A (checked earlier). Thus no uncontrolled continuation of the Vlasov characteristics is needed for the observable's regularity. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:08 UTC — actual derivative shell weights and their rows
+
+MidPhysicalShellRows.lean defines the actual spatial and velocity transition scalar weights, and `mid_physical_shell_rows` proves their first rows on the true Vlasov law with constants C₁ J B^d and C₂ J ν³ B^(1+d). All geometry instantiated, not hypotheses. Strict build and standard axioms for all three declarations.
