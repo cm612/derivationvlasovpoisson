@@ -276,3 +276,17 @@ The comparison uses the fixed prefix and the moving set separately. It includes 
 Added in Section9/Proofs — LngAExtCompare, LngAExtDeferred, LngAExtIntegral, LngAExtLengths, LngAExtPoint, LngAExtSplit, LngAExtTail, LngAExtTailSum, LngAExtTrack, LngBExtBefore, LngBExtBlock, LngBExtCost, LngBExtCover, LngBExtCross, LngBExtEnvelope, LngBExtFar, LngBExtFarWindow, LngBExtFloor, LngBExtInternal, LngBExtOld, LngBExtProject, LngBExtRegular, LngBExtSpend, LngBExtThree, LngBExtVelocity, LngBExtWindow, LngBLongExterior.
 
 C1 and C2 are adapting the occupation and work bounds to long_inherited. C3 is assembling the slab capacities. C4 continues the shift event estimates, C5 the top projection estimates and C6 the predictor proof.
+
+## 2026-12-25 01:04 UTC — long_score, conditional, isolated check only
+
+Sixteen confirmed closures including long_exterior. Import `ChaosF.Section9.Proofs.LngBLongScore`. The closing term is `ChaosF.Proofs.lngB_long_score Work.signed_score_bumps_unif ζ hζ T pad Cf cf Ce hCe`. The explicit first hypothesis `hwork : Work.ScoreBumpsUnif` matches the complete statement in WorkUnif.lean. The upstream proof is open. This push leaves the frozen file unchanged and does not count long_score as closed.
+
+The isolated copy of the whole file with that explicit hypothesis passed the independent audit. The conditional node and all 16 public helper declarations report only propext, Classical.choice and Quot.sound. No heartbeat increases. The official Lake build of these new modules remains pending. The earlier local Lake build of ready_tested passed, with all 11 public declarations rechecked.
+
+The terminal set uses constant entry time zero. We use Th = N^(1/2) in Work.Data, with 1834/1000000 horizon margin at β = 739/1000. The work estimate gives c = 10 * eta. No other hypotheses or new mathematical statement issues.
+
+Added in Section9/Proofs — LngAInhCube, LngAInhOutside, LngBInhAcc, LngBInhBox, LngBInhData, LngBInhOcc, LngBInhScale, LngBLongScore, LngBScoreData, LngBScoreGain, LngBScoreSet and LngBScoreTime.
+
+Definition move requested for long_compare and inner_pairs. Run.scoreWork is inside Section4/Frame.lean immediately before macro_score. Please move Run.scoreWork to Section4/FrameDefs.lean so the helpers can use the definition without a node-file import.
+
+C1 and C2 continue the sparse regularity fields for long_inherited. C3 continues the capacity argument, C4 shift events, C5 top projections and C6 the path estimates after unclipped.
