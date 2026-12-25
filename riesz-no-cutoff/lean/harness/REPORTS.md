@@ -3185,3 +3185,8 @@ Both crossed and same-group lattice bounds hold on the same genuine uncut propag
 ### 2026-12-25 20:48 UTC — W2 Part B: Dense/CanonicalSparseMixture
 The optional mixture changes the exact Fisher matrix by a vanishing Hilbert–Schmidt error on the same original-population sparse sequence. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:49 UTC — W2 Part B: exact corollary_dense closing term
+`RieszChaos.ProofsB.dense_corollary_proof` has definitionally the frozen type. Its short horizon and positive Fisher margin are common before choosing the supplied profile family; the same sparse original-N product construction proves both conclusions for both reference laws. Pinned Lake build and axiom audit passed: only propext, Classical.choice, Quot.sound. Frozen file untouched; import this module and use the closing term when integrating. Continuing with the announced subcritical `theorem_variant_tv`, leaving the finite variant to W1.
+
