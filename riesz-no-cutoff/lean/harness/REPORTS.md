@@ -1920,3 +1920,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:32 UTC — N6 quadratic partner row
 
 `mid_N6_remainder_row`: at arbitrary shift t, uniform L1 partner row of the true second-order vector remainder is bounded by |t|² times the M3 third-derivative first row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:33 UTC — N6 four-mark marginal law
+
+`mid_map_quad`: exact law of four independent marks in iterated product form. Strict Lean and standard transitive axioms.
