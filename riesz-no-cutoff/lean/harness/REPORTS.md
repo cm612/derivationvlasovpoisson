@@ -1312,3 +1312,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated 12 modules under `ProofsB/S5/FiniteStep/`, splitting the geometry file at checked declaration/annotation boundaries. Full `lake build RieszChaos`: 20615 jobs. All 49 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 400000/790000.
 - Accepted `smy3gowwb/m1`. S5(ii) remains open only for the strict common-rate margin, rate decay/iteration arithmetic and small-base condition, assigned to `smy3ivg8a`; `lemma_sign` is not claimed.
 - Also source-reviewed the revised S11 assembly: `S11Input.det_bound` is removed and proved as `eventually_det_bound` for `u∈(0,h]`. All 16 modules compile and all 158 declarations have standard axioms. That conditional assembly is not production-integrated yet; weighted zero and the measurable-ζ correction above remain open.
+
+## 2026-12-25 — S10 r=1 mean row CLOSED
+
+- Branch/code: `team-b/main` `4f314f05257543d31358232651ef7420f57c3dbc`.
+- Proved `B1B0W_mean_proved`, `B1B0W_mean_proved_of_S9`, the exact `S10RowInputs` field shapes, and unconditional `B1B0W_integrable` for every `N≥1`, all with the exact `C N^η(h²b^(1+d)+N⁻¹)` exponent and zero diagonal/product-law marginals preserved.
+- The diagonal uses good-event row sums at most one; its crude `260N` complement is killed by `prediction_good_probability` and a proved `L^{4/3}` moment bound, avoiding the naive loss of one power of `N`. `R1MomentInput_proved` and `S9JInput_le_H_proved` are discharged; the only remaining structure in the r=1 theorems is the already proved S9 adapter.
+- Integrated eleven new modules and the updated `R1Int` under `ProofsB/S10/R1/`, de-duplicating four nonnegativity lemmas from `R1Bochner`. Full `lake build RieszChaos`: 20637 jobs. All 55 declarations in the final audit print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
+- Accepted `smy3gowyn/m2`; run ended solved. Full `S10RowInputs` assembly still waits on the separate S5 variation input. `R1Moment02.lean` is a documented 489-line single-proof exception; all other new modules are below 450 lines.

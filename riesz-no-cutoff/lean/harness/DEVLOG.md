@@ -44,3 +44,6 @@ Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the c
 
 ## 2026-12-24: correction of `fixedEventProbability_le_exp_mul_affinity`
 Added the hypothesis `hq_meas` (measurability of the reference product density). Without it the statement is false in general: `withDensity` of a non-measurable positive function is the measure of a measurable minorant and can vanish. All intended uses (finite regularity and smooth data) satisfy it by `contDiff_time`. The theorem moved from `Information/Fixed.lean` to `ProofsB/FixedAffinity.lean`, same name and namespace.
+
+## 2026-12-25: S10 r=1 single-proof module-size exception
+`ProofsB/S10/R1/R1Moment02.lean` is 489 lines because it contains the single declaration `R1MomentInput_proved`. Its proof and statement were not shortened or changed during integration; the other new S10 r=1 modules are below 450 lines. There are no heartbeat overrides.
