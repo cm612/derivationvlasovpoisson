@@ -2180,3 +2180,7 @@ mid_mutual_outer_facts proves measurable, symmetric norm and velocity-translatio
 ### Dot P — 2026-12-25 23:13 UTC — N8: exact marked triple law for singular coefficients
 
 mid_marked_triple_law gives the exact three-mark product law in nonnegative-integral form. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:13 UTC — N8: integrate shifted coefficient and derivative row on three marks
+
+mid_N8_marked_coefficient integrates the shifted j-row first with i,k fixed, then the impulse derivative row, with no supremum loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
