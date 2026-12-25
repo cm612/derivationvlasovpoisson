@@ -1414,3 +1414,6 @@ Exact likelihood-event monotonicity and residual-set closure from finite-time an
 
 ### 2026-12-25 17:43 UTC — W2 Dense: ProfileJets
 Embed the actual bounded-smooth profile topology into the countable product of bounded derivative jets. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: ProfileClosed
+Closed derivative-jet range and completeness/Baire for the actual profile space, with no conditional Baire assumption. Pinned Lake build passed; all public declarations audited with only standard axioms.
