@@ -1863,3 +1863,6 @@ The category proof uses actual observation-time measurability only. Earlier cate
 
 ### 2026-12-25 18:35 UTC — W2 Dense: CanonicalUniformConclusion
 Both category and random conclusions now require no extra time-measurability premise. The measured local positive-information block remains to be constructed. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: DiagonalRadialDefs
+Isolate the measurable radial envelope and two-particle frame map to separate the cutoff L² estimate from the Fubini assembly. Pinned Lake build and standard-only axiom check passed.
