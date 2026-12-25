@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.MixGrid
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -10,13 +13,17 @@ noncomputable def pressureMixWeight {n : ℕ} (p : StressParams) (a : StressPath
     (u t : ℝ) (i j l : Fin n) : ℝ :=
   if (i ≠ j ∧ u/2 < relR a t i j ∧ relR a t i j ≤ u ∧ ‖relV a t i j‖ ≤ 1) ∧
      (i ≠ l ∧ relR a t i l ≤ u ∧ ‖relV a t i l‖ ≤ 1)
-  then u*dimForce p u/4 else 0
+  then u*dimForce p u/(4*ProfileFamily.Cg^2) else 0
 
 theorem pressure_mixWeight_nonneg {n : ℕ} (p : StressParams) (hp : p.Valid) (a : StressPaths n)
     (u t : ℝ) (hu : 0 < u) (i j l : Fin n) : 0 ≤ pressureMixWeight p a u t i j l := by
   have hl := hp.2.2.2.2.2.2.2.1
-  unfold pressureMixWeight dimForce
-  split <;> positivity
+  have hF := dimForce_nonneg hl.le hu.le
+  have hC : 0 < ProfileFamily.Cg^2 := by have := ProfileFamily.one_le; positivity
+  unfold pressureMixWeight
+  split
+  · exact div_nonneg (mul_nonneg hu.le hF) (by positivity)
+  · exact le_rfl
 
 theorem pressure_mixWeight_cube {n : ℕ} (p : StressParams) (hp : p.Valid) (a : StressPaths n)
     (u t : ℝ) (hu : 0 < u) (i j l : Fin n) :
@@ -46,13 +53,13 @@ theorem pressure_mixWeight_geom {n : ℕ} (p : StressParams) (a : StressPaths n)
 theorem pressure_mixWeight_sum {n : ℕ} (p : StressParams) (a : StressPaths n)
     (u t : ℝ) :
     (∑ i, ∑ j, ∑ l, pressureMixWeight p a u t i j l) =
-      (u*dimForce p u/4) * (∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) := by
+      (u*dimForce p u/(4*ProfileFamily.Cg^2)) * (∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) := by
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   let A := Finset.univ.filter (fun j => i ≠ j ∧ u/2 < relR a t i j ∧ relR a t i j ≤ u ∧ ‖relV a t i j‖ ≤ 1)
   let B := Finset.univ.filter (fun l => i ≠ l ∧ relR a t i l ≤ u ∧ ‖relV a t i l‖ ≤ 1)
-  have h : (∑ j, ∑ l, pressureMixWeight p a u t i j l) = ∑ _j ∈ A, ∑ _l ∈ B, u*dimForce p u/4 := by
+  have h : (∑ j, ∑ l, pressureMixWeight p a u t i j l) = ∑ _j ∈ A, ∑ _l ∈ B, u*dimForce p u/(4*ProfileFamily.Cg^2) := by
     rw [pressure_sum_mem A]
     apply Finset.sum_congr rfl
     intro j _
@@ -75,7 +82,7 @@ theorem pressure_mixWeight_sum {n : ℕ} (p : StressParams) (a : StressPaths n)
       rw [pressureMixWeight,if_neg (fun h => hj' h.1)]
   rw [h]
   simp only [Finset.sum_const,nsmul_eq_mul,slowCount,slowShellCount]
-  change (A.card:ℝ)*((B.card:ℝ)*(u*dimForce p u/4)) = _
+  change (A.card:ℝ)*((B.card:ℝ)*(u*dimForce p u/(4*ProfileFamily.Cg^2))) = _
   ring
 
 theorem pressure_mixWeight_aemeasurable {n : ℕ} (p : StressParams) (a : StressPaths n)
@@ -103,9 +110,10 @@ theorem pressure_mixWeight_aemeasurable {n : ℕ} (p : StressParams) (a : Stress
 theorem pressure_mixWeight_integrable {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) (u : ℝ) (hu : 0 < u) :
     IntegrableOn (fun t => ∑ i, ∑ j, ∑ l, pressureMixWeight p a u t i j l) (Icc 0 s) := by
-  have hF : 0 ≤ u*dimForce p u/4 := by
+  have hF : 0 ≤ u*dimForce p u/(4*ProfileFamily.Cg^2) := by
     have h := ha.valid.2.2.2.2.2.2.2.1
-    unfold dimForce
+    have := dimForce_nonneg h.le hu.le (p := p)
+    have hC : 0 < ProfileFamily.Cg^2 := by have := ProfileFamily.one_le; positivity
     positivity
   apply integrable_finsetSum
   intro i _
@@ -113,7 +121,7 @@ theorem pressure_mixWeight_integrable {n : ℕ} (p : StressParams) (a : StressPa
   intro j _
   apply integrable_finsetSum
   intro l _
-  apply (integrableOn_const (C:=u*dimForce p u/4) isCompact_Icc.measure_ne_top).mono'
+  apply (integrableOn_const (C:=u*dimForce p u/(4*ProfileFamily.Cg^2)) isCompact_Icc.measure_ne_top).mono'
     (pressure_mixWeight_aemeasurable p a ha s hs u i j l).aestronglyMeasurable
   filter_upwards with t
   unfold pressureMixWeight
@@ -127,7 +135,7 @@ theorem pressure_mix_actual {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       ENNReal.ofReal ((cubeMatrix p a (pressureAxis k) 1 τ b (cubeLabels a 1 τ (8*u) offset b Q)).det)) ≤
       ENNReal.ofReal (C*(8*u)*(stressJReal p a s)^2)) :
     dimForce p u*(∫ t in Icc 0 s, ∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) ≤
-      768*C*(stressJReal p a s)^2 := by
+      ProfileFamily.Cg^2*(768*C*(stressJReal p a s)^2) := by
   have hh := pressure_triple_grid_time p a ha 1 s (8*u) (by positivity)
     (pressure_speed_one p ha.valid) hs C hC (by simpa using hCube)
     (pressureMixWeight p a u)
@@ -151,8 +159,17 @@ theorem pressure_mix_actual {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
   have hreal := (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hh
   simp_rw [pressure_mixWeight_sum] at hreal
   rw [integral_const_mul] at hreal
-  have hle : u/4*(dimForce p u*(∫ t in Icc 0 s, ∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ))) ≤
-      u/4*(768*C*(stressJReal p a s)^2) := by linarith
+  have hCg : 0 < ProfileFamily.Cg^2 := by
+    have := ProfileFamily.one_le; positivity
+  have hle : u/(4*ProfileFamily.Cg^2)*(dimForce p u*(∫ t in Icc 0 s, ∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ))) ≤
+      u/(4*ProfileFamily.Cg^2)*(ProfileFamily.Cg^2*(768*C*(stressJReal p a s)^2)) := by
+    have e : u/(4*ProfileFamily.Cg^2)*(ProfileFamily.Cg^2*(768*C*(stressJReal p a s)^2)) =
+        u/4*(768*C*(stressJReal p a s)^2) := by
+      have hne : ProfileFamily.Cg ≠ 0 := (by linarith [ProfileFamily.one_le] : (0:ℝ) < ProfileFamily.Cg).ne'
+      field_simp
+    have h2 : u/(4*ProfileFamily.Cg^2)*(dimForce p u*(∫ t in Icc 0 s, ∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ))) =
+        (u*dimForce p u/(4*ProfileFamily.Cg^2))*(∫ t in Icc 0 s, ∑ i, (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) := by ring
+    rw [e, h2]; linarith
   exact le_of_mul_le_mul_left hle (by positivity)
 
 end RepulsiveChaos

@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Budgets
 public import RepulsiveChaos.Stress.Pressure.BudgetBScalars
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open Classical
@@ -104,7 +107,7 @@ theorem fastCross_majorized {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     (H τ : ℝ) (hH : 0 < H) (ht : τ/H ∈ Icc 0 p.T) (i j : Fin n) (hij : i ≠ j)
     (hr : scaledR a H τ i j ≤ 1) :
     ell p H*crossNorm (relX a (τ/H) i j) (scaledW a H τ i j) ≤
-      fastCrossMajorant p a (τ/H) i j/H^3 := by
+      ProfileFamily.Cg*fastCrossMajorant p a (τ/H) i j/H^3 := by
   let r := scaledR a H τ i j
   let X := relX a (τ/H) i j
   let V := relV a (τ/H) i j
@@ -128,28 +131,34 @@ theorem fastCross_majorized {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     exact crossNorm_le_norm _ _ hN
   have hl := ha.valid.2.2.2.2.2.2.2.1
   have hσ := ha.valid.2.2.2.2.2.1
-  have hforce : p.lam*r ≤ dimForce p r := by
-    rw [pressure_dimForce_core p ha.valid r hrp hr]
-    apply mul_le_mul_of_nonneg_left _ hl.le
-    simpa [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge (y:=1) (z:=1-p.sigma) hrp hr (by linarith)
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  have hforce : p.lam*r ≤ ProfileFamily.Cg*dimForce p r := by
+    have h1 := pressure_dimForce_core_ge p ha.valid r hrp hr
+    have h2 : r ≤ r^(1-p.sigma) := by
+      simpa [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge (y:=1) (z:=1-p.sigma) hrp hr (by linarith)
+    have h3 := mul_le_mul_of_nonneg_left h2 hl.le
+    have h4 := mul_le_mul_of_nonneg_left h1 hCg.le
+    rw [← mul_assoc, mul_inv_cancel₀ hCg.ne', one_mul] at h4
+    linarith
   have hF : 0 ≤ dimForce p r := dimForce_nonneg hl.le hrp.le
   rw [show relX a (τ/H) i j=X from rfl,hcross]
   unfold fastCrossMajorant
   change ell p H*(r*H⁻¹*‖perpV a (τ/H) i j‖) ≤
-    ((if ‖V‖≤1 then dimForce p r*‖perpV a (τ/H) i j‖ else 0) +
+    ProfileFamily.Cg*((if ‖V‖≤1 then dimForce p r*‖perpV a (τ/H) i j‖ else 0) +
       dimForce p r*‖V‖*min 1 ‖V‖)/H^3
-  have hfP : p.lam*r*‖perpV a (τ/H) i j‖ ≤ dimForce p r*‖perpV a (τ/H) i j‖ :=
-    mul_le_mul_of_nonneg_right hforce (norm_nonneg _)
+  have hfP : p.lam*r*‖perpV a (τ/H) i j‖ ≤ ProfileFamily.Cg*(dimForce p r*‖perpV a (τ/H) i j‖) := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right hforce (norm_nonneg _)
   have hP' : ell p H*(r*H⁻¹*‖perpV a (τ/H) i j‖) = (p.lam*r*‖perpV a (τ/H) i j‖)/H^3 := by
     unfold ell
     field_simp
   rw [hP']
   apply div_le_div_of_nonneg_right _ (by positivity)
   split
-  · exact hfP.trans (le_add_of_nonneg_right (mul_nonneg (mul_nonneg hF (norm_nonneg _)) (le_min zero_le_one (norm_nonneg _))))
+  · exact hfP.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (mul_nonneg (mul_nonneg hF (norm_nonneg _)) (le_min zero_le_one (norm_nonneg _)))) hCg.le)
   · rename_i hn
     rw [zero_add,min_eq_left (le_of_not_ge hn),mul_one]
-    exact hfP.trans (mul_le_mul_of_nonneg_left hP hF)
+    exact hfP.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hP hF) hCg.le)
 
 /-- P6.3: charge the crossed position-velocity terms to the two physical budgets. -/
 theorem impact_cross_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
@@ -159,30 +168,33 @@ theorem impact_cross_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       (if retainedExcursion a H s rho i j e ∧ fastPassage p a H c i j e ∧ fastExteriorGood a H c i j e ∧
           (∀ τ ∈ Icc e.1 e.2, ‖scaledW a H τ i j‖ ≤ 2) then
         ENNReal.ofReal (∫ τ in Icc e.1 e.2, crossNorm (relX a (τ / H) i j) (scaledW a H τ i j)) else 0) ≤
-      ENNReal.ofReal ((budgetT p a s + budgetW p a s) / H ^ 2) := by
+      ENNReal.ofReal (ProfileFamily.Cg * (budgetT p a s + budgetW p a s) / H ^ 2) := by
   classical
   have hHp := StressChord.speedScale_pos hH
   have hH1 := hH.choose_spec.2.1
   have hl := ha.valid.2.2.2.2.2.2.2.1
   have hell : 0 ≤ ell p H := by unfold ell; positivity
   let G (i j : Fin n) (t : ℝ) := fastCrossMajorant p a t i j
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
   have hpair (i j : Fin n) (hij : i ≠ j) :
       ENNReal.ofReal (ell p H) * (∑' e : ℝ × ℝ,
         if retainedExcursion a H s rho i j e ∧ fastPassage p a H c i j e ∧ fastExteriorGood a H c i j e ∧
           (∀ τ ∈ Icc e.1 e.2, ‖scaledW a H τ i j‖ ≤ 2) then
           ENNReal.ofReal (∫ τ in Icc e.1 e.2, crossNorm (relX a (τ/H) i j) (scaledW a H τ i j)) else 0) ≤
-      ENNReal.ofReal ((∫ t in Icc 0 s,G i j t)/H^2) := by
+      ENNReal.ofReal (ProfileFamily.Cg * (∫ t in Icc 0 s,G i j t)/H^2) := by
     let sel (e : ℝ × ℝ) := fastPassage p a H c i j e ∧ fastExteriorGood a H c i j e ∧
       (∀ τ ∈ Icc e.1 e.2, ‖scaledW a H τ i j‖ ≤ 2)
     let f (τ : ℝ) := crossNorm (relX a (τ/H) i j) (scaledW a H τ i j)
-    let g (τ : ℝ) := G i j (τ/H)/H^3
+    let g (τ : ℝ) := ProfileFamily.Cg * (G i j (τ/H)/H^3)
     have hf : IntegrableOn f (Icc 0 (H*s)) := crossNorm_relX_integrable p a ha H s hHp hs i j le_rfl le_rfl
-    have hg : IntegrableOn g (Icc 0 (H*s)) := fastCrossMajorant_scaled_integrable p a ha H s hHp hs i j hij
-    have hgn (t : ℝ) (ht : t ∈ Icc 0 (H*s)) : 0 ≤ g t := div_nonneg (fastCrossMajorant_nonneg p a hl.le _ i j) (by positivity)
+    have hg : IntegrableOn g (Icc 0 (H*s)) := (fastCrossMajorant_scaled_integrable p a ha H s hHp hs i j hij).const_mul _
+    have hgn (t : ℝ) (ht : t ∈ Icc 0 (H*s)) : 0 ≤ g t := mul_nonneg hCg0.le (div_nonneg (fastCrossMajorant_nonneg p a hl.le _ i j) (by positivity))
     have hfg (e : ℝ × ℝ) (he : retainedExcursion a H s rho i j e) (hsel : sel e) (t : ℝ) (ht : t ∈ Icc e.1 e.2) :
         0 ≤ ell p H*f t ∧ ell p H*f t ≤ g t :=
-      ⟨mul_nonneg hell (crossNorm_nonneg _ _),fastCross_majorized p a ha H t hHp
-        (map_time_mem hH1 hs (retained_time_mem he ht)) i j hij ((retained_radius_le he t ht).trans hrho.2)⟩
+      ⟨mul_nonneg hell (crossNorm_nonneg _ _),by
+        have := fastCross_majorized p a ha H t hHp
+          (map_time_mem hH1 hs (retained_time_mem he ht)) i j hij ((retained_radius_le he t ht).trans hrho.2)
+        rwa [mul_div_assoc] at this⟩
     have hcharge := retained_integral_charge p a ha H s rho hH hs hrho i j sel _ g (hf.const_mul _) hg hgn hfg
     change ENNReal.ofReal (ell p H)*(∑' e : ℝ × ℝ,
       if retainedExcursion a H s rho i j e ∧ sel e then ENNReal.ofReal (∫ τ in Icc e.1 e.2,f τ) else 0) ≤ _
@@ -198,17 +210,17 @@ theorem impact_cross_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       intro e
       by_cases hh : retainedExcursion a H s rho i j e ∧ sel e <;> simp [hh]
     · congr 1
-      change (∫ τ in Icc 0 (H*s),G i j (τ/H)/H^3) = _
-      rw [integral_div,integral_scale_div _ hHp hs.1]
+      change (∫ τ in Icc 0 (H*s),ProfileFamily.Cg * (G i j (τ/H)/H^3)) = _
+      rw [integral_const_mul,integral_div,integral_scale_div _ hHp hs.1]
       field_simp
   have hGnon (i j : Fin n) : 0 ≤ ∫ t in Icc 0 s,G i j t := setIntegral_nonneg measurableSet_Icc (fun t _ => fastCrossMajorant_nonneg p a hl.le t i j)
   simp only [Finset.mul_sum]
   refine (Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j hj => hpair i j (ne_of_lt (Finset.mem_Ioi.mp hj))))).trans_eq ?_
-  simp_rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => div_nonneg (hGnon _ j) (sq_nonneg _))]
-  rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ => div_nonneg (hGnon i j) (sq_nonneg _))]
+  simp_rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => div_nonneg (mul_nonneg hCg0.le (hGnon _ j)) (sq_nonneg _))]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ => div_nonneg (mul_nonneg hCg0.le (hGnon i j)) (sq_nonneg _))]
   congr 1
-  simp_rw [div_eq_mul_inv,← Finset.sum_mul]
-  congr 1
+  simp_rw [div_eq_mul_inv,← Finset.sum_mul,← Finset.mul_sum]
+  congr 2
   unfold budgetT budgetW
   have hGI (i j : Fin n) (hij : i ≠ j) : IntegrableOn (G i j) (Icc 0 s) :=
     (fastCrossMajorant_integrable p a ha i j hij).mono_set (Icc_subset_Icc_right hs.2)

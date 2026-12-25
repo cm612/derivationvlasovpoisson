@@ -4,6 +4,9 @@ public import RepulsiveChaos.Long.Chord.Close
 public import RepulsiveChaos.Long.Chord.Leave
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Finset
 open scoped ENNReal

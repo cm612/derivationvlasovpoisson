@@ -4,6 +4,8 @@ public import RepulsiveChaos.Infra.Scales
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 namespace RepulsiveChaos.LongEnd
 open Filter
 

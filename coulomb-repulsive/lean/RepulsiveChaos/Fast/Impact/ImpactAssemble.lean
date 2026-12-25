@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Impact.ImpactScalars
 public import RepulsiveChaos.Stress.Pressure
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -38,7 +41,8 @@ theorem fast_impact_budget_of_inputs (D Delta sigma B : ℝ) (hD : 0 < D) (hDelt
   obtain ⟨Cext,hCext,hext⟩ := active_exterior_pair_integral_bound
   obtain ⟨Crot,hCrot,hrot⟩ := omega_rotation_charge
   obtain ⟨Cb,hCb,Nb,hb⟩ := hBudget
-  let C := 12*K*(2*Cb+Crot*K*(Cnear+Cfast*Cb+Cshell+Cext*B))
+  have hCgp : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  let C := 12*K*(2*ProfileFamily.Cg*Cb+Crot*K*(Cnear+Cfast*Cb+Cshell+Cext*B))
   refine ⟨C,1,by dsimp [C]; positivity,by norm_num,max Nnear Nb,?_⟩
   intro n p a hp hN ha hT H s rho hH hs hrho hJ
   have hH1 := hH.choose_spec.2.1
@@ -77,9 +81,11 @@ theorem fast_impact_budget_of_inputs (D Delta sigma B : ℝ) (hD : 0 < D) (hDelt
       _ ≤ Cb*(logScale p.N*V) := by dsimp [V]; convert hW using 1 <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hVZ hCb.le
   have hTB : budgetT p a s ≤ Cb*Z := hTb.trans (by dsimp [U] at hUV; nlinarith [mul_le_mul_of_nonneg_left hUV hCb.le])
-  have hCross : ENNReal.ofReal ((budgetT p a s+budgetW p a s)/H^2) ≤ ENNReal.ofReal (2*Cb*Z) := by
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  have hCross : ENNReal.ofReal (ProfileFamily.Cg*(budgetT p a s+budgetW p a s)/H^2) ≤ ENNReal.ofReal (2*ProfileFamily.Cg*Cb*Z) := by
     apply ENNReal.ofReal_le_ofReal
-    exact (div_le_self (add_nonneg hTn hWn) (by nlinarith)).trans (by linarith)
+    refine (div_le_self (mul_nonneg hCg0 (add_nonneg hTn hWn)) (by nlinarith)).trans ?_
+    nlinarith [mul_le_mul_of_nonneg_left (add_le_add hTB hWB) hCg0]
   have hNear : ell p H*(p.k:ℝ)^2 ≤ Z := by
     calc
       _ ≤ p.lam*(stressJReal p a s)^2 := mul_le_mul (ell_le_lam p ha.valid H hH1)

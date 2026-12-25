@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetBRestricted
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -22,7 +25,7 @@ theorem pressure_near_cross_pointwise {n : ℕ} (p : StressParams) (a : StressPa
     (t : ℝ) (ht : t ∈ Icc 0 p.T) (i : Fin n) :
     pressureNearMuRow a t i*pressureCoveredForceRow p a (((2:ℝ)^m)⁻¹) t i ≤
       ∑ q ∈ (Finset.univ : Finset Bool).product (Finset.range m),
-        8*dimForce p (pressureTransverseRadius q)*
+        8*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*
           (pressureShellRow a (pressureTransverseRadius q) t i*pressureCountRow a (pressureTransverseRadius q) t i) := by
   let J := Finset.univ.filter (fun j : Fin n => i ≠ j)
   let L := (Finset.univ : Finset Bool).product (Finset.range m)
@@ -33,11 +36,11 @@ theorem pressure_near_cross_pointwise {n : ℕ} (p : StressParams) (a : StressPa
   have hs (q : Bool × ℕ) (j : Fin n) : 0 ≤ S q j := by unfold S pressureShellKernel; split <;> norm_num
   have hc (q : Bool × ℕ) (j : Fin n) : 0 ≤ C q j := by unfold C pressureCountKernel; split <;> norm_num
   have hnon (q : Bool × ℕ) (j l : Fin n) :
-      0 ≤ 4*dimForce p (pressureTransverseRadius q)*(S q j*C q l + C q j*S q l) := by
+      0 ≤ 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*(S q j*C q l + C q j*S q l) := by
     have hF := pressure_dimForce_nonneg p ha.valid _ (pressure_transverseRadius_pos q).le
-    exact mul_nonneg (mul_nonneg (by norm_num) hF) (add_nonneg (mul_nonneg (hs q j) (hc q l)) (mul_nonneg (hc q j) (hs q l)))
+    exact mul_nonneg (mul_nonneg (by positivity) hF) (add_nonneg (mul_nonneg (hs q j) (hc q l)) (mul_nonneg (hc q j) (hs q l)))
   have hbound (j l : Fin n) (hj : j ∈ J) (hl : l ∈ J) :
-      M j*F l ≤ ∑ q ∈ L, 4*dimForce p (pressureTransverseRadius q)*(S q j*C q l + C q j*S q l) := by
+      M j*F l ≤ ∑ q ∈ L, 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*(S q j*C q l + C q j*S q l) := by
     unfold M F
     by_cases hj' : relR a t i j ≤ 1 ∧ ‖relV a t i j‖ ≤ 1
     · rw [if_pos hj']
@@ -71,7 +74,7 @@ theorem pressure_near_cross_pointwise {n : ℕ} (p : StressParams) (a : StressPa
           have hq0 := pressure_dimForce_nonneg p ha.valid _ (pressure_transverseRadius_pos q).le
           refine hFl.trans ?_
           calc
-            _ ≤ 4*dimForce p (pressureTransverseRadius q) := by linarith
+            _ ≤ 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q) := by linarith
             _ ≤ _ := by
               apply le_mul_of_one_le_right (by positivity)
               linarith [mul_nonneg (hc q j) (hs q l)]
@@ -93,7 +96,7 @@ theorem pressure_near_cross_pointwise {n : ℕ} (p : StressParams) (a : StressPa
   rw [Finset.sum_mul]
   simp_rw [Finset.mul_sum]
   calc
-    _ ≤ ∑ j ∈ J, ∑ l ∈ J, ∑ q ∈ L, 4*dimForce p (pressureTransverseRadius q)*(S q j*C q l+C q j*S q l) :=
+    _ ≤ ∑ j ∈ J, ∑ l ∈ J, ∑ q ∈ L, 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*(S q j*C q l+C q j*S q l) :=
       Finset.sum_le_sum fun j hj => Finset.sum_le_sum fun l hl => hbound j l hj hl
     _ = _ := by
       simp_rw [Finset.sum_comm (s:=J) (t:=L)]
@@ -101,8 +104,8 @@ theorem pressure_near_cross_pointwise {n : ℕ} (p : StressParams) (a : StressPa
       intro q _
       simp_rw [mul_add,Finset.sum_add_distrib,← Finset.mul_sum,← Finset.sum_mul]
       rw [pressure_shellRow_eq,pressure_countRow_eq]
-      change 4*dimForce p (pressureTransverseRadius q)*((∑ j ∈ J,S q j)*(∑ l ∈ J,C q l)) +
-        4*dimForce p (pressureTransverseRadius q)*((∑ j ∈ J,C q j)*(∑ l ∈ J,S q l)) = _
+      change 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*((∑ j ∈ J,S q j)*(∑ l ∈ J,C q l)) +
+        4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*((∑ j ∈ J,C q j)*(∑ l ∈ J,S q l)) = _
       unfold pressureRow
       ring
 
@@ -110,10 +113,10 @@ theorem pressure_near_cross_bound {n : ℕ} (p : StressParams) (a : StressPaths 
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) (m : ℕ) (hm : (p.N:ℝ)^p.D ≤ (2:ℝ)^m)
     (K : ℝ) (hK : 0 ≤ K)
     (hMix : ∀ u > 0, dimForce p u*pressureRowCross s (pressureShellRow a u) (pressureCountRow a u) ≤ K) :
-    pressureRowCross s (pressureNearMuRow a) (pressureCoveredForceRow p a (((2:ℝ)^m)⁻¹)) ≤ 16*(m:ℝ)*K := by
+    pressureRowCross s (pressureNearMuRow a) (pressureCoveredForceRow p a (((2:ℝ)^m)⁻¹)) ≤ 16*ProfileFamily.Cg^2*(m:ℝ)*K := by
   let L := (Finset.univ : Finset Bool).product (Finset.range m)
   let f (q : Bool × ℕ) (t : ℝ) :=
-    8*dimForce p (pressureTransverseRadius q)*
+    8*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*
       (∑ i, pressureShellRow a (pressureTransverseRadius q) t i*pressureCountRow a (pressureTransverseRadius q) t i)
   have hf (q : Bool × ℕ) : IntegrableOn (f q) (Icc 0 s) :=
     (pressure_row_cross_integrable (pressure_shellRow_admissible p a ha s hs _)
@@ -130,14 +133,14 @@ theorem pressure_near_cross_bound {n : ℕ} (p : StressParams) (a : StressPaths 
   refine h.trans ?_
   rw [integral_finsetSum _ (fun q _ => hf q)]
   calc
-    _ ≤ ∑ q ∈ L, 8*K := by
+    _ ≤ ∑ q ∈ L, 8*ProfileFamily.Cg^2*K := by
       apply Finset.sum_le_sum
       intro q _
       unfold f
       rw [integral_const_mul]
       have hh := hMix (pressureTransverseRadius q) (pressure_transverseRadius_pos q)
       unfold pressureRowCross at hh
-      linarith
+      nlinarith [mul_le_mul_of_nonneg_left hh (by positivity : (0:ℝ) ≤ 8*ProfileFamily.Cg^2)]
     _ = _ := by simp [L,Finset.card_product,pow_two]; ring
 
 end RepulsiveChaos

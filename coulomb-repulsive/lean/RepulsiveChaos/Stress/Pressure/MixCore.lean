@@ -2,17 +2,22 @@ module
 public import RepulsiveChaos.Stress.Pressure.PhysicalLine
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
 
 theorem pressure_force_shell_lower (p : StressParams) (hp : p.Valid)
     (u r : ℝ) (hu : 0 < u) (hr : u/2 < r) (hru : r ≤ u) :
-    u*dimForce p u/4 ≤ dimStress p r := by
+    u*dimForce p u/(4*ProfileFamily.Cg^2) ≤ dimStress p r := by
   have hr0 : 0 < r := by linarith
   have hexp : 0 ≤ 1-p.sigma := by linarith [hp.2.2.2.2.2.2.1]
   have hsig : 0 < p.sigma := hp.2.2.2.2.2.1
+  have hs1 : p.sigma < 1 := by linarith [hp.2.2.2.2.2.2.1]
   have hlam : 0 < p.lam := hp.2.2.2.2.2.2.2.1
+  have hCg := ProfileFamily.one_le
   have h₁ : u^(1-p.sigma) ≤ 2*r^(1-p.sigma) := by
     calc
       _ ≤ (2*r)^(1-p.sigma) := Real.rpow_le_rpow hu.le (by linarith) hexp
@@ -29,12 +34,23 @@ theorem pressure_force_shell_lower (p : StressParams) (hp : p.Valid)
   have hmin : min (u^(1-p.sigma)) (u^(-2:ℝ)) ≤ 2*min (r^(1-p.sigma)) (r^(-2:ℝ)) := by
     rw [mul_min_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 2)]
     exact le_min ((min_le_left _ _).trans h₁) ((min_le_right _ _).trans h₂)
-  have hf : dimForce p u ≤ 2*dimForce p r := by
-    unfold dimForce
-    nlinarith [mul_le_mul_of_nonneg_left hmin hlam.le]
-  have hF : 0 ≤ dimForce p r := by unfold dimForce; positivity
+  have hf : dimForce p u ≤ 2*ProfileFamily.Cg^2*dimForce p r := by
+    have a1 := dimForce_le_env hsig hs1 hlam.le hu
+    have a2 := env_le_dimForce hsig hs1 hlam.le hr0
+    have hC : 0 < ProfileFamily.Cg := by linarith
+    have a3 := mul_le_mul_of_nonneg_left hmin hlam.le
+    have a5 : p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)) ≤ ProfileFamily.Cg * dimForce p r := by
+      have := mul_le_mul_of_nonneg_left a2 hC.le
+      rwa [← mul_assoc, mul_inv_cancel₀ hC.ne', one_mul] at this
+    have a6 := mul_le_mul_of_nonneg_left (a3.trans (by linarith [a5] : p.lam * (2 * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ))) ≤ 2 * (ProfileFamily.Cg * dimForce p r))) hC.le
+    nlinarith [a1, a6]
+  have hF : 0 ≤ dimForce p r := dimForce_nonneg hlam.le hr0.le
+  have hC2 : 0 < ProfileFamily.Cg^2 := by positivity
   unfold dimStress
-  nlinarith [mul_le_mul_of_nonneg_left hf hu.le, mul_le_mul_of_nonneg_right (show u ≤ 2*r by linarith) hF]
+  have k1 := mul_le_mul_of_nonneg_left hf hu.le
+  have k2 := mul_le_mul_of_nonneg_right (show u ≤ 2*r by linarith) (mul_nonneg hC2.le hF)
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith [k1, k2]
 
 theorem pressure_relR_symm {n : ℕ} (a : StressPaths n) (t : ℝ) (i j : Fin n) :
     relR a t i j = relR a t j i := by

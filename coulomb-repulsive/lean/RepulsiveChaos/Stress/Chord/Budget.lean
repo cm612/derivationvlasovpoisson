@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Chord.Gap
 /-! # Part E. D4: the second conjunct of `stress_chord_bound` (blueprint items (6)-(8)). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set
@@ -169,14 +172,14 @@ theorem large_radius_budgetW :
       ell p H * ∫ τ in Icc 0 (H * s), ∑ i, ∑ j ∈ Finset.Ioi i,
           (if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
             ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j ≤ C * budgetW p a s := by
-  refine ⟨44, by norm_num, ?_⟩
+  refine ⟨44 * ProfileFamily.Cg, by have := ProfileFamily.one_le; positivity, ?_⟩
   intro n p a ha H s hH hs
   have hH0 : 0 < H := speedScale_pos hH
   have hH1 : 1 ≤ H := by
     obtain ⟨-, -, h, -⟩ := hH
     exact h
   have hs0 : 0 ≤ s := hs.1
-  obtain ⟨-, -, -, -, -, -, hσ1, hl, -⟩ := ha.valid
+  obtain ⟨-, -, -, -, -, hσ0, hσ1, hl, -⟩ := ha.valid
   have hσ : p.sigma ≤ 3 := by linarith
   have hlam : 0 ≤ p.lam := hl.le
   have hΦint : IntegrableOn (fun τ => budgetWIntegrand p a (τ / H)) (Icc 0 (H * s)) := by
@@ -192,18 +195,19 @@ theorem large_radius_budgetW :
   have hpt : ∀ τ ∈ Icc 0 (H * s), ell p H * ∑ i, ∑ j ∈ Finset.Ioi i,
       (if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
         ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j ≤
-      44 / H * budgetWIntegrand p a (τ / H) := by
+      (44 * ProfileFamily.Cg) / H * budgetWIntegrand p a (τ / H) := by
     intro τ hτ
     have hτH : τ / H ∈ Icc 0 s :=
       ⟨div_nonneg hτ.1 hH0.le, (div_le_iff₀ hH0).2 (by linarith [hτ.2, mul_comm H s])⟩
     have hT : ∀ i j, j ∈ Finset.Ioi i →
         ell p H * ((if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
           ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j) ≤
-        44 / H * (dimForce p (relR a (τ / H) i j) * ‖relV a (τ / H) i j‖ *
+        (44 * ProfileFamily.Cg) / H * (dimForce p (relR a (τ / H) i j) * ‖relV a (τ / H) i j‖ *
           min 1 ‖relV a (τ / H) i j‖) := by
       intro i j hj
       have hij : i ≠ j := (Finset.mem_Ioi.mp hj).ne
       have hr0 : 0 ≤ relR a (τ / H) i j := norm_nonneg _
+      have hr0' : 0 < relR a (τ / H) i j := ha.distinct (τ / H) ⟨hτH.1, hτH.2.trans hs.2⟩ i j hij
       have hμ0 : 0 ≤ stressMu (relR a (τ / H) i j) := (RepulsiveChaos.stressMu_pos_le_one _).1.le
       obtain ⟨-, C, -, hC⟩ := stressMu_facts
       have hrμ : relR a (τ / H) i j * stressMu (relR a (τ / H) i j) ≤ 2 :=
@@ -217,8 +221,27 @@ theorem large_radius_budgetW :
         rw [hsW]
       have hR : scaledR a H τ i j = relR a (τ / H) i j := rfl
       rw [hR, hsW, hind]
-      unfold ell dimForce
-      exact key
+      have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
+      have henv := env_le_dimForce hσ0 hσ1 hlam hr0'
+      have hm : p.lam * min (relR a (τ / H) i j ^ (1 - p.sigma)) (relR a (τ / H) i j ^ (-2:ℝ)) ≤
+          ProfileFamily.Cg * dimForce p (relR a (τ / H) i j) := by
+        have := mul_le_mul_of_nonneg_left henv hCg0.le
+        rwa [← mul_assoc, mul_inv_cancel₀ hCg0.ne', one_mul] at this
+      have hw0 : 0 ≤ ‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖ :=
+        mul_nonneg (norm_nonneg _) (le_min zero_le_one (norm_nonneg _))
+      have hH' : 0 ≤ 44 / H := by positivity
+      have hm2 := mul_le_mul_of_nonneg_right hm hw0
+      have hm3 := mul_le_mul_of_nonneg_left hm2 hH'
+      unfold ell
+      refine key.trans ?_
+      calc 44 / H * (p.lam * min (relR a (τ / H) i j ^ (1 - p.sigma)) (relR a (τ / H) i j ^ (-2:ℝ)) *
+            ‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖)
+          = 44 / H * ((p.lam * min (relR a (τ / H) i j ^ (1 - p.sigma)) (relR a (τ / H) i j ^ (-2:ℝ))) *
+            (‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖)) := by ring
+        _ ≤ 44 / H * ((ProfileFamily.Cg * dimForce p (relR a (τ / H) i j)) *
+            (‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖)) := hm3
+        _ = (44 * ProfileFamily.Cg) / H * (dimForce p (relR a (τ / H) i j) *
+            ‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖) := by ring
     calc ell p H * ∑ i, ∑ j ∈ Finset.Ioi i,
           (if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
             ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j
@@ -226,10 +249,10 @@ theorem large_radius_budgetW :
             stressMu (scaledR a H τ i j) ^ 2 * ‖scaledW a H τ i j‖ ^ 2 else 0) *
             ind11 a H τ i j) := by
           simp only [Finset.mul_sum]
-      _ ≤ ∑ i, ∑ j ∈ Finset.Ioi i, 44 / H * (dimForce p (relR a (τ / H) i j) *
+      _ ≤ ∑ i, ∑ j ∈ Finset.Ioi i, (44 * ProfileFamily.Cg) / H * (dimForce p (relR a (τ / H) i j) *
             ‖relV a (τ / H) i j‖ * min 1 ‖relV a (τ / H) i j‖) :=
           Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j hj => hT i j hj))
-      _ = 44 / H * budgetWIntegrand p a (τ / H) := by
+      _ = (44 * ProfileFamily.Cg) / H * budgetWIntegrand p a (τ / H) := by
           unfold budgetWIntegrand
           simp only [Finset.mul_sum]
   have hnn : ∀ τ : ℝ, 0 ≤ ell p H * ∑ i, ∑ j ∈ Finset.Ioi i,
@@ -245,14 +268,14 @@ theorem large_radius_budgetW :
         (if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
           ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j :=
         (integral_const_mul _ _).symm
-    _ ≤ ∫ τ in Icc 0 (H * s), 44 / H * budgetWIntegrand p a (τ / H) :=
+    _ ≤ ∫ τ in Icc 0 (H * s), (44 * ProfileFamily.Cg) / H * budgetWIntegrand p a (τ / H) :=
         integral_mono_of_nonneg (ae_of_all _ hnn) (hΦint.const_mul _)
           (ae_restrict_of_forall_mem measurableSet_Icc (fun τ hτ => hpt τ hτ))
-    _ = 44 / H * ∫ τ in Icc 0 (H * s), budgetWIntegrand p a (τ / H) :=
+    _ = (44 * ProfileFamily.Cg) / H * ∫ τ in Icc 0 (H * s), budgetWIntegrand p a (τ / H) :=
         integral_const_mul _ _
-    _ = 44 / H * (H * ∫ t in Icc 0 s, budgetWIntegrand p a t) := by
+    _ = (44 * ProfileFamily.Cg) / H * (H * ∫ t in Icc 0 s, budgetWIntegrand p a t) := by
         rw [integral_scale_div _ hH0 hs0]
-    _ = 44 * budgetW p a s := by
+    _ = 44 * ProfileFamily.Cg * budgetW p a s := by
         rw [budgetW_eq_integral]
         field_simp
 
@@ -1605,9 +1628,8 @@ theorem budgetW_nonneg {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : St
     Finset.sum_nonneg (fun j _ => ?_)))
   have hl : 0 < p.lam := ha.valid.2.2.2.2.2.2.2.1
   have hr : 0 ≤ relR a t i j := norm_nonneg _
+  have h1 : 0 ≤ ProfileFamily.g p.N p.sigma (relR a t i j) := ProfileFamily.nonneg _ _ _ hr
   unfold dimForce
-  have h1 : 0 ≤ min (relR a t i j ^ (1 - p.sigma)) (relR a t i j ^ (-2 : ℝ)) :=
-    le_min (Real.rpow_nonneg hr _) (Real.rpow_nonneg hr _)
   exact mul_nonneg (mul_nonneg (mul_nonneg hl.le h1) (norm_nonneg _))
     (le_min zero_le_one (norm_nonneg _))
 

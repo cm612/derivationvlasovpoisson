@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Impact.MixedTrace
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 
 /-- Scalar version of the centered weighted-pair estimate. -/

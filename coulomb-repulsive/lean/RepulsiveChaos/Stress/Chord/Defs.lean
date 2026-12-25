@@ -7,6 +7,9 @@ public import RepulsiveChaos.Stress.CorrectionPrimitiveProof
 so that the files of `Stress/Chord/` (which Correction imports at its end) can use them. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -30,9 +33,15 @@ noncomputable def chordBudgetU {n d : ℕ} (p : StressParams) (a : StressPaths n
       velocityWeight (chord u (scaledV a H τ i) (scaledV a H τ j)-frameVec b) *
         chordK a P H τ b (c.test b) i j u))
 
+/-- The comparability constant `|c| ≤ corrK · r F` of the radial correction (`12` in Part D up to `Cg²`). -/
+noncomputable def corrK : ℝ := 12 * ProfileFamily.Cg ^ 2
+
+/-- `corrK * Cg`: the constant in `|c(r)| ≤ corrM * λ μ(r)`. -/
+noncomputable def corrM : ℝ := corrK * ProfileFamily.Cg
+
 noncomputable def correctionC (p : StressParams) (H r : ℝ) : ℝ :=
   ell p H * if r ≤ 1 then
-    (1+1/(2-p.sigma))*stressTheta r-r^(2-p.sigma)/(2-p.sigma)
+    corrC0 p * stressTheta r - corrG p r
     else r⁻¹
 
 noncomputable def locA {d : ℕ} (P : CoordinateProj d) (b : Frame)
@@ -53,7 +62,7 @@ noncomputable def correctionIntegrand {n d : ℕ} (a : StressPaths n) (P : Coord
 
 noncomputable def transitionIntegral {n d : ℕ} (p : StressParams) (a : StressPaths n)
     (P : CoordinateProj d) (H s : ℝ) (c : FrameTests d) : ℝ :=
-  (1+1/(2-p.sigma))*ell p H * (∫ τ in Icc 0 (H*s),
+  (corrC0 p)*ell p H * (∫ τ in Icc 0 (H*s),
     ∑ b ∈ c.frames, ∑ i, ∑ j ∈ Finset.Ioi i,
       deriv stressTheta (scaledR a H τ i j) *
         inner ℝ (scaledW a H τ i j) (scaledN a H τ i j) *

@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Passages
 public import RepulsiveChaos.Long.ForceBounds
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -1146,13 +1149,14 @@ theorem full_relative_force (R : ℝ) (hR : 0 < R) :
     ∀ i j, scaledR a H τ i j ≤ R →
       ‖scaledAccel p a H τ i-scaledAccel p a H τ j‖ ≤
         C*ell p H*prefixFullM p a full H s τ i := by
-  refine ⟨((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)), by positivity, ?_⟩
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  refine ⟨(ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)), by positivity, ?_⟩
   intro n p a ha full hfull H s τ hH hs hτ i j hR'
   obtain ⟨-, -, -, -, -, hσ, hσ1, hlam, -⟩ := ha.valid
   obtain ⟨jj, hHj, hH1, -⟩ := hH
   have hH0 : 0 < H := by linarith
   have hell : 0 ≤ ell p H := by unfold ell; exact div_nonneg hlam.le (sq_nonneg _)
-  have hCnn : (0:ℝ) ≤ ((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) := by positivity
+  have hCnn : (0:ℝ) ≤ (ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)) := by positivity
   have hpre_nonneg : 0 ≤ prefixFullM p a full H s τ i := by
     unfold prefixFullM
     split_ifs
@@ -1179,7 +1183,7 @@ theorem full_relative_force (R : ℝ) (hR : 0 < R) :
     rw [if_pos hτ, ← hfilt]
     rfl
   have hdiff : scaledAccel p a H τ i - scaledAccel p a H τ j
-      = ell p H • ∑ k, (radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)))) := by
+      = ell p H • ∑ k, (radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)))) := by
     have hw : ∀ k, full.paths.x t0 (full.embed j) - full.paths.x t0 k = (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)) :=
       fun k => by abel
     rw [hacc i, hacc j, dimAccel_eq_sum p hσ full.paths t0 (full.embed i) (hff _),
@@ -1193,35 +1197,35 @@ theorem full_relative_force (R : ℝ) (hR : 0 < R) :
     rw [← h1]; exact hR'
   have hJmem : full.embed j ∈ Finset.univ.erase (full.embed i) :=
     Finset.mem_erase.2 ⟨fun h => hij (full.embed.injective h).symm, Finset.mem_univ _⟩
-  have hGI : ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ 1 := by
+  have hGI : ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ProfileFamily.Cg := by
     rw [sub_self]
-    have h0 : radF p.sigma (0 : Pos) = 0 := by simp [radF]
+    have h0 : radF p.N p.sigma (0 : Pos) = 0 := by simp [radF]
     rw [h0, zero_sub, norm_neg]
-    exact radF_norm_le_one p.sigma hσ hσ1 _
-  have hterm_J : 1 ≤ (1 + R)^3 * (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)‖) ^ (-3:ℝ) := by
+    exact radF_norm_le_Cg p.N p.sigma hσ hσ1 _
+  have hterm_J : ProfileFamily.Cg ≤ ProfileFamily.Cg * (1 + R)^3 * (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)‖) ^ (-3:ℝ) := by
     rw [rpow_neg3_eq _ (by positivity), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     have : (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)‖)^3 ≤ (1 + R)^3 :=
       pow_le_pow_left₀ (by positivity) (by linarith) 3
-    linarith
+    nlinarith [mul_le_mul_of_nonneg_left this hCg0.le]
   have hJle : (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j)‖) ^ (-3:ℝ) ≤ ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) :=
     Finset.single_le_sum (f := fun k => (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ))
       (fun k _ => Real.rpow_nonneg (by positivity) _) hJmem
-  have hGI_S : ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ (1 + R)^3 * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) :=
+  have hGI_S : ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ProfileFamily.Cg * (1 + R)^3 * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) :=
     hGI.trans (hterm_J.trans (mul_le_mul_of_nonneg_left hJle (by positivity)))
-  have herase_bound : ∑ k ∈ Finset.univ.erase (full.embed i), ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖
-      ≤ (2 * (1 + (2*R+2))^3 + 384 * R) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by
+  have herase_bound : ∑ k ∈ Finset.univ.erase (full.embed i), ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖
+      ≤ (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by
     rw [Finset.mul_sum]
-    exact Finset.sum_le_sum fun k _ => radF_pointwise p.sigma R hσ hσ1 hR _ _ hXle
-  have hfin : ‖∑ k, (radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by
-    calc ‖∑ k, (radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ∑ k, ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ := norm_sum_le _ _
-      _ = ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ + ∑ k ∈ Finset.univ.erase (full.embed i), ‖(radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ :=
+    exact Finset.sum_le_sum fun k _ => radF_pointwise p.N p.sigma R hσ hσ1 hR _ _ hXle
+  have hfin : ‖∑ k, (radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ (ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by
+    calc ‖∑ k, (radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ∑ k, ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ := norm_sum_le _ _
+      _ = ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed i)) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ + ∑ k ∈ Finset.univ.erase (full.embed i), ‖(radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ :=
           (Finset.add_sum_erase Finset.univ _ (Finset.mem_univ (full.embed i))).symm
-      _ ≤ (1 + R)^3 * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) + (2 * (1 + (2*R+2))^3 + 384 * R) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := add_le_add hGI_S herase_bound
-      _ = ((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by ring
+      _ ≤ ProfileFamily.Cg * (1 + R)^3 * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := add_le_add hGI_S herase_bound
+      _ = (ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by ring
   rw [hdiff, norm_smul, Real.norm_of_nonneg hell, hS'form]
-  calc ell p H * ‖∑ k, (radF p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ell p H * (((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ)) :=
+  calc ell p H * ‖∑ k, (radF p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 k) - radF p.N p.sigma ((full.paths.x t0 (full.embed i) - full.paths.x t0 k) - (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed j))))‖ ≤ ell p H * ((ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)) * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ)) :=
         mul_le_mul_of_nonneg_left hfin hell
-    _ = ((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) * ell p H * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by ring
+    _ = (ProfileFamily.Cg * (1 + R)^3 + (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R)) * ell p H * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by ring
 
 def observationFilter {n : ℕ} (p : StressParams) (a : StressPaths n)
     (H s t c : ℝ) (i : Fin n) : Set (ℝ × Fin n) :=

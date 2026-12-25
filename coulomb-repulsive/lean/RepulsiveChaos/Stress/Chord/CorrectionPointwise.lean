@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Chord.Primitive
 /-! # Part F-II. Pointwise and integral identities for the pair term (F4–F7). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set
@@ -224,7 +227,7 @@ theorem pair_decomp (p : StressParams) (hp : p.Valid) (a : StressPaths n) (P : C
   have hφ : AdmissibleTest (c.test b) := hc b hb
   have hH0 : 0 < H := by linarith
   have hdc : deriv (correctionC p H) (scaledR a H τ i j) = -scaledForce p a H τ i j +
-      (1 + 1 / (2 - p.sigma)) * ell p H * deriv stressTheta (scaledR a H τ i j) := by
+      (corrC0 p) * ell p H * deriv stressTheta (scaledR a H τ i j) := by
     rw [((correction_primitive_facts p H hp hH0).2 _ hr).2]
     unfold scaledForce
     ring
@@ -439,12 +442,15 @@ theorem chord_norm_le_sum {d : ℕ} {u : ℝ} (hu : u ∈ Icc (0:ℝ) 1) (x y : 
 
 theorem stress_le_ell_mu {n : ℕ} (p : StressParams) (hp : p.Valid) (a : StressPaths n) (H τ : ℝ)
     (hH : 0 < H) (i j : Fin n) (hr : 0 < scaledR a H τ i j) :
-    scaledStress p a H τ i j ≤ 2 * (ell p H * stressMu (scaledR a H τ i j)) := by
+    scaledStress p a H τ i j ≤ (2 * ProfileFamily.Cg) * (ell p H * stressMu (scaledR a H τ i j)) := by
   have hlam : 0 ≤ p.lam := hp.2.2.2.2.2.2.2.1.le
   have hr0 : 0 < scaledR a H τ i j := hr
   have hsig : p.sigma < 1 := hp.2.2.2.2.2.2.1
-  unfold scaledStress scaledForce ell stressMu dimForce
-  generalize scaledR a H τ i j = r at hr0 ⊢
+  have hsig0 : 0 < p.sigma := hp.2.2.2.2.2.1
+  have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
+  have henv := dimForce_le_env hsig0 hsig hlam hr0
+  unfold scaledStress scaledForce ell stressMu
+  generalize scaledR a H τ i j = r at hr0 henv ⊢
   have hg0 : 0 < 1 + smoothSwitch (r - 1) * (r - 1) := by
     rcases le_or_gt r 1 with h | h
     · rw [smoothSwitch_zero (by linarith)]; norm_num
@@ -481,17 +487,21 @@ theorem stress_le_ell_mu {n : ℕ} (p : StressParams) (hp : p.Valid) (a : Stress
           rw [mul_assoc, mul_inv_cancel₀ hg0.ne', mul_one]
       _ ≤ 2 * (1 + smoothSwitch (r - 1) * (r - 1))⁻¹ :=
           mul_le_mul_of_nonneg_right claim (inv_nonneg.2 hg0.le)
-  calc r * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)) / H ^ 2)
-      = p.lam / H ^ 2 * (r * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ))) := by ring
-    _ ≤ p.lam / H ^ 2 * (2 * (1 + smoothSwitch (r - 1) * (r - 1))⁻¹) :=
-        mul_le_mul_of_nonneg_left key (div_nonneg hlam (sq_nonneg _))
-    _ = 2 * (p.lam / H ^ 2 * (1 + smoothSwitch (r - 1) * (r - 1))⁻¹) := by ring
+  have hF : dimForce p r / H ^ 2 ≤ ProfileFamily.Cg * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ))) / H ^ 2 :=
+    div_le_div_of_nonneg_right henv (sq_nonneg _)
+  calc r * (dimForce p r / H ^ 2)
+      ≤ r * (ProfileFamily.Cg * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ))) / H ^ 2) :=
+        mul_le_mul_of_nonneg_left hF hr0.le
+    _ = ProfileFamily.Cg * (p.lam / H ^ 2 * (r * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)))) := by ring
+    _ ≤ ProfileFamily.Cg * (p.lam / H ^ 2 * (2 * (1 + smoothSwitch (r - 1) * (r - 1))⁻¹)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left key (div_nonneg hlam (sq_nonneg _))) hCg0.le
+    _ = (2 * ProfileFamily.Cg) * (p.lam / H ^ 2 * (1 + smoothSwitch (r - 1) * (r - 1))⁻¹) := by ring
 
 theorem c_le_stress {n : ℕ} (p : StressParams) (hp : p.Valid) (a : StressPaths n) (H τ : ℝ)
     (hH : 0 < H) (i j : Fin n) (hr : 0 < scaledR a H τ i j) :
-    |correctionC p H (scaledR a H τ i j)| ≤ 12 * scaledStress p a H τ i j := by
+    |correctionC p H (scaledR a H τ i j)| ≤ corrK * scaledStress p a H τ i j := by
   have h := ((correction_primitive_facts p H hp hH).2 _ hr).1
-  have e : 12 * (dimStress p (scaledR a H τ i j) / H ^ 2) = 12 * scaledStress p a H τ i j := by
+  have e : corrK * (dimStress p (scaledR a H τ i j) / H ^ 2) = corrK * scaledStress p a H τ i j := by
     unfold scaledStress scaledForce dimStress; ring
   rw [← e]; exact h
 
@@ -906,45 +916,47 @@ theorem ciInnerDeriv_int_bound {n d : ℕ} (K : ℝ) (hK0 : 0 ≤ K)
     try rfl
 
 
-theorem arith_E4a (c D I l ind s Θ Cψ K' : ℝ) (hc : |c| ≤ 24 * l) (hD : |D| ≤ Cψ * ind * s)
+theorem arith_E4a (M2 c D I l ind s Θ Cψ K' : ℝ) (hM2 : 0 ≤ M2) (hc : |c| ≤ M2 * l)
+    (hD : |D| ≤ Cψ * ind * s)
     (hI : |I| ≤ K' * Θ) (hl : 0 ≤ l) (hind : 0 ≤ ind) (hs : 0 ≤ s) (hΘ : 0 ≤ Θ) (hCψ : 0 ≤ Cψ)
-    (hK' : 0 ≤ K') : |c * (D * I)| ≤ 24 * Cψ * K' * (l * ind * s * Θ) := by
+    (hK' : 0 ≤ K') : |c * (D * I)| ≤ M2 * Cψ * K' * (l * ind * s * Θ) := by
   rw [abs_mul, abs_mul]
-  calc |c| * (|D| * |I|) ≤ (24 * l) * ((Cψ * ind * s) * (K' * Θ)) := by
+  calc |c| * (|D| * |I|) ≤ (M2 * l) * ((Cψ * ind * s) * (K' * Θ)) := by
         refine mul_le_mul hc (mul_le_mul hD hI (abs_nonneg _) (mul_nonneg (mul_nonneg hCψ hind) hs))
-          (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by linarith)
-    _ = 24 * Cψ * K' * (l * ind * s * Θ) := by ring
+          (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (mul_nonneg hM2 hl)
+    _ = M2 * Cψ * K' * (l * ind * s * Θ) := by ring
 
-theorem arith_E2 (Ψ S J A B ℓ μ ε : ℝ) (hΨ0 : 0 ≤ Ψ) (hS0 : 0 ≤ S) (hε : 0 < ε) (hB : 0 ≤ B)
-    (hS2 : S ≤ 2 * (ℓ * μ)) (hJ : |J| ≤ ε / 2 * A + 1 / (2 * ε) * B) :
-    |Ψ * S * J| ≤ ε / 2 * (Ψ * S * A) + 1 / ε * (ℓ * (μ * Ψ * B)) := by
+theorem arith_E2 (T Ψ S J A B ℓ μ ε : ℝ) (hT : 0 ≤ T) (hΨ0 : 0 ≤ Ψ) (hS0 : 0 ≤ S) (hε : 0 < ε)
+    (hB : 0 ≤ B)
+    (hS2 : S ≤ T * (ℓ * μ)) (hJ : |J| ≤ ε / 2 * A + 1 / (2 * ε) * B) :
+    |Ψ * S * J| ≤ ε / 2 * (Ψ * S * A) + T / (2 * ε) * (ℓ * (μ * Ψ * B)) := by
   have hΨS : 0 ≤ Ψ * S := mul_nonneg hΨ0 hS0
   rw [abs_mul, abs_of_nonneg hΨS]
   have h1 : Ψ * S * |J| ≤ Ψ * S * (ε / 2 * A + 1 / (2 * ε) * B) := mul_le_mul_of_nonneg_left hJ hΨS
-  have h2 : Ψ * S * B ≤ 2 * (ℓ * (μ * Ψ * B)) := by
+  have h2 : Ψ * S * B ≤ T * (ℓ * (μ * Ψ * B)) := by
     have := mul_le_mul_of_nonneg_right hS2 (mul_nonneg hΨ0 hB)
     calc Ψ * S * B = S * (Ψ * B) := by ring
-      _ ≤ 2 * (ℓ * μ) * (Ψ * B) := this
-      _ = 2 * (ℓ * (μ * Ψ * B)) := by ring
-  have h3 : 1 / (2 * ε) * (Ψ * S * B) ≤ 1 / ε * (ℓ * (μ * Ψ * B)) := by
-    calc 1 / (2 * ε) * (Ψ * S * B) ≤ 1 / (2 * ε) * (2 * (ℓ * (μ * Ψ * B))) :=
+      _ ≤ T * (ℓ * μ) * (Ψ * B) := this
+      _ = T * (ℓ * (μ * Ψ * B)) := by ring
+  have h3 : 1 / (2 * ε) * (Ψ * S * B) ≤ T / (2 * ε) * (ℓ * (μ * Ψ * B)) := by
+    calc 1 / (2 * ε) * (Ψ * S * B) ≤ 1 / (2 * ε) * (T * (ℓ * (μ * Ψ * B))) :=
           mul_le_mul_of_nonneg_left h2 (by positivity)
-      _ = 1 / ε * (ℓ * (μ * Ψ * B)) := by ring
+      _ = T / (2 * ε) * (ℓ * (μ * Ψ * B)) := by ring
   calc Ψ * S * |J| ≤ Ψ * S * (ε / 2 * A + 1 / (2 * ε) * B) := h1
     _ = ε / 2 * (Ψ * S * A) + 1 / (2 * ε) * (Ψ * S * B) := by ring
-    _ ≤ ε / 2 * (Ψ * S * A) + 1 / ε * (ℓ * (μ * Ψ * B)) := add_le_add (le_refl _) h3
+    _ ≤ ε / 2 * (Ψ * S * A) + T / (2 * ε) * (ℓ * (μ * Ψ * B)) := add_le_add (le_refl _) h3
 
-theorem arith_E4b (c Ψ S l ind s Θ N Fw A B P RA RB RC K ε : ℝ)
-    (hc12 : |c| ≤ 12 * S) (hc24 : |c| ≤ 24 * l) (hΨ0 : 0 ≤ Ψ) (hΨi : Ψ ≤ ind)
+theorem arith_E4b (M1 M2 T c Ψ S l ind s Θ N Fw A B P RA RB RC K ε : ℝ) (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2)
+    (hc12 : |c| ≤ M1 * S) (hc24 : |c| ≤ M2 * l) (hΨ0 : 0 ≤ Ψ) (hΨi : Ψ ≤ ind)
     (hind : 0 ≤ ind) (hS0 : 0 ≤ S) (hs : 0 ≤ s) (hΘ : 0 ≤ Θ) (hN : 0 ≤ N) (hA : 0 ≤ A)
     (hB : 0 ≤ B) (hε : 0 < ε) (hK : 0 ≤ K) (hl : 0 ≤ l)
     (hSN : S * N = Fw) (hRB : RB = l * ind * s * Θ) (hRC : RC = Fw * ind * Θ)
-    (hRA : Ψ * S * B ≤ 2 * RA) (hP : P = Ψ * S * A) :
+    (hRA : Ψ * S * B ≤ T * RA) (hP : P = Ψ * S * A) :
     |c| * Ψ * (((4 * K + 4) * s + 2 * (4 * K + 4) * N) * Θ + ((K + 1 / ε) * B + ε * A)) ≤
-      24 * (4 * K + 4) * RB + 24 * (4 * K + 4) * RC + 24 * (K + 1 / ε) * RA + 12 * ε * P := by
-  have h1 : |c| * Ψ ≤ 24 * l * ind := mul_le_mul hc24 hΨi hΨ0 (by linarith)
-  have h2 : |c| * Ψ ≤ 12 * S * ind := mul_le_mul hc12 hΨi hΨ0 (by linarith)
-  have h3 : |c| * Ψ ≤ 12 * S * Ψ := mul_le_mul_of_nonneg_right hc12 hΨ0
+      M2 * (4 * K + 4) * RB + 2 * M1 * (4 * K + 4) * RC + M1 * T * (K + 1 / ε) * RA + M1 * ε * P := by
+  have h1 : |c| * Ψ ≤ M2 * l * ind := mul_le_mul hc24 hΨi hΨ0 (mul_nonneg hM2 hl)
+  have h2 : |c| * Ψ ≤ M1 * S * ind := mul_le_mul hc12 hΨi hΨ0 (mul_nonneg hM1 hS0)
+  have h3 : |c| * Ψ ≤ M1 * S * Ψ := mul_le_mul_of_nonneg_right hc12 hΨ0
   have hK4 : 0 ≤ 4 * K + 4 := by linarith
   have hKe : 0 ≤ K + 1 / ε := by have := one_div_pos.2 hε; linarith
   have hZ : 0 ≤ (4 * K + 4) * s * Θ := mul_nonneg (mul_nonneg hK4 hs) hΘ
@@ -953,44 +965,61 @@ theorem arith_E4b (c Ψ S l ind s Θ N Fw A B P RA RB RC K ε : ℝ)
       (|c| * Ψ) * ((4 * K + 4) * s * Θ) + (|c| * Ψ) * (2 * (4 * K + 4) * N * Θ) +
         (|c| * Ψ) * (K + 1 / ε) * B + (|c| * Ψ) * ε * A := by ring
   rw [e]
-  have t1 : (|c| * Ψ) * ((4 * K + 4) * s * Θ) ≤ 24 * (4 * K + 4) * RB := by
-    calc (|c| * Ψ) * ((4 * K + 4) * s * Θ) ≤ (24 * l * ind) * ((4 * K + 4) * s * Θ) :=
+  have t1 : (|c| * Ψ) * ((4 * K + 4) * s * Θ) ≤ M2 * (4 * K + 4) * RB := by
+    calc (|c| * Ψ) * ((4 * K + 4) * s * Θ) ≤ (M2 * l * ind) * ((4 * K + 4) * s * Θ) :=
           mul_le_mul_of_nonneg_right h1 hZ
-      _ = 24 * (4 * K + 4) * RB := by rw [hRB]; ring
-  have t2 : (|c| * Ψ) * (2 * (4 * K + 4) * N * Θ) ≤ 24 * (4 * K + 4) * RC := by
-    calc (|c| * Ψ) * (2 * (4 * K + 4) * N * Θ) ≤ (12 * S * ind) * (2 * (4 * K + 4) * N * Θ) :=
+      _ = M2 * (4 * K + 4) * RB := by rw [hRB]; ring
+  have t2 : (|c| * Ψ) * (2 * (4 * K + 4) * N * Θ) ≤ 2 * M1 * (4 * K + 4) * RC := by
+    calc (|c| * Ψ) * (2 * (4 * K + 4) * N * Θ) ≤ (M1 * S * ind) * (2 * (4 * K + 4) * N * Θ) :=
           mul_le_mul_of_nonneg_right h2 hZ2
-      _ = 24 * (4 * K + 4) * (S * N) * ind * Θ := by ring
-      _ = 24 * (4 * K + 4) * RC := by rw [hSN, hRC]; ring
-  have t3 : (|c| * Ψ) * (K + 1 / ε) * B ≤ 24 * (K + 1 / ε) * RA := by
-    calc (|c| * Ψ) * (K + 1 / ε) * B ≤ (12 * S * Ψ) * (K + 1 / ε) * B :=
+      _ = 2 * M1 * (4 * K + 4) * (S * N) * ind * Θ := by ring
+      _ = 2 * M1 * (4 * K + 4) * RC := by rw [hSN, hRC]; ring
+  have t3 : (|c| * Ψ) * (K + 1 / ε) * B ≤ M1 * T * (K + 1 / ε) * RA := by
+    calc (|c| * Ψ) * (K + 1 / ε) * B ≤ (M1 * S * Ψ) * (K + 1 / ε) * B :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h3 hKe) hB
-      _ = 12 * (K + 1 / ε) * (Ψ * S * B) := by ring
-      _ ≤ 12 * (K + 1 / ε) * (2 * RA) := mul_le_mul_of_nonneg_left hRA (by linarith)
-      _ = 24 * (K + 1 / ε) * RA := by ring
-  have t4 : (|c| * Ψ) * ε * A ≤ 12 * ε * P := by
+      _ = M1 * (K + 1 / ε) * (Ψ * S * B) := by ring
+      _ ≤ M1 * (K + 1 / ε) * (T * RA) := mul_le_mul_of_nonneg_left hRA (mul_nonneg hM1 hKe)
+      _ = M1 * T * (K + 1 / ε) * RA := by ring
+  have t4 : (|c| * Ψ) * ε * A ≤ M1 * ε * P := by
     calc (|c| * Ψ) * ε * A = ε * ((|c| * Ψ) * A) := by ring
-      _ ≤ ε * ((12 * S * Ψ) * A) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h3 hA) hε.le
-      _ = 12 * ε * P := by rw [hP]; ring
+      _ ≤ ε * ((M1 * S * Ψ) * A) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h3 hA) hε.le
+      _ = M1 * ε * P := by rw [hP]; ring
   linarith [t1, t2, t3, t4]
 
-theorem arith_comb (α ε K Cψ P RA RB RC X1 X4a X4b : ℝ) (hα : 0 < α) (hε : ε = α / 13)
+theorem arith_comb (M1 M2 T α ε K Cψ P RA RB RC X1 X4a X4b : ℝ) (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2)
+    (hα : 0 < α) (hε : ε = α / (M1 + 1))
     (hK : 0 ≤ K) (hCψ : 0 ≤ Cψ) (hP : 0 ≤ P) (hRA : 0 ≤ RA) (hRB : 0 ≤ RB) (hRC : 0 ≤ RC)
-    (h1 : X1 ≤ ε / 2 * P + 1 / ε * RA) (h4a : X4a ≤ 24 * Cψ * (4 * K + 4) * RB)
-    (h4b : X4b ≤ 24 * (4 * K + 4) * RB + 24 * (4 * K + 4) * RC + 24 * (K + 1 / ε) * RA + 12 * ε * P) :
-    X1 + (X4a + X4b) ≤ α * P + (24 * K + 25 / ε) * RA + 24 * (4 * K + 4) * (Cψ + 1) * (RB + RC) := by
-  have hsmall : ε / 2 + 12 * ε ≤ α := by rw [hε]; linarith
-  have e1 : (ε / 2 + 12 * ε) * P ≤ α * P := mul_le_mul_of_nonneg_right hsmall hP
-  have e1' : ε / 2 * P + 12 * ε * P = (ε / 2 + 12 * ε) * P := by ring
-  have e2 : 1 / ε * RA + 24 * (K + 1 / ε) * RA = (24 * K + 25 / ε) * RA := by ring
-  have e3 : 24 * Cψ * (4 * K + 4) * RB + 24 * (4 * K + 4) * RB = 24 * (4 * K + 4) * (Cψ + 1) * RB := by ring
-  have e4 : 24 * (4 * K + 4) * (Cψ + 1) * (RB + RC) =
-      24 * (4 * K + 4) * (Cψ + 1) * RB + 24 * (4 * K + 4) * (Cψ + 1) * RC := by ring
-  have e5 : 24 * (4 * K + 4) * (Cψ + 1) * RC = 24 * (4 * K + 4) * Cψ * RC + 24 * (4 * K + 4) * RC := by ring
-  have hnn : 0 ≤ 24 * (4 * K + 4) * Cψ * RC :=
-    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) hCψ) hRC
-  linarith [h1, h4a, h4b, e1, e1', e2, e3, e4, e5, hnn]
-
+    (h1 : X1 ≤ ε / 2 * P + T / (2 * ε) * RA) (h4a : X4a ≤ M2 * Cψ * (4 * K + 4) * RB)
+    (h4b : X4b ≤ M2 * (4 * K + 4) * RB + 2 * M1 * (4 * K + 4) * RC + M1 * T * (K + 1 / ε) * RA +
+      M1 * ε * P) :
+    X1 + (X4a + X4b) ≤ α * P + (T / (2 * ε) + M1 * T * (K + 1 / ε)) * RA +
+      (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * (RB + RC) := by
+  have hM : 0 < M1 + 1 := by linarith
+  have hsmall : ε / 2 + M1 * ε ≤ α := by
+    rw [hε]
+    have : (α / (M1 + 1)) / 2 + M1 * (α / (M1 + 1)) = α * (M1 + 1 / 2) / (M1 + 1) := by
+      field_simp; ring
+    rw [this, div_le_iff₀ hM]
+    nlinarith
+  have e1 : (ε / 2 + M1 * ε) * P ≤ α * P := mul_le_mul_of_nonneg_right hsmall hP
+  have hK4 : 0 ≤ 4 * K + 4 := by linarith
+  have hRB' : M2 * Cψ * (4 * K + 4) * RB + M2 * (4 * K + 4) * RB ≤
+      (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * RB := by
+    have : 0 ≤ M1 * (4 * K + 4) * (Cψ + 1) * RB :=
+      mul_nonneg (mul_nonneg (mul_nonneg hM1 hK4) (by linarith)) hRB
+    nlinarith
+  have hRC' : 2 * M1 * (4 * K + 4) * RC ≤ (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * RC := by
+    have h0 : 0 ≤ M2 * (4 * K + 4) * (Cψ + 1) * RC :=
+      mul_nonneg (mul_nonneg (mul_nonneg hM2 hK4) (by linarith)) hRC
+    have h00 : 0 ≤ M1 * (4 * K + 4) * Cψ * RC :=
+      mul_nonneg (mul_nonneg (mul_nonneg hM1 hK4) hCψ) hRC
+    nlinarith
+  have e4 : (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * (RB + RC) =
+      (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * RB + (M2 + 2 * M1) * (4 * K + 4) * (Cψ + 1) * RC := by ring
+  have e2 : (T / (2 * ε) + M1 * T * (K + 1 / ε)) * RA =
+      T / (2 * ε) * RA + M1 * T * (K + 1 / ε) * RA := by ring
+  have e1' : (ε / 2 + M1 * ε) * P = ε / 2 * P + M1 * ε * P := by ring
+  linarith [h1, h4a, h4b, e1, e1', e2, e4, hRB', hRC']
 
 theorem stressMu_pos' (r : ℝ) (hr : 0 < r) : 0 < stressMu r := by
   unfold stressMu
@@ -1000,12 +1029,12 @@ theorem stressMu_pos' (r : ℝ) (hr : 0 < r) : 0 < stressMu r := by
   · have hs := smoothSwitch_mem_Icc (r - 1)
     nlinarith [mul_nonneg hs.1 (show (0:ℝ) ≤ r - 1 by linarith)]
 
-theorem arith_RA (Ψ S B ℓ μ : ℝ) (hΨ0 : 0 ≤ Ψ) (hB : 0 ≤ B) (hS2 : S ≤ 2 * (ℓ * μ)) :
-    Ψ * S * B ≤ 2 * (ℓ * (μ * Ψ * B)) := by
+theorem arith_RA (T Ψ S B ℓ μ : ℝ) (hΨ0 : 0 ≤ Ψ) (hB : 0 ≤ B) (hS2 : S ≤ T * (ℓ * μ)) :
+    Ψ * S * B ≤ T * (ℓ * (μ * Ψ * B)) := by
   have := mul_le_mul_of_nonneg_right hS2 (mul_nonneg hΨ0 hB)
   calc Ψ * S * B = S * (Ψ * B) := by ring
-    _ ≤ 2 * (ℓ * μ) * (Ψ * B) := this
-    _ = 2 * (ℓ * (μ * Ψ * B)) := by ring
+    _ ≤ T * (ℓ * μ) * (Ψ * B) := this
+    _ = T * (ℓ * (μ * Ψ * B)) := by ring
 
 theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
     ∃ Ca C : ℝ, 0 ≤ Ca ∧ 0 ≤ C ∧ ∀ {n d : ℕ} (p : StressParams) (hp : p.Valid) (a : StressPaths n)
@@ -1021,11 +1050,19 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
         C * (remB p a H τ b i j + remC p a H τ b i j) := by
   obtain ⟨K, hK0, hK⟩ := vw_const
   obtain ⟨Cψ, hCψ0, hCψ⟩ := psi_deriv_le
-  have hε : 0 < alpha / 13 := by positivity
-  refine ⟨24 * K + 25 / (alpha / 13), 24 * (4 * K + 4) * (Cψ + 1), ?_, ?_, ?_⟩
-  · have : 0 < 25 / (alpha / 13) := by positivity
+  have hM1 : 0 ≤ corrK := corrK_pos.le
+  have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
+  have hT : 0 ≤ 2 * ProfileFamily.Cg := by linarith
+  have hM2 : 0 ≤ (2 * ProfileFamily.Cg) * corrK := mul_nonneg hT hM1
+  have hε : 0 < alpha / (corrK + 1) := by have := corrK_pos; positivity
+  refine ⟨(2 * ProfileFamily.Cg) / (2 * (alpha / (corrK + 1))) +
+      corrK * (2 * ProfileFamily.Cg) * (K + 1 / (alpha / (corrK + 1))),
+    ((2 * ProfileFamily.Cg) * corrK + 2 * corrK) * (4 * K + 4) * (Cψ + 1), ?_, ?_, ?_⟩
+  · have h1 : 0 ≤ (2 * ProfileFamily.Cg) / (2 * (alpha / (corrK + 1))) := div_nonneg hT (by positivity)
+    have h2 : 0 ≤ K + 1 / (alpha / (corrK + 1)) := by have := one_div_pos.2 hε; linarith
+    have := mul_nonneg (mul_nonneg hM1 hT) h2
     linarith
-  · exact mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (by linarith)
+  · exact mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
   intro n d p hp a P H hH τ c hc b hb i j hr
   have hH0 : 0 < H := by linarith
   have hφ : AdmissibleTest (c.test b) := hc b hb
@@ -1042,8 +1079,12 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
   have hμ0 : 0 ≤ stressMu (scaledR a H τ i j) := (stressMu_pos' _ hr).le
   have hℓ0 : 0 ≤ ell p H := by unfold ell; exact div_nonneg hlam (sq_nonneg _)
   have hl : 0 ≤ ell p H * stressMu (scaledR a H τ i j) := mul_nonneg hℓ0 hμ0
-  have hc24 : |correctionC p H (scaledR a H τ i j)| ≤ 24 * (ell p H * stressMu (scaledR a H τ i j)) := by
-    linarith
+  have hc24 : |correctionC p H (scaledR a H τ i j)| ≤
+      ((2 * ProfileFamily.Cg) * corrK) * (ell p H * stressMu (scaledR a H τ i j)) := by
+    calc _ ≤ corrK * scaledStress p a H τ i j := hc12
+      _ ≤ corrK * ((2 * ProfileFamily.Cg) * (ell p H * stressMu (scaledR a H τ i j))) :=
+          mul_le_mul_of_nonneg_left hS2 hM1
+      _ = _ := by ring
   have hΘ0 : 0 ≤ thetaW a H b i j τ := by
     unfold thetaW chiU
     exact integral_nonneg fun u => mul_nonneg (velocityWeight_facts.2.1 _).1.le (by positivity)
@@ -1055,21 +1096,21 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
       quad (c.test b) (Zu a P H τ b i j u) (Hu a P H τ b i j u) :=
     integral_nonneg fun u => mul_nonneg (velocityWeight_facts.2.1 _).1.le
       (hessian_cauchy hφ (Zu a P H τ b i j u) (Hu a P H τ b i j u) (Hu a P H τ b i j u)).1
-  have hE2 := arith_E2 (stressPsi (scaledW a H τ i j)) (scaledStress p a H τ i j) _ _ _
-    (ell p H) (stressMu (scaledR a H τ i j)) (alpha / 13) hΨ0 hS0 hε hB0 hS2
-    (E2_int_bound a P H τ b (c.test b) hφ i j hn (alpha / 13) hε)
+  have hE2 := arith_E2 (2 * ProfileFamily.Cg) (stressPsi (scaledW a H τ i j)) (scaledStress p a H τ i j) _ _ _
+    (ell p H) (stressMu (scaledR a H τ i j)) (alpha / (corrK + 1)) hT hΨ0 hS0 hε hB0 hS2
+    (E2_int_bound a P H τ b (c.test b) hφ i j hn (alpha / (corrK + 1)) hε)
   have hDb : |fderiv ℝ stressPsi (scaledW a H τ i j) (scaledAccel p a H τ i - scaledAccel p a H τ j)| ≤
       Cψ * (if ‖scaledW a H τ i j‖ ≤ 11 then (1:ℝ) else 0) *
         (‖scaledAccel p a H τ i‖ + ‖scaledAccel p a H τ j‖) := by
     rw [← Real.norm_eq_abs]
     refine ((fderiv ℝ stressPsi (scaledW a H τ i j)).le_opNorm _).trans ?_
     exact mul_le_mul (hCψ _) (norm_sub_le _ _) (norm_nonneg _) (mul_nonneg hCψ0 hind)
-  have hE4a := arith_E4a (correctionC p H (scaledR a H τ i j))
+  have hE4a := arith_E4a ((2 * ProfileFamily.Cg) * corrK) (correctionC p H (scaledR a H τ i j))
     (fderiv ℝ stressPsi (scaledW a H τ i j) (scaledAccel p a H τ i - scaledAccel p a H τ j))
     (∫ u in Icc (0:ℝ) 1, ciInner a P H τ (c.test b) b i j u)
     (ell p H * stressMu (scaledR a H τ i j)) (if ‖scaledW a H τ i j‖ ≤ 11 then (1:ℝ) else 0)
     (‖scaledAccel p a H τ i‖ + ‖scaledAccel p a H τ j‖) (thetaW a H b i j τ) Cψ (4 * K + 4)
-    hc24 hDb (ciInner_int_bound K hK0 hK a P H τ b (c.test b) hφ i j hn) hl hind
+    hM2 hc24 hDb (ciInner_int_bound K hK0 hK a P H τ b (c.test b) hφ i j hn) hl hind
     (by positivity) hΘ0 hCψ0 (by linarith)
   have hSN : scaledStress p a H τ i j * ‖nDot a H τ i j‖ =
       scaledForce p a H τ i j * ‖perpW a H τ i j‖ := by
@@ -1080,7 +1121,7 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
         = (scaledR a H τ i j * (scaledR a H τ i j)⁻¹) *
             (scaledForce p a H τ i j * ‖perpW a H τ i j‖) := by ring
       _ = scaledForce p a H τ i j * ‖perpW a H τ i j‖ := by rw [mul_inv_cancel₀ hr.ne', one_mul]
-  have hE4b := arith_E4b (correctionC p H (scaledR a H τ i j)) (stressPsi (scaledW a H τ i j))
+  have hE4b := arith_E4b corrK ((2 * ProfileFamily.Cg) * corrK) (2 * ProfileFamily.Cg) (correctionC p H (scaledR a H τ i j)) (stressPsi (scaledW a H τ i j))
     (scaledStress p a H τ i j) (ell p H * stressMu (scaledR a H τ i j))
     (if ‖scaledW a H τ i j‖ ≤ 11 then (1:ℝ) else 0)
     (‖scaledAccel p a H τ i‖ + ‖scaledAccel p a H τ j‖) (thetaW a H b i j τ) ‖nDot a H τ i j‖
@@ -1090,15 +1131,16 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
     (∫ u in Icc (0:ℝ) 1, velocityWeight (Vu a H τ i j u - frameVec b) *
       quad (c.test b) (Zu a P H τ b i j u) (Hu a P H τ b i j u))
     (pressureTerm p a P H τ b (c.test b) i j) (remA p a P H τ (c.test b) b i j)
-    (remB p a H τ b i j) (remC p a H τ b i j) K (alpha / 13)
-    hc12 hc24 hΨ0 hΨi hind hS0 (by positivity) hΘ0 (norm_nonneg _) hA0 hB0 hε hK0 hl hSN rfl rfl
-    (arith_RA _ _ _ _ _ hΨ0 hB0 hS2) rfl
+    (remB p a H τ b i j) (remC p a H τ b i j) K (alpha / (corrK + 1))
+    hM1 hM2 hc12 hc24 hΨ0 hΨi hind hS0 (by positivity) hΘ0 (norm_nonneg _) hA0 hB0 hε hK0 hl hSN rfl rfl
+    (arith_RA (2 * ProfileFamily.Cg) _ _ _ _ _ hΨ0 hB0 hS2) rfl
   have hE4b' : |correctionC p H (scaledR a H τ i j) *
       (stressPsi (scaledW a H τ i j) * ∫ u in Icc (0 : ℝ) 1, ciInnerDeriv p a P H τ (c.test b) b i j u)| ≤
-      24 * (4 * K + 4) * remB p a H τ b i j + 24 * (4 * K + 4) * remC p a H τ b i j +
-        24 * (K + 1 / (alpha / 13)) * remA p a P H τ (c.test b) b i j +
-        12 * (alpha / 13) * pressureTerm p a P H τ b (c.test b) i j := by
-    have hCd := ciInnerDeriv_int_bound K hK0 hK p a P H τ (c.test b) hφ b i j hn (alpha / 13) hε
+      ((2 * ProfileFamily.Cg) * corrK) * (4 * K + 4) * remB p a H τ b i j +
+        2 * corrK * (4 * K + 4) * remC p a H τ b i j +
+        corrK * (2 * ProfileFamily.Cg) * (K + 1 / (alpha / (corrK + 1))) * remA p a P H τ (c.test b) b i j +
+        corrK * (alpha / (corrK + 1)) * pressureTerm p a P H τ b (c.test b) i j := by
+    have hCd := ciInnerDeriv_int_bound K hK0 hK p a P H τ (c.test b) hφ b i j hn (alpha / (corrK + 1)) hε
     have hmul := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hCd hΨ0)
       (abs_nonneg (correctionC p H (scaledR a H τ i j)))
     rw [abs_mul, abs_mul, abs_of_nonneg hΨ0]
@@ -1120,9 +1162,9 @@ theorem E2_E4_bound (alpha : ℝ) (halpha : 0 < alpha) :
     mul_nonneg (mul_nonneg (mul_nonneg hl hind) (add_nonneg (norm_nonneg _) (norm_nonneg _))) hΘ0
   have hRC0 : 0 ≤ remC p a H τ b i j :=
     mul_nonneg (mul_nonneg (mul_nonneg (scaledForce_nonneg p hp a H τ i j) (norm_nonneg _)) hind) hΘ0
-  have hcomb := arith_comb alpha (alpha / 13) K Cψ (pressureTerm p a P H τ b (c.test b) i j)
+  have hcomb := arith_comb corrK ((2 * ProfileFamily.Cg) * corrK) (2 * ProfileFamily.Cg) alpha (alpha / (corrK + 1)) K Cψ (pressureTerm p a P H τ b (c.test b) i j)
     (remA p a P H τ (c.test b) b i j) (remB p a H τ b i j) (remC p a H τ b i j)
-    _ _ _ halpha rfl hK0 hCψ0 hP0 hRA0 hRB0 hRC0 hE2 hE4a hE4b'
+    _ _ _ hM1 hM2 halpha rfl hK0 hCψ0 hP0 hRA0 hRB0 hRC0 hE2 hE4a hE4b'
   linarith [hcomb, hX4]
 
 

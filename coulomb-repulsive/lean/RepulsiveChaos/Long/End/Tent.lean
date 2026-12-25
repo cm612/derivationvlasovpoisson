@@ -4,6 +4,8 @@ public import RepulsiveChaos.Long.End.Log
 public import RepulsiveChaos.Long.TentBounds
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 namespace RepulsiveChaos.LongEnd
 open MeasureTheory Set
 

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Order.Interval.Set.LinearOrder
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 namespace RepulsiveChaos
 open MeasureTheory Set
 open Classical

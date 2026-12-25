@@ -7,6 +7,9 @@ public import RepulsiveChaos.Stress.Pressure.PhysicalLine
 /-! # Growing work: absolute continuity of the radial scalar `K = scalarK` (for `radial_ibp`, `G7`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open StressChord

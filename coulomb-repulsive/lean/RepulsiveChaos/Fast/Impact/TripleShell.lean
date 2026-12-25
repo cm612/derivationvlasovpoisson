@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Impact.TripleTensor
 public import RepulsiveChaos.Fast.PassageDefs
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 
@@ -35,56 +38,59 @@ theorem triple_term_le {n : ℕ} (p : StressParams) (a : StressPaths n) (hlam : 
 
 /-- P6.8: shell estimate. The near-shell inequality needs `0 ≤ p.sigma`, supplied
 by StressData.Valid. The published helper omitted this necessary assumption. -/
-theorem shell_force_bound (p : StressParams) (H r : ℝ) (hH : 1 ≤ H) (hσ0 : 0 ≤ p.sigma) (hσ : p.sigma ≤ 1 / 2) (hlam : 0 < p.lam) :
+theorem shell_force_bound (p : StressParams) (H r : ℝ) (hH : 1 ≤ H) (hσ0 : 0 < p.sigma) (hσ : p.sigma ≤ 1 / 2) (hlam : 0 < p.lam) :
     ((1 / (p.N : ℝ) ≤ r ∧ r < 1 ∧ 2 ≤ p.N) →
-      Real.sqrt (dimForce p r / H ^ 2 / r) ≤ Real.sqrt (ell p H) * (p.N : ℝ) ^ (p.sigma / 2)) ∧
+      Real.sqrt (dimForce p r / H ^ 2 / r) ≤ Real.sqrt (ProfileFamily.Cg * ell p H) * (p.N : ℝ) ^ (p.sigma / 2)) ∧
     (∀ R : ℝ, 1 ≤ R → R ≤ r → r < 2 * R →
-      Real.sqrt (dimForce p r / H ^ 2 / r) ≤ 2 * Real.sqrt (ell p H) * R ^ (-(3 / 2 : ℝ))) := by
+      Real.sqrt (dimForce p r / H ^ 2 / r) ≤ 2 * Real.sqrt (ProfileFamily.Cg * ell p H) * R ^ (-(3 / 2 : ℝ))) := by
   have hHp : 0 < H := by linarith
   have hell : 0 ≤ ell p H := by unfold ell; positivity
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  have hCe : 0 ≤ ProfileFamily.Cg * ell p H := mul_nonneg hCg0 hell
+  have hσ1 : p.sigma < 1 := by linarith
   constructor
   · rintro ⟨h1,h2,hN⟩
     have hN' : 0 < (p.N:ℝ) := by exact_mod_cast (lt_of_lt_of_le (by decide : 0 < 2) hN)
     have hr : 0 < r := (one_div_pos.mpr hN').trans_le h1
-    have hforce : dimForce p r ≤ p.lam*r^(1-p.sigma) :=
-      mul_le_mul_of_nonneg_left (min_le_left _ _) hlam.le
-    have hrad : dimForce p r / H^2 / r ≤ ell p H*(p.N:ℝ)^p.sigma := by
+    have hforce : dimForce p r ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma)) :=
+      dimForce_le_pow hσ0 hσ1 hlam.le hr
+    have hrad : dimForce p r / H^2 / r ≤ (ProfileFamily.Cg * ell p H)*(p.N:ℝ)^p.sigma := by
       calc
-        _ ≤ p.lam*r^(1-p.sigma)/H^2/r := div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hforce (sq_nonneg _)) hr.le
-        _ = ell p H*r^(-p.sigma) := by
+        _ ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma))/H^2/r := div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hforce (sq_nonneg _)) hr.le
+        _ = (ProfileFamily.Cg * ell p H)*r^(-p.sigma) := by
           rw [show 1-p.sigma = 1+(-p.sigma) by ring,Real.rpow_add hr,Real.rpow_one]
           unfold ell
           field_simp
         _ ≤ _ := by
-          apply mul_le_mul_of_nonneg_left _ hell
-          have hh := Real.rpow_le_rpow_of_nonpos (one_div_pos.mpr hN') h1 (neg_nonpos.mpr hσ0)
+          apply mul_le_mul_of_nonneg_left _ hCe
+          have hh := Real.rpow_le_rpow_of_nonpos (one_div_pos.mpr hN') h1 (neg_nonpos.mpr hσ0.le)
           rw [one_div,Real.inv_rpow hN'.le,← Real.rpow_neg hN'.le,neg_neg] at hh
           exact hh
     refine (Real.sqrt_le_sqrt hrad).trans_eq ?_
-    rw [Real.sqrt_mul hell,Real.sqrt_eq_rpow ((p.N:ℝ)^p.sigma),← Real.rpow_mul hN'.le]
+    rw [Real.sqrt_mul hCe,Real.sqrt_eq_rpow ((p.N:ℝ)^p.sigma),← Real.rpow_mul hN'.le]
     congr 1
     ring
   · intro R hR hRr h2R
     have hRp : 0 < R := by linarith
     have hr : 0 < r := hRp.trans_le hRr
-    have hforce : dimForce p r ≤ p.lam*r^(-2:ℝ) :=
-      mul_le_mul_of_nonneg_left (min_le_right _ _) hlam.le
-    have hrad : dimForce p r / H^2 / r ≤ ell p H*R^(-3:ℝ) := by
+    have hforce : dimForce p r ≤ ProfileFamily.Cg*(p.lam*r^(-2:ℝ)) :=
+      dimForce_le_inv_sq hσ0 hσ1 hlam.le hr
+    have hrad : dimForce p r / H^2 / r ≤ (ProfileFamily.Cg * ell p H)*R^(-3:ℝ) := by
       calc
-        _ ≤ p.lam*r^(-2:ℝ)/H^2/r := div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hforce (sq_nonneg _)) hr.le
-        _ = ell p H*r^(-3:ℝ) := by
+        _ ≤ ProfileFamily.Cg*(p.lam*r^(-2:ℝ))/H^2/r := div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hforce (sq_nonneg _)) hr.le
+        _ = (ProfileFamily.Cg * ell p H)*r^(-3:ℝ) := by
           rw [Real.rpow_neg hr.le,Real.rpow_ofNat,Real.rpow_neg hr.le,Real.rpow_ofNat]
           unfold ell
           field_simp
-        _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hRp hRr (by norm_num)) hell
+        _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hRp hRr (by norm_num)) hCe
     calc
-      _ ≤ Real.sqrt (ell p H * R^(-3:ℝ)) := Real.sqrt_le_sqrt hrad
-      _ = Real.sqrt (ell p H)*R^(-(3/2:ℝ)) := by
-        rw [Real.sqrt_mul hell,Real.sqrt_eq_rpow (R^(-3:ℝ)),← Real.rpow_mul hRp.le]
+      _ ≤ Real.sqrt ((ProfileFamily.Cg * ell p H) * R^(-3:ℝ)) := Real.sqrt_le_sqrt hrad
+      _ = Real.sqrt (ProfileFamily.Cg * ell p H)*R^(-(3/2:ℝ)) := by
+        rw [Real.sqrt_mul hCe,Real.sqrt_eq_rpow (R^(-3:ℝ)),← Real.rpow_mul hRp.le]
         congr 1
         ring
       _ ≤ _ := by
-        have h : 0 ≤ Real.sqrt (ell p H)*R^(-(3/2:ℝ)) := by positivity
+        have h : 0 ≤ Real.sqrt (ProfileFamily.Cg * ell p H)*R^(-(3/2:ℝ)) := by positivity
         linarith
 
 end RepulsiveChaos

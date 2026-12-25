@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetBMajorants
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -26,12 +29,11 @@ noncomputable def pressureClampedForce (p : StressParams) (r : ℝ) : ℝ :=
   dimForce p (max 0 r)
 
 theorem pressure_clampedForce_meas (p : StressParams) : Measurable (pressureClampedForce p) := by
-  unfold pressureClampedForce dimForce
-  have h : Measurable (fun r : ℝ => max 0 r) := measurable_const.max measurable_id
-  exact measurable_const.mul ((h.pow_const _).min (h.pow_const _))
+  unfold pressureClampedForce
+  exact dimForce_clamp_measurable p
 
 theorem pressure_clampedForce_bound (p : StressParams) (hp : p.Valid) (r : ℝ) :
-    0 ≤ pressureClampedForce p r ∧ pressureClampedForce p r ≤ p.lam :=
+    0 ≤ pressureClampedForce p r ∧ pressureClampedForce p r ≤ ProfileFamily.Cg * p.lam :=
   ⟨pressure_dimForce_nonneg p hp _ (le_max_left _ _),pressure_dimForce_le_lam p hp _ (le_max_left _ _)⟩
 
 noncomputable def pressureCoveredForceRow {n : ℕ} (p : StressParams) (a : StressPaths n)
@@ -49,7 +51,7 @@ theorem pressure_coveredForceRow_admissible {n : ℕ} (p : StressParams) (a : St
     PressureRowAdmissible s (pressureCoveredForceRow p a e) := by
   exact pressure_restrictedRow_admissible p a ha s hs _ _ (pressure_clampedForce_meas p)
     ((measurableSet_lt measurable_const measurable_fst).inter (measurableSet_le measurable_snd measurable_const))
-    _ ha.valid.2.2.2.2.2.2.2.1.le (pressure_clampedForce_bound p ha.valid)
+    _ (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) ha.valid.2.2.2.2.2.2.2.1.le) (pressure_clampedForce_bound p ha.valid)
 
 theorem pressure_farMuRow_admissible {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) :
@@ -83,7 +85,7 @@ theorem pressure_coveredForceRow_le_majorant {n : ℕ} (p : StressParams) (a : S
   rw [Finset.sum_comm]
   apply Finset.sum_le_sum
   intro j hj
-  have hg (q : Bool × ℕ) : 0 ≤ 4*dimForce p (pressureTransverseRadius q)*
+  have hg (q : Bool × ℕ) : 0 ≤ 4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*
       pressureShellKernel (pressureTransverseRadius q) (relR a t i j) ‖relV a t i j‖ := by
     have h := pressure_dimForce_nonneg p ha.valid _ (pressure_transverseRadius_pos q).le
     unfold pressureShellKernel

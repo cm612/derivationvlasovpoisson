@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.Defs
 /-! # Growing work: interpolation along the chord (blueprint `G3`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

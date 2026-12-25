@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Passage.AffineGap
 public import RepulsiveChaos.Fast.Count.Basic
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -27,7 +30,7 @@ theorem affine_frame_metric_bound (d : ℕ) (K : ℝ) (hK : 1 ≤ K) :
             (e.2-e.1)*(∫ τ in Icc e.1 e.2,
             frameChi a H τ b i*metricKinetic p a P H τ b φ i+frameChi a H τ b j*metricKinetic p a P H τ b φ j)) := by
   obtain ⟨C₁,hC₁,hgap⟩ := gap_sup_real (d:=d+1) (by omega)
-  let C := 32+16*C₁*Real.exp (6+2*K)
+  let C := 32+16*C₁*Real.exp (6*ProfileFamily.Cg+2*K)
   refine ⟨C,by dsimp [C]; positivity,?_⟩
   intro n p a ha hσ P H s rho c hc hc1 hgeom hH hs hrho b φ hφ hball i j e hij he hf hg
   have hHp := StressChord.speedScale_pos hH
@@ -83,12 +86,12 @@ theorem affine_frame_metric_bound (d : ℕ) (K : ℝ) (hK : 1 ≤ K) :
     ((weightedKinetic_cont p a ha P H s hH hs b φ hφ.1 l).integrableOn_Icc).mono_set heI
   have hAn (l : Fin n) (τ : ℝ) : 0 ≤ A l τ := mul_nonneg (velocityWeight_nonneg _) (hEn l τ)
   have hweight (l : Fin n) (hl : l=i ∨ l=j) :
-      w*(∫ u in Icc e.1 e.2,E l u) ≤ Real.exp (6+2*K)*(∫ u in Icc e.1 e.2,A l u) := by
+      w*(∫ u in Icc e.1 e.2,E l u) ≤ Real.exp (6*ProfileFamily.Cg+2*K)*(∫ u in Icc e.1 e.2,A l u) := by
     rw [← integral_const_mul,← integral_const_mul]
     apply setIntegral_mono_on ((hEi l).const_mul w) ((hAI l).const_mul _) measurableSet_Icc
     intro u hu
     have hh := frameChi_compare_on_good p a ha hσ H s rho c K hK hc hc1 hgeom hH hs hrho i j e hij he hf hg b u hu
-    have hwl : w ≤ Real.exp (6+2*K)*frameChi a H u b l := by rcases hl with rfl|rfl; exact hh.1; exact hh.2
+    have hwl : w ≤ Real.exp (6*ProfileFamily.Cg+2*K)*frameChi a H u b l := by rcases hl with rfl|rfl; exact hh.1; exact hh.2
     unfold A
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hwl (hEn l u)
@@ -100,7 +103,7 @@ theorem affine_frame_metric_bound (d : ℕ) (K : ℝ) (hK : 1 ≤ K) :
     _ ≤ w*(32*(B+S+κ)+16*C₁*(e.2-e.1)*((∫ u in Icc e.1 e.2,E i u)+(∫ u in Icc e.1 e.2,E j u))) :=
       mul_le_mul_of_nonneg_left hframe' hw
     _ = 32*(w*(B+S+κ))+16*C₁*(e.2-e.1)*(w*(∫ u in Icc e.1 e.2,E i u)+w*(∫ u in Icc e.1 e.2,E j u)) := by ring
-    _ ≤ 32*(w*(B+S+κ))+16*C₁*(e.2-e.1)*(Real.exp (6+2*K)*((∫ u in Icc e.1 e.2,A i u)+(∫ u in Icc e.1 e.2,A j u))) := by
+    _ ≤ 32*(w*(B+S+κ))+16*C₁*(e.2-e.1)*(Real.exp (6*ProfileFamily.Cg+2*K)*((∫ u in Icc e.1 e.2,A i u)+(∫ u in Icc e.1 e.2,A j u))) := by
       apply add_le_add_right
       apply mul_le_mul_of_nonneg_left
       · rw [mul_add]
@@ -109,6 +112,6 @@ theorem affine_frame_metric_bound (d : ℕ) (K : ℝ) (hK : 1 ≤ K) :
     _ ≤ _ := by
       dsimp [C]
       have hbase : 0 ≤ w*(B+S+κ) := by positivity
-      nlinarith [mul_nonneg hlen.le hAI_sum,mul_nonneg (show 0 ≤ 16*C₁*Real.exp (6+2*K) by positivity) hbase]
+      nlinarith [mul_nonneg hlen.le hAI_sum,mul_nonneg (show 0 ≤ 16*C₁*Real.exp (6*ProfileFamily.Cg+2*K) by positivity) hbase]
 
 end RepulsiveChaos

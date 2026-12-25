@@ -7,6 +7,9 @@ public import RepulsiveChaos.Fast.Metric.TrimBudget
 public import RepulsiveChaos.Stress.Correction
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.LongFinal
 open MeasureTheory Set
 open scoped ENNReal

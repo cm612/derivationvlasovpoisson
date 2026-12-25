@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Chord.Paths
 /-! # Part D. The chord gap and the pointwise Jensen inequality (blueprint items (3), (4)). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set

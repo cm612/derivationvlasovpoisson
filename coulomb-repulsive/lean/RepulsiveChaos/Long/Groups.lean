@@ -7,6 +7,9 @@ public import RepulsiveChaos.Long.Group.Velocity
 public import RepulsiveChaos.Long.Group.Observer
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

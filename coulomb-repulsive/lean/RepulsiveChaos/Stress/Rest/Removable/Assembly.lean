@@ -12,6 +12,9 @@ pressure, excursion and `budgetE` terms are bounded by `Ks * workScale`. Then R3
 `c = C3 C4 C5 λ k ≤ 1/2` for `N` large, `T ≤ A + c (k + E)`, and `c (k + E) = O(λ k²)` since `E ≤ Cext k`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

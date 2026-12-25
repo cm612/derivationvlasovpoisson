@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.Defs
 /-! # Removable work: real absorption for the removal loop (blueprint `R6`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 
 /-- (R6) Real absorption for the removal loop: `Z ≤ R + c1 κ (k + E + Z)` with `c1 κ ≤ 1/2` gives

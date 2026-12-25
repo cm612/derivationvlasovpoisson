@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Impact.ShellBudget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -51,7 +54,8 @@ theorem shell_triple_budget_of_input (D : ℝ) (hD : 0 < D)
         ENNReal.ofReal (C*logScale p.N*((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ))) := by
   obtain ⟨C₁,hC₁,hrow⟩ := good_duration_squared_bound D hD
   obtain ⟨C₂,hC₂,hcube⟩ := hCube
-  refine ⟨20736*C₁*C₂*K,by positivity,?_⟩
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  refine ⟨20736*ProfileFamily.Cg*C₁*C₂*K,by positivity,?_⟩
   intro n p a hp ha hσ H s rho hH hs hrho hJ
   have hlog : 0 ≤ logScale p.N := by
     have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)

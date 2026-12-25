@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.TransitionDirection
 public import RepulsiveChaos.Stress.Rest.CorrectionFTC
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -194,7 +197,8 @@ theorem frozenScore_time_integral_le {n : ℕ} {p : StressParams} {Cs : ℝ}
     rw [stressMu_eq_one_of_le (hr t ht),one_mul]
     have hF := dimForce_nonneg hlam.le (norm_nonneg (relX a t i j))
     have hψ := (stressPsi_facts.2.1 (relV a t i j)).1
-    exact le_add_of_nonneg_right (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hCs) hlam.le) (mul_nonneg (mul_nonneg hF hψ) (norm_nonneg _)))
+    have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+    exact le_add_of_nonneg_right (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hCs) hlam.le) (mul_nonneg (mul_nonneg hF hψ) (norm_nonneg _)))
   have hyI : IntegrableOn (fun u => frozenScoreAt g a i j z y u) (Icc (0:ℝ) 1) := (frozenScoreAt_continuous hg a i j z y).continuousOn.integrableOn_compact isCompact_Icc (μ:=volume)
   have hxI : IntegrableOn (fun u => frozenScoreAt g a i j z x u) (Icc (0:ℝ) 1) := (frozenScoreAt_continuous hg a i j z x).continuousOn.integrableOn_compact isCompact_Icc (μ:=volume)
   rw [← integral_sub hyI hxI,← Real.norm_eq_abs]

@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.Slice
 /-! # Velocity Hessian along the free flow (R2 helper): closed forms for affine slices. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open Set Filter Topology
 

@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Long.Affine.Chain
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
@@ -124,7 +127,7 @@ theorem passage_direction_bound (D Delta sigma B c : ℝ)
       exact ⟨r, Finset.mem_univ _, hr⟩
     · intro r _
       rfl
-  have hmain := @crossNorm_chain_w m μ (fun t => (hPu t).1) x0 x1 hx0 (fun t => (hPu t).2) hμ0 hμm
+  have hmain := @crossNorm_chain_w _ m μ (fun t => (hPu t).1) x0 x1 hx0 (fun t => (hPu t).2) hμ0 hμm
   calc excursionDirection a H i j e = crossNorm x0 x1 := rfl
     _ ≤ ∑ t ∈ Finset.range m, ∫ v, ∫ w, crossNorm v w ∂(μ (t+1)) ∂(μ t) := hmain
     _ = ∑ r : Fin m, angleCost p a H s c (fam.centre (seq r)) := hstep

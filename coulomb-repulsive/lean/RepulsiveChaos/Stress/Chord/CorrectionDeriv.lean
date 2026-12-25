@@ -4,6 +4,9 @@ public import RepulsiveChaos.Stress.Rest.PairSpecialize
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 open MeasureTheory Set Filter Topology
 open Classical

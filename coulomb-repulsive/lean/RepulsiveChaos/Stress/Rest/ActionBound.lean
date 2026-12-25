@@ -12,6 +12,9 @@ and `StressChord.ci_ac_deriv`; the transition bound stays a hypothesis (`htrans`
 No pressure bound is used. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

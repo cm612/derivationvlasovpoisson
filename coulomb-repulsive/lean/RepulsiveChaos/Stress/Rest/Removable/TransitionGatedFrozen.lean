@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Rest.Removable.TransitionGatedScalar
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -119,7 +122,8 @@ theorem gated_frozen_time_integral_le {n m : ℕ} {p : StressParams} (a : Stress
       rw [stressMu_eq_one_of_le (hr t ht),one_mul]
       have hF := dimForce_nonneg hlam.le (norm_nonneg (relX a t i j))
       have hψ := (stressPsi_facts.2.1 (relV a t i j)).1
-      exact le_add_of_nonneg_right (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hA) hlam.le)
+      have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+      exact le_add_of_nonneg_right (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hA) hlam.le)
         (mul_nonneg (mul_nonneg hF hψ) (norm_nonneg _)))
     rw [frozenScoreAt_gated_indicator Tn c ρ β hP.1,frozenScoreAt_gated_indicator Tn c ρ β hP.1]
     refine (gated_sum_variation_le hxy ρ f d hd hftc D hD hbound).trans ?_

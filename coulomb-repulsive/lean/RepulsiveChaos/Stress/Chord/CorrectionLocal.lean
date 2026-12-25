@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Chord.CorrectionDefs
 /-! # Part F-I. The local field `A_b` (F1–F3). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set
