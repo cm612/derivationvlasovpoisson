@@ -3957,3 +3957,7 @@ Actual dyadic retained-scale sum, no log loss: weights L² t r^(4-2alpha) sum to
 ### W1 — 2026-12-25 20:30 UTC
 
 Weighted initial-data difference for nearby inverse maps; integrated actual K_N field difference estimate uses only weighted density difference. The two estimates give the contraction source uniformly in alpha/rho, with no kernel derivative. Lean checked with standard axioms only; actual variant ensemble still open.
+
+### W1 — 2026-12-25 20:34 UTC
+
+Actual K_N field, all timed parameter-position derivatives through any prescribed order, dimension- and variant-uniform constants. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
