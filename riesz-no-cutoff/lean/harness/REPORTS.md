@@ -1910,3 +1910,7 @@ Actual path ODE gives the integrated variational equation and its derivative ine
 ### W1 — 2026-12-25 19:52 UTC
 
 The existential norm constant now precedes the quantified parameter space itself. This is essential for the uniform m,ell statement, rather than choosing constants after ell. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:52 UTC
+
+The quantitative same-jet Coulomb bound now chooses its constant before the parameter space. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
