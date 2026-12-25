@@ -4463,3 +4463,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 23:03 UTC W1: `VariantGridBackground.lean` — uniform dyadic grid background bound, constants selected before radius. Pinned Lean source and olean checked; #print axioms standard only.
 
 - 2026-12-25 23:03 UTC W1: `VariantActiveFamily.lean` — complete local nonlinear active-family certificate from uniform profile construction. Pinned Lean source and olean checked; #print axioms standard only.
+
+- 2026-12-25 23:03 UTC W1: `VariantActiveCaps.lean` — actual uniform spatial density and velocity-score caps. Pinned Lean source and olean checked; #print axioms standard only.
