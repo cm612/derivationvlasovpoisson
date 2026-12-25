@@ -1586,3 +1586,6 @@ Actual time/time/velocity/relative-position diagonal integral at each anchor pha
 
 ### 2026-12-25 17:43 UTC — W2 Dense: DiagonalSevenPower
 Actual dominating same-ball frame integral gains t ξ⁷ log m after anchor-velocity volume and squared score factor. Transferring the clipped kernel to this integral and controlling the compressed near/far remainders remain to be wired. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: EncounterAcrossScales
+Across-scale sums stay in the cross-group entries, with no diagonal terms counted toward the lower bound. Pinned Lake and standard-only axiom audit passed.
