@@ -999,3 +999,7 @@ Part B, VarSup/Dyadic. C3 proved varSup_dyadic D for any fixed D with ε=1/10000
 ### 2026-12-25 17:06 UTC — Bound every coefficient of the product series from degree two
 
 Part B, VarSup/Degree. varSupDegree_le μ P hp hs D B hb n x z gives the factor (n+3)D^(n+2) at degree n+2, counting the two endpoint coefficients and n+1 products. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:11 UTC — Identify the global likelihood and affinity for Riesz flows
+
+Part B, VarSup/PosteriorGlobal. varSup_affinityGlobal_agree hk S D a t ha x hx hS hD and supporting mass and measurability statements extend the proofs from PosteriorGlobalDensity, PosteriorDensityMass and PosteriorLikelihoodMeasurable to any Riesz exponent. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
