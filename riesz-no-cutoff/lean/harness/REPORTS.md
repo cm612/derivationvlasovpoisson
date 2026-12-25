@@ -3676,3 +3676,9 @@ Exact content a03bb4c4 passed the direct isolated pinned 19976-job build and sep
 ### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/JointFiniteProfiles
 Exact content f4e58140 passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
 
+
+
+### 2026-12-25 22:16 UTC — W2 Part B: InfoGram/FiniteInitialBounds
+Retried verification of exact source SHA256 06111e5fe2da15e147c1fabfaded7a240f5f1780e24bca33ee72f1a2ca164bc9: isolated pinned build completed successfully (7410 jobs), separate #print axioms of fixed_finite_initial_bounds gives [propext, Classical.choice, Quot.sound], and direct source scan gave no sorry, admit, unsafe or axiom. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
