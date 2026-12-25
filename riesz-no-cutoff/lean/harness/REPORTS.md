@@ -1417,3 +1417,6 @@ Embed the actual bounded-smooth profile topology into the countable product of b
 
 ### 2026-12-25 17:43 UTC — W2 Dense: ProfileClosed
 Closed derivative-jet range and completeness/Baire for the actual profile space, with no conditional Baire assumption. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: RandomSelection
+Fubini selects a full-measure set of profiles from fixed-time summability, for countably prescribed times and almost every time. Pinned Lake build passed; all public declarations audited with only standard axioms.
