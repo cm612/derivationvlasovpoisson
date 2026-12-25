@@ -3430,3 +3430,8 @@ Propagates all rapid-decay weights through transport. Pinned Lean build and fres
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/CoulombReferenceBlocks
 Extracts pure Coulomb Fisher blocks on an arbitrary short horizon. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:33 UTC — W2 Part B: VariantSub/JointFamilyParameterLimit
+The exact source blob e53f251bf7505597d2c8485608a8edaa14e50377 passed a fresh isolated pinned Lake build (exit 0, 7168 jobs); scan finds no sorry, admit, axiom or unsafe. Separate Lean audit of variant_joint_family_parameter_limit reports only propext, Classical.choice, Quot.sound. Earlier shared build logs concerned different files, not this declaration. Adds only the verified proof and report on dot/w2.
+
