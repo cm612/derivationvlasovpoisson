@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section6.Proofs.CurrentSignedFromNodes
+public import ChaosF.Section7.Proofs.PincFinal
 public import ChaosF.Section7.Proofs.CurReceiverRoot
 public import ChaosF.Section7.Proofs.QDerivativeFinal
 public import ChaosF.Section7.Proofs.CurShiftFinal
@@ -122,8 +124,8 @@ variable (χ : ℝ → ℝ)
 /-- **The Vlasov increment** (L8880-8900): `𝒫_i(u)(w)` and its derivatives up to order two in the launch position are `O(τ|w|)`, its derivative in `u` is `O(|w|)`. -/
 theorem pinc_bound : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.Outer → ∀ (z : Phase) (w : Phase), ∀ u ∈ Icc L.I.b L.T',
     ContDiff ℝ 2 (fun x : Pos => pinc F L (x, z.2) u w) ∧ (∀ k ≤ 2, ‖iteratedFDeriv ℝ k (fun x : Pos => pinc F L (x, z.2) u w) z.1‖ ≤ C * scTau N * ‖w‖) ∧
-    ‖deriv (fun u => pinc F L z u w) u‖ ≤ C * ‖w‖ := by
-  sorry
+    ‖deriv (fun u => pinc F L z u w) u‖ ≤ C * ‖w‖ :=
+  pinc_bound_proof P Bs T pad Cf cf
 
 /-- **The weighted impulses on the coarse marks** (`sg:impulseweight`, L9130-9400): off a small probability for the coarse marks, the coarse list is covered by `≤ Λ` matchings with the bounds of `SignMatch` (first and second moments of `d'`, the two prices). -/
 theorem sign_matchings (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (Cl : ℝ) (ml : ℕ) :
@@ -232,8 +234,8 @@ theorem cur_signed (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A)
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ S ⊆ F.canon L.I.a Z A m₁ ∧
         |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), (F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j)| ≤ tiny L c ∧
-        ∀ i ∈ S, ∑ j ∈ S.erase i, |F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j| ≤ C * logScale N ^ m * sStar2 F.E N := by
-  sorry
+        ∀ i ∈ S, ∑ j ∈ S.erase i, |F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j| ≤ C * logScale N ^ m * sStar2 F.E N :=
+  ChaosF.Proofs.current_signed_proof P Bs T pad Cf cf hP χ hχ A hA a ha Cl ml
 
 /-- The cap for one pair with frozen displacements, and with none: `≤ C q/ε` for fast pairs, zero without a coarse visit (deterministic, for labels with small displacement). -/
 theorem cur_cap (hP : P.Ok) (hχ : RadialCutoff χ) (C : ℝ) (m : ℕ) :
