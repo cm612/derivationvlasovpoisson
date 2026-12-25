@@ -995,3 +995,7 @@ Part B, VarSup/SignedDyson. C1 proved varSupSignedDyson_meas μ A hA n and varSu
 ### 2026-12-25 17:06 UTC — Check the smooth dyadic block against posterior scale constraints
 
 Part B, VarSup/Dyadic. C3 proved varSup_dyadic D for any fixed D with ε=1/100000. It supplies m=2^j comparable to exp(ε L_N), verifies m≤N^(1/10000) and the smooth amplitude m^(−D−log(2+j))≥N^(−1/100). Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Bound every coefficient of the product series from degree two
+
+Part B, VarSup/Degree. varSupDegree_le μ P hp hs D B hb n x z gives the factor (n+3)D^(n+2) at degree n+2, counting the two endpoint coefficients and n+1 products. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
