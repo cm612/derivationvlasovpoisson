@@ -2052,3 +2052,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:28 UTC — N7 ik weighted second norm
 
 `mid_ik_weighted_projection`: after common translation, weighted product majorant integrates in k then i, and Minkowski over force mark gives (E C₂² H κ/N²)² from Hessian first row H. All crude suprema legitimacy only. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:32 UTC — N7 exact vector ik projection
+
+`mid_N7_ik_vector`: true translated vector difference at fixed j, integrated in i,k; exact linear cancellation in k, common-shift transfer of whole Hessian chord, force m-second row, bound (E C₂² R κ/N²)². R is Hessian first row in differentiated mark i. Both force sources via velocity independence. Strict Lean and standard axioms.
