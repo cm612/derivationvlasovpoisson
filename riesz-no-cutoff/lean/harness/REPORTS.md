@@ -1224,3 +1224,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:47 UTC — N7 general projected moment complete
 
 `mid_projection_general` in MidProjectionGeneral.lean proves E(Σ' V)^2 ≤ 2^|l| n! Σ_{S⊆l} N^(n+|S|) E[(E_S V)^2], assuming every unlisted mark is already centered. This gives precisely 192 Σ N^|S| ||E_S V||² for the normalized four-label sum of N7, i,j,k listed, m centered. It is a genuine law-level bound, not a row hypothesis. Strict compilation and standard axiom audit pass. Physical seven-column estimates still needed.
+
+### Dot P — 2026-12-25 16:49 UTC — N7 outer force second norm
+
+`mid_outer_force_row` in MidOuterForceRow.lean integrates the outer-force mark first with exact cost κ on the L² norm of any vector difference depending on all other marks (including the force source j or i). Strict build and standard axiom audit. Applying together with physical translated derivative rows to the full column.
