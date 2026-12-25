@@ -1600,3 +1600,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:26 UTC — exact time integration of derivative rows
 
 `mid_derivative_time_row` proves the actual rate assembly ∫‖∫₀ᴸ w G‖≤2 C L² B^d when |w|≤1, first rows ≤C(u B^d+ν² B^(1+d)), B≤L and ν≤1. Fixed-cutoff uniform bound is only used for Fubini/integrability. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:27 UTC — actual A/LU first-velocity sharp derivative rows complete
+
+`mid_actual_impulse_derivative_rows` proves the two first row bounds of the actual centered time impulse first-starting-velocity derivative, uniformly in either fixed mark, for every bounded measurable clock (in particular A or LU): C(J+1)L²B^d, under B≤L≤1, ν≤1 and d≤2−α. Both rows genuinely integrable. This discharges the actual first-mark unweighted derivative input needed for the N4 and retained-R IBP estimates, no fixed N loss. Strict build and standard axioms. No frozen statements changed.
