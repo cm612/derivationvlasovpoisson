@@ -2200,3 +2200,7 @@ mid_second_impulse_joint_measurable discharges joint fixed-launch mark measurabi
 ### Dot P — 2026-12-25 23:16 UTC — N8: exact shifted ordinary and weighted primitive rows
 
 mid_N8_shifted_rows shows that conditional on i,k, the actual translated velocity sees exactly the uniform M3 row, both plain and weighted by the singular force sourced at i or k. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:17 UTC — N8: both physical impulse derivative row interfaces
+
+mid_N8_impulse_derivative_facts packages joint measurability and both sharp ordinary and mutual-force-weighted rows in the common i,k ordering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
