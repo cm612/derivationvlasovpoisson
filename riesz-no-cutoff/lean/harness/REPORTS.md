@@ -1902,3 +1902,7 @@ Actual singular Coulomb convolution has jointly time-continuous parameter-positi
 ### W1 — 2026-12-25 19:50 UTC
 
 Local compact time/phase-neighbourhood dominance supplies exact backward variational inequality without entering the numerical estimates. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:52 UTC
+
+Actual path ODE gives the integrated variational equation and its derivative inequality, via joint time-continuity, local compactness and FTC. Applies to projected phase and full parameter-phase paths. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
