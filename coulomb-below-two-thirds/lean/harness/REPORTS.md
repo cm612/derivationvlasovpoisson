@@ -2846,3 +2846,7 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 
 `w2_hat_ext_bound` bounds each eligible colour sum using the translated fine-pair test and original physical remainder. The N τ³ sq scaling is exactly the same. Pinned Lean build and transitive standard-only axiom audit passed.
 
+
+### W2 — 2026-12-25 15:36 UTC — exact translated propagation exterior field
+
+`w2_hat_prop_ext` supplies `PropSums.ext` for the frozen translated law, with its original scale and no additional hypotheses. The conditional colour proof freezes exterior labels and transfers the near contribution; the thin far contribution uses the translated pair control. Pinned `lake build` and transitive audit succeeded (`propext`, `Classical.choice`, `Quot.sound`).
