@@ -394,3 +394,9 @@ Added Section9/Proofs/LngBInhMarkLarge1, LngBInhMarkLarge2, LngBInhMarkTotal, Ln
 Also added Section9/Proofs/LngBCompareAlign, LngBCompareGroup, LngBComparePair, LngBCompareRows and Section7/Proofs/ArrProbeGrid, OutAffineLabelVariation, PthLargeEdge, PthLargeRadius. Seventeen public declarations checked with the same three axioms. PthLargeEdge sets backward.isDefEq.respectTransparency false. No new statement issue. C1 continues the long group bounds, C2 the short-block comparison, C3 shell targets, C4 shifted probes, C5 labelled projections and C6 impact comparison. The full Lake build encountered changed StepNodes and missing PthUnclipped after merging upstream. A fresh build is pending.
 
 A second isolated build with the exact frozen statement and the closing term above passed. Its axiom output contains sorryAx from the two open WorkBounds theorems. With those estimates passed as hypotheses the axiom output is clean.
+
+## 2026-12-25 02:48 UTC — crossing and group contributions, isolated checks only
+
+No additional node closure. Eighteen confirmed on main. Added Section9/Proofs/LngBCompareBlock, LngBCompareCross, LngBCompareExterior, LngBCompareFarCap, LngBCompareLift, LngBCompareLongInside, LngBCompareOldNear, LngBCompareScale, LngBCompareSplit, LngCShellTargets and Section7/Proofs/OutAffineGap, OutAffineRanks, PthLargeSpeed. The 31 public declarations passed isolated compilation and axiom checks with only propext, Classical.choice and Quot.sound. No heartbeat changes or new open hypotheses. No new statement issues. Full build restarted after the dependency changes.
+
+For the reverse comparison the bounded-group virial can use the whole crossing bound per old group since sqrt(q/ε) p ≤ N^(-0.030185). C1 handles that comparison, C2 the forward block bounds, C3 the local tube capacities, C4 shifted probes, C5 convex rank sums and C6 the two-launch price comparison.
