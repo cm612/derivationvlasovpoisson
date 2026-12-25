@@ -2236,3 +2236,7 @@ mid_force_norm_budget and mid_force_lintegral_budget isolate the pointwise and i
 ### Dot P — 2026-12-25 23:31 UTC — N9: physical annulus chain bound for arbitrary domain
 
 mid_annulus_chain_bound_general extends the checked cutoff chain rule to any normed real domain, including both full phase marks. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:32 UTC — N9: actual raw annulus joint C1 regularity
+
+mid_annulus_raw_reg proves the raw annular cutoff is C1 globally, including zero relative speed. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
