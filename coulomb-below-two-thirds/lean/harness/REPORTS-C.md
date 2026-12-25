@@ -1003,3 +1003,7 @@ Part B, VarSup/Degree. varSupDegree_le μ P hp hs D B hb n x z gives the factor 
 ### 2026-12-25 17:11 UTC — Identify the global likelihood and affinity for Riesz flows
 
 Part B, VarSup/PosteriorGlobal. varSup_affinityGlobal_agree hk S D a t ha x hx hS hD and supporting mass and measurability statements extend the proofs from PosteriorGlobalDensity, PosteriorDensityMass and PosteriorLikelihoodMeasurable to any Riesz exponent. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Prove the posterior cube bound for Riesz flows
+
+Part B, VarSup/PosteriorCube. varSup_posteriorCubeBound hk S D a t ha hS hD with the derivative, cube, spectral and rate parameters of PosteriorCubeData. The flow exponent is now arbitrary. Local 750000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
