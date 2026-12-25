@@ -1047,3 +1047,7 @@ Part B, VarSup/BlockLaw. varSup_law_bound ell D j F hF b h lifts a uniform condi
 ### 2026-12-25 17:14 UTC — Prove absolute continuity and the volume affinity identity
 
 Part B, VarSup/Domination. C4 proved varSup_domination hS hf hq hmf hmq t and varSup_product_affinity hS hf hq hmf hmq t for positive measurable probability densities and any Riesz flow. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
+
+### 2026-12-25 17:15 UTC — Compare log-likelihood events with the affinity
+
+Part B, VarSup/Event. C5 proved varSup_event F Q hac u for probability laws with F absolutely continuous with respect to Q. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
