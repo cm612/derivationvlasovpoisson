@@ -58,6 +58,7 @@ public import RieszChaos.ProofsB.S9.MicJWeighted
 public import RieszChaos.ProofsB.S9.MicJSpatialShellBound
 public import RieszChaos.ProofsB.S10.S10Rows
 public import RieszChaos.ProofsB.S10.S10RowWbpMain
+public import RieszChaos.ProofsB.S10.AllR.S10Tail
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.StrongProfile.SFConvMain
