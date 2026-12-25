@@ -996,3 +996,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:12 UTC — N3 exact shell enlargement
 
 `mid_enlarge_shell` (MidEnlargeShell.lean) applies the co-moving variation to every visit, with arbitrary absolute velocities. A common shift satisfying K L³|a|≤c/2 sends r≤|Y|≤2r (r≥c) into r/2≤|Y'|≤4r and |Y|^{-p}≤2^p |Y'|^{-p} for p≥0. This is the needed spatial majorant after dropping the velocity restriction. Strict module build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:13 UTC — N3 normalized cutoff derivative
+
+`mid_regKernel_deriv_scaled` in MidKernelDeriv.lean proves ||DK^r||≤D r^(-(1+α)), same D for all radii, with checked actual Riesz homogeneity and exact regularised scaling identities. Strict build and all three transitive axiom checks standard only. Next combine with local equality to K outside 2r and zero inside r, then use active singular duration for spatial common variation.
