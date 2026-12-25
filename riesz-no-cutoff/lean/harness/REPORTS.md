@@ -1362,3 +1362,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: both modules rebuilt with `-DautoImplicit=false -DrelaxedAutoImplicit=false`; full `lake build RieszChaos`: 20813 jobs. All 58 explicit new declarations print exactly `[propext, Classical.choice, Quot.sound]`; no forbidden tokens or heartbeat overrides.
 - Open/assigned: uniform explicit C1 remains open. Replacement `smy3m5o5y`: m1 explicit C1, m2 local order-two difference support, m3 only S5 variation initial values, m4 good-event measurability. E4 remains with `smy3j3xoy/m1`; hInc is not closed.
 - Blocked: none new; the previous whole-S5VariationInput route was split after the initial `deriv`/u=0 issue. Questions for chief: none.
+
+## 2026-12-25 — S5 local order-two derivative-difference support CLOSED
+
+- Branch/code: `team-b/main` `86a56eb3a242f32daad5409519a15e94a00b6b27`.
+- Accepted and integrated `smy3m5o5y/m2`: four modules under `ProofsB/S5/Local/`, proving pointwise first/second force bounds, segment Lipschitz estimates, variable-majorant summand differences, `local_majorant_data`, and `norm_fderivScaledSummandUpdate_diff_le_local_of_close`.
+- The final local estimate is `9 * (hQ2.C 2 * (b'/l) * δp * D1 + hQ1.C 1 * δJ) * predictionHAt`; the `9*predictionMAt` majorant and its exact integral are derived from independent-path closeness, not from `predMbar` or an abstract new assumption.
+- Checks: independent source rebuild with both strict options and production module build; full `lake build RieszChaos`: 20821 jobs. All 10 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 400000/790000. No frozen statement changed.
+- Status: accepted as support only. S5(ii), determinant/two-preimage assembly and `lemma_sign` remain open. `smy3mcd6x` takes the arbitrary-offset determinant adapter (m1) and two-preimage estimates (m2); `smy3m5o5y` continues explicit C1, variation initial values and good-event measurability.
+- Blocked: none new. Questions for chief: none.
