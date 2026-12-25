@@ -1400,3 +1400,7 @@ MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection es
 ### Dot P — 2026-12-25 18:13 UTC — N4 true k-projection cancellation
 
 `mid_Z_k_of_chord` in MidZK.lean bounds the actual normalized Z kernel's k projection at each i by (C₂² M/(NL))², with the exact centered A and the weighted Hessian chord row M. First-order response cancels exactly, using the scalar second chord and weighted L² projection. The remaining Hessian row majorant is explicit; no displacement restriction or sup-row loss. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:15 UTC — force-weighted visit prerequisite
+
+MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent initial and later spatial centers, removing the inappropriate requirement that the initial force be centered on the test trajectory. `mid_volume_visit_independent_centers_le` and `mid_visit_independent_centers_le` give exact a³b³/|r−s|³ joint bounds, uniform in both centers. No N2 files modified. Strict build, both standard axioms. Next integrate the singular weight against these two-radius bounds (with the one-time bound at small u).
