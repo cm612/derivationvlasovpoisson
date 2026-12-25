@@ -2588,3 +2588,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: additive conflict penalty
 
 `w2_hat_strong_additive`: The translated factorial test controls multiplicity with an additive likelihood-scale times conflict term, not a multiplicative loss on the mean. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: four-label source classes
+
+`w2_hat_source_four`: Uses the same coarse geometric mean and the translated hard-core confidence estimate. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
