@@ -4433,3 +4433,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantMixtureFisher.lean` — actual mixture Fisher entry bound. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantMixtureCertificate.lean` — mixture spectral and Fisher gap stability. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantCommonBackground.lean` — common normalized active perturbation series. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
