@@ -1929,3 +1929,6 @@ Joint Borel affinity for the actual canonical observed Newton laws on the suppor
 
 ### 2026-12-25 18:43 UTC — W2 Dense: SupportedAffinityFubini
 Fubini and summability require only the true profile support and the true observation interval; the proof extends a measurable representative without constraining any out-of-domain values. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: OrderedPairTonelli
+Move the ordered time pair through the retained product-phase integral, including a sectional domination inequality. Pinned Lake build and standard-only axiom check passed.
