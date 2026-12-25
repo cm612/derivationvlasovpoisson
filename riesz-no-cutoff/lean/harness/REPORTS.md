@@ -2224,3 +2224,7 @@ mid_shifted_transport_differentials proves the cancellation in the full time-and
 ### Dot P — 2026-12-25 23:29 UTC — N9: chain rule along the true shifted path
 
 mid_shifted_path_derivative proves the chain rule including varying impulse A, under exact joint within-set differentiability. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:29 UTC — N9: actual primitive joint C1 regularity
+
+mid_primitive_joint_reg proves actual shell primitive joint C¹ by checked M4. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
