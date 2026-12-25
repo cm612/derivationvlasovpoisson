@@ -1696,3 +1696,7 @@ Strict Lean; standard axioms: `mid_second_row_real` converts any measurable squa
 ### Dot P — 2026-12-25 20:04 UTC — N4 fixed-cutoff primitive directional derivative
 
 Strict Lean and standard axioms: `mid_primitive_direction_bound` gives a uniform bound C(r)h‖v‖ for actual primitive pair derivative applied to ((0,v),0). This discharges the mathematical fixed-cutoff derivative bound required for IBP, with no contribution of C(r) to quantitative estimates.
+
+### Dot P — 2026-12-25 20:05 UTC — N4 pair-to-velocity derivative adapter
+
+Strict Lean and standard axioms: `mid_pair_velocity_slice` gives exact velocity derivative of a differentiable pair kernel using the canonical injection (0,v;0). Abstracting the kernel resolves the nested-product typeclass issue in direct physical elaboration.
