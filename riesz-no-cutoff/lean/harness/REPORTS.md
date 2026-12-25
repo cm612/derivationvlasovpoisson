@@ -1950,3 +1950,7 @@ Clock reflection preserves every joint derivative norm of the signed force, and 
 ### W1 — 2026-12-25 20:01 UTC
 
 Embedding the actual phase field into the augmented parameter-phase space costs no derivative norm factor. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Actual singular field estimate can be applied at each time with its own continuous majorant, avoiding contraction in highest jet norm. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
