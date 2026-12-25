@@ -1014,3 +1014,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_short_of_average` proves both exact short-time statements with explicit averaged subsequence and summability inputs; uses dominated convergence and same-datum subsequence selection. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — derive the exact centered initial parameter scores
+
+`infoGram_initial_score` computes the Fisher score in each direction from the within-box derivative of the log normalizer. Pinned Lean build and transitive standard-axiom audit passed.
+
