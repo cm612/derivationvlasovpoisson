@@ -1812,3 +1812,7 @@ Strict Lean and standard axioms: `mid_N4_shell_actual` assembles full and all pr
 ### Dot P — 2026-12-25 20:48 UTC — N4 exact clock normalization
 
 Strict Lean and standard axioms: `mid_triple_sum_scale`, `mid_triple_moment_div` divide distinct triple-sum second-norm bound by a positive clock exactly.
+
+### Dot P — 2026-12-25 20:49 UTC — N4 actual normalized estimate, all four terms
+
+Strict Lean and standard axioms: `mid_N4_shell_normalized` proves the manuscript N4 full shifted triple sum for both U=LU/L and A/L, with exact four rates G sqrt(L) J B^d/(sqrt(N)L), sqrt(h) r^d L (J+1) B^d, M₂ J² B^(2d)/N, M₁ J² B^(2d)/sqrt(N). All N3/N2 physics and U-side analytic obligations discharged; only exact M3 rows and Hessian regularity remain explicit. This is a true N4 estimate contingent solely on chief-owned M3, not an assumed projection certificate.
