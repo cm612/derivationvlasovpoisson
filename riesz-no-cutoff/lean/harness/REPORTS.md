@@ -2486,3 +2486,9 @@ Identifies the actual short uncut operator pairing with its centered lattice ker
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortFisherComparison
 Bounds the true pure finite-dimensional Fisher gap against the negative first-order kernel, with dimension-free Schatten remainder and explicit population factor. The canonical parameter score identities remain separate inputs. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortEncounterPullback
+Transfers crossing-set volume to an initial-law probability lower bound under the actual measure-preserving flow. Pinned Lake build and standard-only axiom check passed.
+
