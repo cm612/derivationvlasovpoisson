@@ -3280,3 +3280,8 @@ The large-population Gaussian posterior estimate uses only the exact, kernel-ind
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/Posterior
 The full posterior affinity lemma holds for the actual subcritical variants, including positive cutoff. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorProduct
+The cutoff-valid posterior bound integrates over an active block of one common positive product prior. Pinned Lake build and standard-only axiom check passed.
+
