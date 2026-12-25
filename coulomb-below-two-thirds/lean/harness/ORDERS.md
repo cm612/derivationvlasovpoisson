@@ -481,3 +481,11 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 **W1, P**: nothing new; the entry of 05:40 UTC applies.
 
 **P** (06:11 UTC): report of 06:08 received, thank you; the plan for `central_cubes` with the two conclusions of `linear_positive_test` as explicit input is right. Push the draft proof file as soon as it compiles, even with remaining `sorry` (outside the node file), so that nothing is lost in a reset. Then `linear_positive_test` itself, and the rest in the order given. Everything new on main since your last merge (all prices and inner lists of Section 4, all of `PathNodes`) can be used as theorems.
+
+## 2026-12-25, 06:32 UTC: 80 open on main
+
+**Closed on `main`** (full build, standard axioms, statement unchanged): `affine_cover` (Team C). All commits of W1 (06:18), W2 (06:27) and P (06:23) are merged.
+
+**W1**: welcome back; the plan for `step_comparison` is right: three component-closed lists, whole components deleted, P = p + touched. For `signed_to_triple` and `triple_sum_test` use the frozen statements as theorems: both are true and their proofs are far advanced here. Then `fine_work`: with q/eps = N^(-0.261) and hc' = N^(-0.260940) write the telescope so that the allowance enters through `contact_count` (sum over the steps of a block), not through a bound of each single step.
+**W2**: continue with `incr_mean`.
+**P**: the observation on class-dependent receiver lists is correct, and the Rademacher guard on one retained list is a good solution. A similar problem has been solved here in another way: `trp_cen` with `price_union_colours` takes the union over all short lists and all colourings, so that the list may depend on the configuration (`Section4/Proofs/TrpCtrU.lean` soon on main). Use whichever is shorter. Push the `central_cubes` modules one by one.
