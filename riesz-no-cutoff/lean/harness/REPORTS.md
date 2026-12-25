@@ -1786,3 +1786,7 @@ Grid selection allows each realization its own time-modulus constant, avoiding a
 ### W1 — 2026-12-25 — finite variant selection without modulus hypothesis
 
 `w1_variant_finite_of_polynomial_mean_no_modulus` proves the exact frozen conclusion from a measurable common admissible ensemble and its polynomial averaged gain; no time modulus input remains. Actual averaged gain and construction remain open. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — finite variant effective ensemble reduction
+
+`W1VariantEffectiveEnsemble` states the exact missing analytic common-law effective posterior gain with constants c,c₀ independent of L. `w1_variant_finite_of_effective_ensemble` proves the exact frozen conclusion from it. The entire remainder (regularity, measurability, posterior gain) is explicit, no extra time modulus input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
