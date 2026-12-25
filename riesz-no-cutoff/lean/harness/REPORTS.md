@@ -2152,3 +2152,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 23:04 UTC — full physical N7 second-mark contribution
 
 `mid_N7_second_actual` (MidN7SecondActual.lean) assembles all eight physical columns for the second derivative in j applied to the outer force with source j. The j-only column integrates the true impulse squared, not a supremum; ij/jk and ijk use integration by parts in j and the first/second primitive row. The remaining M3 regularity and quantitative derivative inputs are explicit. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound]. No new placeholders or N-power loss.
+
+### Dot P — 2026-12-25 23:06 UTC — N8: weighted common-translation double projection
+
+mid_shifted_difference_double_of_weighted_majorant extends the checked common-translation argument from squared impulse to arbitrary measurable nonnegative product majorant, needed for |AK^B|. No sup force in the proper projection. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
