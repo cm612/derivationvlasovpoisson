@@ -1026,3 +1026,7 @@ Ported the existing Part D `JetH`, `SlowW` and augmented field definitions into 
 ### W1 — 2026-12-25 17:22 UTC — arbitrary-order weighted jet calculus
 
 Ported the checked generic Part D jet algebra into the InfoData namespace. The composition, bilinear product, and extraction of C^r and weighted derivative/Hölder bounds (`jet_comp`, `jet_prod`, `jet_to_contDiff`) compile with only the three standard axioms. This preserves weighted Hölder regularity through transport for arbitrary r, rather than the example-specific r≤4 ladder.
+
+### W1 — 2026-12-25 17:23 UTC — arbitrary finite-order characteristic jets
+
+`flow_jet` ported from the generic Part D augmented-flow proof, checked with only Mathlib and Part A dependencies: bounded Hölder spatial derivatives through arbitrary m for the field imply bounded Hölder jets of its flow on a bounded time square, using cutoff in the derivative variable and induction. The earlier `PerturbFlowJet` file is unchanged. Strict Lean and #print axioms: only the three standard axioms. The prior C²-only flow bottleneck is removed.
