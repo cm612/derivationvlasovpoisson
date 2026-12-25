@@ -3205,3 +3205,8 @@ The actual singular kernels converge to Coulomb in local L¹ on the unit ball as
 ### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelWeightedConvolution
 The local L¹ and exterior L∞ errors control the convolution difference against bounded integrable coefficients. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/TVFromSparseAverages
+Summable affinity averages at original sparse counts select a single smooth datum for both total-variation conclusions. Pinned Lake build and standard-only axiom check passed.
+
