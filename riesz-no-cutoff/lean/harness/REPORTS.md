@@ -1968,3 +1968,6 @@ Pulling back the omitted Coulomb core along the actual measure-preserving Vlasov
 
 ### 2026-12-25 18:54 UTC — W2 Dense: IntegratedSchur
 A jointly measurable instantaneous Schur kernel acquires only a factor t in the two row bounds after the genuine time integral. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: SchurCompressionBound
+The time-integrated kernel is represented by a bounded L² operator with its exact Schur scale, ready for the checked grid compression. Pinned Lake build and standard-only axiom check passed.
