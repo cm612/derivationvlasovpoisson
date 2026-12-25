@@ -1436,3 +1436,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:30 UTC — actual common-shift enlarged-shell domination
 
 `mid_shifted_shell_domination` proves pointwise domination of the true raw annular force at the original phase pair by the enlarged weighted balls at the jointly shifted pair. The co-moving O(L³|δ|) variation gives the result even for the last dyadic shell with inner radius below c, using c<a_j and |Y'|≤2a_j. All transition cutoff cases are covered through checked N2 shell domination; no speed restriction in the resulting majorant. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:32 UTC — actual translated centered impulse majorant
+
+`mid_shifted_impulse_domination` proves for the actual centered time integral with |φ|≤1 (in particular A and LU) the majorant at the jointly shifted pair: enlarged dyadic absolute impulse + C L J B^(1+d). Proved pointwise with the checked N2 centering bound and genuine integrability of each shell-time indicator. Combines with the previous weighted enlarged-shell theorem, so the translated force weight is now a genuine physical kernel input, not a formal assumption. Strict build and standard axioms.
