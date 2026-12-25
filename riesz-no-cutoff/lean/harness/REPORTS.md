@@ -1423,3 +1423,6 @@ Fubini selects a full-measure set of profiles from fixed-time summability, for c
 
 ### 2026-12-25 17:43 UTC — W2 Dense: DenseClosure
 Exact frozen conclusion from `DenseAnalyticInput`. Open analytic ingredients: relative openness/continuity of marginal affinities and local perturbation laws with summed expected likelihood-event probabilities. No edit to frozen node. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalTime
+Exact time integral of (d+h*r)^(-1), and its logarithmic upper bound at d=m^(-4). Pinned Lake build passed; all public declarations audited with only standard axioms.
