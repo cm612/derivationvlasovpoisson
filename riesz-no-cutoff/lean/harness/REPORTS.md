@@ -1667,3 +1667,6 @@ Actual cross-group grid entries have the t ξ⁶ log m lower bound from stable c
 
 ### 2026-12-25 17:54 UTC — W2 Dense: MarginalAffinityBound
 The actual observed probability-law affinity is at most 1. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ScaledSummability
+Quadratic sparse-window information yields fixed-time rescaled summability, with no uniform lower bound on observation time. Pinned Lake build and standard-only axiom check passed.
