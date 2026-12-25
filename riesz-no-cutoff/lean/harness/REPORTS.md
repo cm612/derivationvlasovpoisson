@@ -2703,3 +2703,9 @@ Proves the exact split of the physical uncut grid entry and bounds the genuine o
 ### 2026-12-25 20:02 UTC — W2 Part B: Dense/ShortRetainedDiagonal
 The two genuine uncut retained same-group sums have a ξ⁷ times t log m bound plus a mesh-independent constant, with the ξ⁷ coefficient uniform in the aperture. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: Dense/SparsePhysicalGrid
+The same supported sparse grid eventually resolves any fixed positive time and aperture. Pinned Lake build and standard-only axiom check passed.
+
