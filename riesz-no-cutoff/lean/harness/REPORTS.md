@@ -1014,3 +1014,7 @@ Ported the checked generic Part D kernel-jet lemmas to Part B without importing 
 ### W1 — 2026-12-25 17:18 UTC — velocity integration in the actual X_r weight
 
 `w1_weighted_density_jets` proves C^r regularity of the velocity integral and uniform linear L∞ and L¹ control of every derivative through r, from <z>^10 times each full-phase derivative bounded by A. Uses the separable integrable product majorant (1+|x|)^−4(1+|v|)^−4 and rigorous dominated differentiation; every order r. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Together with the previous Coulomb convolution lemma this supplies the manuscript's X_r-to-field bound.
+
+### W1 — 2026-12-25 17:19 UTC — exact X_r-to-field estimate
+
+`w1_weighted_field_jets` proves the actual `rieszField 2 f` is C^r, with every derivative through r bounded linearly by the manuscript X_r derivative bound, and a 1/2-Hölder top derivative. The constants are independent of L, parameters, m and dimension. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Next: generic arbitrary-order flow jet and gain-one ladder.
