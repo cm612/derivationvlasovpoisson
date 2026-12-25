@@ -2336,3 +2336,8 @@ The double Duhamel integral is Hilbert–Schmidt at order t² on the short strip
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenRemainder
 The adjoint covariance error has order t² in Hilbert–Schmidt norm on the short strip from the checked Schatten inputs. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenFromComposition
+The physical composition kernel majorant gives the uniform Schatten-4 generator bound with only the initial probability measure. Pinned Lake build and standard-only axiom check passed.
+
