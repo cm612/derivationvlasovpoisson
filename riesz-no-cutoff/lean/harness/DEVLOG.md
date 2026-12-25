@@ -47,3 +47,6 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-25: S10 r=1 single-proof module-size exception
 `ProofsB/S10/R1/R1Moment02.lean` is 489 lines because it contains the single declaration `R1MomentInput_proved`. Its proof and statement were not shortened or changed during integration; the other new S10 r=1 modules are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-25: S11 single-declaration module-size exceptions
+`ProofsB/S11Inputs.lean` is 500 lines for the single `S11Input` structure, and `ProofsB/S11PairCore01.lean` is 710 lines for `transcost_pair_eventually`. Their statements and proofs were preserved; other deterministic S11 modules were split at checked declaration boundaries where practical. The auxiliary `m1_weighted` field was corrected to require `Measurable ζ`, with the two deterministic bare-centre calls updated accordingly. There are no heartbeat overrides.
