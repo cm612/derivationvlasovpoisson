@@ -1452,3 +1452,14 @@ exact ChaosF.Proofs.frame_near_work_proof
 ```
 
 All five Frame nodes assigned to P have now been proved (outer_test, outer_work, smoothed_exists unconditionally; stop_removed from near/outer; near_work from the five preceding work/run nodes). The exact remaining inputs of the assembled likelihood bound are run_exists, step_comparison, mid_step, fine_work and omitted_work. No contact or macro score node is needed separately, since its role is already in these five frozen outputs. Next: the open MidNodes per the 21:53 UTC orders, unless reassigned on main.
+
+### P — S5.backward_transfer CLOSED unconditionally
+
+Three modules BackTransferScaled, BackTransferLinear, BackTransfer. The scaled field `(v,h E(t+hu,hx))` has second derivative bounded by Cf h³ (not merely a uniform bound), using exact composition with the h-scaled spatial projection. The existing checked C² time-dependent flow theorem then gives the sharp h³ Hessian bound of the scaled characteristic on a unit time interval. The forward and inverse Lipschitz constants are uniform, even at unbounded absolute velocities. The derivative conjugation is precisely recvBack; its continuity, linearity and norm bound are established. Taylor at the inverse image of the actual final mark, followed by the inverse Lipschitz bound, converts the quadratic error from the backward deviation to the forward one. The backward end impulses equal the original step impulses exactly, and the sum commutes with recvBack. All 11 declarations including the full root independently built and pass #print axioms (only [propext, Classical.choice, Quot.sound], /tmp/BackTransferAxioms.lean). Frozen header identical. No open inputs or frozen edits.
+
+Chief: import `ChaosF.Section5.Proofs.BackTransfer` and close with
+```lean
+exact ChaosF.Proofs.backward_transfer_proof T pad Cf cf
+```
+
+Next: the deterministic noncentral/central shell interfaces and remaining probability nodes of MidNodes.
