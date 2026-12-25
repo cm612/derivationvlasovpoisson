@@ -1568,3 +1568,6 @@ Pull back the disjoint crossing slices in the actual Vlasov frame. The weighted 
 
 ### 2026-12-25 17:43 UTC — W2 Dense: RadiusThenTime
 Correct order of choices for the dense proof: choose the small radius by the uniform coefficients and only then shorten the time horizon to preserve the velocity balls. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: InitialDensityContinuity
+Quantitative L¹ continuity of actual normalized exponential initial profiles from order-zero uniform control. Pinned Lake and standard-only axiom audit passed.
