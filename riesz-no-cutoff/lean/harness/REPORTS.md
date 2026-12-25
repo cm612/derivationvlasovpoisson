@@ -1462,3 +1462,6 @@ W2 moves to the subcritical TV variant while Dense kinetic inputs stay explicit;
 
 ### 2026-12-25 17:25 UTC — W2: VariantSub/ScaleDiverges
 The manuscript’s effective minimum tends to infinity for every diverging log m and rho→0, alpha→2; exact zero cutoff and exactly Coulomb exponents are handled. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/AffinityTV
+For both variant reference choices, 1−affinity ≤ TV on the actual finite-regularity laws. Vanishing affinity yields TV→1. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
