@@ -1964,3 +1964,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:51 UTC — N7 physical empty column
 
 `mid_N7_empty_actual`: true translated vector difference times actual centered outer force (source i or j); squared bound (C κ C₂ M₂/N)² up to dyadic count. Only M3 first derivative second row and fixed-cutoff legitimacy explicit. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:54 UTC — N7 force-weighted chord row
+
+`mid_chord_force_row`: exact L2 bound of a uniform chord envelope times outer force, integrating force mark first and Jensen over the true unit chord. Strict Lean and standard transitive axioms.
