@@ -2008,3 +2008,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:14 UTC — N7 exact i-projection assembly
 
 `mid_N7_i_vector`: true vector shifted difference, linear i projection bound P plus true quadratic Hessian chord, sharp squared 2(P/N+R² M κ/N²)², integrates force mark first. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:14 UTC — N7 actual j-column (second derivative mark)
+
+`mid_N7_j_actual`: for actual centered outer force on second mark, exact IBP of the translated scalar difference, bounded by (C |t| D κ)² uniformly for arbitrary t. Primitive-side M3 first row and legitimacy explicit; score and force physical. Strict Lean and standard transitive axioms.
