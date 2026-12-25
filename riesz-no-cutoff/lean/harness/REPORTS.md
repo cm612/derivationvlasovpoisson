@@ -2721,3 +2721,9 @@ The reference-density mean of the finite log quotient is O(|h|), using the exact
 ### 2026-12-25 20:02 UTC — W2 Part B: InfoGram/LogQuotientVelocityContinuity
 Phase derivative interpolation gives uniform velocity-score continuity from a small log difference and a common Hessian bound, without differentiating the nonlinear score in the parameter. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: Dense/CanonicalBlockDensity
+Defines the canonical active-block law at the original particle count and checks positive probability densities for both reference choices. Pinned Lake build and standard-only axiom check passed.
+
