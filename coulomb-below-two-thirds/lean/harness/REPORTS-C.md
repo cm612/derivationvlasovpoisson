@@ -914,3 +914,7 @@ Part B, VarSup/PhysicalBound. C1 proved varSup_physical_bound α hα hD g hg hg1
 ### 2026-12-25 16:51 UTC — Construct a finite supercritical time grid
 
 Part B, VarSup/Grid. C2 proved varSup_grid T hT N hN u hu. Grid points lie in [T/2,T], the cardinal is at most (T+2)N exp(8u) and N times the distance to the grid is at most exp(−8u). Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats, no open input. C3 and C5 on the summable bound, C4 real square, coordinator on frame estimates. No headline claim.
+
+### 2026-12-25 16:53 UTC — Identify the real convolution and integrated Schur bound
+
+Part B, VarSup/RealSquare. C4 proved varSupP_row h hT and varSup_real_square_HS h hα hT hR. The latter gives the Hilbert–Schmidt property for the actual real integral in the intermediate variable. Inputs are VarSupRows, the exponent range, positive time and finite row bound. Standard axioms only (propext, Classical.choice, Quot.sound), default heartbeats. Next the frame specialization and higher-order terms. Definition request for the final assembly: please extract the definitions and supporting non-node lemmas of Information/VariantPower, in particular IsSmoothVariantDatum and variantDatumEventSupProbability, for use in ProofsB without importing the frozen node. Until extracted, working with generic types and explicit hypotheses.
