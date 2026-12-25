@@ -1204,3 +1204,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:39 UTC — N7 all centered-mode variances
 
 `mid_mode_moment` in MidModeMoment.lean is the general projection-mode second-moment bound, for any n and arbitrary subset S of unused marks: n! N^(n+|S|) times the mode L² norm squared. Proof removes one unused slot at a time with exact falling multiplicity and inherits all remaining centerings and L² norm. For n=4 the normalized variance costs 24 N^|S|, exactly as needed. Strict build, standard transitive axioms.
+
+### Dot P — 2026-12-25 16:40 UTC — N7 mixed projection algebra
+
+`midP_sub` and `midP_midC_comm` in MidCenterCommute.lean prove linearity of integration and its exact commutation with centering. In combination with diagonal idempotence, this preserves each conditional mean already imposed by the other coordinates. Strict build plus both standard-axiom audits pass.
