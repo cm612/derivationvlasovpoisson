@@ -29,7 +29,7 @@ private theorem arr_visit_upper_grid {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     refine ⟨f j,Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr (Nat.lt_succ_of_le hj),rfl⟩,hl,?_⟩
     exact (min_le_right _ _).trans (by simpa only [max_eq_right hr.1] using hu)
 
-private theorem arr_visit_lower_grid {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+theorem arr_visit_lower_grid {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∃ R : Finset ℝ, (R.card:ℝ) ≤ Real.logb 2 (b/a) + 2 ∧
       (∀ r ∈ R, r ∈ Icc a b) ∧ ∀ r ∈ Icc a b, ∃ q ∈ R, q ≤ r ∧ r ≤ 2*q := by
   have hb := ha.trans_le hab
