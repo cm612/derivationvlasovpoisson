@@ -2220,3 +2220,7 @@ mid_shifted_transport_balance verifies the cancellation of retained force, with 
 ### Dot P — 2026-12-25 23:28 UTC — N9: differential-level actual shifted transport identity
 
 mid_shifted_transport_differentials proves the cancellation in the full time-and-two-marks differential maps. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:29 UTC — N9: chain rule along the true shifted path
+
+mid_shifted_path_derivative proves the chain rule including varying impulse A, under exact joint within-set differentiability. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
