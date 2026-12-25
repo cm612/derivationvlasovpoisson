@@ -1766,3 +1766,7 @@ Exact heterogeneous product density, pair marginals, one-coordinate W replacemen
 ### W1 — 2026-12-25 — variant full product path budget
 
 Actual full-product variant derivative and its O(N) replacement-budget expectation, with no uniform score assumption. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant Newton flow modification
+
+Both regimes of actual K_N flow: globally invertible modification, joint measurability, volume preservation, unchanged law, norm continuity on actual good trajectories. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
