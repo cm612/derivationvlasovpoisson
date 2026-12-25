@@ -1429,3 +1429,6 @@ Exact time integral of (d+h*r)^(-1), and its logarithmic upper bound at d=m^(-4)
 
 ### 2026-12-25 17:43 UTC — W2 Dense: DiagonalVelocity
 Radial integration gives 224*pi*xi^2*log m for the time/velocity integral. The exact missing spatial input is an O((d+h*|w|)^(-1)) two-position-kernel convolution bound for the kinetic relative-position map, uniformly in the local profile family. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TransverseScalar
+MVT on parallel segments gives a uniform transverse score gap from bounded log-profile perturbations. Pinned Lake build passed; all public declarations audited with only standard axioms.
