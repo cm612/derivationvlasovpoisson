@@ -1176,3 +1176,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:26 UTC — N6 exact inner-force scale assembly
 
 `mid_N6_of_grouped_rows` in MidN6Assembly.lean proves the precise N e^(1+d) M₁(C₂/√N+X) contribution from grouped linear L¹ ≤ C e^(1+d) M₁√N C₂ on three frozen labels, and quadratic-remainder L¹ ≤ C e^(1+d)(h/r)M₁ C₂² on four labels, with normalization N^-3 and N^-4. Exact label counts and scale algebra (including X) checked, standard axioms. Actual conditional gain and quadratic chord are proved in preceding modules; remaining analytic interface is the physical weighted row for the coefficient, reindexing the fixed labels, and row of the second derivative at shifted i.
+
+### Dot P — 2026-12-25 16:29 UTC — N7 general projection lifting
+
+`mid_tuple_lift_one`, `mid_tuple_permute` in MidTupleLift.lean prove exact multiplicity N−n for adding an unused ordered slot to an injective n-tuple and invariance under arbitrary permutation of slots. These are the generic four-label projection combinatorics, avoiding hard-coded counts and any N loss. Both strict compile and standard transitive axioms.
