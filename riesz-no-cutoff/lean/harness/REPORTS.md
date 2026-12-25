@@ -1188,3 +1188,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:33 UTC — N7 coordinate projection calculus
 
 `midP`/ `midC`, midP_basic, midP_comm, midC_basic in MidCoordinateProj.lean implement exact coordinate integration and centering on arbitrary finite independent product tuples. Measurability, uniform bounds, independence of integrated marks, idempotence, Fubini commutation and exact zero projection after centering are proved. All five standard-axiom checks and strict compile pass. These are the N7 eight-projector algebra independent of physical row estimates.
+
+### Dot P — 2026-12-25 16:35 UTC — N7 orthogonal projections
+
+`mid_projection_orthogonal` in MidProjectionOrthogonal.lean gives the exact real product-law second-moment Pythagoras identity for a bounded measurable kernel, so centering and coordinate integration contract the L² norm. The cross term vanishes by the checked conditional integration identity. Strict compile and `#print axioms`: only propext, Classical.choice, Quot.sound.
