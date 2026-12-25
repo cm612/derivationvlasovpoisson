@@ -4201,3 +4201,11 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_aux_kernel_continuous, error and bound: auxiliary cutoff for actual singular kernel with sharp Coulomb core domination` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
+
+### W1 — 2026-12-25 21:44 UTC
+
+joint continuity of the actual velocity score. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:46 UTC
+
+joint continuity of the actual velocity score. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
