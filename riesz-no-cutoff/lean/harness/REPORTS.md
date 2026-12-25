@@ -1106,3 +1106,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:54 UTC — actual nonlinear parameter family is Lipschitz
 
 `w1_perturb_parameter_family_lip`: selects one common actual classical family over the doubled box, on τ/L with τ>0 independent of L and active parameters. The evolved log densities, inverse characteristics and fields have uniform parameter Lipschitz constant D m³ (stronger than m⁹ first-order scale). The time restriction and contraction smallness are proved exactly; standard axioms only. This is the nonlinear zeroth/first difference quotient estimate, not C³ parameter differentiability. Next: first variation and higher derivative induction/compactness.
+
+### W1 — 2026-12-25 17:57 UTC — Faà di Bruno linearity at the highest jet
+
+`w1_comp_linear_top` proves the precise analytic feature needed for a high-order differentiation stage: if positive-order derivatives below n of inner and outer maps are bounded by D≥1, then the n-th composition derivative is bounded by card(OrderedFinpartition n) D^{n+1}(1+||D^n inner||+||D^n outer||). No product or higher power of the top derivative is introduced. Proof uses nonempty partition blocks and exact Taylor composition; standard axioms only. This complements the checked uniform Picard Gronwall recurrence.
