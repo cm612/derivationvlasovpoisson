@@ -2048,3 +2048,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:27 UTC — N7 fully integrated scalar cancellation
 
 `mid_N7_triple_transferred`: true scalar difference multiplied by score/outer force, at fixed i. Integration in k cancels its linear response, yielding (S κ C₂² M₁/N²)² from true scalar remainder first row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:28 UTC — N7 ik weighted second norm
+
+`mid_ik_weighted_projection`: after common translation, weighted product majorant integrates in k then i, and Minkowski over force mark gives (E C₂² H κ/N²)² from Hessian first row H. All crude suprema legitimacy only. Strict Lean and standard axioms.
