@@ -2228,3 +2228,7 @@ mid_shifted_path_derivative proves the chain rule including varying impulse A, u
 ### Dot P — 2026-12-25 23:29 UTC — N9: actual primitive joint C1 regularity
 
 mid_primitive_joint_reg proves actual shell primitive joint C¹ by checked M4. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:31 UTC — N8: exact conditional force budget in nonnegative integrals
+
+mid_force_norm_budget and mid_force_lintegral_budget isolate the pointwise and integration algebra of the three missing means and complementary force. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
