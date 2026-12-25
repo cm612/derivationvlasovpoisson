@@ -1304,3 +1304,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:25 UTC — N9 exact path and first-norm truncation calculus
 
 `mid_trunc_abs_le_abs`, `mid_transport_add`, `mid_transport_derivative_add` in MidTruncCalculus.lean: the actual M7 cutoff Λλ is an absolute-value contraction, and the sum of two transport-differentiable observables has the exact sum derivative along the actual particle paths off collision. This supplies both the first norm and separate cutoff calculus. All three strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:28 UTC — N9 separate truncation of actual observables
+
+`mid_separate_observable` in MidSeparateObservable.lean lifts the previous exact residual inequality to the actual particle-path transport derivative and product law, using M7 cutoff and the collision-null set. It proves full symmetry, joint measurability, transport differentiability, sup ≤4λ, MicroIntegrable, the contraction of the first norm, and the separate residual bound e₁+e₂+b√δP+w(√δP+√δZ). Strict compile and standard transitive axioms, no open transport theorem.
