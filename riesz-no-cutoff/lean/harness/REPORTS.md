@@ -4387,3 +4387,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantOscillatoryStableUniform.lean` — frequency-uniform oscillatory relative phase estimate. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantOscillatoryScaleUniform.lean` — uniform encounter-scale lower bound. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantOscillatoryGeometry.lean` — actual encounter geometry. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
