@@ -1063,3 +1063,7 @@ Part B, VarSup/Conclusion. varSup_conclusion S f q m₀ hα hT hc hC hb hCs hS h
 ### 2026-12-25 17:24 UTC — Compose represented Schur kernels
 
 Part B, VarSup/Compose. C1 varSup_rep_comp under Schur and representation hypotheses. Conditional specialization of varSup_conclusion to the exact frozen target also compiled against a scratch copy of the definitions, pending extraction. It uses the smooth family, parameter measurability, time modulus and VarSupInformation, all still open. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Integrate represented operators by duality
+
+Part B, VarSup/Integrate. Coordinator varSup_integral_rep assuming integrability, joint pairings and Schur or HS bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
