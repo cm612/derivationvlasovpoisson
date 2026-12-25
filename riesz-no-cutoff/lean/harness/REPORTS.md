@@ -1656,3 +1656,7 @@ Strict Lean; standard axioms: `mid_velocity_transfer_bound` bounds the actual sc
 ### Dot P — 2026-12-25 19:47 UTC — N4 joint phase measurability of true impulses
 
 Strict Lean and standard axioms: `mid_impulse_joint_measurable` proves joint phase measurability of actual centered weighted A/LU and their first-mark velocity derivatives, at each fixed launch time.
+
+### Dot P — 2026-12-25 19:48 UTC — N4/N7 joint measurability of transferred coefficient
+
+Strict Lean, standard axioms: `mid_velocity_transfer_measurable` follows from joint measurability of U and its velocity derivative under the actual continuous profile score.
