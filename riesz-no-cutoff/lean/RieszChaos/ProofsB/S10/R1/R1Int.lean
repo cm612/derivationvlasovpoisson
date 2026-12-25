@@ -73,9 +73,8 @@ lemma integrable_Jker_mul
     · exact signB_pos' row hN
     · exact signBPrime_pos' row hN
   have hmeas := measurable_config_Jker_real flow s hrow hN hlpos a b
-  refine hg.bdd_mul (c := 130 * (N : ℝ)) hmeas.aestronglyMeasurable ?_
-  filter_upwards with Z
-  exact norm_Jker_config_le hframe hrow hN hl hs a b Z
+  exact hg.bdd_mul (c := 130 * (N : ℝ)) hmeas.aestronglyMeasurable
+    (Eventually.of_forall fun Z => norm_Jker_config_le hframe hrow hN hl hs a b Z)
 
 lemma integrable_config_Qdiff
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -215,8 +214,10 @@ lemma integrable_nA1
     (fun k v b p Z => tA1 α χ row N flow.Φ s k v b p Z) hterm
   have h := hsum.const_mul (2 / (N : ℝ) ^ 2)
   refine h.congr (Eventually.of_forall fun Z => ?_)
-  unfold nA1 tA1
+  unfold nA1
   dsimp only
+  simp only [tA1]
+  ring
 
 lemma integrable_nA2
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -238,8 +239,10 @@ lemma integrable_nA2
     (fun k v b p Z => tA2 α χ row N flow.Φ s k v b p Z) hterm
   have h := hsum.const_mul (2 / (N : ℝ) ^ 2)
   refine h.congr (Eventually.of_forall fun Z => ?_)
-  unfold nA2 tA2
+  unfold nA2
   dsimp only
+  simp only [tA2]
+  ring
 
 lemma integrable_nA3
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -261,8 +264,10 @@ lemma integrable_nA3
     (fun k v b Z => tA3 α row N flow.Φ s k v b i Z) hterm
   have h := hsum.const_mul (2 / (N : ℝ) ^ 2)
   refine h.congr (Eventually.of_forall fun Z => ?_)
-  unfold nA3 tA3
+  unfold nA3
   dsimp only
+  simp only [tA3]
+  ring
 
 lemma integrable_nA4
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -285,8 +290,10 @@ lemma integrable_nA4
     (fun k v b Z => tA4 α row N flow.Φ s k v b i Z) hterm
   have h := hsum.const_mul (2 / (N : ℝ) ^ 2)
   refine h.congr (Eventually.of_forall fun Z => ?_)
-  unfold nA4 tA4
+  unfold nA4
   dsimp only
+  simp only [tA4]
+  ring
 
 lemma integrable_diagPart
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -324,7 +331,7 @@ lemma integrable_diagPart
   have h := hsum.const_mul (2 / (N : ℝ))
   refine h.congr (Eventually.of_forall fun Z => ?_)
   unfold diagPart
-  dsimp only [W]
+  dsimp only [W, I]
 
 lemma integrable_r1RowMeanK
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {flow : IndependentVlasovFlow α T f}
@@ -351,8 +358,16 @@ lemma integrable_r1RowMeanK
     funext Z
     rw [rowMeanK_eq_diagPart_add_nodiagPart,
       nodiagPart_eq_nA1_add_nA2_add_nA3_add_nA4]
-  rw [hEq]
-  exact hd.add (((h1.add h2).add h3).add h4)
+  have hsum : Integrable (fun Z => diagPart α χ row N flow.Φ s i j Z +
+        (nA1 α χ row N flow.Φ s i j Z + nA2 α χ row N flow.Φ s i j Z +
+          nA3 α χ row N flow.Φ s i j Z + nA4 α χ row N flow.Φ s i j Z))
+      (productLaw f s N) := hd.add (((h1.add h2).add h3).add h4)
+  have hae : (fun Z : Config N => diagPart α χ row N flow.Φ s i j Z +
+        (nA1 α χ row N flow.Φ s i j Z + nA2 α χ row N flow.Φ s i j Z +
+          nA3 α χ row N flow.Φ s i j Z + nA4 α χ row N flow.Φ s i j Z)) =ᵐ[productLaw f s N]
+      (fun Z : Config N => r1RowMeanK α χ row N flow.Φ s i j Z) :=
+    Eventually.of_forall fun Z => (congrFun hEq Z).symm
+  exact hsum.congr hae
 
 /-- Integrability field for the `r = 1` row mean (all `N ≥ 1`). -/
 theorem B1B0W_integrable
@@ -369,9 +384,10 @@ theorem B1B0W_integrable
     hbase hframe hχ hrow hα hs hN i j
   have hae := r1RowMean_ae_eq_r1RowMeanK (α := α) (T := T) (f := f)
     hbase (flow := flow) hframe row N hs χ i j
-  have hae' : (fun Z => r1RowMeanK α χ row N flow.Φ s i j Z) =ᵐ[productLaw f s N]
-      fun Z => r1RowMean α χ row N flow.Φ s i j Z :=
-    hae.mono fun Z h => h.symm
+  have hae' : (fun Z : Config N => r1RowMeanK α χ row N flow.Φ s i j Z) =ᵐ[productLaw f s N]
+      (fun Z : Config N => r1RowMean α χ row N flow.Φ s i j Z) := by
+    filter_upwards [hae] with Z hZ
+    exact hZ.symm
   exact hK.congr hae'
 
 end RieszChaos.ProofsB.S10.R1

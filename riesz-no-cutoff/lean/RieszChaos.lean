@@ -67,6 +67,7 @@ public import RieszChaos.ProofsB.S10.S10RowWbpMain
 public import RieszChaos.ProofsB.S10.AllR.S10Tail
 public import RieszChaos.ProofsB.S10.R0.S10RowsR0Fields
 public import RieszChaos.ProofsB.S10.R1.R1Bochner
+public import RieszChaos.ProofsB.S10.R1.R1Moment
 public import RieszChaos.ProofsB.S10.R1.R1S9Adapter
 public import RieszChaos.ProofsB.S11.Weighted.WeightedCoulomb
 public import RieszChaos.ProofsB.I1StrongFlat
