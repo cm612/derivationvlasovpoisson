@@ -954,3 +954,8 @@ Part B, VarSup/Series. C2 proved varSup_series ν F hm B hB hb using an increasi
 ### 2026-12-25 16:58 UTC — Iterate the Schur bound from the Hilbert–Schmidt square
 
 Part B, VarSup/Powers. C3 proved varSupPower_meas μ P hp n and varSupPower_bound μ P hp hs R hr n. Power index n+1 represents the kernel of degree n+2. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 17:00 UTC — Extract one sample for all large N and all reference laws
+
+Part F integration: in a separate scratch build against dot/w2 at 7849003b, w2_hat_out_assemble accepted all four fields with no open clause. Apply w2_hat_on_to_assembly to out_o_hat_tail, out_o_hat_constant and out_o_hat_near and pass out_o_hat_matrix directly, all at a+1+1. The latter two take w2_hat_prop_partner P hP Bs T pad Cf cf κ _ hκ (by linarith) χ hχ at a+4 and a+8 (successive additions of 1). Axioms propext, Classical.choice, Quot.sound. No W2 file changed. Scratch limit 600000. Whole SignedNodes build in progress.
+Part B, VarSup/Selection. varSup_select μ good hg F E hT hc hd hA hB hmean hmod he proves the event supremum for one sample, both reference laws and all large N. Explicit inputs are smooth-data support, a measurable mean affinity estimate A exp(−B exp(d L_N)), modulus and event comparison. Default heartbeats and standard axioms only. Next generalize the posterior bound, whose current theorem assumes IsRieszParticleFlow 2, and specialize the kernel series.
