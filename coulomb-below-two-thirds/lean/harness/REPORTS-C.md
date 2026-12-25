@@ -1139,3 +1139,7 @@ Part B, VarSup/TimeL1. C2 varSup_time_L1 assumes measurable derivative, pointwis
 ### 2026-12-25 17:35 UTC — Bound the product density distance by the one particle distance
 
 Part B, VarSup/TensorDist. C1 varSup_product_prob N hf hm and varSup_tensor_dist N hf hg hm hn under positive measurable probability densities. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:38 UTC — Bound density transport using the initial directional derivative
+
+Part B, VarSup/Transport. Coordinator varSup_transport hS F hf G hm he s t hst by volume preservation and FTC. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C2 C4 pair and product bounds, coordinator time modulus, C1 C3 C5 C6 reference and information estimates. Independent uniform operator audit passed for a single profile.
