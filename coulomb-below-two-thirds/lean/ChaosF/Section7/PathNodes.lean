@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.PthDirectPair
+public import ChaosF.Section7.Proofs.PthWorkDiff
 public import ChaosF.Section7.Proofs.PthSuffixInner
 public import ChaosF.Section7.Proofs.PthStepRegular
 public import ChaosF.Section7.Proofs.PthSuffixRegular
@@ -57,8 +59,8 @@ theorem work_diff (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf 
     ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Kept F L Z K c' S (fun _ _ => False) i j → |pairWork F L Z U false i j - pairWork F L Z U true i j| ≤
       Λ₂ * ∑ z ∈ shells F.E N, ∑ back : Bool, let Zs := Z (L.I.from' back); let y := yv F L Z U back; let J := Icc L.I.b L.T'
         (Ww F L back Zs y κ z J i j * sSup (insert 0 ((fun t => ‖yv F L Z U false i j t - yv F L Z U true i j t‖) '' {t ∈ J | ‖y i j t‖ ≤ κ * z})) +
-          Uw F L back Zs y κ z J i j / min 1 (spd F L back Zs i j) * (dvv F L Z i + dvv F L Z j)) := by
-  sorry
+          Uw F L back Zs y κ z J i j / min 1 (spd F L back Zs i j) * (dvv F L Z i + dvv F L Z j)) :=
+  ChaosF.Proofs.pth_work_diff P Bs T pad Cf cf χ hP hχ
 
 /-- **The change of the coefficient** (L8330-8352): Cauchy-Schwarz with the square estimates of the visits and of the step list, `√(τ h) ≪ p h`. -/
 theorem coef_change (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ _ _ _ c _ S => ∀ back, ∀ z ∈ Icc (F.E.ε N) (scRho N),
@@ -123,8 +125,8 @@ theorem suffix_regular (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pa
 
 /-- **The direct force of the partner** (L8300-8330), at the times of a visit in the array of the weight. -/
 theorem direct_pair (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z U κ K c' Λ₂ c _ S =>
-    SmallUpTo F L Z U κ K c' Λ₂ c S fun back z i j => sSup (insert 0 ((fun t => dirImp F L Z i j t) '' {t ∈ Icc L.I.b L.T' | ‖yv F L Z U back i j t‖ ≤ κ * z})) := by
-  sorry
+    SmallUpTo F L Z U κ K c' Λ₂ c S fun back z i j => sSup (insert 0 ((fun t => dirImp F L Z i j t) '' {t ∈ Icc L.I.b L.T' | ‖yv F L Z U back i j t‖ ≤ κ * z})) :=
+  ChaosF.Proofs.pth_direct_pair P Bs T pad Cf cf χ hP hχ
 
 /-! ## Excess of the weights -/
 

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.WsAll
 public import ChaosF.Section3.Proofs.WkFixedUnif
 public import ChaosF.Section3.WorkDefs
 public import ChaosF.Setting.CutoffBound
@@ -45,8 +46,8 @@ theorem signed_scalar_unif (Cz : ℝ) (Δ C₀ δ' : ℝ) (hΔ : sigmaStar < Δ)
           C * (pairs (Sparse.members A entry) tf (fun u i l =>
               s P N ^ 2 * Sparse.mu (‖(γ u i).1 - (γ u l).1‖ / P.ε) * ‖DHg g u (γ u l).1 (γ u l).2‖) +
             ∑ t ∈ J, ∑ i ∈ Sparse.members A entry t, ∑ l ∈ (Sparse.members A entry t).filter (fun l => i < l),
-              s P N ^ 2 * Sparse.mu (‖(γ t i).1 - (γ t l).1‖ / P.ε) * ‖jump g t (γ t l).1 (γ t l).2‖) := by
-  sorry
+              s P N ^ 2 * Sparse.mu (‖(γ t i).1 - (γ t l).1‖ / P.ε) * ‖jump g t (γ t l).1 (γ t l).2‖) :=
+  ChaosF.Proofs.ws_signed_all Cz Δ C₀ δ' hΔ hC₀ hδ D
 
 /-- **The signed scalar estimate `sel:signed`** on the growing subset, for every test; `Cg` bounds `‖H_g‖ + U ‖D_v³ g‖` on the box. -/
 theorem signed_scalar (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (Δ C₀ δ' : ℝ) (hΔ : sigmaStar < Δ) (hC₀ : 0 < C₀) (hδ : sigmaStar / 2 < δ') (D : ℕ) :
@@ -74,8 +75,8 @@ theorem signed_score_bumps_unif (Cz : ℝ) (T pad Cf cf Δ C₀ δ' : ℝ) (hΔ 
           ((∀ α α', α ≠ α' → 100 ≤ max (‖(c α).1 - (c α').1‖ / (P.Th * P.ε)) (‖(c α).2 - (c α').2‖ / P.U)) →
             |ZB ζ P A entry γ tf (fun u z => gradient (fun v => bumps ψ (P.Th * P.ε / 2) P.U c t True u (z.1, v)) z.2)| ≤ C * (N : ℝ) ^ δ' * gain P N / P.U ^ 2) ∧
           ∀ U', P.U ≤ U' → U' ≤ 1 → (∀ α α', α ≠ α' → 100 * U' ≤ ‖(c α).2 - (c α').2‖) →
-            |ZB ζ P A entry γ tf (fun u z => gradient (fun v => bumps ψ 1 U' c t False u (z.1, v)) z.2)| ≤ C * (N : ℝ) ^ δ' * gain P N / U' ^ 2 := by
-  sorry
+            |ZB ζ P A entry γ tf (fun u z => gradient (fun v => bumps ψ 1 U' c t False u (z.1, v)) z.2)| ≤ C * (N : ℝ) ^ δ' * gain P N / U' ^ 2 :=
+  ChaosF.Proofs.wb_score_all fixed_bounds_unif ChaosF.Proofs.ws_signed_all Cz T pad Cf cf Δ C₀ δ' hΔ hC₀ hδ D ψ hψ hψ1 hψ0 hψr
 
 /-- **`II:eq:signed`**: the score, and sums of at most `k` separated bumps removed at arbitrary times, with the spatial scale
 `2HW = ε Th` and the speed scale `U`; the bumps in velocity alone may have any speed scale `U' ∈ [U, 1]`. -/

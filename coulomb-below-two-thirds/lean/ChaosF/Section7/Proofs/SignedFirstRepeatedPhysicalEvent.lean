@@ -1,7 +1,5 @@
 module
-public import ChaosF.Section7.Proofs.SignedFirstRepeatGlue
-public import ChaosF.Section7.Proofs.SignedRepeatedGeometryRates
-public import ChaosF.Section7.Proofs.SignedEdgeMassLog
+public import ChaosF.Section7.Proofs.SignedFirstRepeatedRawBudget
 
 @[expose] public section
 namespace ChaosF.S7
@@ -43,178 +41,65 @@ theorem signed_first_repeated_physical_event (T pad Cf cf A K Dg : ℝ)
           signedRetainedEdge (F:=F) L A Z S .suffix (t 0) (t 2)
       let R := fun (t : Fin 3 → Fin N) (s : Fin 3) => (∑ j ∈ (Finset.univ.image t).erase (t s), min (T0 L) ‖X (Z (t s)) (Z j)‖)
       Bp*(∑ t∈I, w t*(R t 0+R t 2)) ≤ C₀*logScale N^6*W₀*L.sq := by
-  let M := coarseMassK Cf cf
-  let C := 4*K*(M+4096*Cf*RepulsiveChaos.spatialBallConstant^2)
-  have hM : 0 ≤ M := coarseMassK_nonneg Cf cf hCf
-  have hC : 0 ≤ C := by unfold C; positivity
-  obtain ⟨Ce,hCe,hEdge⟩ := signed_edge_mass_log A K Cf cf hA₀.le hK hCf
-  let U := 1+800*Dg^2*C*A^2+100*Dg*(K*M+8*Dg*C)+Ce
-  have hU : 0<U := by unfold U; positivity
-  refine ⟨4*(2*Real.exp 1*U^2+18),by positivity,?_⟩
+  obtain ⟨C,hC,hRaw⟩ := signed_first_repeated_raw_budget T pad Cf cf A K Dg hCf hA₀ hK hDg
+  refine ⟨C+72,by linarith,?_⟩
   intro F N L χ hχ P Bs h Λ δ hL hΛ hpad hA ha hW hsmall hτsmall hscale
-    hδ hδR he hh hd b hb k hk hR hR₁ l hl μ hμprob hμ hOuter hb₀ n hn hk' hl' hδ'
+    hδ hδR he hh hd b hb k hk hR hR₁ l hl μ hprob hμ hOuter hb₀ n hn hk' hl' hδ'
   dsimp only
-  intro hnScale
+  intro hBudget
+  obtain ⟨G,hG,hP,hCost⟩ := hRaw L χ hχ P Bs h hL hΛ hpad hA ha hW hsmall hτsmall hscale
+    hδ hδR he hh hd b hb k hk hR hR₁ l hl μ hμ hOuter hb₀ n hn hk' hl' hδ'
+  refine ⟨G,hG,hP,?_⟩
+  intro Z hZ S hS
+  let W := (N:ℝ)*scTau N^3
+  let ℓ := logScale N
   let q := charge N
   let τ := scTau N
-  let R₀ := scRf N
-  let ℓ := logScale N
-  let Bp := q/R₀^2
-  let W₀ := (N:ℝ)*τ^3
-  let p := T0 L
-  let B := fun u => outForce χ F.E.ζ (F.E.ε N) (rr L) u-outForce χ F.E.ζ (F.E.ε N) b u
-  let X := fun x y => signedKernelImpulse F L B x y
-  have hn₀ : (0:ℝ)<N := by exact_mod_cast (show 0<N by have := h.two; omega)
-  have hq : 0<q := by unfold q charge; positivity
-  have hBp : 0<Bp := by unfold Bp R₀; positivity
-  have hτ : 0<τ := by unfold τ scTau powScale; positivity
-  obtain ⟨_,_,_,hτ₁,_,_,_,_,_,_,_,hℓ,_⟩ := coarse_scale_bounds N h.two
+  let Bp := charge N/scRf N^2
+  let γ := scGam N
+  let x : ℝ := N
+  have hN : 1 ≤ N := by have := h.two; omega
+  have hx : 1 ≤ x := by change (1:ℝ)≤(N:ℝ); exact_mod_cast hN
+  have hx₀ : 0 < x := by linarith
+  have hq : 0 < q := by unfold q charge; positivity
+  have hτ : 0 < τ := by unfold τ scTau powScale; positivity
+  have hgg : gg N ≤ 1 := by
+    unfold gg charge scTau scRf powScale
+    rw [←Real.rpow_neg_one,←Real.rpow_mul_natCast hx₀.le,←Real.rpow_add hx₀,←Real.rpow_sub hx₀]
+    exact Real.rpow_le_one_of_one_le_of_nonpos hx (by norm_num [eta])
+  have hg : 0 < gg N := by unfold gg scRf powScale; positivity
+  have hΓ : 1 ≤ γ := Real.one_le_rpow hx (by norm_num [eta])
+  have hΓ₀ : 0 ≤ γ := by linarith
+  have hΓ₂ : γ ≤ γ^2 := by nlinarith [mul_nonneg hΓ₀ (sub_nonneg.mpr hΓ)]
+  have hLs : 0 < L.sq := Real.sqrt_pos.2 (mul_pos hq hh)
+  have hℓ : 1 ≤ ℓ := (coarse_scale_bounds N h.two).2.2.2.2.2.2.2.2.2.2.2.1
   have hℓ₀ : 0 ≤ ℓ := by linarith
-  have hℓ₁ : 1 ≤ ℓ := hℓ
-  have hℓ₂ : 1 ≤ ℓ^2 := one_le_pow₀ hℓ
-  have hℓ₃ : 1 ≤ ℓ^3 := one_le_pow₀ hℓ
-  have hℓ₆ : 1 ≤ ℓ^6 := one_le_pow₀ hℓ
-  have hp : 0 ≤ p := by unfold p T0 scGam powScale Restart.sq; positivity
-  have hW₀ : 0 ≤ W₀ := by unfold W₀; positivity
-  have hA₁ : 0 ≤ L.sq := Real.sqrt_nonneg _
-  have hb' : b∈Icc (0:ℝ) 1 := ⟨by linarith,hb₀⟩
-  obtain ⟨G,hG,hGp,hRep⟩ := signed_first_near_repeat_event L χ hχ P Bs T pad Cf cf A h hL hΛ hpad hA ha
-    hW hsmall hτsmall hscale hδ hδR he hh hd b hb k hk hR hR₁ l hl μ K hK hμ p hp n hn
-  refine ⟨G,hG,hGp,?_⟩
-  intro Z hZG S hS
-  let I := Finset.univ.filter (fun t : Fin 3 → Fin N => Function.Injective t)
-  let w := fun t : Fin 3 → Fin N => signedVisitRow (F:=F) L A Z S (t 0) (t 1) *
-    signedRetainedEdge (F:=F) L A Z S .suffix (t 0) (t 2)
-  let r := (![0,0,2,2] : Fin 4 → Fin 3)
-  let s := (![1,2,1,0] : Fin 4 → Fin 3)
-  let V := ((k:ℝ)+1)*((100*q)*(2*(A*R₀)/δ)*C*(2*(A*R₀))^2)
-  let hI := L.I.b-L.I.a
-  let hJ := L.T'-L.I.b
-  let H := (q*τ)*hJ*(((k:ℝ)+1)*(100*q*K*M*b)*hI)+
-      ((k:ℝ)+1)*((l:ℝ)+1)*(100*q*(8*(q*τ))*C)
-  let j := signedEdgeCost N A K Cf cf .visit
-  let h₀ := signedEdgeCost N A K Cf cf .suffix
-  have hI₀ : 0 ≤ hI := sub_nonneg.mpr hL.order
-  have hJ₀ : 0 ≤ hJ := sub_nonneg.mpr hL.suffix
-  have hℓτ : L.ℓ=τ := hOuter.2.2.1
-  have hTτ : L.T'-L.I.a ≤ τ := hL.suffix_len.trans_eq hℓτ
-  have hI₁ : hI ≤ 1 := by unfold hI; linarith [hL.suffix]
-  have hJ₁ : hJ ≤ 1 := by unfold hJ; linarith [hL.order]
-  have hV₀ : 0 ≤ V := by unfold V; positivity
-  have hH₀ : 0 ≤ H := by have hbR := hb'.1; unfold H; positivity
-  have hJb := hEdge N h.two SignedEdgeKind.visit
-  have hHb := hEdge N h.two SignedEdgeKind.suffix
-  have hGeo := signed_repeated_geometry_rates q τ R₀ A C K M b δ (Dg*ℓ^2) hI hJ
-    hq.le hτ.le hR hA hC hK hM hb' ⟨hI₀,hI₁⟩ ⟨hJ₀,hJ₁⟩ hδ hδ' k l
-  have hU₁ : 800*Dg^2*C*A^2 ≤ U := by
-    unfold U
-    have ha' : 0 ≤ 100*Dg*(K*M+8*Dg*C) := by positivity
-    linarith
-  have hU₂ : 100*Dg*(K*M+8*Dg*C) ≤ U := by
-    unfold U
-    have ha' : 0 ≤ 800*Dg^2*C*A^2 := by positivity
-    linarith
-  have hU₃ : Ce ≤ U := by
-    unfold U
-    have ha' : 0 ≤ 800*Dg^2*C*A^2 := by positivity
-    have ha'' : 0 ≤ 100*Dg*(K*M+8*Dg*C) := by positivity
-    linarith
-  have hV' : V ≤ (U*ℓ^3)*q*R₀^2 := by
-    refine hGeo.1.trans ?_
+  have hW₀ : 0 ≤ W := by unfold W; positivity
+  have hBp₀ : 0 ≤ Bp := by unfold Bp charge; positivity
+  have hMargins := (signed_impulse_rate_margins L hOuter hN).2.2.2.2
+  have hPow : x^(-0.01:ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx (by norm_num)
+  have hqSq : γ*q ≤ τ*gg N*L.sq := ((div_le_iff₀ (by positivity : 0 < τ*gg N*L.sq)).mp
+    (hMargins.trans hPow)).trans_eq (one_mul _)
+  have hqL : q ≤ τ*L.sq := by
     calc
-      _  ≤  (800*(Dg*ℓ)*(Dg*ℓ^2)*C*A^2)*q*R₀^2 := by gcongr
-      _ = (800*Dg^2*C*A^2)*ℓ^3*q*R₀^2 := by ring
-      _  ≤  _ := by gcongr
-  have hH' : H ≤ (U*ℓ^3)*q^2*τ := by
-    refine hGeo.2.trans ?_
+      _ ≤ γ*q := le_mul_of_one_le_left hq.le hΓ
+      _ ≤ τ*gg N*L.sq := hqSq
+      _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_of_le_one_right hτ.le hgg) hLs.le
+  have hRawScale : (N:ℝ)*τ^2*q ≤ W*L.sq := by
     calc
-      _  ≤  (100*(Dg*ℓ)*(K*M*ℓ+8*(Dg*ℓ)*C))*q^2*τ := by
-        have hKM : K*M ≤ K*M*ℓ := le_mul_of_one_le_right (by positivity) hℓ
-        gcongr
-      _ = (100*Dg*(K*M+8*Dg*C))*ℓ^2*q^2*τ := by ring
-      _  ≤  (U*ℓ^3)*q^2*τ := by
-        have hℓ₂₃ : ℓ^2 ≤ ℓ^3 := pow_le_pow_right₀ hℓ (by decide)
-        gcongr
-  have hJ' : j ≤ (U*ℓ^3)*τ*R₀^2 := by
-    refine hJb.2.2.trans ?_
-    change Ce*ℓ^2*(τ*R₀^2) ≤ _
-    rw [←mul_assoc]
-    have hℓ₂₃ : ℓ^2 ≤ ℓ^3 := pow_le_pow_right₀ hℓ (by decide)
-    gcongr
-  have hH'' : h₀ ≤ (U*ℓ^3)*q*τ^2 := by
-    refine hHb.2.2.trans ?_
-    change Ce*ℓ^2*(q*τ^2) ≤ _
-    rw [←mul_assoc]
-    have hℓ₂₃ : ℓ^2 ≤ ℓ^3 := pow_le_pow_right₀ hℓ (by decide)
-    gcongr
-  obtain ⟨⟨hVs,hHj⟩,hTail⟩ := signed_first_repeated_rate_arithmetic L hOuter h.two V H j h₀
-    (U*ℓ^3) hV₀ hH₀ hJb.1 hHb.1 (by positivity) hV' hH' hJ' hH''
-  have hTail' : (n:ℝ)*Λ^2*Bp*p ≤ W₀*L.sq := hTail ((n:ℝ)*Λ^2) (by positivity) hnScale
-  have hVolI : (volume (Icc L.I.a L.I.b)).toReal=hI := by
-    rw [Real.volume_Icc,ENNReal.toReal_ofReal hI₀]
-  have hVolJ : (volume (Icc L.I.b L.T')).toReal=hJ := by
-    rw [Real.volume_Icc,ENNReal.toReal_ofReal hJ₀]
-  let PV := ((k+1:ℕ):ℝ≥0∞)*ENNReal.ofReal
-    ((100*q)*(2*(A*R₀)/δ)*C*(2*(A*R₀))^2)
-  let PH := ENNReal.ofReal (q*τ)*volume (Icc L.I.b L.T') *
-      (((k+1:ℕ):ℝ≥0∞)*ENNReal.ofReal (100*q*K*M*b)*volume (Icc L.I.a L.I.b)) +
-      ((k+1:ℕ):ℝ≥0∞)*(l+1:ℕ)*ENNReal.ofReal (100*q*(8*(q*τ))*C)
-  have hcast (v : ℕ) : ((v:ℝ≥0∞)+1).toReal=(v:ℝ)+1 := by
-    rw [ENNReal.toReal_add (by simp) (by simp),ENNReal.toReal_natCast,ENNReal.toReal_one]
-  have hPV : PV.toReal=V := by
-    simp only [PV,V,ENNReal.toReal_mul,Nat.cast_add,Nat.cast_one,hcast]
-    rw [ENNReal.toReal_ofReal (by positivity)]
-  have hPH : PH.toReal=H := by
-    unfold PH H
-    rw [ENNReal.toReal_add (by finiteness) (by finiteness)]
-    simp only [ENNReal.toReal_mul,Nat.cast_add,Nat.cast_one,hcast,hVolI,hVolJ]
-    rw [ENNReal.toReal_ofReal (by positivity : 0 ≤ q*τ),
-      ENNReal.toReal_ofReal (by have := hb'.1; positivity : 0 ≤ 100*q*K*M*b),
-      ENNReal.toReal_ofReal (by positivity : 0 ≤ 100*q*(8*(q*τ))*C)]
-  let Jm := (![PV*ENNReal.ofReal h₀, PH*ENNReal.ofReal j, PV*ENNReal.ofReal h₀,
-    ENNReal.ofReal j*PH] : Fin 4 → ℝ≥0∞)
-  have hprice (i : Fin 4) : Bp*((N:ℝ)^3*(Jm i).toReal) ≤ (U*ℓ^3)^2*W₀*L.sq := by
-    fin_cases i
-    · change Bp*((N:ℝ)^3*(PV*ENNReal.ofReal h₀).toReal) ≤ _
-      rw [ENNReal.toReal_mul,hPV,ENNReal.toReal_ofReal hHb.1,mul_left_comm Bp,←mul_assoc]
-      exact hVs
-    · change Bp*((N:ℝ)^3*(PH*ENNReal.ofReal j).toReal) ≤ _
-      rw [ENNReal.toReal_mul,hPH,ENNReal.toReal_ofReal hJb.1,mul_left_comm Bp,←mul_assoc]
-      exact hHj
-    · change Bp*((N:ℝ)^3*(PV*ENNReal.ofReal h₀).toReal) ≤ _
-      rw [ENNReal.toReal_mul,hPV,ENNReal.toReal_ofReal hHb.1,mul_left_comm Bp,←mul_assoc]
-      exact hVs
-    · change Bp*((N:ℝ)^3*(ENNReal.ofReal j*PH).toReal) ≤ _
-      rw [ENNReal.toReal_mul,hPH,ENNReal.toReal_ofReal hJb.1,mul_comm j H,mul_left_comm Bp,←mul_assoc]
-      exact hHj
-  have htest (i : Fin 4) : Bp*(∑ t∈I, w t*min p ‖X (Z (t (r i))) (Z (t (s i)))‖)  ≤ 
-      (2*Real.exp 1*U^2+18)*ℓ^6*W₀*L.sq := by
-    have hraw := hRep Z hZG S hS (fun _ => 1) (fun _ => ⟨zero_le_one,le_rfl⟩) i
-    have ht : (∑ t∈I, w t*min p ‖X (Z (t (r i))) (Z (t (s i)))‖) ≤ 
-        2*Real.exp 1*((N:ℝ)^3*(Jm i).toReal)+2*(n:ℝ)*3*(3*Λ^2*p) := by
-      simpa only [I,Finset.sum_filter,one_mul,w,X,r,s,Jm,p,q,τ,C,M,R₀,PV,PH,j,h₀,Function.comp_apply] using hraw
+      _ ≤ (N:ℝ)*τ^2*(τ*L.sq) := mul_le_mul_of_nonneg_left hqL (by positivity)
+      _ = _ := by unfold W τ; ring
+  have hTail : (n:ℝ)*Λ^2*Bp*T0 L ≤ W*L.sq := by
     calc
-      _  ≤  Bp*(2*Real.exp 1*((N:ℝ)^3*(Jm i).toReal)+2*(n:ℝ)*3*(3*Λ^2*p)) :=
-        mul_le_mul_of_nonneg_left ht hBp.le
-      _ = (2*Real.exp 1)*(Bp*((N:ℝ)^3*(Jm i).toReal))+18*((n:ℝ)*Λ^2*Bp*p) := by ring
-      _  ≤  (2*Real.exp 1)*((U*ℓ^3)^2*W₀*L.sq)+18*(W₀*L.sq) :=
-        add_le_add (mul_le_mul_of_nonneg_left (hprice i) (by positivity))
-          (mul_le_mul_of_nonneg_left hTail' (by norm_num))
-      _  ≤  _ := by
-        have hs : 18*(W₀*L.sq) ≤ 18*(ℓ^6*(W₀*L.sq)) :=
-          mul_le_mul_of_nonneg_left
-            (le_mul_of_one_le_left (mul_nonneg hW₀ hA₁) hℓ₆) (by norm_num)
-        refine (add_le_add le_rfl hs).trans_eq ?_
-        ring
-  have hall := signed_first_repeat_combined (fun i j => X (Z i) (Z j)) p (fun t => Bp*w t)
-    (fun _ => (2*Real.exp 1*U^2+18)*ℓ^6*W₀*L.sq)
-  dsimp only at hall
-  refine (show Bp*(∑ t∈I, w t*((∑ j∈(Finset.univ.image t).erase (t 0), min p ‖X (Z (t 0)) (Z j)‖)+
-      ∑ j∈(Finset.univ.image t).erase (t 2), min p ‖X (Z (t 2)) (Z j)‖)) ≤ _ from ?_)
-  simp only [Finset.mul_sum,mul_assoc] at hall ⊢
-  have hsum := hall (fun i => by simpa only [Finset.mul_sum,mul_assoc,I,r,s] using htest i)
-  refine hsum.trans_eq ?_
-  rw [Fin.sum_univ_four]
-  ring
+      _ = ((n:ℝ)*Λ^2*γ*Bp)*L.sq := by unfold T0 γ; ring
+      _ ≤ ((n:ℝ)*Λ^2*γ^2*Bp)*L.sq := by gcongr
+      _ ≤ _ := mul_le_mul_of_nonneg_right hBudget hLs.le
+  have hRes := hCost Z hZ S hS
+  refine hRes.trans ?_
+  change C*ℓ^6*((N:ℝ)*τ^2*q)+72*((n:ℝ)*Λ^2*Bp*T0 L) ≤ (C+72)*ℓ^6*W*L.sq
+  have hL6 : 1 ≤ ℓ^6 := one_le_pow₀ hℓ
+  have hs := le_mul_of_one_le_left (mul_nonneg hW₀ hLs.le) hL6
+  exact (add_le_add (mul_le_mul_of_nonneg_left hRawScale (by positivity))
+    (mul_le_mul_of_nonneg_left (hTail.trans hs) (by norm_num : (0:ℝ)≤72))).trans_eq (by ring)
 
 end ChaosF.S7
