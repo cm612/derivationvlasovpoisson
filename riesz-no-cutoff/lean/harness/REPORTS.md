@@ -1199,3 +1199,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredGap
 
 `infoGram_centered_gap` absorbs the propagator remainder by increasing the mesh threshold at fixed frequency, preserving a frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: GridSpectral
+
+`infoGram_grid_spectral` proves common quantitative initial and evolved spectral bounds on the exact score frame under uniform density and propagator closeness. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
