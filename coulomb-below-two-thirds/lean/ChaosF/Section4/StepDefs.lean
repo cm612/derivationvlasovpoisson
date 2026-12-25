@@ -105,7 +105,7 @@ noncomputable def fdiff (K : Pos → Pos) (back : Bool) (i j : Fin N) : ℝ :=
 
 /-- `∑_{i ∈ S'} ∫ A(\bar Z_i)·q ∑_{j ∈ S'} (K(X_i-X_j) - K(\bar X_i - \bar X_j))`: the work of the change of the force against the scores at the reference marks. -/
 noncomputable def signedWork (K : Pos → Pos) (back : Bool) (S : Finset (Fin N)) : ℝ :=
-  ∫ u in I.a..I.b, ∑ i ∈ S, ∑ j ∈ S.erase i, inner ℝ (score E.f u (I.ref E Z back u i))
+  ∫ u in I.a..I.b, ∑ i ∈ S, ∑ j ∈ S.erase i, inner ℝ (E.s u (I.ref E Z back u i))
     (charge N • (K ((Z u i).1 - (Z u j).1) - K ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)))
 
 end Path
@@ -113,7 +113,7 @@ end Path
 /-- `H_{ij}(t) = q D^♯K(\bar x_{ij})^T (A_i - A_j)`, with the derivative of `K` cut to zero below `r`: here `θ` is the radial cutoff (`0` on `|x| ≤ r`, `1` for `|x| ≥ 2 r`).
 As a linear form: `w ↦ q θ ⟨A_i - A_j, DK(\bar x_{ij}) w⟩`. -/
 noncomputable def Hform (N : ℕ) (E : Env) (χ : ℝ → ℝ) (K : Pos → Pos) (r : ℝ) (t : ℝ) (z z' : Phase) (w : Pos) : ℝ :=
-  charge N * ((1 - χ (‖z.1 - z'.1‖ / r)) * inner ℝ (score E.f t z - score E.f t z') (fderiv ℝ K (z.1 - z'.1) w))
+  charge N * ((1 - χ (‖z.1 - z'.1‖ / r)) * inner ℝ (E.s t z - E.s t z') (fderiv ℝ K (z.1 - z'.1) w))
 
 /-- The triple sum `signed:main` over a list `S`, with a symmetric factor `g`, `|g| ≤ 1`, evaluated at the marks `Z` at the start of the step. -/
 noncomputable def tripleSum (χ : ℝ → ℝ) (K : Pos → Pos) (r d' : ℝ) (back : Bool) (g : Phase → Phase → ℝ) (Z : Config N) (S : Finset (Fin N)) : ℝ :=

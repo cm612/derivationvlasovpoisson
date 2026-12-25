@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.CrwDefs
+public import ChaosF.Gen.EnvGood
 public import ChaosF.Final.Proofs.TrjTransfer
 public import ChaosF.Section4.Proofs.FrameNearInputs
 public import ChaosF.Final.Proofs.CrwTests
@@ -84,8 +85,9 @@ theorem crw_main (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRang
         (productLaw f 0 N) {Z₀ : Config N | ¬ CrwGood ζ β T C Z₀} ≤
           ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
   obtain ⟨Cb, -, hCb⟩ := Cutoff.exists_bound hζ
-  obtain ⟨Cf, hCf0, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ CutoffBound Cf ζ :=
-    ⟨max C₀ Cb, le_max_left _ _, fun j hj r hr => (hCb j hj r hr).trans (le_max_right _ _)⟩
+  obtain ⟨Cf, hCf0, hpotC, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ envPotC C₀ ≤ Cf ∧ CutoffBound Cf ζ :=
+    ⟨max (envPotC C₀) Cb, (le_envPotC _).trans (le_max_left _ _), le_max_left _ _,
+      fun j hj r hr => (hCb j hj r hr).trans (le_max_right _ _)⟩
   obtain ⟨A, Ct, ct, hA, hCt, hct, htr⟩ := trt_transfer hstop ζ hζ β hβ T pad Cf c₀ hT hpad hCfb
   obtain ⟨C6, hC6, mt, N₀, hK6⟩ := crw_tested ζ hζ β hβ T pad Cf c₀ A hA hT hpad hRun hOmi (fun a' ha' => hSmall Cf c₀ a' ha')
   obtain ⟨N₁, hN₁⟩ := htr mt
@@ -108,7 +110,7 @@ theorem crw_main (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRang
     have hN1 : N₁ ≤ N := hM1.trans (not_lt.1 hNM)
     obtain ⟨φ, hφ, -⟩ := RepulsiveChaos.referenceFlow_exists hfCf.toRepulsive
     let E : Env := { f := f, φ := φ, ζ := ζ, β := β, T := T }
-    have hE : E.Good pad Cf c₀ := ⟨hfCf, hφ, hζ, hβ, hCfb⟩
+    have hE : E.Good pad Cf c₀ := env_good_of_chaos hf hpotC hφ hζ hβ hCfb
     have hQ := hN₁ f φ hfCf hφ N hN1 hN2 (crwQ (N := N) ζ β C6) (hK6 E hE rfl rfl rfl N hN0 hN2)
     have hsub : {Z₀ : Config N | ¬ CrwGood ζ β T Cfin Z₀} ⊆
         {Z : Config N | ¬ crwQ (N := N) ζ β C6 (fun t => particleFlow ζ β t Z) T} := by

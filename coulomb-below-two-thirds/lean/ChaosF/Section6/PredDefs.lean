@@ -110,7 +110,7 @@ noncomputable def pred (i j : Fin N) (t : ℝ) : Phase := F.path s Z i t + (F.de
 noncomputable def dz (i j : Fin N) (t : ℝ) : Phase := F.pred s Z i j t - F.pred s Z j i t
 /-- `ω(|v_{ij}^s(α)|/b) (A_i^s(t) - A_j^s(t))`. -/
 noncomputable def coef (i j : Fin N) (t : ℝ) : Pos :=
-  F.P.ω (‖(F.rel s Z i j F.α).2‖ / scBf N) • (score F.E.f t (F.path s Z i t) - score F.E.f t (F.path s Z j t))
+  F.P.ω (‖(F.rel s Z i j F.α).2‖ / scBf N) • (F.E.s t (F.path s Z i t) - F.E.s t (F.path s Z j t))
 /-- The integral over `J` of the pair `ij`, for a relative position `x(t)`. -/
 noncomputable def workAt (x : ℝ → Pos) (J : Set ℝ) (i j : Fin N) : ℝ := charge N * ∫ t in J, inner ℝ (fineK F.E F.Kt N (x t)) (F.coef s Z i j t)
 noncomputable def work (J : Set ℝ) (i j : Fin N) : ℝ := F.workAt s Z (fun t => (F.dz s Z i j t).1) J i j

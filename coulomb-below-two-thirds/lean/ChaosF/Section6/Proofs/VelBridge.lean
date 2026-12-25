@@ -14,9 +14,6 @@ namespace ChaosF
 
 open RepulsiveChaos
 
-/-- Bridge for unswept callers, which state the score of `E.f`: `E.s` is `score E.f` (repairs only, not a proof principle). -/
-theorem Env.s_eq_score (E : Env) : E.s = score E.f := rfl
-
 namespace S6
 
 open MeasureTheory Set Classical

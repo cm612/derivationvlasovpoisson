@@ -18,12 +18,9 @@ namespace ChaosF
 
 open MeasureTheory Set RepulsiveChaos
 
-/-- The velocity field of the environment. -/
-noncomputable abbrev Env.s (E : Env) : ℝ → Phase → Pos := score E.f
-
 /-- The bounds of the velocity field. -/
 theorem Env.Good.vel {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : VelData E.T pad Cf E.s :=
-  VelData.of_chaos hE.data
+  hE.pot.toVelData
 
 /-! ## Bridges: the definitions of `FrameDefs`, written with `E.s` -/
 

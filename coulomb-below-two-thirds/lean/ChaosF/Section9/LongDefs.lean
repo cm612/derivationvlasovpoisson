@@ -382,7 +382,7 @@ structure FinalList (P : Pm) {N : ℕ} (D : Block N) (D' x : ℝ) (Lst : Finset 
   mass : ∑ τ ∈ Lst, τ.len * τ.U ≤ P.Lv N * (D.k * (sc xD N / D') * (sc xT N * (charge N / D.ε) / sc xD N))
 
 /-- The score work inside a fixed set on the long interval. -/
-noncomputable def setWork {N : ℕ} (E : Env) (D : Block N) (S : Finset (Fin N)) : ℝ := ∫ u in (0 : ℝ)..D.tf, charge N * pairSum S (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u)
+noncomputable def setWork {N : ℕ} (E : Env) (D : Block N) (S : Finset (Fin N)) : ℝ := ∫ u in (0 : ℝ)..D.tf, charge N * pairSum S (pairS E.s (E.K N) (D.t₀ + u)) (D.γ u)
 
 /-- `d_- = min(d, b)`. -/
 noncomputable def dm (N : ℕ) : ℝ := min (scd N) (S3.sc S3.eb N)

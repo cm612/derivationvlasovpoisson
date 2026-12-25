@@ -26,7 +26,7 @@ noncomputable def trpM {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (K : 
   let x := I.path E back τ z
   let y := I.path E back τ z'
   (g z z' * (charge N * (1 - χ (‖x.1 - y.1‖ / trpRs E N)))) •
-    (innerSL ℝ (score E.f τ x - score E.f τ y)).comp (fderiv ℝ K (x.1 - y.1))
+    (innerSL ℝ (E.s τ x - E.s τ y)).comp (fderiv ℝ K (x.1 - y.1))
 
 /-- `trpM` with `E.s` (bridge for the general velocity field). -/
 theorem trpM_eq_vel {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (K : Pos → Pos) (back : Bool) (g : Phase → Phase → ℝ)
