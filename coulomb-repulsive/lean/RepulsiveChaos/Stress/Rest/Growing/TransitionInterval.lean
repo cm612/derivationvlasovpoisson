@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Rest.Shallow
 public import RepulsiveChaos.Stress.Rest.Growing.TransitionSuffix
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal

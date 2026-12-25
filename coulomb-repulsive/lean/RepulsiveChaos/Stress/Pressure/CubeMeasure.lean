@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Pressure.Meas
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Metric
 open scoped ENNReal Classical
@@ -61,9 +64,11 @@ theorem pressure_cubeMatrix_PSD {n d : ℕ} (p : StressParams) (a : StressPaths 
 noncomputable def pressureBallMass (d : ℕ) : ℝ :=
     (volume (ball (0 : Space d) 1)).toReal
 
+omit [RepulsiveChaos.ProfileFamily] in
 theorem pressureBallMass_pos (d : ℕ) : 0 < pressureBallMass d :=
     ENNReal.toReal_pos (ne_of_gt (measure_ball_pos volume _ zero_lt_one)) measure_ball_lt_top.ne
 
+omit [RepulsiveChaos.ProfileFamily] in
 theorem pressure_volume_ball {d : ℕ} (hd : 1 ≤ d) (x : Space d) {R : ℝ} (hR : 0 ≤ R) :
     volume (ball x R) = ENNReal.ofReal (R^d * pressureBallMass d) := by
   haveI : Nonempty (Fin d) := Fin.pos_iff_nonempty.mp (by omega)

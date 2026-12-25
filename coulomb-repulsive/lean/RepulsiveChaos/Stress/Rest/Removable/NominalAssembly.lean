@@ -12,6 +12,9 @@ The only hypothesis is `hJ : JumpTransition sigma B`; `nominal_removable_bound` 
 `removable_work_bound` (Stress/Work) are to be closed by `jump_transition` from dot W1 (not written here). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open StressChord

@@ -8,6 +8,9 @@ public import RepulsiveChaos.Stress.Chord.Budget
 /-! # Part F-IV. Assembly of the family bound (F20) and the pair correction bound (F21). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set Filter Topology

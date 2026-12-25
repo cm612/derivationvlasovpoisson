@@ -4,6 +4,9 @@ public import RepulsiveChaos.Stress.Chord.CorrectionLocal
 public import RepulsiveChaos.Stress.Chord.Defs
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical

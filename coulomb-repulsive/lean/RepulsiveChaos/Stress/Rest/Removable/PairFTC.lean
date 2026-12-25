@@ -12,6 +12,9 @@ For a label `i` with trajectory `(x, v)` of `StressData` and a bump centred at `
 velocity-direction derivative in the direction `dimAccel`. Hence on `[c, r] ⊆ [0, T]` the increment is an integral. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open RepulsiveChaos.StressChord

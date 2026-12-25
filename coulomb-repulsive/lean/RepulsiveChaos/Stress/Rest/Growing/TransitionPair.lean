@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.MemberSplit
 public import RepulsiveChaos.Stress.Rest.TransitionAssembly
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal

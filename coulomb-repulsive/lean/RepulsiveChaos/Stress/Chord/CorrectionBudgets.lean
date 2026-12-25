@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Budgets
 public import RepulsiveChaos.Stress.Rest.CorrectionBound
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 open MeasureTheory Set Filter Topology
 open Classical
@@ -483,34 +486,49 @@ theorem remCD_budget :
       · exact hI.1.mono_set (Icc_subset_Icc_right hs.2)
     _ ≤ _ := mul_le_mul_of_nonneg_right (div_le_self (by positivity) (by nlinarith)) hnn
 
+theorem corrG_le_Cg {p : StressParams} (hs0 : 0 < p.sigma) (hs1 : p.sigma < 1) {r : ℝ}
+    (hr : 0 ≤ r) (h : r ≤ 1) : corrG p r ≤ ProfileFamily.Cg := by
+  have hspec := ProfileFamily.spec p.N p.sigma hs0 hs1
+  have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hCg0 : 0 < ProfileFamily.Cg := by linarith
+  have h1 : corrG p r ≤ corrG p 1 := hspec.prim_mono hCg0.le hs1 hr h
+  have h2 : corrG p 1 ≤ ProfileFamily.Cg * (((1:ℝ)) ^ (2 - p.sigma) / (2 - p.sigma)) :=
+    hspec.prim_le hCg0.le hs1 (zero_le_one : (0:ℝ) ≤ 1)
+  rw [Real.one_rpow] at h2
+  have h3 : 1 / (2 - p.sigma) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+  nlinarith [mul_le_mul_of_nonneg_left h3 hCg0.le]
+
 theorem correctionC_uniform {p : StressParams} {H r : ℝ} (hp : p.Valid) (hH : 1 ≤ H) (hr : 0 ≤ r) :
-    |correctionC p H r| ≤ 3*p.lam := by
+    |correctionC p H r| ≤ 3*ProfileFamily.Cg*p.lam := by
   obtain ⟨_,_,_,_,_,hs0,hs1,hl,_⟩ := hp
+  have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hspec := ProfileFamily.spec p.N p.sigma hs0 hs1
   have he0 : 0 ≤ ell p H := by unfold ell; positivity
   have he : ell p H ≤ p.lam := by unfold ell; exact div_le_self hl.le (by nlinarith)
-  have hd : 0 < 2-p.sigma := by linarith
-  have hi0 : 0 ≤ 1/(2-p.sigma) := by positivity
-  have hi1 : 1/(2-p.sigma) ≤ 1 := div_le_one_of_le₀ (by linarith) hd.le
   have hθ := smoothSwitch_mem_Icc (2*r-1)
   change 0 ≤ stressTheta r ∧ stressTheta r ≤ 1 at hθ
+  have hK : 0 ≤ 3 * ProfileFamily.Cg := by linarith
   unfold correctionC
   rw [abs_mul,abs_of_nonneg he0]
   split_ifs with h
-  · have hpow0 := Real.rpow_nonneg hr (2-p.sigma)
-    have hpow1 : r^(2-p.sigma) ≤ 1 := Real.rpow_le_one hr h hd.le
-    have ha : 0 ≤ (1+1/(2-p.sigma))*stressTheta r := mul_nonneg (by positivity) hθ.1
-    have hb : 0 ≤ r^(2-p.sigma)/(2-p.sigma) := by positivity
-    have hab : (1+1/(2-p.sigma))*stressTheta r ≤ 2 :=
-      (mul_le_of_le_one_right (by positivity) hθ.2).trans (by linarith)
-    have hbb : r^(2-p.sigma)/(2-p.sigma) ≤ 1 :=
-      (div_le_div_of_nonneg_right hpow1 hd.le).trans hi1
-    have hmain : |(1+1/(2-p.sigma))*stressTheta r-r^(2-p.sigma)/(2-p.sigma)| ≤ 3 := by
+  · have hG1 : corrG p 1 ≤ ProfileFamily.Cg := corrG_le_Cg hs0 hs1 zero_le_one le_rfl
+    have hG0 : 0 ≤ corrG p r := hspec.prim_nonneg hr
+    have hGr : corrG p r ≤ ProfileFamily.Cg := corrG_le_Cg hs0 hs1 hr h
+    have hc0 : corrC0 p = 1 + corrG p 1 := rfl
+    have hG10 : 0 ≤ corrG p 1 := hspec.prim_nonneg zero_le_one
+    have ha : 0 ≤ (corrC0 p)*stressTheta r := mul_nonneg (by linarith) hθ.1
+    have hab : (corrC0 p)*stressTheta r ≤ 2 * ProfileFamily.Cg :=
+      (mul_le_of_le_one_right (by linarith) hθ.2).trans (by linarith)
+    have hmain : |(corrC0 p)*stressTheta r-corrG p r| ≤ 3 * ProfileFamily.Cg := by
       rw [abs_le]; constructor <;> linarith
-    exact (mul_le_mul_of_nonneg_left hmain he0).trans (by linarith)
+    calc ell p H * |(corrC0 p)*stressTheta r-corrG p r| ≤ p.lam * (3 * ProfileFamily.Cg) :=
+          mul_le_mul he hmain (abs_nonneg _) hl.le
+      _ = _ := by ring
   · have hr1 : 1 < r := lt_of_not_ge h
     have hi : r⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hr1.le
     rw [abs_of_nonneg (inv_nonneg.mpr hr)]
-    exact (mul_le_of_le_one_right he0 hi).trans (by linarith)
+    have := mul_le_of_le_one_right he0 hi
+    nlinarith [mul_le_mul_of_nonneg_right (by linarith : (1:ℝ) ≤ 3 * ProfileFamily.Cg) hl.le]
 
 /-- F14: frame-summed endpoint values (uniform in the number of frames). -/
 theorem phi_boundary :
@@ -521,7 +539,8 @@ theorem phi_boundary :
   obtain ⟨C,hC,hframe⟩ := theta_frame_sum
   obtain ⟨CI,hCI,hbound⟩ := StressRest.correctionIntegrand_sum_le
   obtain ⟨_,_,_,D,hD,hLoc⟩ := locA_facts
-  refine ⟨C+3*CI,by positivity,?_⟩
+  have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
+  refine ⟨C+3*ProfileFamily.Cg*CI,by positivity,?_⟩
   intro n d p a ha P H s hH hs c hc τ hτ
   have hH1 : 1 ≤ H := by obtain ⟨_,_,hh,_⟩ := hH; exact hh
   have hlam : 0 ≤ p.lam := by obtain ⟨_,_,_,_,_,_,_,hl,_⟩ := ha.valid; exact hl.le
@@ -536,7 +555,7 @@ theorem phi_boundary :
     have hn := (hLoc P b (scaledV a H τ i) (0:Pos) 0 0).1
     exact (abs_real_inner_le_norm _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) hgrad).trans hn)
   have h₂ (b : Frame) : |corrPhi2 p a P H τ c b| ≤
-      ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*|correctionIntegrand a P H τ c b i j| := by
+      ∑ i, ∑ j ∈ Finset.Ioi i, 3*ProfileFamily.Cg*p.lam*|correctionIntegrand a P H τ c b i j| := by
     unfold corrPhi2
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun i _ => ?_))
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun j _ => ?_))
@@ -548,30 +567,30 @@ theorem phi_boundary :
       _ = ∑ i, ∑ b ∈ c.frames, wtI a H b i τ := Finset.sum_comm
       _ ≤ ∑ _i : Fin n, C := Finset.sum_le_sum (fun i _ => (hframe a H c.frames i i τ).2)
       _ ≤ _ := by simp; nlinarith
-  have hsum2 : ∑ b ∈ c.frames, |corrPhi2 p a P H τ c b| ≤ 3*CI*p.lam*(p.k:ℝ)^2 := by
+  have hsum2 : ∑ b ∈ c.frames, |corrPhi2 p a P H τ c b| ≤ 3*ProfileFamily.Cg*CI*p.lam*(p.k:ℝ)^2 := by
     calc
-      _ ≤ ∑ b ∈ c.frames, ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*|correctionIntegrand a P H τ c b i j| :=
+      _ ≤ ∑ b ∈ c.frames, ∑ i, ∑ j ∈ Finset.Ioi i, 3*ProfileFamily.Cg*p.lam*|correctionIntegrand a P H τ c b i j| :=
         Finset.sum_le_sum (fun b _ => h₂ b)
-      _ = ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*∑ b ∈ c.frames, |correctionIntegrand a P H τ c b i j| := by
+      _ = ∑ i, ∑ j ∈ Finset.Ioi i, 3*ProfileFamily.Cg*p.lam*∑ b ∈ c.frames, |correctionIntegrand a P H τ c b i j| := by
         rw [sum_frame_pair_swap]
         simp_rw [Finset.mul_sum]
-      _ ≤ ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 3*p.lam*CI := by
+      _ ≤ ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 3*ProfileFamily.Cg*p.lam*CI := by
         apply Finset.sum_le_sum
         intro i hi
         exact Finset.sum_le_sum (fun j hj => mul_le_mul_of_nonneg_left
           (hbound a P H τ c hc i j (hDir i j (ne_of_lt (Finset.mem_Ioi.mp hj)))) (by positivity))
-      _ ≤ ∑ i : Fin n, ∑ j : Fin n, 3*p.lam*CI := by
+      _ ≤ ∑ i : Fin n, ∑ j : Fin n, 3*ProfileFamily.Cg*p.lam*CI := by
         apply Finset.sum_le_sum
         intro i hi
         exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => by positivity)
       _ ≤ _ := by
         simp
         have hh : (n:ℝ)^2 ≤ (p.k:ℝ)^2 := by nlinarith
-        nlinarith [mul_le_mul_of_nonneg_left hh (show 0 ≤ 3*CI*p.lam by positivity)]
+        nlinarith [mul_le_mul_of_nonneg_left hh (show 0 ≤ 3*ProfileFamily.Cg*CI*p.lam by positivity)]
   calc
     _ ≤ ∑ b ∈ c.frames, (|corrPhi1 a P H τ b (c.test b)| + |corrPhi2 p a P H τ c b|) :=
       Finset.sum_le_sum (fun b _ => abs_add_le _ _)
-    _ ≤ C*p.k+3*CI*p.lam*(p.k:ℝ)^2 := by rw [Finset.sum_add_distrib]; exact add_le_add hsum1 hsum2
-    _ ≤ _ := by nlinarith [mul_nonneg hC (mul_nonneg hlam (sq_nonneg (p.k:ℝ))),mul_nonneg hCI.le hk]
+    _ ≤ C*p.k+3*ProfileFamily.Cg*CI*p.lam*(p.k:ℝ)^2 := by rw [Finset.sum_add_distrib]; exact add_le_add hsum1 hsum2
+    _ ≤ _ := by nlinarith [mul_nonneg hC (mul_nonneg hlam (sq_nonneg (p.k:ℝ))),mul_nonneg hCI.le hk, mul_nonneg (mul_nonneg hCg0.le hCI.le) (mul_nonneg hlam (sq_nonneg (p.k:ℝ))), mul_nonneg (mul_nonneg hCg0.le hCI.le) hk]
 
 end RepulsiveChaos.StressChord

@@ -3,6 +3,9 @@ public import RepulsiveChaos.Long.Affine.Integrable
 public import RepulsiveChaos.Long.Affine.Overlap
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
@@ -64,9 +67,8 @@ theorem markedWeight_nonneg_on {n : ℕ} {p : StressParams} {a : StressPaths n} 
     split_ifs
     · have hR : 0 ≤ scaledR a H t i l := by unfold scaledR relR; exact norm_nonneg _
       have hF : 0 ≤ scaledForce p a H t i l := by
-        unfold scaledForce dimForce
-        exact div_nonneg (mul_nonneg hlam (le_min (Real.rpow_nonneg hR _) (Real.rpow_nonneg hR _)))
-          (sq_nonneg _)
+        unfold scaledForce
+        exact div_nonneg (dimForce_nonneg hlam hR) (sq_nonneg _)
       exact div_nonneg hF hR
     · exact le_refl 0
 

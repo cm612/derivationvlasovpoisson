@@ -8,6 +8,9 @@ Sums over the present set `m t` are written as sums over all labels with indicat
 is a finite sum of indicators of `Iio (removal α)` times continuous functions. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

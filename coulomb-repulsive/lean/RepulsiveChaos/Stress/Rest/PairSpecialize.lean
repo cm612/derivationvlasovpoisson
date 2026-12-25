@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Rest.PairLevel
 public import RepulsiveChaos.Stress.Chord.Gap
 public import RepulsiveChaos.Stress.Rest.Enumeration
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical

@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Monoid
 public import RepulsiveChaos.Long.TentBounds
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -125,98 +128,37 @@ theorem strong_mono (s M : ℝ) (hs0 : 0 < s) (hs1 : s < 1) (hM : 0 < M) (a b : 
 
 /-! force representation -/
 
-noncomputable def radHh (s r : ℝ) : ℝ := min (r ^ (-s)) (r ^ (-3:ℝ))
+/-- The dimensionless radial coefficient `g(r)/r` of the profile family. -/
+noncomputable def radHh (ν : ℕ) (s r : ℝ) : ℝ := ProfileFamily.g ν s r / r
 
-noncomputable def radF (s : ℝ) (z : E) : E := radHh s ‖z‖ • z
+noncomputable def radF (ν : ℕ) (s : ℝ) (z : E) : E := radHh ν s ‖z‖ • z
 
-theorem radHh_of_le_one (s r : ℝ) (hs : 0 < s) (hs1 : s < 1) (hr0 : 0 < r) (hr1 : r ≤ 1) :
-    radHh s r = r ^ (-s) := by
+theorem radHh_of_le (ν : ℕ) (s r : ℝ) (hs : 0 < s) (hs1 : s < 1) (hr0 : 0 < r) (hr1 : r ≤ 3/4) :
+    radHh ν s r = r ^ (-s) := by
   unfold radHh
-  apply min_eq_left
-  exact Real.rpow_le_rpow_of_exponent_ge hr0 hr1 (by linarith)
+  rw [(ProfileFamily.spec ν s hs hs1).inner r hr0 hr1, rpow_one_sub_div s r hr0]
 
-theorem radHh_of_one_le (s r : ℝ) (hs : 0 < s) (hs1 : s < 1) (hr1 : 1 ≤ r) :
-    radHh s r = r ^ (-3:ℝ) := by
+theorem radHh_of_one_le (ν : ℕ) (s r : ℝ) (hs : 0 < s) (hs1 : s < 1) (hr1 : 1 ≤ r) :
+    radHh ν s r = r ^ (-3:ℝ) := by
   unfold radHh
-  apply min_eq_right
-  exact Real.rpow_le_rpow_of_exponent_le hr1 (by linarith)
+  rw [(ProfileFamily.spec ν s hs hs1).outer r hr1, rpow_neg_two_div r (by linarith)]
 
-/-- `(lam * min (r^(1-s)) (r^(-2))) • (r⁻¹ • z) = lam • radF s z` with `r = ‖z‖`. -/
-theorem force_identity (s lam : ℝ) (hs : 0 < s) (z : E) :
-    (lam * min (‖z‖ ^ (1 - s)) (‖z‖ ^ (-2:ℝ))) • (‖z‖⁻¹ • z) = lam • radF s z := by
-  rcases eq_or_lt_of_le (norm_nonneg z) with h0 | hpos
-  · have : z = 0 := norm_eq_zero.1 h0.symm
-    subst this
-    simp [radF]
-  · have hr := hpos
-    have e1 : ‖z‖ ^ (1 - s) = ‖z‖ * ‖z‖ ^ (-s) := rpow_one_sub s _ hr
-    have e2 : ‖z‖ ^ (-2:ℝ) = ‖z‖ * ‖z‖ ^ (-3:ℝ) := by
-      rw [show (-2:ℝ) = 1 + -3 by norm_num, Real.rpow_add hr, Real.rpow_one]
-    rw [e1, e2, ← mul_min_of_nonneg _ _ hr.le]
-    unfold radF radHh
-    rw [smul_smul]
-    have hz : lam * (‖z‖ * min (‖z‖ ^ (-s)) (‖z‖ ^ (-3:ℝ))) * ‖z‖⁻¹ = lam * min (‖z‖ ^ (-s)) (‖z‖ ^ (-3:ℝ)) := by
-      field_simp
-    rw [hz, smul_smul]
+/-- `(lam * g r) • (r⁻¹ • z) = lam • radF ν s z` with `r = ‖z‖`. -/
+theorem force_identity (ν : ℕ) (s lam : ℝ) (z : E) :
+    (lam * ProfileFamily.g ν s ‖z‖) • (‖z‖⁻¹ • z) = lam • radF ν s z := by
+  unfold radF radHh
+  rw [smul_smul, smul_smul]
+  congr 1
+  rw [div_eq_mul_inv]
+  ring
 
-/-- Lipschitz bound for `rpow` on `[m, ∞)`. -/
-theorem rpow_diff_le (α m p q : ℝ) (hα : α ≤ 0) (hm : 0 < m) (hmp : m ≤ p) (hpq : p ≤ q) :
-    |p ^ α - q ^ α| ≤ -α * m ^ (α - 1) * (q - p) := by
-  rcases eq_or_lt_of_le hpq with h | h
-  · subst h; simp
-  have hp0 : 0 < p := lt_of_lt_of_le hm hmp
-  have hcont : ContinuousOn (fun x : ℝ => x ^ α) (Set.Icc p q) := by
-    intro x hx
-    exact (Real.continuousAt_rpow_const x α (Or.inl (by linarith [hx.1]))).continuousWithinAt
-  have hderiv : ∀ x ∈ Set.Ioo p q, HasDerivAt (fun x : ℝ => x ^ α) (α * x ^ (α - 1)) x := by
-    intro x hx
-    exact Real.hasDerivAt_rpow_const (Or.inl (by linarith [hx.1]))
-  obtain ⟨ξ, hξ, hξeq⟩ := exists_hasDerivAt_eq_slope (fun x : ℝ => x ^ α)
-    (fun x : ℝ => α * x ^ (α - 1)) h hcont hderiv
-  have hξpos : 0 < ξ := by linarith [hξ.1]
-  have hmξ : m ^ (α - 1) ≥ ξ ^ (α - 1) :=
-    Real.rpow_le_rpow_of_nonpos hm (by linarith [hξ.1, hmp]) (by linarith)
-  have hsl : q ^ α - p ^ α = α * ξ ^ (α - 1) * (q - p) := by
-    have hne : q - p ≠ 0 := by linarith
-    field_simp at hξeq
-    linarith [hξeq]
-  have hA : 0 ≤ -α := by linarith
-  have hB : 0 ≤ ξ ^ (α - 1) := Real.rpow_nonneg hξpos.le _
-  have hqp : 0 ≤ q - p := by linarith
-  have habs : |α * ξ ^ (α - 1) * (q - p)| = -α * ξ ^ (α - 1) * (q - p) := by
-    rw [abs_of_nonpos]
-    · ring
-    · exact mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith) hB) hqp
-  rw [abs_sub_comm, hsl, habs]
-  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hmξ hA) hqp
+theorem radHh_nonneg (ν : ℕ) (s r : ℝ) (hr : 0 ≤ r) : 0 ≤ radHh ν s r :=
+  div_nonneg (ProfileFamily.nonneg ν s r hr) hr
 
-
-theorem radHh_nonneg (s r : ℝ) (hr : 0 ≤ r) : 0 ≤ radHh s r :=
-  le_min (Real.rpow_nonneg hr _) (Real.rpow_nonneg hr _)
-
-theorem radHh_lip (s m p q : ℝ) (hs : 0 < s) (hs1 : s < 1) (hm : 0 < m) (hmp : m ≤ p)
-    (hpq : p ≤ q) :
-    |radHh s p - radHh s q| ≤ (s * m ^ (-s - 1) + 3 * m ^ (-4:ℝ)) * (q - p) := by
-  have h1 := rpow_diff_le (-s) m p q (by linarith) hm hmp hpq
-  have h2 := rpow_diff_le (-3) m p q (by norm_num) hm hmp hpq
-  rw [neg_neg] at h1
-  have e : -(-3:ℝ) * m ^ ((-3:ℝ) - 1) = 3 * m ^ (-4:ℝ) := by norm_num
-  rw [e] at h2
-  have hq : 0 ≤ q - p := by linarith
-  have hB0 : 0 ≤ 3 * m ^ (-4:ℝ) := mul_nonneg (by norm_num) (Real.rpow_nonneg hm.le _)
-  have hA0 : 0 ≤ s * m ^ (-s - 1) := mul_nonneg hs.le (Real.rpow_nonneg hm.le _)
-  unfold radHh
-  calc |min (p ^ (-s)) (p ^ (-3:ℝ)) - min (q ^ (-s)) (q ^ (-3:ℝ))|
-      ≤ max |p ^ (-s) - q ^ (-s)| |p ^ (-3:ℝ) - q ^ (-3:ℝ)| := abs_min_sub_min_le_max _ _ _ _
-    _ ≤ (s * m ^ (-s - 1) + 3 * m ^ (-4:ℝ)) * (q - p) := by
-        apply max_le
-        · nlinarith [mul_nonneg hB0 hq, mul_nonneg hA0 hq]
-        · nlinarith [mul_nonneg hB0 hq, mul_nonneg hA0 hq]
-
-theorem radF_sub_norm (s : ℝ) (x y : E) :
-    ‖radF s x - radF s y‖ ≤ |radHh s ‖x‖| * ‖x - y‖ + |radHh s ‖x‖ - radHh s ‖y‖| * ‖y‖ := by
-  have e : radF s x - radF s y =
-      radHh s ‖x‖ • (x - y) + (radHh s ‖x‖ - radHh s ‖y‖) • y := by
+theorem radF_sub_norm (ν : ℕ) (s : ℝ) (x y : E) :
+    ‖radF ν s x - radF ν s y‖ ≤ |radHh ν s ‖x‖| * ‖x - y‖ + |radHh ν s ‖x‖ - radHh ν s ‖y‖| * ‖y‖ := by
+  have e : radF ν s x - radF ν s y =
+      radHh ν s ‖x‖ • (x - y) + (radHh ν s ‖x‖ - radHh ν s ‖y‖) • y := by
     unfold radF
     simp only [smul_sub, sub_smul]
     abel
@@ -224,18 +166,15 @@ theorem radF_sub_norm (s : ℝ) (x y : E) :
   refine (norm_add_le _ _).trans ?_
   rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
 
-theorem radF_eq_g (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (z : E) (hz : ‖z‖ ≤ 1) :
-    radF s z = ‖z‖ ^ (-s) • z := by
+theorem radF_eq_g (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (z : E) (hz : ‖z‖ ≤ 3/4) :
+    radF ν s z = ‖z‖ ^ (-s) • z := by
   rcases eq_or_lt_of_le (norm_nonneg z) with h0 | hpos
   · have : z = 0 := norm_eq_zero.1 h0.symm
     subst this
-    simp [radF]
+    simp [radF, radHh]
   · unfold radF
-    rw [radHh_of_le_one s ‖z‖ hs hs1 hpos hz]
+    rw [radHh_of_le ν s ‖z‖ hs hs1 hpos hz]
 
-
-theorem rpow_neg_natish (b : ℝ) (hb : 0 < b) (k : ℕ) : b ^ (-(k:ℝ)) = ((b ^ k))⁻¹ := by
-  rw [Real.rpow_neg hb.le, Real.rpow_natCast]
 
 theorem rpow_neg3_compare (u : ℝ) (hu : 1 ≤ u) :
     u ^ (-3:ℝ) ≤ 27 * (1 + 2 * u) ^ (-3:ℝ) := by
@@ -253,134 +192,28 @@ theorem rpow_neg3_five : (5:ℝ) ^ (-3:ℝ) = 1 / 125 := by
   rw [show (-3:ℝ) = -((3:ℕ):ℝ) by norm_num, rpow_neg_natish 5 (by norm_num)]
   norm_num
 
-theorem radHh_ann (s p : ℝ) (hs : 0 < s) (hs1 : s < 1) (hp1 : 1/4 ≤ p) :
-    radHh s p ≤ 4 := by
-  unfold radHh
-  refine (min_le_left _ _).trans ?_
-  have h1 : p ^ (-s) ≤ (1/4:ℝ) ^ (-s) :=
-    Real.rpow_le_rpow_of_nonpos (by norm_num) hp1 (by linarith)
-  have h2 : (1/4:ℝ) ^ (-s) ≤ (1/4:ℝ) ^ (-1:ℝ) :=
-    Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (by linarith)
-  have h3 : (1/4:ℝ) ^ (-1:ℝ) = 4 := by
-    rw [Real.rpow_neg_one]; norm_num
-  linarith
-
-theorem radHh_lip_ann (s p q : ℝ) (hs : 0 < s) (hs1 : s < 1) (hp : 1/4 ≤ p) (hq : 1/4 ≤ q)
-    (hpq : p ≤ q) : |radHh s p - radHh s q| ≤ 800 * (q - p) := by
-  have hm : (0:ℝ) < 1/4 := by norm_num
-  have hl := radHh_lip s (1/4) p q hs hs1 hm hp hpq
-  have e1 : (1/4:ℝ) ^ (-s - 1) ≤ 16 := by
-    have : (1/4:ℝ) ^ (-s - 1) ≤ (1/4:ℝ) ^ (-2:ℝ) :=
-      Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (by linarith)
-    have h16 : (1/4:ℝ) ^ (-2:ℝ) = 16 := by
-      rw [Real.rpow_neg (by norm_num)]; norm_num
-    linarith
-  have e2 : (1/4:ℝ) ^ (-4:ℝ) = 256 := by
-    rw [Real.rpow_neg (by norm_num)]; norm_num
-  have hpos : 0 ≤ (1/4:ℝ) ^ (-s - 1) := Real.rpow_nonneg (by norm_num) _
-  have hq' : 0 ≤ q - p := by linarith
-  have hcoef : s * (1/4:ℝ) ^ (-s - 1) + 3 * (1/4:ℝ) ^ (-4:ℝ) ≤ 800 := by
-    rw [e2]
-    nlinarith
-  calc |radHh s p - radHh s q| ≤ (s * (1/4:ℝ) ^ (-s - 1) + 3 * (1/4:ℝ) ^ (-4:ℝ)) * (q - p) := hl
-    _ ≤ 800 * (q - p) := mul_le_mul_of_nonneg_right hcoef hq'
-
-theorem radF_lip_ann (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (x y : E) (hx1 : 1/4 ≤ ‖x‖)
+theorem radF_lip_ann (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (x y : Pos) (hx1 : 1/4 ≤ ‖x‖)
     (hx2 : ‖x‖ ≤ 5) (hy1 : 1/4 ≤ ‖y‖) (hy2 : ‖y‖ ≤ 5) :
-    ‖radF s x - radF s y‖ ≤ 4100 * ‖x - y‖ := by
-  refine (radF_sub_norm s x y).trans ?_
-  have hA : |radHh s ‖x‖| ≤ 4 := by
-    rw [abs_of_nonneg (radHh_nonneg s _ (norm_nonneg x))]
-    exact radHh_ann s _ hs hs1 hx1
-  have hB : |radHh s ‖x‖ - radHh s ‖y‖| ≤ 800 * ‖x - y‖ := by
-    rcases le_total ‖x‖ ‖y‖ with h | h
-    · have := radHh_lip_ann s ‖x‖ ‖y‖ hs hs1 hx1 hy1 h
-      have h2 : ‖y‖ - ‖x‖ ≤ ‖x - y‖ := by
-        linarith [abs_norm_sub_norm_le x y, neg_abs_le (‖x‖ - ‖y‖)]
-      linarith [mul_le_mul_of_nonneg_left h2 (show (0:ℝ) ≤ 800 by norm_num)]
-    · have := radHh_lip_ann s ‖y‖ ‖x‖ hs hs1 hy1 hx1 h
-      have h2 : ‖x‖ - ‖y‖ ≤ ‖x - y‖ := by
-        linarith [abs_norm_sub_norm_le x y, le_abs_self (‖x‖ - ‖y‖)]
-      rw [abs_sub_comm]
-      linarith [mul_le_mul_of_nonneg_left h2 (show (0:ℝ) ≤ 800 by norm_num)]
-  have hD := norm_nonneg (x - y)
-  have hYn := norm_nonneg y
-  nlinarith [mul_le_mul_of_nonneg_left hA hD, mul_le_mul_of_nonneg_left hB hYn,
-    mul_le_mul_of_nonneg_right hy2 hD]
+    ‖radF ν s x - radF ν s y‖ ≤ ProfileFamily.Cg * ‖x - y‖ :=
+  (ProfileFamily.spec ν s hs hs1).lip_ann x y hx1 hx2 hy1 hy2
 
-
-theorem radF_far_core (s m : ℝ) (hs : 0 < s) (hs1 : s < 1) (hm1 : 1 ≤ m) (x y : E)
-    (hxy : ‖x‖ ≤ ‖y‖) (hmx : m ≤ ‖x‖) (hd : ‖x - y‖ ≤ 1/2) :
-    ‖radF s x - radF s y‖ ≤ 6 * m ^ (-3:ℝ) * ‖x - y‖ := by
-  set p := ‖x‖ with hpdef
-  set q := ‖y‖ with hqdef
-  have hp1 : 1 ≤ p := le_trans hm1 hmx
-  have hm0 : 0 < m := by linarith
-  have hp0 : 0 < p := by linarith
-  have hqp : q - p ≤ ‖x - y‖ := by
-    have h1 := abs_norm_sub_norm_le y x
-    rw [norm_sub_rev] at h1
-    linarith [le_abs_self (q - p), abs_sub_comm q p]
-  have hqp0 : 0 ≤ q - p := by linarith
-  have hq32 : q ≤ 3 / 2 * p := by linarith
-  have hx' : radHh s p = p ^ (-3:ℝ) := radHh_of_one_le s p hs hs1 hp1
-  have hy' : radHh s q = q ^ (-3:ℝ) := radHh_of_one_le s q hs hs1 (by linarith)
-  have hl := rpow_diff_le (-3) p p q (by norm_num) hp0 le_rfl hxy
-  have e : -(-3:ℝ) * p ^ ((-3:ℝ) - 1) = 3 * p ^ (-4:ℝ) := by norm_num
-  rw [e] at hl
-  have hA : p ^ (-3:ℝ) = p ^ (-4:ℝ) * p := by
-    rw [show (-3:ℝ) = -4 + 1 by norm_num, Real.rpow_add hp0, Real.rpow_one]
-  have hpD : p ^ (-3:ℝ) ≤ m ^ (-3:ℝ) :=
-    Real.rpow_le_rpow_of_nonpos hm0 hmx (by norm_num)
-  have hP4 : 0 ≤ p ^ (-4:ℝ) := Real.rpow_nonneg hp0.le _
-  have hD : 0 ≤ ‖x - y‖ := norm_nonneg _
-  have hB : 0 ≤ m ^ (-3:ℝ) := Real.rpow_nonneg hm0.le _
-  have hA0 : 0 ≤ p ^ (-3:ℝ) := Real.rpow_nonneg hp0.le _
-  rw [← hpdef, ← hqdef] at *
-  have hrad : ‖radF s x - radF s y‖ ≤ |radHh s p| * ‖x - y‖ + |radHh s p - radHh s q| * q :=
-    radF_sub_norm s x y
-  rw [hx', hy', abs_of_nonneg hA0] at hrad
-  have hl' : |p ^ (-3:ℝ) - q ^ (-3:ℝ)| ≤ 3 * p ^ (-4:ℝ) * (q - p) := hl
-  have t1 : p ^ (-3:ℝ) * ‖x - y‖ ≤ m ^ (-3:ℝ) * ‖x - y‖ :=
-    mul_le_mul_of_nonneg_right hpD hD
-  have t2 : |p ^ (-3:ℝ) - q ^ (-3:ℝ)| * q ≤ 9 / 2 * m ^ (-3:ℝ) * (q - p) := by
-    have hq0 : 0 ≤ q := by linarith
-    have s1 : |p ^ (-3:ℝ) - q ^ (-3:ℝ)| * q ≤ 3 * p ^ (-4:ℝ) * (q - p) * q :=
-      mul_le_mul_of_nonneg_right hl' hq0
-    have s2 : 3 * p ^ (-4:ℝ) * (q - p) * q ≤ 3 * p ^ (-4:ℝ) * (q - p) * (3 / 2 * p) := by
-      apply mul_le_mul_of_nonneg_left hq32
-      exact mul_nonneg (mul_nonneg (by norm_num) hP4) hqp0
-    have s3 : 3 * p ^ (-4:ℝ) * (q - p) * (3 / 2 * p) = 9 / 2 * p ^ (-3:ℝ) * (q - p) := by
-      rw [hA]; ring
-    have s4 : 9 / 2 * p ^ (-3:ℝ) * (q - p) ≤ 9 / 2 * m ^ (-3:ℝ) * (q - p) :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpD (by norm_num)) hqp0
-    linarith
-  have t3 : 9 / 2 * m ^ (-3:ℝ) * (q - p) ≤ 9 / 2 * m ^ (-3:ℝ) * ‖x - y‖ :=
-    mul_le_mul_of_nonneg_left hqp (by positivity)
-  nlinarith [mul_nonneg hB hD]
-
-theorem radF_far (s m : ℝ) (hs : 0 < s) (hs1 : s < 1) (hm1 : 1 ≤ m) (x y : E)
+theorem radF_far (ν : ℕ) (s m : ℝ) (hs : 0 < s) (hs1 : s < 1) (hm1 : 1 ≤ m) (x y : Pos)
     (hmx : m ≤ ‖x‖) (hmy : m ≤ ‖y‖) (hd : ‖x - y‖ ≤ 1/2) :
-    ‖radF s x - radF s y‖ ≤ 6 * m ^ (-3:ℝ) * ‖x - y‖ := by
-  rcases le_total ‖x‖ ‖y‖ with h | h
-  · exact radF_far_core s m hs hs1 hm1 x y h hmx hd
-  · have := radF_far_core s m hs hs1 hm1 y x h hmy (by rw [norm_sub_rev]; exact hd)
-    rw [norm_sub_rev (radF s x), norm_sub_rev x y]
-    exact this
-
+    ‖radF ν s x - radF ν s y‖ ≤ ProfileFamily.Cg * m ^ (-3:ℝ) * ‖x - y‖ :=
+  (ProfileFamily.spec ν s hs hs1).lip_far m hm1 x y hmx hmy hd
 
 /-- The pairwise term `⟨n, F(z) - F(z - X)⟩` with `n = X/‖X‖`. -/
-noncomputable def radT (s : ℝ) (X z : E) : ℝ :=
-  inner ℝ (‖X‖⁻¹ • X) (radF s z - radF s (z - X))
+noncomputable def radT (ν : ℕ) (s : ℝ) (X z : E) : ℝ :=
+  inner ℝ (‖X‖⁻¹ • X) (radF ν s z - radF ν s (z - X))
 
-theorem radT_near (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
+theorem radT_near (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
     (hXr : ‖X‖ ≤ 1/4) (hz : ‖z‖ ≤ ‖X‖) :
-    (1 - s) * 2 ^ (-s) * ‖X‖ ^ (1 - s) ≤ radT s X z := by
+    (1 - s) * 2 ^ (-s) * ‖X‖ ^ (1 - s) ≤ radT ν s X z := by
   unfold radT
-  have hz1 : ‖z‖ ≤ 1 := by linarith
+  have hz1 : ‖z‖ ≤ 3/4 := by linarith
   have hw : ‖z - X‖ ≤ 2 * ‖X‖ := by have := norm_sub_le z X; linarith
-  have hw1 : ‖z - X‖ ≤ 1 := by linarith
-  rw [radF_eq_g s hs hs1 z hz1, radF_eq_g s hs hs1 (z - X) hw1]
+  have hw1 : ‖z - X‖ ≤ 3/4 := by linarith
+  rw [radF_eq_g ν s hs hs1 z hz1, radF_eq_g ν s hs hs1 (z - X) hw1]
   have sm := strong_mono s (2 * ‖X‖) hs hs1 (by linarith) z (z - X) (by linarith) hw
   rw [sub_sub_cancel] at sm
   set v := ‖z‖ ^ (-s) • z - ‖z - X‖ ^ (-s) • (z - X) with hv
@@ -392,14 +225,14 @@ theorem radT_near (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X�
   rw [hfin]
   exact mul_le_mul_of_nonneg_left sm (inv_nonneg.2 hX.le)
 
-theorem radT_mid (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
+theorem radT_mid (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
     (hXr : ‖X‖ ≤ 1/4) (hz1 : ‖X‖ < ‖z‖) (hz2 : ‖z‖ ≤ 1/2) :
-    0 ≤ radT s X z := by
+    0 ≤ radT ν s X z := by
   unfold radT
-  have hz1' : ‖z‖ ≤ 1 := by linarith
+  have hz1' : ‖z‖ ≤ 3/4 := by linarith
   have hw : ‖z - X‖ ≤ 3 / 4 := by have := norm_sub_le z X; linarith
-  have hw1 : ‖z - X‖ ≤ 1 := by linarith
-  rw [radF_eq_g s hs hs1 z hz1', radF_eq_g s hs hs1 (z - X) hw1]
+  have hw1 : ‖z - X‖ ≤ 3/4 := by linarith
+  rw [radF_eq_g ν s hs hs1 z hz1', radF_eq_g ν s hs hs1 (z - X) hw1]
   have sm := strong_mono s (3 / 4) hs hs1 (by norm_num) z (z - X) (by linarith) hw
   rw [sub_sub_cancel] at sm
   set v := ‖z‖ ^ (-s) • z - ‖z - X‖ ^ (-s) • (z - X) with hv
@@ -408,58 +241,61 @@ theorem radT_mid (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X�
     mul_nonneg (mul_nonneg (by linarith) (Real.rpow_nonneg (by norm_num) _)) (sq_nonneg _)
   exact mul_nonneg (inv_nonneg.2 hX.le) (le_trans hnn sm)
 
-theorem radT_far (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
+theorem radT_far (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : Pos) (hX : 0 < ‖X‖)
     (hXr : ‖X‖ ≤ 1/4) (hz : 1/2 < ‖z‖) :
-    -(600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ)) ≤ radT s X z := by
+    -(600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ)) ≤ radT ν s X z := by
   unfold radT
   have hn : ‖‖X‖⁻¹ • X‖ = 1 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hX), inv_mul_cancel₀ hX.ne']
-  have hcs := abs_real_inner_le_norm (‖X‖⁻¹ • X) (radF s z - radF s (z - X))
+  have hcs := abs_real_inner_le_norm (‖X‖⁻¹ • X) (radF ν s z - radF ν s (z - X))
   rw [hn, one_mul] at hcs
   have hsub : z - (z - X) = X := sub_sub_cancel z X
   have hpos : 0 ≤ (1 + ‖z‖) ^ (-3:ℝ) := Real.rpow_nonneg (by positivity) _
-  have hKnn : 0 ≤ 600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by positivity
-  have hv : ‖radF s z - radF s (z - X)‖ ≤ 600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  have hKnn : 0 ≤ 600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by positivity
+  have hv : ‖radF ν s z - radF ν s (z - X)‖ ≤ 600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by
     rcases le_total ‖z‖ 4 with h4 | h4
-    · have hA := radF_lip_ann s hs hs1 z (z - X) (by linarith) (by linarith)
+    · have hA := radF_lip_ann ν s hs hs1 z (z - X) (by linarith) (by linarith)
         (by have := norm_sub_norm_le z X; linarith) (by have := norm_sub_le z X; linarith)
       rw [hsub] at hA
       have h5 : (5:ℝ) ^ (-3:ℝ) ≤ (1 + ‖z‖) ^ (-3:ℝ) :=
         Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by norm_num)
       rw [rpow_neg3_five] at h5
-      nlinarith [norm_nonneg X]
+      nlinarith [norm_nonneg X, mul_nonneg hCg0.le (norm_nonneg X), mul_le_mul_of_nonneg_left h5 (mul_nonneg hCg0.le (norm_nonneg X))]
     · have hm1 : (1:ℝ) ≤ ‖z‖ / 2 := by linarith
-      have hB := radF_far s (‖z‖ / 2) hs hs1 hm1 z (z - X) (by linarith)
+      have hB := radF_far ν s (‖z‖ / 2) hs hs1 hm1 z (z - X) (by linarith)
         (by have := norm_sub_norm_le z X; linarith) (by rw [hsub]; linarith)
       rw [hsub] at hB
       have hc := rpow_neg3_compare (‖z‖ / 2) hm1
       have e2 : 1 + 2 * (‖z‖ / 2) = 1 + ‖z‖ := by ring
       rw [e2] at hc
       have hXnn := norm_nonneg X
-      nlinarith [mul_le_mul_of_nonneg_left hc (mul_nonneg (by norm_num : (0:ℝ) ≤ 6) hXnn)]
-  linarith [neg_abs_le (inner ℝ (‖X‖⁻¹ • X) (radF s z - radF s (z - X))), abs_le.1 hcs]
+      nlinarith [mul_le_mul_of_nonneg_left hc (mul_nonneg hCg0.le hXnn), mul_nonneg hCg0.le hXnn]
+  linarith [neg_abs_le (inner ℝ (‖X‖⁻¹ • X) (radF ν s z - radF ν s (z - X))), abs_le.1 hcs]
 
-theorem radT_lower (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : E) (hX : 0 < ‖X‖)
+theorem radT_lower (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (X z : Pos) (hX : 0 < ‖X‖)
     (hXr : ‖X‖ ≤ 1/4) :
     (1 - s) * 2 ^ (-s) * ‖X‖ ^ (1 - s) * (if ‖z‖ ≤ ‖X‖ then 1 else 0)
-      - 600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) * (if z = 0 then 0 else 1)
-      ≤ radT s X z := by
+      - 600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) * (if z = 0 then 0 else 1)
+      ≤ radT ν s X z := by
   by_cases hzX : ‖z‖ ≤ ‖X‖
   · rw [if_pos hzX, mul_one]
-    have hnear := radT_near s hs hs1 X z hX hXr hzX
-    have hnn : 0 ≤ 600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) * (if z = 0 then 0 else 1) := by
+    have hnear := radT_near ν s hs hs1 X z hX hXr hzX
+    have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+    have hnn : 0 ≤ 600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) * (if z = 0 then 0 else 1) := by
       apply mul_nonneg (by positivity)
       split_ifs <;> norm_num
     linarith
   · rw [if_neg hzX]
     have hz0 : z ≠ 0 := fun h => hzX (by rw [h, norm_zero]; exact hX.le)
     rw [if_neg hz0]
-    have hKnn : 0 ≤ 600000 * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by positivity
+    have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+    have hKnn : 0 ≤ 600000 * ProfileFamily.Cg * ‖X‖ * (1 + ‖z‖) ^ (-3:ℝ) := by positivity
     by_cases h2 : ‖z‖ ≤ 1/2
-    · have hmid := radT_mid s hs hs1 X z hX hXr (lt_of_not_ge hzX) h2
+    · have hmid := radT_mid ν s hs hs1 X z hX hXr (lt_of_not_ge hzX) h2
       simp only [mul_zero, zero_sub, mul_one]
       linarith
-    · have hfar := radT_far s hs hs1 X z hX hXr (lt_of_not_ge h2)
+    · have hfar := radT_far ν s hs hs1 X z hX hXr (lt_of_not_ge h2)
       simp only [mul_zero, zero_sub, mul_one]
       linarith
 
@@ -550,20 +386,18 @@ theorem scale_second_deriv {ρ ρ1 : ℝ → ℝ} {K H t0 : ℝ} (hH : H ≠ 0)
 
 variable {n : ℕ}
 
-theorem radF_continuousAt (s : ℝ) (hs : 0 < s) (z : E) (hz : z ≠ 0) :
-    ContinuousAt (radF s) z := by
+theorem radF_continuousAt (ν : ℕ) (s : ℝ) (hs : 0 < s) (z : E) (hz : z ≠ 0) :
+    ContinuousAt (radF ν s) z := by
   have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
-  have hh : ContinuousAt (radHh s) ‖z‖ := by
+  have hh : ContinuousAt (radHh ν s) ‖z‖ := by
     unfold radHh
-    exact Filter.Tendsto.min
-      (ContinuousAt.rpow_const continuousAt_id (Or.inl hr.ne'))
-      (ContinuousAt.rpow_const continuousAt_id (Or.inl hr.ne'))
+    exact ((ProfileFamily.cont ν s).continuousAt (Ioi_mem_nhds hr)).div continuousAt_id hr.ne'
   unfold radF
   exact (hh.comp continuous_norm.continuousAt).smul continuousAt_id
 
 theorem dimAccel_eq_sum (p : StressParams) (hs : 0 < p.sigma) (a : StressPaths n) (t : ℝ)
     (i : Fin n) (hf : a.f t i = 0) :
-    dimAccel p a t i = p.lam • ∑ j, radF p.sigma (a.x t i - a.x t j) := by
+    dimAccel p a t i = p.lam • ∑ j, radF p.N p.sigma (a.x t i - a.x t j) := by
   unfold dimAccel
   rw [hf, add_zero, Finset.sum_filter, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -571,27 +405,29 @@ theorem dimAccel_eq_sum (p : StressParams) (hs : 0 < p.sigma) (a : StressPaths n
   · subst hij
     simp [radF]
   · rw [if_pos hij]
-    exact force_identity p.sigma p.lam hs (a.x t i - a.x t j)
+    exact force_identity p.N p.sigma p.lam (a.x t i - a.x t j)
 
 
 theorem rpow_neg3_eq (b : ℝ) (hb : 0 < b) : b ^ (-3:ℝ) = (b ^ 3)⁻¹ := by
   rw [show (-3:ℝ) = -((3:ℕ):ℝ) by norm_num, rpow_neg_natish b hb 3]
 
-theorem radF_norm_le_one (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (w : E) : ‖radF s w‖ ≤ 1 := by
+theorem radF_norm_le_Cg (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (w : E) :
+    ‖radF ν s w‖ ≤ ProfileFamily.Cg := by
   unfold radF
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (radHh_nonneg s ‖w‖ (norm_nonneg w))]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (radHh_nonneg ν s ‖w‖ (norm_nonneg w))]
   rcases eq_or_lt_of_le (norm_nonneg w) with h0 | h0
-  · rw [← h0]; simp
-  · rcases le_total ‖w‖ 1 with h1 | h1
-    · rw [radHh_of_le_one s ‖w‖ hs hs1 h0 h1, mul_comm, ← rpow_one_sub s _ h0]
-      exact Real.rpow_le_one (norm_nonneg w) h1 (by linarith)
-    · rw [radHh_of_one_le s ‖w‖ hs hs1 h1, rpow_neg3_eq _ h0, inv_mul_le_iff₀ (by positivity)]
-      nlinarith [mul_nonneg (mul_nonneg (norm_nonneg w) (sub_nonneg.2 h1))
-        (by positivity : (0:ℝ) ≤ ‖w‖ + 1)]
+  · rw [← h0]; simp; exact (zero_lt_one.trans_le ProfileFamily.one_le).le
+  · unfold radHh
+    rw [div_mul_cancel₀ _ h0.ne']
+    refine ((ProfileFamily.spec ν s hs hs1).le_env _ h0).trans ?_
+    refine mul_le_of_le_one_right (zero_lt_one.trans_le ProfileFamily.one_le).le ?_
+    rcases le_total ‖w‖ 1 with h1 | h1
+    · exact (min_le_left _ _).trans (Real.rpow_le_one (norm_nonneg w) h1 (by linarith))
+    · exact (min_le_right _ _).trans (Real.rpow_le_one_of_one_le_of_nonpos h1 (by norm_num))
 
-theorem radF_chain (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : E)
+theorem radF_chain (ν : ℕ) (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : Pos)
     (hX : ‖X‖ ≤ R) (hz : 2 * R ≤ ‖z‖) (hz2 : 2 ≤ ‖z‖) :
-    ‖radF s z - radF s (z - X)‖ ≤ 6 * (‖z‖ / 2) ^ (-3:ℝ) * ‖X‖ := by
+    ‖radF ν s z - radF ν s (z - X)‖ ≤ ProfileFamily.Cg * (‖z‖ / 2) ^ (-3:ℝ) * ‖X‖ := by
   have hm1 : 1 ≤ ‖z‖ / 2 := by linarith
   set m := ‖z‖ / 2 with hm
   set N : ℕ := ⌈2 * R⌉₊ + 1 with hN
@@ -599,7 +435,7 @@ theorem radF_chain (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : E)
   have hN2 : 2 * R ≤ (N:ℝ) := by
     rw [hN]; push_cast
     linarith [Nat.le_ceil (2 * R)]
-  set p : ℕ → E := fun t => (z - X) + ((t:ℝ) / N) • X with hp
+  set p : ℕ → Pos := fun t => (z - X) + ((t:ℝ) / N) • X with hp
   have hp0 : p 0 = z - X := by simp [hp]
   have hpN : p N = z := by
     simp only [hp]
@@ -630,47 +466,49 @@ theorem radF_chain (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : E)
     intro t ht
     rw [hstepn t ht, div_le_iff₀ hNpos]
     linarith
-  have hsum : radF s z - radF s (z - X) = ∑ t ∈ Finset.range N, (radF s (p (t+1)) - radF s (p t)) := by
-    have := Finset.sum_range_sub (fun t => radF s (p t)) N
+  have hsum : radF ν s z - radF ν s (z - X) = ∑ t ∈ Finset.range N, (radF ν s (p (t+1)) - radF ν s (p t)) := by
+    have := Finset.sum_range_sub (fun t => radF ν s (p t)) N
     rw [hpN, hp0] at this
     exact this.symm
-  have hterm : ∀ t ∈ Finset.range N, ‖radF s (p (t+1)) - radF s (p t)‖ ≤ 6 * m ^ (-3:ℝ) * (‖X‖ / N) := by
+  have hterm : ∀ t ∈ Finset.range N, ‖radF ν s (p (t+1)) - radF ν s (p t)‖ ≤ ProfileFamily.Cg * m ^ (-3:ℝ) * (‖X‖ / N) := by
     intro t ht
     have ht' : t < N := Finset.mem_range.1 ht
-    have hf := radF_far s m hs hs1 hm1 (p (t+1)) (p t) (hnorm (t+1) (Nat.succ_le_of_lt ht'))
+    have hf := radF_far ν s m hs hs1 hm1 (p (t+1)) (p t) (hnorm (t+1) (Nat.succ_le_of_lt ht'))
       (hnorm t ht'.le) (hstepb t ht')
     rwa [hstepn t ht'] at hf
-  calc ‖radF s z - radF s (z - X)‖
-      = ‖∑ t ∈ Finset.range N, (radF s (p (t+1)) - radF s (p t))‖ := by rw [hsum]
-    _ ≤ ∑ t ∈ Finset.range N, ‖radF s (p (t+1)) - radF s (p t)‖ := norm_sum_le _ _
-    _ ≤ ∑ t ∈ Finset.range N, 6 * m ^ (-3:ℝ) * (‖X‖ / N) := Finset.sum_le_sum hterm
-    _ = 6 * m ^ (-3:ℝ) * ‖X‖ := by
+  calc ‖radF ν s z - radF ν s (z - X)‖
+      = ‖∑ t ∈ Finset.range N, (radF ν s (p (t+1)) - radF ν s (p t))‖ := by rw [hsum]
+    _ ≤ ∑ t ∈ Finset.range N, ‖radF ν s (p (t+1)) - radF ν s (p t)‖ := norm_sum_le _ _
+    _ ≤ ∑ t ∈ Finset.range N, ProfileFamily.Cg * m ^ (-3:ℝ) * (‖X‖ / N) := Finset.sum_le_sum hterm
+    _ = ProfileFamily.Cg * m ^ (-3:ℝ) * ‖X‖ := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         have hNne : (N:ℝ) ≠ 0 := hNpos.ne'
         field_simp
 
-theorem radF_pointwise (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : E)
+theorem radF_pointwise (ν : ℕ) (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X : Pos)
     (hX : ‖X‖ ≤ R) :
-    ‖radF s z - radF s (z - X)‖ ≤ (2 * (1 + (2*R+2))^3 + 384 * R) * (1 + ‖z‖) ^ (-3:ℝ) := by
+    ‖radF ν s z - radF ν s (z - X)‖ ≤
+      (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R) * (1 + ‖z‖) ^ (-3:ℝ) := by
   rw [rpow_neg3_eq _ (by positivity)]
   have hq0 : 0 ≤ ((1 + ‖z‖)^3)⁻¹ := by positivity
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
   by_cases hz : ‖z‖ ≤ 2*R + 2
-  · have hA : ‖radF s z - radF s (z - X)‖ ≤ 2 := by
-      have := norm_sub_le (radF s z) (radF s (z - X))
-      linarith [radF_norm_le_one s hs hs1 z, radF_norm_le_one s hs hs1 (z - X)]
+  · have hA : ‖radF ν s z - radF ν s (z - X)‖ ≤ 2 * ProfileFamily.Cg := by
+      have := norm_sub_le (radF ν s z) (radF ν s (z - X))
+      linarith [radF_norm_le_Cg ν s hs hs1 z, radF_norm_le_Cg ν s hs hs1 (z - X)]
     have hk : 1 ≤ (1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹ := by
       rw [← div_eq_mul_inv, le_div_iff₀ (by positivity)]
       have : (1 + ‖z‖)^3 ≤ (1 + (2*R+2))^3 := pow_le_pow_left₀ (by positivity) (by linarith) 3
       linarith
-    have e : (2 * (1 + (2*R+2))^3 + 384 * R) * ((1 + ‖z‖)^3)⁻¹
-        = 2 * ((1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹) + 384 * R * ((1 + ‖z‖)^3)⁻¹ := by ring
+    have e : (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R) * ((1 + ‖z‖)^3)⁻¹
+        = 2 * ProfileFamily.Cg * ((1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹) + 64 * ProfileFamily.Cg * R * ((1 + ‖z‖)^3)⁻¹ := by ring
     rw [e]
-    have hpos : 0 ≤ 384 * R * ((1 + ‖z‖)^3)⁻¹ := mul_nonneg (by positivity) hq0
-    linarith
+    have hpos : 0 ≤ 64 * ProfileFamily.Cg * R * ((1 + ‖z‖)^3)⁻¹ := mul_nonneg (by positivity) hq0
+    nlinarith [mul_le_mul_of_nonneg_left hk (by positivity : (0:ℝ) ≤ 2 * ProfileFamily.Cg)]
   · push_neg at hz
     have hz1 : 2 * R ≤ ‖z‖ := by linarith
     have hz2 : 2 ≤ ‖z‖ := by linarith
-    have hC := radF_chain s R hs hs1 hR z X hX hz1 hz2
+    have hC := radF_chain ν s R hs hs1 hR z X hX hz1 hz2
     have hm : (‖z‖ / 2) ^ (-3:ℝ) ≤ 64 * ((1 + ‖z‖)^3)⁻¹ := by
       rw [rpow_neg3_eq _ (by positivity)]
       have h2 : 1 + ‖z‖ ≤ 2 * ‖z‖ := by linarith
@@ -684,12 +522,12 @@ theorem radF_pointwise (s R : ℝ) (hs : 0 < s) (hs1 : s < 1) (hR : 0 < R) (z X 
         field_simp
       rw [e3]
       linarith
-    have h2 := mul_le_mul (mul_le_mul_of_nonneg_left hm (by norm_num : (0:ℝ) ≤ 6)) hX
+    have h2 := mul_le_mul (mul_le_mul_of_nonneg_left hm hCg0.le) hX
       (norm_nonneg _) (by positivity)
-    have h4 : 6 * (64 * ((1 + ‖z‖)^3)⁻¹) * R = 384 * R * ((1 + ‖z‖)^3)⁻¹ := by ring
-    have hAq : 0 ≤ (1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹ := by positivity
-    have e : (2 * (1 + (2*R+2))^3 + 384 * R) * ((1 + ‖z‖)^3)⁻¹
-        = 2 * ((1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹) + 384 * R * ((1 + ‖z‖)^3)⁻¹ := by ring
+    have h4 : ProfileFamily.Cg * (64 * ((1 + ‖z‖)^3)⁻¹) * R = 64 * ProfileFamily.Cg * R * ((1 + ‖z‖)^3)⁻¹ := by ring
+    have hAq : 0 ≤ 2 * ProfileFamily.Cg * ((1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹) := by positivity
+    have e : (2 * ProfileFamily.Cg * (1 + (2*R+2))^3 + 64 * ProfileFamily.Cg * R) * ((1 + ‖z‖)^3)⁻¹
+        = 2 * ProfileFamily.Cg * ((1 + (2*R+2))^3 * ((1 + ‖z‖)^3)⁻¹) + 64 * ProfileFamily.Cg * R * ((1 + ‖z‖)^3)⁻¹ := by ring
     rw [e]
     linarith [hC, h2, h4, hAq]
 

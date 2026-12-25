@@ -3,6 +3,9 @@ public import RepulsiveChaos.Infra.Convex
 public import RepulsiveChaos.Stress.Setting
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

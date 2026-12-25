@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetBNear
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -55,35 +58,38 @@ theorem pressure_muRow_le_k {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
 
 theorem pressure_fastForceRow_le {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (t : ℝ) (i : Fin n) :
-    pressureFastForceRow p a t i ≤ 4*p.lam*pressureRow a pressureFastMu t i := by
+    pressureFastForceRow p a t i ≤ 4*ProfileFamily.Cg*p.lam*pressureRow a pressureFastMu t i := by
   unfold pressureFastForceRow pressureRestrictedRow pressureRow pressureFastMu
   rw [Finset.mul_sum]
   apply Finset.sum_le_sum
   intro j _
   by_cases h : 1 < ‖relV a t i j‖
   · simp only [h,if_true,pressureClampedForce,max_eq_right (show 0 ≤ relR a t i j from norm_nonneg _)]
-    exact pressure_dimForce_le_mu_sq p ha.valid _ (norm_nonneg _)
+    have := pressure_dimForce_le_mu_sq p ha.valid (relR a t i j) (norm_nonneg _)
+    simpa [mul_assoc] using this
   · simp [h]
 
 theorem pressure_tinyForceRow_le {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (e : ℝ) (he : 0 < e) (he' : e ≤ 1) (t : ℝ) (ht : t ∈ Icc 0 p.T) (i : Fin n) :
-    pressureTinyForceRow p a e t i ≤ (p.k:ℝ)*(p.lam*e^(1-p.sigma)) := by
+    pressureTinyForceRow p a e t i ≤ (p.k:ℝ)*(ProfileFamily.Cg*(p.lam*e^(1-p.sigma))) := by
   have hL := ha.valid.2.2.2.2.2.2.2.1
-  have hF : 0 ≤ p.lam*e^(1-p.sigma) := by positivity
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  have hF : 0 ≤ ProfileFamily.Cg*(p.lam*e^(1-p.sigma)) := by positivity
   unfold pressureTinyForceRow pressureRestrictedRow pressureRow
   calc
-    _ ≤ ∑ j ∈ Finset.univ.filter (fun j : Fin n => i ≠ j), p.lam*e^(1-p.sigma) := by
+    _ ≤ ∑ j ∈ Finset.univ.filter (fun j : Fin n => i ≠ j), ProfileFamily.Cg*(p.lam*e^(1-p.sigma)) := by
       apply Finset.sum_le_sum
       intro j hj
       dsimp only
       split
       · rename_i h
         unfold pressureClampedForce
-        rw [max_eq_right (show 0 ≤ relR a t i j from norm_nonneg _),pressure_dimForce_core p ha.valid _ (ha.distinct t ht i j (Finset.mem_filter.mp hj).2) (h.1.trans he')]
-        exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) h.1
-          (by linarith [ha.valid.2.2.2.2.2.2.1])) hL.le
+        rw [max_eq_right (show 0 ≤ relR a t i j from norm_nonneg _)]
+        refine (pressure_dimForce_core_le p ha.valid _ (ha.distinct t ht i j (Finset.mem_filter.mp hj).2)).trans ?_
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) h.1
+          (by linarith [ha.valid.2.2.2.2.2.2.1])) hL.le) hCg.le
       · exact hF
-    _ ≤ ∑ j : Fin n, p.lam*e^(1-p.sigma) :=
+    _ ≤ ∑ j : Fin n, ProfileFamily.Cg*(p.lam*e^(1-p.sigma)) :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (fun _ _ _ => hF)
     _ ≤ _ := by
       simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
@@ -100,16 +106,17 @@ theorem pressure_forceRow_piece_nonneg {n : ℕ} (p : StressParams) (a : StressP
 theorem pressure_budgetB_pointwise {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (e : ℝ) (he : 0 < e) (he' : e ≤ 1) (t : ℝ) (ht : t ∈ Icc 0 p.T) :
     (∑ i, pressureMuRow a t i*pressureForceRow p a t i) ≤
-      8*(p.k:ℝ)*p.lam*pressurePairSum a pressureFastMu t+(p.k:ℝ)^3*p.lam*e^(1-p.sigma)+
+      8*ProfileFamily.Cg*(p.k:ℝ)*p.lam*pressurePairSum a pressureFastMu t+(p.k:ℝ)^3*(ProfileFamily.Cg*(p.lam*e^(1-p.sigma)))+
       (∑ i, pressureFastMuRow a t i*pressureCoveredForceRow p a e t i)+
       (∑ i, pressureFarMuRow a t i*pressureCoveredForceRow p a e t i)+
       (∑ i, pressureNearMuRow a t i*pressureCoveredForceRow p a e t i) := by
   have hk : 0 ≤ (p.k:ℝ) := by positivity
   have hL := ha.valid.2.2.2.2.2.2.2.1
-  have hF : 0 ≤ p.lam*e^(1-p.sigma) := by positivity
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  have hF : 0 ≤ ProfileFamily.Cg*(p.lam*e^(1-p.sigma)) := by positivity
   have hpoint (i : Fin n) :
       pressureMuRow a t i*pressureForceRow p a t i ≤
-      (p.k:ℝ)*(4*p.lam*pressureRow a pressureFastMu t i)+(p.k:ℝ)^2*(p.lam*e^(1-p.sigma))+
+      (p.k:ℝ)*(4*ProfileFamily.Cg*p.lam*pressureRow a pressureFastMu t i)+(p.k:ℝ)^2*(ProfileFamily.Cg*(p.lam*e^(1-p.sigma)))+
       pressureFastMuRow a t i*pressureCoveredForceRow p a e t i+
       pressureFarMuRow a t i*pressureCoveredForceRow p a e t i+
       pressureNearMuRow a t i*pressureCoveredForceRow p a e t i := by
@@ -132,7 +139,7 @@ theorem pressure_budgetB_pointwise {n : ℕ} (p : StressParams) (a : StressPaths
   simp only [Finset.sum_add_distrib,mul_assoc,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   rw [pressure_row_sum_eq_pairSum]
   have hn : (n:ℝ) ≤ p.k := by exact_mod_cast ha.count
-  have hh := mul_le_mul_of_nonneg_right hn (show 0 ≤ (p.k:ℝ)^2*(p.lam*e^(1-p.sigma)) by positivity)
+  have hh := mul_le_mul_of_nonneg_right hn (show 0 ≤ (p.k:ℝ)^2*(ProfileFamily.Cg*(p.lam*e^(1-p.sigma))) by positivity)
   nlinarith
 
 end RepulsiveChaos

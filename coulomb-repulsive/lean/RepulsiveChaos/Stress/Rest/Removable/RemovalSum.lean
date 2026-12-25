@@ -9,6 +9,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.Defs
 * `pair_antisym_sum`: the internal pair sum of the velocity gradients is the signed growing work integrand. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

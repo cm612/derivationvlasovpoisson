@@ -12,6 +12,9 @@ internal part of the acceleration pairs into the signed growing work, and the ex
 `2 Cpk` times the growing exterior integrand. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

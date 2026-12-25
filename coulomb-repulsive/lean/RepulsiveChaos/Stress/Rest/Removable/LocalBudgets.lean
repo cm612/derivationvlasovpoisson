@@ -14,6 +14,9 @@ integrability of the left-hand side (integrable majorants or constant majorants 
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -21,7 +24,7 @@ open Classical
 /-- The pointwise bound of `pieceA` for a `LocalScore` function, at a time `t ∈ [0,T]`. -/
 theorem pieceA_local_bound {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) {A : ℝ}
     {g : ℝ × Phase → ℝ} (hl : LocalScore p A g) {t : ℝ} (ht : t ∈ Icc 0 p.T) (i j : Fin n) :
-    |pieceA p a g t i j| ≤ A * p.lam / (1 + p.T) := by
+    |pieceA p a g t i j| ≤ A * ProfileFamily.Cg * p.lam / (1 + p.T) := by
   obtain ⟨G, hG, hvg, -⟩ := hl t ht
   have e : pieceA p a g t i j = pieceA p a G t i j := by
     unfold pieceA
@@ -62,7 +65,7 @@ theorem velHess_integral_le {n : ℕ} {p : StressParams} (a : StressPaths n) (ha
 theorem local_spatial_term {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (M : ℝ → Finset (Fin n)) (hM : GrowingList p M) {A : ℝ} {g : ℝ × Phase → ℝ} (hl : LocalScore p A g) :
     |∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), pieceA p a g t i j| ≤
-      A * p.lam * (p.k : ℝ) ^ 2 := by
+      A * ProfileFamily.Cg * p.lam * (p.k : ℝ) ^ 2 := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hk : (n : ℝ) ≤ p.k := Nat.cast_le.2 ha.count
@@ -70,38 +73,39 @@ theorem local_spatial_term {n : ℕ} (p : StressParams) (a : StressPaths n) (ha 
   have hCs : 0 ≤ A := by
     obtain ⟨G0, hG0, -, -⟩ := hl 0 ⟨le_rfl, hT⟩
     exact le_trans (norm_nonneg _) (velHess_norm_le hT hG0 ⟨le_rfl, hT⟩ 0)
-  have hc0 : 0 ≤ A * p.lam / (1 + p.T) := div_nonneg (mul_nonneg hCs hlam) (by linarith)
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  have hc0 : 0 ≤ A * ProfileFamily.Cg * p.lam / (1 + p.T) := div_nonneg (mul_nonneg (mul_nonneg hCs hCg0) hlam) (by linarith)
   have hbound : ∀ t ∈ Icc 0 p.T, ‖∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), pieceA p a g t i j‖ ≤
-      (p.k : ℝ) * ((p.k : ℝ) * (A * p.lam / (1 + p.T))) := by
+      (p.k : ℝ) * ((p.k : ℝ) * (A * ProfileFamily.Cg * p.lam / (1 + p.T))) := by
     intro t ht
     rw [Real.norm_eq_abs]
     calc |∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), pieceA p a g t i j|
         ≤ ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), |pieceA p a g t i j| :=
           (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _)
-      _ ≤ ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), A * p.lam / (1 + p.T) := by
+      _ ≤ ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j), A * ProfileFamily.Cg * p.lam / (1 + p.T) := by
           apply Finset.sum_le_sum
           intro i _
           apply Finset.sum_le_sum
           intro j _
           exact pieceA_local_bound a ha hl ht i j
-      _ ≤ ∑ i : Fin n, ∑ j : Fin n, A * p.lam / (1 + p.T) := by
+      _ ≤ ∑ i : Fin n, ∑ j : Fin n, A * ProfileFamily.Cg * p.lam / (1 + p.T) := by
           refine (Finset.sum_le_sum fun i _ => Finset.sum_le_univ_sum_of_nonneg fun j => hc0).trans ?_
           exact Finset.sum_le_univ_sum_of_nonneg fun i => Finset.sum_nonneg fun j _ => hc0
-      _ = (n : ℝ) * ((n : ℝ) * (A * p.lam / (1 + p.T))) := by
+      _ = (n : ℝ) * ((n : ℝ) * (A * ProfileFamily.Cg * p.lam / (1 + p.T))) := by
           simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (A * p.lam / (1 + p.T))) :=
+      _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (A * ProfileFamily.Cg * p.lam / (1 + p.T))) :=
           mul_le_mul hk (mul_le_mul_of_nonneg_right hk hc0) (mul_nonneg hn0 hc0) (by linarith)
   have hI := norm_setIntegral_le_of_norm_le_const (μ := volume) (s := Icc 0 p.T) (by simp) hbound
   rw [Real.volume_real_Icc_of_le hT, sub_zero, Real.norm_eq_abs] at hI
-  have hcT : (A * p.lam / (1 + p.T)) * p.T ≤ A * p.lam := by
+  have hcT : (A * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T ≤ A * ProfileFamily.Cg * p.lam := by
     have hq : p.T / (1 + p.T) ≤ 1 := (div_le_one (by linarith)).2 (by linarith)
-    calc (A * p.lam / (1 + p.T)) * p.T = (A * p.lam) * (p.T / (1 + p.T)) := by ring
-      _ ≤ (A * p.lam) * 1 := mul_le_mul_of_nonneg_left hq (mul_nonneg hCs hlam)
-      _ = A * p.lam := mul_one _
-  calc _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (A * p.lam / (1 + p.T))) * p.T := hI
-    _ = (p.k : ℝ) ^ 2 * ((A * p.lam / (1 + p.T)) * p.T) := by ring
-    _ ≤ (p.k : ℝ) ^ 2 * (A * p.lam) := mul_le_mul_of_nonneg_left hcT (by positivity)
-    _ = A * p.lam * (p.k : ℝ) ^ 2 := by ring
+    calc (A * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T = (A * ProfileFamily.Cg * p.lam) * (p.T / (1 + p.T)) := by ring
+      _ ≤ (A * ProfileFamily.Cg * p.lam) * 1 := mul_le_mul_of_nonneg_left hq (mul_nonneg (mul_nonneg hCs hCg0) hlam)
+      _ = A * ProfileFamily.Cg * p.lam := mul_one _
+  calc _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (A * ProfileFamily.Cg * p.lam / (1 + p.T))) * p.T := hI
+    _ = (p.k : ℝ) ^ 2 * ((A * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T) := by ring
+    _ ≤ (p.k : ℝ) ^ 2 * (A * ProfileFamily.Cg * p.lam) := mul_le_mul_of_nonneg_left hcT (by positivity)
+    _ = A * ProfileFamily.Cg * p.lam * (p.k : ℝ) ^ 2 := by ring
 
 /-- (RS14) G5 for `LocalScore`: `∫ ∑_{i<j} D(1-ψ) ‖∫ D_v²g(relV)‖ ≤ A budgetW`. -/
 theorem local_fast_part {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a) {A : ℝ}

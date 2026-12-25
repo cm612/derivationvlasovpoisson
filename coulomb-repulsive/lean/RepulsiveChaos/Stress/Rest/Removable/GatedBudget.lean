@@ -11,6 +11,9 @@ RS31 `gated_budget_form`. The jump input `hJ : JumpTransition sigma B` is a hypo
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -117,7 +120,11 @@ theorem gated_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma 
         C * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
   obtain ⟨C8, hC8, hG8⟩ := gated_remainder sigma B hsigma hsigma' hB
   obtain ⟨C9, hC9, hJ'⟩ := hJ
-  refine ⟨30 + C8 + C9, by linarith, ?_⟩
+  have hKp := corrM_pos
+  have hKg : 12 * ProfileFamily.Cg ≤ corrM := by
+    unfold corrM
+    nlinarith [corrK_ge_twelve, (ProfileFamily.one_le : 1 ≤ ProfileFamily.Cg)]
+  refine ⟨30 * corrM + C8 + C9, by linarith, ?_⟩
   intro n p a hσ hBx ha M hM b β Tn A Jc hJc hρ hP
   unfold signedGrowingWork
   have hT : 0 ≤ p.T := ha.valid.2.2.1
@@ -180,8 +187,10 @@ theorem gated_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma 
   have hbC := local_pieceC p a ha M hM hl
   have hbD := local_pieceD p a ha M hM hl
   have hPA : |∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
-      pieceA p a (gatedSum Tn b.center b.removal β) t i j| ≤ A * X :=
-    le_trans hbA (by linarith [mul_le_mul_of_nonneg_left hlkX hA])
+      pieceA p a (gatedSum Tn b.center b.removal β) t i j| ≤ ProfileFamily.Cg * (A * X) :=
+    le_trans hbA (by
+      have hc0 : (0:ℝ) ≤ ProfileFamily.Cg * A := mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hA
+      nlinarith [mul_le_mul_of_nonneg_left hlkX hc0])
   have hPC : |∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
       pieceC p a (gatedSum Tn b.center b.removal β) t i j| ≤ A * X :=
     le_trans hbC (mul_le_mul_of_nonneg_left hTWX hA)
@@ -213,7 +222,7 @@ theorem gated_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma 
         (entryCost p a Tn b.center b.removal β M i j - removalCost p a Tn b.center b.removal β M i j +
           (∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
             (fun t => correctionC p 1 (relR a t i j) * Kdsum p Tn b.center b.removal β a t i j) t) +
-          (1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
+          (corrC0 p) * p.lam * ∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
             (fun t => deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
               scalarK (gatedSum Tn b.center b.removal β) a t i j) t) :=
     Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj =>
@@ -224,21 +233,22 @@ theorem gated_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma 
       (∑ i, ∑ j ∈ Finset.Ioi i, removalCost p a Tn b.center b.removal β M i j) +
       (∑ i, ∑ j ∈ Finset.Ioi i, ∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
         (fun t => correctionC p 1 (relR a t i j) * Kdsum p Tn b.center b.removal β a t i j) t) +
-      (1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
+      (corrC0 p) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
         deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
           scalarK (gatedSum Tn b.center b.removal β) a t i j := by
     rw [hK1, hθ, hpairs]
     simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
   -- (5) bounds on the four pieces of the kernel term
-  have hEabs : |∑ i, ∑ j ∈ Finset.Ioi i, entryCost p a Tn b.center b.removal β M i j| ≤ 12 * (A * X) := by
-    have hc : (0:ℝ) ≤ 12 * p.lam * A := mul_nonneg (mul_nonneg (by norm_num) hlam) hA
+  have hEabs : |∑ i, ∑ j ∈ Finset.Ioi i, entryCost p a Tn b.center b.removal β M i j| ≤ 12 * ProfileFamily.Cg * (A * X) := by
+    have hc : (0:ℝ) ≤ 12 * ProfileFamily.Cg * p.lam * A := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans ProfileFamily.one_le)) hlam) hA
     have h1 := pairsum_const_le hc (fun i j => entryCost p a Tn b.center b.removal β M i j)
       (fun i j _ => entry_cost_le a ha Tn b.center b.removal β hP hM i j)
-    have hnc : (n:ℝ) * ((n:ℝ) * (12 * p.lam * A)) ≤ (p.k:ℝ) * ((p.k:ℝ) * (12 * p.lam * A)) :=
+    have hnc : (n:ℝ) * ((n:ℝ) * (12 * ProfileFamily.Cg * p.lam * A)) ≤ (p.k:ℝ) * ((p.k:ℝ) * (12 * ProfileFamily.Cg * p.lam * A)) :=
       mul_le_mul hnk (mul_le_mul_of_nonneg_right hnk hc) (mul_nonneg hn0 hc) hk0
-    linarith [h1, hnc, mul_le_mul_of_nonneg_left hlkX hA]
+    have hc' : (0:ℝ) ≤ 12 * ProfileFamily.Cg * A := mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans ProfileFamily.one_le)) hA
+    nlinarith [h1, hnc, mul_le_mul_of_nonneg_left hlkX hc']
   have hRabs : |∑ i, ∑ j ∈ Finset.Ioi i, removalCost p a Tn b.center b.removal β M i j| ≤
-      12 * Jc * ∑ α, nominalRemovalJump Tn p a M b α :=
+      corrM * Jc * ∑ α, nominalRemovalJump Tn p a M b α :=
     ((Finset.abs_sum_le_sum_abs _ _).trans
       (Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _)).trans
       (removal_cost_le a ha Tn b β hρ hP hJc hM)
@@ -263,10 +273,20 @@ theorem gated_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma 
     mul_le_mul_of_nonneg_left hJT hC9.le
   -- (7) assemble
   rw [integral_four_congr hfun iA iK iC iD, hKint]
-  have hfin : (15 + C8 + C9) * (A * X) + (12 + C9) * (Jc * ∑ α, nominalRemovalJump Tn p a M b α) ≤
-      (30 + C8 + C9) * (1 + A) * X + (30 + C8 + C9) * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
-    linarith [mul_nonneg hC8.le hX0, mul_nonneg hC9.le hX0, mul_nonneg hA hX0,
-      mul_nonneg hC8.le hJS, hJS, hX0]
+  have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hk3 : 2 + 13 * ProfileFamily.Cg ≤ 30 * corrM := by linarith
+  have e1 : (2 + 13 * ProfileFamily.Cg) * (A * X) ≤ (30 * corrM) * (A * X) :=
+    mul_le_mul_of_nonneg_right hk3 (mul_nonneg hA hX0)
+  have e2 : corrM * (Jc * ∑ α, nominalRemovalJump Tn p a M b α) ≤
+      (30 * corrM) * (Jc * ∑ α, nominalRemovalJump Tn p a M b α) :=
+    mul_le_mul_of_nonneg_right (by linarith) hJS
+  have hfin : (2 + 13 * ProfileFamily.Cg + C8 + C9) * (A * X) +
+      (corrM + C9) * (Jc * ∑ α, nominalRemovalJump Tn p a M b α) ≤
+      (30 * corrM + C8 + C9) * (1 + A) * X +
+        (30 * corrM + C8 + C9) * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
+    nlinarith [mul_nonneg hC8.le hX0, mul_nonneg hC9.le hX0, mul_nonneg hA hX0,
+      mul_nonneg hC8.le hJS, hJS, hX0, mul_nonneg hKp.le hX0, mul_nonneg hKp.le hJS,
+      mul_nonneg hC8.le (mul_nonneg hA hX0), mul_nonneg hC9.le (mul_nonneg hA hX0), e1, e2]
   obtain ⟨hJ2a, hJ2b⟩ := abs_le.1 hJ2
   obtain ⟨hEa, hEb⟩ := abs_le.1 hEabs
   obtain ⟨hRa, hRb⟩ := abs_le.1 hRabs

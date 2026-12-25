@@ -16,6 +16,8 @@ Taylor identity with the weight `(β - s)`, a boundary sign at a minimiser, and 
 rearrangement bound `∫_A (β-s) ≥ m²/2` for a measurable `A ⊆ [y,β]` of measure `m`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 
 namespace RepulsiveChaos
 

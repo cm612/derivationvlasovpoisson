@@ -10,6 +10,9 @@ velocity-direction derivative `A` (the transport terms `∂_t + v·∂_x` cancel
 so the bump packing bounds the velocity gradient of the majorant. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

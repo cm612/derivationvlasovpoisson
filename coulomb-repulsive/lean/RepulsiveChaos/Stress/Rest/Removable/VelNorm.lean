@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.Defs
 /-! # Velocity derivatives as iterated derivatives (R2 helper). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open Set Filter Topology
 

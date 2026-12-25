@@ -2,6 +2,8 @@ module
 public import Mathlib.Tactic
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 namespace RepulsiveChaos
 open Set
 

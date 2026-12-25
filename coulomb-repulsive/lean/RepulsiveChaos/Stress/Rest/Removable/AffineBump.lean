@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.SliceScore
 /-! # Removable work: iterated derivatives of a function precomposed with an affine map (R2 helper). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open Set
 

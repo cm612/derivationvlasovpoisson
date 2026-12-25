@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Metric.Admissible
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 set_option maxHeartbeats 800000
 open MeasureTheory Set

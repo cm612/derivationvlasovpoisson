@@ -1,9 +1,11 @@
 module
 public import RepulsiveChaos.Blocks.RescaleDefs
 public import RepulsiveChaos.Stress.Setting
+public import RepulsiveChaos.Infra.ProfileMin
 
 @[expose] public section
 namespace RepulsiveChaos
+open scoped RepulsiveChaos.MinProfile
 
 /-! Algebra of the rescaled force (RS1, RS2). -/
 
@@ -70,8 +72,10 @@ theorem dimForce_scaling (δ σ : ℝ) (p : StressParams) (hN : 2 ≤ p.N) (hσ 
   have hc : 0 < coreRadius δ p.N := rs_core_pos δ p.N hN
   have hW : 0 < bumpW δ p.N := rs_bump_pos δ p.N hN
   have hs2 := rs_scatterS_sq δ p.N
+  have hg : ∀ r : ℝ, ProfileFamily.g p.N p.sigma r = min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)) :=
+    fun _ => rfl
   unfold dimForce
-  rw [hlam]
+  rw [hg, hlam]
   unfold localLambda
   rcases eq_or_ne x 0 with rfl | hx
   · have h1 : (1 - p.sigma) ≠ 0 := (by linarith : (0:ℝ) < 1 - p.sigma).ne'

@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Rest.Growing.TransitionDerivative
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -29,7 +32,8 @@ theorem growingTransitionDensity_budget {Cψ : ℝ} (hCψ : 0 ≤ Cψ) :
         C*Cs*(p.lam*(p.k:ℝ)^2 + budgetT p a p.T+budgetW p a p.T+
           p.lam*(budgetB p a p.T+p.k*budgetE a p.T)) := by
   obtain ⟨Cc,hCc,hchord⟩ := stress_chord_bound
-  refine ⟨33+(Cψ+1)*Cc,by positivity,?_⟩
+  have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  refine ⟨33*ProfileFamily.Cg+(Cψ+1)*Cc,by positivity,?_⟩
   intro n p a ha Cs hCs
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 < p.lam := ha.valid.2.2.2.2.2.2.2.1
@@ -45,13 +49,13 @@ theorem growingTransitionDensity_budget {Cψ : ℝ} (hCψ : 0 ≤ Cψ) :
   have heq (i j : Fin n) (hj : j ∈ Finset.Ioi i) :
       (∫ t in Icc 0 p.T,growingTransitionDensity p a Cs Cψ i j t) =
       p.T*(Cs/(1+p.T))+((Cψ+1)*Cs)*(∫ t in Icc 0 p.T,A i j t)+
-        (32*Cs/p.lam)*(∫ t in Icc 0 p.T,Q i j t) := by
+        (32*ProfileFamily.Cg*Cs/p.lam)*(∫ t in Icc 0 p.T,Q i j t) := by
     unfold growingTransitionDensity
-    change (∫ t in Icc 0 p.T,Cs/(1+p.T)+((Cψ+1)*Cs)*A i j t+(32*Cs/p.lam)*Q i j t) = _
+    change (∫ t in Icc 0 p.T,Cs/(1+p.T)+((Cψ+1)*Cs)*A i j t+(32*ProfileFamily.Cg*Cs/p.lam)*Q i j t) = _
     have h0 : IntegrableOn (fun _ : ℝ => Cs/(1+p.T)) (Icc 0 p.T) :=
       continuousOn_const.integrableOn_compact isCompact_Icc
     have h1 := (hAi i j hj).const_mul ((Cψ+1)*Cs)
-    have h2 := (hQi i j hj).const_mul (32*Cs/p.lam)
+    have h2 := (hQi i j hj).const_mul (32*ProfileFamily.Cg*Cs/p.lam)
     have h01 : IntegrableOn (fun t => Cs/(1+p.T)+((Cψ+1)*Cs)*A i j t) (Icc 0 p.T) :=
       h0.add h1
     rw [integral_add h01 h2,integral_add h0 h1,integral_const_mul,integral_const_mul,
@@ -83,20 +87,20 @@ theorem growingTransitionDensity_budget {Cψ : ℝ} (hCψ : 0 ≤ Cψ) :
     (pair_constants_sum_le ha.count (by positivity)).trans (mul_le_mul_of_nonneg_left h0bd (sq_nonneg _))
   have hs : (∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 p.T,growingTransitionDensity p a Cs Cψ i j t) ≤
       (p.k:ℝ)^2*Cs + ((Cψ+1)*Cs)*(Cc*(budgetB p a p.T+p.k*budgetE a p.T)) +
-      (32*Cs/p.lam)*(budgetT p a p.T+budgetW p a p.T) := by
+      (32*ProfileFamily.Cg*Cs/p.lam)*(budgetT p a p.T+budgetW p a p.T) := by
     calc
       _ = ∑ i,∑ j ∈ Finset.Ioi i,(p.T*(Cs/(1+p.T))+((Cψ+1)*Cs)*(∫ t in Icc 0 p.T,A i j t)+
-          (32*Cs/p.lam)*(∫ t in Icc 0 p.T,Q i j t)) :=
+          (32*ProfileFamily.Cg*Cs/p.lam)*(∫ t in Icc 0 p.T,Q i j t)) :=
         Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (heq i))
       _ = (∑ i : Fin n,∑ _j ∈ Finset.Ioi i,p.T*(Cs/(1+p.T))) +
           ((Cψ+1)*Cs)*(∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 p.T,A i j t) +
-          (32*Cs/p.lam)*(∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 p.T,Q i j t) := by
+          (32*ProfileFamily.Cg*Cs/p.lam)*(∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 p.T,Q i j t) := by
         simp only [Finset.sum_add_distrib,Finset.mul_sum]
       _ ≤ _ := add_le_add (add_le_add h0sum (mul_le_mul_of_nonneg_left hAbd (by positivity)))
         (mul_le_mul_of_nonneg_left hQbd (by positivity))
   have hmul := mul_le_mul_of_nonneg_left hs hlam.le
-  have hrewrite : p.lam*((32*Cs/p.lam)*(budgetT p a p.T+budgetW p a p.T)) =
-      32*Cs*(budgetT p a p.T+budgetW p a p.T) := by field_simp
+  have hrewrite : p.lam*((32*ProfileFamily.Cg*Cs/p.lam)*(budgetT p a p.T+budgetW p a p.T)) =
+      32*ProfileFamily.Cg*Cs*(budgetT p a p.T+budgetW p a p.T) := by field_simp
   rw [mul_add,mul_add,hrewrite] at hmul
   refine hmul.trans ?_
   have hM : 0 ≤ budgetB p a p.T+p.k*budgetE a p.T := by positivity
@@ -107,12 +111,12 @@ theorem growingTransitionDensity_budget {Cψ : ℝ} (hCψ : 0 ≤ Cψ) :
   have hU : 0 ≤ U := add_nonneg hTr hW
   have hV : 0 ≤ V := mul_nonneg hlam.le hM
   change p.lam*((p.k:ℝ)^2*Cs) + p.lam*(((Cψ+1)*Cs)*(Cc*(budgetB p a p.T+p.k*budgetE a p.T))) +
-    32*Cs*U ≤ _
+    32*ProfileFamily.Cg*Cs*U ≤ _
   calc
-    _ = Cs*(L+((Cψ+1)*Cc)*V+32*U) := by unfold L V; ring
-    _ ≤ Cs*((33+(Cψ+1)*Cc)*(L+U+V)) := by
+    _ = Cs*(L+((Cψ+1)*Cc)*V+32*ProfileFamily.Cg*U) := by unfold L V; ring
+    _ ≤ Cs*((33*ProfileFamily.Cg+(Cψ+1)*Cc)*(L+U+V)) := by
       apply mul_le_mul_of_nonneg_left _ hCs
-      nlinarith [mul_nonneg (mul_nonneg (by linarith : 0 ≤ Cψ+1) hCc.le) hL,
+      nlinarith [mul_nonneg (sub_nonneg.2 hCg1) hL, mul_nonneg (sub_nonneg.2 hCg1) hU, mul_nonneg (sub_nonneg.2 hCg1) hV, mul_nonneg (mul_nonneg (by linarith : 0 ≤ Cψ+1) hCc.le) hL,
         mul_nonneg (mul_nonneg (by linarith : 0 ≤ Cψ+1) hCc.le) hU]
     _ = _ := by unfold L U V; ring
 

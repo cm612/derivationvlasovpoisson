@@ -15,6 +15,9 @@ D (`(1-ψ)` part, bounded by `growing_fast_part`). `growing_work_budget_form_of`
 as a hypothesis. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -216,19 +219,20 @@ theorem abs_XD_le (F s : ℝ) (hF : 0 ≤ F) (hs : s ≤ 1) (N Y : Pos) (hN : �
 theorem pair_transfer_all {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) {Cs : ℝ}
     {g : ℝ × Phase → ℝ} (hg : StressScore p Cs g) {m : ℝ → Finset (Fin n)} (hm : GrowingList p m)
     (i j : Fin n) :
-    ∃ E : ℝ, |E| ≤ 24 * p.lam * Cs ∧ (i ≠ j →
+    ∃ E : ℝ, |E| ≤ 24 * ProfileFamily.Cg * p.lam * Cs ∧ (i ≠ j →
       ∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => dimForce p (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) t =
         E + (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j) t) +
-        (1 + 1 / (2 - p.sigma)) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
+        (corrC0 p) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) t)) := by
   by_cases hij : i = j
   · refine ⟨0, ?_, fun h => absurd hij h⟩
     rw [abs_zero]
     have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
     have hCs : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le ha.valid.2.2.1 hg ⟨le_rfl, ha.valid.2.2.1⟩ 0)
-    exact mul_nonneg (mul_nonneg (by norm_num) hlam) hCs
+    have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hlam) hCs
   · obtain ⟨E, hE, hEq⟩ := pair_transfer a ha hg hm hij
     exact ⟨E, hE, fun _ => hEq⟩
 
@@ -251,18 +255,24 @@ theorem integral_four_congr {F f g h k : ℝ → ℝ} {s : Set ℝ} (hF : ∀ t,
         exact integral_add hf hg
 
 /-- Final arithmetic of the four pieces. -/
-theorem final_arith (a b c d Cs X C8 C9 : ℝ) (hCs : 0 ≤ Cs) (hX : 0 ≤ X) (hC8 : 0 ≤ C8) (hC9 : 0 ≤ C9)
-    (ha : |a| ≤ Cs * X) (hb : |b| ≤ 24 * (Cs * X) + C8 * (Cs * X) + C9 * (Cs * X))
+theorem final_arith (a b c d Cs X C8 C9 Cg : ℝ) (hCs : 0 ≤ Cs) (hX : 0 ≤ X) (hC8 : 0 ≤ C8) (hC9 : 0 ≤ C9)
+    (hCg : 1 ≤ Cg)
+    (ha : |a| ≤ Cg * (Cs * X)) (hb : |b| ≤ 24 * Cg * (Cs * X) + C8 * (Cs * X) + C9 * (Cs * X))
     (hc : |c| ≤ Cs * X) (hd : |d| ≤ Cs * X) :
-    |a + b + c + d| ≤ (27 + C8 + C9) * (1 + Cs) * X := by
+    |a + b + c + d| ≤ Cg * (27 + C8 + C9) * (1 + Cs) * X := by
   have h1 := abs_add_three a b c
   have h2 := abs_add_le (a + b + c) d
-  have e : (27 + C8 + C9) * (1 + Cs) * X =
-      27 * X + 27 * (Cs * X) + C8 * X + C8 * (Cs * X) + C9 * X + C9 * (Cs * X) := by ring
+  have e : Cg * (27 + C8 + C9) * (1 + Cs) * X =
+      Cg * (27 * X + 27 * (Cs * X) + C8 * X + C8 * (Cs * X) + C9 * X + C9 * (Cs * X)) := by ring
   rw [e]
   have n1 : 0 ≤ C8 * X := mul_nonneg hC8 hX
   have n2 : 0 ≤ C9 * X := mul_nonneg hC9 hX
-  linarith
+  have n3 : 0 ≤ Cs * X := mul_nonneg hCs hX
+  have n4 : 0 ≤ C8 * (Cs * X) := mul_nonneg hC8 n3
+  have n5 : 0 ≤ C9 * (Cs * X) := mul_nonneg hC9 n3
+  have g := sub_nonneg.2 hCg
+  nlinarith [mul_nonneg g hX, mul_nonneg g n1, mul_nonneg g n2, mul_nonneg g n3, mul_nonneg g n4,
+    mul_nonneg g n5]
 
 /-- Transverse piece of the signed work: `|∫ C| ≤ Cs (budgetT + budgetW)`. -/
 theorem pieceC_bound {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) {Cs : ℝ}
@@ -386,7 +396,7 @@ theorem growing_work_budget_form_of (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma
     (hG9 : ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
       StressData p a → ∀ (m : ℝ → Finset (Fin n)), GrowingList p m → ∀ {Cs : ℝ} (g : ℝ × Phase → ℝ),
       StressScore p Cs g →
-      |(1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j),
+      |(corrC0 p) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j),
         deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j| ≤
       C * Cs * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
         p.lam * (budgetB p a p.T + p.k * budgetE a p.T) + (excursionBudget p a p.T).toReal)) :
@@ -398,7 +408,7 @@ theorem growing_work_budget_form_of (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma
           p.lam * (budgetB p a p.T + p.k * budgetE a p.T) + (excursionBudget p a p.T).toReal) := by
   obtain ⟨C9, hC9, hG9'⟩ := hG9
   obtain ⟨C8, hC8, hG8'⟩ := radial_remainder_budget sigma B hsigma hsigma' hB
-  refine ⟨27 + C8 + C9, by linarith, ?_⟩
+  refine ⟨ProfileFamily.Cg * (27 + C8 + C9), mul_pos (by linarith [ProfileFamily.one_le]) (by linarith), ?_⟩
   intro n p a hσ hBx ha m hm Cs g hg
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
@@ -433,13 +443,14 @@ theorem growing_work_budget_form_of (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma
   have hgC : ContDiff ℝ 1 (fun z : ℝ × Phase => velGrad g z.1 z.2) := hg.2.1
   have hHC : ContDiff ℝ 1 (fun z : ℝ × Phase => velHess g z.1 z.2) := hg.2.2.1
   choose E hE hEq using fun i j => pair_transfer_all a ha hg hm i j
-  have hc0 : 0 ≤ 24 * p.lam * Cs := mul_nonneg (mul_nonneg (by norm_num) hlam) hCs
-  have hEX : (n:ℝ) * ((n:ℝ) * (24 * p.lam * Cs)) ≤ 24 * (Cs * X) := by
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  have hc0 : 0 ≤ 24 * ProfileFamily.Cg * p.lam * Cs := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hlam) hCs
+  have hEX : (n:ℝ) * ((n:ℝ) * (24 * ProfileFamily.Cg * p.lam * Cs)) ≤ 24 * ProfileFamily.Cg * (Cs * X) := by
     have hnn2 : (n:ℝ) * n ≤ (p.k:ℝ) * p.k := mul_le_mul hnk hnk hn0 hk0
-    calc (n:ℝ) * ((n:ℝ) * (24 * p.lam * Cs)) = ((n:ℝ) * n) * (24 * p.lam * Cs) := by ring
-      _ ≤ ((p.k:ℝ) * p.k) * (24 * p.lam * Cs) := mul_le_mul_of_nonneg_right hnn2 hc0
-      _ = 24 * (Cs * (p.lam * (p.k:ℝ) ^ 2)) := by ring
-      _ ≤ 24 * (Cs * X) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hlkX hCs) (by norm_num)
+    calc (n:ℝ) * ((n:ℝ) * (24 * ProfileFamily.Cg * p.lam * Cs)) = ((n:ℝ) * n) * (24 * ProfileFamily.Cg * p.lam * Cs) := by ring
+      _ ≤ ((p.k:ℝ) * p.k) * (24 * ProfileFamily.Cg * p.lam * Cs) := mul_le_mul_of_nonneg_right hnn2 hc0
+      _ = 24 * ProfileFamily.Cg * (Cs * (p.lam * (p.k:ℝ) ^ 2)) := by ring
+      _ ≤ 24 * ProfileFamily.Cg * (Cs * X) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hlkX hCs) (by positivity)
   have hfun : ∀ t : ℝ, (∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), dimForce p (relR a t i j) *
       inner ℝ (relN a t i j) (velGrad g t (a.x t i, a.v t i) - velGrad g t (a.x t j, a.v t j))) =
       (∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), dimForce p (relR a t i j) *
@@ -474,10 +485,10 @@ theorem growing_work_budget_form_of (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma
     fun i j hij => (Y3_continuousOn a ha hg hij.ne).integrableOn_compact isCompact_Icc
   unfold signedGrowingWork
   rw [integral_four_congr hfun iA iK iC iD]
-  refine final_arith _ _ _ _ Cs X C8 C9 hCs hX0 hC8.le hC9.le ?_ ?_ ?_ ?_
+  refine final_arith _ _ _ _ Cs X C8 C9 ProfileFamily.Cg hCs hX0 hC8.le hC9.le ProfileFamily.one_le ?_ ?_ ?_ ?_
   · refine (growing_spatial_term p a ha m hm g hg).trans ?_
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left hlkX hCs
+    calc Cs * ProfileFamily.Cg * p.lam * (p.k : ℝ) ^ 2 = ProfileFamily.Cg * (Cs * (p.lam * (p.k : ℝ) ^ 2)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hlkX hCs) (zero_le_one.trans ProfileFamily.one_le)
   · rw [memSum_integral_eq hm _ hXKc]
     rw [pairsum_split _ _ _ _ _ (fun i j hij => hEq i j hij)]
     refine (abs_add_three _ _ _).trans ?_

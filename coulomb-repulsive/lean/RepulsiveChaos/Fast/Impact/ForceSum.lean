@@ -4,6 +4,9 @@ public import RepulsiveChaos.Fast.Impact.ImpactCharge
 public import RepulsiveChaos.Fast.Impact.FastSourceBudget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal

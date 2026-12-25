@@ -3,11 +3,24 @@ public import RepulsiveChaos.Stress.Chord.CorrectionPointwise
 public import RepulsiveChaos.Stress.Rest.FrozenBudget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
 open scoped ENNReal
 open StressChord
+
+theorem shell_coef_B (M1 M2 A Cψ R : ℝ) (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2) (hA : 0 ≤ A) (hCψ : 0 ≤ Cψ)
+    (hR : 0 ≤ R) : M2 * Cψ * A * R + M2 * A * R ≤ (M2 + 2 * M1) * A * (Cψ + 1) * R := by
+  have h : 0 ≤ 2 * M1 * A * (Cψ + 1) * R := by positivity
+  nlinarith
+
+theorem shell_coef_C (M1 M2 A Cψ R : ℝ) (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2) (hA : 0 ≤ A) (hCψ : 0 ≤ Cψ)
+    (hR : 0 ≤ R) : 2 * M1 * A * R ≤ (M2 + 2 * M1) * A * (Cψ + 1) * R := by
+  have h : 0 ≤ (M2 * (Cψ + 1) + 2 * M1 * Cψ) * A * R := by positivity
+  nlinarith
 
 /-- Shell pointwise bound for the derivative itself, without dividing by the
 potentially vanishing primitive c(r). -/
@@ -21,8 +34,17 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
       C * (remB p a H τ b i j + remC p a H τ b i j) := by
   obtain ⟨K, hK0, hK⟩ := vw_const
   obtain ⟨Cψ, hCψ0, hCψ⟩ := psi_deriv_le
-  have hε : 0 < alpha / 24 := by positivity
-  refine ⟨48 * (K + 1 / (alpha / 24)), 48 * (4 * K + 4) * (Cψ + 1), by positivity, by positivity, ?_⟩
+  have hM1p : 0 < corrK := corrK_pos
+  have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
+  have hT : 0 ≤ 2 * ProfileFamily.Cg := by linarith
+  have hM1 : 0 ≤ corrK := hM1p.le
+  have hM2 : 0 ≤ (2 * ProfileFamily.Cg) * corrK := mul_nonneg hT hM1
+  have hε : 0 < alpha / (2 * corrK) := by positivity
+  have hKe : 0 ≤ K + 1 / (alpha / (2 * corrK)) := by have := one_div_pos.2 hε; linarith
+  refine ⟨2 * corrK * (2 * ProfileFamily.Cg) * (K + 1 / (alpha / (2 * corrK))),
+    2 * ((2 * ProfileFamily.Cg) * corrK + 2 * corrK) * (4 * K + 4) * (Cψ + 1),
+    mul_nonneg (mul_nonneg (by linarith) hT) hKe,
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith), ?_⟩
   intro n d p hp a P H hH τ c hc b hb i j hband
   have hr : 0 < scaledR a H τ i j := by linarith [hband.1]
   have hH0 : 0 < H := by linarith
@@ -40,33 +62,56 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
   have hℓ0 : 0 ≤ ell p H := by unfold ell; exact div_nonneg hlam (sq_nonneg _)
   have hl : 0 ≤ ell p H * stressMu (scaledR a H τ i j) := mul_nonneg hℓ0 hμ0
   have hμ1 : stressMu (scaledR a H τ i j) = 1 := stressMu_eq_one_of_le hband.2
-  have hS1 : ell p H / 16 ≤ scaledStress p a H τ i j := by
-    let r := scaledR a H τ i j
+  have hS1 : ell p H / (16 * ProfileFamily.Cg) ≤ scaledStress p a H τ i j := by
     have hσ0 : 0 < p.sigma := hp.2.2.2.2.2.1
     have hσ1 : p.sigma < 1 := hp.2.2.2.2.2.2.1
-    have hrpow : r ^ (2:ℝ) ≤ r ^ (2-p.sigma) :=
-      Real.rpow_le_rpow_of_exponent_ge hr hband.2 (by linarith)
-    rw [Real.rpow_two] at hrpow
-    have hrr : (1/16:ℝ) ≤ r^2 := by
-      have hh : 1/4 ≤ r := hband.1
-      nlinarith
-    have he : scaledStress p a H τ i j = ell p H * r^(2-p.sigma) := by
-      unfold scaledStress scaledForce ell
-      rw [dimForce_eq_of_le hσ1 hr hband.2]
-      have hh := rpow_one_sub_sigma_mul (σ := p.sigma) hr
-      change r*(p.lam*r^(1-p.sigma)/H^2) = p.lam/H^2*r^(2-p.sigma)
-      calc
-        _ = p.lam / H^2 * (r * r^(1-p.sigma)) := by ring
-        _ = _ := by rw [show r*r^(1-p.sigma) = r^(2-p.sigma) from hh.symm]
-    rw [he]
-    have h := mul_le_mul_of_nonneg_left (hrr.trans hrpow) hℓ0
+    have henv := env_le_dimForce hσ0 hσ1 hlam hr
+    have hmin : scaledR a H τ i j ≤ min (scaledR a H τ i j ^ (1 - p.sigma)) (scaledR a H τ i j ^ (-2:ℝ)) := by
+      refine le_min ?_ ?_
+      · conv_lhs => rw [← Real.rpow_one (scaledR a H τ i j)]
+        exact Real.rpow_le_rpow_of_exponent_ge hr hband.2 (by linarith)
+      · calc scaledR a H τ i j ≤ 1 := hband.2
+          _ ≤ scaledR a H τ i j ^ (-2:ℝ) :=
+            Real.one_le_rpow_of_pos_of_le_one_of_nonpos hr hband.2 (by norm_num)
+    have h1 := mul_le_mul_of_nonneg_left hmin hlam
+    have h2 : p.lam * scaledR a H τ i j ≤ ProfileFamily.Cg * dimForce p (scaledR a H τ i j) := by
+      have := mul_le_mul_of_nonneg_left henv hCg0.le
+      rw [← mul_assoc, mul_inv_cancel₀ hCg0.ne', one_mul] at this
+      linarith
+    have hrr : (1/4 : ℝ) ≤ scaledR a H τ i j := hband.1
+    have hH2 : 0 < H ^ 2 := by positivity
+    set r := scaledR a H τ i j with hrdef
+    set F := dimForce p r with hFdef
+    have hF' : p.lam * r / ProfileFamily.Cg ≤ F := by
+      rw [div_le_iff₀ hCg0]; linarith
+    have hr2 : (1/16 : ℝ) ≤ r ^ 2 := by nlinarith
+    have e1 : r * (F / H ^ 2) ≥ r * (p.lam * r / ProfileFamily.Cg / H ^ 2) :=
+      mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hF' hH2.le) hr.le
+    have e2 : r * (p.lam * r / ProfileFamily.Cg / H ^ 2) = (p.lam / (ProfileFamily.Cg * H ^ 2)) * r ^ 2 := by
+      field_simp
+    have e3 : p.lam / H ^ 2 / (16 * ProfileFamily.Cg) = (p.lam / (ProfileFamily.Cg * H ^ 2)) * (1/16) := by
+      field_simp
+    have e4 : (p.lam / (ProfileFamily.Cg * H ^ 2)) * (1/16) ≤ (p.lam / (ProfileFamily.Cg * H ^ 2)) * r ^ 2 :=
+      mul_le_mul_of_nonneg_left hr2 (by positivity)
+    unfold scaledStress scaledForce ell
+    rw [e3]
     linarith
-  have hc12 : |ell p H / 2| ≤ 12 * scaledStress p a H τ i j := by
+  have hc12 : |ell p H / 2| ≤ corrK * scaledStress p a H τ i j := by
     rw [abs_of_nonneg (by positivity : 0 ≤ ell p H/2)]
-    linarith
-  have hc24 : |ell p H/2| ≤ 24 * (ell p H * stressMu (scaledR a H τ i j)) := by
+    have hk : 12 * ProfileFamily.Cg ^ 2 ≤ corrK := le_refl _
+    have h1 : corrK * (ell p H / (16 * ProfileFamily.Cg)) ≤ corrK * scaledStress p a H τ i j :=
+      mul_le_mul_of_nonneg_left hS1 hM1
+    have h2 : corrK * (ell p H / (16 * ProfileFamily.Cg)) = 12 * ProfileFamily.Cg ^ 2 *
+        (ell p H / (16 * ProfileFamily.Cg)) := rfl
+    have h3 : 12 * ProfileFamily.Cg ^ 2 * (ell p H / (16 * ProfileFamily.Cg)) = 3 / 4 * ProfileFamily.Cg * ell p H := by
+      field_simp; ring
+    have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+    nlinarith [mul_nonneg hℓ0 (sub_nonneg.2 hCg1)]
+  have hc24 : |ell p H/2| ≤ ((2 * ProfileFamily.Cg) * corrK) * (ell p H * stressMu (scaledR a H τ i j)) := by
     rw [abs_of_nonneg (by positivity : 0 ≤ ell p H/2),hμ1]
-    linarith
+    have hk := corrK_ge_twelve
+    have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+    nlinarith [mul_nonneg hℓ0 (mul_nonneg (sub_nonneg.2 hCg1) (sub_nonneg.2 hk)), mul_nonneg hℓ0 (sub_nonneg.2 hk), mul_nonneg hℓ0 (sub_nonneg.2 hCg1)]
   have hΘ0 : 0 ≤ thetaW a H b i j τ := by
     unfold thetaW chiU
     exact integral_nonneg fun u => mul_nonneg (velocityWeight_facts.2.1 _).1.le (by positivity)
@@ -84,12 +129,12 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
     rw [← Real.norm_eq_abs]
     refine ((fderiv ℝ stressPsi (scaledW a H τ i j)).le_opNorm _).trans ?_
     exact mul_le_mul (hCψ _) (norm_sub_le _ _) (norm_nonneg _) (mul_nonneg hCψ0 hind)
-  have hE4a := arith_E4a (ell p H / 2)
+  have hE4a := arith_E4a ((2 * ProfileFamily.Cg) * corrK) (ell p H / 2)
     (fderiv ℝ stressPsi (scaledW a H τ i j) (scaledAccel p a H τ i - scaledAccel p a H τ j))
     (∫ u in Icc (0:ℝ) 1, ciInner a P H τ (c.test b) b i j u)
     (ell p H * stressMu (scaledR a H τ i j)) (if ‖scaledW a H τ i j‖ ≤ 11 then (1:ℝ) else 0)
     (‖scaledAccel p a H τ i‖ + ‖scaledAccel p a H τ j‖) (thetaW a H b i j τ) Cψ (4 * K + 4)
-    hc24 hDb (ciInner_int_bound K hK0 hK a P H τ b (c.test b) hφ i j hn) hl hind
+    hM2 hc24 hDb (ciInner_int_bound K hK0 hK a P H τ b (c.test b) hφ i j hn) hl hind
     (by positivity) hΘ0 hCψ0 (by linarith)
   have hSN : scaledStress p a H τ i j * ‖nDot a H τ i j‖ =
       scaledForce p a H τ i j * ‖perpW a H τ i j‖ := by
@@ -100,7 +145,7 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
         = (scaledR a H τ i j * (scaledR a H τ i j)⁻¹) *
             (scaledForce p a H τ i j * ‖perpW a H τ i j‖) := by ring
       _ = scaledForce p a H τ i j * ‖perpW a H τ i j‖ := by rw [mul_inv_cancel₀ hr.ne', one_mul]
-  have hE4b := arith_E4b (ell p H / 2) (stressPsi (scaledW a H τ i j))
+  have hE4b := arith_E4b corrK ((2 * ProfileFamily.Cg) * corrK) (2 * ProfileFamily.Cg) (ell p H / 2) (stressPsi (scaledW a H τ i j))
     (scaledStress p a H τ i j) (ell p H * stressMu (scaledR a H τ i j))
     (if ‖scaledW a H τ i j‖ ≤ 11 then (1:ℝ) else 0)
     (‖scaledAccel p a H τ i‖ + ‖scaledAccel p a H τ j‖) (thetaW a H b i j τ) ‖nDot a H τ i j‖
@@ -110,15 +155,16 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
     (∫ u in Icc (0:ℝ) 1, velocityWeight (Vu a H τ i j u - frameVec b) *
       quad (c.test b) (Zu a P H τ b i j u) (Hu a P H τ b i j u))
     (pressureTerm p a P H τ b (c.test b) i j) (remA p a P H τ (c.test b) b i j)
-    (remB p a H τ b i j) (remC p a H τ b i j) K (alpha / 24)
-    hc12 hc24 hΨ0 hΨi hind hS0 (by positivity) hΘ0 (norm_nonneg _) hA0 hB0 hε hK0 hl hSN rfl rfl
-    (arith_RA _ _ _ _ _ hΨ0 hB0 hS2) rfl
+    (remB p a H τ b i j) (remC p a H τ b i j) K (alpha / (2 * corrK))
+    hM1 hM2 hc12 hc24 hΨ0 hΨi hind hS0 (by positivity) hΘ0 (norm_nonneg _) hA0 hB0 hε hK0 hl hSN rfl rfl
+    (arith_RA (2 * ProfileFamily.Cg) _ _ _ _ _ hΨ0 hB0 hS2) rfl
   have hE4b' : |ell p H / 2 *
       (stressPsi (scaledW a H τ i j) * ∫ u in Icc (0 : ℝ) 1, ciInnerDeriv p a P H τ (c.test b) b i j u)| ≤
-      24 * (4 * K + 4) * remB p a H τ b i j + 24 * (4 * K + 4) * remC p a H τ b i j +
-        24 * (K + 1 / (alpha / 24)) * remA p a P H τ (c.test b) b i j +
-        12 * (alpha / 24) * pressureTerm p a P H τ b (c.test b) i j := by
-    have hCd := ciInnerDeriv_int_bound K hK0 hK p a P H τ (c.test b) hφ b i j hn (alpha / 24) hε
+      ((2 * ProfileFamily.Cg) * corrK) * (4 * K + 4) * remB p a H τ b i j +
+        2 * corrK * (4 * K + 4) * remC p a H τ b i j +
+        corrK * (2 * ProfileFamily.Cg) * (K + 1 / (alpha / (2 * corrK))) * remA p a P H τ (c.test b) b i j +
+        corrK * (alpha / (2 * corrK)) * pressureTerm p a P H τ b (c.test b) i j := by
+    have hCd := ciInnerDeriv_int_bound K hK0 hK p a P H τ (c.test b) hφ b i j hn (alpha / (2 * corrK)) hε
     have hmul := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hCd hΨ0)
       (abs_nonneg (ell p H / 2))
     rw [abs_mul, abs_mul, abs_of_nonneg hΨ0]
@@ -142,19 +188,27 @@ theorem shell_ciDeriv_pointwise (alpha : ℝ) (halpha : 0 < alpha) :
     mul_nonneg (mul_nonneg (mul_nonneg (scaledForce_nonneg p hp a H τ i j) (norm_nonneg _)) hind) hΘ0
   have hX := hX4.trans (add_le_add hE4a hE4b')
   change |ell p H/2 * ciDeriv p a P H τ (c.test b) b i j| ≤
-    24*Cψ*(4*K+4)*remB p a H τ b i j + (24*(4*K+4)*remB p a H τ b i j +
-      24*(4*K+4)*remC p a H τ b i j + 24*(K+1/(alpha/24))*remA p a P H τ (c.test b) b i j +
-      12*(alpha/24)*pressureTerm p a P H τ b (c.test b) i j) at hX
+    ((2 * ProfileFamily.Cg) * corrK) * Cψ * (4*K+4) * remB p a H τ b i j +
+      (((2 * ProfileFamily.Cg) * corrK) * (4*K+4) * remB p a H τ b i j +
+      2 * corrK * (4*K+4) * remC p a H τ b i j +
+      corrK * (2 * ProfileFamily.Cg) * (K+1/(alpha/(2 * corrK))) * remA p a P H τ (c.test b) b i j +
+      corrK * (alpha/(2 * corrK)) * pressureTerm p a P H τ b (c.test b) i j) at hX
   have hh : ell p H * |ciDeriv p a P H τ (c.test b) b i j| =
       2 * |(ell p H/2) * ciDeriv p a P H τ (c.test b) b i j| := by
     rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ ell p H/2)]
     ring
   rw [hh]
-  have hcoeff : 48 * (4*K+4) * remC p a H τ b i j ≤
-      48*(4*K+4)*(Cψ+1)*remC p a H τ b i j := by
-    apply mul_le_mul_of_nonneg_right _ hRC0
-    nlinarith [mul_nonneg (show 0 ≤ 4*K+4 by linarith) hCψ0]
-  linarith only [hX,hcoeff]
+  have hK4 : 0 ≤ 4*K+4 := by linarith
+  have hαe : corrK * (alpha / (2 * corrK)) = alpha / 2 := by field_simp
+  have hRB' : ((2 * ProfileFamily.Cg) * corrK) * Cψ * (4*K+4) * remB p a H τ b i j +
+      ((2 * ProfileFamily.Cg) * corrK) * (4*K+4) * remB p a H τ b i j ≤
+      ((2 * ProfileFamily.Cg) * corrK + 2 * corrK) * (4*K+4) * (Cψ+1) * remB p a H τ b i j :=
+    shell_coef_B _ _ _ _ _ hM1 hM2 hK4 hCψ0 hRB0
+  have hRC' : 2 * corrK * (4*K+4) * remC p a H τ b i j ≤
+      ((2 * ProfileFamily.Cg) * corrK + 2 * corrK) * (4*K+4) * (Cψ+1) * remC p a H τ b i j :=
+    shell_coef_C _ _ _ _ _ hM1 hM2 hK4 hCψ0 hRC0
+  rw [hαe] at hX
+  linarith only [hX, hRB', hRC']
 
 
 /-- B7. The shell derivative budget, with exact frozen coefficients. -/

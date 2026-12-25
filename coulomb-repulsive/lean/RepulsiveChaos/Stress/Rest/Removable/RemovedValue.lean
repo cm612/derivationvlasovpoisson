@@ -10,6 +10,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.Defs
 `entryTime p m i` is the first time in `[0, T]` at which label `i` is present. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

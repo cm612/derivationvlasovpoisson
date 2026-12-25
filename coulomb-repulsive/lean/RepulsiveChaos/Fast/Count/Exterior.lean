@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Budgets
 public import RepulsiveChaos.Fast.Impact.SpeedIntegral
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal

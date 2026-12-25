@@ -9,6 +9,9 @@ For `0 ≤ t ≤ Tn` the velocity map `u ↦ positiveBump (freeCoordinate Tn t (
 using the bump packing bound gives `‖velGrad (nominalRemovableMajorant Tn b) t z‖ ≤ 2 Cpk`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

@@ -8,6 +8,9 @@ The nominal bound `removed_value_budget_nominal` with `Tn = p.T` gives the froze
 `p.T = 0` every removal time is `0`, and the packing bound on the entry points gives the claim directly. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

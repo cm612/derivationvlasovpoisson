@@ -4,11 +4,13 @@ public import RepulsiveChaos.Blocks.Bumps.SignedGen
 public import RepulsiveChaos.Blocks.Bumps.Family
 public import RepulsiveChaos.Blocks.Rescale
 public import RepulsiveChaos.Long.Endgame
+public import RepulsiveChaos.Infra.ProfileMin
 
 /-! # Part EB2: `encounter_bump_work_bound` (signed work of the encounter bumps at the end of a block). -/
 
 @[expose] public section
 namespace RepulsiveChaos.BlockTestSplit
+open scoped RepulsiveChaos.MinProfile
 open MeasureTheory Set Classical
 
 /-- `logScale N ≤ K N^{δ/4}` for `N ≥ 1`. -/

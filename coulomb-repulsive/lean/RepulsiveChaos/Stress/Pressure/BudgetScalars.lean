@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Pressure.FastCount
 public import RepulsiveChaos.Stress.Pressure.MixActual
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -54,42 +57,40 @@ theorem pressure_dyadic_logCap (p : StressParams) (hp : p.Valid) :
     nlinarith [mul_le_mul_of_nonneg_left hLn (show 0 ≤ 2*p.D by positivity)]
 
 theorem pressure_dimForce_nonneg (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 ≤ r) :
-    0 ≤ dimForce p r := by
-  have h := hp.2.2.2.2.2.2.2.1
-  unfold dimForce
-  positivity
+    0 ≤ dimForce p r :=
+  dimForce_nonneg hp.2.2.2.2.2.2.2.1.le hr
 
 theorem pressure_dimForce_le_lam (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 ≤ r) :
-    dimForce p r ≤ p.lam := by
-  have hlam := hp.2.2.2.2.2.2.2.1
-  have hexp : 0 ≤ 1-p.sigma := by linarith [hp.2.2.2.2.2.2.1]
-  unfold dimForce
-  conv_rhs => rw [← mul_one p.lam]
-  apply mul_le_mul_of_nonneg_left _ hlam.le
-  by_cases h : r ≤ 1
-  · exact (min_le_left _ _).trans (by simpa using Real.rpow_le_rpow hr h hexp)
-  · exact (min_le_right _ _).trans (by
-      simpa using Real.rpow_le_rpow_of_nonpos (by norm_num : (0:ℝ)<1) (le_of_not_ge h) (by norm_num : (-2:ℝ)≤0))
+    dimForce p r ≤ ProfileFamily.Cg * p.lam :=
+  dimForce_le_Cg_lam hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1.le hr
 
 theorem pressure_dimForce_dyadic (p : StressParams) (hp : p.Valid) (r : ℝ) (j : ℕ)
-    (hr : (2:ℝ)^j < r) : dimForce p r ≤ p.lam*(((2:ℝ)^j)⁻¹)^2 := by
-  have hlam := hp.2.2.2.2.2.2.2.1
-  unfold dimForce
-  apply mul_le_mul_of_nonneg_left _ hlam.le
-  refine (min_le_right _ _).trans ?_
-  have hh := Real.rpow_le_rpow_of_nonpos (by positivity : 0 < (2:ℝ)^j) hr.le (by norm_num : (-2:ℝ)≤0)
-  rw [Real.rpow_neg (by positivity : 0 ≤ (2:ℝ)^j),Real.rpow_two,← inv_pow] at hh
-  exact hh
+    (hr : (2:ℝ)^j < r) : dimForce p r ≤ ProfileFamily.Cg * p.lam*(((2:ℝ)^j)⁻¹)^2 := by
+  have hr0 : 0 < r := lt_trans (by positivity) hr
+  have hh0 := dimForce_le_inv_sq hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1.le hr0
+  rw [Real.rpow_neg hr0.le, Real.rpow_two] at hh0
+  have hC := zero_le_one.trans (ProfileFamily.one_le)
+  have hl := hp.2.2.2.2.2.2.2.1
+  calc dimForce p r ≤ ProfileFamily.Cg * (p.lam * (r^2)⁻¹) := hh0
+    _ ≤ ProfileFamily.Cg * (p.lam * (((2:ℝ)^j)⁻¹)^2) := by
+        have h2 : (r^2)⁻¹ ≤ (((2:ℝ)^j)⁻¹)^2 := by
+          rw [inv_pow]
+          exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) hr.le 2)
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 hl.le) hC
+    _ = _ := by ring
 
 theorem pressure_dimForce_le_mu_sq (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 ≤ r) :
-    dimForce p r ≤ 4*p.lam*stressMu r^2 := by
+    dimForce p r ≤ 4*(ProfileFamily.Cg*p.lam)*stressMu r^2 := by
   have hL := hp.2.2.2.2.2.2.2.1
+  have hC := zero_le_one.trans (ProfileFamily.one_le (self := inferInstance))
+  have hCl : 0 ≤ ProfileFamily.Cg * p.lam := mul_nonneg hC hL.le
   by_cases h : 2 ≤ r
   · rw [pressure_mu_large _ h]
-    have hh : dimForce p r ≤ p.lam*r^(-2:ℝ) :=
-      mul_le_mul_of_nonneg_left (min_le_right _ _) hL.le
+    have hr0 : 0 < r := by linarith
+    have hh : dimForce p r ≤ ProfileFamily.Cg * (p.lam*r^(-2:ℝ)) :=
+      dimForce_le_inv_sq hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hL.le hr0
     rw [Real.rpow_neg hr,Real.rpow_two,← inv_pow] at hh
-    exact hh.trans (by nlinarith [mul_nonneg hL.le (sq_nonneg r⁻¹)])
+    exact hh.trans (by nlinarith [mul_nonneg hCl (sq_nonneg r⁻¹)])
   · have hden : 1+smoothSwitch (r-1)*(r-1) ≤ 2 := by
       have hs := smoothSwitch_mem_Icc (r-1)
       by_cases h₁ : r ≤ 1
@@ -101,6 +102,6 @@ theorem pressure_dimForce_le_mu_sq (p : StressParams) (hp : p.Valid) (r : ℝ) (
       simpa using h
     have hh := pressure_dimForce_le_lam p hp r hr
     have hm : (1:ℝ) ≤ 4*stressMu r^2 := by nlinarith [sq_nonneg (stressMu r-1/2)]
-    nlinarith [mul_le_mul_of_nonneg_left hm hL.le]
+    nlinarith [mul_le_mul_of_nonneg_left hm hCl]
 
 end RepulsiveChaos

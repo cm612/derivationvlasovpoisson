@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.WkFixedUnif
 public import ChaosF.Section3.WorkDefs
 public import ChaosF.Setting.CutoffBound
 
@@ -24,8 +25,8 @@ namespace Work
 /-- **Estimates on the fixed set.**  Uniform in `ζ`. -/
 theorem fixed_bounds_unif (Cz : ℝ) (Δ C₀ : ℝ) (hΔ : sigmaStar < Δ) (hC₀ : 0 < C₀) (D : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ ζ : ℝ → ℝ, Cutoff ζ → CutoffBound Cz ζ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (P : Pars) (A : Finset (Fin N)) (entry : Fin N → ℝ) (γ : ℝ → Config N) (tf : ℝ),
-      Data ζ P Δ C₀ D A entry γ tf → FixedBounds ζ P A γ tf (C * logScale N ^ m) := by
-  sorry
+      Data ζ P Δ C₀ D A entry γ tf → FixedBounds ζ P A γ tf (C * logScale N ^ m) :=
+  ChaosF.Proofs.fixed_unif Cz Δ C₀ hΔ hC₀ D
 
 /-- **Estimates on the fixed set.** -/
 theorem fixed_bounds (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (Δ C₀ : ℝ) (hΔ : sigmaStar < Δ) (hC₀ : 0 < C₀) (D : ℕ) :
