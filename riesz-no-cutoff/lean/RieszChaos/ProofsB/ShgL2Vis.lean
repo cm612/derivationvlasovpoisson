@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.ShlVisit2
-public import RieszChaos.ProofsB.ShlStatements
+public import RieszChaos.ProofsB.ShlDefs
 public import RieszChaos.ProofsB.MshKernelFub
 
 /-!

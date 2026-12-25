@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.ProofsB.ShgL2Core
 public import RieszChaos.ProofsB.ShgL2Pt
-public import RieszChaos.ProofsB.ShlStatements
+public import RieszChaos.ProofsB.ShlDefs
 
 /-!
 # M1 L² bounds (TeX eq:shell, second line): `shl_M1_L2_thm`
