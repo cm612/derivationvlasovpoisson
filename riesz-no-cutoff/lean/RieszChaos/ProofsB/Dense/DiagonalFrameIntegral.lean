@@ -13,13 +13,14 @@ open scoped ENNReal
 /-- The time/relative-position/relative-velocity integral is O(t ξ² log m)
 at each anchor phase point. Multiplying by the anchor velocity volume
 and two short-distance score differences yields the diagonal ξ⁷ factor. -/
-theorem dense_frame_diagonal_anchor_integral {α T L : ℝ} {f : ℝ → Phase → ℝ}
-    {Φ : ℝ → ℝ → Phase → Phase} (hT : 0<T) (hΦ : IsVlasovFrame α T f Φ)
-    (hL : 0≤L)
-    (hlip : ∀ s ∈ profileTimeInterval T, ∀ z z' : Phase,
-      ‖rieszField α f s z.1-rieszField α f s z'.1‖≤L*phaseDist z z')
+theorem dense_diagonal_anchor_integral_of_convolution {τ : ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hp : ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y v w : Pos) (d : ℝ), 0 < d →
+      (∫⁻ z : Pos, ENNReal.ofReal (((d+‖z‖)^2 *
+        (d+‖(Φ t s (y+z,v)).1-(Φ t s (y,w)).1‖)^2)⁻¹)) ≤
+        ENNReal.ofReal (648*Real.pi/(d+|t-s| *‖v-w‖))) 
     (m ξ t : ℝ) (hm : 2≤m) (hξ : 0<ξ) (hξ1 : ξ≤1) (ht : 0≤t)
-    (ht1 : t≤1) (htτ : 2*t≤denseFrameHorizon T L) (y v : Pos) :
+    (ht1 : t≤1) (htτ : 2*t≤τ) (y v : Pos) :
     let d := (m^4)⁻¹
     (∫⁻ s in Ioc (0:ℝ) t, ∫⁻ w in ball (0:Pos) (4*ξ), ∫⁻ h in Ioc (0:ℝ) t,
       ∫⁻ z : Pos, ENNReal.ofReal (((d+‖z‖)^2 *
@@ -35,13 +36,12 @@ theorem dense_frame_diagonal_anchor_integral {α T L : ℝ} {f : ℝ → Phase �
     dsimp [d]
     have : 0<m := by linarith
     positivity
-  have hp := dense_frame_two_time_convolution_uniform hT hΦ L hL hlip
   have hpoint (s h : ℝ) (hs : s∈Ioc (0:ℝ) t) (hh : h∈Ioc (0:ℝ) t) (w : Pos) :
       (∫⁻ z : Pos, ENNReal.ofReal (((d+‖z‖)^2 *
         (d+‖(Φ (s+h) s (y+z,v+w)).1-(Φ (s+h) s (y,v)).1‖)^2)⁻¹)) ≤
         ENNReal.ofReal K * ENNReal.ofReal ((d+h*‖w‖)⁻¹) := by
-    have hS : s∈Icc (0:ℝ) (denseFrameHorizon T L) := ⟨hs.1.le,by linarith [hs.2]⟩
-    have hH : s+h∈Icc (0:ℝ) (denseFrameHorizon T L) := ⟨by linarith [hs.1,hh.1],
+    have hS : s∈Icc (0:ℝ) (τ) := ⟨hs.1.le,by linarith [hs.2]⟩
+    have hH : s+h∈Icc (0:ℝ) (τ) := ⟨by linarith [hs.1,hh.1],
       by linarith [hs.2,hh.2]⟩
     have H := hp s hS (s+h) hH y (v+w) v d hd
     rw [show s+h-s=h by ring,show v+w-v=w by abel,abs_of_pos hh.1] at H
@@ -74,5 +74,21 @@ theorem dense_frame_diagonal_anchor_integral {α T L : ℝ} {f : ℝ → Phase �
       congr 1
       dsimp [K]
       ring
+
+theorem dense_frame_diagonal_anchor_integral {α T L : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase} (hT : 0<T) (hΦ : IsVlasovFrame α T f Φ)
+    (hL : 0≤L)
+    (hlip : ∀ s ∈ profileTimeInterval T, ∀ z z' : Phase,
+      ‖rieszField α f s z.1-rieszField α f s z'.1‖≤L*phaseDist z z')
+    (m ξ t : ℝ) (hm : 2≤m) (hξ : 0<ξ) (hξ1 : ξ≤1) (ht : 0≤t)
+    (ht1 : t≤1) (htτ : 2*t≤denseFrameHorizon T L) (y v : Pos) :
+    let d := (m^4)⁻¹
+    (∫⁻ s in Ioc (0:ℝ) t, ∫⁻ w in ball (0:Pos) (4*ξ), ∫⁻ h in Ioc (0:ℝ) t,
+      ∫⁻ z : Pos, ENNReal.ofReal (((d+‖z‖)^2 *
+        (d+‖(Φ (s+h) s (y+z,v+w)).1-(Φ (s+h) s (y,v)).1‖)^2)⁻¹)) ≤
+      ENNReal.ofReal ((648*224)*Real.pi^2*t*ξ^2*Real.log m) := by
+  exact dense_diagonal_anchor_integral_of_convolution
+    (dense_frame_two_time_convolution_uniform hT hΦ L hL hlip)
+    m ξ t hm hξ hξ1 ht ht1 htτ y v
 
 end RieszChaos.ProofsB

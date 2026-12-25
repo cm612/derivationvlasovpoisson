@@ -2126,3 +2126,8 @@ A single exact local perturbation series has appropriate support and all sparse 
 ### 2026-12-25 19:14 UTC — W2 Part B: Dense/FrameConvolution
 Expose the verified two-time convolution on an exact interval from the free-transport error. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalFrameIntegral
+Derive the exact logarithmic anchor budget on any interval with the checked convolution. Pinned Lake build and standard-only axiom check passed.
+
