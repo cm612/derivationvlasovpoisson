@@ -1888,3 +1888,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:20 UTC — N6 complement vector L1
 
 `mid_vector_fintype_l1`: centered vector sum bound over arbitrary finite index type, exact sqrt cardinality; proved via measure-preserving reindexing. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:22 UTC — N6 conditional arbitrary index set
+
+`mid_conditional_fintype_lintegral`: conditional centered L1 bound with arbitrary finite complement cardinality, unbounded nonnegative frozen coefficient. Standard axioms only, strict Lean passed.
