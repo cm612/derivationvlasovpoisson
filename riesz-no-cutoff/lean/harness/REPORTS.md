@@ -1628,3 +1628,7 @@ Strict Lean and standard axioms: `mid_actual_impulse_second_velocity_derivative`
 ### Dot P — 2026-12-25 19:36 UTC — N2 actual second-velocity impulse rows
 
 Strict Lean, standard axioms: `mid_actual_second_impulse_derivative_rows` proves the two orientations of the second-mark A/LU derivative at C (J+1) L² B^d.
+
+### Dot P — 2026-12-25 19:37 UTC — N2 weighted derivative impulse domination
+
+Strict Lean, standard axioms: `mid_weighted_impulse_domination` integrates both instantaneous raw orientations into the same physical spatial and velocity shell-sum majorants.
