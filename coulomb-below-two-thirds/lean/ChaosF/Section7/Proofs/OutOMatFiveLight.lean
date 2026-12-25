@@ -29,7 +29,7 @@ theorem out_o_mat_five_light_bound {N : ℕ} (F : Pred) (L : Restart N) (back th
     ∑ a∈Finset.univ.filter (fun a : Fin 5→Fin N=>
       (∀ q,a q∈S₀) ∧ a 0∈S ∧ a 1∈S ∧ a 2∈S ∧
       (a (if third then 2 else 0)≠a 3 ∧ L.I.Bker F.E back (rr L) (Z (a (if third then 2 else 0))) (Z (a 3))≤1) ∧
-      (a 3≠a 4 ∧ L.I.near F.E back (Z (a 3)) (Z (a 4)))),
+      (a 3≠a 4 ∧ L.I.pr F.E back (Z (a 3)) (Z (a 4)) ≤ rr L)),
       out_o_mat_five_actual F L back third κ z a Z≤
       2*Real.exp 1*A₀+2*k*5*(5*(Λ₁*(charge N/z^2))*Λ₁*Λ₀*(Λ₀*(2*logScale N*Real.sqrt (L.I.h/likelihoodScale N)))) := by
   classical
@@ -120,7 +120,7 @@ theorem out_o_mat_five_light_bound {N : ℕ} (F : Pred) (L : Restart N) (back th
       _ ≤ _ := hDr j
   let Good := fun a : Fin 5→Fin N=>(∀ q,a q∈S₀) ∧ a 0∈S ∧ a 1∈S ∧ a 2∈S ∧
     (a (if third then 2 else 0)≠a 3 ∧ L.I.Bker F.E back (rr L) (Z (a (if third then 2 else 0))) (Z (a 3))≤1) ∧
-    (a 3≠a 4 ∧ L.I.near F.E back (Z (a 3)) (Z (a 4)))
+    (a 3≠a 4 ∧ L.I.pr F.E back (Z (a 3)) (Z (a 4)) ≤ rr L)
   let w := fun a : Fin 5→Fin N=>if Good a then (1:ℝ) else 0
   have hw (a : Fin 5→Fin N) : 0≤w a ∧ w a≤1 := by unfold w; split_ifs <;> norm_num
   let U := fun a : Fin 5→Fin N=>out_o_mat_five_actual F L back third κ z a Z

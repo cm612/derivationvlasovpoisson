@@ -19,7 +19,7 @@ theorem out_o_mat_five_heavy_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
       let μ := productLaw F.E.f (L.I.from' back) N
       ∃ G : Set (Config N),MeasurableSet G ∧ μ Gᶜ≤ENNReal.ofReal (Real.exp (-(k:ℝ))) ∧
         ∀ Z∈G,∀ (S₀ : Finset (Fin N)) (Λ₀ : ℝ),L.I.Prices F.E back Λ₀ S₀ Z→
-          (∀ i,∑ l∈S₀.erase i,min 1 (L.I.Bker F.E back (rr L) (Z i) (Z l))≤Λ₀)→
+          (∀ i∈S₀,∑ l∈S₀.erase i,min 1 (L.I.Bker F.E back (rr L) (Z i) (Z l))≤Λ₀)→
           ∃ O : Finset (Fin N),(O.card:ℝ)≤(1+(⌈Λ₀⌉₊:ℝ))^2*(5*(2*Real.exp 1+10)*k) ∧
             ∀ S⊆S₀\O,
             ∑ a∈Finset.univ.filter (fun a : Fin 5→Fin N=>
@@ -53,7 +53,7 @@ theorem out_o_mat_five_heavy_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
     rw [←he]
     exact h.2
   have hDB (i : Fin N) (hi : i∈S₀) : (S₀.filter (B i)).card≤⌈Λ₀⌉₊ :=
-    matrix_heavy_degree S₀ (fun i j=>L.I.Bker F.E back (rr L) (Z i) (Z j)) (fun i j=>(hB₀ _ _).1) Λ₀ (fun i _=>hcap i) i hi
+    matrix_heavy_degree S₀ (fun i j=>L.I.Bker F.E back (rr L) (Z i) (Z j)) (fun i j=>(hB₀ _ _).1) Λ₀ hcap i hi
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by have := hF.two; omega)
   have hτ' : 1 ≤ scLam N := Real.one_le_rpow (by exact_mod_cast (show 1 ≤ N by have := hF.two; omega)) (by norm_num [eta])
   have hh : 0<L.I.h := by
