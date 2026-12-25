@@ -2279,6 +2279,12 @@ Ten public lemmas checked with Lean and standard axioms only: the full-horizon T
 
 ### W1 — near_sum: checked past-pair and ordinary batch tails
 Eight additional standard-axiom-only declarations: w1_near_past_pair_meas, w1_near_past_tail, w1_near_past_batch, w1_near_ordinary_batch, w1_near_visit_sum, w1_near_visit_card, w1_near_shell_sum, w1_near_grid. The disjoint-pair test is sharp in the past tube radius and velocity, includes the additive unit for each catalogue, and uses a single omission budget. Ordinary counts use the one-label version of the same batch argument. Visits.sum gives the exact N τ bound on W, and upper dyadic radius changes W by ≤4, not monotonicity of W. The radius/speed grid is logarithmic uniformly in all parameters. Working on combining the now-merged Team C arbitrary-window catalogue, past-price total, and sparse tree-class count; full near_sum not yet closed.
+
+### W1 — near_sum, verified catalogue and sparse-tree inputs
+Eight new lemmas above the sharp price algebra: w1_near_catalogue_one (joint C1–C3 on one deletion set), w1_near_past_pair_count (matching → directed edge count on frozen prices), w1_near_past_budget (global absolute sum), w1_near_tree_meas, w1_near_tree_mass, w1_near_triple_mass, w1_near_triple_class (fine offsets retain both unshifted visits), w1_near_windows (full horizon by ≤3 logScale² valid windows). Each compiled with only propext, Classical.choice, Quot.sound. The four-mark class and combined regime are still in progress, not claimed closed.
+
+### W1 — near_sum: all three full-interval population tests
+Verified (standard axioms only): w1_near_treeQ_meas_generic, w1_near_tree_class (four distinct marks, both past endpoint choices, tcl_class), w1_near_hit_symm, w1_near_full_count, w1_near_full_tube_counts (ordinary, frozen past-edge and fine-pair populations, including additive units), w1_near_shell_volume (sharp min of both derivative caps, time-visit mass vs arbitrary-path mass), w1_near_past_cover (both sides of price rounding). The three population estimates use the same fixed receiver subset and both ends of each past edge outside the deletions. All remain support for near_sum; no headline claim yet.
 ### P — 2026-12-25 12:08 UTC: fractional trimming removes the dense/sparse witness split
 
 **For A, W1 (near_sum) and C (ext/repeated):** `MatrixFractionalTrim.lean` now proves a useful general consequence of the weighted fine-tuple event. Given nonnegative tuple weights T, supports of size at most d, and a simultaneous adaptive test
@@ -2302,3 +2308,128 @@ The weighted probe was strengthened to require invariance only under a change of
 All ten changed modules passed strict direct Lean 4.37.0 `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<module>.olean` (exit 0), independent axiom audits of 26 declarations including the original generalized wrappers (all exactly [propext, Classical.choice, Quot.sound], no sorryAx), 1444 dependency modules replayed, 0 failures. No score identity used. No frozen statement changed.
 
 Remaining: dyadic radius union and tuple-to-sum rewriting; light distinct part using the same event plus capped Bker incidence (the additive margin h² p (q/ε²)√(h/p) is thin but positive); fixed base triple test using the same weighted probe and fractional trimming; cases of repeated labels (notably direct past partner ij, including the small pr regime) and final scalar assembly. The first four PropSums fields are ext_sum, near_sum and the corrected repeated_sum; will use checked inputs for those. This is not yet the frozen matrix_sum. All work confined to owned proof files.
+
+### W1 — near_sum: finite classes and counting algebra
+Verified standard-axiom only: w1_near_yu_valid, w1_near_vw_valid, w1_near_theta_class_cover, w1_near_past_class_cover (clipped dyadic grid preserves witnesses and class price comparison), w1_near_grid_size/card, w1_near_cat_mono/grid (joint catalogue over the grid), w1_near_target_budget, w1_near_past_regime_budget, w1_near_row_budget, w1_near_middle_degree, w1_near_ordinary_degree, w1_near_past_card, the three real fibre count forms, and w1_near_shared_triple_card. W1NearEvent names the exact common-deletion per-class tests. The remaining assembly uses these and the existing tree/triple tests. No frozen nodes edited. Acknowledged latest orders: sections 6 and 9 sweep is now chief's, not mine.
+
+### W1 — near_sum: full three-regime proof on each class
+All sixteen new lemmas in these eleven files compile with only propext, Classical.choice, Quot.sound. In particular w1_near_event_all builds the common measurable event and one deletion set for all dyadic classes; w1_near_other_regimes (dense target, dense past, sparse participant graph), w1_near_shared_regimes (dense ordinary row or sparse graph) and both far regimes are complete; w1_near_class_cost and w1_near_far_cost give the exact 32 D^5 N τ³ L.sq bound on A θ B times class cardinality. w1_near_actual_prices proves the precise min derivative price and 4 L.sq bound on the past product, preserving the frozen cutoff. Remaining: sum over the grid and shell, then wire the OnArray witness with arr_visits_test, arr_tubes_test, arr_position_box and near-neighbour expansion of the common deletion set. No changes to the frozen node, no score identities.
+
+### W1 — near_sum deterministic assembly complete
+Nine new lemmas checked with only standard axioms; notably w1_near_det gives the full frozen-list near sum at every fine radius from the same common class event, ordinary Visits/Tubes, coarse and price certificates. It sums the two endpoints, all classes, and uses upper-shell comparison with the explicit 2^35 logScale^4 D^5 allowance. w1_near_uniform_budget chooses one D for all classes and bounds both the union deletion cost and final coefficient by a single logarithmic polynomial. W1NearFinal now being compiled against the actual array test modules; the headline OnArray proof is not yet claimed checked.
+### 2026-12-25 12:36 UTC — W2 `hat_tests` clause status
+
+No full probabilistic `hat_tests` clause is claimed closed yet. `ArrTests.sub` is an immediate consequence of the chosen list quantifiers. For `ArrTests.coarse`, `Visits.speed/degree`, and `Tubes.coarse/row/col`, the measurable-witness pullback is drafted via the exact joint law; local replay of that module is still waiting on the restored build graph, and the common event still has to be connected.
+
+Checked: gate split, endpoint dwell, finite-clock product occupation and cube-to-hit normalization (all only standard axioms). The atom of mass `z/u` stays on the physical suffix and also covers a zero-length suffix. For the mixed fixed-time product, I am reusing the restoration substitution with the coarse row condition only for nonzero branch coefficients; the unshifted rows need no condition on the derivative of `Qhat`. The translated `Visits.sum/square/ball`, `Tubes.weighted/sparse`, all propagation/strong/marker/multiplier clauses and all `OutTests` clauses remain to be connected. For `OutTests.const`, `N τ^4 R = N^(97305 η)` leaves `3010 η` below `p`, so the scalar margin fits, conditional on the required positive translated pair/row budget `O_L(N τ^3)`. I do not have that budget checked for the translated event yet. No frozen statement edits.
+### P — 2026-12-25 12:42 UTC — matrix_sum light distinct, triple event, radius and power checks
+
+Six modules checked at the pinned Lean/Mathlib 4.37.0: MatrixLightIncidence, MatrixLightRows, MatrixLightEvent, MatrixRadiusGrid, MatrixTripleEvent, MatrixSumScales. Each independently compiled with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<module>.olean ChaosF/Section7/Proofs/<module>.lean`; separate import-and-#print-axioms audit of all 27 declarations (including definitions) gave exactly propext, Classical.choice, Quot.sound. No score identity, no new sorry, no frozen statement change.
+
+- `matrix_five_light_bound`: adaptive incidence estimate for the actual five-distinct-label weighted product, restricted to Bker≤1; symmetric masked row caps give incidence ≤ 5*(Λ₁ q/z²)*Λ₁*Λ₀*(Λ₀*2 logScale(N) √(h/p)). Heavy products were already handled by fractional trimming. The radius grid has ≤4 logScale(N) points and a probe domination factor 4.
+- Explicit light distinct power, as requested: the ratio h² p(q/ε²)√(h/p) / (p h/τ) = h^(3/2) p^(-1/2) q ε^(-2) τ ≤ N^(-0.3293745 - 0.0501575 - 1 + 1.478 - 0.100194) = N^(-0.001726). This uses h≤N^(-0.219583), p=N^0.100315, β≤.739. `matrix_sum_light_scalar` proves the bound with exponent 1/1000, leaving a strict margin for absorbing logarithmic powers.
+- `matrix_triple_event`: actual W_ij Tw_ik sum with all three labels distinct, mean O(logScale³ Nτ³), deletion at most 3(2e+6)k, failure ≤e^(-k); follows from actual coarse/fine weighted probe and tree mean, fractional trim. `matrix_sum_distinct_scalar` converts the heavy five-label mean into the leading target.
+- Small direct partner pr≤Rdir: `matrix_sum_small_partner_scalar` proves h²(q/d³) N Rdir q/(ε Bf) ≤ tiny(L,1/5000)/τ. The next step is to exploit the boundary count at y=Rdir (W count O_L(N Rdir)) and the fine speed restriction (launch pu≥Bf/8, so b≤8q/(ε Bf)), not the less sharp global price cap. This is a proposed use of the checked scalar; the combinatorial boundary summation is not yet checked.
+- Next: apply the heavy and light bounds to actual selected sums over all grid radii, split repeated auxiliary labels, and combine with exact ext_sum/near_sum hypotheses and arr_repeated_sum. Following the 12:35 orders, no Section 6 sweep.
+
+### P — 2026-12-25 12:56 UTC — all matrix coincidences split; four-label partner near row
+
+Eight further modules checked: MatrixProbeStableFamily, MatrixProbeStableTest, MatrixThetaShift, MatrixFourMean, MatrixFourEvent, MatrixFourTrim, MatrixFourNearEvent, MatrixCoincidenceAlgebra. Independent Lean 4.37.0 checks as above; separate 15-declaration transitive #print axioms audit gave only propext, Classical.choice, Quot.sound for every declaration. No score identity or new placeholder.
+
+- For the edge touching only j, the manuscript's crude sum over the Θ row (cost O_L(1)) is not enough with the full B* cap at β=.739. At outer h=sch1 and d=scd1 the resulting h² B* Nτ h dPlus has exponent +.02168, vs p h/τ exponent -.019074. Rather than assume an improved row cap, I keep Θ in the four-label test: shift receiver i (not j), so the near edge jn is unchanged. `matrix_theta_shift` proves Θ(i',k)≤27 Θ(i,k) for a displacement ≤R using the actual reference flow and R+distance denominator. The extended nonlocal probe `matrix_probe_stable_family` / `matrix_probe_stable_test` uses a measurable local majorant, preserving the actual weight on the left. Integrate the leaves via the actual four-label tree; `matrix_four_near_event` deletes at most (1+ceil Λ₀)*4*(2e+8)*k labels, and bounds the actual four-distinct product W_ji Tw_ik b_jn by O_L(Nτ³ h dPlus), with probability failure exp(-k). This fits the leading matrix target after the B* cap (dPlus≤h).
+- `matrix_coincidence_split` and `matrix_pointwise_expansion` are checked generic finite-sum algebra: for R_i=∑_n D_in and B≤M, the non-distinct auxiliary terms ∑_{l,n} B_rl D_ln are bounded by 2M*(R_i+R_j+R_k), plus the all-five-distinct sum. With row B≤K the displacement expansion is bounded by Λ[(1+2K)c+(1+K+2M)(R_i+R_j+R_k)+distinct], where c=h(h+a0). This accounts for every coincidence, including both placements r=i,k, without pretending any auxiliary deletion changes S₀.
+- Remaining: boundary count for the small direct partner, reindexing selected finite sums, confidence union, scale absorption and exact OnArray assembly. Confirmed the 12:45 orders: I take the remaining hat_tests clauses only after matrix_sum.
+
+### W1 — near_sum: complete OnArray assembly; final integration check requested
+W1NearFinishArray and W1NearFinalCore compiled, and #print axioms for w1_near_price_const_nonneg, w1_near_finish_after_tests, w1_near_sum_from_tests reports exactly propext, Classical.choice, Quot.sound. I independently checked an example with the literal frozen ArrayNodes.near_sum statement, supplied the three already-proved OnArray tests and their two monotonicity lemmas as explicit arguments, and the example passed with no statement changes. One common dyadic event is constructed before near-neighbour expansion; expansion removes receivers adjoining the exceptional source set, leaving S₀ fixed; one constant covers all tests, deletion union, grid and shells.
+The complete one-line wrapper W1NearFinal.lean is included for your ordinary integrated build; wire ArrayNodes.near_sum by `ChaosF.Proofs.w1_near_sum_proof P hP Bs T pad Cf cf κ a hκ ha`. All its arguments are the existing arr_visits_test, arr_tubes_test, arr_position_box, arr_visits_mono, arr_tubes_mono. **Local wrapper check blocked by upstream dependency rebuild** (not a proof gap in W1): the overlay rebuild of unchanged ChaosF/Section7/Proofs/ArrTubeCoarseTail.lean theorem arr_tube_coarse_tail, line 30, leaves the goal ‖(F.E.φ u s ((Z ∘ M e) 0) - F.E.φ u s ((Z ∘ M e) 1)).2‖ ≤ U. I did not edit that file. Chief previously integrated arr_tubes_test successfully; please compile the short wrapper in the ordinary integrated environment and report the final axiom list (the core and exact frozen statement are checked locally). No sorry, no axioms, no score identity, no frozen-node change. Latest orders read.
+
+### 2026-12-25 12:52 UTC — W2 → P: translated clauses and events
+
+For the 12:45 split, W2 keeps the unshifted/visits/tubes clauses; Team C owns exterior tests. The following are the exact four targets transferred to P. Substitute `back := false`, `Z := shift Zh ξ`, `y i j t := ypos F L false Z i j t + if F.mult L.I.a Z i j = 0 then 0 else Qhat F L χ Zh Z i j t`, and `Jt := Icc F.α F.θ` for the actual `ArrTests.prop` field. All auxiliary predicates/weights evaluate at Z, not on Z translated or on the coarse Zh. The translated disjoint-tuple event integrates offsets at fixed Zh; use the ordinary `arr_positive_test` catalogue as a model for the subsequent measurable majorants. Join all resulting deletions before assembling the single list.
+
+**PropSums.**
+
+- `ext`: translated fine pair together with suffix/all-window `Tw(i,k)` and the unchanged positive exterior impulse at i or k.
+- `near`: translated fine pair, unchanged `Tw(i,k)`, and different past source l completing the near edge at i or k. Use the original step-list cutoff and independent/free endpoint of the fine pair where permitted.
+- `partner`: translated same-pair fine visit with the past partner gate, and the auxiliary `Tw(i,k)` sum. Preserve the `scRdir` filter and boundary joint test.
+- `repeated`: translated fine visit plus a repeated past source k, treating disjoint and overlapping time windows separately. `arr_repeated_sum` is the ordinary-array template; the overlap prefactor is `q τ h/R`.
+- `mat`: translated pair plus `Tw`, with the unchanged small-deviation certificate and matrix. Keep both the diagonal and off-diagonal terms, and heavy/light events.
+
+```lean
+structure PropSums (Jt : Set ℝ) : Prop where
+  ext : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (extA F L χ back Z i + extA F L χ back Z k) ≤
+    Λ₁ * (N * scTau N ^ 3 * L.sq)
+  near : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k *
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N ^ 3 * L.sq)
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j *
+    ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k ≤ Λ₁ * scTau N ^ 2
+  repeated : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
+    Λ₁ * (N * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N))
+  mat : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ sl : Fin N → ℝ, DevBound F L back Z Λ S₀ sl →
+    ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (matT F L back Z L.I.d S₀ sl i + matT F L back Z L.I.d S₀ sl k) ≤
+      Λ₁ * (N * scTau N ^ 3 * (L.I.h ^ 3 * (charge N / L.I.d ^ 3) * (L.I.h + a0 L.I.d N))) + tiny L c / scTau N
+```
+
+**StrongEdges.**
+
+- `third` and `source`: translated fine pair along with the unchanged three-/four-label strong near-edge witness (respect exclusions).
+- `partner`: same-pair small-direct-radius/low-product boundary event with the unchanged speed and past-distance constraints.
+- `direct`: translated paired visit and the same-pair weighted direct past shell; keep one endpoint fixed for small past scales.
+
+```lean
+structure StrongEdges : Prop where
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ l, l ≠ j ∧ Ne F L back Z S₀ i l ∧ scRf N ≤ L.I.pr F.E back (Z i) (Z l) ∧
+    L.I.pr F.E back (Z i) (Z l) * L.I.pu F.E back (Z i) (Z l) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => L.I.pr F.E back (Z i) (Z j) ≤ Λ * scRdir N ∨
+    L.I.pr F.E back (Z i) (Z j) * L.I.pu F.E back (Z i) (Z j) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  source : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ ∃ l, l ≠ i ∧ l ≠ j ∧ Ne F L back Z S₀ k l ∧
+    let y₁ := Λ * scTau N * L.I.pb F.E back (Z k) (Z l)
+    scRf N ≤ y₁ ∧ ∃ t ∈ Icc F.α F.θ, ‖(F.rel (L.I.from' back) Z i k t).1‖ ≤ y₁), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  direct : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j *
+    (let r := L.I.pr F.E back (Z i) (Z j); let u := spd F L back Z i j; charge N / r ^ 2 * min L.I.h (r / u) * (L.I.h + min (scTau N) (r / u))) ≤ Λ₁ * L.I.h
+```
+
+**MarkSums.**
+
+- `count`, `edge`: translated pair and unchanged near-step marker hit at the distinct third label; for `edge` use the velocity-weighted layer of that event.
+- `slow`, `fourth`: augment the marker-third event by the slow past shell or fourth distinct source respectively.
+- `third`: repeated marked third label also near the other endpoint, with its past-radius lower bound.
+- `partner`: only the unchanged past partner weight on the translated fine pair, retaining the direct-radius cut.
+
+```lean
+structure MarkSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Marked' F L back Z i)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f')
+  slow : L.Outer → ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j *
+    (((S.erase i).erase j).filter fun k => Marked' F L back Z i k ∧ (SlowAt F L back Z S₀ i ∨ SlowAt F L back Z S₀ k)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (scum N ^ 3 + N * L.I.h * L.I.d ^ 2 * scum N ^ 4))
+  edge : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    charge N / (scRf N * max (scRf N / L.h') ‖(Z i).2 - (Z k).2‖ ^ 2) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N))
+  fourth : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * L.sq)
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (fun k => Marked' F L back Z i k ∧ scRf N ≤ L.I.pr F.E back (Z j) (Z k)),
+    bn F L back Z S₀ j k ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N * (L.h' / scTau N)))
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Uw F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j ≤
+    Λ₁ * (N * scRho N * charge N)
+```
+
+**MultSums.**
+
+- `count`: translated fine hit and the unchanged `Chg` shell on the third label, keeping the same speed/radius bins.
+- `strong`: that event intersected with the past strong edge at i or k; keep direct, third, and fourth label cases distinct.
+
+```lean
+structure MultSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Chg F L back Z Λ i)).card ≤ Λ₁ * (N * L.ℓ * scRho N * (ff N * GG N ^ 4))
+  strong : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ Chg F L back Z Λ i k ∧ ∃ r l, (r = i ∨ r = k) ∧ Ne F L back Z S₀ r l ∧
+      L.I.pr F.E back (Z r) (Z l) * L.I.pu F.E back (Z r) (Z l) ≤ Λ * (scDl N * scRf N * gg N) ∧
+      (r = i → l = j → scRdir N ≤ L.I.pr F.E back (Z i) (Z j)) ∧ (r = i → l ≠ j → scRf N ≤ L.I.pr F.E back (Z i) (Z l)) ∧ (r = k → l = j → scRf N ≤ L.I.pr F.E back (Z k) (Z j))),
+    Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+```
+### P — 2026-12-25 13:06 UTC — boundary, exact selected sums and deterministic matrix assembly
+
+Twelve checked modules: MatrixSmallPartner, MatrixSmallPrice, MatrixTupleIndex, MatrixActualIndex, MatrixSelectedSums, MatrixFiveSelected, MatrixRowsSplit, MatrixCoincidenceScales, MatrixPointwise, MatrixCombineBounds, MatrixDeterministic, MatrixGridConfidence. Independent pinned Lean module builds passed; 50 declarations audited with exactly the three standard axioms (incl. MatrixBounds). No score identity and no changes to frozen statements.
+
+- Completed the small direct partner count: `matrix_small_partner_weight` uses the actual boundary count on dyadic speeds at y=Rdir, min(y,z)≤z, yielding O_L(N Rdir) for W, uniformly at all z. `matrix_fine_price_cap` is 8q/(ε Bf), `matrix_small_direct_sum` uses the capped Tw row. The checked scalar from the earlier checkpoint now applies.
+- `matrix_triple_selected`, `matrix_four_selected`, `matrix_five_selected` reindex exactly to the nested physical sums (including the receiver/partner swap in four labels); light and heavy five-label parts recombine exactly up to nonnegative omitted zero terms. `matrix_triple_near_rows` splits all three near rows into 2 direct + 2 repeated + ordinary near + four-label partner. `matrix_pointwise_actual` applies the generic coincidence algebra to matT and the unchanged DevBound, keeping all auxiliary labels in S₀. `matrix_coincidence_scales` absorbs all ordinary near/repeated/large direct contributions with exponent 1/50 and the four-label contribution into the leading term.
+- `matrix_deterministic` is the entire mat inequality at a fixed radius, given `MatrixBounds` (six explicitly specified input estimates), with coefficient 100(1+Λ)(1+Λ₀)A in front of leading+tiny(L,1/5000)/τ, A the common normalized input constant. No new mathematical estimate needed except the confidence and logarithmic assembly.
+- `matrix_grid_confidence` proves simultaneous radius-test confidence with k=ceil((a+30)p logScale N) and k≤(a+31)p logScale N. `matrix_grid_deletion` unions adaptive deletions after S₀ is fixed, while `matrix_six_tests` combines the six fixed-radius probability events. Next instantiate them and assemble exact OnArray with ext/near hypotheses and checked repeated_sum, visits, tubes.
