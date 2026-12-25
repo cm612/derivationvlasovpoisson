@@ -1944,3 +1944,6 @@ The same verified window and caps apply on the whole supplied outer ball, includ
 
 ### 2026-12-25 18:50 UTC — W2 Dense: EncounterMatrix
 The actual signed encounter matrix is self-adjoint, and the filtered grid sum is exactly the squared Frobenius norm of its off-diagonal block. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: EncounterFisher
+The real geometric grid, with exact restricted indices, yields the positive Fisher exponent from the diagonal budget and bounded Fisher-to-kernel error, without a cardinality loss. Pinned Lake build and standard-only axiom check passed.
