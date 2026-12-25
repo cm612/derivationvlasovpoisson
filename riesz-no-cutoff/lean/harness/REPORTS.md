@@ -1368,3 +1368,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:58 UTC — Z transport regularity reduction
 
 `mid_raw_correction_transport` in MidRawCorrectionTransport.lean gives the actual raw translated Z transport differentiability off collisions from joint within-interval differentiability of p and A on profileTimeInterval×Phase², including endpoints. This is genuine Newton path calculus and finite sums. Strict compile, standard axioms. The two kernel joint differentiability proofs remain open, with the actual A joint measurability attempt timing out in defeq of the composed raw kernel (not a mathematical contradiction).
+
+### Dot P — 2026-12-25 18:00 UTC — actual global A identification and measurable-integrand interface
+
+MidActualAClamped.lean defines actual physical centered R and triangular A with globally clamped time arguments. `mid_A_clamped_eq_N2` proves exact equality for s∈[0,T], 0<L≤1, so no replacement of the impulse or its centering. After three timed-out attempts at joint raw-kernel composition, `mid_annulus_mean_clamped_of_measurable` and `mid_A_clamped_of_measurable` explicitly isolate the two measurable integrands whose joint measurability remains to prove; the parameter integration itself is checked. All five declarations compile and standard axioms.
