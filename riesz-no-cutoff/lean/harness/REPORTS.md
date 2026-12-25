@@ -1200,3 +1200,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:37 UTC — N7 exact arbitrary-slot removal
 
 `mid_tuple_remove` in MidTupleRemove.lean proves the exact multiplicity N−n for removing any unused coordinate (not just the first one), using the insertNth equivalence. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 16:39 UTC — N7 all centered-mode variances
+
+`mid_mode_moment` in MidModeMoment.lean is the general projection-mode second-moment bound, for any n and arbitrary subset S of unused marks: n! N^(n+|S|) times the mode L² norm squared. Proof removes one unused slot at a time with exact falling multiplicity and inherits all remaining centerings and L² norm. For n=4 the normalized variance costs 24 N^|S|, exactly as needed. Strict build, standard transitive axioms.
