@@ -2020,3 +2020,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:17 UTC — N7 actual full i-column
 
 `mid_N7_i_actual`: physical A and centered outer force, either source, combines exact linear IBP and true Hessian remainder with second norm bounded by sqrt 2 κ [C (J+1)L² B^d G/N + C L J² B^(2d) M/N²]. M=(h/r)M₂. Matches paper i-column, with M3 observable rows and legitimacy explicit, no fixed N-power loss. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:18 UTC — N7 ij/jk transferred columns
+
+`mid_N7_double_j_transferred`: true scalar primitive difference after the j score IBP, with first mark map identity (ij) or constant (jk), giving C₁ D κ S /N. Only the exact impulse first row and primitive shifted first row enter. Standard axioms and strict Lean.
