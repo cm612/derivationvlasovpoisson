@@ -2188,3 +2188,7 @@ mid_N8_marked_coefficient integrates the shifted j-row first with i,k fixed, the
 ### Dot P — 2026-12-25 23:14 UTC — N8: true second-mark impulse derivative domination
 
 mid_second_impulse_domination proves the actual second mark velocity derivative majorant, via negative reversed raw derivative and no mean derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:15 UTC — N8: actual weighted second-mark impulse derivative rows
+
+mid_actual_weighted_second_impulse_rows gives both force-weighted rows of the true second derivative, exact c^-epsilon B^(2-alpha)+nu^-1 B^(4-2alpha)+L²B^d scale. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
