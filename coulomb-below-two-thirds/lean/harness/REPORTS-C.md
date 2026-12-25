@@ -829,3 +829,7 @@ Section7/Proofs/OutOMatFive{Light,Heavy,Selected}.lean supply `out_o_mat_five_li
 ### 2026-12-25 16:02 UTC — Assemble the outer tests conditional on the matrix clause
 
 Section7/Proofs/OutOAssemble.lean supplies `ChaosF.Proofs.out_o_assemble P hP Bs T pad Cf cf κ a χ hχ hκ ha hmat`, where hmat is exactly OnArray at a+1 of out_o_Matrix κ. The shared witness combines the other three clauses with this explicit input. This remains conditional. Both declarations checked via the slot with propext, Classical.choice and Quot.sound, no local overrides or statement issue. C2 and C3 continue the four- and five-label tests, C6 partner. C1, C4 and C5 have finished the earlier assignments.
+
+### 2026-12-25 16:04 UTC — Prove the outer four-label matrix test at the restart radius
+
+Section7/Proofs/OutOMatFour{Mean,Event,Trim,Selected}.lean and OutOMatFour.lean supply `ChaosF.Proofs.out_o_mat_four_test P hP Bs T pad Cf cf κ a hκ ha`. The cost N τ³ h r has exponent −19132.5 in eta units before the outer τ. No open theorem input. All nine public declarations passed isolated checks with propext, Classical.choice and Quot.sound. Local maxHeartbeats 700000 in Mean and Event, 650000 in OutOMatFour. No new statement issue. C1 handles deterministic expansion, C2 finished this clause, C3 continues five labels, C6 is on partner and C4–C5 delivered their latest inputs.
