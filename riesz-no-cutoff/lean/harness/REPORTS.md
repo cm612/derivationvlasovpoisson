@@ -1217,3 +1217,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved `predictionBStar_W_mean_integrable` unconditionally for every `N≥1` and admissible radius. The asymptotic estimate uses `S9JInput` explicitly; no S5 hypothesis is needed at r=0.
 - Integrated twelve modules under `ProofsB/S10/R0/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20317 jobs. All 77 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Five heartbeat overrides are declaration-local 700000.
 - Accepted `smy3c5f4t/m2`. Remaining S10 gap: `B1B0W_mean` (`m3`) and its integrability, moment inputs, S5 variation and S9 velocity-shell expectation.
+
+
+## 2026-12-25 — E4 triple projection, sharp residual and scale ledger recovered
+
+- Branch/code: `team-b/main` `da1745394bdc6b5d0bacc36a2f7bae29d03f9c1a`.
+- Independently rebuilt the exhausted member's artifacts and proved `physIncrement_triplePairProj_eq_neg_kernelComposition`, `physIncrement_indeT_triplePairProj_eq_neg_pairKernelAverage`, and the identities `pairKernelAverage_symmetrized_eq_indeT` and `tripleDotSum_eq_indeA_residual_add_indeT`.
+- Proved generic `indeA_sub_proj_sq_le`, `tripleDot_integral_sq_le`, and physical `physIncrement_tripleResidual_sq_le`: after subtracting the pair projection, squared residual L² is bounded by `6*C0*N⁻¹*a⁻¹*Rg`. Integrated the completed exact-Coulomb scale/exponent ledger as support.
+- Integrated three modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20323 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 400000/790000.
+- These are recovered support results, not hInc. Replacement `smy3egyp6` continues from the projection/cancellation identity to the remaining free-transport/quadratic assembly; `smy3ccb77/m2` retains the independent hInc adapter. S9 velocity-shell replacement `smy3egymg` starts from the compiling coordinate-change bound.
