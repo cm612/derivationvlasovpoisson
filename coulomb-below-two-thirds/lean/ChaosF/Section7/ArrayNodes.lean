@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.W1NearFinal
+public import ChaosF.Section7.Proofs.ArrExtSum
 public import ChaosF.Section7.Proofs.ArrRepeatedSum
 public import ChaosF.Section7.Proofs.StgAll
 public import ChaosF.Section7.Proofs.ArrTubesTest
@@ -93,14 +95,14 @@ theorem tubes_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a :
 /-- `new:Along` (L6657-6860): from `weighted_impulse` with two colours, `W₀ = N τ³`, `B = Λ p q/R²`, the repeated sources, and the transfer from coarse to fine visits. -/
 theorem ext_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
     OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => ∀ z ∈ Icc (F.E.ε L.nn) (scRho L.nn), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j *
-      ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * (extA F L χ back Z i + extA F L χ back Z k) ≤ Λ₁ * (L.nn * scTau L.nn ^ 3 * L.sq) := by
-  sorry
+      ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * (extA F L χ back Z i + extA F L χ back Z k) ≤ Λ₁ * (L.nn * scTau L.nn ^ 3 * L.sq) :=
+  ChaosF.Proofs.arr_ext_sum P hP Bs T pad Cf cf κ a χ hχ hκ ha
 
 /-- The near edges with a fourth label (L7625-7685): three regimes according to the numbers of targets and of edges in the tubes. -/
 theorem near_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
     OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => ∀ z ∈ Icc (F.E.ε L.nn) (scRho L.nn), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j *
-      ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (L.nn * scTau L.nn ^ 3 * L.sq) := by
-  sorry
+      ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (L.nn * scTau L.nn ^ 3 * L.sq) :=
+  ChaosF.Proofs.w1_near_sum_proof P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The coincidences (L7687-7760): the past edge `i j`, by the boundary estimate, and the past edges `i k`, `j k`, by `two_sided_visit`. -/
 theorem repeated_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
