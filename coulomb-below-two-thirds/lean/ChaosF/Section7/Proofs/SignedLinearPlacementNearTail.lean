@@ -15,8 +15,10 @@ open scoped ENNReal
 placements. The input tests are uncoloured total weight and tube
 incidence. These alone control the projected near term of the full
 outside-source row after colouring. -/
-theorem signed_linear_placement_near_tail {F : Pred} {N m : ℕ} (L : Restart N) (χ : ℝ → ℝ)
-    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+theorem signed_linear_placement_near_tail_uniform (T pad Cf cf : ℝ) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ {F : Pred} {N m : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) 
     (h : F.Setup L.I.a P Bs T pad Cf cf N) {Λ : ℝ} (hL : L.Ok F Λ)
     (b : ℝ) (hb : 2*rr L ≤ b) (he : 0 < F.E.ε N) (hd : 0 < rr L)
     (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)
@@ -29,8 +31,7 @@ theorem signed_linear_placement_near_tail {F : Pred} {N m : ℕ} (L : Restart N)
     (hsmall : Cf*L.I.h^2 ≤ 1/24)
     (w : (Fin (m+1) → Fin N) → (Fin (m+1) → Phase) → ℝ)
     (hw : ∀ t, Measurable (w t)) (hw₀ : ∀ t z, 0 ≤ w t z)
-    (hR : 0 ≤ R) :
-    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+    (hR : 0 ≤ R),
       ∀ (ha : L.I.a ∈ paddedWindow F.E.T pad)
         (hWin : Icc L.I.a (L.I.a+L.I.h) ⊆ paddedWindow F.E.T pad),
       rr L ≤ 1 → rr L ≤ L.I.h → L.I.h ≤ u₀ → L.I.h ≤ 1 →
@@ -63,13 +64,14 @@ theorem signed_linear_placement_near_tail {F : Pred} {N m : ℕ} (L : Restart N)
           (G ∩ {Z | (2:ℝ≥0∞)^(m+2)*(ENNReal.ofReal (W*(Real.sqrt 2*σ)+E)+
             ENNReal.ofReal (W*(2*(N:ℝ)*p))*δ) < ENNReal.ofReal (Y Z)}) ≤
           ENNReal.ofReal (Real.exp (-t))/δ := by
+  obtain ⟨C,u₀,hC,hu₀,hUniform⟩ := signed_near_colour_tails_from_geometry_uniform T pad Cf cf
+  refine ⟨C,u₀,hC,hu₀,?_⟩
   classical
+  intro F N m L χ hχ P Bs h Λ hL b hb he hd μ hProb K hK hμ Q hQ R hQr k₀ hk₀ v hv hsmall w hw hw₀ hR
   let ρ := signedColourLaw (Fin N)
   haveI : IsProbabilityMeasure ρ := by unfold ρ signedColourLaw; infer_instance
   let col := fun (c : Fin N → Bool) (i : Fin N) => c i=true
-  obtain ⟨C,u₀,hC,hu₀,hTail⟩ := signed_near_colour_tails_from_geometry L χ hχ P Bs T pad Cf cf
-    h hL b hb he hd μ K hK hμ Q hQ R hQr k₀ hk₀ v hv hsmall ρ col
-  refine ⟨C,u₀,hC,hu₀,?_⟩
+  have hTail := hUniform L χ hχ P Bs h hL b hb he hd μ K hK hμ Q hQ R hQr k₀ hk₀ v hv hsmall ρ col
   intro ha hWin hr₁ hrh hh₀ hh₁ W B p V t hW hB hp hV ht
   dsimp only
   intro hRate G hG hg
@@ -233,5 +235,57 @@ theorem signed_linear_placement_near_tail {F : Pred} {N m : ℕ} (L : Restart N)
       · exact congrArg (fun y : Phase => πc Z c i*(if p < ‖X y (j j')‖ then p else 0))
           (hFib c a j i hi).symm
       · rw [hi₀ i hi,zero_mul,zero_mul]
+
+/-- Specialization of the uniform estimate to the given restart. -/
+theorem signed_linear_placement_near_tail {F : Pred} {N m : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) {Λ : ℝ} (hL : L.Ok F Λ)
+    (b : ℝ) (hb : 2*rr L ≤ b) (he : 0 < F.E.ε N) (hd : 0 < rr L)
+    (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)
+    (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw F.E.f L.I.a)
+    (Q : Set Phase) (hQ : MeasurableSet Q)
+    (R : ℝ) (hQr : ∀ z∈Q, ‖z.2‖ ≤ R)
+    (k₀ : ℕ) (hk₀ : b/rr L ≤ (2:ℝ)^k₀)
+    (v : ℕ → ℕ) (hv : ∀ k∈Finset.range (k₀+1),
+      2*(R+Cf*L.I.h) ≤ (2:ℝ)^(v k)*(b/(2:ℝ)^k/L.I.h))
+    (hsmall : Cf*L.I.h^2 ≤ 1/24)
+    (w : (Fin (m+1) → Fin N) → (Fin (m+1) → Phase) → ℝ)
+    (hw : ∀ t, Measurable (w t)) (hw₀ : ∀ t z, 0 ≤ w t z)
+    (hR : 0 ≤ R) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ (ha : L.I.a ∈ paddedWindow F.E.T pad)
+        (hWin : Icc L.I.a (L.I.a+L.I.h) ⊆ paddedWindow F.E.T pad),
+      rr L ≤ 1 → rr L ≤ L.I.h → L.I.h ≤ u₀ → L.I.h ≤ 1 →
+      ∀ W B p V t : ℝ, 0 ≤ W → 0 ≤ B → 0 < p → 0 < V → 0 < t →
+      let r := fun k : ℕ => b/(2:ℝ)^k
+      let U := fun k => (Finset.range (v k+1)).image (fun j => (2:ℝ)^j*(r k/L.I.h))
+      let J := (Finset.range (k₀+1)).sigma U
+      let l := (216*729)*K*(coarseMassK Cf cf+Cf*RepulsiveChaos.spatialBallConstant^2)*L.I.h
+      let q := charge N
+      4*(J.card:ℝ)^2*(1600^2*q*l*W*(W*l*b^2+B)) ≤ V →
+      let U₀ := fun w => outForce χ F.E.ζ (F.E.ε N) (rr L) w-outForce χ F.E.ζ (F.E.ε N) b w
+      let X := fun z => Q.indicator (signedKernelImpulse F L U₀ z)
+      let σ := Real.sqrt ((N:ℝ)*(K*C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3))
+      let E := Real.sqrt (2*V*t)+(2*((J.card:ℝ)*(1600*W*q*l*b+B*p)))*t/3
+      let I := Finset.univ.filter (fun t : Fin (m+1) → Fin N => Function.Injective t)
+      let wZ := fun (Z : Config N) t => w t (Z ∘ t)
+      let π := fun (Z : Config N) i => ∑ t∈I, if t 0=i then wZ Z t else 0
+      ∀ (G : Set (Config N)), MeasurableSet G →
+        (∀ Z∈G, (∀ i, ‖(Z i).2‖ ≤ R) ∧ (∑ i, π Z i)≤W ∧
+          (∀ k∈Finset.range (k₀+1), ∀ u∈U k, ∀ z∈Q,
+            ∑ i∈Finset.univ.filter (fun i => ∃ t∈Icc L.I.a (L.I.a+L.I.h),
+              ‖(F.E.φ t L.I.a (Z i)).1-(F.E.φ t L.I.a z).1‖ ≤ 3*r k ∧
+              ‖(F.E.φ t L.I.a (Z i)).2-(F.E.φ t L.I.a z).2‖ ≤ 3*u), π Z i ≤
+            W*(l*(r k)^2*u*min 1 (u^3))+B)) →
+      let Y := fun (Z : Config N) => ∑ t∈I, wZ Z t*
+        ‖∑ j∈Finset.univ \ Finset.univ.image t,
+          (rproj p (X (Z (t 0)) (Z j))-∫ u, rproj p (X (Z (t 0)) u) ∂μ)‖
+      ∀ δ : ℝ≥0∞, δ≠0 → δ≠∞ →
+        (Measure.pi fun _ : Fin N => μ)
+          (G ∩ {Z | (2:ℝ≥0∞)^(m+2)*(ENNReal.ofReal (W*(Real.sqrt 2*σ)+E)+
+            ENNReal.ofReal (W*(2*(N:ℝ)*p))*δ) < ENNReal.ofReal (Y Z)}) ≤
+          ENNReal.ofReal (Real.exp (-t))/δ := by
+  obtain ⟨C,u₀,hC,hu₀,hUniform⟩ := signed_linear_placement_near_tail_uniform T pad Cf cf
+  exact ⟨C,u₀,hC,hu₀,hUniform L χ hχ P Bs h hL b hb he hd μ K hK hμ Q hQ R hQr k₀ hk₀ v hv hsmall w hw hw₀ hR⟩
 
 end ChaosF.S7
