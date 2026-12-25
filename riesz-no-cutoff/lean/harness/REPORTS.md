@@ -4013,3 +4013,7 @@ Zeroth weighted rank bound uniform in ell, α,ρ and cutoff. Lean checked with t
 ### W1 — 2026-12-25 20:41 UTC
 
 Extend weighted and path majorants pointwise without taking a phase supremum. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+First-order rank induction uniform over all K_N and parameter dimensions with same continuous Volterra majorants. Lean checked with three standard axioms. Actual finite variant ensemble still open.
