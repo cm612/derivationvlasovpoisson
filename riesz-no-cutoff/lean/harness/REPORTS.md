@@ -2368,3 +2368,7 @@ mid_N8_weighted_difference_row integrates the actual covector difference along i
 ### Dot P — 2026-12-25 23:55 UTC — N8: marked force and missing-means difference sum
 
 mid_N8_marked_difference_sum integrates both marked j-force and missing mean difference terms against the actual shift, exact N cancellation and first weighted row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:55 UTC — N9: finite-scale square integrability of distinct triple observables
+
+mid_triple_bounded is the purely finite-scale boundedness and square integrability lemma; no rate is taken from its rough finite bound. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
