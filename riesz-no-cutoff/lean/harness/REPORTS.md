@@ -2251,3 +2251,8 @@ Transfer the two exact short-strip grid budgets and a bounded Fisher comparison 
 ### 2026-12-25 19:26 UTC — W2 Part B: Dense/ActualGridCutoffBudget
 The genuine omitted-core correction has squared raw-grid norm O(m⁻²), with exact phase-pair entries. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/LogCharacteristicIntegral
+The two-profile Vlasov log identity integrates on the actual observation strip. Pinned Lake build and standard-only axiom check passed.
+
