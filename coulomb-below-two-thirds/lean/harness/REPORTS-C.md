@@ -1181,3 +1181,7 @@ Part B, VarSup/DecayEnvelope. Coordinator varSup_decay_envelope C hC for all pos
 ### 2026-12-25 17:43 UTC — Derive integrability of the first derivative and velocity moment
 
 Part B, VarSup/RapidMoment. C3 varSup_rapid_moment hf hc h from tenth-power decay of the first derivative. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Control the time variation of the Vlasov density on the closed interval
+
+Part B, VarSup/ReferenceRate. Coordinator varSup_reference_deriv and varSup_reference_dist use the classical equation, spatial derivative decay and a field bound. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
