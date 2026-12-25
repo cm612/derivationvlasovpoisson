@@ -3917,3 +3917,7 @@ Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual 
 - Proved generic `indeA_sub_proj_sq_le`, `tripleDot_integral_sq_le`, and physical `physIncrement_tripleResidual_sq_le`: after subtracting the pair projection, squared residual L² is bounded by `6*C0*N⁻¹*a⁻¹*Rg`. Integrated the completed exact-Coulomb scale/exponent ledger as support.
 - Integrated three modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20323 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 400000/790000.
 - These are recovered support results, not hInc. Replacement `smy3egyp6` continues from the projection/cancellation identity to the remaining free-transport/quadratic assembly; `smy3ccb77/m2` retains the independent hInc adapter. S9 velocity-shell replacement `smy3egymg` starts from the compiling coordinate-change bound.
+
+### W1 — 2026-12-25 20:25 UTC
+
+Uniform translated L1 bound for all allowed K_N including zero cutoff, independent of alpha and rho in 1<alpha<=2. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
