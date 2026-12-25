@@ -1517,3 +1517,6 @@ Exact integrable spatial majorant, with radial integral 4π/R. Pinned Lake build
 
 ### 2026-12-25 17:29 UTC — W2: Dense/TwoTimeConvolution
 Bounded compression and pointwise separation give the double Coulomb estimate 36π(1+C)/R. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: Dense/KineticMapConvolution
+Small Lipschitz perturbations of translations satisfy the required separation and compression bound (no differentiated inverse or prescribed Jacobian). Pinned Lake build and all theorem axiom checks passed.
