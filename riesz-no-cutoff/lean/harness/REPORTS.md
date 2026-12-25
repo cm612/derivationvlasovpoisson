@@ -4337,3 +4337,7 @@ restriction of the true finite variant to a smaller observation strip. Pinned Le
 ### W1 — 2026-12-25 22:30 UTC
 
 normalized initial log-density Lipschitz in common total perturbation. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+honest active-direction derivatives from nonlinear log jets. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
