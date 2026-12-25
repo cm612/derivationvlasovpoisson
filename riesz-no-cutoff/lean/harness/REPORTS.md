@@ -1279,3 +1279,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated seventeen modules under `ProofsB/StrongProfile/Exp/`, with three re-export umbrellas preserving module interfaces after checked declaration splits. Independent source rebuilds and full `lake build RieszChaos`: 20443 jobs. All 117 new declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 600000/700000.
 - Accepted `smy3gowtk/m1`. `spExp_jet_step` remains with `smy3gowtk/m2`; `exists_strongProfile` is still open. No frozen statement changed.
 - S11 also remains open: its conditional draft was source-verified but not integrated because `S11Input.det_bound` still assumes the central derivative estimate. Replacement `smy3h3qst` takes the analytic expectation fields while `smy3cynu2/m2` repairs that deterministic gap.
+
+## 2026-12-25 — S10 r=1 A2/integrability and explicit S9 adapter CLOSED
+
+- Branch/code: `team-b/main` `3e1805ccefbc00a31a3b3dc6b526964a3b36edd7`.
+- Proved the exact `tA2_lintegral_le`, dependent A3/A4 and four non-diagonal lintegral/Bochner bounds, with product-law marginals and zero diagonal preserved. Proved `B1B0W_integrable` for every `N≥1`, matching the handover statement up to line wrapping.
+- Proved uniform-in-phase S9 expectation forms and `s9JInput_proved_of_maxSubcriticalAlpha`, explicitly converting the raw off-diagonal kernel and using the proved spatial/velocity shell bounds for `α ≤ maxSubcriticalAlpha`.
+- Integrated 24 modules under `ProofsB/S10/R1/`, with checked declaration splits and six disambiguated `_of_signRow`/`_of_maxSubcriticalAlpha` helpers whose hypotheses differ from production lemmas. Full `lake build RieszChaos`: 20491 jobs. All 186 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
+- Accepted `smy3gowyn/m1`. `B1B0W_mean_proved` and the final diagonal/mean assembly remain with `smy3gowyn/m2`; S10 is not called complete.
