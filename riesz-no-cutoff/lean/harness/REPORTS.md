@@ -1448,3 +1448,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:35 UTC — exact enlarged dyadic L² row
 
 `mid_enlarged_impulse_L2` gives actual square integrability and C L J² B^(4−2α) for the full enlarged dyadic majorant, by finite-sum Cauchy–Schwarz and the physical single-ball squared row. The factor J is precisely the permitted logarithmic loss in the second norm, no fixed power lost. Strict build, standard axioms. This completes the two crucial weighted-first/squared-row estimates for the physical translated majorant.
+
+### Dot P — 2026-12-25 18:36 UTC — actual unweighted ball impulse first row
+
+`mid_ball_impulse_L1` proves integrability and exact first norm ≤C L a^(3−α) for the actual absolute ball impulse. One-time Vlasov visit volume and product Fubini; no use of the weaker second row. Strict build and standard axioms.
