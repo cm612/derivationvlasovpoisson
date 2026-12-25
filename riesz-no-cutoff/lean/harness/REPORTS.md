@@ -3095,3 +3095,8 @@ W1's verified nonlinear parameter jets give the full pure and mixture derivative
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ClosedBoxScoreContinuity
 Uniform Hessian bounds give continuous actual closed-box score coordinates even on the parameter faces. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinIntegralDerivative
+A dominated within-interval derivative passes through the actual Bochner integral. Pinned Lake build and standard-only axiom check passed.
+
