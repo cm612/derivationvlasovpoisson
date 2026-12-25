@@ -2846,3 +2846,9 @@ The actual clipped supported parameter grid gives jointly measurable canonical d
 ### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveFisherIntegrable
 Measurability and exact parameter derivative bounds imply Fisher-entry integrability throughout the doubled box. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalGridAssembly
+Assembles DenseGridAnalyticInput on the actual supported sparse sequence from exact pure Fisher, mixture error and canonical parameter derivative estimates. Pinned Lake build and standard-only axiom check passed.
+
