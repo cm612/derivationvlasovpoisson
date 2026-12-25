@@ -1690,3 +1690,7 @@ Anchored affine parameter composition: uniform positive-order chain-rule estimat
 ### W1 — 2026-12-25 — positive bracket derivative bounds
 
 Uniform bounds on all positive-order Japanese-bracket derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — uniform affine potential derivatives
+
+Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
