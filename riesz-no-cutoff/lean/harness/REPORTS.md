@@ -1215,3 +1215,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: SpectralMixture
 
 `infoGram_quad_hs` and `infoGram_spectral_hs_stable` transfer spectral bounds from the exact score matrix to the optional mixture without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: AveragedInformation
+
+`infoGram_average_with_mixture` proves the conditional eq:average bound (1+ρ_N)m^(-b L²t) from the actual full posterior, common spectral bounds, explicit regularity, and unmixed information estimates. It removes the mixed-gap and mixed-spectral premises. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
