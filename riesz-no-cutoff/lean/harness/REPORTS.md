@@ -3500,3 +3500,8 @@ Exact source blob ea13076e passed a fresh direct pinned 8570-job build of the tw
 ### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/ChartStability
 Exact source blob 0c40e8b2 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
 
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/RelativeLogBounds
+Exact source blob d364e6e5 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
