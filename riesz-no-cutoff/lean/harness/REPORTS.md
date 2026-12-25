@@ -1348,3 +1348,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:42 UTC — N9 choice of cutoff as one theorem
 
 `mid_chosen_observable` in MidChosenObservable.lean packages the exact two cutoff cases for raw errors DP+B+W and DZ−W. It proves all fixed-scale fields of lemma_mid with residual bounded by their summed first norms plus (b+w)√δP + (if joint then b else w)√δZ. No conditional transport or integrability assertion is omitted: even the joint raw MicroIntegrable condition is derived by collision-null path additivity. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 17:43 UTC — N9 polynomial source envelope
+
+`mid_uniform_source_poly` in MidSourcePoly.lean proves from the frozen uniform lower-bound hypothesis that B and the full T-scale are uniformly bounded by N^A and 2N^A respectively, for one A. This is only used on the arbitrarily decaying P-event, never on the Z-event. Strict build and standard axioms.
