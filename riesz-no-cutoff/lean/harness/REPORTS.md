@@ -3035,3 +3035,9 @@ The two-time radial upper bound transports the actual density only at the earlie
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalScore
 Carries the physical-measure radial upper bound into the true regularized diagonal kernel estimate. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRegularisedGroupPhysical
+The one-group bound now works through the whole physical window, not just its first half. Pinned Lake build and standard-only axiom check passed.
+
