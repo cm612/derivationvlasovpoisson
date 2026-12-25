@@ -2718,3 +2718,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_degree` uses hatted components for the degree while the exact hit and pair weight live on the reconstructed array. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — bound direct triple incidence on the hatted array
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_degree` uses the hatted components for the fine edge and the ordinary capped coarse rows for the heavy third edge. Pinned build and transitive standard-axiom audit passed.
+
