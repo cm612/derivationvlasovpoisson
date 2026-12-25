@@ -1608,3 +1608,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:31 UTC — N2 weighted derivative domination
 
 Strict Lean, axiom audit standard only: `mid_weighted_derivative_domination` dominates both orientations by positive physical dyadic weights, with exact spatial clock u and velocity factor ν⁻¹.
+
+### Dot P — 2026-12-25 19:31 UTC — N2 weighted derivative shell integrability
+
+Strict Lean; `midSpatialDerivativeBallImpulse`, `mid_derivative_ball_weighted_integrable` have standard axioms only. Arbitrary initial force center, no loss; finite-scale integrability used solely for Fubini.
