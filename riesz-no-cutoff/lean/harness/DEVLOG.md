@@ -53,3 +53,6 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-25: S5 explicit transition single-proof module-size exception
 `ProofsB/S5/ForceDeriv/S5ForceDerivTransitionExplicit.lean` is 721 lines. Its substantive declaration `predictionQLineDeriv_norm_le_transition_explicit` preserves the long production transition estimate with the cutoff constants fixed explicitly; splitting its internal estimates would require restructuring the proof rather than a declaration-boundary split. The other explicit-C1 modules are below 450 lines. The only heartbeat override is declaration-local 790000.
+
+## 2026-12-25: E4 gradient-modulus single-proof module-size exception
+`ProofsB/E4Free/E4FreeTimeGrad.lean` is 703 lines and contains the single theorem `qKernel_gradNorm_time_le`. It preserves the reviewed proof verbatim because there is no internal declaration boundary at which to split it without restructuring. The other thirteen salvaged E4 support modules are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
