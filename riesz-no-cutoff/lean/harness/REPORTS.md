@@ -3160,3 +3160,8 @@ Bounded pointwise scores and true joint rows realize the exact L² time Fisher G
 ### 2026-12-25 20:44 UTC — W2 Part B: InfoGram/ActualCoordinateTimeGram
 The genuine nonlinear coordinate derivatives coincide with the uncut propagator and yield the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalInitialScore
+The normalized canonical active lattice has precisely the centered bump score, including on the doubled-box faces. Pinned Lake build and standard-only axiom check passed.
+
