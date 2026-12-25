@@ -1054,3 +1054,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:31 UTC — complete arbitrary-order phase regularity ladder
 
 `w1_perturb_phase_ladder` now proves actual transported density weighted C^r and half-Hölder jets for every r≤M, and C^M bounded positive-order jets of the physical inverse characteristic. The induction alternates composition and one-derivative field gain, starting at r=0 via the Lipschitz flow. This is an unconditional proof for the actual short-window solution given its previously established field continuity/Lipschitz and transport. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Remaining W1PhaseBootstrap assembly: arbitrary higher polynomial weights via `w1_weighted_transport`, uniform score Lipschitz from a bounded initial log Hessian; no more missing high-order flow theory.
+
+### W1 — 2026-12-25 17:34 UTC — bounded second phase jet of the Japanese bracket
+
+`w1_jb_fderiv_formula` and `w1_jb_fderiv_lipschitz`: the bracket gradient is the normalized linear phase covector, with global Lipschitz constant 6. This removes the only unbounded-potential contribution when deriving the score Lipschitz property. Strict Lean and axioms: standard three only.
