@@ -906,3 +906,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — full `lake build RieszChaos` succeeded with 19547 jobs. All 50 support declarations and the frozen root have exactly `[propext, Classical.choice, Quot.sound]`; the proof closure excludes `Variants/ZeroDensity`. A separate production-only audit confirmed no stale pre-closure `.olean` was used. Only style/deprecation warnings remain.
 - Replacement `smy2zjslh` is running. Remaining I1 inputs: local strong-profile existence (also closes flat by the proved implication), the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`. The newest orders point to the proved local classical thermal example in Part F for the existence argument.
 - Last compiling submitted file: `StatementCheck.lean`. The small-time HS-only strict-loss route was not repeated.
+
+### 2026-12-25 14:34 UTC — W2: Fisher–Gram transport
+
+`RieszChaos.infoGram_fisher_pullback` identifies the exact Fisher matrix on the doubled-box score convention with the Gram matrix of scores pulled back by the measure-preserving characteristics. It applies equally at time zero (identity) and at time t; the score evolution itself remains a separate input. Pinned Lean build and transitive standard-axiom check passed. Next: common frame bounds and the posterior specialization for `eq:average`.
