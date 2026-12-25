@@ -1240,3 +1240,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:56 UTC — N7 k-column cancellation and weighted remainder
 
 `mid_N7_k` in MidN7K.lean proves the projected bound C₂² M/N² in L² at each fixed i, given the actual centered A, linear response depending only on remaining marks, and second-chord envelope A²/N² times Q with row M. Taking Y=(j,m), M=κ(h/r)M₂ yields κ X M₂/N, exactly the k column. The checked second chord gives this envelope; analytic second derivative row / outer-force integration still must be instantiated. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 16:58 UTC — N7 i-column assembly
+
+`mid_N7_i` in MidN7I.lean combines the exact second-chord weighted projection with the linear velocity-IBP projection bound P: ≤2(P+C₂²M/N²)². With Y=(j,m), P=κ L²B^d G/N, M=κ(h/r)M₂ this is exactly the i-column. The missing explicit input is the L² bound P for the velocity-IBP transferred derivative of A plus density score (the N2 derivative row is not yet on Team B branch); no replacement stronger hypothesis in the frozen statement. Strict build and standard axioms.
