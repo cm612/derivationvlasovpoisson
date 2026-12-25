@@ -2051,3 +2051,14 @@ Actual exact-statement test: copied the unchanged theorem declaration from Signe
     lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/CurShiftRootExact.lean
 
 Exit 0. #print axioms ChaosF.Proofs.cur_shift_proof and #print axioms ChaosF.S7.cur_shift_check both returned [propext, Classical.choice, Quot.sound] (Lean prints choice in the opened Classical namespace). No sorryAx, assumptions or frozen statement modifications. All preceding supporting modules audited standard axioms. Merged the 10:35 A batch; its General import-only split was rebuilt successfully. A's corrected repeated-sum field is not used. Next per orders: q_derivatives, then pinc_bound.
+
+### P — 2026-12-25 10:47 UTC — Q_DERIVATIVES COMPLETE; PINC TIME BOUND
+
+The exact frozen S7.q_derivatives is proved. Import ChaosF.Section7.Proofs.QDerivativeFinal and wire:
+
+    exact q_derivatives_proof P hP χ hχ Bs T pad Cf cf A hA C m Cl ml
+
+Reused W2's actual suffix jets and velocity bounds, with the positive multiplier witness at an arbitrary original offset, not necessarily the probe. The dprime bound gains gz^{-1} by absorbing the fixed coarse polylogarithm in the gz^{-2} estimate. QDerivativeTime differentiates the actual suffix shift even at the endpoints of [b,T']: the continuous force extension clamps on a larger interval strictly inside the padded reference window, and agrees on a neighborhood, rather than differentiating a function merely equal on the closed physical interval.
+
+Strict pinned direct Lean builds passed for QDerivativeTime, QDerivativeFinal, PincTimeBound. Independent exact frozen declaration copy /tmp/QDerivativeRootExact.lean with the wrapper above was checked using lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1; exit 0. #print axioms q_derivative_time, q_derivative_row_scale, q_derivatives_proof, q_derivatives_check and pinc_time_bound: only [propext, Classical.choice, Quot.sound]. No new placeholders, no changes to frozen nodes.
+PincTimeBound proves the actual unscaled pinc zeroth and time-derivative budgets for arbitrary w. For the remaining spatial first/second derivatives of pinc_bound, the existing scaled-offset jet bounds cannot simply be divided by R: that loses powers of R. Plan: derive uniform full-phase velocity jets using fixed lag v=min(1,pad/2), take the fixed displacement difference with h*w_x,w_v, compose with the full launch flow, and integrate those velocity jets over the actual suffix. The integration interval, not the offset scaling, supplies the required factor τ.
