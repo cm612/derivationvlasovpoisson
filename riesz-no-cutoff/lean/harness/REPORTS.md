@@ -1995,3 +1995,8 @@ Exact time Fisher Gram pullback on the actual physical observation interval, wit
 
 ### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ScoreIntegralEvolution
 An actual pulled-back parameter score satisfying the integral equation is the linearised propagator applied to its initial score. No extra L² derivative premise is needed once the integral equation is verified. Pinned Lake build and standard-only axiom check passed.
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/SparseWindowSequence
+Strict sparse observation populations enforce the exact separation and budget exponents. Pinned Lake build and standard-only axiom check passed.
+
