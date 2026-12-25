@@ -6,6 +6,7 @@ public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.ProofsB.KernelGeometry
 public import RieszChaos.ProofsB.SmallTimeTubes
 public import RieszChaos.ProofsB.EnergySeparation
+public import RieszChaos.Proofs.EnergySepSharp
 public import RieszChaos.ProofsB.GaussianQuadraticTail
 public import RieszChaos.ProofsB.GaussianMatrixTail
 public import RieszChaos.ProofsB.QuadraticFormGaussian
