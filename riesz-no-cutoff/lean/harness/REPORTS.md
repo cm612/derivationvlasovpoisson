@@ -1840,3 +1840,7 @@ Strict Lean, standard axioms: `mid_Z_chord_moment` integrates true derivative tr
 ### Dot P — 2026-12-25 20:59 UTC — actual Z second-moment estimate
 
 Strict Lean and standard axioms: `mid_Z_shell_actual` proves true raw Z squared moment at 720 times the unnormalized N4 four-term rate squared, exactly L times the normalized U rate in second norm. Only M3 primitive gradient/Hessian quantitative and regularity inputs remain. No conditional raw Z moment assumption.
+
+### Dot P — 2026-12-25 21:01 UTC — N5 actual arbitrary-clock impulse first rows
+
+Strict Lean and standard axioms: `mid_impulse_first_row` establishes both true weighted impulse real first rows and integrability C L J B^(1+d), with bounded measurable clock and same physical majorant. This is the direct unshifted i-projection factor for h∂vF and h∇x p.
