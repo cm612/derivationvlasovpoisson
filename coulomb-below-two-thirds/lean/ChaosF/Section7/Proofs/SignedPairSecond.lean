@@ -13,26 +13,29 @@ set_option maxHeartbeats 700000 in
 /-- The actual two-component forward impulse has the same dyadic second
 moment as its positive scalar envelope. We integrate the majorant over
 the nominal step, so no lower bound on the actual step length is needed. -/
-theorem signed_kernel_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+theorem signed_kernel_second_of_two_time {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
     (hχ : RepulsiveChaos.RadialCutoff χ) (U : Pos → Pos)
     (hU : ∀ x, ‖U x‖ ≤ ‖outForce χ F.E.ζ (F.E.ε N) (rr L) x‖) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
-    (h : F.Setup L.I.a P Bs T pad Cf cf N) :
-    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) {B u₀ : ℝ} (hB : 0 ≤ B)
+    (h₂ : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow F.E.T pad → s ∈ paddedWindow F.E.T pad →
+      0 < s-t → s-t ≤ u₀ → 0 < y → 0 < r →
+      CoulombCutoff.initialMeasure (F.E.f t)
+        {w' | ‖w.1-w'.1‖ ≤ y ∧ ‖(F.E.φ s t w).1-(F.E.φ s t w').1‖ ≤ r} ≤
+          ENNReal.ofReal (B*min (min (y^3) (r^3)) (y^3*r^3/(s-t)^3))) :
       ∀ (Λ : ℝ), L.Ok F Λ → L.I.a ∈ paddedWindow F.E.T pad →
       L.I.a+L.I.h ∈ paddedWindow F.E.T pad →
       0 < F.E.ε N → 0 < rr L → rr L ≤ 1 → rr L ≤ L.I.h →
       L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
       ∫ z', ‖signedKernelImpulse F L U z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
-        C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
+        (2*(1+18432*B))*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
   let a := L.I.a
   let b := L.I.b
   let c := L.I.a+L.I.h
   let q := charge N
   let d := rr L
   have hq : 0 ≤ q := by unfold q charge; positivity
-  obtain ⟨B,u₀,hB,hu₀,h₂⟩ := ie_H2_inst h.env.data h.env.flow
-  obtain ⟨C,hC,hM⟩ := signed_dyadic_envelope_square h.env.data h.env.flow hB.le h₂
-  refine ⟨C,u₀,hC,hu₀,?_⟩
+  let C := 2*(1+18432*B)
+  have hM := signed_dyadic_envelope_square_explicit h.env.data h.env.flow hB h₂ (d:=d) (q:=q)
   intro Λ hL ha hc hε hd hd1 hdh hlen hlen1 z
   have hh : 0 < L.I.h := hd.trans_le hdh
   have hca : a < c := by dsimp [c,a]; linarith
@@ -121,6 +124,47 @@ theorem signed_kernel_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → 
   change (∫ z', (q*((c-a) + ∫ u in Ioc a c, A u z'))^2 ∂μ) ≤
     C*q^2*(c-a)*(1+|Real.log d|)^3 at hS
   simpa only [G,q,d,hca'] using hS
+
+/-- The two-time estimate can be chosen uniformly in every datum,
+configuration size, and restart. -/
+theorem signed_kernel_second_uniform (T pad Cf cf : ℝ) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+      (hχ : RepulsiveChaos.RadialCutoff χ) (U : Pos → Pos),
+      (∀ x, ‖U x‖ ≤ ‖outForce χ F.E.ζ (F.E.ε N) (rr L) x‖) →
+      ∀ (P : Prof) (Bs : ℕ → ℝ) (h : F.Setup L.I.a P Bs T pad Cf cf N)
+      (Λ : ℝ), L.Ok F Λ → L.I.a∈paddedWindow F.E.T pad →
+      L.I.a+L.I.h∈paddedWindow F.E.T pad →
+      0 < F.E.ε N → 0 < rr L → rr L ≤ 1 → rr L ≤ L.I.h →
+      L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
+      ∫ z', ‖signedKernelImpulse F L U z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
+        C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
+  obtain ⟨B,u₀,hB,hu₀,hTM⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  refine ⟨2*(1+18432*B),u₀,by positivity,hu₀,?_⟩
+  intro F N L χ hχ U hU P Bs h
+  rw [←h.time] at hTM
+  have htr : ∀ t∈paddedWindow F.E.T pad, ∀ s∈paddedWindow F.E.T pad,
+      (CoulombCutoff.initialMeasure (F.E.f t)).map (F.E.φ s t) =
+        CoulombCutoff.initialMeasure (F.E.f s) :=
+    fun t ht s hs => im_map h.env.data h.env.flow hs ht
+  apply signed_kernel_second_of_two_time L χ hχ U hU P Bs T pad Cf cf h hB.le
+  intro t s w y r ht hs hst hsu hy hr
+  exact hTM F.E.f h.env.data.toRepulsive F.E.φ h.env.flow htr t ht s hs hst hsu w y r hy hr
+
+/-- Pointwise existential form, with the same global choices. -/
+theorem signed_kernel_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (U : Pos → Pos)
+    (hU : ∀ x, ‖U x‖ ≤ ‖outForce χ F.E.ζ (F.E.ε N) (rr L) x‖) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ (Λ : ℝ), L.Ok F Λ → L.I.a ∈ paddedWindow F.E.T pad →
+      L.I.a+L.I.h ∈ paddedWindow F.E.T pad →
+      0 < F.E.ε N → 0 < rr L → rr L ≤ 1 → rr L ≤ L.I.h →
+      L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
+      ∫ z', ‖signedKernelImpulse F L U z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
+        C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
+  obtain ⟨C,u₀,hC,hu₀,hVar⟩ := signed_kernel_second_uniform T pad Cf cf
+  exact ⟨C,u₀,hC,hu₀,hVar L χ hχ U hU P Bs h⟩
 
 /-- The original forward pair impulse, without any additional cutoff. -/
 theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
