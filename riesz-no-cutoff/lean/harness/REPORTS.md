@@ -2136,3 +2136,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 23:01 UTC — N7 Riesz map preserves exact derivative centering
 
 `MidRieszCenter`: Riesz map preserves exact derivative centering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:02 UTC — N7 N7 j-column using actual integrated impulse second row
+
+`MidRawTableRowConditional`: N7 j-column using actual integrated impulse second row; strict Lean and standard transitive axioms.
