@@ -1102,3 +1102,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:52 UTC — nonlinear parameter stability on a short window
 
 `w1_nonlinear_log_stability` proves the actual coupled nonlinear force and inverse-flow differences are linear in the initial uniform log-density difference P. If (8πR+2) B exp(KT) T≤1/2, log-profile difference ≤2P, field difference ≤2(8πR+2)P and inverse-flow difference ≤2 exp(KT)T(8πR+2)P. Uses the full time-window bounded supremum, not a continuity assertion about suprema over unbounded spatial points. Strict Lean standard axioms only. Current next: specialize to uniform τ/L and actual parameters.
+
+### W1 — 2026-12-25 17:54 UTC — actual nonlinear parameter family is Lipschitz
+
+`w1_perturb_parameter_family_lip`: selects one common actual classical family over the doubled box, on τ/L with τ>0 independent of L and active parameters. The evolved log densities, inverse characteristics and fields have uniform parameter Lipschitz constant D m³ (stronger than m⁹ first-order scale). The time restriction and contraction smallness are proved exactly; standard axioms only. This is the nonlinear zeroth/first difference quotient estimate, not C³ parameter differentiability. Next: first variation and higher derivative induction/compactness.
