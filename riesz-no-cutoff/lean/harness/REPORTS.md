@@ -4125,3 +4125,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_kernel_homogeneous and w1_variant_scaled_impulse_compare: physical normalized error 1536(2−α)r^(1−α), cutoff inactive` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_encounter_gain: uniform positive r^(1−α) impulse for arbitrary cutoff outside crossing and sufficiently near-Coulomb exponent` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Exact effective ensemble bound remains open; the signed encounter gain now has the sharp variant scale.
