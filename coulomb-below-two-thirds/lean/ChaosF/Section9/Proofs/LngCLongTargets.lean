@@ -51,7 +51,7 @@ theorem lngC_long_targets
               (((∃ v ∈ Aux, ‖(D.γ 0 i).2 - v‖ ≤ P.Lv N * sc (xVs x) N) ∨ ∃ l, l ∈ cur D H u₁ ∧ ‖(D.γ 0 i).2 - (D.γ 0 l).2‖ ≤ P.Lv N * sc (xVs x) N) ∨
                 ∃ l, l ∉ cur D H u₁ ∧ l ≠ i ∧ ‖(D.bar u₁ i).2 - (D.bar u₁ l).2‖ ≤ P.Lv N * sc (xVp x) N ∧
                   ‖(D.bar u₁ i).1 - (D.bar u₁ l).1‖ ≤ P.Lv N * (if Sec D l then sc (xT + xf) N else sc (xT + xD) N)) :=
-  lngC_target_assembly Work.signed_score_bumps_unif hlong_partners hlate_sources ζ hζ T pad Cf cf r hr
+  lngC_target_assembly (wb_score_all fixed_unif ws_signed_all) hlong_partners hlate_sources ζ hζ T pad Cf cf r hr
     (lngC_target_tubes lngC_slow_unif ζ hζ T pad Cf cf r hr)
 
 end ChaosF.Proofs

@@ -592,3 +592,13 @@ C1 next handles the numerical bound, C2 the regularity scale inputs, C3 the pass
 Added Section9/Proofs/LngCLongTargets, LngCSlowChain, LngCSlowExp, LngCSlowFamily, LngCSlowNum, LngCSlowScale, LngCSlowSmall, LngCSlowUnif, LngCSlowWitness, LngCTubes, LngCWrap. Added Section7/Proofs/ArrWeightedDepth, ArrWeightedExpected, ArrWeightedRowAll, OutGroupBad, OutGroupBlock, OutGroupImpulse, OutGroupInputs.
 
 Next for long_partners are the sampling step (C1), the scale choices (C2), and the regular encounters (C3). C4 continues the measurable weighted maximum, C5 the group scales, C6 the block-to-step transfer. The repaired long_ext_disp proof is still available as in the preceding report.
+
+### 2026-12-25 08:21 UTC
+
+**Whole-file isolated check passed for the previous two terms.** An independent auditor checked the exact signatures and hypotheses in the full scratch LongNodes file. The only two remaining placeholders there are long_partners and late_sources. No new closure claimed here pending the official build. The terms still are `ChaosF.Proofs.lngC_long_tubes_proof ζ hζ T pad Cf cf r hr z₀ hz₀` (standard axioms) and `ChaosF.Proofs.lngC_long_targets long_partners late_sources ζ hζ T pad Cf cf r hr` (standard axioms with those two premises explicit, inherits sorryAx if wired before they are closed).
+
+The auditor spotted the direct import of WorkBounds in LngCCapFastUnif, contrary to the earlier instruction. Removed it. LngCCapFastUnif, LngCSlowUnif and LngCLongTargets now discharge the WorkUnif hypotheses with fixed_unif, ws_signed_all and wb_score_all. Rechecked the affected dependency chain, the whole scratch module, and all 15 declarations including the fast specialization, with unchanged results.
+
+Added Section9/Proofs/LngCPartChoice, LngCPartGrid, LngCPartPick, LngCPartProject, LngCPartRound, LngCPartRows, LngCPartSample, LngCPartTwice. All four rows of strict comparisons hold. To obtain a per-slab quota k deterministically, select k sources greedily on each slab for the targets left after the previous slab. Each full round at least halves the remaining count when every target has at least Ω/k contacts and each slab has at most Ω sources. Repeat with contacts restricted away from the first hit. Section7/Proofs/ArrWeightedReplace, ArrWeightedSup, OutGroupScales and OutGroupTotal give the replacement and group cost ingredients. The 23 new public declarations passed preliminary slot elaboration and use only propext, Classical.choice and Quot.sound. No heartbeat changes, no new open dependencies or statement issues.
+
+C1 next estimates the sampled list by dp_hs3, C2 converts the scale margins to counts, C3 controls the partner integrals, C4 and C6 prove the concentration bound, C5 puts the long step inside its block.

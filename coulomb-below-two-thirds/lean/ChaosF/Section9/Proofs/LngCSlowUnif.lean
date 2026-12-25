@@ -30,7 +30,7 @@ private lemma lngC_slow_budget {Cs C A L R : ℝ} (hs : 0 ≤ Cs) (hc : 0 ≤ C)
 theorem lngC_slow_unif : lngC_SlowUnif := by
   intro ζ hζ T pad Cf cf r hr z₀ hz₀
   obtain ⟨md, κd, hκd, hd⟩ := lngC_cap_data ζ hζ T pad Cf cf r hr
-  obtain ⟨ms, κs, hκs, hs⟩ := lngB_inh_sparse Work.fixed_bounds_unif ζ hζ T pad Cf cf r hr 0
+  obtain ⟨ms, κs, hκs, hs⟩ := lngB_inh_sparse fixed_unif ζ hζ T pad Cf cf r hr 0
   obtain ⟨mf, κf, hκf, hf⟩ := lngB_inh_free ζ hζ T pad Cf cf
   refine ⟨max md (max ms mf), min κd (min κs κf), lt_min hκd (lt_min hκs hκf), ?_⟩
   intro P hP Cs hCs
