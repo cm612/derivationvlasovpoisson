@@ -1357,3 +1357,7 @@ prove constant-gap stability and summable Markov weights from the quadratic info
 ### W2 — 2026-12-25 17:03 UTC — ShortFromRates
 
 convert the two posterior rates to the exact frozen short-time conclusions. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ObservationRate
+
+use analytic block certificates at varying short times on the same data law. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
