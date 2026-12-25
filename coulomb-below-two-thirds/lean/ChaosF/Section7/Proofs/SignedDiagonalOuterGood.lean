@@ -1,0 +1,92 @@
+module
+public import ChaosF.Section7.Proofs.SignedDiagonalListEvent
+public import ChaosF.Section7.Proofs.SignedOuterImpulseError
+public import ChaosF.Section7.Proofs.SignedOuterFarGood
+public import ChaosF.Section7.Proofs.SignedOuterBoxGood
+public import ChaosF.Section6.Proofs.CoarseLaw
+
+@[expose] public section
+namespace ChaosF.S7
+open Set MeasureTheory S6 RepulsiveChaos ChaosF.Proofs Classical
+open scoped ENNReal
+
+set_option maxHeartbeats 1600000 in
+/-- The diagonal part of the second signed list on the original coarse
+product law, with both possible impulse receivers. -/
+theorem signed_diagonal_outer_good (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a A CΛ : ℝ)
+    (hCf : 0 < Cf) (hcf : 0 < cf) (ha₀ : 0 < a) (hA : 0 < A) (hCΛ : 0 ≤ CΛ) (mΛ : ℕ) :
+    ∃ C u₀ : ℝ, 0 < C ∧ 0 < u₀ ∧ ∃ N₀ : ℕ,
+    ∀ {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+      (hχ : RepulsiveChaos.RadialCutoff χ) (h : F.Setup L.I.a P Bs T pad Cf cf N)
+      (hN₀ : N₀ ≤ N) (hN : 16 ≤ N) (hCfN : Cf ≤ N)
+      (hOuter : L.Outer) (hε : 0 < F.E.ε N) (hεr : F.E.ε N ≤ rr L/16)
+      (Λ : ℝ) (hΛ : 1 ≤ Λ) (hΛU : Λ ≤ CΛ*logScale N^mΛ) (hL : L.Ok F Λ)
+      (hpad : scTau N ≤ pad/2) (hτsmall : Cf*scTau N^2 ≤ 1/8)
+      (hscale : 2*Cf*scTau N*(4*scYv N) ≤ (4*scUv N)/4)
+      (hhsmall : Cf*L.I.h^2 ≤ 1/24)
+      (hh₀ : L.I.h ≤ u₀) (hh₁ : L.I.h ≤ 1) (hhp : L.I.h ≤ pad/2),
+      ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => F.hatLaw N L.I.a) G ∧
+        ∀ Z∈G, ∀ S : Finset (Fin N), F.Coarse L.I.a Z A Λ S →
+          ∀ rev : Bool,
+            let I := Finset.univ.filter (fun t : Fin 3 → Fin N => Function.Injective t)
+            (charge N/scRf N^2)*(∑ t∈I, signedDiagonalWeight (F:=F) L A Z S rev t*‖Jhat F L χ Z (t 0)‖^2) ≤
+              C*logScale N^13*((N:ℝ)*scTau N^3*gg N*L.sq^2) := by
+  classical
+  obtain ⟨Cδ,hCδ,Nd,hOffset⟩ := offset_density_proof P hP Bs T pad Cf cf
+  obtain ⟨Ck,hCk,Nk,hLaw⟩ := coarse_laws P hP Bs T pad Cf cf
+  let K := 1+Ck
+  have hK : 0 ≤ K := by unfold K; linarith
+  obtain ⟨Cfar,hCfAr,Nf,hFar⟩ := signed_outer_far_good (a+2) K Cf cf (by linarith) hK
+  obtain ⟨Nb,hBox⟩ := signed_outer_box_good T pad Cf cf K (a+2) hCf hcf hK (by linarith)
+  obtain ⟨CE,uE,hCE,huE,hErr⟩ := signed_outer_impulse_error T pad Cf cf K Cδ Cfar hCf.le hcf hK hCδ.le hCfAr.le
+  obtain ⟨C,uL,hC,huL,Nl,hList⟩ := signed_diagonal_list_event T pad Cf cf K (a+1) A CΛ CE
+    hCf.le hK (by linarith) hA hCΛ hCE.le mΛ 3
+  refine ⟨C,min uL uE,hC,lt_min huL huE,max Nd (max Nk (max Nf (max Nb Nl))),?_⟩
+  intro F N L χ hχ h hN₀ hN hCfN hOuter hε hεr Λ hΛ hΛU hL hpad hτsmall hscale hhsmall hh₀ hh₁ hhp
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show N≠0 by omega)
+  let N := n+1
+  let μ := F.hatLaw N L.I.a
+  obtain ⟨hNd,hNk,hNf,hNb,hNl⟩ :
+      Nd≤N ∧ Nk≤N ∧ Nf≤N ∧ Nb≤N ∧ Nl≤N := by
+    simpa only [N,max_le_iff] using hN₀
+  have hT : ChaosData T pad Cf cf F.E.f := by rw [←h.time]; exact h.env.data
+  have hs : L.I.a∈Icc 0 T := ⟨h.ok.start.trans h.mem.1,
+    (h.mem.2.trans h.ok.stop).trans_eq h.time⟩
+  have hpad₀ := hT.pad_pos
+  have hα : F.α∈paddedWindow F.E.T pad := ⟨by linarith [h.ok.start],by linarith [h.ok.order,h.ok.stop]⟩
+  have ha : L.I.a∈paddedWindow F.E.T pad := ⟨by linarith [h.ok.start,h.mem.1],by linarith [h.mem.2,h.ok.stop]⟩
+  have hb : L.I.b∈paddedWindow F.E.T pad := ⟨ha.1.trans_le hL.order,by linarith [hL.suffix,hL.stop,h.ok.stop]⟩
+  have hah : L.I.a+L.I.h∈paddedWindow F.E.T pad := by
+    have hh : 0<L.I.h := by rw [hOuter.1]; unfold sch1 powScale; positivity
+    exact ⟨by linarith [ha.1],by linarith [h.mem.2,h.ok.stop]⟩
+  have hWin : Icc L.I.a (L.I.a+L.I.h) ⊆ paddedWindow F.E.T pad :=
+    fun t ht => ⟨ha.1.trans_le ht.1,ht.2.trans_lt hah.2⟩
+  have hSuf : Icc L.I.b L.T' ⊆ paddedWindow F.E.T pad :=
+    fun t ht => ⟨hb.1.trans_le ht.1,by linarith [ht.2,hL.stop,h.ok.stop]⟩
+  obtain ⟨hprob,_,_,hd⟩ := hOffset F N L.I.a hNd h
+  haveI : IsProbabilityMeasure μ := hprob
+  have hμ := (hLaw F N L.I.a hNk h μ (Or.inl rfl)).2.2.2
+  have hm : Measurable (F.hatDens N L.I.a) := by
+    have hg := (od_slice_cont h.env.data ha).measurable
+    have hp : Measurable F.P.ψ := by rw [h.prof]; exact hP.ψ.smooth.continuous.measurable
+    have hfun : Measurable (fun zz : Phase×Pos =>
+        F.P.ψ zz.2 * F.E.f L.I.a (zz.1.1-scRf N • zz.2,zz.1.2)) := by
+      exact (hp.comp measurable_snd).mul (hg.comp (by fun_prop))
+    exact (hfun.stronglyMeasurable.integral_prod_right' (ν:=volume)).measurable
+  obtain ⟨Gf,hGf,hGF⟩ := hFar F L hNf P Bs T pad h hL hOuter ha hb hε χ hχ μ hμ
+  obtain ⟨hGb,hTail⟩ := hBox hT L.I.a hs μ hμ N hNb (by omega)
+  obtain ⟨Gl,hGl,hGL⟩ := hList L χ hχ P Bs h hNl hN hCfN hOuter hε μ hμ Λ hΛ hΛU hL
+    hpad hτsmall hscale hhsmall ha hb hα h.ok.stop hWin hSuf (hh₀.trans (min_le_left _ _)) hh₁
+  let Gbox : Set (Config N) := {Z | ∀ i, ‖Z i‖ ≤ (N:ℝ)}
+  have haEq : a+2=(a+1)+1 := by ring
+  rw [haEq] at hGf hGb
+  have hgFb : SampleGood (a+1) 1 (Measure.pi fun _ : Fin N => μ) (Gf∩Gbox) :=
+    canon_inter_good h.two (a+1) _ Gf Gbox hGf hGb
+  refine ⟨(Gf∩Gbox)∩Gl,canon_inter_good h.two a _ _ _ hgFb hGl,?_⟩
+  intro Z hZ S hS
+  have herr := hErr L χ hχ P Bs h hN hOuter hε hεr Λ hL ha hb hah
+    (hh₀.trans (min_le_right _ _)) hh₁ hprob hm (fun w => (hd w).1.le) (fun w => (hd w).2.2.1)
+    hμ Z hTail (hGF Z hZ.1.1)
+  exact hGL Z hZ.2 hZ.1.2 (fun i => by simpa only [Nat.cast_ofNat] using herr i 2 (by decide)) S hS
+
+end ChaosF.S7
