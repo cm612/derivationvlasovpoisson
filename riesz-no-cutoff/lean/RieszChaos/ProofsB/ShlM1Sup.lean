@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.ShlStatements
+public import RieszChaos.ProofsB.ShlDefs
 public import RieszChaos.ProofsB.ShlPairEst
 public import RieszChaos.ProofsB.ShlPointB
 public import RieszChaos.ProofsB.ShlIntBound
