@@ -44,6 +44,8 @@ public import RieszChaos.ProofsB.StrongProfile.SFClassical
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
 public import RieszChaos.ProofsB.M2TruncatedQuadraticAvg
+public import RieszChaos.ProofsB.E4Inc.E4IncTripleKernel
+public import RieszChaos.ProofsB.E4Inc.E4IncPair
 public import RieszChaos.ProofsB.M3QuadMeasurable
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
