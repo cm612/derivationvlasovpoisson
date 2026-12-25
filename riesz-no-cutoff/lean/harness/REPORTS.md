@@ -982,3 +982,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Applied this input to the previously integrated trace-log, second-chaos comparison and scalar KC chain, then transported the resulting local `I1ContinuousLimitModel` to the actual `ContinuousLimitModel`. Replaced only the frozen `sorry` in `Main/TheoremProcess.lean`; the theorem statement is byte-identical to its prior text and `hstrong` remains an unused frozen hypothesis.
 - Checks — independent strict rebuild of all three new modules and the actual closing adapter. Full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19651 jobs. All 17 new public declarations use only standard axioms; the frozen root and the three covariance-modulus variants print exactly `[propext, Classical.choice, Quot.sound]`.
 - `smy33y0yy/m1` accepted and its run ended. This closes the continuous-limit existence node, not `theorem_process` or either strong/flat profile existence node. Replacement `smy35d4mg` takes S4 (`eq:links`). E4 was also replaced after exhaustion by `smy3569u3`, starting from `QuadTruncSup5.lean` and the first missing increment link.
+
+
+## 2026-12-25 — N2 row L¹/L² bounds CLOSED; remaining N2 components assigned
+
+- Branch/code: `team-b/main` `2e9eb67fa463f0eecab948d90dc1c900f8919426`.
+- Proved `RieszChaos.N2.n2_row_L1` and `n2_row_L2` for both the triangular `n2A` and unnormalised `n2LU`, with both row/column directions and integrability, uniform over compact-shell scale data, `z ∈ K`, and `s ∈ [0,T]`. Bounds use exactly `midC1 = L B^(1+d)` and `midC2 = √L B^d`, with only arbitrary `N^η` losses.
+- Integrated 16 modules under `ProofsB/N2/`; split `N2Visit` at a declaration boundary. `N2RowL2` (612 lines) and `N2RowL2Raw` (517 lines) remain larger single-proof modules rather than risking a proof rewrite.
+- Mechanically separated the existing scale prefix of `Estimates/Mid.lean` into six definition modules. All moved chunks and the frozen `lemma_mid` statement are byte-identical. `N2Scales` now imports only the definition layer, not `Estimates/Mid` or `Estimates/Micro`.
+- Checks — independently rebuilt all 16 modules with both strict options, production strict builds, and full `lake build RieszChaos` after the latest `omm/main` merge: 19699 jobs. All 105 public declarations use only standard axioms; the four principal row theorems print exactly `[propext, Classical.choice, Quot.sound]`.
+- This is partial N2, not `lemma_mid`. The row bound of `∂_v A` and both force-weighted bounds remain open. `smy35i4lj` takes the derivative row bound; S2 was replaced after exhaustion by `smy35hont`, starting from `S2SpeedInt.lean` and `s2_conditional_Q_close`.
