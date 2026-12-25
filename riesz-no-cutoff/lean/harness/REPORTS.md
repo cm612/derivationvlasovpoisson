@@ -1664,3 +1664,6 @@ Dimension-free squared HS control for an orthonormal tensor bump compression. Pi
 
 ### 2026-12-25 17:54 UTC — W2 Dense: CrossEntryLower
 Actual cross-group grid entries have the t ξ⁶ log m lower bound from stable counted crossings; the box measure/count constants are explicit. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: MarginalAffinityBound
+The actual observed probability-law affinity is at most 1. Pinned Lake build and standard-only axiom check passed.
