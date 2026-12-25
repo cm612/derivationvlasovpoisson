@@ -4153,3 +4153,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_posterior_affinity: exact actual variant affinity identification on globally invertible modified flow` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_buffered_kernel_bound: uniform boundedness on the buffered encounter cells` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
