@@ -4217,3 +4217,7 @@ sharp 8πF d omitted singular core row. Pinned Lean kernel check and #print axio
 ### W1 — 2026-12-25 21:46 UTC
 
 uniform transported compact density lower bound and weighted upper bound. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:46 UTC
+
+retained scales for any fixed base greater than one. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
