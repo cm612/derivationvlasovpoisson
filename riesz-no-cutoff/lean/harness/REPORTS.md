@@ -1944,3 +1944,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:41 UTC — N6 exact four-label regrouping
 
 `mid_N6_group_identity`: exact Taylor decomposition of four-mark inner force sum grouped by i,j,m and summing k over complement. The linear part is a single centered vector sum with coefficient 1/N; the true remainder is retained. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:42 UTC — N6 distinct triple first norm
+
+`mid_triple_lintegral`: exact N³ first-norm count for grouped distinct triples with arbitrary unbounded measurable terms. Strict Lean and standard transitive axioms.
