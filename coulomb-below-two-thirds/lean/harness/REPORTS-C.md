@@ -1213,3 +1213,7 @@ Part B, VarSup/CommonGenerator. C5 varSup_common_generator hα E S hE hS from co
 ### 2026-12-25 17:49 UTC — Choose the uniform row bound before the Vlasov frame
 
 Part B, VarSup/CommonRows. C4 varSup_common_rows hα hT L C hL hC given common field Lipschitz and density decay bounds. Local 350000 and 480000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:50 UTC — Bound the supercritical covariance remainder uniformly over profiles
+
+Part B, VarSup/CommonOperator. Coordinator varSup_common_operator hα hT L H E S hL hH hE hS. δ and squared HS norm bound M are fixed before the profile, propagator and t ∈ [0,δ]. Assumes BaseProfile, LinearisedPropagatorData and the four common bounds (field Lipschitz, density decay, field size, score size). Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
