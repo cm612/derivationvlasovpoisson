@@ -1916,3 +1916,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:31 UTC — N6 exact nonlinear remainder
 
 `mid_second_chord_bound`: exact vector quadratic remainder bounded by squared translation times integral of Hessian norm along whole chord, with no smallness assumption on displacement relative to r/h. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:32 UTC — N6 quadratic partner row
+
+`mid_N6_remainder_row`: at arbitrary shift t, uniform L1 partner row of the true second-order vector remainder is bounded by |t|² times the M3 third-derivative first row. Strict Lean and standard transitive axioms.
