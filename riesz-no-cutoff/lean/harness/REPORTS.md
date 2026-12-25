@@ -1022,3 +1022,7 @@ Ported the checked generic Part D kernel-jet lemmas to Part B without importing 
 ### W1 — 2026-12-25 17:21 UTC — generic higher jet interface
 
 Ported the existing Part D `JetH`, `SlowW` and augmented field definitions into InfoData (Mathlib only), preserving their generic arbitrary finite-order form. Strict Lean check; JetH uses only propext, Classical.choice, Quot.sound. This is the support module for the higher-order characteristic proof, already checked locally.
+
+### W1 — 2026-12-25 17:22 UTC — arbitrary-order weighted jet calculus
+
+Ported the checked generic Part D jet algebra into the InfoData namespace. The composition, bilinear product, and extraction of C^r and weighted derivative/Hölder bounds (`jet_comp`, `jet_prod`, `jet_to_contDiff`) compile with only the three standard axioms. This preserves weighted Hölder regularity through transport for arbitrary r, rather than the example-specific r≤4 ladder.
