@@ -1912,3 +1912,14 @@ Six new independently checked modules:
 - `CurShiftWorkCompare`: `cur_shift_work_compare`, the fine-work difference on two fast paths with the same score coefficient, charging the shell of the smaller actual radius and using the integrable core occupation profile. Its bound is 224 A H d times the sum of q/z² over shells visited by either curve.
 
 Strict pinned Lean compilation (-DautoImplicit=false -DrelaxedAutoImplicit=false -j1) and independent import-based #print axioms for all nine newly defined declarations passed (exactly propext, Classical.choice, Quot.sound). Frozen nodes unchanged. Remaining for cur_shift: fast-path specialization, conditional weighted-visit counts on the offset launch and hatted array (particularly the near-impulse triple), and multiplier removal with a common omitted set.
+
+### P — 2026-12-25 09:08 UTC — cur_shift pair and conditional near-impulse checkpoint
+
+The deterministic current comparison is now specialized to the actual predictor and actual frozen forces. The checked declarations are:
+- `CurShiftFastScales`: `cur_shift_fast_scales`, `cur_shift_frozen_small` (quarter-speed margin and smallness of the difference of two frozen shifts);
+- `CurShiftFrozenDeriv`: `cur_shift_primitive_deriv`, `cur_shift_frozen_deriv` (true derivatives at the endpoints, with only local flow continuity);
+- `CurShiftWorkPred`: `cur_shift_work_pred` (the actual score coefficient and predictor, including the zero work of slow pairs);
+- `CurShiftPair`: `curShiftW`, `curShiftD`, `cur_shift_pair` (for unclipped pairs, the actual work error bounded by 448 A Cf times the sum of the two actual receiver displacement bounds and the fine visit weight; the two visit arrays are not conflated);
+- `CurShiftNearImpulse`: `cur_near_imp_zero`, `cur_near_imp_average` (no near impulse when the entire pair path is separated; conditional mark-law mass O(q h r), symmetric and measurable with the correct truncated kernel).
+
+All five modules independently compile with strict pinned Lean options; all ten exact declarations pass independent import-based print-axioms checks with only [propext, Classical.choice, Quot.sound]. No statement changes. Remaining: enforce unclipping when multiplier is positive, obtain weighted disjoint tuple tests on the current interval for both visit arrays, then incidence trimming and multiplier removal.
