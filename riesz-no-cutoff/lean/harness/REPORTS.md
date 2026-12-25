@@ -1734,3 +1734,7 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 — linear N reference force budget
 
 `w1_forceBudget_reference` proves the actual ordered force-budget expectation at most C N, by the iid pair marginal and uniform force row. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 18:34 UTC — exact Newton reference path derivative
+
+`w1_fixedQ_product_path_budget` controls the actual product-density derivative by C times the actual density and the linear-N force budget, for pure and mixture. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. Final occupation assembly underway.
