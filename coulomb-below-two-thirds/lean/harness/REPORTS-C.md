@@ -264,3 +264,15 @@ The proof uses real k = P.CR * likelihoodScale N as permitted by the statement. 
 C1 handles the deferred integral and C2 the old-block envelope for long_exterior. C3 continues capacity estimates, C4 shift events, C5 top projections and C6 the predictor estimate.
 
 The chief confirmed launch_tests on main at 00:35 UTC as this report was being prepared. Fourteen Team C closures confirmed.
+
+## 2026-12-25 00:45 UTC — long_exterior, isolated check only
+
+Import `ChaosF.Section9.Proofs.LngBLongExterior`. Closing term `ChaosF.Proofs.lngB_long_exterior ζ hζ T pad Cf cf r hr`. Proof files only for the chief to build and wire. Fifteen closures confirmed on main including ready_tested.
+
+The independent audit and isolated whole-file check passed. The node and 39 public helper declarations report only propext, Classical.choice and Quot.sound. No hypotheses on open statements, no increased heartbeat limits and no new statement issues. Official Lake verification of this batch is pending. The local build of OuterNodes stopped because the file changed during the build and is being rerun.
+
+The comparison uses the fixed prefix and the moving set separately. It includes partial old blocks and handles entry ties by integrating over open intervals. One valid constant is 48 * r.C * r.CR + 30 * r.CR + 28, independent of Cs. At the upper endpoint the small internal projection margin is 623/1000000.
+
+Added in Section9/Proofs — LngAExtCompare, LngAExtDeferred, LngAExtIntegral, LngAExtLengths, LngAExtPoint, LngAExtSplit, LngAExtTail, LngAExtTailSum, LngAExtTrack, LngBExtBefore, LngBExtBlock, LngBExtCost, LngBExtCover, LngBExtCross, LngBExtEnvelope, LngBExtFar, LngBExtFarWindow, LngBExtFloor, LngBExtInternal, LngBExtOld, LngBExtProject, LngBExtRegular, LngBExtSpend, LngBExtThree, LngBExtVelocity, LngBExtWindow, LngBLongExterior.
+
+C1 and C2 are adapting the occupation and work bounds to long_inherited. C3 is assembling the slab capacities. C4 continues the shift event estimates, C5 the top projection estimates and C6 the predictor proof.
