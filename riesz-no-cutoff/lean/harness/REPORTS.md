@@ -4137,3 +4137,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_encounter_kernel_uniform: sharp signed lower bound for exact time-integrated symmetrised actual variant kernel` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble estimate remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_posterior_measure_flow and w1_transport_posteriorPointwiseAffinity_eq_densityIntegral: generic measurable globally invertible volume-preserving posterior transport, including positive cutoffs` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble estimate remains open.
