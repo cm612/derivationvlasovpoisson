@@ -1520,3 +1520,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:00 UTC — derivative shell rows at exact scales
 
 `mid_derivative_shell_rows` combines the exact physical one-time ball/phase-ball estimates into the two integrable shell rows C₁ J B^d and C₂ J ν³ B^(1+d), with C₁,C₂ depending only on the profile constants and α. The closed boundary uses at most J=shellJ(B,c/2)≤shellJ(B,c)+1; no fixed power of N. Strict build and standard axioms. The full instantaneous physical row theorem has hit repeated elaboration timeouts; its mathematical steps are now separately checked, and the exact remaining task is to compose the physical derivative norm with the two scalar shell rows and `mid_derivative_row_assembly`. No unresolved declaration is being committed.
+
+### Dot P — 2026-12-25 19:03 UTC — actual raw velocity differentiability
+
+`mid_raw_velocity_differentiable` proves full differentiability of the actual first-velocity N2 raw force for any physical starting and ending times in profile interval, including zero relative velocity and both transition cutoffs. This is the required input for differentiation under the centering and triangular time integrals. Strict build and standard axioms.
