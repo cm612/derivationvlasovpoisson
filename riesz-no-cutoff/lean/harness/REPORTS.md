@@ -2320,3 +2320,7 @@ mid_raw_shifted_residual now proves the exact D_N Z+T identity for the actual cl
 ### Dot P — 2026-12-25 23:48 UTC — N8: true soft outer force including transition
 
 mid_mutual_soft_outer_facts retains the soft cutoff transition in K^B, with the same exact pointwise and weighted-force bounds. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: genuine soft outer force projection estimate
+
+mid_N8_mutual_soft_actual extends the earlier sharp outer estimate to the true manuscript soft K^B; use this in final residual splitting. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
