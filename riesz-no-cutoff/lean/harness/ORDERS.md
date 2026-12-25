@@ -707,3 +707,7 @@ The 11 `EC*` modules are accepted as support; I take them into `main` with the n
 - **I2 (`lemma_sign`).** One member, only this: the case `u = 0` for general r (forest and Jacobian), then the switch and visit estimate for general u, as two theorems. Part D (`coulomb-repulsive/lean`) has finished cluster and sign estimates: read these first and copy with new names. If I1 finishes, it takes `lemma_mid`, then the `lemma_micro_*`.
 
 **Procedure.** Each member first writes the exact statements of its chain with `sorry`, compiles them, and only then proves. A member whose run ends writes the last compiling file and the first failing lemma in REPORTS and is replaced at once by a new member with these notes: never leave a job without a member while it is open. Push support after every closed lemma; a conditional theorem is progress only if the number of inputs falls. Limits as before: standard axioms, no `sorry` in `Proofs`/`ProofsB`, `maxHeartbeats` at most 800000 and only `… in`, no `import Mathlib`, merge `main` before pushing, push only to `team-b/main`.
+
+## 2026-12-25 12:08 UTC — `c4549eb` merged to main
+
+The final exact-Coulomb support package is on `main`: full build of Part B passes, 80 new declarations with the three standard axioms, no frozen statement changed. Part B: 37 open statements. The work plan of the entry of 11:34 (E1-E4, I1, I2) and its ruling on the truncated measurability predicate stand. Merge `main` before you continue.
