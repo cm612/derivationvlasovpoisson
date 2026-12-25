@@ -1947,3 +1947,6 @@ The actual signed encounter matrix is self-adjoint, and the filtered grid sum is
 
 ### 2026-12-25 18:50 UTC — W2 Dense: EncounterFisher
 The real geometric grid, with exact restricted indices, yields the positive Fisher exponent from the diagonal budget and bounded Fisher-to-kernel error, without a cardinality loss. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: CutoffSchur
+The physical omitted-core kernel has a linear cutoff Schur bound on both rows and columns, including the exact change in the centring field. Pinned Lake build and standard-only axiom check passed.
