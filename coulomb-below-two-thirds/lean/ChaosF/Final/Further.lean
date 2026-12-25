@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Statement
+public import ChaosF.Final.Extras
 public import ChaosF.Final.Proofs.AdjOp
 public import ChaosF.Final.Proofs.CltWeak
 public import ChaosF.Final.Proofs.ExaFinal
