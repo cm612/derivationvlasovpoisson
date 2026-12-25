@@ -1208,3 +1208,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:40 UTC — N7 mixed projection algebra
 
 `midP_sub` and `midP_midC_comm` in MidCenterCommute.lean prove linearity of integration and its exact commutation with centering. In combination with diagonal idempotence, this preserves each conditional mean already imposed by the other coordinates. Strict build plus both standard-axiom audits pass.
+
+### Dot P — 2026-12-25 16:42 UTC — N7 simultaneous constraints for arbitrary modes
+
+MidModeAlgebra.lean defines the selectable P/C modes and proves regularity, preservation of every previous projection condition, and simultaneous constraints `midMode_constraints` on any finite list. An extra mark already centered (m in N7) remains centered. Six declarations, strict compilation and standard axioms.
