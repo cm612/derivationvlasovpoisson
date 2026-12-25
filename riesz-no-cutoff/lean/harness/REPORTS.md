@@ -1547,3 +1547,6 @@ Exact equality between the posterior marginal affinity and the observed fixed-da
 
 ### 2026-12-25 17:35 UTC — W2: Dense/MarginalAverage
 Averaging inactive coordinates transfers the genuine marginal posterior bound to the actual law. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/MarginalProduct
+The bound after averaging is under a single infinite product of parameter blocks. Pinned Lake build and standard-only axiom checks passed.
