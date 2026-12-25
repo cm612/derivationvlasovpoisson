@@ -1838,3 +1838,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — joint Coulomb field derivative estimates
 
 `w1_joint_kernel_jets` differentiates the actual Coulomb convolution in joint parameter/position variables; weighted marginal bounds imply each field derivative linearly at the same order, without a derivative loss. Includes uniform weighted kernel integral and local domination. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint normalized initial log jets
+
+`w1_perturb_joint_log_jets` proves all positive joint phase/rescaled-parameter log derivatives through order four, including the true normalizing partition, with a constant independent of m and ell on the enlarged reserve box. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
