@@ -1115,3 +1115,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: VelocityGeometry
 
 `infoGram_velocity_geometry` supplies relative speed in [1,4], a unit transverse normal, and the two exact opposite cosine constraints on these slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterFlowCompare
+
+`infoGram_encounter_flow_compare` and `infoGram_encounter_separation` control deviation from free crossing and give the full trajectory separation with explicit small-time conditions. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
