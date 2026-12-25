@@ -2064,3 +2064,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:33 UTC — N7 integrate remaining probability mark
 
 `mid_uniform_integral_l2`: integrating remaining independent mark retains uniform second norm, no power loss. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:36 UTC — N7 physical fully integrated scalar column
+
+`mid_N7_triple_actual`: fixed i, integrate k and j in true second-mark derivative kernel with physical A and centered outer force; (C κ L J² B^(2d) M₁/N²)² from exact scalar chord cancellation. Integrate i once more by uniform second norm without loss. M3 primitive Hessian first row and legitimacy explicit. Strict Lean and standard axioms.
