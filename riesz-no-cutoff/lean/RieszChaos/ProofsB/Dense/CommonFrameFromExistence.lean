@@ -34,11 +34,11 @@ theorem dense_short_frame_restrict {α T T' : ℝ} {f : ℝ→Phase→ℝ}
 /-- Choose one observation time horizon depending only on the outer
 profile bound. Every smooth compatible family inherits the same
 field, density and score bounds by short-time existence and uniqueness. -/
-theorem dense_common_frame_from_existence {A : ℝ} (hA : 0≤A) :
+theorem dense_common_frame_extended {A : ℝ} (hA : 0≤A) :
     ∃ T : ℝ,0<T ∧ ∀ (X : CbSmoothProfile→FixedDatumRaw),
       (∀ u∈profileOA (A+1),fixedDatumInitial (X u)=normalizedExpDensity u) →
       (∀ u∈profileOA (A+1),IsSmoothFixedDatum T (X u)) →
-      Nonempty (DenseCommonFrameBounds A T X) := by
+      Nonempty (DenseCommonFrameBounds (A+1) T X) := by
   obtain ⟨τ,K,B,hτ,hK,hB,H⟩ := dense_picard_profile_frame hA
   let C := (8*Real.pi*K+2)*B
   have hC : 0<C := by dsimp [C]; positivity
@@ -53,17 +53,16 @@ theorem dense_common_frame_from_existence {A : ℝ} (hA : 0≤A) :
   refine ⟨T,hT,?_⟩
   intro X hinit hx
   classical
-  have hchoice (u : CbSmoothProfile) (hu : u∈profileOA A) :
+  have hchoice (u : CbSmoothProfile) (hu : u∈profileOA (A+1)) :
       ∃ Φ : ℝ→ℝ→Phase→Phase,
         DenseShortFrame 2 T (fixedDatumProfile (X u)) Φ ∧
         (∀ t∈fixedTimeInterval T,∀ y,
           |spatialDensity (fixedDatumProfile (X u)) t y|≤K ∧
           ‖rieszField 2 (fixedDatumProfile (X u)) t y‖≤K) ∧
         (∀ t∈fixedTimeInterval T,∀ z,‖velocityScore (fixedDatumProfile (X u)) t z‖≤B) := by
-    have hu' : u∈profileOA (A+1) := (show cbNorm16 u<A from hu).trans (by linarith)
-    obtain ⟨f,Φ,hf0,hclass,hΦ,htr,hpos,hmass,hfield,hscore⟩ := H u hu'
+    obtain ⟨f,Φ,hf0,hclass,hΦ,htr,hpos,hmass,hfield,hscore⟩ := H u hu
     have hs : fixedTimeInterval T⊆fixedTimeInterval τ := Icc_subset_Icc le_rfl htτ
-    have he := dense_profile_agrees (hx u hu') hu (hinit u hu')
+    have he := dense_profile_agrees (hx u hu) hu (hinit u hu)
       (dense_classical_restrict hclass hT htτ) (dense_short_frame_restrict hΦ htτ)
       (fun t ht=>htr t (hs ht)) (fun t _=>hpos t) (fun t _=>hmass t)
       hK.le hK.le (fun t _ y=>(hfield t y).1) (fun t _ y=>(hfield t y).2.1)
@@ -90,8 +89,8 @@ theorem dense_common_frame_from_existence {A : ℝ} (hA : 0≤A) :
         simp only [he t ht]
       rw [← he']
       exact hscore t (hs ht) z
-  let frames (u : CbSmoothProfile) := if h : u∈profileOA A then (hchoice u h).choose else fun _ _ z=>z
-  have hf (u : CbSmoothProfile) (hu : u∈profileOA A) :
+  let frames (u : CbSmoothProfile) := if h : u∈profileOA (A+1) then (hchoice u h).choose else fun _ _ z=>z
+  have hf (u : CbSmoothProfile) (hu : u∈profileOA (A+1)) :
       frames u=(hchoice u hu).choose := dif_pos hu
   refine ⟨⟨frames,?_,K,K,B,hK.le,hK.le,hB.le,hST,?_,?_,?_⟩⟩
   · intro u hu
@@ -103,5 +102,22 @@ theorem dense_common_frame_from_existence {A : ℝ} (hA : 0≤A) :
     exact ((hchoice u hu).choose_spec.2.1 t ht y).1
   · intro u hu t ht z
     exact (hchoice u hu).choose_spec.2.2 t ht z
+
+/-- Restrict the common bounds from the supplied outer ball to the
+inner ball in the category and random conclusions. -/
+theorem dense_common_frame_from_existence {A : ℝ} (hA : 0≤A) :
+    ∃ T : ℝ,0<T ∧ ∀ (X : CbSmoothProfile→FixedDatumRaw),
+      (∀ u∈profileOA (A+1),fixedDatumInitial (X u)=normalizedExpDensity u) →
+      (∀ u∈profileOA (A+1),IsSmoothFixedDatum T (X u)) →
+      Nonempty (DenseCommonFrameBounds A T X) := by
+  obtain ⟨T,hT,H⟩ := dense_common_frame_extended hA
+  refine ⟨T,hT,?_⟩
+  intro X hi hx
+  obtain ⟨B⟩ := H X hi hx
+  have hsub : profileOA A⊆profileOA (A+1) :=
+    fun u hu=>(show cbNorm16 u<A from hu).trans (by linarith)
+  exact ⟨⟨B.frame,fun u hu=>B.hFrame u (hsub hu),B.C,B.R,B.Q,B.hC,B.hR,B.hQ,B.timeSmall,
+    fun u hu=>B.field u (hsub hu),fun u hu=>B.density u (hsub hu),
+    fun u hu=>B.score u (hsub hu)⟩⟩
 
 end RieszChaos.ProofsB

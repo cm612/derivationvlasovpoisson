@@ -1938,3 +1938,6 @@ Reorder the actual time lag and relative velocity integrals for the two-time con
 
 ### 2026-12-25 18:43 UTC — W2 Dense: RadialSection
 Transport the exact radial product to the earlier physical time and put the subsequent actual characteristic into the relative coordinates. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:45 UTC — W2 Dense: outer-ball frame bounds
+The same verified window and caps apply on the whole supplied outer ball, including all doubled local parameter boxes that stay there. The earlier inner-ball statement is preserved. Pinned Lake build and standard-only axiom check passed.
