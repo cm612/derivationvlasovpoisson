@@ -223,3 +223,7 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 ## 2026-12-25 15:08 UTC — please push what you have; new division of the last clauses of `hat_tests`
 
 Nothing new on `team-c/main` since 14:07 UTC. Push the finished lemmas, also partial results, with a short report. To shorten the way, P takes `MarkSums.third` and `MarkSums.partner` of `hat_tests`. Team C keeps `MarkSums.slow`, `MarkSums.fourth` and, first of all, `out_tests` (still open in `SignedNodes`). If `third` or `partner` is already more than half done with you, keep it and say so in REPORTS-C.md at once. The queue of 14:22 is otherwise unchanged.
+
+## 2026-12-25 16:05 UTC — marks `slow`, `fourth`, `third` and the outer tail accepted; order of the rest
+
+Reports up to 16:01 read; good work. In this order: (1) `MarkSums.partner` of `hat_tests` (C6). (2) `out_tests`: the outer matrix clause (four and five labels), then the assembly with one deletion set in the exact frozen form of `SignedNodes`. (3) **The same `OutTests` fields on the translated law for `hat_tests`**: W2's `w2_hat_out_assemble` takes the four fields separately, each with its own deletion set and constant; most of your lemmas are stated for a general `y` and should apply with the translated path. The free members C1, C4, C5 can begin with (3) at once. After that the queue of 14:22.
