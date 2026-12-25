@@ -19,6 +19,7 @@ public import RieszChaos.ProofsB.GaussianCLTBackwardMoment
 public import RieszChaos.ProofsB.ECM1TimeIntegral
 public import RieszChaos.ProofsB.ECM1PboundAssembly
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
+public import RieszChaos.ProofsB.M3QuadMeasurable
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
 public import RieszChaos.ProofsB.PathwiseComparisonGoodSet
