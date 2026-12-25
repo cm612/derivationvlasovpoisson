@@ -2604,3 +2604,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: far direct-pair count
 
 `w2_hat_strong_far`: The suffix window and original coarse cylinder keep the class cost at N² max(y,R) z² u³ times the degree. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:52 UTC — W2: exact translated direct field
+
+`w2_hat_strong_direct_base`: The boundary and far class counts, weighted together, retain the requested factor h. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
