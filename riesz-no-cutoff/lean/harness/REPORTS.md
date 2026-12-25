@@ -1808,3 +1808,7 @@ Strict Lean and standard axioms: `mid_N4_projection_assembly` combines exact uns
 ### Dot P — 2026-12-25 20:47 UTC — N4 actual entire shifted triple sum
 
 Strict Lean and standard axioms: `mid_N4_shell_actual` assembles full and all proper projections for actual shlP gradient shifted by n2A/N, with either actual n2A or n2LU as coefficient. All geometry, N2 bounds, centering, fixed-cutoff regularity and probability assembly are discharged. The only explicit remaining analytic inputs are M3 quantitative G, M₂, M₁ rows and Hessian regularity as owned by chief. Exact unnormalized rate and dyadic J powers recorded in theorem.
+
+### Dot P — 2026-12-25 20:48 UTC — N4 exact clock normalization
+
+Strict Lean and standard axioms: `mid_triple_sum_scale`, `mid_triple_moment_div` divide distinct triple-sum second-norm bound by a positive clock exactly.
