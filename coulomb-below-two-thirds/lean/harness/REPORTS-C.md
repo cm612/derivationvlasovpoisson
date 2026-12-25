@@ -842,3 +842,7 @@ Orders of 16:05 read. The two preceding local commits were held for the new orde
 * Section7/Proofs/OutOMatScales.lean and OutOMatPay.lean supply out_o_mat_displacement hn L ho and out_o_mat_pay. The displacement q/Z₀ has exponent −289384.5. The unit and four-label costs after scaling have exponent at most −119326.5. The five-label incidence term after τ h² is at most −120994 at β = 739/1000. The target p h is −119268 in eta units. Both declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. No override or open input.
 
 C1 continues deterministic expansion, C3 uniform selection, C6 partner. C2, C4 and C5 have delivered their latest files. No statement issue. The translated OutTests assembly will use separate inputs for W2.
+
+### 2026-12-25 16:15 UTC — Combine the six estimates for the outer matrix test
+
+C3 supplied the two five-label placements and their joint witness with the four other estimates. Use `out_o_mat_inputs_test P hP Bs T pad Cf cf κ a hκ ha`. Files OutOMatFiveGrid, OutOMatFiveTest, OutOMatInputs, OutOMatInputTest. Local limits 750000 in the first two and 650000 in the last. Slot compilation and axiom checks passed with only propext, Classical.choice and Quot.sound. No open hypotheses or statement issues. Independent audit matched the inputs to the matrix expansion and checked the three previously delivered mark fields and full impulse tail. C1 handles deterministic reduction and its translated version, C6 partner, C2–C5 next the translated inputs. Coordinator assembles the ordinary node.
