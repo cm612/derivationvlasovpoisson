@@ -2000,3 +2000,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:11 UTC — N7 j exact score IBP
 
 `mid_N7_j_ibp`: derivative of a scalar observable paired with a velocity-independent force transfers exactly to the velocity score, divergence zero. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:11 UTC — N7 physical i-linear row
+
+`mid_N7_i_linear_actual`: actual A and centered outer force, either source, fixed k, exact i-velocity integration by parts and second norm bounded by C κ (J+1)L² B^d G before coefficient 1/N. Only M3 g-side regularity and second row explicit; all impulse and force estimates discharged. Strict Lean and standard transitive axioms.
