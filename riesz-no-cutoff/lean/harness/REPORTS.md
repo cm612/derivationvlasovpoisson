@@ -3682,3 +3682,9 @@ Exact content f4e58140 passed the direct isolated pinned 19976-job build and sep
 Retried verification of exact source SHA256 06111e5fe2da15e147c1fabfaded7a240f5f1780e24bca33ee72f1a2ca164bc9: isolated pinned build completed successfully (7410 jobs), separate #print axioms of fixed_finite_initial_bounds gives [propext, Classical.choice, Quot.sound], and direct source scan gave no sorry, admit, unsafe or axiom. Finite-data inputs for the bounded short-time case; no frozen edit.
 
 
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteBackgroundLogModulus
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
