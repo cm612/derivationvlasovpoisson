@@ -357,7 +357,7 @@ theorem w2_hat_assemble_conditional (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ)
     (hpropNear : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_propNear κ χ))
     (hpropPartner : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_propPartner κ χ))
     (hpropRepeated : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_propRepeated κ χ))
-    (hpropMat : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_propMat κ χ))
+    (hpropMat : ∀ a > 0, w2_hat_AssemblyOn P Bs T pad Cf cf a χ (w2_hat_propMat κ χ))
     (hmarkSlow : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_markSlow κ))
     (hmarkFourth : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_markFourth κ))
     (hmarkThird : ∀ a > 0, arr_hat_On P Bs T pad Cf cf a χ (w2_hat_markThird κ))
@@ -434,7 +434,7 @@ theorem w2_hat_assemble_conditional (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ)
     QallpropPartner F L Z y Λ A c S₀ S ∧ w2_hat_Budgeted QpropRepeated F L Z y Λ A c S₀ S
   have mpropRepeated : w2_hat_Mono QallpropRepeated := w2_hat_mono_and mpropPartner (w2_hat_mono_budget QpropRepeated)
   let QpropMat : arr_hat_Query := w2_hat_propMat κ χ
-  have hpropMat := w2_hat_collect_next (R := QpropMat) hpropRepeated mpropRepeated (fun b hb => w2_hat_on_to_assembly (hpropMat b hb))
+  have hpropMat := w2_hat_collect_next (R := QpropMat) hpropRepeated mpropRepeated (hpropMat)
   let QallpropMat : arr_hat_Query := fun F L Z y Λ A c S₀ S =>
     QallpropRepeated F L Z y Λ A c S₀ S ∧ w2_hat_Budgeted QpropMat F L Z y Λ A c S₀ S
   have mpropMat : w2_hat_Mono QallpropMat := w2_hat_mono_and mpropRepeated (w2_hat_mono_budget QpropMat)

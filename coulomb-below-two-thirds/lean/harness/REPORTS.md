@@ -2648,3 +2648,10 @@ All three declarations pinned-Lean checked, only [propext, Classical.choice, Quo
 Five new files (HatMatrixLocalMat, HatMatrixLocalData, HatMatrixCoarseDegree, HatMatrixMat, HatMatrixMatFinal). Nine declarations independently Lean checked, all transitive #print axioms exactly [propext, Classical.choice, Quot.sound]. The dependency build before final packaging resolved 2016 modules; the final files and separate import audit exit 0. The small partner's probability is pulled back from the existing ordinary boundary with radius factor κ+1, using the checked short-clock inclusion, so no new power cost. Coarse guard/degree on hatted survivor, physical row/column on ordinary witness, and grid and boundary events are combined before selecting S, with the original S₀ fixed. Polylogarithmic coefficient is absorbed in N^(1/10000); no loss of cutoff power.
 
 W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their combined statement, or use `hat_matrix_mat_with_prior` during joint survivor assembly. I will now start Part B lemma_mid in ProofsB/Mid, as ordered; no shared assembly or general-field files edited.
+
+
+
+### W2 — 2026-12-25 15:02 UTC — exact matrix witness interface
+
+`w2_hat_assemble_conditional` now takes the matrix field on the exact frozen `RList` and retained-set premises. This permits the direct use of P's matrix theorem without assuming a stronger array statement. Pinned Lean build and transitive standard-axiom audit passed.
+
