@@ -2858,3 +2858,7 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W2 — 2026-12-25 15:40 UTC — exact translated propagation partner field
 
 `w2_hat_prop_partner` supplies the unconditional `PropSums.partner` field on the frozen translated law. It combines the small-shell ordinary pair/triple tests via the short-clock inclusion with the conditional weighted far-shell tests, and uses the retained translated adjacency and physical light-row bounds. The exact Λ₁ τ² scale is preserved, with only polylogarithmic contributions to Λ₁. Pinned `lake build` and transitive axiom audit passed (`propext`, `Classical.choice`, `Quot.sound`).
+
+### W2 — 2026-12-25 15:40 UTC — integrate both translated propagation fields
+
+`w2_hat_tests_with_partner_ext` supplies partner and ext alongside the translated StrongEdges and the conditional matrix proof, using one deletion witness and one budget in the exact frozen conclusion. The remaining inputs are near, repeated, MarkSums slow/fourth/third/partner, and translated OutTests; they remain explicit pending the responsible teams. `SignedNodes.lean` remains untouched. Pinned `lake build` (12884 jobs) and transitive axiom audit passed with standard axioms only.
