@@ -1064,3 +1064,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:46 UTC — N4 full translated kernel row
 
 `mid_translated_full_moment` in MidTranslatedFull.lean proves the actual inner-product kernel V=U(i,k)⋅g(i+δ(i,k),j) measurable, bounded, centered in j and norm²≤(G R)² under product law for uniform g-row L²≤G and U-row L²≤R. Integrate j first with arbitrary i,k-dependent translation; no independence of shift. R=C₂/L for N4. Both declarations standard axioms and strict build. Remaining single/double projections.
+
+### Dot P — 2026-12-25 15:50 UTC — N4 weighted projection lemma
+
+`mid_weighted_projection_l2` in MidWeightedProjection.lean: under arbitrary product probability law μ⊗ν, bounded measurable weight a≥0 of mass ≤L and uniformly bounded-in-x j-row second norm ≤R give ||∫a(x)D(x,j)dμ||²≤L²R². Proof is weighted Cauchy-Schwarz via quadratic positivity and Fubini. This is exactly the single projection estimate with a=|AU|/N and row R=M₂, in either integrated mark; no fixed powers lost. Strict module and standard axioms.
