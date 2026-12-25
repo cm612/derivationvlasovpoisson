@@ -4459,3 +4459,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 23:03 UTC W1: `VariantPosteriorLocal.lean` — exact local posterior density, derivative bounds and matrix-gap stability. Pinned Lean source and olean checked; #print axioms standard only.
 
 - 2026-12-25 23:03 UTC W1: `VariantSelectedActive.lean` — active selected nonlinear profile and exact clipped background equality. Pinned Lean source and olean checked; #print axioms standard only.
+
+- 2026-12-25 23:03 UTC W1: `VariantGridBackground.lean` — uniform dyadic grid background bound, constants selected before radius. Pinned Lean source and olean checked; #print axioms standard only.
