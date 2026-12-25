@@ -1786,3 +1786,7 @@ Closing term in MidNodes (import MidLinearExchangeRoot):
   Proofs.linear_exchange_proof Bs T pad Cf cf a A CM ha hA
 ```
 Next piece_endpoint and mid_endpoint under the chief's orders.
+
+### P — 2026-12-25 07:11 UTC: piece_endpoint reference grid and quadratic transfer scale checked
+
+The two branches of the reference endpoint certificate are now proved with all existing Section 5 tests (no open inputs), including central cubes from the new linear_positive_test, and linear_exchange on every physical omission budget. The exact product-law test is pulled back to the forward/backward issuing marks and placed on the canonical grid before any physical contact list is selected. All six modules independently built with pinned Lean strict implicit flags; 15 declarations each checked with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: midRecv, mid_recv_valid, mid_clipN_isClip, mid_forward_imp, mid_forward_error, mid_noncentral_gain, MidRefCert, mid_ref_geom, mid_cube_positive_input, mid_nc_absorb, mid_ref_nc_point, mid_ref_central_point, mid_endpoint_reference, mid_endpoint_ref_grid, mid_endpoint_error_scale. Last one controls the additional backward Taylor remainder by Q.U/ell(1+m)h^4 ≤ 4 p h N^(-1/60). Remaining piece_endpoint: intersect the weighted-error list with the two endpoint exceptions by deleting whole components, translate I.P into the pPlus budget using contact_lists, and apply the exact two deterministic shell theorems with uniform constants. No statement changes or placeholders.

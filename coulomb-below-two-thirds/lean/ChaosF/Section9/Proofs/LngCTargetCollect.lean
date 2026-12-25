@@ -28,6 +28,7 @@ theorem lngC_target_collect {N : ℕ} (hN : 2 ≤ N) {P : Pm} {D : Block N}
       lngC_slabLen N (z U) U * U = sc (xT - lngC_M) N ∧
       lngC_Catalogue P D D' (z U) U x (L U)) :
     ∃ A B : Finset VisitTest, FinalList P D D' x A ∧
+      (∀ τ ∈ A, τ.B / τ.U ≤ sc (-2*P.κ) N * sc (xT+x-xD) N) ∧
       lngC_Rare P D (D.k * (sc xD N / D')) g B ∧
       ∀ U ∈ S, ∀ τ ∈ L U, τ ∈ B ∨ (¬ drop ∧ τ ∈ A) := by
   let f := fun U => lngC_Keep N drop (z U) U x
@@ -42,13 +43,28 @@ theorem lngC_target_collect {N : ℕ} (hN : 2 ≤ N) {P : Pm} {D : Block N}
     obtain ⟨hc,hm⟩ := lngC_target_mass hN ht hκ hβ hk hd hlen
     exact ⟨fun τ hτ => (ht.tests τ hτ).1, hc, hm⟩
   refine ⟨G.biUnion L, E.biUnion L, lngC_target_union hN hκ.1 hk hd (hcard f) L
-    (fun u hu => hlist u (Finset.mem_filter.mp hu).1) ?_,
+    (fun u hu => hlist u (Finset.mem_filter.mp hu).1) ?_, ?_,
     lngC_target_rare_union hN hκ.1 hK (hcard (fun u => ¬ f u)) L
       (fun u hu => (hlist u (Finset.mem_filter.mp hu).1).card) ?_, ?_⟩
   · intro U hu τ hτ
     obtain ⟨hu,_,hw⟩ := Finset.mem_filter.mp hu
     obtain ⟨hU,_,_,_,ht⟩ := hL U hu
     exact (lngC_target_good hN ht hκ hU hw τ hτ).2
+  · intro τ hτ
+    obtain ⟨U,hu,hτ⟩ := Finset.mem_biUnion.mp hτ
+    obtain ⟨hu,_,hw⟩ := Finset.mem_filter.mp hu
+    obtain ⟨hU,_,_,_,ht⟩ := hL U hu
+    obtain ⟨_,_,hu',hb⟩ := ht.tests τ hτ
+    have h1 : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
+    have hp : 0 < sc (P.κ/400) N := Real.rpow_pos_of_pos hn _
+    rw [hu', hb, max_eq_right hw, mul_div_mul_left _ _ hp.ne']
+    apply (div_le_div_of_nonneg_left (Real.rpow_nonneg hn.le _)
+      (Real.rpow_pos_of_pos hn _) hU).trans
+    unfold sc
+    rw [← Real.rpow_sub hn, ← Real.rpow_add hn]
+    apply Real.rpow_le_rpow_of_exponent_le h1
+    unfold xT xD eta
+    linarith [hκ.2]
   · intro U hu τ hτ
     obtain ⟨hu,hf⟩ := Finset.mem_filter.mp hu
     obtain ⟨hU,hz,hs',hlen,ht⟩ := hL U hu

@@ -507,3 +507,9 @@ The `FrameFine*` drafts are not on main. What the compiler says (do these first,
 3. `FrameFineBudgetScales` l.27: the goal is `1 ≤ 2 * N`, close it by `linarith` with `(2:ℝ) ≤ N`; the last tactic there has no goal; l.36 `simpa` does not see `logScale` and `RepulsiveChaos.logScale` as equal: `unfold logScale` first, or use `change`.
 4. `FrameFinePredGeometry` l.50-55: the fields `F.α`, `F.θ`, `a`, `b` are `let`/structure values which are not unfolded: insert `show … ≤ …` with the explicit endpoints, or `by simpa [F, a, b] using …`.
 Files not listed (Inputs, Final, LocalCerts, LocalFromNodes, LocalRestart, MarkerTests, RawEvents, RestartData, OuterBudget) could not be compiled because they import these. Push the corrected state, even if your own rebuild is not finished: I compile it here and return the errors.
+
+## 2026-12-25, 07:07 UTC: `linear_positive_test` is closed; 75 open
+
+**P**: root accepted as it is: `S5.linear_positive_test` is wired with your term, and with it `S5.central_cubes` and `S5.central_shell` have standard axioms. This was the hardest node of Section 5; the choice of one common list before the colour average is correct and is the right way to say it. Next, in this order: `linear_exchange` (through the stronger cap, as you propose), `piece_endpoint` (all its inputs are now theorems, so it is assembly), `mid_endpoint` (sum over the pieces and the ball at N^-5; this last also closes the way to `Frame.mid_step`, which you take next: L4308-4330 and the endpoint identity of Section 4).
+**W2**: four commits merged (measurable time representation of the signed increment). `marker_outer` and `marker_inner` first, then the two restarts.
+**W1**: see the previous entry: correct the four `FrameFine*` files and push; `fine_work` is your node.
