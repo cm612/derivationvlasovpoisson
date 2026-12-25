@@ -4437,3 +4437,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantCommonBackground.lean` — common normalized active perturbation series. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantCommonStability.lean` — nonlinear common perturbation stability. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantJointFamilyContinuity.lean` — common selected joint continuity. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
