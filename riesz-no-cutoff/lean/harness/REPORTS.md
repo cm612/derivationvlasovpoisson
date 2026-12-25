@@ -1191,3 +1191,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredEntry
 
 `infoGram_centered_entry` identifies the exact same entries with the centred parameter scores via the kernel-marginal cancellation in `tb_link`. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredSchatten
+
+`infoGram_centered_schatten` compresses Hilbert–Schmidt errors into the original unnormalised centred-bump family without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
