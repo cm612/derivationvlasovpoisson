@@ -1087,3 +1087,7 @@ Part B, VarSup/OpFlow. C4 varSup_op_flow hf D and varSup_op_first with continuou
 ### 2026-12-25 17:26 UTC — Represent each covariance coefficient by its kernel
 
 Part B, VarSup/DegreeRep. C1 varSup_degree_rep B A hu hr n. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
+
+### 2026-12-25 17:26 UTC — Sum the norms of the covariance coefficients
+
+Part B, VarSup/OpNorm. C3 varSupOpDegree_norm B hs. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
