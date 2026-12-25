@@ -937,3 +937,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_tube_gap_identity` gives the exact compressed matrix identity; `infoGram_fixed_profile_gap` applies the proved tube theorem under the two score-frame identities. Its constants are profile-dependent; the uniform oscillatory encounter bound is still needed. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 14:58 UTC — prove the lower bound for the centered bump frame
+
+`infoGram_centered_frame` retains the factor 1-r in the lower bound when the bumps miss mass at least 1-r. Next: use the centered parameter scores. Pinned Lean checked; transitive axioms standard only.
+
