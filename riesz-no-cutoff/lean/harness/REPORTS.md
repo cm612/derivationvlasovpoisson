@@ -1860,3 +1860,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:12 UTC — N5 actual drift center
 
 `mid_drift_center_exact`: actual triangular drift under the launch product law is centered in its partner variable by the exact transported law, not an assumed cancellation. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:13 UTC — N5 primitive center
+
+`mid_primitive_center_exact`: actual shell primitive is centered against the reference launch law. Strict Lean and #print axioms passed (standard three).
