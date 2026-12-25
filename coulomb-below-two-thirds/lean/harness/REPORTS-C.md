@@ -581,3 +581,14 @@ Assembly can delete the exceptional sets in both directions at cost O_L(p) befor
 **The one-slab estimate lngC_slow_bound is proved.** It takes the projection, level, small coefficient and packing hypotheses and bounds the weighted impulses by endpoint, sparseSum and extB contributions. Added Section9/Proofs/LngCSlowBound, LngCSlowEndpoints, LngCSlowExterior, LngCSlowFTC, LngCSlowGates, LngCSlowIntegral, LngCSlowInternal, LngCSlowPoint, LngCSlowRows, LngCSlowSource, LngCSlowTruncate. Added Section7/Proofs/ArrWeightedCentered, ArrWeightedIncrements, ArrWeightedRowShort, ArrWeightedSource, OutGroupCount, OutGroupDisplaced, OutGroupRows, OutLongExtDisp. All 40 public declaration checks use only propext, Classical.choice and Quot.sound. All these files passed preliminary slot elaboration at default heartbeats. During development a local limit of 800000 appeared in a draft of ArrWeightedRowShort. It was lowered and then removed before the successful default-limit check. No such option in the commit.
 
 C1 next handles the numerical bound, C2 the regularity scale inputs, C3 the passage from slabs to the whole prefix, C4 the uniform row variance, C5 the group sum and C6 the velocity and geometric inputs. Whole-library build still in progress.
+
+### 2026-12-25 08:12 UTC
+
+**Isolated check only.** Both terms are ready for the full build. Import `ChaosF.Section9.Proofs.LngCLongTargets`.
+
+- `long_tubes` uses `ChaosF.Proofs.lngC_long_tubes_proof ζ hζ T pad Cf cf r hr z₀ hz₀`. No open assumptions. The two speed regimes share a uniform threshold in Q.Lv. On each slow slab the projected logarithmic primitive, the sparse work at Rflat and the prefix bound on extB give the required sum. The construction tracks membership in cur at the integration time.
+- `long_targets` uses `ChaosF.Proofs.lngC_long_targets long_partners late_sources ζ hζ T pad Cf cf r hr`. The exact statements of long_partners and late_sources remain explicit hypotheses. The proof uses Work.signed_score_bumps_unif and the stronger tube estimate with Q.Lv equal to sc (P.κ/1000) N. No additional statement changes requested. Both proofs passed preliminary slot elaboration. Their axiom checks and all 23 public checks in this batch use only propext, Classical.choice and Quot.sound. No heartbeat options. 46/75 confirmed so far. Whole-library and independent checks pending.
+
+Added Section9/Proofs/LngCLongTargets, LngCSlowChain, LngCSlowExp, LngCSlowFamily, LngCSlowNum, LngCSlowScale, LngCSlowSmall, LngCSlowUnif, LngCSlowWitness, LngCTubes, LngCWrap. Added Section7/Proofs/ArrWeightedDepth, ArrWeightedExpected, ArrWeightedRowAll, OutGroupBad, OutGroupBlock, OutGroupImpulse, OutGroupInputs.
+
+Next for long_partners are the sampling step (C1), the scale choices (C2), and the regular encounters (C3). C4 continues the measurable weighted maximum, C5 the group scales, C6 the block-to-step transfer. The repaired long_ext_disp proof is still available as in the preceding report.
