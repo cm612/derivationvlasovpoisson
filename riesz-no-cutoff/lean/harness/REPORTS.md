@@ -4241,3 +4241,7 @@ large-N posterior affinity for general volume-preserving flow. Pinned Lean kerne
 ### W1 — 2026-12-25 21:52 UTC
 
 full posterior affinity theorem, both references, for general measurable invertible volume-preserving transport. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+actual product-law averaging using general posterior and block Fisher certificate. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
