@@ -1294,3 +1294,7 @@ verify the exact fixed finite and fixed distribution conclusions with the analyt
 ### W2 — 2026-12-25 16:56 UTC — FiniteScale
 
 choose an admissible polynomial active block without losing its logarithmic exponent. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — SmoothScale
+
+choose the smooth active scale exp(ε log N/log log N) with the correct amplitude width. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
