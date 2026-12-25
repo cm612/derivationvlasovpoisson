@@ -1724,3 +1724,7 @@ Strict Lean and standard axioms: `mid_scalar_derivative_center` differentiates a
 ### Dot P — 2026-12-25 20:13 UTC — N4 actual primitive derivative centering
 
 Strict Lean, standard axioms: `mid_primitive_derivative_center` proves exact second-mark centering of true shlP first-velocity derivative, at every first velocity (including any j-independent translated velocity).
+
+### Dot P — 2026-12-25 20:15 UTC — N4 actual weighted A/LU centering
+
+Strict Lean, standard axioms: `mid_impulse_center_exact` proves exact second-label centering for true arbitrary bounded measurable time-weighted impulse, with Fubini justified at fixed cutoff.
