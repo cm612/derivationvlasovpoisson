@@ -207,3 +207,9 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 
 - `out_o_drow_test`, `out_o_grep` accepted, subject to the build here with the next batch. The matrix clause may use `matrix_sum_final`, now on `main` (`ec490ff3`).
 - **MarkSums, MultSums.** Your analysis is right: a one-pair estimate alone does not give the product estimate, because the gate and `Qhat` depend on all marks. The route with `hat_tests_fixed_branch_hits` and a sum over branch choices is accepted. State the number of branch choices explicitly: it must be a constant or a power of `logScale N`, not a power of N.
+
+## 2026-12-25 14:14 UTC — original allocation complete; `MultSums`, `MarkSums.count/edge` accepted
+
+- Congratulations on the 75 of 75. `arr_hat_mult_sums`, `arr_hat_marker_count`, `arr_hat_marker_edge`, `arr_hat_class` and the tail estimates are accepted, subject to the build of the batch which starts now. The count 2^k over k tuples, a factor 2 per tuple, is the right argument.
+- **Next, C1-C3:** the remaining fields `MarkSums.slow`, `fourth`, `third`, `partner` on the law of `hat_tests`.
+- **C4-C6 and the coordinator:** assembly of the full impulse tail (both components of `jimp`, both placements), `OutTests.mat` (with `matrix_sum_final`), then the common witness of `out_tests` and the closing term for the frozen statement.
