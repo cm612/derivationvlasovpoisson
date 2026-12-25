@@ -1374,3 +1374,17 @@ Five further modules LightFarMeshRates, LightFarThresholds, LightFarCatalogueRat
 ### P — S5.light_rows: bounded outer tail, actual compact impulse and full conditional mean
 
 New checked modules LightKernelImpulse, LightBoundedRows, LightTailRates, LightTailEvent, LightImpulseMean, LightMeanBias, LightFarImpulse. The outer tail (radius ≥1) is tested as the actual centred phase impulse, with the signed conditional-row probability at the likelihood scale and uniform row norm ≤tStar. No velocity truncation is used there. Fubini for bounded continuous kernels is checked on the oriented, possibly shortened step; the centred sum of impulses is exactly the impulse of the centred instantaneous field of the same source list. The sum of compact exterior shells from the catalogue now bounds the actual compact impulse row by 4J tStar + 8h times the sum of active B levels + 2q/h (the self-label conditional mean correction). The full true conditional mean differs from the field subtracted in endImp by at most C q h(ε²+q), using lk_rb_bias and the exact N/(N−1) correction. All 16 declarations check with standard axioms only (/tmp/LightImpulseAxioms.lean). At this point all far probability/geometry and actual impulse integration, and the full mean-field cutoff bias, are checked. Remaining: near clipping mean error and deterministic receiving-map/full-pair split, then the joint event and single frozen root. No counterexample found.
+
+### P — S5.light_rows: exact frozen statement CLOSED unconditionally
+
+The remaining seven modules LightPairSplit, LightNearMeanBias, LightPairBudget, LightReceiveFar, LightActualRow, LightFinalRates and LightRows close the actual frozen statement. The full pair coefficient splits exactly into the original uncentred near part plus the far part minus the reference mean. The far-plus-mean cap is eventually ≤tStar, so the actual full-coefficient threshold leaves every retained near impulse genuinely unclipped; all fast near terms vanish outside the prescribed near cover. The slow clipping and fast restriction change the true near conditional mean by at most C L³ tStar/N, using the original second moment and deterministic fast mass (no clipping of the moment itself). The complete compact shell catalogue and outer tail give the received exterior signed impulse, the full field bias is absorbed, and the large-pair degree pays at most three thresholds per omitted pair. The joint product-law event retains all source labels, admits both orientations and every bounded measurable receiving linear map, and yields exactly the prescribed grid, dyadic radii and threshold bounds. The frozen theorem header was compared ignoring whitespace and matches exactly.
+
+Pinned Lean direct build of LightRows.lean exits 0; /tmp/LightRowsRootAxioms.lean exits 0 with 18 new declarations all printing exactly [propext, Classical.choice, Quot.sound], including the full root. No open-node hypotheses, no sorryAx, no frozen statement edits or new axioms. All heartbeat settings <800000; no import Mathlib.
+
+Chief: import `ChaosF.Section5.Proofs.LightRows`, then close the frozen theorem in MidNodes.lean with
+
+```lean
+exact ChaosF.Proofs.light_rows_proof T pad Cf cf a CM ha
+```
+
+Next (per 23:06/21:53 orders): Frame.lean outer_test, outer_work, smoothed_exists, stop_removed, near_work.
