@@ -2164,3 +2164,7 @@ mid_N8_conditional_complement transports the normalized subset moment bound to t
 ### Dot P — 2026-12-25 23:08 UTC — N8 full mutual-force projection
 
 `mid_N8_mutual_full` retains the sharp M₂ C₂ K/N second norm of the shifted difference, with the bounded mutual outer force K only in this full-kernel contribution. Exact centering in j, measurability and boundedness checked. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:09 UTC — N8: physical conditional Riesz discrepancy from all remaining labels
+
+mid_N8_conditional_force_actual specializes the complement estimate to the genuine singular Riesz kernel at any measurable center of the frozen marks. Exact N^(-(1+d)/3) and arbitrary nonnegative coefficient. Uniform in s and centers. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
