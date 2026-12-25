@@ -2900,3 +2900,9 @@ The buffered retained off-diagonal estimates use a common coefficient and determ
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortEncounterMassCaps
 Compact physical crossing cells have uniformly bounded initial labels and inherit the initial lower density bound by exact transport. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortCrossFromCompactCaps
+Connects true compact crossing mass, physical velocity drift and uncut kernel measurability to the uniform retained cross estimate. Pinned Lake build and standard-only axiom check passed.
+
