@@ -986,3 +986,15 @@ The ordinary build of `SignedFirstListPhysical` passed. Its axiom audit, includi
 The second weighted list is closed at `4f3d28ed9` (`SignedSecondListPhysical`), and the exact cross restoration price at `6683b5127` (`SignedCrossListPhysical`). Both passed the pinned ordinary build and print only propext, Classical.choice and Quot.sound. The second combines both diagonal-root and all three distinct-source placements, with budget `C * logScale N ^ 15`. The cross proof keeps the actual directed cross suffix and the disjoint four-label condition, with budget `C * logScale N ^ 12`.
 
 For either input replace `signed_first_list_physical` in the preceding closing-term recipe by `signed_second_list_physical` or `signed_cross_list_physical`, respectively, with exactly the same arguments and event application. These give fields `second` and `price₁` of `SignedListBudgets`. The remaining `price₂` retains the exterior-source exclusion defining `D-C`; its five-label tuple expansion, re-rooting, and ordinary mass are already checked. The mixed full edge has an additional overlap term priced by its actual step length. The fourth event and joint assembly are still being checked. No frozen statement edits.
+
+### W2 — All four signed list budgets and the closing term (25 December)
+
+The ordinary build of `ChaosF.Section7.Proofs.SignedListEventsPhysical` passed (21,654 jobs). Its exterior restoration estimate is `signed_exterior_list_physical`; it uses the exact disjoint complement in `D-C` with the full capped edge and keeps both exterior attachment choices. The mixed overlap pays the short step length. The common-event proof `signed_list_events_physical` uses one survivor set and all four bounds simultaneously. Both declarations, and their exterior event and glue proofs, print only propext, Classical.choice and Quot.sound.
+
+Import `ChaosF.Section7.Proofs.SignedListEventsPhysical` using the harness closure procedure. The exact closing term for the unchanged `S7.sign_matchings` signature is:
+```lean
+exact signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml
+  (signed_list_events_physical P hP Bs T pad Cf cf χ hχ A hA Cl ml
+    (S6.coarse_tests P hP Bs T pad Cf cf A hA))
+```
+This exact term elaborated against the frozen signature. The instantiated replay currently also prints `sorryAx` through the still-open `S6.coarse_tests` node on main. The W2 proof takes that node as an explicit hypothesis and is standard-axiom-only independently of it. No frozen statement or main-branch edit. Continuing with `incr_mean`.
