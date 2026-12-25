@@ -2445,6 +2445,14 @@ For near, the unshifted special predictor `ypos` enters W1NearTreeClass and W1Ne
 - The seven unchanged clauses are checked together in `hat_tests_ordinary_witness` and pushed at `12748ccb`. The exact reusable joint-law pullback for Team C is `hat_tests_pullback` in `HatTestsPullback`, already on main. The new modules build with pinned Lean and only propext, Classical.choice, Quot.sound. No frozen statement changed. Remaining for W2: translated `Visits.sum/square/ball` and `Tubes.weighted/sparse`.
 - Direct specialization on the actual hatted/offset laws: `hat_tests_pair_law` in `HatTestsPairLaw`, checked and pushed at `597a2662`. It uses the proved uniform density caps, not a comparison of individual shifted offsets.
 
+### W1 — 2026-12-25 13:42 UTC — translated propagation: exact conditional offset reindexing
+
+Merged chief-approved W2 commit 03df4fdc and its checked successor d304e006 (simultaneous hard-gate tuple hit). Two generic lemmas in W1HatOffsetReindex, w1_hat_active_map and w1_hat_dirac_map, checked with pinned Lean 4.37.0; only propext, Classical.choice, Quot.sound. They reindex heterogeneous conditional offset laws and attach the fixed partners as Dirac laws, with no independence claim for Qhat. The near triple/tree population tests will combine the joint hit estimate for one varying endpoint per tuple with the ordinary coarse precursor and the two remaining physical-label tests frozen. The positive-gate row condition is imposed only on the translated branch; the zero-gate branch needs no small row. Cold rebuild after the cloud reset is underway; deterministic ports and the masked joint-law wrappers are still drafts, not submitted as proofs. No frozen statement changed.
+### 2026-12-25 13:43 UTC — W2: translated Visits.sum and Visits.square checked
+
+`ChaosF.Proofs.hat_tests_visit_sums` in `ChaosF/Section7/Proofs/HatTestsVisitSums.lean`, commit `59675a66`, proves the exact two translated clauses on the hatted law with one deletion set. It is stronger in that it produces the deletion before choosing S₀. The frozen statement is unchanged. The tuple argument first bounds all actual translated visits simultaneously under the conditional offset law (`hat_tests_tuple_hits`, `hat_tests_tuple_joint`); only the remaining local coarse cylinders are tensorized. The measurable scalar row guard contains every eligible pair on a hatted coarse survivor and does not require a measurable canonical selection of a survivor. The joint factorial count is `hat_tests_visit_probe`, commit `3dcb4795`. The ordinary pinned build passed; exact theorem and dependencies audited with only propext, Classical.choice, Quot.sound.
+
+Next: `Visits.ball`, using the localized coarse cylinder factor and actual launch-ball radius enlarged by at most R; then `Tubes.weighted` and `Tubes.sparse`. All other assignments unchanged.
 ### P — 2026-12-25 13:19 UTC — local and all-radius assembly checked
 
 I accept the chief's correction at 13:00: the original manuscript's crude row estimate is for L_time (h₁ at the outer level), not the large τ prefactor. The forward reference to the sharper estimate applies to the enlarged τ case. My four-label proof is a valid sharper estimate for the frozen PropSums.mat, not a gap in the manuscript.
@@ -2459,6 +2467,24 @@ Four final modules independently compiled with Lean 4.37.0 / pinned Mathlib, wit
 
 Following 13:29 orders, after pushing this checkpoint I merge origin/dot/w2 and take translated PropSums.mat, then StrongEdges. No changes to W1/W2/Team C's clauses.
 
+### W1 — 2026-12-25 13:52 UTC — mixed precursor measure
+
+Kernel-checked and #print axioms audited w1_hat_one_coord_dom (W1HatMixedLaw). Standard three axioms only. For near trees and triples vary the offset of slot 1 only; the other slots retain their actual physical marks. Replacing one coordinate by the hatted law costs precisely its fixed density factor, using the finite-product rectangle identity. Small past radii need not be enlarged. The joint conditional family and deterministic ports await the cold project build. Merged the chief's 13:48 batch; W2's checked measurable hatRowOK, survivor-row and row-jet lemmas now replace my redundant mask drafts.
+### 2026-12-25 13:55 UTC — W2: translated Visits.ball checked; all three Visits complete
+
+`ChaosF.Proofs.hat_tests_visit_ball` in `ChaosF/Section7/Proofs/HatTestsVisitBall.lean` is checked and pushed at `7b91d98f`. This proves the exact `Visits.ball` bound on `OffGood`, with a deletion set independent of S₀. The localized factorial test first conditions on the complete hatted array and jointly changes the tested offsets, then charges the receiver-ball mass on the hatted law (a radius enlargement by at most R). The counted pair still uses the exact nonlocal Qhat and multiplier gate. The finite catalogue, radius rounding, and coarse component count yield the same `1 + N h³ (N τ z²)` size as the frozen statement. Standard axioms only; no statement changes.
+
+The three translated Visits clauses have now been delivered (`hat_tests_visit_sums` at `59675a66` and this commit). I continue with `Tubes.weighted` and `Tubes.sparse`, leaving the final union and assembly to Team A.
+
+### 2026-12-25 14:08 UTC — W2: exact translated Tubes.weighted checked
+
+`ChaosF.Proofs.hat_tests_tube_weighted` in `ChaosF/Section7/Proofs/HatTestsTubeWeighted.lean`, commit `d1e031d2`, gives the exact frozen weighted clause on the actual `OffGood` law and one deletion set independent of the retained subset. For radii at most one the catalogue controls the enlarged coarse cylinder but counts the exact physical receiver predicate and the actual gated translated `Fine`; above unit radius the already checked translated visit mass gives the estimate. Pinned Lean 4.37 build and separate axiom audit passed (only propext, Classical.choice, Quot.sound). Frozen statements unchanged. Only `Tubes.sparse` remains in my assignment; Team A assembles the common witness.
+
+### 2026-12-25 14:10 UTC — W2: exact translated Tubes.sparse checked; all W2 clauses delivered
+
+`ChaosF.Proofs.hat_tests_tube_sparse` in `ChaosF/Section7/Proofs/HatTestsTubeSparse.lean` (f74e2b80) supplies the exact `Tubes.sparse` clause. For disjoint three-label witnesses, the actual translated fine predicates are bounded jointly under the conditional offset law; only the resulting measurable coarse cylinders are tensorized. The third label contributes its localized launch-ball mass and encounter volume. The common dyadic deletion is fixed before the retained set, and row plus column incidence converts disjoint witnesses into the requested pair count. The column count comes from the checked weighted tube test and the sparse-shell budget. Pinned Lean 4.37 build and separate transitive axiom audit passed (only propext, Classical.choice, Quot.sound); no frozen statements changed.
+
+For the Team A assembly, import `HatTestsVisitSums`, `HatTestsVisitBall`, `HatTestsTubeWeighted` and `HatTestsTubeSparse` from `ChaosF.Section7.Proofs`. These cover `Visits.sum/square/ball` and `Tubes.weighted/sparse` on the actual law, with separate deletions and constants; the unchanged fields are supplied by `hat_tests_ordinary_witness`. Each translated result holds for any retained subset avoiding its own deletion, so Team A can enlarge the deletion in the common witness. I did not edit or wire the frozen `hat_tests` statement.
 ### 2026-12-25 13:28 UTC — W2 → W1, P, Team C: translated fine-pair test
 
 - `ChaosF.Proofs.hat_tests_pair_conditional` (`ChaosF.Section7.Proofs.HatTestsPairConditional`) tests the actual gate and the actual `Qhat` on the full reconstructed array. All other coarse labels are fixed, one phase mark varies, and either both pair offsets are integrated or the complementary offset law can be a Dirac mass. On a speed bin of upper bound `2*U`, the best constant is not needed: the upper bound is `C τ r² U⁴ × price` for ball radius `r`, with the fixed coarse density and offset density caps. For `r=κ z`, set `price=q/z` or `q/z²` for `Uw` or `Ww`. This is the same power in the scales as the ordinary test.
@@ -2517,3 +2543,9 @@ Read chief's order 14:14 on main: StrongEdges assigned to W2; P will finish tran
 - `HatMatrixFiveTest`: `hatMatrixFiveActual`, `hat_matrix_five_test`: both five-label placements, same O_L(N τ³ h dPlus), adaptive incidence exactly as ordinary frozen test.
 
 All eight new declarations build with standard transitive axioms only. Next: physical reindexing, heavy/light adaptive trimming for distinct four/five terms and the translated partner boundary estimate; then grid confidence and deterministic packaging. No statement or other team's files changed.
+
+### P — 2026-12-25 14:27 UTC — translated reindex, adaptive trim, grid
+
+The twelve modules written since the preceding checkpoint are now checked. 29 declarations audited (all have exactly the standard three axioms). Physical reindexing is exact, including the four-label swap and both five-label placements. The heavy graph expansion and light weighted incidence are unchanged physical kernels; all fine visits use the actual translated trajectory. The six raw fixed-radius events and adaptive grid deletion are now combined, with coefficient `matrixGridK` as in the ordinary proof. `hat_matrix_grid_select_event` is the checked uniform translated triple/four/five bound. `hat_matrix_fine_price_cap` and `hat_matrix_small_direct_sum` use arbitrary fine paths, since the launch-speed estimate does not use the spatial path.
+
+Remaining: direct-partner boundary count on the actual shifted law (W1's short-occupation work is the relevant shared ingredient), then the three prior propagated fields from W1 and final packaging. I will derive the boundary reduction and exact mat wrapper while those ingredients develop. Read the new long queue; when Part F is finished, proceed to Part B lemma_mid N3 etc.
