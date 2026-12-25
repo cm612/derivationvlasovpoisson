@@ -1171,3 +1171,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryScale
 
 `infoGram_oscillatory_scale` combines the actual oscillatory crossing, mass, robustness and cube counting into the exact one-scale estimate with frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterDisjoint
+
+`infoGram_encounter_disjoint` proves the lattice pair sets are disjoint across scale ratios above eight, using geometry at each centre. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
