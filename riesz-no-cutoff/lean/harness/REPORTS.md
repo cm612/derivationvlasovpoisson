@@ -1373,3 +1373,7 @@ choose the next sparse smooth dyadic block with the required width, cutoff, and 
 ### W2 — 2026-12-25 17:03 UTC — ShortSubsequence
 
 select strictly increasing observation counts and strictly increasing active blocks simultaneously. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — SmallTimeParameters
+
+normalize W1 sharp oscillatory score and choose a uniform perturbative time-frequency region. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
