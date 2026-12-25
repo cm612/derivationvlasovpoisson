@@ -1556,3 +1556,6 @@ Invoke the checked marginal posterior theorem with the exact positive-part Fishe
 
 ### 2026-12-25 17:35 UTC — W2: VariantSub/TVFromEffectiveWindow
 The exact variant-TV conclusion now follows from the effective-window exponential average (rather than assuming affinity convergence), with a single smooth datum and simultaneous reference choices. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: UniformEncounterCore
+Uniform two-ball signed kernel lower bound for the actual Vlasov encounter; constants depend only on explicit common field/score bounds, local score modulus, and bounded transverse pair. No profile-dependent compactness choice. Pinned Lake and standard-only axiom audit passed.
