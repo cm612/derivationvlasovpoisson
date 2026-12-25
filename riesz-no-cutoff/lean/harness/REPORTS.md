@@ -1086,3 +1086,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:45 UTC — all finite orders of the actual initial log parameter jets
 
 `w1_perturb_initial_param_opnorm` proves C^n and operator norm bounds K_n m^{3j} for every 1≤j≤n in the doubled parameter box, with constants independent of L, active scale, dimension and frozen blocks. In particular it gives the fourth derivative and is stronger than coordinate m^{9j}. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:46 UTC — initial density relative parameter jets
+
+`w1_perturb_initial_density_param` proves all finite-order parameter derivative bounds for the actual normalized f₀, relative to f₀ itself: C_n m^{3j} f₀. The normalized exponential composition proof avoids any lower bound on the density in the tails. Includes j=4, uniform in dimension and frozen blocks. Strict Lean and #print axioms: standard three only.
