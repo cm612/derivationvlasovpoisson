@@ -33,13 +33,13 @@ theorem signed_first_mass_dominates {N : ℕ} (hN : 1 ≤ N) :
 
 /-- Choose the repeated-source U-statistic confidence below the physical
 tail budget. The lift from four tests to the target confidence is uniform. -/
-theorem signed_repeated_physical_confidence (a A CΛ : ℝ)
+theorem signed_repeated_confidence_at_smallest_mass (a A CΛ : ℝ)
     (ha : 0 < a) (hCΛ : 0 ≤ CΛ) (mΛ : ℕ) :
     ∃ N₀ : ℕ, ∀ {N : ℕ}, N₀ ≤ N → 1 ≤ N →
       ∀ L : Restart N, L.Outer → ∀ Λ : ℝ, 0 ≤ Λ → Λ ≤ CΛ*logScale N^mΛ →
       let n := ⌈(a+4)*likelihoodScale N⌉₊
       1 ≤ n ∧ A*scRf N ≤ scTau N ∧
-      (n:ℝ)*Λ^2*scGam N^2*(charge N/scRf N^2) ≤ (N:ℝ)*scTau N^3 ∧
+      (n:ℝ)*Λ^2*scGam N^2*(charge N/scRf N^2) ≤ (N:ℝ)*scTau N^5*ff N ∧
       4*ENNReal.ofReal (Real.exp (-(n:ℝ))) ≤
         ENNReal.ofReal (Real.exp (-a*likelihoodScale N)) := by
   let C := (a+5)*(CΛ^2+1)
@@ -73,7 +73,7 @@ theorem signed_repeated_physical_confidence (a A CΛ : ℝ)
       _ ≤ _ := by unfold C; gcongr; nlinarith
   have hbudget := (hN₁ ((le_max_left _ _).trans hN) hNpos L hOuter _
     (show 0 ≤ (n:ℝ)*Λ^2 by positivity) ht).1
-  refine ⟨hn,?_,(hbudget.trans_eq (one_mul _)).trans (signed_first_mass_dominates hNpos),?_⟩
+  refine ⟨hn,?_,hbudget.trans_eq (one_mul _),?_⟩
   · have hsmall := hN₂ N ((le_max_right _ _).trans hN)
     simp only [pow_zero,mul_one] at hsmall
     have hR : scRf N=x^(-0.501919:ℝ) := by norm_num [scRf,powScale,eta,x]
@@ -90,5 +90,23 @@ theorem signed_repeated_physical_confidence (a A CΛ : ℝ)
       _ ≤ Real.exp (4*p)*Real.exp (-(n:ℝ)) := by gcongr
       _ = Real.exp (4*p-(n:ℝ)) := by rw [←Real.exp_add]; congr 1
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
+
+
+/-- Choose the repeated-source U-statistic confidence below the physical
+tail budget. The lift from four tests to the target confidence is uniform. -/
+theorem signed_repeated_physical_confidence (a A CΛ : ℝ)
+    (ha : 0 < a) (hCΛ : 0 ≤ CΛ) (mΛ : ℕ) :
+    ∃ N₀ : ℕ, ∀ {N : ℕ}, N₀ ≤ N → 1 ≤ N →
+      ∀ L : Restart N, L.Outer → ∀ Λ : ℝ, 0 ≤ Λ → Λ ≤ CΛ*logScale N^mΛ →
+      let n := ⌈(a+4)*likelihoodScale N⌉₊
+      1 ≤ n ∧ A*scRf N ≤ scTau N ∧
+      (n:ℝ)*Λ^2*scGam N^2*(charge N/scRf N^2) ≤ (N:ℝ)*scTau N^3 ∧
+      4*ENNReal.ofReal (Real.exp (-(n:ℝ))) ≤
+        ENNReal.ofReal (Real.exp (-a*likelihoodScale N)) := by
+  obtain ⟨N₀,hN₀⟩ := signed_repeated_confidence_at_smallest_mass a A CΛ ha hCΛ mΛ
+  refine ⟨N₀,?_⟩
+  intro N hN hNpos L hOuter Λ hΛ hΛU
+  obtain ⟨hn,hAr,hB,hConf⟩ := hN₀ hN hNpos L hOuter Λ hΛ hΛU
+  exact ⟨hn,hAr,hB.trans (signed_first_mass_dominates hNpos),hConf⟩
 
 end ChaosF.S7
