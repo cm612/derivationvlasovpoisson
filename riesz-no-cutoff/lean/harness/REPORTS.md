@@ -976,3 +976,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:03 UTC — N3 shell-time integral
 
 `mid_active_shell_integral` (MidShellDuration.lean) upgrades the active residence estimate to a nonnegative Lebesgue integral bound M·10r/ν for every contribution bounded by M on the active shell and zero off it, without needing measurability of the active set. Strict module build and standard transitive axioms. N1 from Team B merged at 02c2053c; will use N1's exact impulseA/impulseU signatures.
+
+### Dot P — 2026-12-25 15:04 UTC — N3 dyadic residence summation
+
+`mid_dyadic_active_integral` in MidDyadicDuration.lean gives the full dyadic time integral at order p>1 with bound (10M c^(1-p)/ν)/(1−2^(1-p)). At p=2−d and 3−d these give the exact c^(-1+d)/ν and c^(-2+d)/ν powers, uniform geometric constant for d<1/2; no N loss. Strict Lean build, standard axiom audit. Next apply to actual annular and common-velocity derivative kernels.
