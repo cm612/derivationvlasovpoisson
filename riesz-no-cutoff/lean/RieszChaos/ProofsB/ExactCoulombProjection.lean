@@ -7,6 +7,7 @@ public import RieszChaos.Proofs.SchurOperator
 public import RieszChaos.Proofs.PulledBackContinuity2
 public import RieszChaos.Proofs.Centring
 public import RieszChaos.ProofsB.HSVolterra
+public import RieszChaos.ProofsB.SchattenReduction
 public import RieszChaos.Proofs.RegBackward2
 public import RieszChaos.Proofs.RegBackward1
 public import RieszChaos.Proofs.PulledBackContinuity
@@ -71,40 +72,6 @@ theorem hl_norm_eq_hsNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
   calc ‖hlJ e T‖ = Real.sqrt (‖hlJ e T‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
     _ = Real.sqrt ((hsNorm T hT) ^ 2) := by rw [hsq]
     _ = hsNorm T hT := Real.sqrt_sq (hsNorm_nonneg T hT)
-
-/-- Right multiplication by a bounded operator does not increase the
-Hilbert–Schmidt norm: `‖X C‖_HS ≤ ‖X‖_HS ‖C‖`. -/
-theorem m14_hsNorm_comp_right_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] {X C : E →L[ℝ] E} (hX : IsHilbertSchmidt X) :
-    ∃ h : IsHilbertSchmidt (X ∘L C), hsNorm (X ∘L C) h ≤ hsNorm X hX * ‖C‖ := by
-  obtain ⟨ι, e, _⟩ := exists_hilbertBasis (𝕜 := ℝ) (E := E)
-  refine ⟨hl_isHilbertSchmidt_comp_right hX C, ?_⟩
-  rw [← hl_norm_eq_hsNorm e (hl_isHilbertSchmidt_comp_right hX C),
-    ← hl_norm_eq_hsNorm e hX]
-  exact hl_norm_comp_right hX C e
-
-/-- Left multiplication by a bounded operator does not increase the
-Hilbert–Schmidt norm: `‖C X‖_HS ≤ ‖C‖ ‖X‖_HS`. -/
-theorem m14_hsNorm_comp_left_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] {X : E →L[ℝ] E} (hX : IsHilbertSchmidt X) (C : E →L[ℝ] E) :
-    ∃ h : IsHilbertSchmidt (C ∘L X), hsNorm (C ∘L X) h ≤ ‖C‖ * hsNorm X hX := by
-  obtain ⟨ι, e, _⟩ := exists_hilbertBasis (𝕜 := ℝ) (E := E)
-  refine ⟨hl_isHilbertSchmidt_comp_left C hX, ?_⟩
-  rw [← hl_norm_eq_hsNorm e (hl_isHilbertSchmidt_comp_left C hX),
-    ← hl_norm_eq_hsNorm e hX]
-  exact hl_norm_comp_left C hX e
-
-/-- Triangle inequality for the Hilbert–Schmidt norm. -/
-theorem m14_hsNorm_add_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] {X Y : E →L[ℝ] E} (hX : IsHilbertSchmidt X)
-    (hY : IsHilbertSchmidt Y) :
-    ∃ h : IsHilbertSchmidt (X + Y), hsNorm (X + Y) h ≤ hsNorm X hX + hsNorm Y hY := by
-  obtain ⟨ι, e, _⟩ := exists_hilbertBasis (𝕜 := ℝ) (E := E)
-  refine ⟨hl_isHilbertSchmidt_add hX hY, ?_⟩
-  rw [← hl_norm_eq_hsNorm e (hl_isHilbertSchmidt_add hX hY),
-    ← hl_norm_eq_hsNorm e hX, ← hl_norm_eq_hsNorm e hY]
-  rw [hl_add hX hY e]
-  exact norm_add_le _ _
 
 /-! ## Composition of integral kernels -/
 
@@ -292,13 +259,6 @@ lemma abs_kernelComposition_le {P Q : Phase → Phase → ℝ}
       _ = CP * CQ := by
           rw [integral_const, probReal_univ, one_smul]
   exact hmono.trans hle
-
-/-- The Hilbert–Schmidt norm is independent of the Hilbert–Schmidt witness. -/
-theorem m14_hsNorm_congr_proof {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] {A : E →L[ℝ] E} (h1 h2 : IsHilbertSchmidt A) :
-    hsNorm A h1 = hsNorm A h2 := by
-  obtain ⟨ι, e, _⟩ := exists_hilbertBasis (𝕜 := ℝ) (E := E)
-  rw [← hl_norm_eq_hsNorm e h1, hl_norm_eq_hsNorm e h2]
 
 /-- **Abstract projection bound.** Let `P` and `Q` be bounded measurable
 kernels representing operators `TP`, `TQ` on `L²(μ)`, with `TP`
@@ -1816,20 +1776,6 @@ theorem hsNorm_neg_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ 
   rw [← hl_norm_eq_hsNorm e (hl_isHilbertSchmidt_neg hX), ← hl_norm_eq_hsNorm e hX,
     hl_neg hX e, norm_neg]
 
-theorem m14_hsNorm_adjoint_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] {X : E →L[ℝ] E} (hX : IsHilbertSchmidt X) :
-    hsNorm (ContinuousLinearMap.adjoint X) (hl_isHilbertSchmidt_adjoint hX) =
-      hsNorm X hX := by
-  obtain ⟨ι, e, _⟩ := exists_hilbertBasis (𝕜 := ℝ) (E := E)
-  rw [← hl_norm_eq_hsNorm e (hl_isHilbertSchmidt_adjoint hX), ← hl_norm_eq_hsNorm e hX]
-  have h2 : ‖hlJ e (ContinuousLinearMap.adjoint X)‖ ^ 2 = ‖hlJ e X‖ ^ 2 :=
-    hl_norm_sq_adjoint hX e
-  calc ‖hlJ e (ContinuousLinearMap.adjoint X)‖
-      = Real.sqrt (‖hlJ e (ContinuousLinearMap.adjoint X)‖ ^ 2) :=
-        (Real.sqrt_sq (norm_nonneg _)).symm
-    _ = Real.sqrt (‖hlJ e X‖ ^ 2) := by rw [h2]
-    _ = ‖hlJ e X‖ := Real.sqrt_sq (norm_nonneg _)
-
 /-- Algebraic identity `1 - U† U = -(V + V† + V† V)` with `V = U - 1`. -/
 lemma m14_one_sub_adjoint_mul_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (U : E →L[ℝ] E) :
@@ -1873,7 +1819,7 @@ theorem exactCoulomb_projection_hs_of_propagator
   have hVadj : IsHilbertSchmidt (ContinuousLinearMap.adjoint V) :=
     hl_isHilbertSchmidt_adjoint hV
   have hVadjnorm : hsNorm (ContinuousLinearMap.adjoint V) hVadj = hsNorm V hV :=
-    m14_hsNorm_adjoint_eq hV
+    hsNorm_adjoint_eq V hV
   have hVop : ‖V‖ ≤ M + 1 := by
     calc ‖V‖ = ‖U - 1‖ := rfl
       _ ≤ ‖U‖ + ‖(1 : Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))‖ :=
