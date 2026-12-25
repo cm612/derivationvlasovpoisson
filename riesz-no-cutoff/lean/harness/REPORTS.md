@@ -1268,3 +1268,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:08 UTC — N8 conditional force discrepancy
 
 `mid_N8_force_split` in MidN8Force.lean proves the exact L¹ bound 2A+R/√N for normalized independent force discrepancies on any surviving subset after freezing labels; the singular inner force is merely integrable (not bounded), the centered outer force bounded with second row R. This is the desired scale at split N^-1/3. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:09 UTC — N8 exact force discrepancy exponent
+
+`mid_N8_force_power` in MidN8ForcePower.lean specializes the conditional force split to b=N^-1/3 with sharp first row C b^(1+d) and outer second row C b^(-1/2+d); both contributions equal N^(-(1+d)/3), so the bound is 3C times that power, including d=0. Exact rpow identities, strict build and standard axioms.
