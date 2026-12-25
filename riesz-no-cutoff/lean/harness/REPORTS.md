@@ -1180,3 +1180,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:29 UTC — N7 general projection lifting
 
 `mid_tuple_lift_one`, `mid_tuple_permute` in MidTupleLift.lean prove exact multiplicity N−n for adding an unused ordered slot to an injective n-tuple and invariance under arbitrary permutation of slots. These are the generic four-label projection combinatorics, avoiding hard-coded counts and any N loss. Both strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:31 UTC — N7 generic projected moment power
+
+`mid_lifted_tuple_moment` in MidLiftMoment.lean proves E(Σ' lifted fully-centered n-kernel with m unused slots)²≤n! N^(n+2m) E(kernel²); uses exact falling factorial multiplicity by mid_lift_sum and the previously checked BeMoments. For four labels and |S| integrations, n=4−|S|, m=|S|, after N^-2 normalization this costs N^|S| in variance, as in N7. Five declarations, standard axioms and strict build.
