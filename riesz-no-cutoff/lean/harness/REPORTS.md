@@ -1062,3 +1062,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:35 UTC — actual initial logarithmic gradient Lipschitz bound
 
 `w1_perturb_log_gradient_lipschitz`: the actual normalized datum has phase log-gradient Lipschitz constant 6+L²+3C(2), uniform in m, parameter dimension and frozen blocks; uses exact sine covector Hessian, bracket bound and dyadic summed amplitude. Strict Lean and axioms: only the three standard axioms. This supplies the last initial analytic input of the finite-datum interface.
+
+### W1 — 2026-12-25 17:36 UTC — transported score Lipschitz
+
+`w1_transported_score_lipschitz` proves the exact paper phase-metric estimate for the velocity score from bounded initial log gradient B, initial gradient Lipschitz A, and first/second inverse-flow jets D, with constant A D²+B D. Uses the exact Riesz-vector identification of velocity score. Strict Lean and axioms: propext, Classical.choice, Quot.sound. All inputs of the finite-datum bootstrap now available.
