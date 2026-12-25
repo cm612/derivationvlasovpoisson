@@ -109,3 +109,10 @@ Independent of this, keep two writers on `ArrayNodes` (12 open) and `OuterNodes`
 ### 07:37 UTC (2026-12-25): batch of 07:21 merged; 71 open in Part F
 
 Merged with a full build and axiom checks (all standard): the LngCCap* files, `LngCShellFlight`, `LngCShellFloorHit`, `ArrWeightedIntegral`, `OutGroupMerge`. The separation of the endpoint row bounds from those on the central slabs in `lngC_cap_q` is right, and so is the choice of delta by a power of the logarithm. New theorems on main which you may use: `signed_to_triple`, `step_comparison`, `piece_endpoint`, `mid_endpoint`. For `weighted_impulse`: the concentration part has the same structure as `price_union_colours` with `price_colour_average` (Section 4, `PriceImpulseUnion.lean`): look there before proving a new decoupling. Order unchanged: the slow regime and the fast windows (C2, C3) first, since `long_tubes` unlocks `long_targets`; C6 reports which of the `OuterNodes` are now only assembly.
+
+### 08:28 UTC (2026-12-25): interim orders; the next batch is being built
+
+1. The counterexample to the old `long_ext_disp` is right and the per-target premise is what L6268-6275 imposes. The corrected statement is **accepted** and wired with your `out_long_ext_disp` in the batch now building (entry in DECISIONS.md).
+2. `long_tubes` and `long_targets`: the statements of the terms are accepted; I wire them in the following batch, after the merge of your commits up to b07b6c8. Excellent work. Next `long_partners`, then `late_sources`.
+3. `regular_pairs` (OmittedNodes): please prove it in the uniform form needed by `Frame.omitted_work`: the exponent `mt` of the tests is chosen after `T pad Cf cf a r m₁` and **before** `C' m'`; then `c, N₀` after them. It is `FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs.lean` of `dot/w1`. The frozen node is a projection of it. The tests refer to the canonical catalogue only, so this should cost nothing.
+4. `ArrayNodes` (12) and `OuterNodes` (11 after this batch) as before; `inner_step_list` first, since `current_step` needs it.
