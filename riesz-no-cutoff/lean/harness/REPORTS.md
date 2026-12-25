@@ -1235,3 +1235,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved `final_one_particle_det_bound`: the exact `N⁻¹⁰⁰⁰` estimate from finite-step regularity/geometric inputs, without assuming Jlim, its determinant or closeness to a limit. The only remaining inputs are the finite-step order-one derivative bounds, time regularity, initial normalization, geometric contraction and rate/small-base conditions.
 - Integrated eight modules under `ProofsB/S5/Limit/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20339 jobs. All 71 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms, with declaration-local heartbeats below 800000.
 - The exhausted member left no formal submission, so this is recovered conditional support, not complete S5 part (ii). Replacement `smy3fhvku` takes the finite-step geometric estimates only. Higher force and higher characteristic regularity remain with their separate runs.
+
+
+## 2026-12-25 — S5 higher characteristic regularity and local good-row bounds CLOSED
+
+- Branch/code: `team-b/main` `96fa9d0d64346c988f195e909f027f0c8b3af771`.
+- Proved `characteristicHigherRegularity` for every finite `j≥1` from `IsRieszExponent`, `StrongProfile`, and the frozen characteristic family, with explicit C² bounds and `scaledPathDerivInput_independent_of_strongProfile`. The proof derives spatial-density/field Taylor regularity and joint derivative bounds, then applies the flow jet and ODE uniqueness; it does not infer higher regularity from C¹ frame fields.
+- Proved `scaledPathDerivInput_sumUpdate_ball` with the identical Dnew formula, preserving the global `ScaledPathDerivInput` predicate while requiring hRow only on the scaled ball. Proved the local good-row/ball bounds and the order-one local base with `D 1 = 2 + 9*rowBoundLocalGood`, replacing the crude global row constant by the good-event one.
+- Integrated seven modules under `ProofsB/S5/Regularity/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20353 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3dm8w0/m1`; run ended solved. Remaining S5 inputs are the higher-order force (`smy3frxz8`) and finite-step geometric estimates (`smy3fhvku`), not characteristic regularity or the local row bound.
