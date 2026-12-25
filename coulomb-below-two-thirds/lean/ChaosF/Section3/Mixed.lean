@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section3.Proofs.DpFinal
+public import ChaosF.Section3.Proofs.RfPairs
+public import ChaosF.Section3.Proofs.RfTop
+public import ChaosF.Section3.Proofs.CpCap
+public import ChaosF.Section3.Proofs.MxEnd
 public import ChaosF.Section3.Proofs.PeFinal
 public import ChaosF.Section3.Proofs.RbFinal
 public import ChaosF.Section3.Sparse
@@ -40,8 +45,8 @@ theorem mixed_impulse (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (
         ∀ (g : ℝ) (stop : Fin N → ℝ), IsLevel N g → cStar ≤ g → (∀ j, 0 ≤ stop j ∧ stop j ≤ H.entry D j) →
           (∀ j, D.kind j = .primary → ∀ u ∈ Icc 0 (min t (stop j)), ‖(D.γ u j).1 - (D.bar u j).1‖ ≤ (N : ℝ) ^ (-c₁) * sc (eB g) N) →
           (g = cStar → H.mixed D .primary stop (fun _ _ _ => True) t ≤ M (2 * cStar)) ∧
-          H.mixed D .primary stop (fun u i j => ‖(D.γ u i).2 - (D.bar u j).2‖ ≤ Uc N false g) t ≤ M (2 * cStar) := by
-  sorry
+          H.mixed D .primary stop (fun u i j => ‖(D.γ u i).2 - (D.bar u j).2‖ ≤ Uc N false g) t ≤ M (2 * cStar) :=
+  ChaosF.Proofs.mixed_impulse_final Work.signed_scalar_unif Work.fixed_bounds_unif Work.fixed_bounds Sparse.sparse_part ζ hζ T pad Cf cf m₀ m₁ K CR c₁ hK hCR hc₁
 
 /-- **Velocity centres** (L2492-2532): the velocities observed in the current sets are within `100 R` of the launch velocities of labels already added, or of `o(k)` auxiliary centres. -/
 theorem velocity_centres (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR c₁ : ℝ) (hK : RegK T pad Cf cf K) (hCR : 1 ≤ CR) (hc₁ : 0 < c₁) :
@@ -62,8 +67,8 @@ theorem capacity (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ 
             ∑ e ∈ 𝒞, U / (charge N / D.ε) * (∫ u in u₀..(min t₂ (max u₀ (H.entry D (j e)))), ∑ i ∈ (H.cur D u).filter (fun i => D.r u i (j e) ≤ D.bj (j e) ∧
                 U / 2 ≤ ‖(D.γ u i).2 - (D.bar u (j e)).2‖ ∧ ‖(D.γ u i).2 - (D.bar u (j e)).2‖ ≤ 2 * U ∧
                 ∀ c : Fin 3, ⌊((D.γ u i).1 c - (u - u₀) * (D.γ u i).2 c) / (a * sc eW N)⌋ = e.1 c ∧ ⌊(D.γ u i).2 c / sc eW N⌋ = e.2 c), D.F u i (j e)) ≤
-              C * logScale N ^ m * D.k := by
-  sorry
+              C * logScale N ^ m * D.k :=
+  ChaosF.Proofs.capacity_of Work.signed_scalar_unif ζ hζ T pad Cf cf m₀ m₁ ma
 
 /-- **The weighted tubes, `refine:cap`** (L2610-2780, with the use at L2799-2826): for `r = 1, 2`, a level `g ≥ c_*` and a dyadic speed `U ≥ U_{c,r}/2` there is a finite family of
 straight tubes on slabs of length `θ_r/max(1,U)`, of width `K' θ_r W/J_r` and speed `K' U`, with weights of total mass at most `Λ k s² P^{T_r}/min(1,U)`, which dominates on every time interval the
@@ -76,8 +81,8 @@ theorem weighted_tubes (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) 
             (τ e).len = thetaR N r g / max 1 U ∧ (τ e).B = K' * (thetaR N r g * sc eW N / Jr N r g) ∧ (τ e).U = U) ∧
           ∑ e, ω e ≤ C * logScale N ^ m * (D.k * (charge N / D.ε) * sc (Tr r g * eP) N / min 1 U) ∧
           ∀ j, D.kind j = .primary → ∀ t₁ ∈ Icc 0 t, ∀ t₂ ∈ Icc t₁ t, t₂ ≤ H.entry D j →
-            H.shellImpulse D U t₁ t₂ j ≤ ∑ e ∈ Finset.univ.filter (fun e => ∃ u ∈ Icc t₁ t₂, (τ e).Hit D.φ D.t₀ K' u (D.γ 0 j)), ω e := by
-  sorry
+            H.shellImpulse D U t₁ t₂ j ≤ ∑ e ∈ Finset.univ.filter (fun e => ∃ u ∈ Icc t₁ t₂, (τ e).Hit D.φ D.t₀ K' u (D.γ 0 j)), ω e :=
+  ChaosF.Proofs.weighted_tubes_final Work.signed_scalar_unif Work.fixed_bounds_unif ChaosF.Proofs.rf_pairs_piece ζ hζ T pad Cf cf m₀ m₁
 
 /-- **`pc:bound` and `pc:main`** (L2781-2873): the number of labels reaching `D_g`, and `Y ≪ k min(H, d_s)`, under the outcomes of the sample. -/
 theorem reach_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) :
@@ -93,8 +98,8 @@ theorem displaced_recipients (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf :
     ∃ m : ℕ, ∀ K CR : ℝ, RegK T pad Cf cf K → 1 ≤ CR → ∃ Ks c₁ Λ₀ : ℝ, 0 < Ks ∧ 0 < c₁ ∧ 0 < Λ₀ ∧ ∃ 𝒦 : Finset ℝ, (∀ x ∈ 𝒦, 0 < x ∧ x ≤ 1) ∧ ∃ 𝒵 : Finset ℝ, (∀ x ∈ 𝒵, 0 < x) ∧ ∀ Cs γ : ℝ, 0 < Cs → 0 < γ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ,
       ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → D.Ready T pad Cf cf m₀ m₁ K CR f → SampleTests D m m₀ Ks c₁ (Λ₀ * logScale N ^ m) Cs γ 𝒦 𝒵 →
       ∀ H : Entries N, H.IsHistory D → ∀ n t, H.Prefix D n t →
-        ((Finset.univ.filter fun j => D.kind j ≠ .secondary ∧ ∃ u ∈ Icc 0 t, u ≤ H.entry D j ∧ D.δ₀ j + H.Amax D u j ≤ H.Cimp D u j).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k := by
-  sorry
+        ((Finset.univ.filter fun j => D.kind j ≠ .secondary ∧ ∃ u ∈ Icc 0 t, u ≤ H.entry D j ∧ D.δ₀ j + H.Amax D u j ≤ H.Cimp D u j).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k :=
+  ChaosF.Proofs.displaced_recipients_of reach_bound ζ hζ T pad Cf cf m₀ m₁
 
 /-- **Entries by the velocity or the impulse rule** (L2838-2860, L3074-3082): outside a set `Ex` of `o(k)` labels each such group, primary, qualifies for one of the second lists at the level `E_*`
 relative to the launch velocity of a label added before or to one of `o(k)` auxiliary velocities. -/

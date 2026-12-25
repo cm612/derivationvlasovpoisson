@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section4.Frame
+public import ChaosF.Final.Proofs.FinMain
 public import ChaosF.Setting.Law
 public import ChaosF.Final.Proofs.ChaosOf
 
@@ -34,8 +36,8 @@ theorem main_result (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaR
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
-      ∀ N : ℕ, 2 ≤ N → MainConclusion ζ β T C c f N := by
-  sorry
+      ∀ N : ℕ, 2 ≤ N → MainConclusion ζ β T C c f N :=
+  ChaosF.fin_main_result_of stop_removed ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
 
 /-- The chaos corollary: for a fixed `f` and any `m(N) = o(N^{0.899685})`, `1 ≤ m(N) ≤ N`, the total variation of the
 `m(N)`-marginal to `f_t^{⊗m}` tends to `0` uniformly on `[0,T]`. -/

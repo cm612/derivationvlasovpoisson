@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Section5.Proofs.CentralDefectRoot
+public import ChaosF.Section5.Proofs.CentralShell
+public import ChaosF.Section5.Proofs.NoncentralShell
+public import ChaosF.Section5.Proofs.CentralEdges
 public import ChaosF.Section5.Proofs.BallVisits
 public import ChaosF.Section5.Proofs.BackTransfer
 public import ChaosF.Section5.Proofs.LightRows
@@ -318,8 +322,8 @@ theorem noncentral_shell (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
         NoncentralTests Q E A t y ay S δ →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N * Q.I E N A t (z i) (z j) * F0 (‖coefC (clipN Q.ell (tStar N)) az i‖ / Q.ell) ≤ δ) →
-          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * δ := by
-  sorry
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * δ :=
+  ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
 
 /-! ## The central shells -/
 
@@ -332,8 +336,8 @@ theorem central_edges (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a)
             (∀ i ∈ Dᶜ, ((edges a' (Q.tc N) i).card : ℝ) ≤ C * logScale N ^ m) ∧
             (∑ i ∈ Dᶜ, rowD a' Q.ell (Q.tc N) i ≤ C * logScale N ^ m * (scH N / Q.ell ^ 2 + likelihoodScale N)) ∧
             ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N * Q.I E N A I.b (w i) (w j) * (rowD a' Q.ell (Q.tc N) i * (Q.kap N + rowZ a' Q.ell (Q.tc N) j) + rowB a' Q.ell (Q.tc N) i) ≤
-              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.central_edges_proof Bs T pad Cf cf a A CM ha hA
 
 /-- **`central:cubes`** (L5112-5178) and the pairs meeting the exceptional set (L5238-5250), on a list. -/
 theorem central_cubes (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
@@ -354,8 +358,8 @@ theorem central_defect (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
         ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let a' := coefA I E back M w
           ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
             |∑ i ∈ S, ∑ j ∈ S.erase i, Q.P E N I.b (w i) (w j) * coefC (theta χ Q.ell) a' i| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) ∧
-            |∑ i ∈ S, ∑ j ∈ S.erase i, ∑ k ∈ edges a' (Q.tc N) i, trap χ Q.ell (Q.F E N I.b (w i) (w j)) (a' i k) 0| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |∑ i ∈ S, ∑ j ∈ S.erase i, ∑ k ∈ edges a' (Q.tc N) i, trap χ Q.ell (Q.F E N I.b (w i) (w j)) (a' i k) 0| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.central_defect_proof χ hχ Bs T pad Cf cf a CM ha
 
 /-- **Backward impulses as forward ones** (L4583-4590, L5010-5019): `S_h^{-1} DΦ S_h` is bounded and the forward displacement is, up to `C h³|e|²` and the backward error, the sum of the transformed backward impulses. -/
 theorem backward_transfer (T pad Cf cf : ℝ) :
@@ -374,8 +378,8 @@ theorem central_shell (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
         (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i) →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
         CentralTests χ Q E A t y ay 𝒜y S Λ δ → CentralTests χ Q E A t z az 𝒜z S Λ δ →
-          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * Λ ^ m * δ := by
-  sorry
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * Λ ^ m * δ :=
+  ChaosF.Proofs.central_shell_proof χ hχ Bs T pad Cf cf A hA CD
 
 /-! ## The endpoint estimate -/
 

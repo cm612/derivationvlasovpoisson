@@ -1,10 +1,12 @@
 module
 
+public import ChaosF.Section7.Proofs.SignedListEventsPhysical
 public import ChaosF.Section7.Proofs.SignedAssembly
 public import ChaosF.Section7.Proofs.CurProjectionEnv
 public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section7.Proofs.MarkerMatching
 public import ChaosF.Section7.SignedDefs
+public import ChaosF.Section7.OuterRestartDefs
 public import ChaosF.Section6.RestartNodes
 
 /-! # Part F, Sections 6-8: the signed sums: change of the marker (L6912-7205), outer displacement (L8414-9650), current step (L9660-9907)
@@ -91,9 +93,6 @@ theorem marker_case (hP : P.Ok) : ∃ A₀ : ℝ, 20 ≤ A₀ ∧ ∀ A ≥ A₀
 
 variable (χ : ℝ → ℝ)
 
-/-- The marker of an outer restart. -/
-def OutRestart (P : Prof) (F : Pred) {N : ℕ} (L : Restart N) (Λ : ℝ) : Prop := L.Ok F Λ ∧ L.Outer ∧ L.Em = outMark P N L.I.b ∧ L.T' = F.θ
-
 /-- **The Vlasov increment** (L8880-8900): `𝒫_i(u)(w)` and its derivatives up to order two in the launch position are `O(τ|w|)`, its derivative in `u` is `O(|w|)`. -/
 theorem pinc_bound : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.Outer → ∀ (z : Phase) (w : Phase), ∀ u ∈ Icc L.I.b L.T',
     ContDiff ℝ 2 (fun x : Pos => pinc F L (x, z.2) u w) ∧ (∀ k ≤ 2, ‖iteratedFDeriv ℝ k (fun x : Pos => pinc F L (x, z.2) u w) z.1‖ ≤ C * scTau N * ‖w‖) ∧
@@ -105,8 +104,8 @@ theorem sign_matchings (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 �
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
       ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => F.hatLaw N L.I.a) G ∧ ∀ Zh ∈ G, ∃ S ⊆ F.canon L.I.a Zh A m₁, F.Coarse L.I.a Zh A (C * logScale N ^ m) S ∧
         ∃ K : ℕ, (K : ℝ) ≤ C * logScale N ^ m ∧ ∃ (n : Fin K → ℕ) (M : ∀ r, Fin (n r) → Fin N × Fin N), (∀ r, SignMatch F L χ A (C * logScale N ^ m) Zh S (M r)) ∧
-          ∀ i ∈ S, ∀ j ∈ S, i < j → SufVisit F L A Zh i j → ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) := by
-  sorry
+          ∀ i ∈ S, ∀ j ∈ S, i < j → SufVisit F L A Zh i j → ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) :=
+  signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml (signed_list_events_physical P hP Bs T pad Cf cf χ hχ A hA Cl ml (S6.coarse_tests P hP Bs T pad Cf cf A hA))
 
 /-- **The derivatives of `Q`** (L8985-9060; `B₀ ≲_L N^{-2ζ}`, the logarithm is included in `N^{-ζ}`): where the multiplier can be positive on the offset balls, in units `R` they are bounded by `d'`, up to order two, for all freezings. -/
 theorem q_derivatives (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (Cl : ℝ) (ml : ℕ) :
