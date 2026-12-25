@@ -20,7 +20,7 @@ theorem signed_restore_active (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (Cf B₀
     ∃ K C' : ℝ, 0 < K ∧ 0 < C' ∧
     ∀ {F : Pred} {N n : ℕ} (L : Restart N) (χ : ℝ → ℝ)
       (T pad cf : ℝ) (h : F.Setup L.I.a P Bs T pad Cf cf N)
-      {Λ : ℝ} (hL : L.Ok F Λ) (hOut : L.Outer)
+      {Λ ΛL : ℝ} (hL : L.Ok F ΛL) (hOut : L.Outer)
       (hτ : 0 < scTau N) (hτs : scTau N ≤ min 1 (pad/2))
       (hR : 0 < scRf N) (hRτ : scRf N ≤ scTau N)
       (hsmall : K*(scTau N*T0 L) ≤ scRf N/16)
@@ -69,7 +69,7 @@ theorem signed_restore_active (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (Cf B₀
   have hB₁ : 0 ≤ B₁ := by unfold B₁; positivity
   have hT₀ : 0 ≤ T₀ := by unfold T₀; positivity
   refine ⟨K,C',by unfold K; positivity,by unfold C'; positivity,?_⟩
-  intro F N n L χ T pad cf h Λ hL hOut hτ hτs hR hRτ hsmall hexp hgeom hΓ hf hy hu
+  intro F N n L χ T pad cf h Λ ΛL hL hOut hτ hτs hR hRτ hsmall hexp hgeom hΓ hf hy hu
     hVU hb hb₁ hspace hvel hε hερ hρ hg₁ hgE hbudget hbudget' A hA Zh S hS M hM ξ S₁
     hwitness C₁ C₂ hC g hg hp μ ν _ _ hμ hB hgS
   classical
