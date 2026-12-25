@@ -2662,3 +2662,10 @@ W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their com
 
 `w2_hat_tests_with_strong` has the frozen `hat_tests` conclusion with the outstanding propagation, marker and exterior inputs explicit. It uses the completed unconditional `w2_hat_strong_edges`, including the small-partner margin; no change to SignedNodes. Pinned Lean and standard axioms checked.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — feed the W1 propagation clauses to the matrix theorem
+
+`w2_hat_matrix_prior` constructs the exact P input with the same frozen list; `w2_hat_matrix_field` uses P's theorem. Remaining dependencies are near, partner and repeated, not a separate matrix estimate. Pinned Lean build and transitive standard-axiom audit passed.
+
