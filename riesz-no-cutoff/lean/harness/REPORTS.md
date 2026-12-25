@@ -1408,3 +1408,6 @@ Use the summable time-integral budget to obtain convergence for almost every tim
 ### W1 — 2026-12-25 17:07 UTC — eq:param-der for the actual initial datum
 
 `w1_perturb_initial_param` proves the exact `paramLogDerivativeBound` for `w1PerturbDatum` on the doubled closed box, including unique differentiability, parameter C³ regularity and every coordinate third-order bound, uniformly in m, ell, L and frozen parameters. The operator-norm estimate is stronger than the coordinate estimates; no dimension factor is introduced. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Nonlinear evolution and qt bounds remain open.
+
+### 2026-12-25 17:43 UTC — W2 Dense: CategoryClosure
+Exact likelihood-event monotonicity and residual-set closure from finite-time and integrated good sets. Pinned Lake build passed; all public declarations audited with only standard axioms.
