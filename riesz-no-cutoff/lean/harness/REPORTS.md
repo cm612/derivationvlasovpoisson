@@ -1980,3 +1980,6 @@ The actual finite lattice perturbation on every admissible frozen background mee
 
 ### 2026-12-25 18:54 UTC — W2 Dense: ProfileDensityCaps
 Uniform upper and strictly positive lower bounds for the exact initial normalized exponential on any fixed nonempty compact phase box. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: Dense/DiagonalRadialFrame
+The retained initial pair integral in the actual Vlasov frame is bounded by the ξ⁷ two-time convolution estimate. The full physical transport, density loss, relative shear and Fubini steps are now verified, not hypotheses. Pinned Lake build and standard-only axiom check passed.
