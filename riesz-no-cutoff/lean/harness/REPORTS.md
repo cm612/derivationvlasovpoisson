@@ -1935,3 +1935,6 @@ Move the ordered time pair through the retained product-phase integral, includin
 
 ### 2026-12-25 18:43 UTC — W2 Dense: RelativeLagTonelli
 Reorder the actual time lag and relative velocity integrals for the two-time convolution. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: RadialSection
+Transport the exact radial product to the earlier physical time and put the subsequent actual characteristic into the relative coordinates. Pinned Lake build and standard-only axiom check passed.
