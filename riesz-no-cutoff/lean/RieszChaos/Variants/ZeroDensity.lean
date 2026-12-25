@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.Target1Closed
 public import RieszChaos.ProofsB.I1ZeroEmpirical
+public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
@@ -226,8 +227,8 @@ theorem exists_adjointRepresentative_flat {α T : ℝ} {f : ℝ → Phase → �
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hf : FlatProfile α T f)
     (D : LinearisedData α T f) (φ : ProcessTest f T) :
-    Nonempty (AdjointRepresentative D φ) := by
-  sorry
+    Nonempty (AdjointRepresentative D φ) :=
+  RieszChaos.I1.exists_adjointRepresentative_flat_I1 hα1 hαmax hf D φ
 
 /-- **Open existence node (empirical continuous modification).** -/
 theorem exists_zeroEmpiricalLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
