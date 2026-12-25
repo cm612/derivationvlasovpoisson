@@ -1407,3 +1407,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - **Open statement issue, not a claimed refutation:** the pure delta_zero/tau_zero input is not closed. `S5InitialVariationInput.of_defect_zero` is conditional support only. The member's time-dependent toy calculation is not a compiled Riesz-flow counterexample and was not accepted as proof that the actual predicate is false. Replacement `smy3ncls7` adjudicates the simplest actual case N=1, s=0, i=j=0.
 - Checks: independent source rebuild with both strict options and production build; full `lake build RieszChaos`: 20845 jobs. All 32 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
 - `smy3m5o5y` ended with four accepted support directions: explicit C1, local order-two differences, good-event measurability, and initial-variation support. Full S5VariationInput, S5FiberInput, S5(ii), lemma_sign and E4/hInc remain open. Questions for chief: none beyond the recorded open issue.
+
+## 2026-12-25 — E4 free-quadratic support package integrated
+
+- Branch/code: `team-b/main` `4ea7e021322acc0bf13c67ec104dce9635eb1789`.
+- Accepted and integrated `smy3mp6fb/m1`: fourteen modules under `ProofsB/E4Free/`, with checked splits of the composition identity, transport cancellation, free-transport decomposition and repeated-pair/scale bounds. The entry import is `E4Free.E4FreeQuadBound`.
+- Proved and audited 52 retained declarations, including the uniform beG and regularised-kernel HS bounds, one-variable repeated-pair estimate, exact error-factor inequalities, `exactCoulombFreeTransportTermIncrement_eq`, and `physIncFreeQuadRemainder_eq_decomp`. Four unused old gradient declarations were pruned after separate standard-axiom audits.
+- Scale audit: K1/K3/K4 use `exactCoulombErrorFactor_sq_ge_first`, K2 uses `_sq_ge_second`; the K4 estimate has `X4 = 352 CEreg^2 RgC`, with no fixed power of N lost. The old main draft compiles against this package with only its known final sorry.
+- Checks: independent rebuild of all fourteen modules with both strict options, production build, and full `lake build RieszChaos`: 20873 jobs. All 52 declarations (48 public and four private helpers) print exactly `[propext, Classical.choice, Quot.sound]`. No frozen statement changed.
+- The 703-line `qKernel_gradNorm_time_le` single-proof module is recorded in `DEVLOG.md`; all other salvaged modules are below 450 lines.
+- Status: support only. `ExactCoulombPhysFreeQuadBound` and hInc remain open with `smy3mp6fb/m2`, which is proving the missing third term and final four-term assembly. `smy3ncls7` adjudicates the S5 pure initial variation issue and `smy3mcd6x/m2` the two-preimage estimates. Questions for chief: none.
