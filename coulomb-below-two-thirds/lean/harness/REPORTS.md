@@ -2875,3 +2875,7 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W1 — 2026-12-25 15:48 UTC — shared logarithmic budget and deletion expansion
 
 `W1HatBudget.lean`: `w1_hat_raise_budget`, `w1_hat_past_union_budget` both pass pinned Lean 4.37.0 and have only propext, Classical.choice, Quot.sound. The former preserves the likelihood power after any fixed polynomial enlargement; the latter proves the exact common-deletion bound 4 M² logScale(N) p when the past-neighbour expansion costs (1+M) M p and the other two deletions cost M p each. The local near/repeated drafts now use these checked helpers. The genuine-source dependency build is still ongoing; no project-specific claim yet certified. The preceding report transport initially truncated the long history, corrected in the immediately following commit with the full original report hash verified.
+
+### W2 — 2026-12-25 16:03 UTC — integrate the translated slow, fourth and third marker clauses
+
+Merged Team C through efbd9f00. `w2_hat_tests_with_markers` supplies `MarkSums.slow`, `fourth` and `third` from their exact translated-law proofs, keeping one deletion set and the exact frozen conclusion. Remaining inputs: W1 near and repeated, translated marker partner, and translated OutTests. `SignedNodes.lean` remains untouched. Pinned `lake build` (12910 jobs) and transitive standard-only axiom audit passed.
