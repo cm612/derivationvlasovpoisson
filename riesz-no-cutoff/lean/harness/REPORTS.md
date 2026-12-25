@@ -2942,3 +2942,9 @@ The centered lattice vector has norm at most the square root of its uncentered s
 ### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/FixedMixtureMatrixError
 The original-N mixture Fisher matrix differs from the pure matrix entrywise by the explicit O(m¹⁸/N) score-weighting cost. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ShortScoreL2Continuity
+Bounded pointwise time-continuous score representatives are continuous in the fixed initial L² space by dominated convergence. Pinned Lake build and standard-only axiom check passed.
+
