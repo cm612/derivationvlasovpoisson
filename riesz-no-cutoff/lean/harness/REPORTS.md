@@ -1131,3 +1131,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: GapStable
 
 `infoGram_gap_stable` and `infoGram_gap_error_split` pass a Frobenius lower bound through operator and optional-mixture errors. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: AverageRates
+
+`infoGram_posterior_rate` and `infoGram_grid_mesh_price` provide parameter and time-grid arithmetic for turning the information estimate into the fixed-data event. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
