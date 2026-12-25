@@ -3941,3 +3941,7 @@ Exact sharp pre-rescaling pointwise mark Lipschitz price b^(-1-alpha) off cutoff
 ### W1 — 2026-12-25 20:27 UTC
 
 Actual variant force integral difference bounded by 64 H^3 delta r^(-alpha) for perturbed tubes, including nonzero cutoff. This is the manuscript's mark error scale. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
+
+### W1 — 2026-12-25 20:27 UTC
+
+Straight crossing with unit orthogonal transverse/longitudinal directions yields a uniform r^(1-alpha)/4 lower impulse after projection, cutoff exactly inactive. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
