@@ -4165,3 +4165,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_oscillatory_stable: whole-cell variant lower bound and separation on actual trajectories` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_encounter_pullback: crossing mass via actual characteristic pushforward` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
