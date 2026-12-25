@@ -958,3 +958,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_mixture_weight` bounds the nonnegative lost score mass by δ(f+W), without a separate lower bound on f. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — bound the Hilbert–Schmidt cost of a mixture
+
+`infoGram_mixture_HS_bound` proves squared cost O((m^24/N)^2) from m^6 coordinates and the entry bound of order m^18/N. Pinned Lean checked; transitive axioms standard only.
+
