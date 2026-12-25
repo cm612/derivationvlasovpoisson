@@ -10,7 +10,7 @@ open Set MeasureTheory S6 ChaosF.Proofs
 impulse budget. The coarse logarithm is retained explicitly. -/
 theorem signed_incr_dprime_bound {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
     (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf A Λ : ℝ)
-    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) (hL : L.Ok F Λ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) {ΛL : ℝ} (hL : L.Ok F ΛL)
     (Zh : Config N) (ξ : Fin N → Pos) (hξ : ∀ k, ‖ξ k‖≤1)
     (hexp : Real.exp (max 1 Cf*scTau N)≤2) (hR : 0<scRf N) (hτ : 0<scTau N)
     (hf : 4*scRf N≤2*scYf N) (hy : 4*scRf N≤2*scYv N) (hu : 4*scRf N≤2*scUv N)
