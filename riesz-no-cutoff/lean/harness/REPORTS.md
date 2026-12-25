@@ -1908,3 +1908,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:27 UTC — N6 grouped linear summand
 
 `mid_N6_grouped_linear`: actual grouped CLM/force summand over all k distinct from i,j,m, for either source. Exact L1 bound sqrt N R H E using actual product conditioning, unbounded inner force allowed. Standard transitive axioms and strict Lean.
+
+### Dot P — 2026-12-25 21:29 UTC — N6 physical grouped linear term
+
+`mid_N6_linear_actual`: exact actual centered inner force and actual impulse A, grouped by i,j,m and k on their complement, for either force source. Sharp sqrt N C₂ e^(1+d) M₁ with only dyadic shell count. Only M3 operator first row and measurability remain explicit. Standard transitive axioms and strict Lean.
