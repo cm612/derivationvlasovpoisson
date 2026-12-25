@@ -2876,3 +2876,9 @@ Equality throughout the doubled box transfers all three within-box log derivativ
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/CanonicalActiveTransfer
 Actual nonlinear short Vlasov solutions agree with every compatible supplied profile; exact posterior derivative bounds therefore transfer on the active box. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ClosureFromCanonicalGrid
+Closes the frozen category and random conclusions at a chosen common horizon from one exact canonical sparse-grid analytic certificate. Pinned Lake build and standard-only axiom check passed.
+
