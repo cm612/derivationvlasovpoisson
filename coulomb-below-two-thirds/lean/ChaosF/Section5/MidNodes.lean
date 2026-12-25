@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section5.Proofs.MidEndpointRoot
+public import ChaosF.Section4.Proofs.ContactListFinal
+public import ChaosF.Section5.Proofs.MidPieceEndpointRoot
 public import ChaosF.Section5.Proofs.MidLinearRoot
 public import ChaosF.Section5.Proofs.CentralCubeRoot
 public import ChaosF.Section5.Proofs.CentralDefectRoot
@@ -400,8 +403,8 @@ theorem piece_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
           ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
-            |pairSum S' (Q.P E N I.b) (Z I.b) - pairSum S' (Q.P E N I.b) (fin I E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |pairSum S' (Q.P E N I.b) (Z I.b) - pairSum S' (Q.P E N I.b) (fin I E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.piece_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr Cl ml m₁ (fun a A ha hA => weighted_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁) (fun T pad Cf cf a ha r hr => Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif)
 
 /-- **`I:end`** (L4308-4316): the sum over the pieces, and the ball at `N^{-5}`. -/
 theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -410,8 +413,8 @@ theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
           ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
             |pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
-              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
 
 end S5
 
