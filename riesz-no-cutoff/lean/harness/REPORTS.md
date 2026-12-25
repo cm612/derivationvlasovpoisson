@@ -2014,3 +2014,7 @@ Bounded primitive and first/top variational majorant algebra, uniform in rank. L
 ### W1 — 2026-12-25 20:12 UTC
 
 Actual signed-clock first and top path estimates assembled from phase/full fields on symmetric time window. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Actual rescaled first derivative bound uniform over all ranks and active parameter dimensions, using continuous scalar Volterra primitives. Full density/path regularity through order one also proved. This is not merely a conditional scalar theorem. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
