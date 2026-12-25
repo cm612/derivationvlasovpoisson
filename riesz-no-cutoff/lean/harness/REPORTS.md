@@ -1956,3 +1956,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:48 UTC — N7 fixed-cutoff outer force
 
 `mid_outer_force_uniform` legitimizes Bochner integrals by crude fixed-cutoff bound; no quantitative N7 estimate uses this in place of the sharp outer-force second row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:50 UTC — N6 actual grouped assembly
+
+`mid_N6_total_of_bounds`: exact full translated-difference four-label term, at coefficient N⁻², from physical grouped linear and per-quad remainder bounds. No further analytic hypothesis beyond measurable g and derivative. Strict Lean and standard transitive axioms.
