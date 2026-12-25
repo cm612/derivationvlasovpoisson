@@ -1453,3 +1453,6 @@ Pointwise and a.e. scaled decay along the same increasing observation subsequenc
 
 ### 2026-12-25 17:25 UTC — W2: Dense/MarginalEventAffinity
 General dominated-law likelihood-event bound using the genuine RN affinity (not the frozen helper lacking measurable density). Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: Dense/ActualMarginalAffinity
+Actual first-k marginals now satisfy the event/affinity bound under the smooth/finite datum interface, with no analytic density hypotheses. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
