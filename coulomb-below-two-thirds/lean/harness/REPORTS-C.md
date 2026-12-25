@@ -1221,3 +1221,7 @@ Part B, VarSup/CommonOperator. Coordinator varSup_common_operator hα hT L H E S
 ### 2026-12-25 17:53 UTC — Derive a frame bound from the initial Gram matrix
 
 Part B, VarSup/GramFrame. C6 varSup_gram_frame v B hb hv x. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Separate the reference and covariance errors
+
+Part B, VarSup/GramError. Coordinator varSup_gram_error v U J H K M hk hm compares the Fisher difference to the compression of −J. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
