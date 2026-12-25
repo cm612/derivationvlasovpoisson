@@ -1287,3 +1287,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved uniform-in-phase S9 expectation forms and `s9JInput_proved_of_maxSubcriticalAlpha`, explicitly converting the raw off-diagonal kernel and using the proved spatial/velocity shell bounds for `α ≤ maxSubcriticalAlpha`.
 - Integrated 24 modules under `ProofsB/S10/R1/`, with checked declaration splits and six disambiguated `_of_signRow`/`_of_maxSubcriticalAlpha` helpers whose hypotheses differ from production lemmas. Full `lake build RieszChaos`: 20491 jobs. All 186 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
 - Accepted `smy3gowyn/m1`. `B1B0W_mean_proved` and the final diagonal/mean assembly remain with `smy3gowyn/m2`; S10 is not called complete.
+
+## 2026-12-25 — Higher-order scaled force derivative input CLOSED
+
+- Branch/code: `team-b/main` `d4c6802d154dec362144bd693d0c1052f85a62d5`.
+- Proved `predictionScaledForceDerivInput_of_le` at the exact old target statement: for every finite `j≥1`, `Nonempty (PredictionScaledForceDerivInput α χ row N lval j)`, plus the order-two specialization. The constants are independent of `N`; the `(b'/l)^{k-1} h M^l` scale is preserved without a fixed-power loss.
+- The proof uses the recovered WB layer, uniform `WBu` closure/composition bounds, `predictionQ_eq_decomp`, and separate inner/transition/outer iterated-derivative estimates for the scaled force.
+- Integrated 24 modules under `ProofsB/S5/ForceDeriv/`, retaining the original four interfaces as re-export umbrellas after checked declaration/documentation/context splits. Full `lake build RieszChaos`: 20539 jobs. All 153 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
+- Accepted `smy3frxz8/m1`; run ended solved. S5 part (ii) is not complete: the separate finite-step geometric/contraction estimates remain with `smy3gowwb`.
