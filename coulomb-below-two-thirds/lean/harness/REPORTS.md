@@ -1610,3 +1610,22 @@ contribute 47 more audited declarations. In particular:
   merged into dot/p; the two Lean modules among them are outside this
   proof's full transitive import closure. Next: central_defect, then
   central_cubes, linear_positive_test and linear_exchange in Team A's order.
+
+### P — 2026-12-25 04:17 UTC: central defect conditional tests, preparation
+
+Seven new checked modules: `CentralDefectCentring`, `CentralDefectKernel`,
+`CentralDefectMeas`, `CentralGramVariance`, `CentralDefectScales`,
+`MidFibreFinite`, `CentralDefectColumn`. The original central_shell report
+above was written provisionally; its actual remote push was about 04:10 UTC.
+The one-impulse theta and defect kernels are jointly measurable, separately
+centred in the fresh mark, and bounded pointwise by 4 W(x,y) d(x,a);
+the first derivative is exactly centred by differentiation under a
+uniformly dominated integral, including the shifted first mark.
+The conditional column's second moment follows from a weighted Schur
+estimate on the full Gram matrix (including diagonals). Its scale satisfies
+U² (m+m²) (h/ell²+p) ≤ 12 p h² N^(-eta/100) on central pieces.
+The signed polynomial-test tail now works on an arbitrary finite
+coordinate fibre, including an empty colour class. All 30 new declarations
+compiled and were audited: standard three axioms only.
+Next: apply conditional fibres on fixed lists, average over colours with
+the checked Part D colour-list tools, and extend omissions.
