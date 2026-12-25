@@ -1123,3 +1123,7 @@ Part B, VarSup/ParamMeas. C6 varSup_affinity_meas S f q N i t hS hf hq hp assume
 ### 2026-12-25 17:35 UTC — Control the selected basis sum by the kernel norm
 
 Part B, VarSup/KernelBound. C5 varSup_kernel_bound hK hT ht. The preceding three commits were published via the connector during a CLI credential outage. The identical local and remote trees have been merged. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Bound every earlier propagator remainder by one endpoint kernel
+
+Part B, VarSup/SeriesBound. Coordinator varSup_series_bound under the represented series and endpoint majorant hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
