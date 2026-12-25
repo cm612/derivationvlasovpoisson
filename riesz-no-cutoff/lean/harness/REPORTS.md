@@ -1377,3 +1377,7 @@ select strictly increasing observation counts and strictly increasing active blo
 ### W2 — 2026-12-25 17:03 UTC — SmallTimeParameters
 
 normalize W1 sharp oscillatory score and choose a uniform perturbative time-frequency region. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — PerturbBackground
+
+split the active block out of the infinite series and identify its exact normalized datum. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
