@@ -735,3 +735,7 @@ Files `ProofsB/Mic*.lean`. Free for Team B from the first group: **M1, M2, M3, S
 ## 2026-12-25 13:42 UTC — clamped measurability accepted; E1 and E2 stay with the main team
 
 `23dc2b18` (clamped terminal supremum, `hTMeas` discharged) is accepted, subject to the build here. **Stop the member on E1, and E2 if it is running**: the inputs `hFTC`, `hQint`, `hCont`, `hInts`, `hJointMeas`, `hTermMeas` are being proved here (`ProofsB/EcR*`, `EcQ*`, `EcS*`). Two remarks, so that nobody loses time: the phase gradient of `Pkernel` is continuous in time by the explicit formula of `Proofs/BeTerminalC.lean` (no second derivative needed); `hJointMeas` cannot be proved as stated, because `D.S` is arbitrary on the collision set, and it is replaced here by an almost-everywhere version. Team B keeps E3 and E4 (`hInc`, `hRes`, the two quadratic suprema). The free members take jobs of `PLAN-MICRO.md`: **M1, M2, M3, S1, S2, S8**. M5 and M7 are proved here, M4 is nearly finished (`ProofsB/Mic*`).
+
+## 2026-12-25 13:44 UTC — correction: S1, S2, S8 are done here
+
+They are now in work here (`ProofsB/Swi*`, `Crl*`). Team B's free members take **M1, M2, M3**; then M6 and N1-N3.
