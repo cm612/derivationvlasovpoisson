@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.LngBLongExterior
 public import ChaosF.Section9.Proofs.LngAReadyTested
 public import ChaosF.Section9.Proofs.LngALaunchTests
 public import ChaosF.Section9.Proofs.LngAForest
@@ -149,8 +150,8 @@ theorem long_exterior (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
-          extB D H t + extU D H n t ≤ C₁ * (D.k * sc xT N) + 4 * deferred R E Z te D H t ∧ extU D H n t ≤ 2 * extB D H t + C₁ * (D.k * sc xT N) := by
-  sorry
+          extB D H t + extU D H n t ≤ C₁ * (D.k * sc xT N) + 4 * deferred R E Z te D H t ∧ extU D H n t ≤ 2 * extB D H t + C₁ * (D.k * sc xT N) :=
+  ChaosF.Proofs.lngB_long_exterior ζ hζ T pad Cf cf r hr
 
 /-- **The inherited estimates** (L10258-10272): the sparse part of the force integral, the marked labels, the entries by encounters, and the velocity and phase centres, on prefixes before the stop. -/
 theorem long_inherited (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (mf : ℕ) (c₁ : ℝ) (hc₁ : 0 < c₁) :
