@@ -2276,3 +2276,8 @@ The true parameterized Vlasov log score satisfies the pointwise unregularized li
 ### 2026-12-25 19:34 UTC — W2 Part B: Dense/RawHSCompression
 The exact uncentered grid compresses a Hilbert–Schmidt operator without cardinality loss. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: Dense/ShortCenteredCompression
+Two-sided centering transfers the dimension-free Hilbert–Schmidt bound to the actual centered Fisher scores. Pinned Lake build and standard-only axiom check passed.
+
