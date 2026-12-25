@@ -1884,3 +1884,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:18 UTC — N5 spatial transport term
 
 `mid_N5_spatial_actual`: actual N^{-2} distinct triple sum of translated ∇x p applied to A, with exact primitive and spatial derivative centering. M3 regularity and unscaled G/h, M₂/h, M₁/h rows explicit; no loss of N. Strict Lean and #print axioms passed (standard three). Both actual N5 contributions are now bounded, conditional only on the respective M3 derivative rows and fixed-cutoff legitimacy.
+
+### Dot P — 2026-12-25 21:20 UTC — N6 complement vector L1
+
+`mid_vector_fintype_l1`: centered vector sum bound over arbitrary finite index type, exact sqrt cardinality; proved via measure-preserving reindexing. Strict Lean and #print axioms passed (standard three).
