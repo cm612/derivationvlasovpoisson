@@ -4265,3 +4265,7 @@ differentiation of true physical field via integral domination. Pinned Lean kern
 ### W1 — 2026-12-25 21:57 UTC
 
 exact density-measure conversion, score identity and velocity centering. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+separate centering of actual physical singular kernel. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
