@@ -1564,3 +1564,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:14 UTC — exact derivative through finite-law centering
 
 `mid_differentiate_mean`, `mid_centered_fderiv` prove the exact vector differentiation-under-integral and centered derivative formula under measurable bounded fixed-scale derivative. Strict build, both standard axioms. The physical raw kernel fits those inputs by the previous checked lemmas.
+
+### Dot P — 2026-12-25 19:15 UTC — actual N2 centered derivative identity
+
+`mid_actual_centered_derivative` proves that the actual N2 centeredKernel first starting-velocity derivative is exactly the raw derivative minus its integral under the original launch law, at physical s∈[0,T], 0≤u≤1. All raw differentiability, measurability, and fixed-cutoff domination inputs discharged; there is no additional hypothesis. Strict build, standard axioms.
