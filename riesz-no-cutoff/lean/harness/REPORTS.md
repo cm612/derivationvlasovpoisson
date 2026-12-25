@@ -1183,3 +1183,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:53 UTC — information matrices: EncounterAggregate
 
 `infoGram_encounter_aggregate` sums disjoint lattice-entry contributions at all admissible scales. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: OscillatoryFrobenius
+
+`infoGram_oscillatory_frobenius` proves the actual grid-kernel c L² t log m estimate under explicit common density, field and score bounds. The coefficient is independent of L; only the grid threshold may depend on the profile/frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
