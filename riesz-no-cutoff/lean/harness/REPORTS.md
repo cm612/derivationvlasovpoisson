@@ -1764,3 +1764,7 @@ Strict Lean and standard axioms: `mid_clm_velocity_chord`, `mid_clm_chord_norm_l
 ### Dot P — 2026-12-25 20:30 UTC — N4 actual impulse product first rows
 
 Strict Lean; standard axioms: `mid_impulse_product_rows` proves both true weighted impulse product first rows and integrability at C L J² B^(2d). For A·LU/L this is exactly C J² B^(2d), the physical translated difference single-projection weight.
+
+### Dot P — 2026-12-25 20:31 UTC — N4 measurable CLM chord envelope
+
+Strict Lean, standard axioms: `mid_clm_chord_envelope` constructs the exact joint measurable chord norm envelope for arbitrary measurable offsets, retaining the uniform j-second row M² and actual difference domination.
