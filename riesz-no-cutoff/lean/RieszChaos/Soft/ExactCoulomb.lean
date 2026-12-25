@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
+public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.Setup
 public import RieszChaos.ProofsB.SoftVlasovFrameCore
@@ -121,8 +122,8 @@ theorem exactCoulomb_projection_bound {σ T0 : ℝ} {χ : ℝ → ℝ}
       ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc (0 : ℝ) T,
         Real.sqrt (kernelHSSq (vlasovMeasure f 0)
             (exactCoulombProjectionKernel D N s t)) ≤
-          C * softCutoffScale σ N * Real.sqrt (softLogScale σ N) := by
-  sorry
+          C * softCutoffScale σ N * Real.sqrt (softLogScale σ N) :=
+  ProofsB.exactCoulomb_projection_bound_of_setup_closed D hTpos hT
 
 /-- **OPEN analytic node (truncated `eq:softerror` bound, TeX 3379–3382).**
 For fixed `T ∈ (0,T0]`, the `L²(G_s)` norms (`G_s = productLaw f s N`) of
