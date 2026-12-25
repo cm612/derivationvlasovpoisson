@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Proofs.TbGrid
-public import RieszChaos.Loss.Tubes
+public import RieszChaos.Loss.TubesDefs
 
 /-!
 # Counting cubes and bump masses (brief File 4, `TbGrid`, continued)

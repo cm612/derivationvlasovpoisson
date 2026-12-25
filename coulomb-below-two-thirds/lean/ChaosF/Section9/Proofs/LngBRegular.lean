@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.Proofs.RegSystemVirial
+public import ChaosF.Section9.Proofs.LngBStrong
 public import ChaosF.Section9.Proofs.LngBOrdinary
 public import ChaosF.Section9.Proofs.LngBAttain
 public import ChaosF.Section9.Proofs.LongParams

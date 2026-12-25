@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.OutFarRef
+public import ChaosF.Section7.Proofs.OutFarRow
 public import ChaosF.Section7.Proofs.SquareInherit
 public import ChaosF.Section7.OuterDefs
 public import ChaosF.Section4.Frame
@@ -81,15 +83,15 @@ theorem small_pair_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
 theorem far_centred_row (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G, ∀ i, let r₀ := scD N * likelihoodScale N ^ (1 / 3 : ℝ)
-        ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((Z i).1 - (Z k).1) - ChaosF.E E.f t (Z i).1‖ ≤ C * r₀ := by
-  sorry
+        ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((Z i).1 - (Z k).1) - ChaosF.E E.f t (Z i).1‖ ≤ C * r₀ :=
+  ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha
 
 /-- The same along the reference paths, at all times of the step at once (time mesh; the flow preserves the product law). -/
 theorem far_centred_ref (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ u ∈ Icc I.a I.b, ∀ i, let r₀ := scD N * likelihoodScale N ^ (1 / 3 : ℝ)
-        ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.path E back u (Z i)).1 - (I.path E back u (Z k)).1) - ChaosF.E E.f u (I.path E back u (Z i)).1‖ ≤ C * r₀ := by
-  sorry
+        ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.path E back u (Z i)).1 - (I.path E back u (Z k)).1) - ChaosF.E E.f u (I.path E back u (Z i)).1‖ ≤ C * r₀ :=
+  ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha
 
 /-- **The exterior displacement on longer steps** (L6256-6276): with position errors `≤ N^{-c₀} d`, for a target whose omitted sources cost `≤ Λ h (q/d² + h)`: the rows of the derivative times `o(d)`, the omitted sources, and `ext:max` for the reference array. -/
 theorem long_ext_disp (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :

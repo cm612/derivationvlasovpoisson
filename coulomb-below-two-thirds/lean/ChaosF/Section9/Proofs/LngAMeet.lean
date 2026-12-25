@@ -14,7 +14,7 @@ open scoped ENNReal
 
 theorem lngA_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : 1 ≤ N)
-    (hs : sc xT N ≤ pad / 6) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (r V : ℝ) (hr : 0 < r) (hV1 : V ≤ 1)
+    (hs : sc xT N ≤ pad / 6) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (r V : ℝ) (hr : 0 < r)
     (hrs : r ≤ V * sc xT N) (z' : Phase) :
     markLaw f t₀ {z | ∃ u ∈ Icc 0 (2 * sc xT N), ‖(ref φ t₀ u z).1 - (ref φ t₀ u z').1‖ ≤ r ∧
         ‖(ref φ t₀ u z).2 - (ref φ t₀ u z').2‖ ≤ V} ≤
@@ -143,9 +143,8 @@ theorem lngA_secondary_cost (T pad Cf cf : ℝ) :
   swap
   · exact ⟨0, fun _ hf => (hpad hf.pad_pos).elim⟩
   obtain ⟨NH, hNH⟩ := sp_absorb (6 / pad) (0 - xT) (by norm_num [xT, eta])
-  obtain ⟨NV, hNV⟩ := sp_absorb 10 (0 - xs) (by norm_num [xs, eta])
   obtain ⟨NR, hNR⟩ := sp_absorb 10 (xs - xD) (by norm_num [xs, xD, eta])
-  refine ⟨max NH (max NV NR), ?_⟩
+  refine ⟨max NH NR, ?_⟩
   intro f hf φ hφ N hN hN1 t₀ ht z'
   have hpos : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
   have hs : sc xT N ≤ pad / 6 := by
@@ -157,9 +156,6 @@ theorem lngA_secondary_cost (T pad Cf cf : ℝ) :
       field_simp
     rw [he, one_mul] at hmul
     linarith
-  have hV : 10 * sc xs N ≤ 1 := by
-    have h := lngA_meet_scale_le hN1 (hNV N (by omega))
-    simpa only [sc, Real.rpow_zero] using h
   have hr : 100 * sc (xT + xD) N ≤ (10 * sc xs N) * sc xT N := by
     have h := lngA_meet_scale_le hN1 (hNR N (by omega))
     have hT : 0 ≤ 10 * sc xT N := mul_nonneg (by norm_num) (Real.rpow_nonneg hpos.le _)
@@ -169,7 +165,7 @@ theorem lngA_secondary_cost (T pad Cf cf : ℝ) :
     nlinarith only [hmul]
   have hrpos : 0 < 100 * sc (xT + xD) N :=
     mul_pos (by norm_num) (Real.rpow_pos_of_pos hpos _)
-  refine (lngA_meet_main T pad Cf cf f hf φ hφ N hN1 hs t₀ ht _ _ hrpos hV hr z').trans_eq ?_
+  refine (lngA_meet_main T pad Cf cf f hf φ hφ N hN1 hs t₀ ht _ _ hrpos hr z').trans_eq ?_
   congr 1
   unfold C sc
   rw [mul_pow, mul_pow, ← Real.rpow_mul_natCast hpos.le, ← Real.rpow_mul_natCast hpos.le]
