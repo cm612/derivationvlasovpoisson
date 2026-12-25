@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.WorkBounds
+public import ChaosF.Section9.Proofs.LngBLongScore
 public import ChaosF.Section9.Proofs.LngBLongExterior
 public import ChaosF.Section9.Proofs.LngAReadyTested
 public import ChaosF.Section9.Proofs.LngALaunchTests
@@ -267,8 +269,8 @@ theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ)
 theorem long_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (Ce : ℝ) (hCe : 0 < Ce) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ D : Block N, D.ζ = E.ζ → D.β = E.β → D.φ = E.φ → Ready P D T pad Cf cf E.f → ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k →
-        extB D H D.tf + extU D H H.len D.tf ≤ Ce * (D.k * sc xT N) → |setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) := by
-  sorry
+        extB D H D.tf + extU D H H.len D.tf ≤ Ce * (D.k * sc xT N) → |setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) :=
+  ChaosF.Proofs.lngB_long_score Work.signed_score_bumps_unif ζ hζ T pad Cf cf Ce hCe
 
 /-- **Comparison with the blocks** (L11156-11178): the pairs of the `𝓤_I` missing from `𝓤`, and the pairs of `𝓤` missing from the `𝓤_I`. -/
 theorem long_compare (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :

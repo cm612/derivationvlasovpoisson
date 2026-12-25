@@ -234,4 +234,8 @@ noncomputable def nearK (E : Env) (χ : ℝ → ℝ) (N : ℕ) : Pos → Pos := 
 noncomputable def midK (χ : ℝ → ℝ) (Kt : Pos → Pos) (N : ℕ) : Pos → Pos := radialForce χ Kt (scTau N)
 noncomputable def fineK (E : Env) (Kt : Pos → Pos) (N : ℕ) : Pos → Pos := fun x => E.K N x - Kt x
 
+/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
+noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
+  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
+
 end ChaosF
