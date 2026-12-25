@@ -38,7 +38,7 @@ theorem wbt_tphi_bd {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest
     _ ≤ K * (1 + ‖z.2‖) + K * ‖z.2‖ := add_le_add (by rw [Real.norm_eq_abs]; exact h1) h2
     _ ≤ 2 * K * (1 + ‖z.2‖) := by nlinarith
 
-theorem wbt_vf_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {s : ℝ}
+theorem wbt_vf_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {s : ℝ}
     (hs : s ∈ paddedWindow T pad) (z : Phase) :
     ‖fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (s, z) (1, 0)‖ ≤ C * wbt_e c z * (‖z.2‖ + C) := by
   have h := wbt_vlasov_split hf hs z
@@ -60,7 +60,7 @@ theorem wbt_vf_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
     _ = C * wbt_e c z * (‖z.2‖ + C) := by ring
 
 /-- Integrability of the five integrands: `D_t f · f`-type (`T1`), `φ ∂_x f·v`, `φ ∂_v f·E`, `∂_x φ·v f`, `∂_v φ·E f`. -/
-theorem wbt_terms {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_terms {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s : ℝ} (hs : s ∈ paddedWindow T pad) :
     Integrable (fun z : Phase => fderiv ℝ (fun p : ℝ × Phase => φ p.1 p.2) (s, z) (1, 0) * f s z) volume ∧
     Integrable (fun z : Phase => φ s z *
@@ -160,7 +160,7 @@ theorem wbt_terms {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chaos
   exact ⟨hT1, hx1, hv1, hx2, hv2⟩
 
 /-- The time derivative of `int phi_t f_t` (dominated differentiation on the padded window). -/
-theorem wbt_deriv {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_deriv {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s0 : ℝ} (hs0 : s0 ∈ paddedWindow T pad) :
     HasDerivAt (fun s => ∫ z : Phase, φ s z * f s z)
       (∫ z : Phase, (fderiv ℝ (fun p : ℝ × Phase => φ p.1 p.2) (s0, z) (1, 0) * f s0 z +
@@ -251,7 +251,7 @@ theorem wbt_vel_norm {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTes
     exact le_of_mul_le_mul_right h4 hpos
 
 /-- The integrand of `wea_b` is bounded by a constant times the majorant. -/
-theorem wbt_G_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_G_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s : ℝ} (hs : s ∈ paddedWindow T pad) (z : Phase) :
     ‖(timeTransport φ s z + inner ℝ (E f s z.1) (velocityGrad φ s z)) * f s z‖ ≤
       (K * C * (1 + C)) * ((1 + ‖z.2‖) * wbt_e c z) := by

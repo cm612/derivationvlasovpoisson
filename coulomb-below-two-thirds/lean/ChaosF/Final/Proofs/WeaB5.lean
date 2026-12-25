@@ -14,7 +14,7 @@ open MeasureTheory InformationTheory Set intervalIntegral
 open scoped ENNReal ContDiff
 
 /-- `int (partial_t f . phi + phi . partial_t f) = int (D_0 phi + E . grad_v phi) f` (Vlasov, integration by parts). -/
-theorem wbt_ibp_all {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_ibp_all {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s : ℝ} (hs : s ∈ paddedWindow T pad) :
     ∫ z : Phase, (fderiv ℝ (fun p : ℝ × Phase => φ p.1 p.2) (s, z) (1, 0) * f s z +
         φ s z * fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (s, z) (1, 0)) =
@@ -58,7 +58,7 @@ theorem wbt_ibp_all {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Cha
   ring
 
 /-- **`wea_b`**: the derivative of `int phi_t f_t` is `int (D_0 phi + E . grad_v phi) f_t`. -/
-theorem wea_b (T pad C₀ c₀ K : ℝ) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f)
+theorem wea_b (T pad C₀ c₀ K : ℝ) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f)
     (hφ : WeakTest T pad K φ) (t : ℝ) (ht : t ∈ Icc 0 T) :
     IntervalIntegrable (fun u => ∫ z : Phase, (timeTransport φ u z +
       inner ℝ (E f u z.1) (velocityGrad φ u z)) * f u z) volume 0 t ∧

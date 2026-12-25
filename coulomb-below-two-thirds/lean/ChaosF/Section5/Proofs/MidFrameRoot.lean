@@ -2,6 +2,8 @@ module
 public import ChaosF.Section5.Proofs.MidFrameList
 public import ChaosF.Section5.Proofs.MidFrameInputs
 public import ChaosF.Section4.Proofs.FrameStepInputs
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -15,7 +17,7 @@ theorem frame_mid_step_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
-          let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
+          let Pr := fun t => pairSum (canon t (Z t)) (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
@@ -50,8 +52,8 @@ theorem frame_mid_step_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
   obtain ⟨d,hd,hdc',Na,hNa⟩ := mid_frame_absorb D dc de hD hdc hde
   refine ⟨d,hd,Nc+Nt+Ng+Np+Nτ+Ncanon+Ne+Na,?_⟩
   intro E hE hET N hNN hN Kt hKt
-  let P := primitiveP E.f E.φ (midK χ Kt N) N (scTau N)
-  let B := primitiveB E.f E.φ (midK χ Kt N) N (scTau N)
+  let P := primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N)
+  let B := primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N)
   let Λp := Cp*logScale N^kp
   let Λe := Ce*logScale N^ke
   let δc := (N:ℝ)^(-dc)*(likelihoodScale N*scH N)

@@ -68,7 +68,7 @@ theorem trt_good_of_Q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Bet
           charge N • coreForce ζ (coreRadius β N) ((particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1)
         - ChaosF.E f u (particleFlow ζ β u Z i).1‖) 0 T volume ≤ Cfr * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) :
     TrajectoryGood ζ β T C φ Z := by
-  obtain ⟨s, hsb, hsum⟩ := trt_gron_det_cut ζ hζ.smooth.continuousOn β T pad Cf cf hT f φ hf hφ N hN Z hZ Cfr Cnr hFq hNq
+  obtain ⟨s, hsb, hsum⟩ := trt_gron_det_cut ζ hζ.smooth.continuousOn β T pad Cf cf hT f φ hf.toBaseData hφ N hN Z hZ Cfr Cnr hFq hNq
   refine ⟨⟨s, hsb, ?_⟩, ?_⟩
   · exact hsum.trans (mul_le_mul_of_nonneg_right hC1 (Real.rpow_nonneg (Nat.cast_nonneg N) _))
   · intro r hr
@@ -167,7 +167,7 @@ theorem main_trajectories_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
       nlinarith [mul_le_mul_of_nonneg_right h1 hpos2.le]
     have : IsProbabilityMeasure (productLaw f 0 N) := by
       have hmem0 : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
-      exact fin_prod_prob (fin_dens_chaos hf hmem0) N
+      exact fin_prod_prob (fin_dens_chaos hf.toBaseData hmem0) N
     calc productLaw f 0 N {Z : Config N | ¬ TrajectoryGood ζ β T C φ Z}
         ≤ 1 := prob_le_one
       _ ≤ ENNReal.ofReal (C * Real.exp (-ct * likelihoodScale N)) := by

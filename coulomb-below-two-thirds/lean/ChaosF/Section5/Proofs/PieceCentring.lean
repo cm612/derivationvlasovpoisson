@@ -1,6 +1,10 @@
 module
 public import ChaosF.Section5.Proofs.VisitWeightMain
 public import RepulsiveChaos.Likelihood.PrimitiveProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
+public import ChaosF.Gen.KernelTime
+public import ChaosF.Gen.KernelVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -9,15 +13,15 @@ open scoped ENNReal
 
 /-- Jointly continuous clamped weighted lag integrand on the whole
 phase-pair/time product, using the actual reference flow on the slab. -/
-lemma piece_lag_integrand_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) {φ : ℝ → ℝ → Phase → Phase}
+lemma piece_lag_integrand_cont {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {vel : ℝ → Phase → Pos}
+    (hf : DensData T pad C c f) (hvel : VelData T pad Cs vel) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {t τ : ℝ} (hτ : 0 ≤ τ)
     (ht : t ∈ paddedWindow T pad) (hwin : ∀ u ∈ Icc 0 τ,t+u ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKc : Continuous K) (hKodd : ∀ x,K (-x) = -K x)
     (M : ℝ) (hM0 : 0 ≤ M) (hM : ∀ x,‖K x‖ ≤ M)
     (w : ℝ → ℝ) (hw : Continuous w) :
     Continuous (fun p : (Phase×Phase)×ℝ =>
-      w (tpClamp τ p.2) * centredScore f K (t+tpClamp τ p.2)
+      w (tpClamp τ p.2) * centredS vel f K (t+tpClamp τ p.2)
         (φ (t+tpClamp τ p.2) t p.1.1) (φ (t+tpClamp τ p.2) t p.1.2)) := by
   have hcl : ∀ u,t+tpClamp τ u ∈ paddedWindow T pad :=
     fun u => hwin _ (tpClamp_mem hτ u)
@@ -36,47 +40,31 @@ lemma piece_lag_integrand_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
         (continuous_const.prodMk (continuous_snd.comp continuous_fst))).continuousOn)
       (fun q _ => ⟨hcl q.2, ht, Set.mem_univ _⟩)
   have hJ : ContinuousOn (fun q : (Phase × Phase) × ℝ =>
-      centredScore f K (t + tpClamp τ q.2) (φ (t + tpClamp τ q.2) t q.1.1)
+      centredS vel f K (t + tpClamp τ q.2) (φ (t + tpClamp τ q.2) t q.1.1)
         (φ (t + tpClamp τ q.2) t q.1.2)) univ :=
-    ContinuousOn.comp (g := fun r : ℝ × Phase × Phase => centredScore f K r.1 r.2.1 r.2.2)
+    ContinuousOn.comp (g := fun r : ℝ × Phase × Phase => centredS vel f K r.1 r.2.1 r.2.2)
       (f := fun q : (Phase × Phase) × ℝ =>
         (t + tpClamp τ q.2, φ (t + tpClamp τ q.2) t q.1.1, φ (t + tpClamp τ q.2) t q.1.2))
-      (tp_centredScore_jointCont hf hKc hKodd hM hM0)
+      (gen_centred_jointCont hf hvel hKc hKodd hM)
       (ContinuousOn.prodMk
         (((continuous_const.add ((tpClamp_continuous τ).comp continuous_snd))).continuousOn)
         (ContinuousOn.prodMk hphi1 hphi2))
       (fun q _ => ⟨hcl q.2, Set.mem_univ _, Set.mem_univ _⟩)
   have hFc : Continuous (fun q : (Phase × Phase) × ℝ => w (tpClamp τ q.2) *
-      centredScore f K (t + tpClamp τ q.2) (φ (t + tpClamp τ q.2) t q.1.1)
+      centredS vel f K (t + tpClamp τ q.2) (φ (t + tpClamp τ q.2) t q.1.1)
         (φ (t + tpClamp τ q.2) t q.1.2)) := by
     have h := ((hw.comp ((tpClamp_continuous τ).comp continuous_snd)).continuousOn).mul hJ
     exact continuousOn_univ.mp h
   exact hFc
 
-/-- Bounded score gives a uniform pointwise bound for centring; this is
+/-- Bounded velocity field gives a uniform pointwise bound for centring; this is
 used only as an integrable domination, not as a sharp shell estimate. -/
-lemma piece_centred_bounded {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
-    (K : Pos → Pos) (hKm : Measurable K) (hKodd : ∀ x,K (-x) = -K x)
-    (M : ℝ) (hM0 : 0 ≤ M) (hM : ∀ x,‖K x‖ ≤ M)
-    (x y : Phase) : ‖centredScore f K s x y‖ ≤ 4*C*M := by
-  have hC := hf.C_pos.le
-  have hx := (score_E_bounds hf hs x).1
-  have hy := (score_E_bounds hf hs y).1
-  have hpair : ‖pairScore f K s x y‖ ≤ 2*C*M := by
-    unfold pairScore
-    apply (norm_inner_le_norm _ _).trans
-    have hdiff : ‖score f s x-score f s y‖ ≤ 2*C := (norm_sub_le _ _).trans (by linarith)
-    exact mul_le_mul hdiff (hM _) (norm_nonneg _) (by positivity)
-  have h1 : ‖inner ℝ (score f s x) (forceMean K f s x.1)‖ ≤ C*M :=
-    (norm_inner_le_norm _ _).trans (mul_le_mul hx (forceMean_norm_le hf hs K M hM _) (norm_nonneg _) hC)
-  have h2 : ‖inner ℝ (score f s y) (forceMean K f s y.1)‖ ≤ C*M :=
-    (norm_inner_le_norm _ _).trans (mul_le_mul hy (forceMean_norm_le hf hs K M hM _) (norm_nonneg _) hC)
-  rw [centred_eq hf hs K hKm hKodd M hM]
-  calc
-    _ ≤ ‖pairScore f K s x y-inner ℝ (score f s x) (forceMean K f s x.1)‖+
-        ‖inner ℝ (score f s y) (forceMean K f s y.1)‖ := norm_sub_le _ _
-    _ ≤ _ := by linarith [norm_sub_le (pairScore f K s x y) (inner ℝ (score f s x) (forceMean K f s x.1))]
+lemma piece_centred_bounded {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {vel : ℝ → Phase → Pos}
+    (hf : DensData T pad C c f) (hvel : VelData T pad Cs vel) {s : ℝ} (hs : s ∈ paddedWindow T pad)
+    (K : Pos → Pos) (hKodd : ∀ x,K (-x) = -K x)
+    (M : ℝ) (hM : ∀ x,‖K x‖ ≤ M)
+    (x y : Phase) : ‖centredS vel f K s x y‖ ≤ 8*Cs*M :=
+  gen_centred_norm_le hf hvel hs K hKodd M hM x y
 
 /-- Measurability, symmetry and exact centring on an arbitrary subinterval
 of the averaging slab, for bounded continuous odd kernels and weights. -/
@@ -88,7 +76,7 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
     (w : ℝ → ℝ) (hw : Continuous w) (W : ℝ) (hW : 0 ≤ W)
     (hWb : ∀ u ∈ Icc 0 τ, ‖w u‖ ≤ W) (q : ℝ) :
     let P := fun z z' : Phase => q*∫ u in v₀..v,
-      w u*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
+      w u*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
     Measurable (Function.uncurry P) ∧ (∀ z z', P z z'=P z' z) ∧
       ∀ z, (∫ z',P z z' ∂markLaw E.f t)=0 := by
   have hpad := hE.data.pad_pos
@@ -101,14 +89,14 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
   letI : IsFiniteMeasure ν := visit_restrict_finite v₀ v
   letI : IsProbabilityMeasure μ := (markLaw_facts hE.data.toRepulsive t htW).1
   let G := fun p : (Phase×Phase)×ℝ =>
-    w (tpClamp τ p.2)*centredScore E.f K (t+tpClamp τ p.2)
+    w (tpClamp τ p.2)*centredS E.s E.f K (t+tpClamp τ p.2)
       (E.φ (t+tpClamp τ p.2) t p.1.1) (E.φ (t+tpClamp τ p.2) t p.1.2)
-  have hGc : Continuous G := piece_lag_integrand_cont hE.data.toRepulsive hE.flow hτ htW hwin K hKc hKodd M hM0 hM w hw
+  have hGc : Continuous G := piece_lag_integrand_cont hE.data.toDensData hE.vel hE.flow hτ htW hwin K hKc hKodd M hM0 hM w hw
   let P₀ := fun z z' : Phase => q*∫ u,G ((z,z'),u) ∂ν
   have hP : Measurable (Function.uncurry P₀) :=
     measurable_const.mul (hGc.stronglyMeasurable.integral_prod_right' (ν:=ν)).measurable
   have he (z z' : Phase) : q*∫ u in v₀..v,
-      w u*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') = P₀ z z' := by
+      w u*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') = P₀ z z' := by
     rw [intervalIntegral.integral_of_le hv,← integral_Icc_eq_integral_Ioc]
     unfold P₀ ν
     congr 1
@@ -117,7 +105,7 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
     have hu' : u ∈ Icc 0 τ := ⟨hv₀.trans hu.1,hu.2.trans hvτ⟩
     simp only [G,tpClamp_of_mem hu']
   have hfun : (fun z z' : Phase => q*∫ u in v₀..v,
-      w u*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = P₀ := by
+      w u*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = P₀ := by
     funext z z'; exact he z z'
   dsimp only
   rw [hfun]
@@ -129,18 +117,18 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
     apply integral_congr_ae
     filter_upwards [] with u
     dsimp only [G]
-    rw [tp_centredScore_symm hE.data.toRepulsive hKodd (hwin _ (tpClamp_mem hτ u))]
+    rw [gen_centred_symm E.s E.f K hKodd]
   · intro z
     let g := fun z' u => G ((z,z'),u)
     have hgm : Measurable (Function.uncurry g) :=
       hGc.measurable.comp ((measurable_const.prodMk measurable_fst).prodMk measurable_snd)
     have hgI : Integrable (Function.uncurry g) (μ.prod ν) := by
-      refine (integrable_const (c:=W*(4*C*M)) (μ:=μ.prod ν)).mono' hgm.aestronglyMeasurable ?_
+      refine (integrable_const (c:=W*(8*C*M)) (μ:=μ.prod ν)).mono' hgm.aestronglyMeasurable ?_
       filter_upwards [] with p
       have hu := tpClamp_mem hτ p.2
       unfold g Function.uncurry G
       rw [norm_mul]
-      exact mul_le_mul (hWb _ hu) (piece_centred_bounded hE.data.toRepulsive (hwin _ hu) K hKc.measurable hKodd M hM0 hM _ _)
+      exact mul_le_mul (hWb _ hu) (piece_centred_bounded hE.data.toDensData hE.vel (hwin _ hu) K hKodd M hM _ _)
         (norm_nonneg _) hW
     have hz (u : ℝ) : ∫ z',g z' u ∂μ=0 := by
       let s := tpClamp τ u
@@ -151,7 +139,7 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
       obtain ⟨_,hmap⟩ := ChaosF.Proofs.sp_flow_push E.T pad C c E.f hE.data E.φ hE.flow hpad hE.data.T_pos (t+s) hsW t htW'
       change (markLaw E.f t).map (E.φ (t+s) t) = markLaw E.f (t+s) at hmap
       dsimp only [g,G]
-      rw [integral_const_mul,tp_centred_transport_zero hE.data.toRepulsive hKc hKodd hM0 hM hE.flow htW (hwin s hs) hmap, mul_zero]
+      rw [integral_const_mul,gen_centred_transport_zero hE.data.toDensData hE.vel hKc hKodd hM0 hM hE.flow htW (hwin s hs) hmap, mul_zero]
     simp_rw [he]
     unfold P₀
     rw [integral_const_mul]
@@ -166,7 +154,7 @@ theorem piece_centring_proof (T pad C c : ℝ) :
       (∃ M : ℝ, 0 ≤ M ∧ ∀ x, ‖K x‖ ≤ M) → ∀ t ∈ Icc 0 T, ∀ v₀ v : ℝ,
       0 ≤ v₀ → v₀ ≤ v → v ≤ scTau N →
       let P := fun z z' : Phase => charge N*∫ u in v₀..v,
-        (1-u/scTau N)*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
+        (1-u/scTau N)*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
       Measurable (Function.uncurry P) ∧ (∀ z z', P z z'=P z' z) ∧
         ∀ z, (∫ z',P z z' ∂markLaw E.f t)=0 := by
   by_cases hp : 0 < pad

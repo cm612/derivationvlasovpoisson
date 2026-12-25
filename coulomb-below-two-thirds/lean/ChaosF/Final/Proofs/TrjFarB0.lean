@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Final.Proofs.TrjFarA
 public import ChaosF.Section2.LikelihoodDefs
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3` (fixed-time centred estimate), helper file B0: mean field, row identity, mass bound
 (prefix `trf_`)
@@ -63,7 +64,7 @@ lemma trf_row_split {N : ℕ} (hN : 1 ≤ N) (f : ℝ → ChaosF.Phase → ℝ) 
   abel
 
 /-- The cutoff mean is bounded: `‖m_t(x)‖ ≤ D⁻²`, since `ρ_t ≥ 0` and `∫ ρ_t = 1`. -/
-lemma trf_mass_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_mass_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ Icc 0 T) {N : ℕ} (hN : 1 ≤ N) (x : ChaosF.Pos) :
     ‖trfM f t N x‖ ≤ (trfD N ^ 2)⁻¹ := by
   have htw : t ∈ paddedWindow T pad := ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩

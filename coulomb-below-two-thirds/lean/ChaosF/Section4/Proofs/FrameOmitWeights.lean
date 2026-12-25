@@ -4,6 +4,8 @@ public import ChaosF.Setting.Sanity
 public import ChaosF.Section4.Proofs.FrameOmitPairs
 public import ChaosF.Section9.Proofs.OmiProjection
 public import RepulsiveChaos.Blocks.Score
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -22,7 +24,7 @@ noncomputable def frameOmitMixedRow {N : ℕ} (E : Env) (Z : Config N) (J : Fins
 noncomputable def frameOmitRegular {N : ℕ} (E : Env) (Z : Config N) (S J : Finset (Fin N)) : ℝ :=
   ∑ i∈Sᶜ\J,∑ j∈(Sᶜ\J).filter (fun j=>i < j ∧ frameOmitDist Z i j < dm N),Fω E Z i j
 noncomputable def frameOmitInner {N : ℕ} (E : Env) (Z : Config N) (J : Finset (Fin N)) (u : ℝ) : ℝ :=
-  charge N*∑ i∈J,∑ j∈J.filter (fun j=>i < j ∧ frameOmitDist Z i j < dm N),pairScore E.f (E.K N) u (Z i) (Z j)
+  charge N*∑ i∈J,∑ j∈J.filter (fun j=>i < j ∧ frameOmitDist Z i j < dm N),pairS E.s (E.K N) u (Z i) (Z j)
 noncomputable def frameOmitAbs {N : ℕ} (I : Step N) (E : Env) (Z : Config N) (S : Finset (Fin N)) : ℝ :=
   ∑ i∈Sᶜ,∑ j∈Sᶜ.filter (fun j=>i < j ∧ frameOmitDist Z i j < I.d ∧ ¬(i∈I.J ∧ j∈I.J)),Fω E Z i j
 
@@ -55,15 +57,15 @@ theorem frame_omit_near_zero {N : ℕ} (E : Env) (χ : ℝ→ℝ) (hχ : RadialC
 weight, not a uniform velocity bound for an omitted label. -/
 theorem frame_omit_score_pair_bound {N : ℕ} (E : Env) (Z : Config N) (u : ℝ)
     (K : Pos→Pos) (Cs : ℝ) (hCs : 0≤Cs)
-    (h : ∀ z z',‖score E.f u z-score E.f u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖))
+    (h : ∀ z z',‖E.s u z-E.s u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖))
     (i j : Fin N) :
-    |charge N*pairScore E.f K u (Z i) (Z j)|≤
+    |charge N*pairS E.s K u (Z i) (Z j)|≤
       Cs*(charge N*‖K ((Z i).1-(Z j).1)‖*min 1 (frameOmitDist Z i j+‖(Z i).2-(Z j).2‖)) := by
   have hq : 0≤charge N := by unfold charge; positivity
-  unfold pairScore frameOmitDist
+  unfold pairS frameOmitDist
   rw [abs_mul,abs_of_nonneg hq]
   calc
-    _ ≤ charge N*(‖score E.f u (Z i)-score E.f u (Z j)‖*‖K ((Z i).1-(Z j).1)‖) :=
+    _ ≤ charge N*(‖E.s u (Z i)-E.s u (Z j)‖*‖K ((Z i).1-(Z j).1)‖) :=
       mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) hq
     _ ≤ charge N*(Cs*min 1 (‖(Z i).1-(Z j).1‖+‖(Z i).2-(Z j).2‖)*‖K ((Z i).1-(Z j).1)‖) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (h (Z i) (Z j)) (norm_nonneg _)) hq

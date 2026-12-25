@@ -19,33 +19,36 @@ namespace ChaosF.Proofs
 open MeasureTheory InformationTheory Set intervalIntegral
 open scoped ENNReal ContDiff
 
-/-- **`sga_signed_flux`**: the conclusion of `main_signed_flux` (`sgaConclusion`, the body of `SignedFluxConclusion`), from
-`flx_Main` (`hM`), the weak tail bound of `main_weak` for `K₀` (`hW`) and the quadratic term (`hQ`, `sgf_quad`). -/
-theorem sga_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
+/-- **`sga_signed_flux_genG`**: the conclusion of `main_signed_flux` for a class `Cls` of data, from `flx_MainG`
+(`hM`, through the flux bounds with the Hessian input `hH`), the weak tail bound for `Cls` (`hW`) and the quadratic
+term (`hQ`). -/
+theorem sga_signed_flux_genG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK₀ : 0 < K₀)
-    (hM : sgaFlxMain ζ β T pad C₀ c₀)
-    (hW : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hH : ChaosF.Proofs.flx_HessG T Cls) (hM : sgaFlxMainG ζ β T Cls)
+    (hW : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
       ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ N : ℕ, 2 ≤ N →
         (productLaw f 0 N) {Z₀ : Config N | ¬ WeakGood ζ β T C f φ Z₀} ≤
           ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)))
-    (hQ : sgaQuad ζ β T pad C₀ c₀) :
-    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    (hQ : sgaQuadG ζ β T Cls) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
       ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ (N : ℕ) (hN : 2 ≤ N), sgaConclusion ζ β T C f φ N hN := by
   obtain ⟨Cg, c, hCg, hc', hWf⟩ := hW
-  obtain ⟨CR, hCR, hR2⟩ := sga_R2 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀ hM
-  obtain ⟨CS, hCS, hSb⟩ := sga_S_bound ζ β T pad C₀ c₀ hpad hQ hM
+  obtain ⟨CR, hCR, hR2⟩ := sga_R2 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀
+  obtain ⟨CS, hCS, hSb⟩ := sga_S_bound ζ β T pad C₀ c₀ Cls hpad hQ hM
   obtain ⟨Ca, hCa, hab⟩ := sga_absorb (c / 2) (by positivity)
   have hpos : 0 < Cg + (CR + Cg) / 2 * Ca + T * CS * K₀ := by
     have h1 : 0 < (CR + Cg) / 2 * Ca := mul_pos (by linarith) hCa
     have h2 : 0 < T * CS * K₀ := mul_pos (mul_pos hT hCS) hK₀
     linarith
   refine ⟨Cg + (CR + Cg) / 2 * Ca + T * CS * K₀, hpos, ?_⟩
-  intro f hf φ hφ N hN
+  intro f hfC φ hφ N hN
+  have hf := hCls f hfC
   unfold sgaConclusion
   intro J hJ t ht
-  refine ⟨sga_A7 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hM f hf φ hφ N hN J hJ t ht, ?_⟩
+  refine ⟨sga_A7 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad Cls hCls hH hM f hfC φ hφ N hN J hJ t ht, ?_⟩
   -- the identity A4 on `[0,t]`
-  have hI := sga_A4 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hM f hf φ hφ N hN J hJ t ht
+  have hI := sga_A4 ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc Cls hCls hH hM f hfC φ hφ N hN J hJ t ht
   rw [hI]
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
@@ -64,7 +67,7 @@ theorem sga_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
       (C := CS * K₀ * p ^ 2 / N) (f := fun u => sgaS ζ β f φ N hN u)
       (fun x hx => by
         rw [Real.norm_eq_abs]
-        exact hSb f hf φ K₀ hφ N hN x (hsub x hx))
+        exact hSb f hfC φ K₀ hφ N hN x (hsub x hx))
     rw [Real.norm_eq_abs, sub_zero, abs_of_nonneg ht.1] at h
     calc |∫ u in (0 : ℝ)..t, sgaS ζ β f φ N hN u| ≤ CS * K₀ * p ^ 2 / N * t := h
       _ ≤ CS * K₀ * p ^ 2 / N * T := by
@@ -100,7 +103,7 @@ theorem sga_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
       exact h)
   -- the tail mass
   have htail : (productLaw f 0 N).real Gsᶜ ≤ Cg * Real.exp (-c * p) := by
-    have h := hWf f hf φ hφ N hN
+    have h := hWf f hfC φ hφ N hN
     rw [measureReal_def]
     exact ENNReal.toReal_le_of_le_ofReal (mul_nonneg hCg.le (Real.exp_pos _).le) h
   have hEF : Real.exp ((c / 2) * p) * Real.exp (-(c / 2) * p) = 1 := by
@@ -146,5 +149,21 @@ theorem sga_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
   rw [key]
   have habs := abs_sub (∫ Z₀, sgaRem ζ β f φ t Z₀ ∂(productLaw f 0 N)) (∫ u in (0 : ℝ)..t, sgaS ζ β f φ N hN u)
   linarith [habs, hER, hS', m1, m2]
+
+
+/-- **`sga_signed_flux`**: the conclusion of `main_signed_flux` (`sgaConclusion`) for the `ChaosData` class. -/
+theorem sga_signed_flux (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
+    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK₀ : 0 < K₀)
+    (hM : sgaFlxMain ζ β T pad C₀ c₀)
+    (hW : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+      ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ N : ℕ, 2 ≤ N →
+        (productLaw f 0 N) {Z₀ : Config N | ¬ WeakGood ζ β T C f φ Z₀} ≤
+          ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)))
+    (hQ : sgaQuad ζ β T pad C₀ c₀) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+      ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ → ∀ (N : ℕ) (hN : 2 ≤ N), sgaConclusion ζ β T C f φ N hN :=
+  sga_signed_flux_genG ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hC hc hK₀ (fun f => ChaosData T pad C₀ c₀ f)
+    (fun f h => h.toBaseData) (ChaosF.Proofs.flx_HessStmt_iff T pad C₀ c₀ |>.1 (ChaosF.Proofs.flx_hessian T pad C₀ c₀))
+    hM hW hQ
 
 end ChaosF.Proofs

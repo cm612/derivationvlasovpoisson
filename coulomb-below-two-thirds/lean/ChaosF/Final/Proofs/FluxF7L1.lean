@@ -53,7 +53,7 @@ lemma flx_smul_int (x : Pos) (c : Pos → ℝ) (hc0 : ∀ y, 0 ≤ c y) (hci : I
 
 /-- The first spatial marginal is absolutely continuous, from the finite entropy `klDiv(F_N(t), f_t dz)`. -/
 lemma flx_P_ac (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (hK : klDiv (firstMarginal (N := N) ζ β f t (by omega))
       (volume.withDensity (fun z => ENNReal.ofReal (f t z))) ≠ ⊤) :
     (firstMarginal (N := N) ζ β f t (by omega)).map Prod.fst ≪ volume := by
@@ -100,7 +100,7 @@ lemma flx_diff_le (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ
   rw [← sub_smul, norm_smul, Real.norm_eq_abs, mul_comm]
 
 /-- Each slice `v ↦ f_t(x,v)` is integrable (decay bound). -/
-lemma flx_slice_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_slice_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (x : Pos) : Integrable (fun v => f t (x, v)) := by
   have htp := flx_htp hf ht
   have hI : Integrable (fun v : Pos => C₀ * Real.exp (-c₀ * ‖v‖)) volume :=
@@ -119,7 +119,7 @@ lemma flx_slice_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
     nlinarith [hf.c_pos]
 
 /-- The datum's spatial density is integrable and strictly positive. -/
-lemma flx_rt_pos {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_rt_pos {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (x : Pos) : 0 < ∫ v, f t (x, v) := by
   have htp := flx_htp hf ht
   have hi := flx_slice_int hf ht x
@@ -129,7 +129,7 @@ lemma flx_rt_pos {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
   rw [hs]
   simp
 
-lemma flx_rt_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_rt_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) : Integrable (fun x => ∫ v, f t (x, v)) := by
   have htp := flx_htp hf ht
   have hint : Integrable (f t) (volume : Measure Phase) := (hf.probability t htp).1
@@ -138,7 +138,7 @@ lemma flx_rt_int {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
   exact Integrable.integral_prod_left hint2
 
 /-- `klDiv` of the spatial marginal against `rho_t dx` is at most the klDiv of the one-particle law (data processing). -/
-lemma flx_KL_fst {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_KL_fst {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (μ : Measure Phase) [IsFiniteMeasure μ] {c : ℝ≥0∞}
     (hK : klDiv μ (volume.withDensity (fun z => ENNReal.ofReal (f t z))) ≤ c) :
     klDiv (μ.map Prod.fst) (volume.withDensity (flx_rhot f t)) ≤ c := by
@@ -167,14 +167,14 @@ lemma flx_abs_aux (a b : ℝ) (hb : 0 < b) : b * |1 - a / b| = |a - b| := by
 
 /-- `L^1` bound of the spatial density difference: `int |rho_N - rho_t| dx <= sqrt(2 D)` when `klDiv(P, rho_t dx) <= D`. -/
 lemma flx_L1 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) {D : ℝ} (hD : 0 ≤ D)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) {D : ℝ} (hD : 0 ≤ D)
     (hrt1 : ∫ x, ∫ v, f t (x, v) = 1)
     (hKL : klDiv ((firstMarginal (N := N) ζ β f t (by omega)).map Prod.fst)
       (volume.withDensity (flx_rhot f t)) ≤ ENNReal.ofReal D)
     (hPac : (firstMarginal (N := N) ζ β f t (by omega)).map Prod.fst ≪ volume) :
     ∫ x, |(flx_rhoN ζ β f N hN t x).toReal - ∫ v, f t (x, v)| ≤ Real.sqrt (2 * D) := by
   haveI : IsProbabilityMeasure (firstMarginal (N := N) ζ β f t (by omega)) := by
-    haveI := flx_prob ζ hζ β hf (by omega : 1 ≤ N) ht
+    haveI := flx_prob_base ζ hζ β hf (by omega : 1 ≤ N) ht
     unfold firstMarginal; infer_instance
   haveI hPp : IsProbabilityMeasure ((firstMarginal (N := N) ζ β f t (by omega)).map Prod.fst) :=
     (Measure.isProbabilityMeasure_map_iff measurable_fst.aemeasurable).2 inferInstance

@@ -28,7 +28,7 @@ namespace ChaosF.Proofs
 open MeasureTheory InformationTheory Set
 open scoped ENNReal ContDiff
 
-lemma sgi_f_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_f_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) :
     ‖f t z‖ ≤ C * (Real.exp (-(c * ‖z.1‖)) * Real.exp (-(c * ‖z.2‖))) := by
   have h := hf.density_derivatives t ht z 0 (by norm_num)
@@ -40,11 +40,11 @@ lemma sgi_f_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T p
   rw [← he]
   exact h
 
-lemma sgi_f_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_f_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Measurable (f t) :=
   (wc3_cont_f hf ht).measurable
 
-lemma sgi_wprod {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (y : Pos) :
+lemma sgi_wprod {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (y : Pos) :
     Integrable (fun z : Phase => (‖CoulombCutoff.coulombKernel 1 (y - z.1)‖ * Real.exp (-(c * ‖z.1‖)))
       * Real.exp (-(c * ‖z.2‖))) (volume : Measure Phase) := by
   have hc : 0 < c := hf.c_pos
@@ -58,7 +58,7 @@ lemma sgi_wprod {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
   rw [Measure.volume_eq_prod]
   exact hKint.mul_prod hwi
 
-lemma sgi_pt_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_pt_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) (z : Phase) :
     f t z * ‖CoulombCutoff.coulombKernel 1 (z.1 - y)‖ ≤
       C * ((‖CoulombCutoff.coulombKernel 1 (y - z.1)‖ * Real.exp (-(c * ‖z.1‖))) * Real.exp (-(c * ‖z.2‖))) := by
@@ -73,7 +73,7 @@ lemma sgi_pt_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
     _ = C * ((‖CoulombCutoff.coulombKernel 1 (y - z.1)‖ * Real.exp (-(c * ‖z.1‖))) * Real.exp (-(c * ‖z.2‖))) := by
         ring
 
-lemma sgi_fKr_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_fKr_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) :
     Integrable (fun z : Phase => f t z * ‖CoulombCutoff.coulombKernel 1 (z.1 - y)‖) (volume : Measure Phase) := by
   refine ((sgi_wprod hf y).const_mul C).mono' ?_ (ae_of_all _ fun z => ?_)
@@ -82,7 +82,7 @@ lemma sgi_fKr_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
   · rw [Real.norm_of_nonneg (mul_nonneg (hf.positive t ht z).le (norm_nonneg _))]
     exact sgi_pt_bd hf ht y z
 
-lemma sgi_fKv_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_fKv_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) :
     Integrable (fun z : Phase => f t z • CoulombCutoff.coulombKernel 1 (z.1 - y)) (volume : Measure Phase) := by
   refine (sgi_fKr_int hf ht y).mono' ?_ (ae_of_all _ fun z => ?_)
@@ -90,7 +90,7 @@ lemma sgi_fKv_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
   · exact le_of_eq (by rw [norm_smul, Real.norm_of_nonneg (hf.positive t ht z).le])
 
 /-- Uniform bound of `∫ f_t(z) |K(z.1 - y)| dz` in `y` (kernel splitting with `r = 1`). -/
-lemma sgi_fK_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+lemma sgi_fK_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) :
     ∃ B : ℝ, ∀ y : Pos, ∫ z : Phase, f t z * ‖CoulombCutoff.coulombKernel 1 (z.1 - y)‖ ≤ B := by
   have hc : 0 < c := hf.c_pos
@@ -122,7 +122,7 @@ lemma sgi_fK_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
 
 /-- Integrability of `z ↦ f_u(z) |fluxField(z.1)|` on phase space, for a finite first marginal. -/
 lemma sgi_flux_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {N : ℕ} (hN : 2 ≤ N) {u : ℝ} (hu : u ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {N : ℕ} (hN : 2 ≤ N) {u : ℝ} (hu : u ∈ paddedWindow T pad)
     [IsFiniteMeasure (firstMarginal (N := N) ζ β f u (by omega))] :
     Integrable (fun z : Phase => f u z * ‖fluxField (N := N) ζ β f u (by omega) z.1‖) (volume : Measure Phase) := by
   have hN1 : 1 ≤ N := by omega
@@ -130,7 +130,7 @@ lemma sgi_flux_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C c : 
   obtain ⟨B, hB⟩ := sgi_fK_bd hf hu
   have hfm : Measurable (f u) := sgi_f_meas hf hu
   have hfe : Measurable (fun x : Pos => fluxField (N := N) ζ β f u hN0 x) :=
-    fe_flux_meas ζ β hζ hf hN1 hN0 u
+    fe_flux_meas_base ζ β hζ hf hN1 hN0 u
   have hHm : Measurable (fun p : Phase × Phase => f u p.2 * ‖CoulombCutoff.coulombKernel 1 (p.2.1 - p.1.1)‖) :=
     (hfm.comp measurable_snd).mul
       ((wc2_K_meas.comp ((measurable_fst.comp measurable_snd).sub (measurable_fst.comp measurable_fst))).norm)

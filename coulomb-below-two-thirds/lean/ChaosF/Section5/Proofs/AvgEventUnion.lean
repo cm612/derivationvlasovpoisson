@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.AvgShellEvent
 public import ChaosF.Section5.Proofs.AvgShellFamily
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -31,17 +33,17 @@ theorem avg_event_union {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     exact (lt_of_not_ge h).le
 
 /-- Exact scaled identity between the constant-weight primitive and B. -/
-lemma avg_constant_weight_B {N : ℕ} (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
+lemma avg_constant_weight_B {N : ℕ} (s : ℝ → Phase → Pos) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
     (K : Pos → Pos) (t τ : ℝ) (hτ : 0<τ) (Z : Config N) :
-    pairSum Finset.univ (fun z z'=>charge N*pcI f φ K t τ (fun _=>1) z z') Z =
-      τ*pairSum Finset.univ (primitiveB f φ K N τ t) Z := by
+    pairSum Finset.univ (fun z z'=>charge N*gen_pcI s f φ K t τ (fun _=>1) z z') Z =
+      τ*pairSum Finset.univ (primitiveBS s f φ K N τ t) Z := by
   unfold pairSum
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  unfold primitiveB pcI
+  unfold primitiveBS gen_pcI
   simp only [one_mul,integral_const_mul]
   field_simp
 

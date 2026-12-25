@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.TrjWeight
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trj_large`: kernel bounds for the one-mark law (prefix `lga_`)
 
@@ -58,8 +59,8 @@ lemma lga_ball_lint (y : Pos) {r : ℝ} (h : Pos → ℝ≥0∞) (hh : AEMeasura
   · exact ((measurable_const.indicator measurableSet_closedBall)).aemeasurable
   · exact hh
 
-/-- The density bound of `ChaosData`, with the `x`-decay dropped. -/
-lemma lga_dens {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+/-- The density bound of `BaseData`, with the `x`-decay dropped. -/
+lemma lga_dens {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) :
     f t z ≤ Cf * Real.exp (-cf * ‖z.2‖) := by
   have h0 := hf.density_derivatives t ht z 0 (Nat.zero_le _)
@@ -69,7 +70,7 @@ lemma lga_dens {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
   nlinarith [mul_nonneg hf.c_pos.le (norm_nonneg z.1), norm_nonneg z.2]
 
 /-- Measurability of the density at a padded time. -/
-lemma lga_meas {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma lga_meas {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Measurable (f t) := by
   have hopen : IsOpen (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     isOpen_Ioo.prod isOpen_univ
@@ -120,7 +121,7 @@ lemma lga_meas_c (ρ B : ℝ) (z' : Phase) : Measurable fun z : Phase => lgaK ρ
   exact Measurable.ite (measurableSet_le (by fun_prop) measurable_const) measurable_const measurable_const
 
 /-- Pointwise bound for the row integrals (integration over the second variable). -/
-lemma lga_pt_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma lga_pt_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (ρ B : ℝ) (hB : 0 < B) (φ : Pos → ℝ) (hφ0 : ∀ v, 0 ≤ φ v)
     (hφ : ∀ v : Pos, min (1 + ‖v‖) B ≤ φ v) (z z' : Phase) :
     ENNReal.ofReal (f t z') * ENNReal.ofReal |lgaK ρ B z z'| ≤
@@ -149,7 +150,7 @@ lemma lga_pt_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
     exact zero_le
 
 /-- Pointwise bound for the column integrals (integration over the first variable, weight `B`). -/
-lemma lga_pt_col {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma lga_pt_col {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (ρ B : ℝ) (hB : 0 < B) (z z' : Phase) :
     ENNReal.ofReal (f t z) * ENNReal.ofReal |lgaK ρ B z z'| ≤
       (Metric.closedBall z'.1 (3 * ρ)).indicator 1 z.1 *
@@ -185,7 +186,7 @@ lemma lga_mass (y : Pos) {ρ : ℝ} (hρ : 0 ≤ ρ) (k : ℝ) (hk : 0 ≤ k) (g
     ← ENNReal.ofReal_mul (p := (3 * ρ) ^ 3 * lgaV) (mul_nonneg (pow_nonneg (by linarith) 3) lga_V_nonneg)]
 
 /-- Row, column and row-mean bounds of the kernel `lgaK` against the one-mark law. -/
-theorem lga_kernel {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+theorem lga_kernel {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {ρ B : ℝ} (hρ : 0 < ρ) (hB : 0 < B) :
     (∀ z : Phase, ∫ z', |lgaK ρ B z z'| ∂(RepulsiveChaos.markLaw f t) ≤ lgaDm Cf cf * B * ρ ^ 3) ∧
     (∀ z' : Phase, ∫ z, |lgaK ρ B z z'| ∂(RepulsiveChaos.markLaw f t) ≤ lgaDm Cf cf * B * ρ ^ 3) ∧

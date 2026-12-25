@@ -130,9 +130,9 @@ noncomputable def fe_H (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ)
   ∫ Z : Config N, CoulombCutoff.coulombKernel 1 (x - (particleFlow ζ β t Z ⟨0, hN0⟩).1) ∂(productLaw f 0 N)
 
 lemma fe_H_sm (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) :
     StronglyMeasurable (fun p : ℝ × Pos => fe_H ζ β f hN0 p.1 p.2) := by
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hgz : Measurable (fun q : (ℝ × Pos) × Config N => (particleFlow ζ β q.1.1 q.2 ⟨0, hN0⟩).1) :=
     (measurable_fst.comp (fe_gflow ζ β hζ hN1 hN0)).comp
       ((measurable_fst.comp measurable_fst).prodMk measurable_snd)
@@ -141,8 +141,8 @@ lemma fe_H_sm (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ :
     flr_K_meas.comp ((measurable_snd.comp measurable_fst).sub hgz)
   exact hm.stronglyMeasurable.integral_prod_right'
 
-lemma fe_fluxField_eq (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (x : Pos) :
+lemma fe_fluxField_eq_base (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (x : Pos) :
     fluxField (N := N) ζ β f t hN0 x = fe_H ζ β f hN0 t x := by
   unfold fluxField fe_H
   have hm0 : Measurable (fun Z : Config N => particleFlow ζ β t Z ⟨0, hN0⟩) :=
@@ -151,8 +151,8 @@ lemma fe_fluxField_eq (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C�
     integral_map (f := fun z' : Phase => CoulombCutoff.coulombKernel 1 (x - z'.1)) hm0.aemeasurable
       (flr_K_meas.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable]
 
-lemma fe_int_first (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (g : Phase → ℝ)
+lemma fe_int_first_base (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (g : Phase → ℝ)
     (hg : Measurable g) :
     ∫ z, g z ∂(firstMarginal (N := N) ζ β f t hN0) =
       ∫ Z : Config N, g (particleFlow ζ β t Z ⟨0, hN0⟩) ∂(productLaw f 0 N) := by
@@ -168,7 +168,7 @@ lemma fe_intOn {F : ℝ → ℝ} {T C : ℝ} (hF : StronglyMeasurable F) (hC : �
 
 /-- The pointwise identity at a fixed time: `E[Dphi(t,Z_1)(1,(V_1,F_1))] = A_t + B_t + int Dphi(0,(0,J_t))`. -/
 lemma fe_pt (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (φ : ℝ × Phase → ℝ) (hφ : ContDiff ℝ ∞ φ)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (φ : ℝ × Phase → ℝ) (hφ : ContDiff ℝ ∞ φ)
     (hs : HasCompactSupport φ) (J : ℝ → Phase → Pos) (t : ℝ) (ht : t ∈ Icc 0 T)
     (hJt : flx_Rep ζ β f N hN t (J t)) :
     ∫ Z : Config N, fe_Psi φ (t, particleFlow ζ β t Z ⟨0, by omega⟩,
@@ -179,8 +179,8 @@ lemma fe_pt (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : �
   have hN0 : 0 < N := by omega
   have hN1 : 1 ≤ N := by omega
   have hN2 : 1 < N := by omega
-  haveI := tag_productLaw_prob hf N
-  haveI := flx_prob ζ hζ β hf hN1 ht
+  haveI := tag_productLaw_probB hf N
+  haveI := flx_prob_base ζ hζ β hf hN1 ht
   haveI : IsFiniteMeasure (firstMarginal (N := N) ζ β f t hN0) := by unfold firstMarginal; infer_instance
   obtain ⟨Cφ, R, hC0, hR0, hCφ, hRz, hnz⟩ := fe_supp_facts hφ hs
   obtain ⟨Bψ, hψB⟩ := fe_psi_bdd hφ hs
@@ -213,7 +213,7 @@ lemma fe_pt (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : �
     fun Z => fe_Psi_split φ _
   have hT1 : ∫ z, fe_Psi φ (t, z, 0) ∂(firstMarginal (N := N) ζ β f t hN0) =
       ∫ Z : Config N, fe_Psi φ (t, particleFlow ζ β t Z ⟨0, hN0⟩, 0) ∂(productLaw f 0 N) :=
-    fe_int_first ζ β hζ hf hN1 hN0 t _ ((fe_Psi_cont hφ).measurable.comp
+    fe_int_first_base ζ β hζ hf hN1 hN0 t _ ((fe_Psi_cont hφ).measurable.comp
       (measurable_const.prodMk (measurable_id.prodMk measurable_const)))
   have hT2 := fe_force_pair ζ hζ β hf hN2 t (fe_psi φ t) (fe_psi_cont hφ t).measurable Bψ (hψB t)
   obtain ⟨_, _, hrep⟩ := hJt
@@ -310,8 +310,8 @@ lemma fe_norm_le {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabil
   have := norm_integral_le_of_norm_le_const (μ := μ) (f := g) (C := C) (ae_of_all _ h)
   simpa using this
 
-lemma fe_flux_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) :
+lemma fe_flux_meas_base (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) :
     Measurable (fun x : Pos => fluxField (N := N) ζ β f t hN0 x) := by
   have hH : Measurable (fun p : ℝ × Pos => fe_H ζ β f hN0 p.1 p.2) := by
     exact (fe_H_sm ζ β hζ hf hN1 hN0).measurable
@@ -319,31 +319,31 @@ lemma fe_flux_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c
     exact measurable_const.prodMk measurable_id
   have key : (fun x : Pos => fluxField (N := N) ζ β f t hN0 x) = fun x => fe_H ζ β f hN0 t x := by
     funext x
-    exact fe_fluxField_eq ζ β hζ hf hN1 hN0 t x
+    exact fe_fluxField_eq_base ζ β hζ hf hN1 hN0 t x
   rw [key]
   have hcomp : Measurable (fun x : Pos => fe_H ζ β f hN0 (t, x).1 (t, x).2) := hH.comp hc
   exact hcomp
 
 lemma fe_AA_eq (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (φ : ℝ × Phase → ℝ)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (φ : ℝ × Phase → ℝ)
     (hφ : ContDiff ℝ ∞ φ) (t : ℝ) :
     fe_AA ζ β φ f hN0 t = ∫ Z : Config N, fe_Psi φ (t, particleFlow ζ β t Z ⟨0, hN0⟩, 0) ∂(productLaw f 0 N) :=
-  fe_int_first ζ β hζ hf hN1 hN0 t _ ((fe_Psi_cont hφ).measurable.comp
+  fe_int_first_base ζ β hζ hf hN1 hN0 t _ ((fe_Psi_cont hφ).measurable.comp
     (measurable_const.prodMk (measurable_id.prodMk measurable_const)))
 
 lemma fe_BB_eq (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (φ : ℝ × Phase → ℝ)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (φ : ℝ × Phase → ℝ)
     (hφ : ContDiff ℝ ∞ φ) (t : ℝ) :
     fe_BB ζ β φ f hN0 t = ∫ Z : Config N, fe_Xi φ (t, particleFlow ζ β t Z ⟨0, hN0⟩,
       fe_H ζ β f hN0 t (particleFlow ζ β t Z ⟨0, hN0⟩).1) ∂(productLaw f 0 N) := by
   have hgm : Measurable (fun z : Phase => fe_Xi φ (t, z, fluxField (N := N) ζ β f t hN0 z.1)) :=
     (fe_Xi_cont hφ).measurable.comp (measurable_const.prodMk
-      (measurable_id.prodMk ((fe_flux_meas ζ β hζ hf hN1 hN0 t).comp measurable_fst)))
+      (measurable_id.prodMk ((fe_flux_meas_base ζ β hζ hf hN1 hN0 t).comp measurable_fst)))
   unfold fe_BB
-  rw [fe_int_first ζ β hζ hf hN1 hN0 t _ hgm]
+  rw [fe_int_first_base ζ β hζ hf hN1 hN0 t _ hgm]
   congr 1
   funext Z
-  rw [fe_fluxField_eq ζ β hζ hf hN1 hN0]
+  rw [fe_fluxField_eq_base ζ β hζ hf hN1 hN0]
 
 lemma fe_Psi_bd_F {φ : ℝ × Phase → ℝ} (hφ : ContDiff ℝ ∞ φ) (hs : HasCompactSupport φ) {N : ℕ} (hN0 : 0 < N)
     (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) (t : ℝ) (Z : Config N) (Cφ R Cf : ℝ) (hC0 : 0 ≤ Cφ) (hR0 : 0 ≤ R)
@@ -356,11 +356,13 @@ lemma fe_Psi_bd_F {φ : ℝ × Phase → ℝ} (hφ : ContDiff ℝ ∞ φ) (hs : 
 
 set_option maxHeartbeats 700000 in
 /-- `F8`: the equation in `D'` for the flux `J`, from the representation `flx_Rep` at each time. -/
-theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
-    (hF6 : flx_F6Stmt ζ β T pad C₀ c₀)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos)
+theorem flx_F8_proofG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hF6 : flx_F6StmtG ζ β T Cls)
+    (f : ℝ → Phase → ℝ) (hfC : Cls f) (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos)
     (hJ : ∀ t ∈ Icc 0 T, flx_Rep ζ β f N hN t (J t)) :
     flx_Eq ζ β T f N hN J := by
+  have hf := hCls f hfC
   intro φ hφ hs hsub
   have hT : 0 < T := hf.T_pos
   have hN0 : 0 < N := by omega
@@ -374,15 +376,15 @@ theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     refine ⟨C * (1 + (N : ℝ) ^ (1 / 2 : ℝ) * likelihoodScale N) * (3 * volume.real (Metric.ball (0 : Pos) 1) * 1) + 1,
       add_nonneg (mul_nonneg hMρ (mul_nonneg (mul_nonneg (by norm_num) measureReal_nonneg) zero_le_one)) zero_le_one,
       fun t ht x => ?_⟩
-    haveI := flx_prob ζ hζ β hf hN1 ht
+    haveI := flx_prob_base ζ hζ β hf hN1 ht
     haveI : IsProbabilityMeasure (firstMarginal (N := N) ζ β f t hN0) := by
       unfold firstMarginal
       exact (Measure.isProbabilityMeasure_map_iff (measurable_pi_apply _).aemeasurable).mpr inferInstance
     exact fe_field_unif (firstMarginal (N := N) ζ β f t hN0) hMρ (flx_M_ac ζ hζ β hf hN0 t)
-      (hbd f hf N hN t ht).2 x
+      (hbd f hfC N hN t ht).2 x
   have hvol : 0 ≤ volume.real (Metric.ball (0 : Pos) 1) := measureReal_nonneg
   have hc8 : 0 ≤ 8 / coreRadius β N ^ 2 := by positivity
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   set Bm : ℝ := Cφ * (1 + R + 8 / coreRadius β N ^ 2 + Cf) with hBm
   have hBmpos : 0 ≤ Bm := mul_nonneg hC0 (by
     have : 0 ≤ 8 / coreRadius β N ^ 2 := by positivity
@@ -407,7 +409,7 @@ theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     rw [fe_AA_eq ζ β hζ hf hN1 hN0 φ hφ t]
     exact fe_norm_le _ _ _ (fun Z => hAb t _)
   have hBN : ∀ t ∈ Icc 0 T, ‖fe_BB ζ β φ f hN0 t‖ ≤ Bm := fun t ht => by
-    haveI := flx_prob ζ hζ β hf hN1 ht
+    haveI := flx_prob_base ζ hζ β hf hN1 ht
     haveI : IsProbabilityMeasure (firstMarginal (N := N) ζ β f t hN0) := by
       unfold firstMarginal
       exact (Measure.isProbabilityMeasure_map_iff (measurable_pi_apply _).aemeasurable).mpr inferInstance
@@ -485,14 +487,14 @@ theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     have hswap := integral_integral_swap (μ := volume.restrict (Ioo 0 T)) (ν := productLaw f 0 N) hint
     have hz : (fun Z : Config N => ∫ t in Ioo 0 T, fe_Psi φ (t, particleFlow ζ β t Z ⟨0, hN0⟩,
         newtonForce ζ β (particleFlow ζ β t Z) ⟨0, hN0⟩)) =ᵐ[productLaw f 0 N] fun _ => (0 : ℝ) :=
-      (fe_good_ae ζ hζ β hf hN1).mono fun Z hZ => fe_time_zero ζ β hζ hφ hs hsub hT hN0 Z hZ
+      (fe_good_ae_base ζ hζ β hf hN1).mono fun Z hZ => fe_time_zero ζ β hζ hφ hs hsub hT hN0 Z hZ
     rw [integral_congr_ae hz] at hswap
     simpa [fe_GG] using hswap
   -- assembly
   have hI1eq : ∀ t ∈ Icc 0 T, ∫ z, fderiv ℝ φ (t, z) (1, (z.2, fluxField (N := N) ζ β f t hN0 z.1))
       ∂(firstMarginal (N := N) ζ β f t hN0) = fe_AA ζ β φ f hN0 t + fe_BB ζ β φ f hN0 t := by
     intro t ht
-    haveI := flx_prob ζ hζ β hf hN1 ht
+    haveI := flx_prob_base ζ hζ β hf hN1 ht
     haveI : IsProbabilityMeasure (firstMarginal (N := N) ζ β f t hN0) := by
       unfold firstMarginal
       exact (Measure.isProbabilityMeasure_map_iff (measurable_pi_apply _).aemeasurable).mpr inferInstance
@@ -500,7 +502,7 @@ theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
       (fe_Psi_cont hφ).measurable.comp (measurable_const.prodMk (measurable_id.prodMk measurable_const))
     have hB1 : Measurable (fun z : Phase => fe_Xi φ (t, z, fluxField (N := N) ζ β f t hN0 z.1)) :=
       (fe_Xi_cont hφ).measurable.comp (measurable_const.prodMk
-        (measurable_id.prodMk ((fe_flux_meas ζ β hζ hf hN1 hN0 t).comp measurable_fst)))
+        (measurable_id.prodMk ((fe_flux_meas_base ζ β hζ hf hN1 hN0 t).comp measurable_fst)))
     unfold fe_AA fe_BB
     rw [← integral_add (fe_int_bdd hA1 Bm (fun z => hAb t z)) (fe_int_bdd hB1 Bm (fun z => hBb t ht z))]
     congr 1
@@ -526,5 +528,34 @@ theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   have e5 : ∫ t in Ioo 0 T, (∫ z, fderiv ℝ φ (t, z) (0, (0, J t z))) = ∫ t in Ioo 0 T, fe_II φ J t := rfl
   rw [e5, e1, e2]
   linarith [e3, e4, hzero]
+
+/-- F8 for `ChaosData` (corollary of `flx_F8_proofG`). -/
+theorem flx_F8_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (hF6 : flx_F6Stmt ζ β T pad C₀ c₀)
+    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos)
+    (hJ : ∀ t ∈ Icc 0 T, flx_Rep ζ β f N hN t (J t)) :
+    flx_Eq ζ β T f N hN J :=
+  flx_F8_proofG ζ hζ β hβ T pad C₀ c₀ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+    ((flx_F6Stmt_iff ζ β T pad C₀ c₀).1 hF6) f hf N hN J hJ
+
+/-- Corollary of `fe_flux_meas_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fe_flux_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) :
+    Measurable (fun x : Pos => fluxField (N := N) ζ β f t hN0 x) :=
+  fe_flux_meas_base (ζ := ζ) (β := β) (hζ := hζ) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN1 := hN1) (hN0 := hN0) (t := t)
+
+/-- Corollary of `fe_fluxField_eq_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fe_fluxField_eq (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (x : Pos) :
+    fluxField (N := N) ζ β f t hN0 x = fe_H ζ β f hN0 t x :=
+  fe_fluxField_eq_base (ζ := ζ) (β := β) (hζ := hζ) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN1 := hN1) (hN0 := hN0) (t := t) (x := x)
+
+/-- Corollary of `fe_int_first_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fe_int_first (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) (t : ℝ) (g : Phase → ℝ)
+    (hg : Measurable g) :
+    ∫ z, g z ∂(firstMarginal (N := N) ζ β f t hN0) =
+      ∫ Z : Config N, g (particleFlow ζ β t Z ⟨0, hN0⟩) ∂(productLaw f 0 N) :=
+  fe_int_first_base (ζ := ζ) (β := β) (hζ := hζ) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN1 := hN1) (hN0 := hN0) (t := t) (g := g) (hg := hg)
 
 end ChaosF.Proofs

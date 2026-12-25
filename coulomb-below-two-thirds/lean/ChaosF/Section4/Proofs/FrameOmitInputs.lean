@@ -1,5 +1,6 @@
 module
 public import ChaosF.Section9.LongDefs
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -12,7 +13,7 @@ an import cycle through Frame. -/
 def FrameOmitProjectionInput : Prop :=
   ∀ (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ),
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ u ∈ Icc 0 T, ∀ z z' : Phase,
-      |centredScore E.f (nearK E χ N) u z z' - pairScore E.f (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖)
+      |centredS E.s E.f (nearK E χ N) u z z' - pairS E.s (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖)
 
 
 def FrameOmitFarInput : Prop :=
@@ -45,7 +46,7 @@ def FrameOmitInnerInput : Prop :=
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         |∑ l ∈ Finset.range (nSteps (blockLen T N) te), ∫ u in (startOf (blockLen T N) l)..(endOf (blockLen T N) te l),
-          charge N * ∑ i ∈ R.U E Z te l, ∑ i' ∈ (R.U E Z te l).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), pairScore E.f (E.K N) u (Z u i) (Z u i')| ≤ (N : ℝ) ^ (-c) * likelihoodScale N
+          charge N * ∑ i ∈ R.U E Z te l, ∑ i' ∈ (R.U E Z te l).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), pairS E.s (E.K N) u (Z u i) (Z u i')| ≤ (N : ℝ) ^ (-c) * likelihoodScale N
 
 
 /-- Companion target needed for the frozen quantifier order of

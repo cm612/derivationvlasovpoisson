@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.TrjFarG
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3`, helper file E1 for `trf_ker` (prefix `trf_`)
 
@@ -143,7 +144,7 @@ lemma trf_conv_le {ρ : ChaosF.Pos → ℝ} {R : ℝ} (hρm : Measurable ρ) (h�
     _ = R * ∫ w, g w := by rw [integral_const_mul, integral_sub_left_eq_self g volume x]
 
 /-- The spatial density has mass one. -/
-lemma trf_rho_int1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_rho_int1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) :
     ∫ y, CoulombCutoff.spatialDensity f t y = 1 := by
   have hint : Integrable (f t) ((volume : Measure ChaosF.Pos).prod (volume : Measure ChaosF.Pos)) := by
@@ -154,23 +155,23 @@ lemma trf_rho_int1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : 
   rw [← (hf.probability t htw).2, h]
   rfl
 
-lemma trf_rho_facts (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_rho_facts (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) :
     Measurable (CoulombCutoff.spatialDensity f t) ∧ Integrable (CoulombCutoff.spatialDensity f t) ∧
       (∀ y, 0 ≤ CoulombCutoff.spatialDensity f t y) ∧
       (∀ y, CoulombCutoff.spatialDensity f t y ≤ RepulsiveChaos.rhoBound Cf cf) :=
-  ⟨RepulsiveChaos.spatial_measurable hf.toRepulsive htw,
-    RepulsiveChaos.spatial_integrable hf.toRepulsive htw,
-    RepulsiveChaos.spatial_nonneg hf.toRepulsive htw,
-    RepulsiveChaos.spatial_le hf.toRepulsive htw⟩
+  ⟨ChaosF.Tba.tba_spatial_measurable hf.toDensData htw,
+    ChaosF.Tba.tba_spatial_integrable hf.toDensData htw,
+    ChaosF.Tba.tba_spatial_nonneg hf.toDensData htw,
+    ChaosF.Tba.tba_spatial_le hf.toDensData htw⟩
 
 /-- The first marginal of `markLaw f t` is the spatial density (bounded measurable test functions). -/
-lemma trfE_marg {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma trfE_marg {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     (g : ChaosF.Pos → E) (hg : Measurable g) (C : ℝ) (hC : ∀ y, ‖g y‖ ≤ C) :
     ∫ z, g z.1 ∂(RepulsiveChaos.markLaw f t) = ∫ y, CoulombCutoff.spatialDensity f t y • g y := by
-  have hfm : Measurable (f t) := (RepulsiveChaos.dens_contDiff hf.toRepulsive htw).continuous.measurable
+  have hfm : Measurable (f t) := (gen_dens_contDiff hf.toDensData htw).continuous.measurable
   have hfi : Integrable (f t) (volume : Measure ChaosF.Phase) := (hf.probability t htw).1
   have hpos : ∀ z, 0 < f t z := fun z => hf.positive t htw z
   unfold RepulsiveChaos.markLaw CoulombCutoff.initialMeasure
@@ -193,7 +194,7 @@ lemma trfE_marg {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : Cha
   rfl
 
 /-- The cutoff mean is bounded uniformly: `‖m_t(x)‖ ≤ A1`, with `A1 = R·3|B₁| + 1`. -/
-lemma trf_L1_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_L1_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (x : ChaosF.Pos) :
     ∫ y, CoulombCutoff.spatialDensity f t y * ‖trfK N (x - y)‖ ≤
       RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1 := by
@@ -213,7 +214,7 @@ lemma trf_L1_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : 
   rw [integral_add hint hi, hint1] at hA
   linarith
 
-lemma trf_M_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_M_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (x : ChaosF.Pos) :
     ‖trfM f t N x‖ ≤ RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1 := by
   obtain ⟨_, _, hnn, _⟩ := trf_rho_facts T pad Cf cf f hf htw
@@ -224,7 +225,7 @@ lemma trf_M_bound (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : C
   funext y
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hnn y)]
 
-lemma trfM_measurable (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trfM_measurable (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) (N : ℕ) : Measurable (trfM f t N) := by
   have hm := (trf_rho_facts T pad Cf cf f hf htw).1
   have hU : StronglyMeasurable (Function.uncurry fun (x y : ChaosF.Pos) =>

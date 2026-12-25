@@ -50,7 +50,7 @@ theorem trj_small (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (ζ : ℝ → ℝ) 
   classical
   by_cases hT : 0 < T
   swap
-  · exact ⟨1, one_pos, 0, 0, fun E hE _ hET _ _ _ => absurd (hET ▸ hE.data.T_pos) hT⟩
+  · exact ⟨1, one_pos, 0, 0, fun E hE _ hET _ _ _ => absurd (hET ▸ hE.dens.T_pos) hT⟩
   obtain ⟨rc, hrc, mtR, NR, hRun⟩ := hrun ζ hζ T pad Cf cf (a + 2) (by linarith)
   obtain ⟨Cl, hCl, ml, m₁l, mtL, NL, hLists⟩ :=
     hlists χ hχ T pad Cf cf (a + 2) (by linarith) rc hrc

@@ -1,7 +1,9 @@
 module
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.Proofs.CurCapScale
 public import ChaosF.Section7.Proofs.CurProjectionGeometry
 public import ChaosF.Section7.Proofs.SignedIncrOccupationCap
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -58,12 +60,12 @@ theorem cur_cap_projection {F : Pred} {N : ℕ} (P : Prof) (Bs : ℕ→ℝ) (T p
     linarith [hv t ht]
   have hphase : ‖F.rel L.I.a Z i j t‖≤2*w := by rw [Prod.norm_def]; exact max_le (by linarith) hrelvel
   have hω := hP.ω.2.1 (w/scBf N)
-  unfold Pred.coef
+  rw [F.coef_eq_vel]
   rw [norm_smul,Real.norm_of_nonneg hω.1]
   calc
-    _ ≤ ‖score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t)‖ :=
+    _ ≤ ‖F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t)‖ :=
       mul_le_of_le_one_left (norm_nonneg _) hω.2
-    _ ≤ Cf*‖F.rel L.I.a Z i j t‖ := RepulsiveChaos.shell_score_lip hF.env.data.toRepulsive (htwin t ht) _ _
+    _ ≤ Cf*‖F.rel L.I.a Z i j t‖ := hF.env.vel.lip (htwin t ht) _ _
     _ ≤ _ := (mul_le_mul_of_nonneg_left hphase hF.env.data.C_pos.le).trans_eq (by ring)
 
 end ChaosF.Proofs

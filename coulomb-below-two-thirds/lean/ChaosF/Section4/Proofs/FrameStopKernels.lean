@@ -47,7 +47,7 @@ theorem frame_stop_near_path {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hε : 0<E.ε N := Real.rpow_pos_of_pos hn0 _
   have hK := tested_core_flowKernel E.ζ hE.cut hε
   obtain ⟨hc,ho,hb⟩ := frame_stop_kernel_bounds E hE hχ N hN (nearK E χ N) (by simp)
-  obtain ⟨_,hcon,hcap⟩ := frame_score_paths hE.data N hn (E.K N) (nearK E χ N) hK hc ho
+  obtain ⟨_,hcon,hcap⟩ := frame_score_paths hE.data (VelData.of_chaos hE.data) N hn (E.K N) (nearK E χ N) hK hc ho
     (8*(N:ℝ)^2) (by positivity) hb
   exact ⟨hcon Z,fun t ht=>(hcap Z t ht).trans_eq (by ring)⟩
 

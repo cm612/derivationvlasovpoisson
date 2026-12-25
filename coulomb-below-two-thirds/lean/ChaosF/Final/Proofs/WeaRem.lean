@@ -39,13 +39,13 @@ theorem wrm_int_v {c : ℝ} (hc : 0 < c) :
           congr 2
           ring
 
-theorem wrm_E_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wrm_E_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) : ‖E f t x‖ ≤ C := by
-  have h := hf.field_score_derivatives t ht (x, 0) 0 (by norm_num)
-  simp only [norm_iteratedFDeriv_zero] at h
-  exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) h
+  have h := hf.field_derivatives t ht (x, 0) 0 (by norm_num)
+  rw [norm_iteratedFDeriv_zero] at h
+  exact h
 
-theorem wrm_E_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wrm_E_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Measurable (fun x : Pos => E f t x) := by
   have hG : Measurable (fun p : Pos × Pos =>
       (∫ v : Pos, f t (p.2, v)) • CoulombCutoff.coulombKernel 1 (p.1 - p.2)) :=
@@ -66,7 +66,7 @@ theorem wrm_tT_cont {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest
     continuous_const.prodMk (continuous_snd.prodMk continuous_const)
   exact h1.clm_apply hvec
 
-theorem wrm_g1_int {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wrm_g1_int {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
     Integrable (fun z : Phase => (timeTransport φ t z + inner ℝ (E f t z.1) (velocityGrad φ t z)) * f t z) := by
   have hc : 0 < c := hf.c_pos
@@ -107,7 +107,7 @@ theorem wrm_conv_meas {k : Pos → Pos} (hkm : Measurable k) {J : Pos → Pos} (
     Measurable.inner (𝕜 := ℝ) (hkm.comp (measurable_fst.sub measurable_snd)) (hJm.comp measurable_snd)
   exact (hG.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
-theorem wrm_bdd_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wrm_bdd_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {h : Pos → ℝ} (hh : Measurable h) {B : ℝ} (hB : ∀ x, |h x| ≤ B) :
     Integrable (fun z : Phase => h z.1 * f t z) := by
   refine Integrable.mono' ((hf.probability t ht).1.const_mul B) ?_ (Filter.Eventually.of_forall fun z => ?_)
@@ -115,7 +115,7 @@ theorem wrm_bdd_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
   · rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (hf.positive t ht z)]
     exact mul_le_mul_of_nonneg_right (hB z.1) (hf.positive t ht z).le
 
-theorem wrm_fl_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wrm_fl_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {N : ℕ} (Z : Config N) (h1 h2 : Phase → ℝ)
     (i1 : Integrable (fun z : Phase => h1 z * f t z)) (i2 : Integrable (fun z : Phase => h2 z * f t z)) :
     fluctuationPairing f t (fun z => h1 z - h2 z) Z =
@@ -128,7 +128,7 @@ theorem wrm_fl_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
 /-- The pathwise remainder: `Rem = Ia - Ib - <nu,L> - q Q` is `O(eps^2 + q)` for every configuration `Z`. -/
 theorem wea_rem (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
     (hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ Z : Config N,
         abs ((N : ℝ)⁻¹ * ∑ i, (timeTransport φ t (Z i) + inner ℝ (velocityGrad φ t (Z i)) (newtonForce ζ β Z i))
           - (∫ z : Phase, (timeTransport φ t z + inner ℝ (E f t z.1) (velocityGrad φ t z)) * f t z)

@@ -3,6 +3,8 @@ public import ChaosF.Section4.Proofs.FrameOmitIntegralCore
 public import ChaosF.Section4.Proofs.FrameOmitPointwise
 public import ChaosF.Section4.Proofs.PointwiseContinuity
 public import RepulsiveChaos.Likelihood.PrimitiveProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -10,8 +12,8 @@ open Set Finset Classical MeasureTheory ChaosF.S9
 open scoped RealInnerProductSpace
 
 structure FrameOmitIntData {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z : ℝ→Config N) (S : Finset (Fin N)) : Prop where
-  full : IntervalIntegrable (fun u=>scoreSum E.f (nearK E χ N) u (Z u)) volume I.a I.b
-  retained : IntervalIntegrable (fun u=>charge N*pairSum S (centredScore E.f (nearK E χ N) u) (Z u)) volume I.a I.b
+  full : IntervalIntegrable (fun u=>scoreSumS E.s E.f (nearK E χ N) u (Z u)) volume I.a I.b
+  retained : IntervalIntegrable (fun u=>charge N*pairSum S (centredS E.s E.f (nearK E χ N) u) (Z u)) volume I.a I.b
   inner : IntervalIntegrable (fun u=>frameOmitInner E (Z u) I.J u) volume I.a I.b
   proj : IntervalIntegrable (fun u=>frameOmitProjRow (Z u) S) volume I.a I.b
   far : IntervalIntegrable (fun u=>frameOmitFarRow E (Z u) S) volume I.a I.b
@@ -38,12 +40,12 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
   have hsub : Icc I.a I.b⊆Icc 0 E.T := fun _ hu=>⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩
   have hpad : Icc I.a I.b⊆paddedWindow E.T pad :=
     fun _ hu=>RepulsiveChaos.stop_padded hE.data.toRepulsive (hsub hu)
-  have hscore (i : Fin N) : ContinuousOn (fun u=>score E.f u (Z u i)) (Icc I.a I.b) :=
-    (RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive).comp
+  have hscore (i : Fin N) : ContinuousOn (fun u=>E.s u (Z u i)) (Icc I.a I.b) :=
+    (hE.vel.cont).comp
       (continuousOn_id.prodMk (hz i).continuousOn) (fun u hu=>⟨hpad hu,Set.mem_univ _⟩)
-  have hraw (i j : Fin N) : IntervalIntegrable (fun u=>pairScore E.f (E.K N) u (Z u i) (Z u j)) volume I.a I.b := by
+  have hraw (i j : Fin N) : IntervalIntegrable (fun u=>pairS E.s (E.K N) u (Z u i) (Z u j)) volume I.a I.b := by
     apply ContinuousOn.intervalIntegrable_of_Icc ht.order
-    unfold pairScore
+    unfold pairS
     exact ((hscore i).sub (hscore j)).inner
       (hcore.comp_continuousOn ((hz i).fst.sub (hz j).fst).continuousOn)
   have hdist (i j : Fin N) : Continuous (fun u=>frameOmitDist (Z u) i j) := ((hz i).fst.sub (hz j).fst).norm
@@ -51,27 +53,27 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     continuous_const.mul (hcore.comp ((hz i).fst.sub (hz j).fst)).norm
   have hω (i j : Fin N) : Continuous (fun u=>Fω E (Z u) i j) :=
     (hforce i j).mul (continuous_const.min ((hdist i j).add (((hz i).snd.sub (hz j).snd).norm)))
-  have hc := RepulsiveChaos.tp_centredScore_jointCont hE.data.toRepulsive hnear hodd hMb (by positivity)
+  have hc := gen_centred_jointCont hE.data.toDensData hE.vel hnear hodd hMb
   have hcent (i j : Fin N) : ContinuousOn
-      (fun u=>centredScore E.f (nearK E χ N) u (Z u i) (Z u j)) (Icc I.a I.b) := by
+      (fun u=>centredS E.s E.f (nearK E χ N) u (Z u i) (Z u j)) (Icc I.a I.b) := by
     let g : ℝ→ℝ×Phase×Phase := fun u=>(u,Z u i,Z u j)
     have hg : ContinuousOn g (Icc I.a I.b) :=
       continuousOn_id.prodMk ((hz i).continuousOn.prodMk (hz j).continuousOn)
     have hmaps : MapsTo g (Icc I.a I.b) (paddedWindow E.T pad ×ˢ (Set.univ ×ˢ Set.univ : Set (Phase×Phase))) :=
       fun u hu=>⟨hpad hu,Set.mem_univ _,Set.mem_univ _⟩
-    change ContinuousOn ((fun q : ℝ×Phase×Phase=>centredScore E.f (nearK E χ N) q.1 q.2.1 q.2.2) ∘ g) (Icc I.a I.b)
+    change ContinuousOn ((fun q : ℝ×Phase×Phase=>centredS E.s E.f (nearK E χ N) q.1 q.2.1 q.2.2) ∘ g) (Icc I.a I.b)
     exact hc.comp hg hmaps
   have hbase (R : Finset (Fin N)) : IntervalIntegrable
-      (fun u=>charge N*pairSum R (centredScore E.f (nearK E χ N) u) (Z u)) volume I.a I.b := by
+      (fun u=>charge N*pairSum R (centredS E.s E.f (nearK E χ N) u) (Z u)) volume I.a I.b := by
     apply ContinuousOn.intervalIntegrable_of_Icc ht.order
     unfold pairSum
     exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _=>continuousOn_finsetSum _ fun j _=>hcent i j)
-  refine ⟨by simpa only [scoreSum] using hbase Finset.univ,hbase S,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨by simpa only [scoreSumS] using hbase Finset.univ,hbase S,?_,?_,?_,?_,?_,?_⟩
   · unfold frameOmitInner
     apply IntervalIntegrable.const_mul
     apply frame_omit_int_sum I.J I.a I.b ht.order
     intro i _
-    exact frame_omit_int_filter I.J I.a I.b ht.order (fun j u=>pairScore E.f (E.K N) u (Z u i) (Z u j))
+    exact frame_omit_int_filter I.J I.a I.b ht.order (fun j u=>pairS E.s (E.K N) u (Z u i) (Z u j))
       (fun j u=>i < j ∧ frameOmitDist (Z u) i j < dm N) (fun j _=>hraw i j)
       (fun j _=>by by_cases hij : i < j <;> simp [hij,measurableSet_lt (hdist i j).measurable measurable_const])
   · apply Continuous.intervalIntegrable

@@ -63,7 +63,7 @@ theorem fli_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange
     refine le_trans (fli_meas (productLaw f 0 N) _ _ _ (ChaosF.goodInitial ζ β) ?_ hnull) (hbound.trans ?_)
     · intro Z hg hQ
       obtain ⟨hq1, hq2⟩ := hQ
-      have hgap := fli_gap_le ζ hζ.smooth.continuousOn β T pad (max C₀ Kz) c₀ hT f hfC N hN1 Z hg Cfr Cnr hq2 hq1
+      have hgap := fli_gap_le ζ hζ.smooth.continuousOn β T pad (max C₀ Kz) c₀ hT f hfC.toBaseData N hN1 Z hg Cfr Cnr hq2 hq1
       refine hgap.trans (ENNReal.ofReal_le_ofReal ?_)
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCfn (Nat.cast_nonneg N))
         (Real.rpow_nonneg (Nat.cast_nonneg N) _)
@@ -82,7 +82,7 @@ theorem fli_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange
       nlinarith [mul_le_mul_of_nonneg_right h1 hpos2.le]
     have : IsProbabilityMeasure (productLaw f 0 N) := by
       have hmem0 : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
-      exact fin_prod_prob (fin_dens_chaos hf hmem0) N
+      exact fin_prod_prob (fin_dens_chaos hf.toBaseData hmem0) N
     refine le_trans prob_le_one ?_
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal h2

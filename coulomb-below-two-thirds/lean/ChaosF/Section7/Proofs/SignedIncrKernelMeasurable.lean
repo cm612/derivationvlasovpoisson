@@ -4,6 +4,7 @@ public import ChaosF.Section7.Proofs.SignedIncrQMeasurable
 public import ChaosF.Section7.Proofs.MarkerMeasurable
 public import ChaosF.Section7.Proofs.SignedIncrWorkDensity
 public import ChaosF.Section6.Proofs.PairCapKernel
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.S7
@@ -35,8 +36,8 @@ theorem signed_incr_kernel_measurable {F : Pred} {N : ℕ} (L : Restart N) (χ :
   have hW : Icc F.α F.θ ⊆ paddedWindow F.E.T pad := fun t ht =>
     hw t ⟨h.ok.start.trans ht.1,ht.2.trans h.ok.stop⟩
   have hLi : Icc L.I.b L.T' ⊆ Icc s F.θ := Icc_subset_Icc hL.order hL.stop
-  let c : ℝ × Phase → Pos := fun p => score F.E.f (RepulsiveChaos.tpClamp F.E.T p.1) p.2
-  have hc : Continuous c := (RepulsiveChaos.tp_score_continuousOn h.env.data.toRepulsive).comp_continuous
+  let c : ℝ × Phase → Pos := fun p => F.E.s (RepulsiveChaos.tpClamp F.E.T p.1) p.2
+  have hc : Continuous c := (h.env.vel.cont).comp_continuous
     (((RepulsiveChaos.tpClamp_continuous _).comp continuous_fst).prodMk continuous_snd)
     (fun p => ⟨hw _ (RepulsiveChaos.tpClamp_mem h.env.data.T_pos.le p.1),mem_univ _⟩)
   let V : Config N × ℝ → Pos := fun p =>
@@ -68,7 +69,7 @@ theorem signed_incr_kernel_measurable {F : Pred} {N : ℕ} (L : Restart N) (χ :
     have ht' := hρJ t ht
     dsimp only [V,c]
     rw [xv_path_eq s i (Z,t) ht',xv_path_eq s j (Z,t) ht',RepulsiveChaos.tpClamp_of_mem ht']
-    rfl
+    exact (F.coef_eq_vel s Z i j t).symm
   have he (Z : Config N) (t : ℝ) (ht : t∈J) :
       G (Z,t) = w Z * inner ℝ (D (ypos F L false Z i j t+Qhat F L χ Zh Z i j t)-
         D (ypos F L false Z i j t)) (F.coef s Z i j t) := by
@@ -77,13 +78,10 @@ theorem signed_incr_kernel_measurable {F : Pred} {N : ℕ} (L : Restart N) (χ :
   refine ⟨G,(hwM.comp measurable_fst).mul (((hDm.comp (hY.add hQ)).sub (hDm.comp hY)).inner hV),he,?_⟩
   have hVb (Z : Config N) (t : ℝ) (ht : t∈J) : ‖V (Z,t)‖ ≤ 2*Cf := by
     rw [hVe Z t ht]
-    have hscore (k : Fin N) : ‖score F.E.f t (F.path s Z k t)‖ ≤ Cf := by
-      have hh := h.env.data.field_score_derivatives t (hw t (hρJ t ht)) (F.path s Z k t) 0 (by norm_num)
-      simp only [norm_iteratedFDeriv_zero] at hh
-      linarith [norm_nonneg (E F.E.f t (F.path s Z k t).1)]
+    have hscore (k : Fin N) : ‖F.E.s t (F.path s Z k t)‖ ≤ Cf :=
+      h.env.vel.norm_le (hw t (hρJ t ht)) _
     have ho := hP.ω.2.1 (‖(F.rel s Z i j F.α).2‖/scBf N)
-    unfold Pred.coef
-    rw [norm_smul,Real.norm_of_nonneg ho.1]
+    rw [F.coef_eq_vel, norm_smul,Real.norm_of_nonneg ho.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) ho.2).trans
       ((norm_sub_le _ _).trans (by linarith [hscore i,hscore j]))
   let M := (2+max 0 (Bs 0))/(F.E.ε N)^2

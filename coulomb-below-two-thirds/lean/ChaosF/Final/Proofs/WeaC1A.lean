@@ -17,7 +17,7 @@ theorem wc1_k_symm {ζ : ℝ → ℝ} {ε : ℝ} (A : Phase → Pos) (z w : Phas
     inner ℝ (coreForce ζ ε (z.1 - w.1)) (A z - A w) = inner ℝ (coreForce ζ ε (w.1 - z.1)) (A w - A z) := by
   rw [← neg_sub z.1 w.1, ← neg_sub (A z) (A w), wc3_core_neg, inner_neg_left, inner_neg_right, neg_neg]
 
-theorem wc1_vec_slice {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc1_vec_slice {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
     Integrable (fun v : Pos => f t (y, v) • velocityGrad φ t (y, v)) := by
   have hc : 0 < c := hf.c_pos
@@ -36,7 +36,7 @@ theorem wc1_vec_slice {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : C
       _ = _ := by ring
 
 theorem wc1_Jint {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) :
     Integrable (fun w : Phase => inner ℝ (coreForce ζ ε (x - w.1)) (velocityGrad φ t w) * f t w) := by
   have hc : 0 < c := hf.c_pos
@@ -70,7 +70,7 @@ theorem wc1_Jint {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) 
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hkm he2) (mul_nonneg hK.le hC.le)
     _ = _ := by ring
 
-theorem wc1_Eint {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc1_Eint {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) {E : Pos → Pos} (hEm : Measurable E)
     {CE : ℝ} (hEb : ∀ x, ‖E x‖ ≤ CE) :
     Integrable (fun w : Phase => inner ℝ (E w.1) (velocityGrad φ t w) * f t w) := by
@@ -85,7 +85,7 @@ theorem wc1_Eint {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosD
     exact mul_le_mul_of_nonneg_right h3 (norm_nonneg _)
 
 theorem wc1_E_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
     Measurable (weaCutField ζ ε f t) := by
   have hcont : Continuous (fun p : Pos × Phase => f t p.2 • coreForce ζ ε (p.1 - p.2.1)) :=
     ((wc3_cont_f hf ht).comp continuous_snd).smul
@@ -94,7 +94,7 @@ theorem wc1_E_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε
   exact hS.measurable
 
 theorem wc1_Jc_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) :
     Measurable (fun x : Pos => weaCutConv ζ ε (testCurrent f φ t) x) := by
   have hcf : Measurable (fun p : Pos × Pos => coreForce ζ ε (p.1 - p.2)) :=
@@ -107,7 +107,7 @@ theorem wc1_Jc_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < �
   exact hS.measurable
 
 /-- Fubini for the current: `int <G(x), A(z)> f(z) dz = int <G(y), J(y)> dy`. -/
-theorem wc1_fub {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc1_fub {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (G : Pos → Pos)
     (hint : Integrable (fun w : Phase => inner ℝ (G w.1) (velocityGrad φ t w) * f t w)) :
     ∫ w : Phase, inner ℝ (G w.1) (velocityGrad φ t w) * f t w = ∫ y : Pos, inner ℝ (G y) (testCurrent f φ t y) := by
@@ -123,7 +123,7 @@ theorem wc1_fub {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosDa
   rw [inner_smul_right, mul_comm]
 
 theorem wc1_F1 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
     ∫ w : Phase, inner ℝ (coreForce ζ ε (z.1 - w.1)) (velocityGrad φ t z - velocityGrad φ t w) * f t w =
       inner ℝ (velocityGrad φ t z) (weaCutField ζ ε f t z.1) - weaCutConv ζ ε (testCurrent f φ t) z.1 := by
   have hcont : Continuous (fun w : Phase => f t w • coreForce ζ ε (z.1 - w.1)) := by
@@ -150,7 +150,7 @@ theorem wc1_F1 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T
   rfl
 
 theorem wc1_F2 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
     ∫ w : Phase, inner ℝ (coreForce ζ ε (w.1 - z.1)) (velocityGrad φ t w - velocityGrad φ t z) * f t w =
       inner ℝ (velocityGrad φ t z) (weaCutField ζ ε f t z.1) - weaCutConv ζ ε (testCurrent f φ t) z.1 := by
   rw [← wc1_F1 hζ hε hf hφ ht z]
@@ -159,7 +159,7 @@ theorem wc1_F2 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T
   rw [wc1_k_symm (ζ := ζ) (ε := ε) (velocityGrad φ t) z w]
 
 theorem wc1_F3 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
     ∫ w : Phase, ∫ w' : Phase, inner ℝ (coreForce ζ ε (w.1 - w'.1)) (velocityGrad φ t w - velocityGrad φ t w') *
         f t w * f t w' =
       ∫ w : Phase, (inner ℝ (velocityGrad φ t w) (weaCutField ζ ε f t w.1) -
@@ -172,7 +172,7 @@ theorem wc1_F3 {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T
   rw [integral_mul_const, wc1_F1 hζ hε hf hφ ht w]
 
 theorem wc1_mean {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) (hε1 : ε ≤ 1) {T pad C₀ c₀ K : ℝ}
-    (hT : 0 < T) (hpad : 0 < pad) {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f)
+    (hT : 0 < T) (hpad : 0 < pad) {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ Icc 0 T) :
     ∫ w : Phase, (inner ℝ (velocityGrad φ t w) (weaCutField ζ ε f t w.1) -
         weaCutConv ζ ε (testCurrent f φ t) w.1) * f t w =

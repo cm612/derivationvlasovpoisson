@@ -8,6 +8,7 @@ public import ChaosF.Section7.Proofs.CurCapScale
 public import ChaosF.Section6.Proofs.CoarseLawTransport
 public import ChaosF.Section7.Proofs.OutFarRow
 public import ChaosF.Section6.Proofs.PiAdd
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -110,10 +111,10 @@ theorem cur_receiver_far_event (P : Prof) (hP : P.Ok) (χ : ℝ→ℝ) (hχ : Ra
     exact h
   have hYcap (u : ℝ) (hu : u∈Icc L.I.a L.I.b) : ‖Y (u,Z) i‖≤16/R^2+Cf := by
     rw [hY]
-    have hE := hF.env.data.field_score_derivatives u (hwin u hu) ((path (u,Z) i).1,0) 0 (by omega)
+    have hE := hF.env.data.toBaseData.field_derivatives u (hwin u hu) ((path (u,Z) i).1,0) 0 (by omega)
     simp only [norm_iteratedFDeriv_zero] at hE
     rw [hk' u hu]
-    have hE' : ‖ChaosF.E F.E.f u (path (u,Z) i).1‖≤Cf := by linarith [norm_nonneg (score F.E.f u ((path (u,Z) i).1,0))]
+    have hE' : ‖ChaosF.E F.E.f u (path (u,Z) i).1‖≤Cf := hE
     have hrow : ‖∑ j∈Finset.univ.erase i,q • K ((path (u,Z) i).1-(path (u,Z) j).1)‖≤16/R^2 := by
       calc
         _ ≤ ∑ j∈Finset.univ.erase i,‖q • K ((path (u,Z) i).1-(path (u,Z) j).1)‖ := norm_sum_le _ _

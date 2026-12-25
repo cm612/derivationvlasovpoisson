@@ -2,6 +2,8 @@ module
 public import ChaosF.Section4.Proofs.TrpTop
 public import ChaosF.Section4.Proofs.MissPath
 public import ChaosF.Section4.Proofs.CappedMean
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `triple_sum_test`: measurability of the ingredients and the assembly -/
 
@@ -35,9 +37,9 @@ theorem trpM_meas (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCutof
   have hp2 : Continuous (fun x : ℝ × Phase × Phase => I.path E back (k x.1) x.2.2) :=
     hφ.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
   have hsc : ∀ p : ℝ × Phase × Phase → Phase, Continuous p →
-      Continuous (fun x => score E.f (k x.1) (p x)) := by
+      Continuous (fun x => E.s (k x.1) (p x)) := by
     intro p hp
-    refine (RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive).comp_continuous
+    refine (hE.vel.cont).comp_continuous
       (f := fun x : ℝ × Phase × Phase => (k x.1, p x))
       ((show Continuous fun x : ℝ × Phase × Phase => k x.1 from hkc.comp continuous_fst).prodMk hp) fun x => ⟨?_, trivial⟩
     exact RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back x.1).2
@@ -51,8 +53,9 @@ theorem trpM_meas (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCutof
       fderiv ℝ K ((I.path E back (k x.1) x.2.1).1 - (I.path E back (k x.1) x.2.2).1)) :=
     (measurable_fderiv ℝ K).comp hdx.measurable
   have hS : Measurable (fun x : ℝ × Phase × Phase => innerSL ℝ
-      (score E.f (k x.1) (I.path E back (k x.1) x.2.1) - score E.f (k x.1) (I.path E back (k x.1) x.2.2))) :=
+      (E.s (k x.1) (I.path E back (k x.1) x.2.1) - E.s (k x.1) (I.path E back (k x.1) x.2.2))) :=
     ((innerSL ℝ (E := Pos)).continuous.comp ((hsc _ hp1).sub (hsc _ hp2))).measurable
+  simp only [trpM_eq_vel]
   exact hA.smul ((ContinuousLinearMap.compL ℝ Pos Pos ℝ).continuous₂.measurable2 hS hD)
 
 theorem trpM_bounded (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCutoff χ) (back : Bool)
@@ -64,16 +67,16 @@ theorem trpM_bounded (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCu
   have hB0 : 0 ≤ B := by rw [hB]; positivity
   have hCf : 0 ≤ Cf := hE.data.C_pos.le
   refine ⟨charge N * ((2 * Cf) * B), fun t z z' => ?_⟩
-  unfold trpM
+  rw [trpM_eq_vel]
   dsimp only
   set τ := ro_cl (I.from' back) (I.to' back) t
   set x := I.path E back τ z
   set y := I.path E back τ z'
   have hτ : τ ∈ paddedWindow E.T pad := RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back t).2
-  have hs : ‖score E.f τ x - score E.f τ y‖ ≤ 2 * Cf := by
+  have hs : ‖E.s τ x - E.s τ y‖ ≤ 2 * Cf := by
     refine (norm_sub_le _ _).trans ?_
-    linarith [RepulsiveChaos.shell_score_norm_le hE.data.toRepulsive hτ x,
-      RepulsiveChaos.shell_score_norm_le hE.data.toRepulsive hτ y]
+    linarith [hE.vel.norm_le hτ x,
+      hE.vel.norm_le hτ y]
   by_cases hx : ‖x.1 - y.1‖ ≤ trpRs E N
   · rw [hχ.inner _ ((div_le_one hr).2 hx)]
     simpa using mul_nonneg hq (mul_nonneg (mul_nonneg (by norm_num) hCf) hB0)
@@ -183,7 +186,7 @@ theorem trp_Hform (ht : I.InTime E.T) (back : Bool) (z z' : Phase) (w : Pos) {t 
       trpM I E χ K back g t z z' w := by
   obtain ⟨_, _, hu, _⟩ := price_step_ends ht back
   have htm' : t ∈ uIcc (I.from' back) (I.to' back) := hu ▸ Ioc_subset_Icc_self htm
-  unfold trpM Step.Hform
+  simp only [trpM_eq_vel, Step.Hform_eq_vel]
   rw [ro_id htm']
   exact (by intro a b c d; ring : ∀ a b c d : ℝ, a * (b * (c * d)) = a * (b * c) * d) _ _ _ _
 

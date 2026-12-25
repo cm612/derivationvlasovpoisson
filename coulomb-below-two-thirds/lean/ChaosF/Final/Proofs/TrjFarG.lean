@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Final.Proofs.TrjFarB0
 public import RepulsiveChaos.Step.Exterior.Mean
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3`, helper file G: the mean-field estimate (prefix `trf_`)
 
@@ -85,20 +86,20 @@ lemma trfG_integrable {D : ℝ} (_hD : 0 < D) : Integrable (trfG D) := by
   exact (RepulsiveChaos.integrable_inv_sq_ball D).add (trf_integrable_ball_const _ _)
 
 /-- The density bound gives the mean-field estimate before the radial integral is evaluated. -/
-lemma trf_mean_field_core {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma trf_mean_field_core {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (x : ChaosF.Pos) :
     ‖trfM f t N x - ChaosF.E f t x‖ ≤
       RepulsiveChaos.rhoBound Cf cf * ∫ z : ChaosF.Pos, trfG (trfD N) z := by
-  have hR : RepulsiveData T pad Cf cf f := hf.toRepulsive
+  have hR : DensData T pad Cf cf f := hf.toDensData
   have hD : 0 < trfD N := trfD_pos hN
   have hρint : Integrable (CoulombCutoff.spatialDensity f t) :=
-    RepulsiveChaos.spatial_integrable hR ht
+    ChaosF.Tba.tba_spatial_integrable hR ht
   have hρmeas : Measurable (CoulombCutoff.spatialDensity f t) :=
-    RepulsiveChaos.spatial_measurable hR ht
+    ChaosF.Tba.tba_spatial_measurable hR ht
   have hρle : ∀ y, CoulombCutoff.spatialDensity f t y ≤ RepulsiveChaos.rhoBound Cf cf :=
-    RepulsiveChaos.spatial_le hR ht
+    ChaosF.Tba.tba_spatial_le hR ht
   have hρnn : ∀ y, 0 ≤ CoulombCutoff.spatialDensity f t y :=
-    RepulsiveChaos.spatial_nonneg hR ht
+    ChaosF.Tba.tba_spatial_nonneg hR ht
   have hB : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hKint : Integrable (fun y => CoulombCutoff.spatialDensity f t y • trfK N (x - y)) := by
     refine Integrable.mono' (hρint.mul_const ((trfD N ^ 2)⁻¹)) ?_ (Filter.Eventually.of_forall fun y => ?_)
@@ -107,7 +108,7 @@ lemma trf_mean_field_core {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ}
       exact mul_le_mul_of_nonneg_left (trfK_norm_le hN _) (hρnn y)
   have hEint : Integrable (fun y => CoulombCutoff.spatialDensity f t y •
       CoulombCutoff.coulombKernel 1 (x - y)) :=
-    RepulsiveChaos.integrable_rho_coul hR ht x
+    ChaosF.Tba.tba_integrable_rho_coul hR ht x
   have hEq : trfM f t N x - ChaosF.E f t x =
       ∫ y, CoulombCutoff.spatialDensity f t y • (trfK N (x - y) - CoulombCutoff.coulombKernel 1 (x - y)) := by
     have hM : trfM f t N x = ∫ y, CoulombCutoff.spatialDensity f t y • trfK N (x - y) := rfl
@@ -135,7 +136,7 @@ lemma trf_mean_field_core {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ}
 
 /-- **Mean field** (the statement of `TrjFarB.trf_mean_field`). -/
 theorem trf_mean_field_proof (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ N : ℕ, 1 ≤ N → ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
+    BaseData T pad Cf cf f → ∀ N : ℕ, 1 ≤ N → ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
       ‖trfM f t N x - ChaosF.E f t x‖ ≤ C * trfD N := by
   refine ⟨1 + |RepulsiveChaos.rhoBound Cf cf *
     (3 * RepulsiveChaos.ballVol + (volume (Metric.closedBall (0 : ChaosF.Pos) 1)).toReal)|, by positivity,

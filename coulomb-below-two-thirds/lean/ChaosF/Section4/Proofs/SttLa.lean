@@ -3,6 +3,8 @@ module
 public import ChaosF.Section4.Proofs.SttA
 public import ChaosF.Section4.Proofs.SttD
 public import ChaosF.Section4.Proofs.WtsKern
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `signed_to_triple`, P2c (first part): the linearisation term as a sum of Taylor remainders -/
 
@@ -48,9 +50,9 @@ theorem stt_tLin_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
   have hZc : Continuous Z := continuous_iff_continuousAt.2 fun t => (hZ.2 t).continuousAt
   have hzc (k : Fin N) : ContinuousOn (fun t => (Z t k).1) (Icc I.a I.b) := ((continuous_apply k).comp hZc).fst.continuousOn
   have hrc (k : Fin N) : ContinuousOn (fun t => I.ref E Z back t k) (Icc I.a I.b) := stt_ref_cont hE Z I ht back k
-  set s := fun (k : Fin N) (t : ℝ) => score E.f t (I.ref E Z back t k) with hsd
+  set s := fun (k : Fin N) (t : ℝ) => E.s t (I.ref E Z back t k) with hsd
   have hs (k : Fin N) : ContinuousOn (s k) (Icc I.a I.b) := by
-    have h := RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive
+    have h := hE.vel.cont
     exact h.comp (continuousOn_id.prodMk (hrc k)) fun t ht' => ⟨stt_sub_window hE I ht ht', mem_univ _⟩
   set x := fun (i j : Fin N) (t : ℝ) => (Z t i).1 - (Z t j).1 with hxd
   set y := fun (i j : Fin N) (t : ℝ) => (I.ref E Z back t i).1 - (I.ref E Z back t j).1 with hyd
@@ -86,6 +88,7 @@ theorem stt_tLin_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
   have hH (i j : Fin N) : (fun t => Step.Hform N E χ K r t (I.path E back t (Z (I.from' back) i))
       (I.path E back t (Z (I.from' back) j)) ((Z t i).1 - (I.ref E Z back t i).1)) = fun t => G i j t - G' i j t := by
     funext t
+    rw [Step.Hform_eq_vel]
     change charge N * ((1 - χ (‖y i j t‖ / r)) * inner ℝ (s i t - s j t) (fderiv ℝ K (y i j t) (d i t))) = _
     simp only [hGd, hG'd, hDd]
     change _ = charge N * inner ℝ (s i t) ((1 - χ (‖y i j t‖ / r)) • (fderiv ℝ K (y i j t) (d i t))) -
@@ -93,7 +96,7 @@ theorem stt_tLin_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
     rw [real_inner_smul_right, real_inner_smul_right, inner_sub_left]
     ring
   have hW : I.signedWork E Z K back S = ∫ t in I.a..I.b, ∑ i ∈ S, ∑ j ∈ S.erase i, F i j t := by
-    unfold Step.signedWork
+    rw [Step.signedWork_eq_vel]
     congr 1
     funext t
     refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
@@ -149,9 +152,7 @@ theorem stt_tLin_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
       continuousOn_const.mul (hRc i j).norm)))
   have htm' : t ∈ Icc I.a I.b := Ioc_subset_Icc_self htm
   have hsb (k : Fin N) : ‖s k t‖ ≤ Cf := by
-    have hb := hE.data.field_score_derivatives t (stt_sub_window hE I ht htm') (I.ref E Z back t k) 0 (by norm_num)
-    simp only [norm_iteratedFDeriv_zero] at hb
-    exact (le_add_of_nonneg_left (norm_nonneg _)).trans hb
+    exact hE.vel.norm_le (stt_sub_window hE I ht htm') (I.ref E Z back t k)
   rw [mul_sum]
   refine (norm_sum_le _ _).trans (sum_le_sum fun i _ => ?_)
   rw [mul_sum]

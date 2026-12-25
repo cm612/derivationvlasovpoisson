@@ -1,5 +1,7 @@
 module
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section6.Proofs.PairCapFast
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.S7
@@ -52,12 +54,13 @@ theorem signed_incr_score_support {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N)
   have hwin : t ∈ RepulsiveChaos.paddedWindow F.E.T pad :=
     ⟨by linarith [h.ok.start,h.mem.1,ht.1,h.env.data.pad_pos],by linarith [h.ok.stop,ht.2,h.env.data.pad_pos]⟩
   have hω := hP.ω.2.1 (w/scBf N)
-  change ‖F.P.ω (w/scBf N) • (score F.E.f t (F.path s Z i t)-score F.E.f t (F.path s Z j t))‖ ≤ 2*Cf*w
+  rw [F.coef_eq_vel]
+  change ‖F.P.ω (w/scBf N) • (F.E.s t (F.path s Z i t)-F.E.s t (F.path s Z j t))‖ ≤ 2*Cf*w
   rw [norm_smul,Real.norm_of_nonneg hω.1]
   calc
-    _  ≤  ‖score F.E.f t (F.path s Z i t)-score F.E.f t (F.path s Z j t)‖ :=
+    _  ≤  ‖F.E.s t (F.path s Z i t)-F.E.s t (F.path s Z j t)‖ :=
       mul_le_of_le_one_left (norm_nonneg _) hω.2
-    _  ≤  Cf*‖F.rel s Z i j t‖ := RepulsiveChaos.shell_score_lip h.env.data.toRepulsive hwin _ _
+    _  ≤  Cf*‖F.rel s Z i j t‖ := h.env.vel.lip hwin _ _
     _  ≤  _ := (mul_le_mul_of_nonneg_left hp hC).trans_eq (by ring)
 
 end ChaosF.S7

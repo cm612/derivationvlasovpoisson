@@ -157,6 +157,15 @@ theorem ChaosData.toBaseData {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (h : 
   score_derivatives t ht z j _ hj :=
     (le_add_of_nonneg_left (norm_nonneg _)).trans (h.field_score_derivatives t ht z j hj)
 
+instance {T pad C c : ℝ} {f : ℝ → Phase → ℝ} : CoeOut (ChaosData T pad C c f) (BaseData T pad C c f) :=
+  ⟨ChaosData.toBaseData⟩
+
+instance {T pad C c : ℝ} {f : ℝ → Phase → ℝ} : CoeOut (BaseData T pad C c f) (DensData T pad C c f) :=
+  ⟨BaseData.toDensData⟩
+
+instance {T pad C c : ℝ} {f : ℝ → Phase → ℝ} : CoeOut (ChaosData T pad C c f) (DensData T pad C c f) :=
+  ⟨fun h => DensData.of_repulsive h.toRepulsive⟩
+
 theorem ChaosData.toDensData {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (h : ChaosData T pad C c f) :
     DensData T pad C c f :=
   DensData.of_repulsive h.toRepulsive

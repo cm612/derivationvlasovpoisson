@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonListSetup
 
 @[expose] public section
@@ -11,8 +12,8 @@ theorem canon_lists_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N), ∀ t ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
-          let P := primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t
-          let B := primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t
+          let P := primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t
+          let B := primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) t
           (((canon t Z)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N) ∧ |pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
           (∀ S' ⊆ canon t Z, (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' P Z - pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
           ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' B Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
@@ -39,7 +40,7 @@ theorem canon_lists_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     let K := midK χ Kt N
     let K₁ := radialForce χ K (canonR N)
     let K₂ := fun x=>K x-K₁ x
-    let F := fun t b (K' : Pos → Pos) z z'=>q*pcI E.f E.φ K' t τ (canonWeight τ b) z z'
+    let F := fun t b (K' : Pos → Pos) z z'=>q*gen_pcI E.s E.f E.φ K' t τ (canonWeight τ b) z z'
     let Rprop := fun t (Z : Config N) (D : Finset (Fin N))=>
       (D.card:ℝ)≤C*logScale N^m*p ∧ ∀ b : Bool,
         (∀ i,∑ j ∈ Dᶜ.erase i,|F t b K₁ (Z i) (Z j)|≤ε) ∧
@@ -85,12 +86,12 @@ theorem canon_lists_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     have hDcard : (D.card:ℝ)≤L := canon_budget_self h2 C C' m m' hC.le D hD.1
     have hScard (S : Finset (Fin N)) (hS : (Sᶜ.card:ℝ)≤C'*logScale N^m'*pPlus h N) :
       ((D∪Sᶜ).card:ℝ)≤L := canon_budget_union h2 C C' m m' hC.le D S hD.1 hS
-    have hP (z z' : Phase) : F t false K z z'=primitiveP E.f E.φ K N τ t z z' :=
+    have hP (z z' : Phase) : F t false K z z'=primitivePS E.s E.f E.φ K N τ t z z' :=
       (canon_prim_weight E N t hτ false K z z').symm
-    have hPfun : F t false K = primitiveP E.f E.φ K N τ t := funext fun z=>funext (hP z)
-    have hB (z z' : Phase) : F t true K z z'=τ*primitiveB E.f E.φ K N τ t z z' :=
+    have hPfun : F t false K = primitivePS E.s E.f E.φ K N τ t := funext fun z=>funext (hP z)
+    have hB (z z' : Phase) : F t true K z z'=τ*primitiveBS E.s E.f E.φ K N τ t z z' :=
       (canon_prim_weight E N t hτ true K z z').symm
-    have hBsum (S : Finset (Fin N)) : pairSum S (F t true K) Z=τ*pairSum S (primitiveB E.f E.φ K N τ t) Z := by
+    have hBsum (S : Finset (Fin N)) : pairSum S (F t true K) Z=τ*pairSum S (primitiveBS E.s E.f E.φ K N τ t) Z := by
       unfold pairSum
       simp only [hB,Finset.mul_sum]
     have hAbs (b : Bool) : |pairSum Finset.univ (F t b K) Z|≤(N:ℝ)^(-cAvg)*(p*τ) := by

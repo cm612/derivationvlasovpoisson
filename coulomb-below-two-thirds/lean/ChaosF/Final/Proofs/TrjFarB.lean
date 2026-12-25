@@ -5,6 +5,7 @@ public import ChaosF.Final.Proofs.TrjFarG
 public import ChaosF.Final.Proofs.TrjFarD
 public import ChaosF.Final.Proofs.TrjFarE
 public import ChaosF.Final.Proofs.TrjFarF
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3` (fixed-time centred estimate), helper file B: the two open inputs (prefix `trf_`)
 
@@ -22,10 +23,10 @@ open MeasureTheory Set Classical Finset
 
 /-- **Mean field.** The cutoff mean and the self-field differ by `C D` uniformly in `x`, `N ≥ 1`, `t ∈ [0,T]`.
 Proof plan: `E - m = ∫ (K - K_D)(x - y) ρ(y) dy`, with `(K - K_D)(z) = 0` for `‖z‖ ≥ D` and
-`‖(K - K_D)(z)‖ ≤ D⁻² + ‖z‖⁻²` (`trf_near`); `ρ` is bounded (density bound of `ChaosData`) and
+`‖(K - K_D)(z)‖ ≤ D⁻² + ‖z‖⁻²` (`trf_near`); `ρ` is bounded (density bound of `BaseData`) and
 `∫_{‖z‖<D} (D⁻² + ‖z‖⁻²) dz ≤ C D` in `ℝ³`. -/
 theorem trf_mean_field (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ N : ℕ, 1 ≤ N → ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
+    BaseData T pad Cf cf f → ∀ N : ℕ, 1 ≤ N → ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
       ‖trfM f t N x - ChaosF.E f t x‖ ≤ C * trfD N :=
   trf_mean_field_proof T pad Cf cf
 
@@ -36,7 +37,7 @@ Plan: (b) rows and sub-sums by Bernstein (`bernstein_signed_vector`); (c) `trf_c
 `G(z',z'') = ∫⟪Φ(z,z'),Φ(z,z'')⟫ dμ(z)` by `pcCg_glz` (indexed kernel); (e) Chernoff for the targets
 given the sources; (f) `price_union_colours` and `price_colour_average` over the colourings. -/
 theorem trf_key (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ C₀ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → ChaosF.Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+    ∀ f : ℝ → ChaosF.Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (ChaosF.Config N), ChaosF.SampleGood (a + 1) C₀ (ChaosF.productLaw f t N) G ∧
         ∀ Z ∈ G, ∑ i : Fin N, ‖∑ j ∈ univ.erase i, trfPhi f t N (Z i) (Z j)‖ ≤ C * N * trfD N := by
   obtain ⟨Ck, hCk, hker⟩ := trf_ker T pad Cf cf
@@ -46,7 +47,7 @@ theorem trf_key (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ C₀ C : ℝ, 0 < C ∧
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have ht' : t ∈ paddedWindow T pad :=
     ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
-  obtain ⟨hprob, hprodeq⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t ht'
+  obtain ⟨hprob, hprodeq⟩ := ChaosF.Tba.tba_markLaw_facts hf.toDensData t ht'
   haveI := hprob
   have hK := hker f hf N hN2 t ht
   have hβ : 0 < 2 * (N : ℝ) ^ (-(1 / 3 : ℝ)) := by

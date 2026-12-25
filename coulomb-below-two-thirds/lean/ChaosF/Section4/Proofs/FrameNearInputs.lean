@@ -2,6 +2,7 @@ module
 public import ChaosF.Section4.Proofs.FrameNearAssembly
 public import ChaosF.Section4.Proofs.FrameNearTested
 public import ChaosF.Section4.Proofs.FrameStopRemoved
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -27,7 +28,7 @@ def FrameMidStepStatement : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
-          let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
+          let Pr := fun t => pairSum (canon t (Z t)) (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
@@ -47,7 +48,7 @@ def FrameOmittedWorkStatement : Prop :=
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
           ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
-            |(∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
+            |(∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
               (N : ℝ) ^ (-c) * likelihoodScale N ∧
             ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
               ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),

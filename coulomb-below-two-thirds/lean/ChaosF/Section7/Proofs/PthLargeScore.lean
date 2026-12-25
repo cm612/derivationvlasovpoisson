@@ -1,8 +1,10 @@
 module
 
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.Proofs.PthWorkWeight
 public import ChaosF.Section7.Proofs.PthWorkPoint
 public import ChaosF.Section6.Proofs.PairCapFast
+public import ChaosF.Gen.EnvVel
 
 /-! # The work coefficient on the large-displacement visit set -/
 
@@ -31,8 +33,8 @@ theorem pth_large_score {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config
   have hwin : t ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [(hsetup b).ok.start, ha.1, hc.pad_pos],
       by linarith [hst.2, (hsetup b).ok.stop, hc.pad_pos]⟩
-  have hscore (z z' : Phase) : ‖score F.E.f t z - score F.E.f t z'‖ ≤ Cf * ‖z - z'‖ :=
-    RepulsiveChaos.shell_score_lip hc.toRepulsive hwin z z'
+  have hscore (z z' : Phase) : ‖F.E.s t z - F.E.s t z'‖ ≤ Cf * ‖z - z'‖ :=
+    (hsetup b).env.vel.lip hwin z z'
   have hn : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
   have hρR : scRho N ≤ scRf N := by
     unfold scRho scRf powScale
@@ -68,13 +70,14 @@ theorem pth_large_score {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config
     change scBf N / 2 ≤ w at hw
     linarith [show 0 ≤ scRf N / scTau N by unfold scRf scTau powScale; positivity, norm_nonneg ((F.rel s (Z s) i j F.α).2), wdef]
   have hphase : ‖F.rel s (Z s) i j t‖ ≤ 2 * w := by rw [Prod.norm_def]; exact max_le hpos hvel
-  have hscore' : ‖score F.E.f t (F.path s (Z s) i t) - score F.E.f t (F.path s (Z s) j t)‖ ≤
+  have hscore' : ‖F.E.s t (F.path s (Z s) i t) - F.E.s t (F.path s (Z s) j t)‖ ≤
       Cf * (2 * w) :=
     (hscore _ _).trans (mul_le_mul_of_nonneg_left hphase hc.C_pos.le)
-  unfold pth_work_c Pred.coef
+  unfold pth_work_c
+  rw [F.coef_eq_vel]
   obtain ⟨hω, hω₁⟩ := hFP.ω.2.1 (‖(F.rel s (Z s) i j F.α).2‖ / scBf N)
   change ‖F.P.ω (‖(F.rel s (Z s) i j F.α).2‖ / scBf N) •
-    (score F.E.f t (F.path s (Z s) i t) - score F.E.f t (F.path s (Z s) j t))‖ ≤ 4 * |Cf| * w
+    (F.E.s t (F.path s (Z s) i t) - F.E.s t (F.path s (Z s) j t))‖ ≤ 4 * |Cf| * w
   rw [norm_smul, Real.norm_of_nonneg hω]
   refine (mul_le_of_le_one_left (norm_nonneg _) hω₁).trans (hscore'.trans ?_)
   have hw₀ : 0 ≤ w := wdef ▸ norm_nonneg _

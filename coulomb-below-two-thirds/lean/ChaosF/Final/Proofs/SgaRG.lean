@@ -26,7 +26,7 @@ noncomputable def sga_gn (ζ : ℝ → ℝ) (β : ℝ) (T : ℝ) (f φ : ℝ →
   (b + 1 / ((n : ℝ) + 1)) - |sga_Fx ζ β f φ (win_cl T t) Z|
 
 theorem sga_good_meas_pos (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ Cg K : ℝ)
-    (hpad : 0 < pad) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ)
+    (hpad : 0 < pad) (f : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ)
     (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 1 ≤ N) :
     MeasurableSet {Z₀ : Config N | WeakGood ζ β T Cg f φ Z₀} := by
   have hT : 0 < T := hf.T_pos
@@ -74,7 +74,7 @@ theorem sga_good_meas_pos (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad
 
 /-- The good set of `WeakGood` (for the constant `Cg`) is measurable. -/
 theorem sga_good_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ Cg K : ℝ)
-    (hpad : 0 < pad) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (f : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
     (N : ℕ) : MeasurableSet {Z₀ : Config N | WeakGood ζ β T Cg f φ Z₀} := by
   rcases Nat.eq_zero_or_pos N with h0 | hpos
   · subst h0

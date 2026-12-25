@@ -2,6 +2,8 @@ module
 public import ChaosF.Section6.Proofs.FrozenMeanFieldIntegral
 public import ChaosF.Section6.Proofs.FrozenMeanConcreteJets
 public import ChaosF.Section6.Proofs.FrozenMeanTimeJets
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.S6
@@ -55,9 +57,8 @@ theorem frozen_concrete_field_integrals {F : Pred} {N : ℕ} (s t : ℝ) (z : Ph
     have hta : u∈Icc F.α F.θ := ⟨h.mem.1.trans hu.1,hu.2⟩
     have hwin := hWin u ⟨h.ok.start.trans hta.1,hta.2.trans h.ok.stop⟩
     have hf (x : Pos) : ‖E F.E.f u x‖ ≤ Cf := by
-      have hh := h.env.data.field_score_derivatives u hwin (x,0) 0 (by norm_num)
-      simp only [norm_iteratedFDeriv_zero] at hh
-      linarith [norm_nonneg (score F.E.f u (x,0))]
+      have hh := h.env.base.field_derivatives u hwin (x,0) 0 (by norm_num)
+      simpa only [norm_iteratedFDeriv_zero] using hh
     have hLip := (frozen_left_path_lip s P Bs T pad Cf cf h hexp hR z u hta).1
     have hFD : ‖fderiv ℝ (E₁ u) 0‖ ≤ (2*Cf)*scRf N := by
       apply norm_fderiv_le_of_lip' ℝ (by positivity)

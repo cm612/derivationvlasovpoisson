@@ -4,6 +4,7 @@ public import ChaosF.Setting.Basic
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import ChaosF.Final.Proofs.FluxDefs
+public import ChaosF.Gen.Defs
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
 public import Mathlib.MeasureTheory.Integral.Prod
 
@@ -122,7 +123,7 @@ lemma flx_fst_withDensity (g : Pos × Pos → ℝ≥0∞) (hg : Measurable g) :
 
 /-- F6 (first half), from the entropy bound `klDiv (g_N(t)) (f_t dz) <= c` of the one-particle marginal:
 `int_{2 rho_t < rho_N} rho_N <= 6 c`, with `rho_t(x) = int f_t(x,v) dv`. -/
-theorem flx_F6_excess (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f)
+theorem flx_F6_excess (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f)
     (N : ℕ) (hN : 2 ≤ N) (t : ℝ) (ht : t ∈ Icc 0 T) (c : ℝ≥0∞)
     [IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega))]
     (hMarg : klDiv (firstMarginal (N := N) ζ β f t (by omega))

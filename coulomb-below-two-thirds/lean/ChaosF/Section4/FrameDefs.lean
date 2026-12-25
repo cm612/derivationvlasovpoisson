@@ -3,6 +3,7 @@ module
 public import ChaosF.Section3.MixedDefs
 public import ChaosF.Section2.ExteriorDefs
 public import ChaosF.Setting.CutoffBound
+public import ChaosF.Gen.Defs
 
 /-! # Part F, Sections 4 to 9: the common frame (nodes F-H0), definitions
 
@@ -42,6 +43,14 @@ structure Good (pad Cf cf : ℝ) : Prop where
   beta : BetaRange E.β
   /-- `ζ` is fixed in the text; the constants depend on it through this bound (`Cutoff.exists_bound`). -/
   core : CutoffBound Cf E.ζ
+
+/-- The base data of a good environment (the bounds of the score are not needed; see `BaseData`). -/
+theorem Good.base {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : BaseData E.T pad Cf cf E.f :=
+  hE.data.toBaseData
+
+/-- The density data of a good environment. -/
+theorem Good.dens {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : DensData E.T pad Cf cf E.f :=
+  hE.data.toDensData
 
 noncomputable def ε (N : ℕ) : ℝ := coreRadius E.β N
 /-- The physical kernel `K_ε`. -/

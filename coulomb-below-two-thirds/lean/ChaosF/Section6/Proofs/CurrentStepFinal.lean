@@ -8,6 +8,8 @@ public import ChaosF.Section4.Proofs.FrameNearLists
 public import ChaosF.Section7.Proofs.CurProjectionEnv
 public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section6.Proofs.Fixed
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -37,8 +39,8 @@ theorem current_raw_integrable {N : ℕ} (F : Pred) (L : Restart N) (Z : Config 
   have hpath (k : Fin N) : ContinuousOn (F.path L.I.a Z k) (Icc L.I.a L.I.b) := by
     intro t ht
     exact (hF.env.flow.deriv L.I.a hwa t (hwin ht) _).continuousAt.continuousWithinAt
-  have hscore (k : Fin N) : ContinuousOn (fun t=>score F.E.f t (F.path L.I.a Z k t)) (Icc L.I.a L.I.b) :=
-    (RepulsiveChaos.tp_score_continuousOn hF.env.data.toRepulsive).comp
+  have hscore (k : Fin N) : ContinuousOn (fun t=>F.E.s t (F.path L.I.a Z k t)) (Icc L.I.a L.I.b) :=
+    (hF.env.vel.cont).comp
       (continuousOn_id.prodMk (hpath k)) (fun t ht=>⟨hwin ht,Set.mem_univ _⟩)
   obtain ⟨hKc,_,_,_,_,_⟩ := cur_env_fine_facts hF.env hF.two hF.ok.smoothed
     (fun _ _ hζ hε=>⟨pi_core_continuous hζ hε,cap_core_bound hζ hε⟩)
@@ -166,7 +168,7 @@ theorem current_step_proof
     have href : I.ref E Z false=(fun u i=>E.φ u I.a (Z I.a i)) := by
       funext u i
       rfl
-    simp only [hFEnv,hFKt,Step.work,href,ha',hb',hh',frameFinePairs,
+    simp only [hFEnv,hFKt,Step.work_eq_vel,href,ha',hb',hh',frameFinePairs,
       currentFullWeight,currentRaw,Pred.rel,Pred.path,Prod.fst_sub,tiny]
     simpa only [ha',hb',hh'] using h
   obtain ⟨S,hS,hSList,hComp⟩ := current_point_assembly F' L' I χ Z A mc mPhys c₀

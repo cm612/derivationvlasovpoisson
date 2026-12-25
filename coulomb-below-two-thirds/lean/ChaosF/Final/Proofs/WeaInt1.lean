@@ -38,7 +38,7 @@ theorem win_cl_win {T pad : ℝ} (hT : 0 < T) (hpad : 0 < pad) (u : ℝ) :
   exact ⟨by linarith, by linarith⟩
 
 /-- The clamped density is jointly continuous on `ℝ × Phase`. -/
-theorem win_f_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T) (hpad : 0 < pad) :
+theorem win_f_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T) (hpad : 0 < pad) :
     Continuous (fun q : ℝ × Phase => f (win_cl T q.1) q.2) := by
   have h1 : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -71,7 +71,7 @@ theorem win_vg_cont {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest
   exact b.sum_repr' _
 
 /-- The clamped current `J_u(x) = int f_u(x,v) grad_v phi_u(x,v) dv` is jointly continuous in `(u,x)`. -/
-theorem win_J_cont {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem win_J_cont {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) :
     Continuous (fun p : ℝ × Pos => testCurrent f φ (win_cl T p.1) p.2) := by
   have hc : 0 < c := hf.c_pos
@@ -105,7 +105,7 @@ theorem win_J_cont {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chao
     exact hF2.smul hA2
 
 /-- The kernel convolution `K * J_u(x)` is measurable in `(u,x)` (the clamped time). -/
-theorem win_KJ_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem win_KJ_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) :
     Measurable (fun p : ℝ × Pos => kernelConvolution (testCurrent f φ (win_cl T p.1)) p.2) := by
   have hJc := win_J_cont hf hφ hT hpad
@@ -117,7 +117,7 @@ theorem win_KJ_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Cha
   exact (hG.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
 /-- Uniform bound of the kernel convolution along the clamped current. -/
-theorem win_KJ_bound {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem win_KJ_bound {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) (t : ℝ) (x : Pos) :
     |kernelConvolution (testCurrent f φ (win_cl T t)) x| ≤
       (K * C * (∫ v : Pos, Real.exp (-(c * ‖v‖)))) * (4 * Real.pi + ∫ v : Pos, Real.exp (-(c * ‖v‖))) := by

@@ -44,7 +44,7 @@ theorem sga_tT_meas {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest
   exact (hc.clm_apply hvec).measurable
 
 set_option maxHeartbeats 400000 in
-theorem sga_L_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem sga_L_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) :
     Measurable (fun p : ℝ × Phase => linearisedGenerator f φ (win_cl T p.1) p.2) := by
   have hEj : Measurable (fun q : ℝ × Pos => E f (win_cl T q.1) q.2) := by
@@ -70,7 +70,7 @@ theorem sga_L_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chao
 
 set_option maxHeartbeats 400000 in
 theorem sga_H_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N) :
     Measurable (fun p : ℝ × Config N => fluctuationPairing f (win_cl T p.1)
       (fun z => linearisedGenerator f φ (win_cl T p.1) z) (particleFlow ζ β p.1 p.2)) := by
   have hL := sga_L_meas hf hφ hT hpad
@@ -93,7 +93,7 @@ theorem sga_H_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K 
 
 set_option maxHeartbeats 400000 in
 theorem sga_tint_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N)
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N)
     {t : ℝ} (ht : t ∈ Icc 0 T) :
     Measurable (fun Z : Config N => ∫ u in (0 : ℝ)..t,
       fluctuationPairing f u (linearisedGenerator f φ u) (particleFlow ζ β u Z)) := by
@@ -114,7 +114,7 @@ theorem sga_tint_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c
 
 set_option maxHeartbeats 400000 in
 theorem sga_F_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N)
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N)
     {s : ℝ} (hs : s ∈ Icc 0 T) :
     Measurable (fun Z : Config N => fluctuationPairing f s (φ s) (particleFlow ζ β s Z)
       - fluctuationPairing f 0 (φ 0) Z
@@ -135,7 +135,7 @@ theorem sga_F_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K 
 
 set_option maxHeartbeats 400000 in
 theorem sga_F_cont (ζ : ℝ → ℝ) (β : ℝ) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (Z : Config N) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (Z : Config N) :
     ContinuousOn (fun s => fluctuationPairing f s (φ s) (particleFlow ζ β s Z)
       - fluctuationPairing f 0 (φ 0) Z
       - ∫ u in (0 : ℝ)..s, fluctuationPairing f u (linearisedGenerator f φ u) (particleFlow ζ β u Z)) (Icc 0 T) := by

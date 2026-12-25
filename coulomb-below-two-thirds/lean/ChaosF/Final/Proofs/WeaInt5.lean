@@ -24,7 +24,7 @@ theorem win_meas_curve {F : ℝ × Pos → ℝ} (hF : Measurable F) {g : ℝ →
     Measurable (fun u : ℝ => F (u, g u)) :=
   hF.comp (continuous_id.prodMk hg).measurable
 
-theorem win_KJ_curve {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem win_KJ_curve {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) {g : ℝ → Pos} (hg : Continuous g) :
     Measurable (fun u : ℝ => kernelConvolution (testCurrent f φ (win_cl T u)) (g u)) :=
   win_meas_curve (win_KJ_meas hf hφ hT hpad) hg
@@ -36,7 +36,7 @@ theorem win_vg_eq {T : ℝ} {φ : ℝ → Phase → ℝ} {u : ℝ} (hu : u ∈ I
   simp only [win_cl_eq hu]
 
 /-- The linearised pairing along a continuous curve in `[0,T]` is interval integrable. -/
-theorem win_pair_ii {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+theorem win_pair_ii {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} {γ : ℝ → Config N} (hγc : Continuous γ) (t : ℝ) (ht : t ∈ Icc 0 T) :
     IntervalIntegrable (fun u => fluctuationPairing f u (linearisedGenerator f φ u) (γ u)) volume 0 t := by
   have hsub : uIcc (0 : ℝ) t ⊆ Icc 0 T := uIcc_subset_Icc (left_mem_Icc.2 hT.le) ht
@@ -128,7 +128,7 @@ theorem win_pair_ii {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Cha
 
 /-- Integrability along the flow of the two integrands of `WeakGood` and of `weaQ` (job W3b). -/
 theorem wea_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
-    (hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f)
+    (hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f)
     (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) (Z₀ : Config N) (hZ : Z₀ ∈ goodInitial ζ β)
     (t : ℝ) (ht : t ∈ Icc 0 T) :
     IntervalIntegrable (fun u => weaQ ζ β f φ u (particleFlow ζ β u Z₀)) volume 0 t ∧

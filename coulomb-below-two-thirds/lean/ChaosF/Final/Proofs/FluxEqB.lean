@@ -23,7 +23,7 @@ lemma fe_flow_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {N : ℕ} (hN
 
 /-- Exchangeability: the pair `(Z_1(t), Z_j(t))` has the pair law of `(Z_1(t), Z_2(t))`, for `j ≠ 1`, `j` not index `1`. -/
 lemma fe_exch_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (h : Phase × Phase → ℝ) (hh : Measurable h)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (h : Phase × Phase → ℝ) (hh : Measurable h)
     (j : Fin N) (hj : j ≠ ⟨0, by omega⟩) :
     ∫ Z, h (particleFlow ζ β t Z ⟨0, by omega⟩, particleFlow ζ β t Z j) ∂(productLaw f 0 N) =
       ∫ Z, h (particleFlow ζ β t Z ⟨0, by omega⟩, particleFlow ζ β t Z ⟨1, by omega⟩) ∂(productLaw f 0 N) := by
@@ -62,7 +62,7 @@ lemma fe_exch_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c
 /-- The force identity at a fixed time: with `psi` bounded measurable,
 `E <psi(Z_1), F_1(Z)> = (1 - N^-1) * (pair-marginal integral of <psi(z_1), coreForce(x_1 - x_2)>)`. -/
 lemma fe_force_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (ψ : Phase → Pos) (hψm : Measurable ψ)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (ψ : Phase → Pos) (hψm : Measurable ψ)
     (B : ℝ) (hψB : ∀ z, ‖ψ z‖ ≤ B) :
     ∫ Z, inner ℝ (ψ (particleFlow ζ β t Z ⟨0, by omega⟩))
         (newtonForce ζ β (particleFlow ζ β t Z) ⟨0, by omega⟩) ∂(productLaw f 0 N) =
@@ -83,7 +83,7 @@ lemma fe_force_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
   have hhb : ∀ w, ‖h w‖ ≤ B * (8 / coreRadius β N ^ 2) := by
     intro w
     exact (norm_inner_le_norm _ _).trans (mul_le_mul (hψB _) (hKb _) (norm_nonneg _) hB0)
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hF : ∀ Y : Config N, inner ℝ (ψ (Y ⟨0, hN0⟩)) (newtonForce ζ β Y ⟨0, hN0⟩) =
       (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase (⟨0, hN0⟩ : Fin N), h (Y ⟨0, hN0⟩, Y j) := by
     intro Y

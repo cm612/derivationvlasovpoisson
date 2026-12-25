@@ -24,15 +24,15 @@ lemma sgi_avg_int {N : ℕ} (hN0 : 0 < N) (P : Measure (Config N)) [IsFiniteMeas
   sgi_int_bdd ((Finset.measurable_sum _ fun i _ => hg i).const_mul _) c
     (fun Z => sgi_avg_bound hN0 (fun i => g i Z) c (fun i => hc i Z))
 
-/-- Exchangeability of the particles and `fe_int_first`: `E[N^-1 sum_i h(Z_i(u))] = int h dg_u`. -/
+/-- Exchangeability of the particles and `fe_int_first_base`: `E[N^-1 sum_i h(Z_i(u))] = int h dg_u`. -/
 theorem sgi_marg (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (u : ℝ) (h : Phase → ℝ) (hh : Measurable h)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (u : ℝ) (h : Phase → ℝ) (hh : Measurable h)
     (B : ℝ) (hB : ∀ z, ‖h z‖ ≤ B) :
     ∫ Z, (N : ℝ)⁻¹ * ∑ i : Fin N, h (particleFlow ζ β u Z i) ∂(productLaw f 0 N) =
       ∫ z, h z ∂(firstMarginal (N := N) ζ β f u (by omega)) := by
   have hN1 : 1 ≤ N := by omega
   have hN0 : 0 < N := by omega
-  have hPr : IsProbabilityMeasure (productLaw f 0 N) := tag_productLaw_prob hf N
+  have hPr : IsProbabilityMeasure (productLaw f 0 N) := tag_productLaw_probB hf N
   have hflow : Measurable (particleFlow (N := N) ζ β u) := sgi_flow_meas ζ hζ β hN1 u
   have hi : ∀ i : Fin N, ∫ Z, h (particleFlow ζ β u Z i) ∂(productLaw f 0 N) =
       ∫ Z, h (particleFlow ζ β u Z ⟨0, hN0⟩) ∂(productLaw f 0 N) := by
@@ -56,11 +56,11 @@ theorem sgi_marg (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
   rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_finsetSum _ (fun i _ => hbdd i)]
   rw [Finset.sum_congr rfl (fun i _ => hi i), Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (by omega)), one_mul]
-  exact (fe_int_first ζ β hζ hf hN1 hN0 u h hh).symm
+  exact (fe_int_first_base ζ β hζ hf hN1 hN0 u h hh).symm
 
 /-- The time-fixed identity for the integrand `X_u`, from `sga_A1` (flux identity) and `sgi_marg`. -/
 theorem sgi_fixed (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
     {N : ℕ} (hN : 2 ≤ N) (J : ℝ → Phase → Pos) (hJ : sgaIsFlux ζ β T f N hN J) (u : ℝ) (hu : u ∈ Icc 0 T)
     (hIE : Integrable (fun z : Phase => fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1)
       (firstMarginal (N := N) ζ β f u (by omega))) :
@@ -73,7 +73,7 @@ theorem sgi_fixed (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRan
   have hN1 : 1 ≤ N := by omega
   have hN0 : 0 < N := by omega
   have hK0 : 0 ≤ K := hφ.K_pos.le
-  have hPr : IsProbabilityMeasure (productLaw f 0 N) := tag_productLaw_prob hf N
+  have hPr : IsProbabilityMeasure (productLaw f 0 N) := tag_productLaw_probB hf N
   have hdgF : IsFiniteMeasure (firstMarginal (N := N) ζ β f u (by omega)) := by
     unfold firstMarginal particleLaw
     infer_instance

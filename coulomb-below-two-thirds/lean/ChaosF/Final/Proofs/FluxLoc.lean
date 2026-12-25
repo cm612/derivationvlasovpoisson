@@ -124,7 +124,7 @@ theorem flx_pd_good {ζ : ℝ → ℝ} {β : ℝ} {f : ℝ → Phase → ℝ} {t
 
 /-- The Hessian bound transported to the density: a.e. `Z`, `2 pd(Z) <= e^k (pd(Z+y) + pd(Z-y))` (in `ENNReal`). -/
 theorem flx_dens_ae (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f)
+    (hf : BaseData T pad C₀ c₀ f)
     (hH : ∀ (z : Phase) (y : Pos),
       |Real.log (f 0 (z.1 + y, z.2)) + Real.log (f 0 (z.1 - y, z.2)) - 2 * Real.log (f 0 z)| ≤ C * ‖y‖ ^ 2)
     {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (y : Pos) :
@@ -183,7 +183,7 @@ theorem flx_M_apply (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ) (t
   rfl
 
 theorem flx_mu_eq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
     particleLaw (N := N) ζ β f t = volume.withDensity (fun Z => ENNReal.ofReal (particleDensity ζ β f t Z)) := by
   have hr : 0 < coreRadius β N := by
     unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
@@ -191,7 +191,7 @@ theorem flx_mu_eq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
   exact (fin_density (tag_flowKernel ζ hζ hr) (fin_dens_chaos hf h0) hN).2.2.1 t
 
 theorem flx_pd_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
     Measurable (fun Z : Config N => particleDensity ζ β f t Z) := by
   have hr : 0 < coreRadius β N := by
     unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
@@ -201,7 +201,7 @@ theorem flx_pd_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
 
 /-- The two-sided inequality for the cylinder measures (Tonelli-free part of step C). -/
 theorem flx_cyl_ineq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f)
+    (hf : BaseData T pad C₀ c₀ f)
     (hH : ∀ (z : Phase) (y : Pos),
       |Real.log (f 0 (z.1 + y, z.2)) + Real.log (f 0 (z.1 - y, z.2)) - 2 * Real.log (f 0 z)| ≤ C * ‖y‖ ^ 2)
     {N : ℕ} (hN : 0 < N) (t : ℝ) {A : Set Pos} (hA : MeasurableSet A) (y : Pos) :
@@ -368,7 +368,7 @@ theorem flx_symm_int (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ) (
 
 /-- The averaged inequality: `vol(B) M(A) <= e^{C/2} ∫_A M(B(a, r)) da` for `|y| <= r`, `N r^2 = 1`. -/
 theorem flx_avg (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f)
+    (hf : BaseData T pad C₀ c₀ f)
     (hH : ∀ (z : Phase) (y : Pos),
       |Real.log (f 0 (z.1 + y, z.2)) + Real.log (f 0 (z.1 - y, z.2)) - 2 * Real.log (f 0 z)| ≤ C * ‖y‖ ^ 2)
     (hC : 0 ≤ C) {N : ℕ} (hN : 0 < N) (t : ℝ) [IsFiniteMeasure (flx_M ζ β f t hN)]
@@ -419,7 +419,7 @@ end Final
 section Last
 
 theorem flx_M_finite (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 0 < N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 0 < N) (t : ℝ) :
     IsFiniteMeasure (flx_M ζ β f t hN) := by
   have hr : 0 < coreRadius β N := by
     unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
@@ -433,7 +433,7 @@ theorem flx_M_finite (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀
 
 /-- The first marginal is absolutely continuous (its cylinders over null sets are null). -/
 theorem flx_M_ac (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 0 < N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 0 < N) (t : ℝ) :
     flx_M ζ β f t hN ≪ volume := by
   intro s hs
   have hT : volume (toMeasurable volume s) = 0 := by
@@ -452,14 +452,16 @@ theorem flx_M_ac (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
   exact withDensity_absolutelyContinuous _ _ hcyl
 
 /-- **F5 (conditional on the Hessian bound `flx_HessStmt`)**: the local bound for the spatial density of `F_N(t)`. -/
-theorem flx_F5_of (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ) (hH : flx_HessStmt T pad C₀ c₀) :
-    flx_F5Stmt ζ β T pad C₀ c₀ := by
+theorem flx_F5_ofG (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ) (Cls : (ℝ → Phase → ℝ) → Prop)
+    (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f) (hH : flx_HessG T Cls) :
+    flx_F5StmtG ζ β T Cls := by
   obtain ⟨CH, hCH, hHf⟩ := hH
   have hκfin : volume (ball (0 : Pos) 1) ≠ ⊤ := measure_ball_lt_top.ne
   have hκ0 : volume (ball (0 : Pos) 1) ≠ 0 := (measure_ball_pos volume (0 : Pos) one_pos).ne'
   have hκ'pos : 0 < (volume (ball (0 : Pos) 1)).toReal := ENNReal.toReal_pos hκ0 hκfin
   refine ⟨Real.exp (CH / 2) / (volume (ball (0 : Pos) 1)).toReal, by positivity, ?_⟩
-  intro f hf N hN t _ht
+  intro f hfC N hN t _ht
+  have hf := hCls f hfC
   have hN0 : 0 < N := by omega
   haveI := flx_M_finite ζ hζ β hf hN0 t
   set κ' := (volume (ball (0 : Pos) 1)).toReal with hκ'
@@ -505,7 +507,7 @@ theorem flx_F5_of (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ
     rw [lintegral_const_mul (volume (closedBall (0 : Pos) r)) hρm,
       lintegral_const_mul' (ENNReal.ofReal (Real.exp (CH / 2)))
         (fun x => flx_M ζ β f t hN0 (closedBall x r)) ENNReal.ofReal_ne_top, ← hρM A hA]
-    exact flx_avg ζ hζ β hf (hHf f hf) hCH.le hN0 t hA r hr0 hNr
+    exact flx_avg ζ hζ β hf (hHf f hfC) hCH.le hN0 t hA r hr0 hNr
   have hae := ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_const.mul hρm)
     (fun A hA _ => hint A hA)
   filter_upwards [hae] with x hx
@@ -526,6 +528,13 @@ theorem flx_F5_of (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ
           mul_le_mul_of_nonneg_left hx' zero_le
       _ = _ := by ring
   exact flx_cancel hE0 hEtop h3
+
+/-- The local bound F5 for a class `Cls` with the Hessian bound `flx_HessG` as input: corollary of `flx_F5_ofG`. -/
+theorem flx_F5_of (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ) (hH : flx_HessStmt T pad C₀ c₀) :
+    flx_F5Stmt ζ β T pad C₀ c₀ :=
+  (flx_F5Stmt_iff ζ β T pad C₀ c₀).2
+    (flx_F5_ofG ζ β T pad C₀ c₀ hζ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+      ((flx_HessStmt_iff T pad C₀ c₀).1 hH))
 
 end Last
 

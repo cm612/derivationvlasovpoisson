@@ -81,7 +81,7 @@ theorem wcb_ind_int (x : Pos) :
   norm_num
 
 /-- The density bound at a point of the padded window. -/
-theorem wcb_rho_pt {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wcb_rho_pt {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) :
     ‖f t z‖ ≤ C * (Real.exp (-(c * ‖z.1‖)) * Real.exp (-(c * ‖z.2‖))) := by
   have h := hf.density_derivatives t ht z 0 (by norm_num)
@@ -116,7 +116,7 @@ theorem wcb_vel_bound {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTe
     _ = K := mul_one K
 
 /-- The current `J_{phi,t}(y) = ∫ f_t(y,v) grad_v phi(y,v) dv` is bounded by `K C e(y) I_v`. -/
-theorem wcb_J_bound {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wcb_J_bound {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
     ‖testCurrent f φ t y‖ ≤
       (K * C * ∫ v : Pos, Real.exp (-(c * ‖v‖))) * Real.exp (-(c * ‖y‖)) := by

@@ -3,6 +3,7 @@ module
 public import ChaosF.Final.Proofs.TrjDefs
 public import ChaosF.Final.Proofs.TrjWeight
 public import ChaosF.Section4.Proofs.PrcTwo
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trj_small`: the pair probability (prefix `trj_`, brief item (2))
 
@@ -97,7 +98,7 @@ theorem trj_pair_indicator (a b r : ℝ) (Δ dΔ : ℝ → Pos) (hab : a ≤ b) 
 
 /-- Density bound for the weighted pair mass at one time: `∫⁻ (1+|v₀|+|v₁|) 1{|x₀-x₁| ≤ 3r}` against
 `markLaw f τ ⊗ markLaw f τ` is at most `C r³`, for `τ` in the padded window. -/
-theorem trj_pair_weight (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+theorem trj_pair_weight (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ τ ∈ paddedWindow T pad, ∀ r : ℝ, 0 < r → r ≤ 1 →
       ∫⁻ p, ENNReal.ofReal ((1 + ‖p.1.2‖ + ‖p.2.2‖) * (if ‖p.1.1 - p.2.1‖ ≤ 3 * r then 1 else 0))
         ∂((RepulsiveChaos.markLaw f τ).prod (RepulsiveChaos.markLaw f τ)) ≤ ENNReal.ofReal (C * r ^ 3) := by
@@ -371,7 +372,7 @@ theorem trj_pair (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ E : Env, E.Goo
   obtain ⟨K, hK, hw⟩ := trj_pair_weight T pad Cf cf
   refine ⟨2 * K, by linarith, fun E hE hT N _hN2 I hI hh hh1 back r hr hrh => ?_⟩
   subst hT
-  have hw' := fun τ (hτ : τ ∈ paddedWindow E.T pad) => hw E.f hE.data τ hτ r hr (hrh.trans hh1)
+  have hw' := fun τ (hτ : τ ∈ paddedWindow E.T pad) => hw E.f hE.data.toBaseData τ hτ r hr (hrh.trans hh1)
   have hab : I.a ≤ I.b := hI.order
   have hIa : I.a ∈ Icc I.a I.b := left_mem_Icc.2 hab
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=

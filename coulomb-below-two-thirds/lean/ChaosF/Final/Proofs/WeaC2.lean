@@ -124,7 +124,7 @@ theorem wc2_sint {c : ℝ} (hc : 0 < c) {k : Pos → Pos} (hkm : Measurable k)
 
 /-- Fubini: the cut field is the density-weighted convolution. -/
 theorem wc2_E_eq {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
     weaCutField ζ ε f t x = ∫ y : Pos, (∫ v : Pos, f t (y, v)) • coreForce ζ ε (x - y) := by
   unfold weaCutField
   have hI : Integrable (fun z : Phase => f t z • coreForce ζ ε (x - z.1)) := wc3_wcf_int hζ hε hf ht x
@@ -137,7 +137,7 @@ theorem wc2_E_eq {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) 
   exact integral_smul_const (fun v : Pos => f t (y, v)) (coreForce ζ ε (x - y))
 
 theorem wc2_E_diff {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
     weaCutField ζ ε f t x - E f t x = ∫ y : Pos, (∫ v : Pos, f t (y, v)) • wc2_D ζ ε (x - y) := by
   have hc : 0 < c := hf.c_pos
   have hM : 0 ≤ C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) := mul_nonneg hf.C_pos.le
@@ -158,7 +158,7 @@ theorem wc2_E_diff {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε
   rw [smul_sub]
 
 theorem wc2_E_bound {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
     ‖weaCutField ζ ε f t x - E f t x‖ ≤ 4 * Real.pi * (C * (∫ v : Pos, Real.exp (-(c * ‖v‖)))) * ε ^ 2 := by
   have hc : 0 < c := hf.c_pos
   have hM : 0 ≤ C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) := mul_nonneg hf.C_pos.le
@@ -172,7 +172,7 @@ theorem wc2_E_bound {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < �
   exact (wc2b_slice_int hf ht y).2.trans
     (mul_le_of_le_one_right hM (Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hc.le (norm_nonneg y)))))
 
-theorem wc2_J_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc2_J_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
     ‖testCurrent f φ t y‖ ≤ K * C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) := by
   have hc : 0 < c := hf.c_pos
@@ -182,7 +182,7 @@ theorem wc2_J_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosD
   exact Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hc.le (norm_nonneg y)))
 
 theorem wc2_KJ_diff {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
     kernelConvolution (testCurrent f φ t) x - weaCutConv ζ ε (testCurrent f φ t) x =
       -∫ y : Pos, inner ℝ (wc2_D ζ ε (x - y)) (testCurrent f φ t y) := by
   have hc : 0 < c := hf.c_pos
@@ -202,7 +202,7 @@ theorem wc2_KJ_diff {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < �
   ring
 
 theorem wc2_KJ_bound {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (x : Pos) :
     |kernelConvolution (testCurrent f φ t) x - weaCutConv ζ ε (testCurrent f φ t) x| ≤
       4 * Real.pi * (2 * C * K * (∫ v : Pos, Real.exp (-(c * ‖v‖)))) * ε ^ 2 := by
   have hc : 0 < c := hf.c_pos
@@ -215,7 +215,7 @@ theorem wc2_KJ_bound {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < 
     (wc2b_J_lip hf hφ ht) (wc2_J_bd hf hφ ht) x
 
 /-- Fluctuation pairings of a bounded function: `|<nu_N, h>| <= 2 sup |h|`. -/
-theorem wc2_fl_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2_fl_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (Z : Config N) {h : Phase → ℝ} {s : ℝ}
     (hh : ∀ z : Phase, |h z| ≤ s) : |fluctuationPairing f t h Z| ≤ 2 * s := by
   unfold fluctuationPairing
@@ -242,7 +242,7 @@ theorem wc2_fl_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
 
 theorem wea_c2 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (_hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
     (_hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ Z : Config N,
         abs ((N : ℝ)⁻¹ * (∑ i, inner ℝ (velocityGrad φ t (Z i)) (weaCutField ζ (coreRadius β N) f t (Z i).1 - E f t (Z i).1))) +
           abs (fluctuationPairing f t (fun z => kernelConvolution (testCurrent f φ t) z.1 -

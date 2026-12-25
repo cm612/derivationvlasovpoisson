@@ -3,6 +3,7 @@ module
 public import ChaosF.Section9.Proofs.LngBCompareBlock
 public import ChaosF.Section9.Proofs.LngBCompareLift
 public import ChaosF.Section9.Proofs.LngAExtDeferred
+public import ChaosF.Gen.EnvVel
 
 /-! # Pointwise comparison of the old and long scores -/
 
@@ -43,8 +44,8 @@ theorem lngB_compare_point (hN : 2 ≤ N) {pad Cf cf : ℝ} {r : RunConst} {E : 
     (ho : Over pad Cf cf r E R Z te g D) (H : Entries N) (A : Finset (Fin N))
     {u : ℝ} (ht : D.t₀ + u ∈ Icc 0 E.T) :
     let B := before D H H.len
-    |charge N * pairSum A (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u) -
-      charge N * pairSum B (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u)| ≤
+    |charge N * pairSum A (pairS E.s (E.K N) (D.t₀ + u)) (D.γ u) -
+      charge N * pairSum B (pairS E.s (E.K N) (D.t₀ + u)) (D.γ u)| ≤
       2 * Cf * (lngB_compare_cost E (D.γ u) (sc xb N) (grp D) A B +
         (∑ i ∈ A \ cur D H u, ∑ l ∈ Finset.univ.filter
           (fun l => l ∉ grp D i ∧ D.r u i l ≤ sc xb N), D.F u i l) +

@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.SgfPh4
+public import ChaosF.Gen.Defs
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
 /-! # Part B (sgf): slice facts for `ChaosData` and the constant arithmetic for `sgf_quad`. -/
@@ -135,7 +136,7 @@ lemma sgp_arith2 {Cm Cs R : ℝ} (hCm : 0 < Cm) (hCs : 0 < Cs) (hR : 0 ≤ R) :
         ring
 
 /-- A `ChaosData` density is continuous in `z` for each admissible time. -/
-lemma sgp_slice_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosData T pad C c f) {t : ℝ}
+lemma sgp_slice_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Continuous (fun z : Phase => f t z) := by
   have h1 : ContinuousOn (fun z : Phase => f t z) univ := by
     have hc := hd.smooth.continuousOn
@@ -145,7 +146,7 @@ lemma sgp_slice_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosDa
   exact continuousOn_univ.1 h1
 
 /-- Pointwise decay of a `ChaosData` density on the slice `{x} x Pos`, in norm. -/
-lemma sgp_slice_norm {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosData T pad C c f) {t : ℝ}
+lemma sgp_slice_norm {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x v : Pos) :
     ‖f t (x, v)‖ ≤ C * Real.exp (-c * ‖v‖) := by
   have hb := hd.density_derivatives t ht (x, v) 0 (Nat.zero_le _)
@@ -156,13 +157,13 @@ lemma sgp_slice_norm {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosDa
     mul_le_mul_of_nonneg_left hE hd.C_pos.le
   exact hb.trans hC
 
-lemma sgp_slice_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosData T pad C c f) {t : ℝ}
+lemma sgp_slice_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x v : Pos) :
     f t (x, v) ≤ C * Real.exp (-c * ‖v‖) :=
   le_trans (le_abs_self _) (by rw [← Real.norm_eq_abs]; exact sgp_slice_norm hd ht x v)
 
 /-- Slices of a `ChaosData` density are integrable. -/
-lemma sgp_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosData T pad C c f) {t : ℝ}
+lemma sgp_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) :
     Integrable (fun v : Pos => f t (x, v)) volume :=
   Integrable.mono' ((sgp_exp_integrable hd.c_pos).const_mul C)
@@ -170,7 +171,7 @@ lemma sgp_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosDat
     (ae_of_all _ fun v => sgp_slice_norm hd ht x v)
 
 /-- The slice mass of a `ChaosData` density is bounded uniformly in the space variable. -/
-lemma sgp_slice_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : ChaosData T pad C c f) {t : ℝ}
+lemma sgp_slice_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hd : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) :
     ∫ v, f t (x, v) ≤ C * ∫ v : Pos, Real.exp (-c * ‖v‖) := by
   rw [← integral_const_mul]

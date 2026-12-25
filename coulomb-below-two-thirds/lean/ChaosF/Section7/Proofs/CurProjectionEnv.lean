@@ -2,6 +2,7 @@ module
 public import ChaosF.Section7.Proofs.CurProjectionPaths
 public import ChaosF.Section4.FrameDefs
 public import ChaosF.Setting.Sanity
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -70,16 +71,20 @@ theorem cur_projection_env_proof (Bs : ℕ → ℝ) (pad Cf cf : ℝ)
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
       ∀ a b H : ℝ, 0 ≤ a → a ≤ b → b ≤ E.T → b-a ≤ H → ∀ Z : Config N, ∀ S : Finset (Fin N),
-      |(∫ t in a..b,charge N*pairSum S (centredScore E.f (fineK E Kt N) t) (fun i=>E.φ t a (Z i))) -
+      |(∫ t in a..b,charge N*pairSum S (centredS E.s E.f (fineK E Kt N) t) (fun i=>E.φ t a (Z i))) -
         ∑ i∈S,∑ j∈S.filter (fun j=>i<j),charge N*∫ t in a..b,
           inner ℝ (fineK E Kt N ((E.φ t a (Z i)).1-(E.φ t a (Z j)).1))
-            (score E.f t (E.φ t a (Z i))-score E.f t (E.φ t a (Z j)))| ≤
+            (E.s t (E.φ t a (Z i))-E.s t (E.φ t a (Z j)))| ≤
         (N:ℝ)^(-c)*(likelihoodScale N*H) := by
   let B := 2+max 0 (Bs 0)
-  let D₀ := 2*Real.pi*B*(|Cf| *(∫ v : Pos, Real.exp (-(cf*‖v‖))))
-  let A₀ := 2 * |Cf| * D₀
+  let D₀ := 2*Real.pi*B*(|Cf| * (∫ v : Pos, Real.exp (-(cf*‖v‖))))
+  let W₀ := 16*Real.pi*(Cf*Cf*(∫ v : Pos, Real.exp (-(cf*‖v‖))))*B
+  let A₀ := 3*(|Cf| *D₀ + W₀)
   have hD₀ : 0 ≤ D₀ := by dsimp [D₀,B]; positivity
-  have hA₀ : 0 ≤ A₀ := by positivity
+  have hBn : 0 ≤ B := by dsimp [B]; positivity
+  have hI : 0 ≤ ∫ v : Pos, Real.exp (-(cf*‖v‖)) := integral_nonneg fun _ => (Real.exp_pos _).le
+  have hW₀ : 0 ≤ W₀ := mul_nonneg (mul_nonneg (by positivity) (mul_nonneg (mul_self_nonneg Cf) hI)) hBn
+  have hA₀ : 0 ≤ A₀ := mul_nonneg (by norm_num) (add_nonneg (mul_nonneg (abs_nonneg _) hD₀) hW₀)
   obtain ⟨N₀,hN₀⟩ := cur_projection_scale A₀ hA₀
   refine ⟨1/20,by norm_num,N₀,?_⟩
   intro E hE N hN h2 Kt hsm a b H ha hab hb hH Z S
@@ -98,7 +103,7 @@ theorem cur_projection_env_proof (Bs : ℕ → ℝ) (pad Cf cf : ℝ)
     exact ⟨by linarith [ha,ht.1,hE.data.pad_pos],by linarith [hb,ht.2,hE.data.pad_pos]⟩
   have hq : 0 ≤ charge N := by unfold charge; positivity
   have hh : 0 ≤ H := (sub_nonneg.mpr hab).trans hH
-  have hInt := cur_projection_paths hE.data.toRepulsive hE.flow hab hH hwin N Z S (charge N) hq K hKc hKodd M hM0 hM R B hR (by dsimp [B]; positivity) hsupp hdec
+  have hInt := cur_projection_paths hE.data.toDensData hE.vel hE.flow hab hH hwin N Z S (charge N) hq K hKc hKodd M hM0 hM R B hR (by dsimp [B]; positivity) hsupp hdec
   exact hInt.trans (hN₀ N hN h2 H hh)
 
 end ChaosF.Proofs

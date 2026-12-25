@@ -1,8 +1,10 @@
 module
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.Proofs.CurShiftWorkCompare
 public import ChaosF.Section7.Proofs.PthWorkFine
 public import ChaosF.Section7.Proofs.CurCapProjection
 public import ChaosF.Section6.Proofs.PairCapScales
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -43,7 +45,7 @@ theorem cur_shift_work_pred {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs 
   swap
   · have hω : F.P.ω (w/scBf N)=0 := hP.ω.2.2.1 _ ((div_le_one hb).mpr (le_of_not_gt hw))
     have hc (t : ℝ) : F.coef L.I.a Z i j t=0 := by
-      unfold Pred.coef
+      rw [F.coef_eq_vel]
       change F.P.ω (w/scBf N) • _=0
       rw [hω,zero_smul]
     simp only [Pred.work,Pred.workAt,hc,inner_zero_right,integral_zero,mul_zero,sub_self,abs_zero]
@@ -56,11 +58,12 @@ theorem cur_shift_work_pred {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs 
   have ha := hwin L.I.a ⟨le_rfl,hL.order⟩
   have hpath (i : Fin N) : ContinuousOn (F.path L.I.a Z i) J := fun t ht=>
     (hF.env.flow.deriv _ ha t (hwin t ht) _).continuousAt.continuousWithinAt
-  have hscore (i : Fin N) : ContinuousOn (fun t=>score F.E.f t (F.path L.I.a Z i t)) J :=
-    (RepulsiveChaos.tp_score_continuousOn hF.env.data.toRepulsive).comp (continuousOn_id.prodMk (hpath i))
+  have hscore (i : Fin N) : ContinuousOn (fun t=>F.E.s t (F.path L.I.a Z i t)) J :=
+    (hF.env.vel.cont).comp (continuousOn_id.prodMk (hpath i))
       (fun t ht=>⟨hwin t ht,mem_univ _⟩)
-  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) J :=
-    (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) J from continuousOn_const).smul ((hscore i).sub (hscore j))
+  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) J := by
+    rw [F.coef_fun_eq_vel]
+    exact (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) J from continuousOn_const).smul ((hscore i).sub (hscore j))
   let V := fun k : Bool=>if k then (fun t=>(F.rel L.I.a Z i j t).2+deriv y t) else (fun t=>(F.dz L.I.a Z i j t).2)
   have hX (k : Bool) (t : ℝ) (ht : t∈J) : HasDerivWithinAt (X k) (V k t) J t := by
     cases k
@@ -111,9 +114,9 @@ theorem cur_shift_work_pred {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs 
       rw [sub_add_cancel] at H
       exact max_le (by linarith) (by change ‖(F.rel L.I.a Z i j t).2‖≤2*w; linarith [hrel t ht])
     have hω := hP.ω.2.1 (w/scBf N)
-    unfold Pred.coef
+    rw [F.coef_eq_vel]
     rw [norm_smul,Real.norm_of_nonneg hω.1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) hω.2).trans ((RepulsiveChaos.shell_score_lip hF.env.data.toRepulsive (hwin t ht) _ _).trans
+    exact (mul_le_of_le_one_left (norm_nonneg _) hω.2).trans ((hF.env.vel.lip (hwin t ht) _ _).trans
       ((mul_le_mul_of_nonneg_left hphase hF.env.data.C_pos.le).trans_eq (by ring)))
   have H := cur_shift_work_compare (F:=F) hF.two hF.env.beta L.I.a L.I.b hL.order (F.E.ε N) hε rfl
     (fineK F.E F.Kt N) ((pi_core_continuous hF.env.cut hε).sub hF.ok.smoothed.smooth.continuous)

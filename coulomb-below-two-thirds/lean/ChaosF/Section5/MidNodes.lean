@@ -124,7 +124,7 @@ theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
   have hp := hc E hE hT N (by omega) h2 Q.K hKc hKodd hM t ht Q.v₀ Q.v hv₀ hv₀v hvτ
   have hP : (fun z z' : Phase => charge N*∫ u in Q.v₀..Q.v,
-    (1-u/scTau N)*centredScore E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
+    (1-u/scTau N)*centredS E.s E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
     funext z z'; rfl
   rw [hP] at hp
   refine ⟨hp.1,hp.2.1,hp.2.2,?_⟩
@@ -134,7 +134,7 @@ theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hm : Q.m N/N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
   unfold Piece.F Piece.U Piece.ar Piece.I Piece.ell
   rw [hm]
-  simpa only [Piece.P,ChaosF.S3.ref,bracket,mul_assoc] using hval
+  simpa only [Piece.P_eq_vel,ChaosF.S3.ref,bracket,mul_assoc] using hval
 
 /-- Size and mean of the visit weight (L4346-4348), for each `A`. -/
 theorem visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :

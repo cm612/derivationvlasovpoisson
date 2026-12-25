@@ -3,6 +3,7 @@ module
 public import ChaosF.Setting.General
 public import ChaosF.Barrier.Flow.Assembly
 public import CoulombCutoff.Infra.Probability.Entropy
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, main_result: densities, flow permutation equivariance (F1, F2, F3)
 
@@ -24,7 +25,7 @@ structure fin_Dens (f : ℝ → Phase → ℝ) (t : ℝ) : Prop where
   one : ∫ z, f t z = 1
 
 /-- **F1**: the slices of the datum in the padded window are densities. -/
-theorem fin_dens_chaos {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem fin_dens_chaos {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) : fin_Dens f t := by
   have hc : Continuous (f t) := by
     have hh := hf.smooth.continuousOn.comp_continuous (continuous_const.prodMk continuous_id)

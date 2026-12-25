@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section5.Proofs.MidPrimitiveSplit
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -26,10 +28,10 @@ theorem mid_split_parameters (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
           (a=0 ∧ b=scH N) ∨ (scH N≤a ∧ a<b ∧ b≤2*a ∧ b≤scTau N)) ∧
         ∀ t∈Icc 0 T,∀ z z' : Phase,
         let Q := fun j x=>(χ (‖x‖/(scTau N/(2:ℝ)^j))-χ (2*‖x‖/(scTau N/(2:ℝ)^j))) • K x
-        |primitiveP E.f E.φ (radialForce χ K (scTau N)) N (scTau N) t z z' -
+        |primitivePS E.s E.f E.φ (radialForce χ K (scTau N)) N (scTau N) t z z' -
           ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*
             ∫ u in midLagEnd (scH N) (scTau N) i..midLagEnd (scH N) (scTau N) (i+1),
-              (1-u/scTau N)*centredScore E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')|≤(N:ℝ)^(-3:ℝ) := by
+              (1-u/scTau N)*centredS E.s E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')|≤(N:ℝ)^(-3:ℝ) := by
   obtain ⟨Bs',hBs'⟩ := mid_shell_bounds χ hχ Bs
   obtain ⟨N₁,htail⟩ := mid_tiny_primitive χ hχ (Bs 1) T pad C c
   by_cases hp : 0<pad
@@ -84,9 +86,9 @@ theorem mid_split_parameters (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
       (fun x=>by simpa only [norm_iteratedFDeriv_one,Nat.cast_one,show (2:ℝ)+1=3 by norm_num] using hKb 1 x)
       (τ/(2:ℝ)^J) (by positivity) hLast.le t ht z z'
     have hLag (j : ℕ) :
-        primitiveP E.f E.φ (Q j) N τ t z z' =
+        primitivePS E.s E.f E.φ (Q j) N τ t z z' =
           ∑ i ∈ Finset.range (L+1),charge N*∫ u in midLagEnd h τ i..midLagEnd h τ (i+1),
-            (1-u/τ)*centredScore E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') := by
+            (1-u/τ)*centredS E.s E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') := by
       obtain ⟨hc,hrad,hsupp,hb⟩ := hQ j
       have hodd (x : Pos) : Q j (-x)= -Q j x := by
         unfold Q
@@ -97,9 +99,9 @@ theorem mid_split_parameters (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
         simp only [norm_iteratedFDeriv_zero,pow_zero,one_mul] at hh
         exact hh.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
       exact mid_primitive_lag_split hE htW hh hhτ hwin (Q j) hc.continuous hodd M (by positivity) hMb L N hEnd z z'
-    change |primitiveP E.f E.φ (radialForce χ K τ) N τ t z z' -
+    change |primitivePS E.s E.f E.φ (radialForce χ K τ) N τ t z z' -
       ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*∫ u in midLagEnd h τ i..midLagEnd h τ (i+1),
-        (1-u/τ)*centredScore E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')|≤_
+        (1-u/τ)*centredS E.s E.f (Q j) (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')|≤_
     simp_rw [← hLag]
     rw [hS,add_sub_cancel_left]
     exact htail'

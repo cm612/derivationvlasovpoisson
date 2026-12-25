@@ -22,11 +22,11 @@ lemma flx_hr (β : ℝ) {N : ℕ} (hN : 0 < N) : 0 < coreRadius β N := by
   unfold coreRadius
   exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
 
-lemma flx_h0 {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) :
+lemma flx_h0 {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) :
     (0 : ℝ) ∈ paddedWindow T pad :=
   ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
 
-lemma flx_htp {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_htp {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) : t ∈ paddedWindow T pad := by
   obtain ⟨h0, h1⟩ := ht
   have hT := hf.T_pos
@@ -34,19 +34,19 @@ lemma flx_htp {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
   unfold paddedWindow
   constructor <;> linarith
 
-lemma flx_prob (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
+lemma flx_prob_base (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsProbabilityMeasure (particleLaw (N := N) ζ β f t) :=
   (fin_density (tag_flowKernel ζ hζ (flx_hr β (by omega))) (fin_dens_chaos hf (flx_h0 hf)) hN).2.1 t
 
 lemma flx_exch (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N)) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N)) :
     (particleLaw (N := N) ζ β f t).map (fun Z i => Z (σ i)) = particleLaw (N := N) ζ β f t :=
   fin_exch (tag_flowKernel ζ hζ (flx_hr β (by omega))) hN t σ
 
 /-- The one-particle marginal entropy: `klDiv (firstMarginal) (f_t dz) <= C p / N`. -/
-theorem flx_marg_kl (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+theorem flx_marg_kl_base (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (hM : MainConclusion ζ β T C c f N) :
     klDiv (firstMarginal (N := N) ζ β f t (by omega))
       (volume.withDensity (fun z => ENNReal.ofReal (f t z))) ≤
@@ -55,7 +55,7 @@ theorem flx_marg_kl (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
   have hN0 : 0 < N := by omega
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   have hkN : 1 ≤ N := hN1
-  haveI := flx_prob ζ hζ β hf hN1 ht
+  haveI := flx_prob_base ζ hζ β hf hN1 ht
   haveI : IsProbabilityMeasure (volume.withDensity (fun z => ENNReal.ofReal (f t z))) :=
     fin_base_prob (fin_dens_chaos hf (flx_htp hf ht))
   have hs := CoulombCutoff.klDiv_marginal_mul_le (volume.withDensity (fun z => ENNReal.ofReal (f t z)))
@@ -87,20 +87,20 @@ theorem flx_marg_kl (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
 
 /-- Clause 1 of `flx_F6Stmt`: the excess mass `int_{2 rho_t < rho_N} rho_N <= C p / N`. -/
 theorem flx_F6_clause1 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (hM : MainConclusion ζ β T C c f N) :
     ∫⁻ x in {x : Pos | 2 * flx_rhot f t x < flx_rhoN ζ β f N hN t x}, flx_rhoN ζ β f N hN t x ≤
       ENNReal.ofReal (6 * C * likelihoodScale N / N) := by
-  haveI := flx_prob ζ hζ β hf (by omega : 1 ≤ N) ht
+  haveI := flx_prob_base ζ hζ β hf (by omega : 1 ≤ N) ht
   haveI : IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega)) := by
     unfold firstMarginal; infer_instance
   have h1 := flx_F6_excess ζ β T pad C₀ c₀ f hf N hN t ht (ENNReal.ofReal (C * likelihoodScale N / N))
-    (hMarg := flx_marg_kl ζ hζ β hf hN ht hM)
+    (hMarg := flx_marg_kl_base ζ hζ β hf hN ht hM)
   refine h1.trans (le_of_eq ?_)
   rw [show 6 * C * likelihoodScale N / N = 6 * (C * likelihoodScale N / N) by ring,
     ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat]
 
-lemma flx_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (htp : t ∈ paddedWindow T pad) : Continuous (fun z : Phase => f t z) := by
   have hc : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -108,7 +108,7 @@ lemma flx_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
     fun z _ => ⟨htp, mem_univ _⟩
   exact continuousOn_univ.1 (hc.comp (continuousOn_const.prodMk continuousOn_id) hmap)
 
-lemma flx_meas_rhot {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_meas_rhot {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) : Measurable (flx_rhot f t) := by
   have hcont := flx_cont hf (flx_htp hf ht)
   unfold flx_rhot
@@ -116,7 +116,7 @@ lemma flx_meas_rhot {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
     (StronglyMeasurable.integral_prod_right' (ν := (volume : Measure Pos)) hcont.measurable.stronglyMeasurable).measurable
 
 /-- The uniform bound of the datum's density: `rho_t(x) <= C_0 int exp(-c_0 |v|) dv`. -/
-lemma flx_rhot_le {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma flx_rhot_le {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (x : Pos) :
     flx_rhot f t x ≤ ENNReal.ofReal (C₀ * ∫ v : Pos, Real.exp (-c₀ * ‖v‖)) := by
   have htp := flx_htp hf ht
@@ -161,7 +161,7 @@ lemma flx_split_ball {g : Pos → ℝ≥0∞} {S B : Set Pos} (hS : MeasurableSe
         rw [← lintegral_indicator hB, ← lintegral_indicator hS]
         exact lintegral_mono (fun z => Set.indicator_le_self B _ z)
 
-lemma flx_S_meas (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f)
+lemma flx_S_meas (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f)
     {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
     MeasurableSet {x : Pos | 2 * flx_rhot f t x < flx_rhoN ζ β f N hN t x} :=
   measurableSet_lt (measurable_const.mul (flx_meas_rhot hf ht)) (Measure.measurable_rnDeriv _ _)
@@ -192,7 +192,7 @@ lemma flx_alg {N : ℕ} (hN : 2 ≤ N) {Cr C5 D K p : ℝ} (hCr : 0 ≤ Cr) (hC5
 
 /-- Clause 2 of `flx_F6Stmt`, from the local bound (F5) and the excess bound (clause 1). -/
 theorem flx_F6_clause2 (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ C5 D Cr : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (hCr : 0 ≤ Cr) (hρ : ∀ x, flx_rhot f t x ≤ ENNReal.ofReal Cr) (hD : 0 ≤ D) (hC5 : 0 ≤ C5)
     (hF5 : ∀ᵐ x ∂(volume : Measure Pos), flx_rhoN ζ β f N hN t x ≤
         ENNReal.ofReal (C5 * (N : ℝ) ^ (3 / 2 : ℝ)) *
@@ -243,8 +243,9 @@ theorem flx_F6_clause2 (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ C5 D Cr : 
     _ ≤ _ := ENNReal.ofReal_le_ofReal (flx_alg hN hCr hC5 hD hK hp)
 
 /-- F6 (`flx_F6Stmt`): the excess mass bound and the sup bound of the first marginal density. -/
-theorem flx_F6_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
-    (hM : flx_Main ζ β T pad C₀ c₀) (hF5 : flx_F5Stmt ζ β T pad C₀ c₀) : flx_F6Stmt ζ β T pad C₀ c₀ := by
+theorem flx_F6_proofG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hM : flx_MainG ζ β T Cls) (hF5 : flx_F5StmtG ζ β T Cls) : flx_F6StmtG ζ β T Cls := by
   obtain ⟨C, c, hC, -, hMf⟩ := hM
   obtain ⟨C5, hC5, hF5f⟩ := hF5
   have hI0 : 0 ≤ ∫ v : Pos, Real.exp (-c₀ * ‖v‖) := integral_nonneg fun v => (Real.exp_pos _).le
@@ -252,13 +253,14 @@ theorem flx_F6_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   set Cr : ℝ := max C₀ 0 * ∫ v : Pos, Real.exp (-c₀ * ‖v‖) with hCrdef
   have hCr0 : 0 ≤ Cr := mul_nonneg (le_max_right _ _) hI0
   refine ⟨max (6 * C) (2 * Cr * C5 * K + C5 * (6 * C)), lt_of_lt_of_le (by linarith) (le_max_left _ _), ?_⟩
-  intro f hf N hN t ht
-  have hMN := hMf f hf N hN
+  intro f hfC N hN t ht
+  have hf := hCls f hfC
+  have hMN := hMf f hfC N hN
   have hρ : ∀ x, flx_rhot f t x ≤ ENNReal.ofReal Cr := fun x =>
     (flx_rhot_le hf ht x).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hI0))
   have h1 := flx_F6_clause1 ζ hζ β hf hN ht hMN
   have h2 := flx_F6_clause2 ζ β hf hN ht hCr0 hρ (by linarith : (0 : ℝ) ≤ 6 * C) hC5.le
-    (hF5f f hf N hN t ht) h1
+    (hF5f f hfC N hN t ht) h1
   have hp : 0 ≤ likelihoodScale N := by
     unfold likelihoodScale; exact Real.rpow_nonneg (Nat.cast_nonneg N) _
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
@@ -268,5 +270,27 @@ theorem flx_F6_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   · have hM6 : 6 * C ≤ max (6 * C) (2 * Cr * C5 * K + C5 * (6 * C)) := le_max_left _ _
     gcongr
   · exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by linarith)
+
+/-- **F6** (`flx_F6Stmt`) from `flx_MainG` and `flx_F5StmtG` for a class `Cls`: corollary-form for `ChaosData` below. -/
+theorem flx_F6_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (hM : flx_Main ζ β T pad C₀ c₀) (hF5 : flx_F5Stmt ζ β T pad C₀ c₀) : flx_F6Stmt ζ β T pad C₀ c₀ :=
+  (flx_F6Stmt_iff ζ β T pad C₀ c₀).2
+    (flx_F6_proofG ζ hζ β hβ T pad C₀ c₀ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+      ((flx_Main_iff ζ β T pad C₀ c₀).1 hM) ((flx_F5Stmt_iff ζ β T pad C₀ c₀).1 hF5))
+
+/-- Corollary of `flx_prob_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma flx_prob (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    IsProbabilityMeasure (particleLaw (N := N) ζ β f t) :=
+  flx_prob_base (ζ := ζ) (hζ := hζ) (β := β) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN := hN) (t := t) (ht := ht)
+
+/-- Corollary of `flx_marg_kl_base` for `ChaosData` (used by modules outside the flux chain). -/
+theorem flx_marg_kl (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hM : MainConclusion ζ β T C c f N) :
+    klDiv (firstMarginal (N := N) ζ β f t (by omega))
+      (volume.withDensity (fun z => ENNReal.ofReal (f t z))) ≤
+      ENNReal.ofReal (C * likelihoodScale N / N) :=
+  flx_marg_kl_base (ζ := ζ) (hζ := hζ) (β := β) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (C := C) (c := c) (f := f) (hf := hf.toBaseData) (N := N) (hN := hN) (t := t) (ht := ht) (hM := hM)
 
 end ChaosF.Proofs

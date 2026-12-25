@@ -19,20 +19,13 @@ namespace ChaosF.Proofs
 open MeasureTheory Set
 open scoped ContDiff
 
-/-- A datum of `ChaosData` is a density datum (the clauses agree). -/
-theorem wpo_densData {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (h : ChaosData T pad C c f) :
-    DensData T pad C c f where
-  T_pos := h.T_pos
-  pad_pos := h.pad_pos
-  C_pos := h.C_pos
-  c_pos := h.c_pos
-  smooth4 := h.smooth.of_le (by norm_cast)
-  positive := h.positive
-  probability := h.probability
-  density_derivatives := h.density_derivatives
+/-- A datum of `BaseData` is a density datum. -/
+theorem wpo_densData {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (h : BaseData T pad C c f) :
+    DensData T pad C c f :=
+  h.toDensData
 
 /-- The score sum of a velocity field along the flow of a good datum is continuous on `[0,T]`. -/
-theorem wpo_scoreSum_cont {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {s : ℝ → Phase → Pos}
+theorem wpo_scoreSum_cont {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {s : ℝ → Phase → Pos}
     (hs : VelData T pad Cs s) (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {N : ℕ} (hN : 1 ≤ N) (Z₀ : Config N)
     (hZ : Z₀ ∈ goodInitial ζ β) :
     ContinuousOn (fun u => scoreSumS s f (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z₀)) (Icc 0 T) := by
@@ -58,7 +51,7 @@ theorem wpo_scoreSum_cont {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} (hf :
   refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => hterm i j
 
 /-- `wpo_int`: the score sum along the flow is interval integrable on `[0,t]`, `t ∈ [0,T]`. -/
-theorem wpo_int {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {s : ℝ → Phase → Pos}
+theorem wpo_int {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {s : ℝ → Phase → Pos}
     (hs : VelData T pad Cs s) (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {N : ℕ} (hN : 1 ≤ N) (Z₀ : Config N)
     (hZ : Z₀ ∈ goodInitial ζ β) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IntervalIntegrable (fun u => scoreSumS s f (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z₀))

@@ -35,7 +35,7 @@ theorem fli_meas {N : ℕ} (μ : Measure (Config N)) (X : ENNReal) (I : Config N
     _ = μ {Z | ¬ Q Z} := by rw [hG, add_zero]
 
 theorem fli_gap_le (ζ : ℝ → ℝ) (hζ : ContinuousOn ζ (Ici 0)) (β : ℝ) (T pad Cf cf : ℝ) (hT : 0 < T)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f) (N : ℕ) (hN : 1 ≤ N) (Z : Config N)
+    (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f) (N : ℕ) (hN : 1 ≤ N) (Z : Config N)
     (hZ : Z ∈ goodInitial ζ β) (Cfr Cnr : ℝ)
     (hFar : intervalIntegral (fun u : ℝ => ∑ i : Fin N,
       ‖∑ j ∈ (Finset.univ.erase i).filter (fun j => (N : ℝ) ^ (-(31 / 50 : ℝ)) ≤ ‖(particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1‖),

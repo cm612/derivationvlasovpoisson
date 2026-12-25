@@ -71,7 +71,7 @@ theorem wc1s_X {ζ : ℝ → ℝ} {ε : ℝ} {N : ℕ} (A : Phase → Pos) (Z : 
 
 /-- **`wea_c1`** (step (c1)): the exact pathwise identity for the particle force against the cut field. -/
 theorem wea_c1 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
-    (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (t : ℝ)
+    (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (t : ℝ)
     (ht : t ∈ Icc 0 T) {N : ℕ} (hN : 2 ≤ N) (Z : Config N) :
     (N : ℝ)⁻¹ * ∑ i, inner ℝ (velocityGrad φ t (Z i))
         (newtonForce ζ β Z i - weaCutField ζ (coreRadius β N) f t (Z i).1) =

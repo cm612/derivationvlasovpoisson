@@ -8,6 +8,7 @@ public import ChaosF.Final.Proofs.TrjLgA
 public import ChaosF.Final.Proofs.TrjLgC
 public import ChaosF.Final.Proofs.TrjNearA
 public import ChaosF.Final.Proofs.TrjDefs
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trj_far`: pointwise bounds between the grid times (prefix `tri_`)
 
@@ -212,11 +213,11 @@ lemma tri_path {N : ℕ} (hN : 1 ≤ N) {ζ : ℝ → ℝ} {β : ℝ} (hζ : Cha
 
 /-- The mean field: Lipschitz in `x` (constant `Cf`) and in time (constant `Ct`, `tri_E_time`). -/
 lemma tri_E_all (T pad Cf cf : ℝ) : ∃ Ct : ℝ, 0 ≤ Ct ∧ ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ u ∈ Icc 0 T, ∀ s ∈ Icc 0 T, ∀ X Y : ChaosF.Pos,
+    BaseData T pad Cf cf f → ∀ u ∈ Icc 0 T, ∀ s ∈ Icc 0 T, ∀ X Y : ChaosF.Pos,
       ‖ChaosF.E f u X - ChaosF.E f s Y‖ ≤ Cf * ‖X - Y‖ + Ct * |u - s| := by
   obtain ⟨Ct, hCt, hT⟩ := tri_E_time T pad Cf cf
   refine ⟨Ct, hCt.le, fun f hf u hu s hs X Y => ?_⟩
-  have h1 := RepulsiveChaos.repulsive_field_lipschitz hf.toRepulsive (tri_mem hf hu) X Y
+  have h1 := ChaosF.Tba.tba_field_lipschitz hf (tri_mem hf hu) X Y
   have h2 := hT f hf u hu s hs Y
   have h3 := norm_sub_le_norm_sub_add_norm_sub (ChaosF.E f u X) (ChaosF.E f u Y) (ChaosF.E f s Y)
   linarith

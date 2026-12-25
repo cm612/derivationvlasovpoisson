@@ -91,16 +91,14 @@ theorem wbt_E_meas {f : ℝ → Phase → ℝ} (t : ℝ) (hfm : Measurable (f t)
   exact (hG.stronglyMeasurable.integral_prod_right').measurable
 
 /-- The sup bound of the self-field. -/
-theorem wbt_E_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wbt_E_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) : ‖E f t x‖ ≤ C := by
-  have h := hf.field_score_derivatives t ht (x, 0) 0 (by norm_num)
-  rw [norm_iteratedFDeriv_zero, norm_iteratedFDeriv_zero] at h
-  have h0 : 0 ≤ ‖score f t (x, 0)‖ := norm_nonneg _
-  simp only at h
-  linarith
+  have h := hf.field_derivatives t ht (x, 0) 0 (by norm_num)
+  rw [norm_iteratedFDeriv_zero] at h
+  exact h
 
 /-- Directional derivative of `f_t` in the velocity-free direction `(0,w)`. -/
-theorem wbt_dirF_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wbt_dirF_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) (w : Phase) :
     ‖fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, z) (0, w)‖ ≤ C * wbt_e c z * ‖w‖ := by
   have hd : DifferentiableAt ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, z) :=

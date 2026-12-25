@@ -57,7 +57,7 @@ theorem wea_calc (a b l m : ℝ → ℝ) (c t B : ℝ) (ha : IntervalIntegrable 
 /-- **`wea_det`** (assembled from the split): on the good set, `WeakWorkGood` with `Cw` gives `WeakGood` with `Cw + C0`. -/
 theorem wea_det (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
     (hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K) :
-    ∃ C0 : ℝ, 0 < C0 ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    ∃ C0 : ℝ, 0 < C0 ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad C₀ c₀ f →
       ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ → ∀ N : ℕ, 2 ≤ N → ∀ Cw : ℝ, ∀ Z₀ : Config N,
         Z₀ ∈ goodInitial ζ β → WeakWorkGood ζ β T Cw f φ Z₀ → WeakGood ζ β T (Cw + C0) f φ Z₀ := by
   obtain ⟨C, hC, hrem⟩ := wea_rem ζ hζ β hβ T pad C₀ c₀ K hT hpad hK

@@ -263,7 +263,8 @@ theorem cur_projection (hP : P.Ok) : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ 
   intro F N L Λ hN hF hL _ Z S _
   have hp := h F.E hF.env N hN hF.two F.Kt hF.ok.smoothed L.I.a L.I.b L.I.h
     (hF.ok.start.trans hL.start) hL.order (hL.suffix.trans (hL.stop.trans hF.ok.stop)) hL.len Z S
-  simpa only [Pred.rel, Prod.fst_sub, Pred.path, tiny] using hp
+  simp only [Pred.rel, Prod.fst_sub, Pred.path, tiny] at hp ⊢
+  exact hp
 
 /-! ## The data along the path (assembly of the lists and the tests) -/
 

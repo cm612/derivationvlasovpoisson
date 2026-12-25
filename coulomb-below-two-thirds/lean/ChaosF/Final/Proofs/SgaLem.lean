@@ -75,8 +75,10 @@ theorem sga_grad_bd {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hpad : 0 < pad
 Ingredients: the flux equation `flx_F8_proof` (for this `J`, through `flx_Rep`), the Vlasov identity `wea_b`, the dynamics `sga_A2`,
 the marginal identity `E nu_u(h) = int h dg_u - int h f_u`, and `int (K * J_phi)(dg - f) = - int <A, E_N - E> f` (K odd). -/
 theorem sga_A4 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hM : sgaFlxMain ζ β T pad C₀ c₀)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (Cls : (ℝ → Phase → ℝ) → Prop)
+    (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f) (hH : ChaosF.Proofs.flx_HessG T Cls)
+    (hM : sgaFlxMainG ζ β T Cls)
+    (f : ℝ → Phase → ℝ) (hfC : Cls f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
     (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos) (hJ : sgaIsFlux ζ β T f N hN J) (t : ℝ) (ht : t ∈ Icc 0 T) :
     ∫ u in Icc 0 t, ∫ z, inner ℝ (J u z) (velocityGrad φ u z) =
       (∫ Z₀, sgaRem ζ β f φ t Z₀ ∂(productLaw f 0 N)) - ∫ u in (0 : ℝ)..t, sgaS ζ β f φ N hN u := by
@@ -84,9 +86,9 @@ theorem sga_A4 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange 
   have hK : 0 < K := hφ.K_pos
   have hT0 : (0 : ℝ) ≤ t := ht.1
   have htT : t ≤ T := ht.2
-  have hPr : IsProbabilityMeasure (productLaw f 0 N) := ChaosF.Proofs.tag_productLaw_prob hf N
-  obtain ⟨CB, hCB, hB⟩ := ChaosF.Proofs.flx_F7_proof ζ hζ β hβ T pad C₀ c₀ hM (ChaosF.Proofs.flx_F5_proof ζ β T pad C₀ c₀ hζ)
-    (ChaosF.Proofs.flx_F6_proof ζ hζ β hβ T pad C₀ c₀ hM (ChaosF.Proofs.flx_F5_proof ζ β T pad C₀ c₀ hζ))
+  have hf := hCls f hfC
+  have hPr : IsProbabilityMeasure (productLaw f 0 N) := ChaosF.Proofs.tag_productLaw_probB hf N
+  obtain ⟨CB, hCB, hB⟩ := sga_F7G ζ hζ β hβ T pad C₀ c₀ Cls hCls hH hM
   obtain ⟨M, hM'⟩ := ChaosF.Proofs.sgi_X_bound ζ hζ β hβ T pad C₀ c₀ K hT hpad f φ hf hφ hN
   have hXm := ChaosF.Proofs.sgi_X_meas ζ hζ β T pad C₀ c₀ K hT hpad f φ hf hφ hN
   obtain ⟨H, hHdef⟩ : ∃ H : ℝ → ℝ, ∀ u, H u =
@@ -117,7 +119,7 @@ theorem sga_A4 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange 
     (f := fun (Z : Config N) (u : ℝ) => ChaosF.Proofs.sgiX ζ β f φ (win_cl T u) Z) hint
   -- the remainder as a time integral, almost surely
   have hgood : ∀ᵐ Z ∂(productLaw f 0 N), Z ∈ goodInitial ζ β :=
-    ChaosF.Proofs.fe_good_ae ζ hζ β hf hN1
+    ChaosF.Proofs.fe_good_ae_base ζ hζ β hf hN1
   have hpath : ∀ᵐ Z ∂(productLaw f 0 N), sgaRem ζ β f φ t Z =
       ∫ u in Ioc (0 : ℝ) t, ChaosF.Proofs.sgiX ζ β f φ (win_cl T u) Z := by
     filter_upwards [hgood] with Z hZ
@@ -135,14 +137,14 @@ theorem sga_A4 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange 
     intro u hu
     have hu' : u ∈ Icc 0 T := ⟨hu.1.le, hu.2.trans htT⟩
     have hIE := ChaosF.Proofs.sgi_IE ζ hζ β hf hN u hu'
-      (lt_of_le_of_lt (hB f hf N hN u hu') ENNReal.ofReal_lt_top)
+      (lt_of_le_of_lt (hB f hfC N hN u hu') ENNReal.ofReal_lt_top)
     have h1 := ChaosF.Proofs.sgi_fixed ζ hζ β hβ T pad C₀ c₀ K hT hpad f φ hf hφ hN J hJ u hu' hIE
     have h2 := ChaosF.Proofs.sgi_KJ_split ζ hζ β hβ T pad C₀ c₀ K hT hpad f φ hf hφ hN J hJ u hu' hIE
     rw [hHdef u, win_cl_eq hu', h1]
     unfold sgaS
     linarith [h2]
   -- integrability
-  have hA7 := sga_A7 ζ hζ β hβ T pad C₀ c₀ K hT hpad hM f hf φ hφ N hN J hJ t ht
+  have hA7 := sga_A7 ζ hζ β hβ T pad C₀ c₀ K hT hpad Cls hCls hH hM f hfC φ hφ N hN J hJ t ht
   have hJint : IntegrableOn (fun u => ∫ z, inner ℝ (velocityGrad φ u z) (J u z)) (Ioc 0 t) := by
     have e : (fun u => ∫ z, inner ℝ (velocityGrad φ u z) (J u z)) =
         (fun u => ∫ z, inner ℝ (J u z) (velocityGrad φ u z)) := by
@@ -172,9 +174,9 @@ theorem sga_A4 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange 
   rw [hL, hsplit, hLHS1, intervalIntegral.integral_of_le hT0]
 
 /-- A5 (the mean-field term, from the input `hQ`): `|S(u)| <= CS K p^2/N` for `u in [0,T]`. -/
-theorem sga_S_bound (ζ : ℝ → ℝ) (β : ℝ) (T pad C₀ c₀ : ℝ) (hpad : 0 < pad) (hQ : sgaQuad ζ β T pad C₀ c₀)
-    (hM : sgaFlxMain ζ β T pad C₀ c₀) :
-    ∃ CS : ℝ, 0 < CS ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad C₀ c₀ f → ∀ (φ : ℝ → Phase → ℝ) (K : ℝ),
+theorem sga_S_bound (ζ : ℝ → ℝ) (β : ℝ) (T pad C₀ c₀ : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) (hpad : 0 < pad)
+    (hQ : sgaQuadG ζ β T Cls) (hM : sgaFlxMainG ζ β T Cls) :
+    ∃ CS : ℝ, 0 < CS ∧ ∀ (f : ℝ → Phase → ℝ), Cls f → ∀ (φ : ℝ → Phase → ℝ) (K : ℝ),
       WeakTest T pad K φ → ∀ (N : ℕ) (hN : 2 ≤ N), ∀ u ∈ Icc 0 T,
         |sgaS ζ β f φ N hN u| ≤ CS * K * likelihoodScale N ^ 2 / N := by
   obtain ⟨C, hC, hb⟩ := hQ hM

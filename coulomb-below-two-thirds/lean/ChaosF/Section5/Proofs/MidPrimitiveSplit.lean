@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.MidTinyTail
 public import RepulsiveChaos.Likelihood.ProductTestProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -15,9 +17,9 @@ theorem mid_primitive_kernel_split {E : Env} {pad C c t τ : ℝ}
     (hχ : RadialCutoff χ)
     (hB : ∃ B : ℝ, ∀ x,‖K x‖≤B) :
     let Q := fun j x=>(χ (‖x‖/(τ/(2:ℝ)^j))-χ (2*‖x‖/(τ/(2:ℝ)^j))) • K x
-    primitiveP E.f E.φ (radialForce χ K τ) N τ t z z' =
-      (∑ j ∈ Finset.range J,primitiveP E.f E.φ (Q j) N τ t z z') +
-        primitiveP E.f E.φ (radialForce χ K (τ/(2:ℝ)^J)) N τ t z z' := by
+    primitivePS E.s E.f E.φ (radialForce χ K τ) N τ t z z' =
+      (∑ j ∈ Finset.range J,primitivePS E.s E.f E.φ (Q j) N τ t z z') +
+        primitivePS E.s E.f E.φ (radialForce χ K (τ/(2:ℝ)^J)) N τ t z z' := by
   let Q := fun j x=>(χ (‖x‖/(τ/(2:ℝ)^j))-χ (2*‖x‖/(τ/(2:ℝ)^j))) • K x
   let P : ℕ → Pos → Pos
     | 0=>radialForce χ K (τ/(2:ℝ)^J)
@@ -56,10 +58,10 @@ theorem mid_primitive_kernel_split {E : Env} {pad C c t τ : ℝ}
         constructor <;> linarith [(hχ.range (‖x‖/(τ/(2:ℝ)^j))).1,(hχ.range (‖x‖/(τ/(2:ℝ)^j))).2,
           (hχ.range (2*‖x‖/(τ/(2:ℝ)^j))).1,(hχ.range (2*‖x‖/(τ/(2:ℝ)^j))).2]
       exact mul_le_mul h1 (hB x) (norm_nonneg _) (by norm_num)
-  have he := pc_time_integral_sum hE.data.toRepulsive hE.flow ht hwin hsum hPc hPo hPb
+  have he := gen_pc_time_integral_sum hE.data.toDensData hE.vel hE.flow ht hwin hsum hPc hPo hPb
       (w:=fun u=>1-u/τ) (by fun_prop) z z'
-  unfold primitiveP
-  rw [he,Finset.mul_sum,Finset.sum_range_succ']
+  unfold primitivePS
+  rw [he,Finset.sum_range_succ',mul_add,Finset.mul_sum]
 
 /-- The primitive over a single shell is exactly a sum over the dyadic
 lag intervals, including the distinct initial interval [0,h]. -/
@@ -69,20 +71,20 @@ theorem mid_primitive_lag_split {E : Env} {pad C c t τ h : ℝ}
     (K : Pos → Pos) (hKc : Continuous K) (hKodd : ∀ x,K (-x)= -K x)
     (M : ℝ) (hM : 0≤M) (hKb : ∀ x,‖K x‖≤M)
     (K₀ N : ℕ) (hend : τ≤h*(2:ℝ)^K₀) (z z' : Phase) :
-    primitiveP E.f E.φ K N τ t z z' =
+    primitivePS E.s E.f E.φ K N τ t z z' =
       ∑ i ∈ Finset.range (K₀+1),charge N*∫ u in midLagEnd h τ i..midLagEnd h τ (i+1),
-        (1-u/τ)*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') := by
+        (1-u/τ)*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z') := by
   have hτ : 0<τ := hh.trans_le hhτ
-  let F := fun u=> (1-u/τ)*centredScore E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
+  let F := fun u=> (1-u/τ)*centredS E.s E.f K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
   have hFc : ContinuousOn F (Icc 0 τ) := by
-    have hc := piece_lag_integrand_cont hE.data.toRepulsive hE.flow hτ.le ht hwin K hKc hKodd M hM hKb
+    have hc := piece_lag_integrand_cont hE.data.toDensData hE.vel hE.flow hτ.le ht hwin K hKc hKodd M hM hKb
         (fun u=>1-u/τ) (by fun_prop)
     have hpair : Continuous (fun u : ℝ=>((z,z'),u)) := continuous_const.prodMk continuous_id
     refine (hc.comp hpair).continuousOn.congr ?_
     intro u hu
     simp [F,tpClamp_of_mem hu]
   have h := midLag_integral_sum h τ hh hhτ K₀ hend F hFc
-  unfold primitiveP
+  unfold primitivePS
   rw [← Finset.mul_sum]
   congr 1
   rw [h,intervalIntegral.integral_of_le hτ.le,← integral_Icc_eq_integral_Ioc]

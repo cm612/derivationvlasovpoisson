@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section9.Proofs.OmiInnerPair
+public import ChaosF.Gen.EnvVel
 
 /-! # Restoring the distances above the smaller omitted cutoff -/
 
@@ -13,12 +14,12 @@ open S9 Set
 noncomputable def omi_inner_near {N : ℕ} (E : Env) (A : Finset (Fin N))
     (u : ℝ) (Z : Config N) : ℝ :=
   charge N * ∑ i ∈ A, ∑ j ∈ A.filter
-    (fun j => i < j ∧ ‖(Z i).1 - (Z j).1‖ < dm N), pairScore E.f (E.K N) u (Z i) (Z j)
+    (fun j => i < j ∧ ‖(Z i).1 - (Z j).1‖ < dm N), pairS E.s (E.K N) u (Z i) (Z j)
 
 theorem omi_inner_cap {N : ℕ} (hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
     (hE : E.Good pad Cf cf) {u : ℝ} (hu : u ∈ Icc 0 E.T)
     (A : Finset (Fin N)) (Z : Config N) :
-    ‖omi_inner_near E A u Z - charge N * pairSum A (pairScore E.f (E.K N) u) Z‖ ≤
+    ‖omi_inner_near E A u Z - charge N * pairSum A (pairS E.s (E.K N) u) Z‖ ≤
       charge N * ((A.card:ℝ)^2 * (2 * Cf * (dm N ^ 2)⁻¹)) := by
   have hn : (0:ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hd : 0 < dm N := by unfold dm scd powScale S3.sc; positivity

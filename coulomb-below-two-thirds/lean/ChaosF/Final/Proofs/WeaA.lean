@@ -53,7 +53,7 @@ theorem wea_force_cont {N : ℕ} {ζ : ℝ → ℝ} (hζ : ContinuousOn ζ (Ici 
       (wea_coreForce_contAt hζ hε (hx u)) hxc.continuousAt
 
 theorem wea_a (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ K : ℝ) (f φ : ℝ → Phase → ℝ)
-    (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) (Z₀ : Config N)
+    (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) (Z₀ : Config N)
     (hZ : Z₀ ∈ goodInitial ζ β) (t : ℝ) (ht : t ∈ Icc 0 T) :
     IntervalIntegrable (fun u => (N : ℝ)⁻¹ * ∑ i, (timeTransport φ u (particleFlow ζ β u Z₀ i) +
       inner ℝ (velocityGrad φ u (particleFlow ζ β u Z₀ i)) (newtonForce ζ β (particleFlow ζ β u Z₀) i)))

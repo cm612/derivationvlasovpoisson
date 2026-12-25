@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section6.Proofs.CoarseDispKernel
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -29,8 +31,7 @@ theorem coarseField_bound {F : Pred} {N : ℕ} (s : ℝ) (P : Prof) (Bs : ℕ �
     ∀ u ∈ F.hor N, ‖ChaosF.E F.E.f u (F.E.φ u s z).1‖ ≤ Cf := by
   intro u hu
   have hwin : u ∈ paddedWindow F.E.T pad := ⟨by linarith [h.env.data.pad_pos,h.ok.start,hu.1],by linarith [h.env.data.pad_pos,h.ok.stop,h.ok.order,hu.2]⟩
-  have hh := h.env.data.toRepulsive.field_score_derivatives u hwin (F.E.φ u s z) 0 (by decide)
-  simp only [norm_iteratedFDeriv_zero] at hh
-  linarith [norm_nonneg (RepulsiveChaos.score F.E.f u (F.E.φ u s z))]
+  have hh := h.env.base.field_derivatives u hwin (F.E.φ u s z) 0 (by decide)
+  simpa only [norm_iteratedFDeriv_zero] using hh
 
 end ChaosF.Proofs

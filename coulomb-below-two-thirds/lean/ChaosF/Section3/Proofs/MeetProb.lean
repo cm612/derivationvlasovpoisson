@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section3.GroupsDefs
+public import ChaosF.Gen.DensBasicC
 
 /-! # Part F, Section 3: one-mark meeting bound (proof of `meet_probability`) -/
 
@@ -14,7 +15,7 @@ open scoped ENNReal
 open ChaosF S3
 
 /-- The field `(w, x) ↦ (w.2, E f u w.1)` is Lipschitz, uniformly in the time `u` of the padded window. -/
-lemma sp_field_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f) (u : ℝ)
+lemma sp_field_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f) (u : ℝ)
     (hu : u ∈ paddedWindow T pad) (K : NNReal) (hK : (K : ℝ) = max 1 Cf) :
     LipschitzOnWith K (fun w : Phase => (w.2, RepulsiveChaos.E f u w.1)) univ := by
   refine LipschitzWith.lipschitzOnWith (LipschitzWith.of_dist_le_mul fun x y => ?_)
@@ -23,7 +24,7 @@ lemma sp_field_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
   have hsnd : dist x.2 y.2 ≤ dist x y := by rw [Prod.dist_eq]; exact le_max_right _ _
   apply max_le
   · exact hsnd.trans (le_mul_of_one_le_left dist_nonneg (le_max_left _ _))
-  · have h2 := RepulsiveChaos.repulsive_field_lipschitz hf.toRepulsive hu x.1 y.1
+  · have h2 := ChaosF.dns_repulsive_field_lipschitz hf hu x.1 y.1
     rw [dist_eq_norm]
     have h4 : Cf * ‖x.1 - y.1‖ ≤ max 1 Cf * dist x y :=
       calc Cf * ‖x.1 - y.1‖ ≤ max 1 Cf * ‖x.1 - y.1‖ :=
@@ -34,7 +35,7 @@ lemma sp_field_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
     exact le_trans h2 h4
 
 /-- Two reference flows of one datum agree on the window `[-pad/2, T+pad/2]` (ODE uniqueness). -/
-lemma sp_flow_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_flow_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ ψ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hψ : ReferenceFlow T pad f ψ)
     (hpad : 0 < pad) (hT : 0 < T) (t : ℝ) (ht : t ∈ Ioo (-pad / 2) (T + pad / 2)) (z : Phase)
     (s : ℝ) (hs : s ∈ Icc (-pad / 2) (T + pad / 2)) : φ s t z = ψ s t z := by
@@ -64,12 +65,12 @@ lemma sp_flow_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData
   exact key hs
 
 /-- The reference flow pushes the one-mark law forward, on the window `[-pad/2, T+pad/2]`. -/
-lemma sp_flow_push (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_flow_push (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (s : ℝ) (hs : s ∈ Icc (-pad / 2) (T + pad / 2)) (t : ℝ) (ht : t ∈ Ioo (-pad / 2) (T + pad / 2)) :
     MeasurePreserving (φ s t) volume volume ∧
       (CoulombCutoff.initialMeasure (f t)).map (φ s t) = CoulombCutoff.initialMeasure (f s) := by
-  obtain ⟨ψ, hψ, hprop⟩ := RepulsiveChaos.referenceFlow_exists hf.toRepulsive
+  obtain ⟨ψ, hψ, hprop⟩ := ChaosF.dns_referenceFlow_exists hf
   have hsub : Icc (-pad / 2) (T + pad / 2) ⊆ paddedWindow T pad := fun u hu =>
     ⟨by linarith [hu.1], by linarith [hu.2]⟩
   obtain ⟨hmp, hmap⟩ := hprop s (hsub hs) t (hsub (Ioo_subset_Icc_self ht))
@@ -78,7 +79,7 @@ lemma sp_flow_push (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
   exact ⟨hmp, hmap⟩
 
 /-- The density bound `0 < f ≤ Cf` on the padded window. -/
-lemma sp_density_le (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_density_le (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (t : ℝ) (ht : t ∈ paddedWindow T pad) (z : Phase) : 0 < f t z ∧ f t z ≤ Cf := by
   have hb := hf.density_derivatives t ht z 0 (Nat.zero_le _)
   rw [norm_iteratedFDeriv_zero, Real.norm_of_nonneg (hf.positive t ht z).le] at hb
@@ -203,10 +204,10 @@ lemma sp_drift (Cf δ δ0 u : ℝ) (a b : ℝ → Phase) (F : ℝ → Pos → Po
     exact key.trans (mul_le_mul_of_nonneg_left hvu
       (mul_nonneg (le_trans zero_le_one hK1) (le_trans (norm_nonneg _) (hMx u hu))))
 
-lemma sp_E_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f) (s : ℝ)
+lemma sp_E_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f) (s : ℝ)
     (hs : s ∈ paddedWindow T pad) (x y : Pos) :
     ‖RepulsiveChaos.E f s x - RepulsiveChaos.E f s y‖ ≤ Cf * ‖x - y‖ :=
-  RepulsiveChaos.repulsive_field_lipschitz hf.toRepulsive hs x y
+  ChaosF.dns_repulsive_field_lipschitz hf hs x y
 
 lemma sp_ref_deriv (T pad : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) (t₀ v : ℝ) (h0 : t₀ ∈ paddedWindow T pad)
@@ -222,7 +223,7 @@ lemma sp_exp_small (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 1 / 21) : Real.exp x ≤
   have hpos : 0 < Real.exp x := Real.exp_pos x
   nlinarith
 
-lemma sp_mesh_step (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_mesh_step (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ)
     (ht₀ : t₀ ∈ paddedWindow T pad) (z z' : Phase) (u δ r V : ℝ) (hr : 0 < r) (hV : 0 < V)
     (hrV : r ≤ V) (hδ0 : 0 ≤ δ) (hδ1 : δ * (21 * V) ≤ r) (hδ2 : δ * (21 * max 1 Cf) ≤ 1)
@@ -304,7 +305,7 @@ lemma sp_vol_box (c : Phase) (ρ1 ρ2 : ℝ) (h1 : 0 ≤ ρ1) (h2 : 0 ≤ ρ2) :
   rw [ENNReal.ofReal_mul sp_C0_nonneg, ENNReal.ofReal_mul sp_C0_nonneg]
   ring
 
-lemma sp_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (v : ℝ) (hv : t₀ + v ∈ Icc (-pad / 2) (T + pad / 2))
     (z' : Phase) (ρ1 ρ2 : ℝ) (h1 : 0 ≤ ρ1) (h2 : 0 ≤ ρ2) :
@@ -419,7 +420,7 @@ lemma sp_small_sc (pad : ℝ) (hp : 0 < pad) (N : ℕ) (hN : 1 ≤ N)
     exact h2
   linarith
 
-lemma sp_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma sp_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : 1 ≤ N)
     (hs : sc eH N ≤ pad / 6) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (r V : ℝ) (hr : 0 < r) (hV1 : V ≤ 1)
     (hrs : r ≤ V * sc eH N) (z' : Phase) :
@@ -525,7 +526,7 @@ lemma sp_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
     _ ≤ ENNReal.ofReal (sp_meet_C Cf * s * r ^ 2 * V ^ 4) := ENNReal.ofReal_le_ofReal hfinal
 
 theorem meet_probability_proof (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ r V : ℝ, 0 < r → V ≤ 1 → r ≤ V * sc eH N → ∀ z' : Phase,
         markLaw f t₀ {z | Meet φ N t₀ r V z z'} ≤ ENNReal.ofReal (C * sc eH N * r ^ 2 * V ^ 4) := by
   refine ⟨sp_meet_C Cf, sp_meet_C_pos Cf, ?_⟩

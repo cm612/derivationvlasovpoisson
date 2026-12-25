@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section6.Proofs.XvalMeasBase
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -137,9 +139,9 @@ theorem xv_work_meas {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N) (P : Prof) (Bs
   have hK : Continuous (fineK F.E F.Kt N) := (pi_core_continuous h.env.cut hε).sub h.ok.smoothed.smooth.continuous
   let kc : Config N × ℝ → Pos := fun p => fineK F.E F.Kt N ((xvPred (F := F) s i j p).1-(xvPred (F := F) s j i p).1)
   have hk : Measurable kc := hK.measurable.comp ((xv_pred_meas s i j P Bs T pad Cf cf h).fst.sub (xv_pred_meas s j i P Bs T pad Cf cf h).fst)
-  let scorec : ℝ × Phase → Pos := fun p => score F.E.f (RepulsiveChaos.tpClamp F.E.T p.1) p.2
+  let scorec : ℝ × Phase → Pos := fun p => F.E.s (RepulsiveChaos.tpClamp F.E.T p.1) p.2
   have hp := h.env.data.pad_pos
-  have hsc : Continuous scorec := (RepulsiveChaos.tp_score_continuousOn h.env.data.toRepulsive).comp_continuous
+  have hsc : Continuous scorec := (h.env.vel.cont).comp_continuous
     (((RepulsiveChaos.tpClamp_continuous _).comp continuous_fst).prodMk continuous_snd)
     (fun p => by
       change (RepulsiveChaos.tpClamp F.E.T p.1,p.2) ∈ paddedWindow F.E.T pad ×ˢ univ
@@ -165,6 +167,7 @@ theorem xv_work_meas {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N) (P : Prof) (Bs
     dsimp only [g,kc,coefc,scorec]
     rw [xv_pred_eq s i j (Z,t) P Bs T pad Cf cf h hh,xv_pred_eq s j i (Z,t) P Bs T pad Cf cf h hh,
       xv_path_eq s i (Z,t) ht',xv_path_eq s j (Z,t) ht',RepulsiveChaos.tpClamp_of_mem ht']
+    rw [ChaosF.S6.Pred.coef_eq_vel]
     rfl
   rw [he] at hi
   exact measurable_const.mul hi

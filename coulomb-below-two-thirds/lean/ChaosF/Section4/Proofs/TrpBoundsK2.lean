@@ -2,6 +2,8 @@ module
 public import ChaosF.Section4.Proofs.TrpAsm
 public import ChaosF.Section4.Proofs.PrcPairA
 public import ChaosF.Level1.Proofs.ShellDerivative
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `triple_sum_test`: helpers for the mean kernel bound `trp_meanK` (K2, prefix `trp_`)
 
@@ -115,15 +117,15 @@ lemma trp_kern_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) 
   have hcoef : 0 ≤ |charge N| * (2 * Cf) * (CK * (E.ε N) ^ (-δ)) :=
     mul_nonneg (mul_nonneg (abs_nonneg _) (by linarith)) (mul_nonneg hC (Real.rpow_nonneg hε.le _))
   have hψ0 : ∀ u : Pos, 0 ≤ trpPsi (3 - δ) u := fun u => trpPsi_nonneg _ u
-  unfold trpM
+  rw [trpM_eq_vel]
   dsimp only
   set τ := ro_cl (I.from' back) (I.to' back) t with hτdef
   set x := I.path E back τ z with hxdef
   set y := I.path E back τ w with hydef
-  have hs : ‖score E.f τ x - score E.f τ y‖ ≤ 2 * Cf := by
+  have hs : ‖E.s τ x - E.s τ y‖ ≤ 2 * Cf := by
     refine (norm_sub_le _ _).trans ?_
-    linarith [RepulsiveChaos.shell_score_norm_le hE.data.toRepulsive hτ x,
-      RepulsiveChaos.shell_score_norm_le hE.data.toRepulsive hτ y]
+    linarith [hE.vel.norm_le hτ x,
+      hE.vel.norm_le hτ y]
   rcases (norm_nonneg (x.1 - y.1)).lt_or_eq with hpos | h0
   · by_cases h2 : 2 < ‖x.1 - y.1‖
     · rw [trp_deriv_far hK h2]
@@ -139,7 +141,7 @@ lemma trp_kern_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) 
         have h := hχ.range (‖x.1 - y.1‖ / trpRs E N)
         rw [abs_le]; constructor <;> linarith [h.1, h.2]
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hq]
-      have hL : ‖(innerSL ℝ (score E.f τ x - score E.f τ y)).comp (fderiv ℝ K (x.1 - y.1))‖ ≤
+      have hL : ‖(innerSL ℝ (E.s τ x - E.s τ y)).comp (fderiv ℝ K (x.1 - y.1))‖ ≤
           (2 * Cf) * (CK * (E.ε N) ^ (-δ) * ‖x.1 - y.1‖ ^ (-(3 - δ))) := by
         refine (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul ?_ hD (norm_nonneg _) (by positivity))
         rw [innerSL_apply_norm]; exact hs

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonLargeFamily
 public import RepulsiveChaos.Likelihood.Outer.RowTests
 
@@ -48,7 +49,7 @@ theorem canon_shell_signed (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
       ∀ K : Pos → Pos,Continuous K → (∀ x,K (-x)= -K x) →
       (∀ x,‖K x‖≤B/r^2) → (∀ x,8*r<‖x‖ → K x=0) →
       ∀ w : ℝ → ℝ,Continuous w → (∀ u∈Icc 0 (scTau N),|w u|≤1) →
-      let H := fun z z'=>charge N*pcI E.f E.φ K t (scTau N) w z z'
+      let H := fun z z'=>charge N*gen_pcI E.s E.f E.φ K t (scTau N) w z z'
       (∀ z z',|H z z'|≤D*charge N/canonR N) ∧
       ∃ G : Set (Config N),MeasurableSet G ∧
         productLaw E.f t N Gᶜ≤ENNReal.ofReal (Real.exp (-(a+2)*likelihoodScale N)) ∧
@@ -64,7 +65,7 @@ theorem canon_shell_signed (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
   let p := likelihoodScale N
   let q := charge N
   let s := (a+3)*p
-  let H := pcI E.f E.φ K t τ w
+  let H := gen_pcI E.s E.f E.φ K t τ w
   let F := fun z z'=>q*H z z'
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hp : 0<p := Real.rpow_pos_of_pos hn _

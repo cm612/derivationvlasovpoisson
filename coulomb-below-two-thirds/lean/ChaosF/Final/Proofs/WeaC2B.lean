@@ -4,7 +4,7 @@ public import ChaosF.Final.Proofs.WeaC3
 
 /-! # Part W2: Lipschitz bounds of the density `rho_t` and of the current `J_t` (prefix `wc2b_`).
 
-Constants depend only on `C`, `c` (the `ChaosData` constants), `K` (the `WeakTest` bound) and `I = int e^(-c|v|) dv`. -/
+Constants depend only on `C`, `c` (the `BaseData` constants), `K` (the `WeakTest` bound) and `I = int e^(-c|v|) dv`. -/
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ namespace ChaosF
 open MeasureTheory Set Metric
 open scoped ENNReal ContDiff
 
-theorem wc2b_cd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_cd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : ContDiff ℝ ∞ (f t) := by
   have hm : MapsTo (fun z : Phase => (t, z)) univ (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     fun z _ => ⟨ht, mem_univ _⟩
@@ -22,7 +22,7 @@ theorem wc2b_cd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
   exact contDiffOn_univ.1 h2
 
 /-- Pointwise bound `|f_t(y,v)| <= C e^(-c|v|)`. -/
-theorem wc2b_f_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_f_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y v : Pos) : ‖f t (y, v)‖ ≤ C * Real.exp (-(c * ‖v‖)) := by
   have hc := hf.c_pos
   have h := wcb_rho_pt hf ht (y, v)
@@ -34,7 +34,7 @@ theorem wc2b_f_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
     _ = _ := by ring
 
 /-- Slices of `f_t` in the velocity variable are integrable, and `|rho_t(y)| <= C I e^(-c|y|)`. -/
-theorem wc2b_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) :
     Integrable (fun v : Pos => f t (y, v)) ∧
       ‖∫ v : Pos, f t (y, v)‖ ≤ C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * Real.exp (-(c * ‖y‖)) := by
@@ -51,12 +51,12 @@ theorem wc2b_slice_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
     _ = C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * Real.exp (-(c * ‖y‖)) := by
         rw [integral_const_mul]; ring
 
-theorem wc2b_rho_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_rho_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Measurable (fun y : Pos => ∫ v : Pos, f t (y, v)) :=
   ((wc3_cont_f hf ht).stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
 /-- The Lipschitz bound of the density: `|rho_t(y) - rho_t(y')| <= C I |y - y'|`. -/
-theorem wc2b_f_lip {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_f_lip {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (v y y' : Pos) :
     ‖f t (y, v) - f t (y', v)‖ ≤ C * Real.exp (-(c * ‖v‖)) * ‖y - y'‖ := by
   have hc : 0 < c := hf.c_pos
@@ -85,7 +85,7 @@ theorem wc2b_f_lip {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
     (mem_univ y') (mem_univ y)
   exact hmvt
 
-theorem wc2b_rho_lip {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc2b_rho_lip {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y y' : Pos) :
     |(∫ v : Pos, f t (y, v)) - ∫ v : Pos, f t (y', v)| ≤
       C * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * ‖y - y'‖ := by
@@ -144,7 +144,7 @@ theorem wc2b_G_lip {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest 
     _ ≤ K * ‖y - y'‖ := hmvt
 
 /-- The current is Lipschitz: `|J_t(y) - J_t(y')| <= 2 C K I |y - y'|`. -/
-theorem wc2b_J_lip {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc2b_J_lip {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y y' : Pos) :
     ‖testCurrent f φ t y - testCurrent f φ t y'‖ ≤
       2 * C * K * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * ‖y - y'‖ := by

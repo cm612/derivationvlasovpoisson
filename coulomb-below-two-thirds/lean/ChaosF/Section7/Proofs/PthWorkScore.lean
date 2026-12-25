@@ -3,6 +3,7 @@ module
 public import ChaosF.Section7.Proofs.PthWorkWeight
 public import ChaosF.Section7.Proofs.PthWorkFlow
 public import ChaosF.Section6.Proofs.PairCapFast
+public import ChaosF.Gen.EnvVel
 
 /-! # Relative score bounds on the work visit sets -/
 
@@ -20,7 +21,7 @@ theorem pth_work_score {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config 
     (b : Bool) (hw : scBf N / 2 ≤ pth_work_speed F L Z i j b) (t : ℝ)
     (ht : t ∈ Icc L.I.b L.T') (hy : ‖yv F L Z U b i j t‖ ≤ scRho N) :
     let X := fun a : Bool => let s := L.I.from' a
-      score F.E.f t (F.path s (Z s) i t) - score F.E.f t (F.path s (Z s) j t)
+      F.E.s t (F.path s (Z s) i t) - F.E.s t (F.path s (Z s) j t)
     ‖X b‖ ≤ 4 * |Cf| * pth_work_speed F L Z i j b ∧
       ‖X (!b) - X b‖ ≤ |Cf| * Real.exp (max 1 Cf) * (dvv F L Z i + dvv F L Z j) := by
   intro X
@@ -34,8 +35,8 @@ theorem pth_work_score {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config 
   have hwin : t ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [(hsetup b).ok.start, ha.1, hc.pad_pos],
       by linarith [hst.2, (hsetup b).ok.stop, hc.pad_pos]⟩
-  have hscore (z z' : Phase) : ‖score F.E.f t z - score F.E.f t z'‖ ≤ Cf * ‖z - z'‖ :=
-    RepulsiveChaos.shell_score_lip hc.toRepulsive hwin z z'
+  have hscore (z z' : Phase) : ‖F.E.s t z - F.E.s t z'‖ ≤ Cf * ‖z - z'‖ :=
+    (hsetup b).env.vel.lip hwin z z'
   have hn : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
   have hρR : scRho N ≤ scRf N := by
     unfold scRho scRf powScale
@@ -73,8 +74,8 @@ theorem pth_work_score {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config 
     have hw₀ : 0 ≤ w := wdef ▸ norm_nonneg _
     rw [abs_of_pos hc.C_pos]
     nlinarith [mul_nonneg hc.C_pos.le hw₀]
-  · let q (l : Fin N) := score F.E.f t (F.path L.I.b (Z L.I.b) l t) -
-        score F.E.f t (F.path L.I.a (Z L.I.a) l t)
+  · let q (l : Fin N) := F.E.s t (F.path L.I.b (Z L.I.b) l t) -
+        F.E.s t (F.path L.I.a (Z L.I.a) l t)
     have hq (l : Fin N) : ‖q l‖ ≤ Cf * (Real.exp (max 1 Cf) * dvv F L Z l) :=
       (hscore _ _).trans (mul_le_mul_of_nonneg_left
         (pth_work_flow F L Z P Bs T pad Cf cf Λ hN (hsetup false) hok hz l t ha) hc.C_pos.le)

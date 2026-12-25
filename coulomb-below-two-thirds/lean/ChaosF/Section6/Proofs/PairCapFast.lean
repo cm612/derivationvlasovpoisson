@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section6.Proofs.PairCapGeometry
 public import RepulsiveChaos.Likelihood.ShellProof
+public import ChaosF.Section6.Proofs.VelBridge
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -22,9 +24,8 @@ theorem cap_rel_vel_bound {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P : Pro
     ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t (h.env.flow.deriv s (hwin s h.mem) t (hwin t ht) _)).sub
     ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t (h.env.flow.deriv s (hwin s h.mem) t (hwin t ht) _))
   have he (t : ℝ) (ht : t ∈ Icc F.α F.θ) (x : Pos) : ‖E F.E.f t x‖ ≤ Cf := by
-    have hh := h.env.data.field_score_derivatives t (hwin t ht) (x,0) 0 (by omega)
-    simp only [norm_iteratedFDeriv_zero] at hh
-    linarith [norm_nonneg (score F.E.f t (x,0))]
+    have hh := h.env.base.field_derivatives t (hwin t ht) (x,0) 0 (by omega)
+    simpa only [norm_iteratedFDeriv_zero] using hh
   have ha (t : ℝ) (ht : t ∈ Icc F.α F.θ) : ‖A t‖ ≤ 2*Cf :=
     (norm_sub_le _ _).trans (by linarith [he t ht (F.path s Z i t).1,he t ht (F.path s Z j t).1])
   intro t ht
@@ -120,11 +121,10 @@ theorem cap_fast_projection {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P : P
     have hphase : ‖F.rel s Z i j t‖ ≤ 2*w := by rw [Prod.norm_def]; exact max_le (by linarith) hv
     have hwin : t ∈ paddedWindow F.E.T pad := ⟨by linarith [h.ok.start,h.mem.1,ht.1,h.env.data.pad_pos],by linarith [h.ok.stop,ht.2,h.env.data.pad_pos]⟩
     have hω := hP.ω.2.1 (w/scBf N)
-    unfold Pred.coef
-    rw [norm_smul,Real.norm_of_nonneg hω.1]
+    rw [ChaosF.S6.Pred.coef_eq_vel, norm_smul,Real.norm_of_nonneg hω.1]
     calc
-      _ ≤ ‖score F.E.f t (F.path s Z i t) - score F.E.f t (F.path s Z j t)‖ :=
+      _ ≤ ‖F.E.s t (F.path s Z i t) - F.E.s t (F.path s Z j t)‖ :=
         mul_le_of_le_one_left (norm_nonneg _) hω.2
-      _ ≤ Cf*‖F.rel s Z i j t‖ := RepulsiveChaos.shell_score_lip h.env.data.toRepulsive hwin _ _
+      _ ≤ Cf*‖F.rel s Z i j t‖ := h.env.vel.lip hwin _ _
       _ ≤ _ := by nlinarith [h.env.data.C_pos]
 end ChaosF.Proofs

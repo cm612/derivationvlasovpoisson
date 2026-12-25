@@ -72,7 +72,7 @@ lemma sgi_perm_pair {N : ℕ} (z o a b : Fin N) (hzo : z ≠ o) (hab : a ≠ b) 
 
 /-- Exchangeability of an ordered pair of distinct particles along the flow. -/
 lemma sgi_exch_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (h : Phase × Phase → ℝ) (hh : Measurable h)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (h : Phase × Phase → ℝ) (hh : Measurable h)
     (a b : Fin N) (hab : a ≠ b) :
     ∫ Z, h (particleFlow ζ β t Z a, particleFlow ζ β t Z b) ∂(productLaw f 0 N) =
       ∫ Z, h (particleFlow ζ β t Z ⟨0, by omega⟩, particleFlow ζ β t Z ⟨1, by omega⟩) ∂(productLaw f 0 N) := by
@@ -107,7 +107,7 @@ lemma sgi_exch_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
 
 /-- The force sum in pair form: `E[N^-1 sum_i <psi(Z_i), F_i>] = (1 - N^-1) * pair-marginal integral`. -/
 lemma sgi_force_sum (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (ψ : Phase → Pos) (hψm : Measurable ψ)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (ψ : Phase → Pos) (hψm : Measurable ψ)
     (B : ℝ) (hψB : ∀ z, ‖ψ z‖ ≤ B) :
     ∫ Z, (N : ℝ)⁻¹ * ∑ i, inner ℝ (ψ (particleFlow ζ β t Z i)) (newtonForce ζ β (particleFlow ζ β t Z) i)
         ∂(productLaw f 0 N) =
@@ -128,7 +128,7 @@ lemma sgi_force_sum (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
   have hhb : ∀ w, ‖h w‖ ≤ B * (8 / coreRadius β N ^ 2) := by
     intro w
     exact (norm_inner_le_norm _ _).trans (mul_le_mul (hψB _) (hKb _) (norm_nonneg _) hB0)
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hF : ∀ (Y : Config N) (i : Fin N), inner ℝ (ψ (Y i)) (newtonForce ζ β Y i) =
       (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i, h (Y i, Y j) := by
     intro Y i
@@ -190,7 +190,7 @@ open scoped ENNReal ContDiff
 /-- A1 (flux identity at a fixed time, particle form): `int <psi, J_u> = E[ N^-1 sum_i <psi(Z_i(u)), F_i(u)> ]
 - int <psi, E_N> dg_u`, from the defining identity `sgaIsFlux` and `sgi_force_sum`. -/
 theorem sga_A1 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ)
-    (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos)
+    (hf : BaseData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos)
     (hJ : sgaIsFlux ζ β T f N hN J) (u : ℝ) (hu : u ∈ Icc 0 T)
     (ψ : Phase → Pos) (hψ : Measurable ψ) (B : ℝ) (hB : ∀ z, ‖ψ z‖ ≤ B) :
     ∫ z, inner ℝ (ψ z) (J u z) =

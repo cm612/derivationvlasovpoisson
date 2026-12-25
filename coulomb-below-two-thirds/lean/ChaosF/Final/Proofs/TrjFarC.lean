@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.TrjFarB
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3` (fixed-time centred estimate): the main theorem `trf_centred` (prefix `trf_`)
 
@@ -48,7 +49,7 @@ lemma trf_sampleGood_absorb {N : ℕ} (a C₀ : ℝ) (μ : Measure (ChaosF.Confi
 (constant `1`), for all large `N` and `t ∈ [0,T]`, on a good set of configurations
 `∑_i ‖∑_{j≠i} q K_D(x_i - x_j) - E_t(x_i)‖ ≤ C N D`, `D = N^(-1/3)`, `q = 1/N`. -/
 theorem trf_centred (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → ChaosF.Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+    ∀ f : ℝ → ChaosF.Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (ChaosF.Config N), ChaosF.SampleGood a 1 (ChaosF.productLaw f t N) G ∧
         ∀ Z ∈ G, ∑ i : Fin N,
           ‖∑ j ∈ univ.erase i, ChaosF.charge N • trfK N ((Z i).1 - (Z j).1) - ChaosF.E f t (Z i).1‖

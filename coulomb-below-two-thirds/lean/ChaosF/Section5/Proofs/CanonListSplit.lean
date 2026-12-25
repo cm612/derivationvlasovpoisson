@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonListAlgebra
 
 @[expose] public section
@@ -14,7 +15,7 @@ theorem canon_pcI_add {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
     (ho₁ : ∀ x,K₁ (-x)= -K₁ x) (ho₂ : ∀ x,K₂ (-x)= -K₂ x)
     (M : ℝ) (hb₁ : ∀ x,‖K₁ x‖≤M) (hb₂ : ∀ x,‖K₂ x‖≤M)
     (w : ℝ → ℝ) (hw : Continuous w) (z z' : Phase) :
-    pcI E.f E.φ K t τ w z z'=pcI E.f E.φ K₁ t τ w z z'+pcI E.f E.φ K₂ t τ w z z' := by
+    gen_pcI E.s E.f E.φ K t τ w z z'=gen_pcI E.s E.f E.φ K₁ t τ w z z'+gen_pcI E.s E.f E.φ K₂ t τ w z z' := by
   let P : ℕ → Pos → Pos := fun j=>if j=0 then K₁ else K₂
   have hsum (x : Pos) : K x=∑ j∈Finset.range 2,P j x := by
     rw [Finset.sum_range_succ,Finset.sum_range_succ]
@@ -27,8 +28,8 @@ theorem canon_pcI_add {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
     split
     · exact hb₁ x
     · exact hb₂ x
-  unfold pcI
-  rw [pc_time_integral_sum hE.data.toRepulsive hE.flow ht hcov hsum hPc hPo hPb hw z z',
+  unfold gen_pcI
+  rw [gen_pc_time_integral_sum hE.data.toDensData hE.vel hE.flow ht hcov hsum hPc hPo hPb hw z z',
     Finset.sum_range_succ,Finset.sum_range_succ]
   simp [P]
 
@@ -42,14 +43,14 @@ theorem canon_weight_split {E : Env} {pad C c t : ℝ} (hE : E.Good pad C c)
     let K := midK χ Kt N
     let K₁ := radialForce χ K (canonR N)
     let K₂ := fun x=>K x-K₁ x
-    let F := fun K z z'=>charge N*pcI E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z'
+    let F := fun K z z'=>charge N*gen_pcI E.s E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z'
     (∀ z z',F K z z'=F K₁ z z'+F K₂ z z') ∧
       (∀ z z',F K₁ z z'=F K₁ z' z) ∧ (∀ z z',F K₂ z z'=F K₂ z' z) := by
   let τ := scTau N
   let K := midK χ Kt N
   let K₁ := radialForce χ K (canonR N)
   let K₂ := fun x=>K x-K₁ x
-  let F := fun K z z'=>charge N*pcI E.f E.φ K t τ (canonWeight τ b) z z'
+  let F := fun K z z'=>charge N*gen_pcI E.s E.f E.φ K t τ (canonWeight τ b) z z'
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hτ : 0<τ := Real.rpow_pos_of_pos hn _
   have hρ : 0<scRho N := Real.rpow_pos_of_pos hn _
@@ -89,13 +90,12 @@ theorem canon_weight_split {E : Env} {pad C c t : ℝ} (hE : E.Good pad C c)
       (fun x=>(hK₁bd x).trans (by linarith)) hK₂bd (canonWeight τ b) (canonWeight_cont τ b) z z',
       mul_add]
   have hsym (K' : Pos → Pos) (ho' : ∀ x,K' (-x)= -K' x) (z z' : Phase) : F K' z z'=F K' z' z := by
-    unfold F pcI
+    unfold F gen_pcI
     congr 1
     apply setIntegral_congr_fun measurableSet_Icc
     intro u hu
-    have hs : t+u∈paddedWindow E.T pad := hcov ⟨by linarith [hu.1],by linarith [hu.2]⟩
     dsimp only
-    rw [tp_centredScore_symm hE.data.toRepulsive ho' hs]
+    rw [gen_centred_symm E.s E.f K' ho' (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')]
   exact ⟨hsum,hsym K₁ ho₁,hsym K₂ ho₂⟩
 
 end ChaosF.Proofs

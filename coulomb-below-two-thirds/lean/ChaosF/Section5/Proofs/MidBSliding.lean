@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.MidTransportPair
 public import ChaosF.Section5.Proofs.MidEndpointSum
 
@@ -7,25 +8,10 @@ namespace ChaosF.Proofs
 open S5 Set Finset Classical MeasureTheory RepulsiveChaos
 
 theorem mid_centred_uniform {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
-    (K : Pos→Pos) (M : ℝ) (hM : 0≤M) (hKb : ∀ x,‖K x‖≤M)
+    (K : Pos→Pos) (hKodd : ∀ x,K (-x)= -K x) (M : ℝ) (hM : 0≤M) (hKb : ∀ x,‖K x‖≤M)
     (s : ℝ) (hs : s∈paddedWindow E.T pad) (x y : Phase) :
-    ‖centredScore E.f K s x y‖≤8*Cf*M := by
-  let μ := markLaw E.f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
-  have hCf := hE.data.C_pos
-  have hb (x y : Phase) : ‖pairScore E.f K s x y‖≤2*Cf*M := by
-    have h := tp_pairScore_norm_le (f:=E.f) hKb s x y
-    have hx := (score_E_bounds hE.data.toRepulsive hs x).1
-    have hy := (score_E_bounds hE.data.toRepulsive hs y).1
-    exact h.trans (by nlinarith only [mul_le_mul_of_nonneg_right (add_le_add hx hy) hM])
-  have ha (x : Phase) : ‖∫ y,pairScore E.f K s x y ∂μ‖≤2*Cf*M :=
-    by simpa using (norm_integral_le_of_norm_le_const (μ:=μ) (ae_of_all μ fun y=>hb x y))
-  have ha' (y : Phase) : ‖∫ x,pairScore E.f K s x y ∂μ‖≤2*Cf*M :=
-    by simpa using (norm_integral_le_of_norm_le_const (μ:=μ) (ae_of_all μ fun x=>hb x y))
-  have hm : ‖∫ x,∫ y,pairScore E.f K s x y ∂μ ∂μ‖≤2*Cf*M :=
-    by simpa using (norm_integral_le_of_norm_le_const (μ:=μ) (ae_of_all μ ha))
-  unfold centredScore centreKernel
-  exact (tp_four_norm _ _ _ _).trans (by linarith only [hb x y,ha x,ha' y,hm])
+    ‖centredS E.s E.f K s x y‖≤8*Cf*M :=
+  gen_centred_norm_le hE.data.toDensData hE.vel hs K hKodd M hKb x y
 
 theorem mid_sliding_bound (F : ℝ→ℝ) (s t τ a b B : ℝ) (hst : s≤t) (hτ : 0≤τ)
     (hs : s∈Icc a b) (ht : t+τ∈Icc a b) (hB : 0≤B)
@@ -55,19 +41,19 @@ theorem mid_B_sliding_pair {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pa
     (K : Pos→Pos) (hKc : Continuous K) (hKodd : ∀ x,K (-x)= -K x)
     (M : ℝ) (hM : 0≤M) (hKb : ∀ x,‖K x‖≤M)
     (x y : Phase) (s t : ℝ) (hs : s∈Icc I.a I.b) (ht : t∈Icc I.a I.b) (hst : s≤t) :
-    |primitiveB E.f E.φ K N τ t (E.φ t I.a x) (E.φ t I.a y)-
-      primitiveB E.f E.φ K N τ s (E.φ s I.a x) (E.φ s I.a y)|≤
+    |primitiveBS E.s E.f E.φ K N τ t (E.φ t I.a x) (E.φ t I.a y)-
+      primitiveBS E.s E.f E.φ K N τ s (E.φ s I.a x) (E.φ s I.a y)|≤
       charge N/τ*(16*Cf*M)*(t-s) := by
-  let F := fun u=>centredScore E.f K u (E.φ u I.a x) (E.φ u I.a y)
+  let F := fun u=>centredS E.s E.f K u (E.φ u I.a x) (E.φ u I.a y)
   have hwin (u : ℝ) (hu : u∈Icc I.a (I.b+τ)) : u∈paddedWindow E.T pad :=
     ⟨by linarith [hI.start,hu.1,hE.data.pad_pos],by linarith [hI.stop,hu.2,hE.data.pad_pos]⟩
   have ha := hwin I.a ⟨le_rfl,by linarith [hI.order]⟩
-  have hFc : ContinuousOn F (Icc I.a (I.b+τ)) := (tp_G_continuousOn hE.data.toRepulsive hKc hKodd hKb hM hE.flow ha x y).mono hwin
-  have he (u : ℝ) (hu : u∈Icc I.a I.b) : primitiveB E.f E.φ K N τ u (E.φ u I.a x) (E.φ u I.a y)=
+  have hFc : ContinuousOn F (Icc I.a (I.b+τ)) := (gen_G_continuousOn hE.data.toDensData hE.vel hKc hKodd hKb hM hE.flow ha x y).mono hwin
+  have he (u : ℝ) (hu : u∈Icc I.a I.b) : primitiveBS E.s E.f E.φ K N τ u (E.φ u I.a x) (E.φ u I.a y)=
       (charge N/τ)*(∫ v in u..u+τ,F v) := by
-    unfold primitiveB
+    unfold primitiveBS
     rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hτ.le]
-    have hfun : (∫ v in (0:ℝ)..τ,τ⁻¹*centredScore E.f K (u+v) (E.φ (u+v) u (E.φ u I.a x)) (E.φ (u+v) u (E.φ u I.a y)))=
+    have hfun : (∫ v in (0:ℝ)..τ,τ⁻¹*centredS E.s E.f K (u+v) (E.φ (u+v) u (E.φ u I.a x)) (E.φ (u+v) u (E.φ u I.a y)))=
         ∫ v in (0:ℝ)..τ,τ⁻¹*F (v+u) := by
       apply intervalIntegral.integral_congr
       intro v hv
@@ -81,7 +67,7 @@ theorem mid_B_sliding_pair {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pa
   rw [he t ht,he s hs,←mul_sub,abs_mul,abs_of_nonneg (by unfold charge; positivity)]
   have hbound := mid_sliding_bound F s t τ I.a (I.b+τ) (8*Cf*M) hst hτ.le
     ⟨hs.1,by linarith [hs.2]⟩ ⟨by linarith [ht.1],by linarith [ht.2]⟩
-    (by positivity [hE.data.C_pos]) hFc (fun u hu=>mid_centred_uniform hE K M hM hKb u (hwin u hu) _ _)
+    (by positivity [hE.data.C_pos]) hFc (fun u hu=>mid_centred_uniform hE K hKodd M hM hKb u (hwin u hu) _ _)
   exact (mul_le_mul_of_nonneg_left hbound (by unfold charge; positivity)).trans_eq (by ring)
 
 end ChaosF.Proofs
