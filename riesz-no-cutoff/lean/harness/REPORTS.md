@@ -1842,3 +1842,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — joint normalized initial log jets
 
 `w1_perturb_joint_log_jets` proves all positive joint phase/rescaled-parameter log derivatives through order four, including the true normalizing partition, with a constant independent of m and ell on the enlarged reserve box. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — exact weighted joint initial datum jets
+
+`w1_perturb_joint_initial_jets` proves weighted X_r derivatives of the exact normalized initial perturbation in rescaled p=m^9η joint phase/parameter variables, r≤4, all reserve parameters, uniform in m, ell and frozen blocks. All initial inputs of the ODE-first Picard joint-jet estimate are now discharged. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
