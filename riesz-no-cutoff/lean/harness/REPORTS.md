@@ -1010,3 +1010,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Added `sp_exists_classicalSolution`: an actual `IsClassicalVlasovOnInterval α (spTau α hα hα2 - 1) f` for every `1 < α < 2`, hence a classical solution on `[0,spTau]`. The proof uses the positive Gaussian transport construction, field integrability, and the Vlasov equation with the self-consistent Riesz field.
 - Checks — independently rebuilt all three convolution modules and the classical adapter with both strict options; full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19739 jobs. All 47 new public declarations use only standard axioms; the three principal declarations print exactly `[propext, Classical.choice, Quot.sound]`. The adapter has a declaration-local 400000 heartbeat override.
 - `smy34upmq/m1` accepted and ended. This closes the classical-regularity gap, not `exists_strongProfile` or `exists_flatProfile`: interval length, all-order Schwartz/log-derivative bounds, and `α = 2` remain open. Replacement `smy36mv1e` takes the time-strip extension. E3/E4 remain the highest-priority open exact-Coulomb inputs and are assigned to `smy35z8vi` and `smy3569u3`.
+
+
+## 2026-12-25 — E4 increment decomposition support
+
+- Branch/code: `team-b/main` `0afbeecedb13476ce85897f03c28573cfb7a3a19`.
+- Proved `inde_l2_decomp`: normalized distinct-triple second moment bounded by the `6/N` residual term and `2∫q²`, with the pair projection and its centred residual identified. Instantiated it for the three-particle dot kernel in `tripleDot_l2_decomp`, using the correct row/column Cauchy–Schwarz roles.
+- Proved `empiricalMean_sq_le` and `orderedPair_decomp_residual`: the centred empirical mean has the `N⁻¹∫f²` bound, and the ordered off-diagonal pair residual has the explicit `N⁻²` factor. `pairCenteredKernel` expands to `h-row-col+overall`, with the `(N-1)/N` projection term as required.
+- Integrated all three modules under `ProofsB/E4Inc/`. Independently rebuilt the `IndAPi/IndA2/IndA3/IndEAbsA/IndEAbs` dependency chain and then all submissions with both strict options. Full `lake build RieszChaos` succeeded with 19757 jobs. All 11 public declarations use only standard axioms; the four principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- These are support components, not `ExactCoulombTruncatedIncrementBound`, `hRes`, or either quadratic-supremum bound. `smy3569u3/m1` accepted and ended. Replacement `smy36v18j` takes only hInc and its physical-kernel bridge; E3 remains assigned to `smy35z8vi`.
