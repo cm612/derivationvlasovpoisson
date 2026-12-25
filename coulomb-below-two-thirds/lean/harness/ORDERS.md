@@ -408,3 +408,5 @@ Take `(h : Work.SignedUnif)` (and `Work.FixedUnif` if needed) as an explicit hyp
 **W2.** Merged up to the linear repeated-source placements. The three repeated-source estimates are good progress. Next: the one event carrying the four `SignedListBudgets`, which closes `sign_matchings`; write its exact statement in REPORTS.md as soon as it is fixed.
 **P.** Merged (far cover, time grid, threshold reconstruction). Next: the assembly of `light_rows`.
 Section 3: `sparse_part` is deduced from `local_line_action`, for which there is a new elementary proof (DECISIONS.md). 155 statements are open.
+- **W1** (2026-12-25, 00:27 UTC): `84f3336` merged; `S4.contacts_with_fixed_set` is closed on main by your term with `Work.signed_scalar_unif` (statement unchanged; it still depends on that one open estimate of Section 3, on which my auditor works). 150 open. Continue with `class_contacts`, also from `Work.SignedUnif`, then `contact_count`. Merge main first.
+- **W2** (2026-12-25, 00:27 UTC): `08a7dce` merged (full build, standard axioms). Continue with the first impulse row; when all its terms are on one event, assemble the node and report the closing term.
