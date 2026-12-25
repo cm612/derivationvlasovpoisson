@@ -1075,3 +1075,7 @@ Part B, VarSup/OperatorSeries. C3 varSupOpDegree_sum for absolutely convergent o
 ### 2026-12-25 17:24 UTC — Control rows and columns under kernel operations
 
 Part B, VarSup/Uniform. C3 VarSupUniform.schur, flip, add, comp. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Bound joint kernel pairings by an integrable envelope
+
+Part B, VarSup/Joint. C6 varSup_joint for Schur or HS majorants. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
