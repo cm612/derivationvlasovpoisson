@@ -1694,3 +1694,7 @@ Uniform bounds on all positive-order Japanese-bracket derivatives. Pinned Lean c
 ### W1 — 2026-12-25 — uniform affine potential derivatives
 
 Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — evolved log jets from inverse characteristic jets
+
+`w1_param_log_from_inverse_jets`: exact evolved log-jet estimate from the three inverse-characteristic parameter jets, with uniform K_L and no extra m exponent. The inverse-flow parameter jet estimate remains an explicit analytic input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
