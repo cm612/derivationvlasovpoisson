@@ -58,7 +58,7 @@ theorem current_list_comparison {ι : Type*} [Fintype ι] [LinearOrder ι]
   have hsig := frame_fine_signed_restrict C U hUC (fun i j=>v i j-z i j) K₃ e₂ hK₃ hsym hrow hsigned
   have hsig' : |frameFinePairs U v-frameFinePairs U z|≤e₂+2*K₃*D := by
     rw [frame_fine_pairs_sub]
-    exact hsig.trans (add_le_add_left (mul_le_mul_of_nonneg_left (hCQ.trans hQ) (by positivity)) e₂)
+    exact hsig.trans (add_le_add_right (mul_le_mul_of_nonneg_left (hCQ.trans hQ) (show 0≤2*K₃ by positivity)) e₂)
   have hsum : |frameFinePairs A w-frameFinePairs B z|≤
       |frameFinePairs A w-frameFinePairs U w|+|frameFinePairs U w-frameFinePairs U v|+
       |frameFinePairs U v-frameFinePairs U z|+|frameFinePairs U z-frameFinePairs B z| := by

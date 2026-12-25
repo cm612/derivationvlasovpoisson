@@ -1,5 +1,6 @@
 module
 public import ChaosF.Section6.Proofs.CurrentOffsetJoint
+public import ChaosF.Section6.Proofs.OffsetsToProduct
 
 @[expose] public section
 namespace ChaosF.Proofs

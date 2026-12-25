@@ -1,10 +1,13 @@
 module
-public import ChaosF.Section6.Proofs.OffsetsToProduct
+public import ChaosF.Setting.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import ChaosF.Section6.Proofs.CurrentSectionChoice
 
 @[expose] public section
 namespace ChaosF.Proofs
-open MeasureTheory Set Classical ChaosF.S6
+open MeasureTheory Set Classical
 open scoped ENNReal
 
 noncomputable def currentOffsetUp {N : ℕ} (r : ℝ) (Z : Config N) (ξ : Fin N→Pos) : Config N :=
@@ -21,6 +24,23 @@ theorem current_offset_down_up {N : ℕ} (r : ℝ) (Z : Config N) (ξ : Fin N→
     currentOffsetDown r (currentOffsetUp r Z ξ) ξ=Z := by
   funext i
   simp [currentOffsetUp,currentOffsetDown]
+
+/- Translation on the finite Cartesian product; retained here so
+that the joint measurable change of variables does not import the
+conditional density theory of the predictor. -/
+theorem current_offset_translate {N : ℕ} (r : ℝ) (ξ : Fin N → Pos) (G : (Fin N → Phase) → ℝ≥0∞) (hG : Measurable G) :
+    ∫⁻ Z, G Z = ∫⁻ Zh : Fin N → Phase, G (fun i => ((Zh i).1 - r • ξ i, (Zh i).2)) := by
+  have hP : (volume : Measure Phase).IsAddRightInvariant := by
+    rw [Measure.volume_eq_prod]; infer_instance
+  let c : Fin N → Phase := fun i => (-(r • ξ i), (0 : Pos))
+  have hmp : MeasurePreserving (fun Zh : Fin N → Phase => fun i => Zh i + c i)
+      (Measure.pi fun _ : Fin N => (volume : Measure Phase)) (Measure.pi fun _ : Fin N => (volume : Measure Phase)) :=
+    measurePreserving_pi _ _ (fun i => measurePreserving_add_right volume (c i))
+  rw [volume_pi, ← hmp.lintegral_comp hG]
+  refine lintegral_congr fun Zh => ?_
+  congr 1
+  funext i
+  simp [c, Prod.ext_iff, sub_eq_add_neg]
 
 set_option maxHeartbeats 700000 in
 /-- The same joint change of variables as offsets_to_product, now for
@@ -55,10 +75,11 @@ theorem current_offset_joint_mass {N : ℕ} (r : ℝ)
   have hMb : Measurable (fun ξ=>μ (B ξ)) := measurable_measure_prodMk_left hH
   have hMass' : (ν.prod μ) H=∫⁻ ξ,ψ ξ*μ (B ξ) := by
     rw [hMass,hν,lintegral_withDensity_eq_lintegral_mul volume hψ hMb]
+    rfl
   have hsec (ξ : Fin N→Pos) :
       μ (B ξ)=∫⁻ Zh, (Gᶜ.indicator (fun x : Config N×(Fin N→Pos) => f (currentOffsetDown r x.1 x.2))) (Zh,ξ) := by
     rw [hμ,withDensity_apply _ (hB ξ),←lintegral_indicator (hB ξ)]
-    rw [op_translate r ξ _ (hf.indicator (hB ξ))]
+    rw [current_offset_translate r ξ _ (hf.indicator (hB ξ))]
     apply lintegral_congr
     intro Zh
     change (B ξ).indicator f (currentOffsetDown r Zh ξ)=_
@@ -91,6 +112,9 @@ theorem current_offset_joint_mass {N : ℕ} (r : ℝ)
     by_cases hz : (Zh,ξ)∈Gᶜ
     · simp only [Set.indicator_of_mem hz]
     · simp only [Set.indicator_of_notMem hz,mul_zero]
+  haveI : SigmaFinite (volume : Measure Phase) := by rw [Measure.volume_eq_prod]; infer_instance
+  haveI : SigmaFinite (volume : Measure (Config N)) := by rw [volume_pi]; infer_instance
+  haveI : SigmaFinite (volume : Measure (Fin N→Pos)) := by rw [volume_pi]; infer_instance
   have hswap : (∫⁻ ξ : Fin N→Pos,∫⁻ Zh : Config N,J (Zh,ξ))=∫⁻ Zh : Config N,∫⁻ ξ : Fin N→Pos,J (Zh,ξ) :=
     lintegral_lintegral_swap (μ:=(volume : Measure (Fin N→Pos))) (ν:=(volume : Measure (Config N)))
       (hJ.comp measurable_swap).aemeasurable

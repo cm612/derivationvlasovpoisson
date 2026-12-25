@@ -1,23 +1,11 @@
 module
+public import ChaosF.Section6.Proofs.CurrentRowCore
 public import ChaosF.Section6.Proofs.PairCapAssembly
 public import ChaosF.Section6.PredDefs
 public import ChaosF.Section4.Proofs.FrameFineCanonicalCompare
 @[expose] public section
 namespace ChaosF.Proofs
 open Finset Classical Set ChaosF.S6
-
-/-- A capped weight supported on at most m nonzero partners per row
-has the corresponding row cap. The deletion price counts the deleted
-labels, not all partners. -/
-theorem current_row_from_degree {ι : Type*} [DecidableEq ι]
-    (S : Finset ι) (w : ι→ι→ℝ) (m : ℕ) (K : ℝ) (hK : 0≤K)
-    (hdegree : ∀ i∈S,((S.erase i).filter (fun j=>w i j≠0)).card≤m)
-    (hcap : ∀ i∈S,∀ j∈S.erase i,|w i j|≤K) :
-    ∀ i∈S,∑ j∈S.erase i,|w i j|≤(m:ℝ)*K := by
-  intro i hi
-  have h := pi_deleted_rows S {i} w m K hK hdegree hcap
-  have he : S∩{i}={i} := Finset.inter_eq_right.mpr (Finset.singleton_subset_iff.mpr hi)
-  simpa only [he,sum_singleton,Finset.card_singleton,Nat.cast_one,mul_one] using h
 
 theorem current_canon_degree {N : ℕ} (F : Pred) (s : ℝ) (Z : Config N)
     (A : ℝ) (m : ℕ) (S : Finset (Fin N)) (w : Fin N→Fin N→ℝ)
