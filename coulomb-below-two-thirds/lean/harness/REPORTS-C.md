@@ -971,3 +971,7 @@ Part B, VarSup/PosteriorMeasure. varSup_posteriorPointwiseAffinity_eq_densityInt
 ### 2026-12-25 17:03 UTC — Extend the initial likelihood concentration to arbitrary Riesz flows
 
 Part B, VarSup/PosteriorGood. varSup_hoeffding_goodPoint_P0_proof (postα := α) uses the inverse flow on collision-free configurations. The exceptional collision set is null by absolute continuity. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Sum the kernel majorant on a common short interval
+
+Part B, VarSup/FrameMajorant. C6 proved varSup_frame_majorant hf hΦ hα D hD for any fixed finite coefficient D. The short interval is chosen before t. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
