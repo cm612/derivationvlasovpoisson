@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.ContactBlockFinal
 public import ChaosF.Section4.Proofs.ContactClassAssembly
 public import ChaosF.Section3.WorkBounds
 public import ChaosF.Section4.Proofs.ContactUniformAssembly
@@ -124,8 +125,8 @@ theorem block_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
         ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l),
-          ((Finset.univ.filter fun i => i ∉ (R.inner E Z te j).J ∧ ∃ i' ∈ (R.inner E Z te j).J, ((R.inner E Z te j).graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
-  sorry
+          ((Finset.univ.filter fun i => i ∉ (R.inner E Z te j).J ∧ ∃ i' ∈ (R.inner E Z te j).J, ((R.inner E Z te j).graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) :=
+  ChaosF.Proofs.block_contacts_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif
 
 /-! ## Tests for the pairs, at the start of a step -/
 

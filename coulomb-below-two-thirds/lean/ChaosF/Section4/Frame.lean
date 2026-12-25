@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.ContactCountFinal
 public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedProb
 public import ChaosF.Section4.Proofs.TestedAnd
@@ -75,8 +76,8 @@ theorem contact_count (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
         ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l), (((R.inner E Z te j).touched Z).card : ℝ) ≤
-          C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
-  sorry
+          C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) :=
+  ChaosF.Proofs.contact_count_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif
 
 /-- **Lemma `S:step`** (L3498-4169), in both directions. -/
 theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
