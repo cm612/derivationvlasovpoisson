@@ -922,3 +922,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 15:03 UTC — eq:aff-mod, exact two-coordinate force moment
 
 `w1_lintegral_pair_pi`, `w1_pair_pi_sum_le` in `InfoData/PairMoment.lean` compile with the pinned toolchain and only the three standard axioms. The pair identity holds for any nonnegative measurable kernel, without a bounded-kernel assumption; the ordered-pair sum has the exact N(N−1) prefactor. This supports the true Coulomb force in the O(N) transport-rate bound after its 1/N normalization. No frozen statement changes. `Fixed.lean` is now actually compiled from main (the three known open nodes remain); the exact pullback, one-particle derivative identities, and parameter-family interface are next in the checker.
+
+### W1 — 2026-12-25 15:12 UTC — eq:aff-mod, Vlasov cancellation at the frozen regularity
+
+`AffinityRate.lean` compiled against the actual `RieszChaos.Information.Fixed` module: `w1_fixed_score_inner`, `w1_fixed_space_deriv` and `w1_fixed_vlasov_rate` have exactly the three standard axioms. The closed-strip transport derivative for f along a Newton velocity (v,A) is f times the velocity score paired with A−E, so the full spatial streaming term cancels by the frozen Vlasov equation, at the prescribed C¹ regularity including endpoints. This removes a separate derivative-tail estimate for the moving density and leaves the uniform force moment and the explicit fixed-weight derivative. The statement and assumptions are unchanged.
