@@ -992,3 +992,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:11 UTC — N3 translate scale packaging
 
 `mid_translation_scale_small` (MidTranslateSmall.lean) proves algebraically from the first actual midpoint smallness and C L/N≤1/4, assuming the stated analytic impulse size and common-fibre Lipschitz bounds, that δ=λA/N is measurable, 1/2-Lipschitz on every common velocity fibre, bounded by one, and K L³|δ|≤c/2. Exact powers, no loss. The last two hypotheses are the actual N3 analytic targets, not axioms; raw size already proved, centering and raw Lipschitz remain. Strict build and axiom audit standard only.
+
+### Dot P — 2026-12-25 15:12 UTC — N3 exact shell enlargement
+
+`mid_enlarge_shell` (MidEnlargeShell.lean) applies the co-moving variation to every visit, with arbitrary absolute velocities. A common shift satisfying K L³|a|≤c/2 sends r≤|Y|≤2r (r≥c) into r/2≤|Y'|≤4r and |Y|^{-p}≤2^p |Y'|^{-p} for p≥0. This is the needed spatial majorant after dropping the velocity restriction. Strict module build and standard transitive axioms.
