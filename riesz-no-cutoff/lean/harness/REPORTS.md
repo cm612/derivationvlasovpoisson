@@ -1892,3 +1892,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:22 UTC — N6 conditional arbitrary index set
 
 `mid_conditional_fintype_lintegral`: conditional centered L1 bound with arbitrary finite complement cardinality, unbounded nonnegative frozen coefficient. Standard axioms only, strict Lean passed.
+
+### Dot P — 2026-12-25 21:23 UTC — N6 actual N-fold conditioning
+
+`mid_conditional_complement` freezes any finite set of marked labels in the genuine N-fold product law and sums over its complement. A sharp sqrt N factor follows by measure-preserving subtype product splitting; no union bound. Standard axioms only, strict Lean passed.
