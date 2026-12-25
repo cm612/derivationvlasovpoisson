@@ -266,4 +266,54 @@ theorem dp_single {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2
         mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left h32 hUpos hUw) (by positivity)
     _ = 32 * Real.pi * charge n / (ρ * U) := by ring
 
+
+/-- **Separation** (`dp_sep`): two labels, not secondary and not in the same group, which are close (`r ≤ sc eb`) before
+both entries, have initial relative speed at least `10 sc eU`. -/
+theorem dp_sep (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad → H.IsHistory D →
+      ∀ i j : Fin n, D.kind i ≠ Cls.secondary → D.kind j ≠ Cls.secondary → i ∉ D.grp j →
+      ∀ u ∈ Icc 0 D.tf, u ≤ H.entry D i → u ≤ H.entry D j → D.r u i j ≤ sc eb n →
+        10 * sc eU n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
+  have hA : eH < eU := by simp only [eH, eU, eta]; norm_num
+  have hB : eH + eD EStar < eB EStar := by simp only [eH, eD, eB, ed0, eb, EStar, eP, eta]; norm_num
+  have hE : eb ≤ eB EStar := by simp only [eB, EStar, eP, eb, eta]; norm_num
+  obtain ⟨N₁, h1⟩ := rg_pow_small (eH + eD EStar) (eB EStar) 16 9 hB (by norm_num) (by norm_num)
+  obtain ⟨N₂, h2⟩ := rg_pow_small eH eU (4 * max Cf 0) 10 hA (by positivity) (by norm_num)
+  refine ⟨max 1 (max N₁ N₂), fun f hC n hn D H hD hpad hH i j hi hj hij u hu hui huj hr => ?_⟩
+  have hn1 : 1 ≤ n := (le_max_left _ _).trans hn
+  have hn1' : N₁ ≤ n := (le_trans (le_max_left N₁ N₂) (le_max_right 1 _)).trans hn
+  have hn2' : N₂ ≤ n := (le_trans (le_max_right N₁ N₂) (le_max_right 1 _)).trans hn
+  have hmono : ∀ a c : ℝ, a ≤ c → sc a n ≤ sc c n := fun a c hac =>
+    Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn1) hac
+  have hji : j ∉ D.grp i := by
+    intro h
+    apply hij
+    have h' : j ∈ S3.group D.φ D.t₀ (D.γ 0) i := h
+    have h'' := (Finset.mem_filter.1 h').2
+    show i ∈ S3.group D.φ D.t₀ (D.γ 0) j
+    exact Finset.mem_filter.2 ⟨Finset.mem_univ _, h''.symm⟩
+  have hNM := (rs_not_linked_parts D.φ D.t₀ n (rs_not_linked D i j hji)).2
+  have hdist := rs_bar_dist D H hH hD hpad hu i j hui huj
+  have hgi := rs_guard_nonsec (D.kind i) n hn1 hi
+  have hgj := rs_guard_nonsec (D.kind j) n hn1 hj
+  have hsH : 0 ≤ sc eH n := (rs_sc_pos _ n hn1).le
+  have hprod_i : sc eH n * sc (eD EStar) n = sc (eH + eD EStar) n := rs_sc_mul _ _ n hn1
+  have hgi' : 2 * sc eH n * S3.guard n (D.kind i) ≤ 8 * sc (eH + eD EStar) n := by
+    have := mul_le_mul_of_nonneg_left hgi (by linarith : (0 : ℝ) ≤ 2 * sc eH n)
+    linarith
+  have hgj' : 2 * sc eH n * S3.guard n (D.kind j) ≤ 8 * sc (eH + eD EStar) n := by
+    have := mul_le_mul_of_nonneg_left hgj (by linarith : (0 : ℝ) ≤ 2 * sc eH n)
+    linarith
+  have hpow := h1 n hn1'
+  have hd : ‖(D.bar u i).1 - (D.bar u j).1‖ ≤ 10 * sc (eB EStar) n := by
+    have hr' : ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n := hr
+    have := hmono eb (eB EStar) hE
+    linarith
+  have key := rs_speed_of_not_meet D hD hpad hC hu i j hNM hd
+  have hu2 : u ≤ 2 * sc eH n := hu.2.trans hD.range.2
+  have hcu : Cf * u ≤ Cf * (2 * sc eH n) := mul_le_mul_of_nonneg_left hu2 hC.C_pos.le
+  have hbig := h2 n hn2'
+  rw [max_eq_left hC.C_pos.le] at hbig
+  linarith
+
 end ChaosF.Proofs
