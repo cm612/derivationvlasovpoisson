@@ -1500,3 +1500,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:54 UTC — exact closed-annular derivative shell cover
 
 `mid_shell_count_half` and `mid_closed_annulus_power_le_shell` (MidDerivativeShellCover.lean) give a pointwise dyadic absolute power cover on the full closed annulus c≤|Y|≤2B, by lowering the decomposition radius to c/2 at cost at most one shell. This treats derivative bounds at the exact transition boundary c and incurs no fixed power loss. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:55 UTC — integrated singular annular row
+
+`mid_shell_row_of_visit` proves genuine integrability and the bound M 2^p J (2B)^(3−p) on the closed annular weight |Y|^-p intersected with an arbitrary measurable velocity/event restriction, given actual one-time ball volume M a³. Full range 0≤p≤3, including p=3 (logarithmic count only). Strict build and standard axioms.
