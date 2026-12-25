@@ -1143,3 +1143,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterPullback
 
 `infoGram_encounter_pullback` transfers measurable crossing-region mass through the Vlasov frame under common compact density bounds. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryBox
+
+`infoGram_oscillatory_box_volume` gives an explicit positive r³ coefficient independent of frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
