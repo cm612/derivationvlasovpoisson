@@ -1000,3 +1000,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_grid_selection` handles a finite grid at each N and summable local failure budgets, without assuming independence. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — assemble the frozen fixed-finite conclusion from grid averages
+
+`infoGram_fixed_finite_of_grid_averages` selects one smooth datum and uses the time modulus, summable grid failure probabilities, and the mesh inequality. Construction of the law and analytic average remain explicit. Pinned Lean checked; transitive axioms standard only.
+
