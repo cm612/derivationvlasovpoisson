@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section4.Proofs.FrameFineFinal
+public import ChaosF.Section4.Proofs.FrameFineLocalFromNodes
+public import ChaosF.Section6.RestartNodes
 public import ChaosF.Section4.Proofs.FrameStepFinal
 public import ChaosF.Section3.Mixed
 public import ChaosF.Section4.Proofs.RunFinal
@@ -127,8 +130,8 @@ theorem fine_work (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : Run
           ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
             ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
               ∀ g : ℕ, |∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nAvg T N * nInner T N) = g),
-                (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) := by
-  sorry
+                (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) :=
+  Proofs.frame_fine_work_of_restarts Bs T pad Cf cf a ha r hr (Proofs.frame_fine_local_of_nodes S6.marker_outer S6.marker_inner S6.outer_restart S6.inner_restart S6.current_step S6.initial_sum) contact_count
 
 /-! ## Section 9 -/
 
