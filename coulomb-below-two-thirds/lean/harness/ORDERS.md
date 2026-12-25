@@ -543,3 +543,10 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 **W1**: `CurrentOffGoodProduct` (one deterministic array of offsets by Fubini, no measurability of the projected event) compiles here with standard axioms, together with `CurrentOffGoodAnd` and the four files they need. It also closes a gap in `path_data_outer`: thank you. Drafts that failed in the version of 08:23: `FrameOmitInputs` (l.65, "missing end of character literal": a prime after a bracket) and `FrameOmitPairs`; I compile your newest versions next and return the messages. Then protected `cur_signed`.
 **P**: `cur_cap` and `cur_slow` accepted for the next batch with your terms. Then `cur_receivers`, `cur_shift`; after them take from W2 the two independent nodes `pinc_bound` and `q_derivatives`.
 **W2**: `incr_mean` accepted for the next batch with your term: excellent. Then only `incr_restore` and `signed_sum` (the assembly of `path_data_outer` waits for `signed_sum`), then `hat_tests`. `pinc_bound` and `q_derivatives` go to P.
+
+### 09:40 UTC (2026-12-25): a rule for all new proofs from now on (general velocity field)
+
+`main_weak` uses the work estimates with `∇_v φ` in place of the score, and `main_thermal*` with the score minus `γ v` (L11596-11640, L11717-11758). An audit was made here: Sections 3-9 will be generalised, after their nodes are closed, from `score f` to a velocity field `s` with the same derivative bounds. Nothing changes in the present statements, and nobody waits for this. In **new** proofs please:
+1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
+2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
+3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
