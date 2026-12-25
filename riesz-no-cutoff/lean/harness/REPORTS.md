@@ -2266,3 +2266,8 @@ The zero-mass parameter field derivative and the actual centred pulled-back kern
 ### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/LogParameterSlope
 Dominated convergence for the reference difference quotient avoids mixed score differentiability in the linearized-score identification. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEq
+The true parameterized Vlasov log score satisfies the pointwise unregularized linearized equation under the displayed local parameter regularity and domination inputs. Pinned Lake build and standard-only axiom check passed.
+
