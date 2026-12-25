@@ -1211,3 +1211,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: GapMixture
 
 `infoGram_mixture_gap_budget` and `infoGram_information_after_mixture` absorb the m²⁴/N perturbation at the actual posterior mesh and inverse-logarithmic time cutoff. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: SpectralMixture
+
+`infoGram_quad_hs` and `infoGram_spectral_hs_stable` transfer spectral bounds from the exact score matrix to the optional mixture without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
