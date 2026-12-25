@@ -2727,3 +2727,9 @@ Phase derivative interpolation gives uniform velocity-score continuity from a sm
 ### 2026-12-25 20:06 UTC — W2 Part B: Dense/CanonicalBlockDensity
 Defines the canonical active-block law at the original particle count and checks positive probability densities for both reference choices. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: Dense/SparseMixtureVanishes
+The genuine N-scale mixture cost tends to zero on the same sparse sequence, as needed for strict spectral stability. Pinned Lake build and standard-only axiom check passed.
+
