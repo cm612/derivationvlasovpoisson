@@ -2546,3 +2546,9 @@ Transfers one same-group integrated L2 envelope budget to a Frobenius sum withou
 ### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedDiagonalTransfer
 Transfers both regularized group budgets to the uncut retained diagonal with a full-grid core-error cost. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortRegPulledJointMeasurable
+The exact positive-cutoff kernel restricted to the physical short strip is jointly measurable. Pinned Lake build and standard-only axiom check passed.
+
