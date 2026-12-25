@@ -1792,3 +1792,7 @@ Strict Lean and standard axioms: `mid_chord_lintegral_bound` integrates nonnegat
 ### Dot P — 2026-12-25 20:41 UTC — N4 common-change product row factorization
 
 Strict Lean and standard axioms: `mid_common_weight_row` factors a translated positive pair majorant and first-mark derivative row after the given measure transformation cost E, producing exact E L M.
+
+### Dot P — 2026-12-25 20:42 UTC — N4 double shifted-difference projection assembly
+
+Strict Lean and standard axioms: `mid_shifted_difference_double_of_majorant` gives exact (E R P/N)² for double projection of A/N shift, with synchronized common measure cost E, squared absolute impulse majorant row R, first Hessian row P. Chord Tonelli and absolute joint pair integration fully checked.
