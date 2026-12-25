@@ -4105,3 +4105,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_linearised_zero and w1_variant_linearised_dom: exact physical linearised K_N and uniform majorant` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Genuine variant profiles and parameter regularity now closed. The effective ensemble information estimate and headline remain open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_physical_comp: uniform inverse-distance majorant for two actual K_N factors` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective information estimate and headline remain open; these are analytic ingredients of the variant HS remainder and retained-scale crossing lower bound.
