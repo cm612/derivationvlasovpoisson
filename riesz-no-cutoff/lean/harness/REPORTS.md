@@ -972,3 +972,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 - Checks — independent clean rebuild with both strict options, production compilation after qualifying only the import paths, and full `lake build RieszChaos` after the latest `omm/main` merge: 19613 jobs. All 49 public declarations use only standard axioms; the root algebra/FTC declarations print exactly `[propext, Classical.choice, Quot.sound]`. No forbidden declarations and no frozen statement change.
 - N1 is closed; N2 and the later midpoint estimates remain separate, and `lemma_mid` is not claimed. The remaining regularity inputs are explicit differentiability/continuity hypotheses, not new analytic bounds.
 - `smy32832y/m1` accepted. Its replacement `smy33y0yy` takes the 14:22 priority of a uniform two-endpoint HS modulus for `A_t`; the trace-log job `smy32tjjn` continues separately.
+
+### Dot P — 2026-12-25 15:03 UTC — N3 shell-time integral
+
+`mid_active_shell_integral` (MidShellDuration.lean) upgrades the active residence estimate to a nonnegative Lebesgue integral bound M·10r/ν for every contribution bounded by M on the active shell and zero off it, without needing measurability of the active set. Strict module build and standard transitive axioms. N1 from Team B merged at 02c2053c; will use N1's exact impulseA/impulseU signatures.
