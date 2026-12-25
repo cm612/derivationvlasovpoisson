@@ -1511,3 +1511,6 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:24 UTC — time-joint jet lifting
 
 `jet_of_holder_uniform` ported from the generic Part D proof: uniform spatial C^r, bounds and positive Hölder exponent on a compact time window, together with joint continuity of the order-zero map, give joint continuity at all jet orders. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This is the bridge from Coulomb gain-one estimates to the characteristic jet theorem.
+
+### 2026-12-25 17:29 UTC — W2: Dense/RadialEnvelope
+Exact integrable spatial majorant, with radial integral 4π/R. Pinned Lake build and all theorem axiom checks passed.
