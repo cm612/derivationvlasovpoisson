@@ -3130,3 +3130,8 @@ Uniform spatial score Lipschitz bounds turn relative log-density continuity into
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/LogParameterSlopeWithin
 Within-coordinate finite quotients of the true characteristic log identity converge to the parameter tangent. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEqWithin
+The true short-time characteristic log identity differentiates even at closed parameter faces. Pinned Lake build and standard-only axiom check passed.
+
