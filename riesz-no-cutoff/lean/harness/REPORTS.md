@@ -2241,3 +2241,8 @@ A dominated derivative of a normalized density family has zero mass, as required
 ### 2026-12-25 19:26 UTC — W2 Part B: Dense/RetainedMatrixParts
 The actual retained matrix has exactly the off-diagonal and same-group phase-centre square sums. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/ShortRetainedFisher
+Transfer the two exact short-strip grid budgets and a bounded Fisher comparison to the positive posterior part in the original coordinates. Pinned Lake build and standard-only axiom check passed.
+
