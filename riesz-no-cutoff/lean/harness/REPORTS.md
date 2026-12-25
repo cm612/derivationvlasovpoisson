@@ -1408,3 +1408,7 @@ MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent i
 ### Dot P — 2026-12-25 18:16 UTC — exact layer-cake tail integration
 
 `mid_normalized_weighted_tail` (MidWeightedTail.lean) integrates a finite measure's nonnegative weight having mass bound M and t^(-3/2) upper tail M t^(-3/2) above one; the resulting first norm is ≤3M. This gives the force-weighted visit row at α≤2 without even a logarithmic loss in the spatial layer cake. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:19 UTC — actual initial-force-weighted later visit
+
+`mid_force_weighted_visit` (MidForceWeightedVisit.lean) proves ∫_visit |K(ζ−x)| dμ_s ≤ C a³ max(a,|r−s|)^(-α) for the actual Vlasov flow and *arbitrary* ζ, uniformly for short times, 0<a≤1 and α≤2. This is the two-time factor from the manuscript, including the Coulomb endpoint. Uses independent-center geometry, the exact initial-law radial integrability, and normalized layer cake; no loss or velocity cap. Strict build and standard axioms. The remaining weighted impulse estimates now reduce to integrating this row over time and summing enlarged shells.
