@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.FrameStepFinal
 public import ChaosF.Section3.Mixed
 public import ChaosF.Section4.Proofs.RunFinal
 public import ChaosF.Section4.Proofs.FrameNearWork
@@ -13,6 +14,7 @@ public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedProb
 public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.StepDefs
+public import ChaosF.Section4.StepNodes
 
 /-! # Part F, Sections 4 to 9: the assembly (nodes F-H1 to F-H12)
 
@@ -96,8 +98,8 @@ theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
           (∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * scH N) ∧
           ∑ i ∈ S, I.err E Z back i ≤ C * logScale N ^ m * (scH N * CPlus (E.ε N) (scH N) (scd N) N) ∧
           ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-            |I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.frame_step_comparison_proof χ hχ T pad Cf cf a ha r hr contact_lists S4.inner_lists S4.force_difference_sum S4.work_to_signed S4.signed_to_triple S4.triple_sum_test
 
 /-! ## Section 5 -/
 
