@@ -3100,3 +3100,8 @@ Uniform Hessian bounds give continuous actual closed-box score coordinates even 
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinIntegralDerivative
 A dominated within-interval derivative passes through the actual Bochner integral. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinMassZero
+Normalized mass forces the actual tangent density to have zero integral, including at a coordinate face. Pinned Lake build and standard-only axiom check passed.
+
