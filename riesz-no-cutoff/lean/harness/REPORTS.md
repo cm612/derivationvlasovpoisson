@@ -2022,3 +2022,7 @@ Actual rescaled first derivative bound uniform over all ranks and active paramet
 ### W1 — 2026-12-25 20:12 UTC
 
 Same actual Picard construction exposes IsLocalDatum and exact B1=2+L+9*C1, for classical solution/field constants. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:17 UTC
+
+Actual W1JointPicard.uniform_higher_rank and uniform_fourth_rank now fully kernel-checked. Same-order weighted norm and path jets uniform over rank, parameter dimension, and positive/negative times, with continuous scalar Volterra recursion and no additional contraction shortening. Only three standard axioms.
