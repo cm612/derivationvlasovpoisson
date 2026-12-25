@@ -4293,3 +4293,7 @@ continuous total perturbation and exact active block decomposition. Pinned Lean 
 ### W1 — 2026-12-25 21:57 UTC
 
 dyadic mesh meets polynomial and posterior width constraints at every large N. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+sum over disjoint factor-16 encounter scales. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
