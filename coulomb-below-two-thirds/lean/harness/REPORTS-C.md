@@ -886,3 +886,7 @@ Part B, VarSup/CycleExpansion. `varSupCycle_expand μ ν K hK` and `varSupKernel
 ### 2026-12-25 16:43 UTC — Integrate the four-edge cycle on the whole time interval
 
 Part B, VarSup/CycleFinite. Under VarSupRows μ K α T R, 2 < α < 3, 0 < T and R finite, `varSupCycle_finite h hα hT hR` proves finiteness for the time-integrated kernel. The physical row and product estimates are still needed. Default heartbeats. Strict slot compilation and axiom checks passed with propext, Classical.choice and Quot.sound. Coordinator converts the bound to IsHilbertSchmidtKernel. C2/C4 velocity estimates.
+
+### 2026-12-25 16:44 UTC — Derive the Hilbert–Schmidt square from the two row estimates
+
+Part B, VarSup/Square. `varSupSquare_HS h hα hT hR` gives both finiteness of the nonnegative square integral and IsHilbertSchmidtKernel of the real convolution. The hypothesis h is VarSupRows μ K α T R. Application to the physical frame is in progress. All four declarations compiled and #print axioms passed with only propext, Classical.choice and Quot.sound. No heartbeat override. C2 velocity separation, C4 velocity integral, C5 density envelope, C3 translated five labels.
