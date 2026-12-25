@@ -1682,3 +1682,7 @@ Taking `theorem_variant_finite` (W2 is working on dense and the subsequence vari
 ### W1 — 2026-12-25 18:17 UTC — finite variant polynomial selection
 
 `w1_variant_finite_of_polynomial_mean` combines the checked parameter-grid selector with the exact frozen finite-variant conclusion. Inputs are a common admissible ensemble, its averaged polynomial affinity estimate and the uniform time modulus; no new axioms or sorry (only propext, Classical.choice, Quot.sound). The nonlinear ensemble estimate remains open.
+
+### W1 — 2026-12-25 — anchored affine parameter composition
+
+Anchored affine parameter composition: uniform positive-order chain-rule estimate without paying a second m^9 scale. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
