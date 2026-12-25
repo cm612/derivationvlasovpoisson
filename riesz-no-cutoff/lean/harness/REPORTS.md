@@ -1190,3 +1190,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The proof uses pair-evaluation Fubini under product laws, S2 conditional Q-closeness, and a uniform bare Riesz-kernel moment. It requires no flow, S5 or S9 hypothesis.
 - Integrated three modules under `ProofsB/S10/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20265 jobs. All 22 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Accepted `smy3c5f4t/m1`. Still open and assigned: B1W/B0W (`m2`), B1B0W (`m3`), all_r/tail (`m4`), plus S5 variation and S9 velocity-shell input.
+
+
+## 2026-12-25 — S5 order-one independent base and neighbourhood persistence
+
+- Branch/code: `team-b/main` `9a4afc83d8ab84e63910a82d0a998c6dc037e526`.
+- Proved `scaledPathDerivInput_independent_one` from `StrongProfile` and the frozen characteristic family, plus shifted-characteristic C¹/fderivative bounds. Proved `scaledPathDerivInput_independent_of_regularity`, reducing the order-j base exactly to `CharacteristicHigherRegularity`; no C¹-only frame hypothesis is used as a substitute for higher regularity.
+- Discharged substantial `scaledPathDerivInput_sumUpdate` smoothness/measurability/continuity inputs, derived majorant comparison uniformly from background closeness, and proved good-row/ball persistence and an explicit global row bound. Closed the formal order-one base step and its first tested-family instantiation.
+- Integrated eight modules under `ProofsB/S5/Base/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20281 jobs. All 37 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Not complete S5 part (ii): `CharacteristicHigherRegularity` for j≥2 and the local small-constant neighbourhood estimate remain open; the crude global row constant is not presented as the paper's small constant. Accepted `smy3c5f10/m2`; replacement `smy3dm8w0` takes those two inputs.
