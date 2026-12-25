@@ -1703,3 +1703,6 @@ Exact logarithmic density derivative along the other Vlasov flow. Pinned Lake bu
 
 ### 2026-12-25 18:12 UTC — W2 Dense: LogStabilityBootstrap
 Supremum estimate for log transport from the field’s log-density stability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InverseBallistic
+Uniform backward characteristic error relative to free transport, including unbounded velocities. Pinned Lake build and standard-only axiom check passed.
