@@ -3115,3 +3115,8 @@ The uncut Coulomb field differentiates under the integral on a closed coordinate
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateDensityEnvelope
 Uniform coordinate scores and Hessians yield density and derivative envelopes. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/RelativeFieldChange
+Relative log-density changes give a dominated pointwise change of the actual uncut field. Pinned Lake build and standard-only axiom check passed.
+
