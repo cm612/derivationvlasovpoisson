@@ -4229,3 +4229,7 @@ norm continuity for the true singular linearised operator, using continuous cuto
 ### W1 — 2026-12-25 21:46 UTC
 
 exact phase-space force integral and integrability for actual variant. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:46 UTC
+
+integrability of weighted phase-space domination for actual variant. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
