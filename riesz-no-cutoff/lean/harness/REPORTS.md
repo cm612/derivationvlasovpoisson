@@ -2100,3 +2100,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:49 UTC — N7 full table moment from conditional physical rows
 
 `MidN7TotalConditional`: mid_N7_total_conditional yields exact normalized four-label second moment 768(C mid2Second)^2 when columns are bounded by the listed physical rates. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:49 UTC — N7 Riesz derivative norm identities
+
+`MidRieszDerivative`: midRieszDerivativeCLM, mid_riesz_derivative_norm, mid_riesz_fderiv, mid_riesz_second_fderiv_norm transfer first and second derivative operator norms to vector gradients exactly. Strict Lean and standard transitive axioms.
