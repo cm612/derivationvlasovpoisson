@@ -3140,3 +3140,8 @@ The true short-time characteristic log identity differentiates even at closed pa
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateForceDerivative
 The exact coordinate tangent has zero mass and produces the actual differentiated Coulomb field. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinatePointwiseScore
+Actual canonical parameter scores satisfy the pointwise pulled-back linearized Coulomb row identity. Pinned Lake build and standard-only axiom check passed.
+
