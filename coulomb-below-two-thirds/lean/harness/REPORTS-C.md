@@ -910,3 +910,7 @@ OutOHatFive{Confidence,Event,Heavy,Index,Light,Local,Mean,Rows,Selected,Shell,Te
 ### 2026-12-25 16:50 UTC — Control single and paired singular kernels in physical variables
 
 Part B, VarSup/PhysicalBound. C1 proved varSup_physical_bound α hα hD g hg hg1 hgm, providing one finite positive row constant for one and two kernels given a product envelope and the velocity separation inequality. Envelope and separation already proved. C4 working on the real convolution, C2 grid completed, C3 scale, C5 Markov. Slot and independent audit passed with propext, Classical.choice, Quot.sound. Local 650000 heartbeats. No added statement assumption or node closure.
+
+### 2026-12-25 16:51 UTC — Construct a finite supercritical time grid
+
+Part B, VarSup/Grid. C2 proved varSup_grid T hT N hN u hu. Grid points lie in [T/2,T], the cardinal is at most (T+2)N exp(8u) and N times the distance to the grid is at most exp(−8u). Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats, no open input. C3 and C5 on the summable bound, C4 real square, coordinator on frame estimates. No headline claim.
