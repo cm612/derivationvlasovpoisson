@@ -2348,3 +2348,7 @@ mid_N8_marked_components isolates exact pointwise split and measurability, resol
 ### Dot P — 2026-12-25 23:50 UTC — N8: close marked force coefficient estimate
 
 mid_N8_marked_force_coefficient proves the entire earlier explicit MidN8MarkedForceStatement interface: exact complement, weighted j and mutual force rows, and all three missing means. Splitting physical components into separate theorem resolved elaboration timeout. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:51 UTC — N8: exact normalized singular distinct triple first norm
+
+mid_triple_lintegral_normalized gains the exact N normalization for marked force terms. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
