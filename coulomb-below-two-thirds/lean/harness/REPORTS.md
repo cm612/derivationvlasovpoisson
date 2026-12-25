@@ -1629,3 +1629,25 @@ coordinate fibre, including an empty colour class. All 30 new declarations
 compiled and were audited: standard three axioms only.
 Next: apply conditional fibres on fixed lists, average over colours with
 the checked Part D colour-list tools, and extend omissions.
+
+### P — 2026-12-25 04:32 UTC: CENTRAL DEFECT COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralDefectRoot`.
+Closing term: `exact ChaosF.Proofs.central_defect_proof χ hχ Bs T pad Cf cf a CM ha`.
+The exact current frozen header matches (only the theorem name differs).
+No open dependency: 44 declarations in the 18 modules of this checkpoint
+and 30 from f18516f were all checked with pinned Lean and transitive
+`#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+The two signed tests use conditional concentration on each fixed
+colour fibre and prescribed list (no measurable selection assumed).
+The checked colour-list union controls a fraction N^-100 of bad colours
+rather than union-bounding 2^N assignments. The actual impulse kernel
+uses all original sources, including removed labels, and the repeated
+source is bounded by the separate checked central diagonal event.
+A strengthened incidence margin U(1+m)pPlus ≤ 4 p h N^(-100000 eta)
+extends the signed estimate to the large omission budget, with both
+incoming and outgoing deleted pairs paid. The joint event is common to
+theta and defect and uniform in admissible M. The two small wrappers
+in CentralDefectPieceInput replay the existing deterministic
+piece_derivatives and visit_weight arguments in a narrower import closure.
+Next: central_cubes (including the exceptional-light sets).
