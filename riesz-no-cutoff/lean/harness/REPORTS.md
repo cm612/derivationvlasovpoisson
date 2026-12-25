@@ -1148,3 +1148,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:13 UTC — N5 exact scale assembly
 
 `mid_N5_of_rows` in MidN5Assembly.lean gives the N5 bound for additional F and spatial-gradient terms with L/h prefactor and direct i-projection G B^(1+d). The four exact analytic row assumptions (same as N4 except direct i-term) are left explicit, pending derivative/physical majorants. Strict Lean build and standard transitive axioms. No power lost. Continuing analytic applications and N6.
+
+### Dot P — 2026-12-25 16:15 UTC — N4 derivative chord envelope
+
+`mid_chord_norm_le`, `mid_unit_chord_row` in MidChordBound.lean bound the full translated difference by |t| times the average derivative norm, and show this unit-time average preserves the uniform second-row bound exactly. Both standard axioms. After Team B moved Mid declarations into scale modules, rebuilt the entire dependency closure of MidN3Translation, MidN4Assembly and MidChordBound with timestamp dependency invalidation: 155 modules, zero failures (includes actual N2 L¹/L²). No stale duplicate declaration imports.
