@@ -7,7 +7,6 @@ public import ChaosF.Section7.Proofs.SignedIncrTwoJetProduct
 
 @[expose] public section
 namespace ChaosF.S7
-set_option maxHeartbeats 800000
 open Set Metric MeasureTheory S6 ChaosF.Proofs
 open scoped ContDiff
 
@@ -20,6 +19,7 @@ private theorem signed_incr_sum_sq_le {I : Type*} (S : Finset I) (B : I → ℝ)
   rw [pow_two]
   exact mul_le_mul_of_nonneg_left (Finset.single_le_sum hB hk) (hB k hk)
 
+set_option maxHeartbeats 600000 in
 /-- Two derivatives of the smooth affine multiplier cost at most
 a fixed multiple of (1+Λ^2). The positive actual gate is used only
 to bound the two coarse row sums. -/
