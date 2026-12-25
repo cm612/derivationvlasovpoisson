@@ -1620,3 +1620,7 @@ Strict Lean and standard transitive axioms for `midSpatialDerivativeSum`, `midDe
 ### Dot P — 2026-12-25 19:33 UTC — N2 exact second-mark derivative
 
 Strict Lean and standard axioms: `mid_centered_second_velocity_derivative` is the negative reversed raw first-mark derivative; independent centering cancels exactly.
+
+### Dot P — 2026-12-25 19:34 UTC — N2 actual second-mark impulse derivative
+
+Strict Lean and standard axioms: `mid_actual_impulse_second_velocity_derivative` differentiates the true centered weighted A/LU in its second starting velocity, justified by bounded dominated differentiation at each fixed cutoff.
