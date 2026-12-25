@@ -809,3 +809,7 @@ Section7/Proofs/ArrHatThird.lean supplies `ChaosF.Proofs.arr_hat_marker_third P 
 ### 2026-12-25 15:59 UTC — Split the exterior impulse excess at both receivers
 
 Section7/Proofs/OutOImpPointWeighted.lean and OutOImpPoint.lean supply `ChaosF.Proofs.out_o_imp_point F L b Z hE ht χ hχ hn hh hq hC hscale hbias i j k hij hik hjk J K hd hu`. Both partial sums use the original full source set outside i,j,k. The repeated cost is 100 times out_o_Grep, with exponent −200388 before multiplying by τ. The large-N scale and bias premises are supplied by out_o_tail_scales and out_o_tail_bias. Two declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 700000 in OutOImpPointWeighted. No statement issue. C4 finished this input. C2–C3 continue the matrix, C6 partner, C1 and C5 are available.
+
+### 2026-12-25 15:59 UTC — Bound the outer step kernel at the restart radius
+
+Section7/Proofs/OutOMatKernel.lean and OutOMatGap.lean supply the kernel and gap estimates. In particular `ChaosF.Proofs.out_o_mat_gap_kernel F L b Z hE ht hN hO hsm₁ hsm₂ S₀ hlist i j hi hj hij` bounds h² B at radius r by 16 N^(−10000 η) on S₀. Its smallness hypotheses are explicit. No open theorem assumption. Four public declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 500000 in OutOMatGap. No statement issue. C3 handles selection, C2 four labels, C6 partner. C1, C4 and C5 have delivered their current proofs.
