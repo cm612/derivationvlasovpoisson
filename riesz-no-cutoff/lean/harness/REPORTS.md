@@ -4329,3 +4329,7 @@ conditional exact finite-variant effective ensemble from genuine block certifica
 ### W1 — 2026-12-25 22:18 UTC
 
 same actual particle/profile datum, joint flow and score, weighted derivative bounds and reserve density. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:18 UTC
+
+restriction of the true finite variant to a smaller observation strip. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
