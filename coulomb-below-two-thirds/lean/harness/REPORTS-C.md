@@ -1015,3 +1015,7 @@ Part B, VarSup/FrameGenerator. varSupGenerator_meas hf hΦ hα for the clamped r
 ### 2026-12-25 17:11 UTC — Prove convergence and the Hilbert–Schmidt property under a square majorant
 
 Part B, VarSup/SumHS. C2 proved varSup_sum_HS μ B hb G hg hfin hle. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Choose a smooth dyadic block above the encounter cutoff
+
+Part B, VarSup/Block. varSup_block hα D m₀ and varSup_posterior_lower ha hb hm h combine the smooth amplitude and scale selection with the infimum on the doubled box. The lower bound on the information matrix still enters explicitly. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
