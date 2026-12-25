@@ -55,14 +55,14 @@ of regular_pairs uses the fixed canonical inner catalogue, so this
 should be retained as an auxiliary conclusion of that proof.
 It is not a new assumption of the frozen regular_pairs statement. -/
 def FrameOmitRegularUniformInput : Prop :=
-  ∀ (T pad Cf cf a : ℝ) (ha : 0<a) (r : RunConst) (hr : r.Pos) (m₁ : ℕ),
-    ∃ mt : ℕ,∀ (C' : ℝ) (m' : ℕ),∃ c : ℝ,0<c ∧ ∃ N₀ : ℕ,
+  ∀ (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (m₁ : ℕ),
+    ∃ mt : ℕ,∀ (C' : ℝ) (m' : ℕ),∃ c : ℝ,0 < c ∧ ∃ N₀ : ℕ,
       ∀ E : Env,E.Good pad Cf cf→E.T=T→∀ N≥N₀,2≤N→
       Tested (N:=N) E a mt fun Z te=>∀ R : Run N,R.Valid E Z te pad Cf cf r→
-        ∀ S : ℕ→Finset (Fin N),(∀ j<nSteps (innerLen T N) te,(R.inner E Z te j).IsList Z (C'*logScale N^m') m₁ (S j))→
+        ∀ S : ℕ→Finset (Fin N),(∀ j < nSteps (innerLen T N) te,(R.inner E Z te j).IsList Z (C'*logScale N^m') m₁ (S j))→
           ∑ j∈Finset.range (nSteps (innerLen T N) te),(let I := R.inner E Z te j
             ∫ u in I.a..I.b,∑ i∈(S j)ᶜ \ I.J,∑ i'∈((S j)ᶜ \ I.J).filter
-              (fun i'=>i<i' ∧ ‖(Z u i).1-(Z u i').1‖<dm N), Fω E (Z u) i i')≤(N:ℝ)^(-c)*likelihoodScale N
+              (fun i'=>i < i' ∧ ‖(Z u i).1-(Z u i').1‖ < dm N), Fω E (Z u) i i')≤(N:ℝ)^(-c)*likelihoodScale N
 
 theorem frame_omit_regular_of_uniform (h : FrameOmitRegularUniformInput) : FrameOmitRegularInput := by
   intro T pad Cf cf a ha r hr C' m' m₁

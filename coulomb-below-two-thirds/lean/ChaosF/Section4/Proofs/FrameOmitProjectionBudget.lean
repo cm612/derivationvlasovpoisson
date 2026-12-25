@@ -1,5 +1,6 @@
 module
 public import ChaosF.Section4.Proofs.FrameOmitWeights
+public import ChaosF.Section4.StepDefs
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -10,7 +11,7 @@ weighted omission of the original contact list and the velocity cap
 of its newly deleted labels. No velocity cap is assumed on the old
 omitted labels. -/
 theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config N)
-    (hZ : E.Solution Z) (ht : I.InTime E.T) (hh : 0<I.h)
+    (hZ : E.Solution Z) (ht : I.InTime E.T) (hh : 0 < I.h)
     (S₀ S : Finset (Fin N)) (δ Λ Λ' : ℝ) (m m' : ℕ)
     (hsub : S⊆S₀) (hContact : I.IsContactList E Z δ Λ m S₀)
     (hList : I.IsList Z Λ' m' S) :
@@ -50,14 +51,14 @@ theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Co
       _ = ((S₀\S).card:ℝ)*(I.h*(2*logScale N^2)) := by rw [sum_const,nsmul_eq_mul]
       _ ≤ _ := by
         have hcard : ((S₀\S).card:ℝ)≤(Sᶜ.card:ℝ) := by
-          exact_mod_cast card_le_card (show S₀\S⊆Sᶜ from fun i hi=>Finset.mem_compl.mpr (Finset.mem_sdiff.mp hi).2)
+          exact_mod_cast Finset.card_le_card (show S₀\S⊆Sᶜ from fun i hi=>Finset.mem_compl.mpr (Finset.mem_sdiff.mp hi).2)
         exact (mul_le_mul_of_nonneg_right (hcard.trans hList.missing) (by positivity)).trans_eq (by ring)
   rw [intervalIntegral.integral_finsetSum (fun i _=>hv i),he,sum_union hDis]
   exact (add_le_add hbase hextraSum).trans_eq (by ring)
 
 /-- Integrated projection row on a step. -/
 theorem frame_omit_projection_integral {N : ℕ} (hN : 2≤N) (I : Step N) (E : Env) (Z : ℝ→Config N)
-    (hZ : E.Solution Z) (ht : I.InTime E.T) (hh : 0<I.h)
+    (hZ : E.Solution Z) (ht : I.InTime E.T) (hh : 0 < I.h)
     (S₀ S : Finset (Fin N)) (δ Λ Λ' : ℝ) (m m' : ℕ)
     (hsub : S⊆S₀) (hContact : I.IsContactList E Z δ Λ m S₀)
     (hList : I.IsList Z Λ' m' S) :

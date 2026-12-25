@@ -25,7 +25,7 @@ theorem frame_omit_step_integral {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→�
   let f := fun u=>scoreSum E.f (nearK E χ N) u (Z u)-charge N*pairSum S (centredScore E.f (nearK E χ N) u) (Z u)-
       frameOmitInner E (Z u) I.J u
   have hf : IntervalIntegrable f volume I.a I.b := (hfull.sub hret).sub hinner
-  have hτ : 0<scTau N := by unfold scTau powScale; positivity
+  have hτ : 0 < scTau N := by unfold scTau powScale; positivity
   have hMaj : IntervalIntegrable (fun u=>Cp*scTau N*frameOmitProjRow (Z u) S+
       Cs*(frameOmitFarRow E (Z u) S+frameOmitMixedRow E (Z u) I.J+frameOmitRegular E (Z u) S I.J)) volume I.a I.b :=
     (hproj.const_mul (Cp*scTau N)).add (((hfar.add hmixed).add hreg).const_mul Cs)
@@ -55,7 +55,7 @@ theorem frame_omit_far_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Conf
       (Sᶜ.card:ℝ)*Λ*(I.b-I.a+(N:ℝ)^(-10:ℝ))*(scTau N+likelihoodScale N*charge N/S9.dm N^2) := by
   have hZc : Continuous Z := continuous_iff_continuousAt.mpr fun t=>(hZ.2 t).continuousAt
   have hz (i : Fin N) : Continuous (fun u=>Z u i) := (continuous_apply i).comp hZc
-  have he : 0<E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _
+  have he : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
   have hcore : Continuous (E.K N) := pointwise_core_cont hE.cut he
   have hdist (i j : Fin N) : Continuous (fun u=>frameOmitDist (Z u) i j) := ((hz i).fst.sub (hz j).fst).norm
   have hforce (i j : Fin N) : Continuous (fun u=>frameOmitForce E (Z u) i j) :=

@@ -18,7 +18,7 @@ theorem frame_omitted_work_proof
     (hContact : FrameContactListsInput) (hProj : FrameOmitProjectionInput) (hFar : FrameOmitFarInput)
     (hMixed : FrameOmitMixedInput) (hReg : FrameOmitRegularUniformInput) (hInner : FrameOmitInnerInput)
     (ζ : ℝ→ℝ) (hζ : Cutoff ζ) (χ : ℝ→ℝ) (hχ : RadialCutoff χ)
-    (T pad Cf cf a : ℝ) (ha : 0<a) (r : RunConst) (hr : r.Pos) :
+    (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
@@ -28,7 +28,7 @@ theorem frame_omitted_work_proof
             ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
               ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),
                 charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖ * min 1 (‖(Z u i).1 - (Z u i').1‖ + ‖(Z u i).2 - (Z u i').2‖)) ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  by_cases hT : 0<T
+  by_cases hT : 0 < T
   swap
   · exact ⟨1,one_pos,0,0,0,fun _ _=>⟨1,one_pos,0,fun E hE _ hET=>(hT (hET ▸ hE.data.T_pos)).elim⟩⟩
   obtain ⟨C,hC,m,m₁,mtC,nC,hCtest⟩ := hContact T pad Cf cf (a+2) (by linarith) r hr
@@ -49,7 +49,7 @@ theorem frame_omitted_work_proof
   have hK : 0≤K := by dsimp [K]; positivity
   obtain ⟨nb,hbudget⟩ := frame_omit_log_absorb (2*(T+1)*K) (by positivity) M
   let d := min (40000*eta) (min cm (min cr ci))
-  have hd : 0<d := lt_min (by norm_num [eta]) (lt_min hcm (lt_min hcr hci))
+  have hd : 0 < d := lt_min (by norm_num [eta]) (lt_min hcm (lt_min hcr hci))
   let A := 2+Cs*(2*(T+1)+1)
   obtain ⟨c,hc,nPow,hPow⟩ := frame_fine_two_power A 0 d d (by dsimp [A]; positivity) (by norm_num) hd hd
   refine ⟨c,hc,nC+np+nF+nm+ni+nr+nl+nb+nPow,?_⟩
@@ -60,13 +60,13 @@ theorem frame_omitted_work_proof
   have hL0 : 0≤logScale N := by linarith
   obtain ⟨hno,hni,hna,hBlen,hOlen,hIlen,hAlen,hpart₁,hpart₂⟩ := hpart N (by omega)
   obtain ⟨hdm,hdmτ,hdτ,hmesh,hsmall₁,hsmall₂⟩ := frame_omit_scales N h2
-  have hτ : 0<scTau N := by unfold scTau powScale; positivity
-  have hh : 0<scH N := by unfold scH powScale; positivity
-  have hH : 0<scBigH N := by unfold scBigH powScale; positivity
+  have hτ : 0 < scTau N := by unfold scTau powScale; positivity
+  have hh : 0 < scH N := by unfold scH powScale; positivity
+  have hH : 0 < scBigH N := by unfold scBigH powScale; positivity
   have hh1 : scH N≤1 := Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (show 1≤N by omega)) (by norm_num [scH,powScale,eta])
   have hH1 : scBigH N≤1 := Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (show 1≤N by omega)) (by norm_num [scBigH,powScale,eta])
-  have hlen : 0<innerLen T N := (half_pos hh).trans_le hIlen.1
-  have hBpos : 0<blockLen T N := (half_pos hH).trans_le hBlen.1
+  have hlen : 0 < innerLen T N := (half_pos hh).trans_le hIlen.1
+  have hBpos : 0 < blockLen T N := (half_pos hH).trans_le hBlen.1
   have hTests₁ := tested_and_proof h2 (a:=a+1) (a':=a+2) (by linarith)
     (hCtest E hE hET N (by omega) h2) (hFtest E hE hET N (by omega) h2) hp
   have hTests₂ := tested_and_proof h2 (a:=a+1) (a':=a+2) (by linarith)
@@ -75,10 +75,10 @@ theorem frame_omitted_work_proof
   refine ⟨𝒯,G,hcard,hGood,?_⟩
   intro te hte Z hZ hPass R hRun
   obtain ⟨⟨hContact',hFar'⟩,⟨hInner',hRegular'⟩⟩ := hAll te hte Z hZ hPass
-  let S := fun j=>if hj : j<nSteps (innerLen T N) te then Classical.choose ((hContact' R hRun j hj).2.2.2) else ∅
-  have hS₀ (j : ℕ) (hj : j<nSteps (innerLen T N) te) :=
+  let S := fun j=>if hj : j < nSteps (innerLen T N) te then Classical.choose ((hContact' R hRun j hj).2.2.2) else ∅
+  have hS₀ (j : ℕ) (hj : j < nSteps (innerLen T N) te) :=
     Classical.choose_spec ((hContact' R hRun j hj).2.2.2)
-  have hS (j : ℕ) (hj : j<nSteps (innerLen T N) te) : (R.inner E Z te j).IsContactList E Z (Step.regErr C N) (C*logScale N^m) m₁ (S j) := by
+  have hS (j : ℕ) (hj : j < nSteps (innerLen T N) te) : (R.inner E Z te j).IsContactList E Z (Step.regErr C N) (C*logScale N^m) m₁ (S j) := by
     simp only [S,dif_pos hj]
     exact hS₀ j hj
   refine ⟨S,fun j hj=>(hS j hj).list,?_⟩
@@ -98,7 +98,7 @@ theorem frame_omitted_work_proof
     obtain ⟨l,hl⟩ := hObs
     rw [hl]
     exact ⟨le_min hT.le (by positivity),min_le_left _ _⟩
-  have htime (j : ℕ) (hj : j<n) : (I j).InTime E.T := by
+  have htime (j : ℕ) (hj : j < n) : (I j).InTime E.T := by
     have ht := frame_fine_interval (innerLen T N) te hlen hte'.1 j hj
     refine ⟨?_,?_,?_,?_⟩
     · simpa only [I,Run.inner,Run.bare,hET,startOf] using ht.1
@@ -108,7 +108,7 @@ theorem frame_omitted_work_proof
     · have hl := ht.2.2.2.trans hIlen.2
       simpa only [I,Run.inner,Run.bare,hET,startOf,endOf,Nat.cast_add,Nat.cast_one] using hl
   have hbefore (j : ℕ) : (I j).b≤te := by unfold I Run.inner Run.bare endOf; exact min_le_right _ _
-  have hAllow (j : ℕ) (hj : j<n) : (I j).P≤(1+C)*logScale N^m*pPlus (scH N) N := by
+  have hAllow (j : ℕ) (hj : j < n) : (I j).P≤(1+C)*logScale N^m*pPlus (scH N) N := by
     have hTouch := (hContact' R hRun j hj).2.2.1
     have hmu : 1≤muPlus (scH N) N := by unfold muPlus ChaosF.hc scD scH scW powScale; exact le_add_of_nonneg_right (by positivity)
     have hpp : likelihoodScale N≤pPlus (scH N) N := le_mul_of_one_le_right hp0 hmu
@@ -121,7 +121,7 @@ theorem frame_omitted_work_proof
   have hP0 (j : ℕ) : 0≤(I j).P := by
     change 0≤likelihoodScale N+((I j).touched Z).card
     exact add_nonneg hp0 (Nat.cast_nonneg _)
-  have hStep (j : ℕ) (hj : j<n) :
+  have hStep (j : ℕ) (hj : j < n) :
       |Full j-Kept j-Inside j|≤Cp*scTau N*Proj j+Cs*(Far j+Mix j+Reg j) ∧
       Abs j≤Far j+Mix j+Reg j := by
     have ht := htime j hj
@@ -132,7 +132,7 @@ theorem frame_omitted_work_proof
           simpa only [hET] using (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
         exact (hScore E.f (by rw [←hET]; exact hE.data.toRepulsive) u hwin z z').trans
           (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)))
-  have hStepBud (j : ℕ) (hj : j<n) : Cp*scTau N*Proj j+Cs*Far j≤
+  have hStepBud (j : ℕ) (hj : j < n) : Cp*scTau N*Proj j+Cs*Far j≤
       K*logScale N^M*scH N*(likelihoodScale N*powScale (-80000) N) := by
     have ht := htime j hj
     have hproj := frame_omit_projection_integral h2 (I j) E Z hZ ht hh (S j) (S' j)
@@ -169,13 +169,13 @@ theorem frame_omitted_work_proof
         have h := mul_le_mul_of_nonneg_right (hbudget N (by omega) h2) hp0
         nlinarith only [h]
   let k := nOuter T N*nInner T N
-  have hk : 0<k := Nat.mul_pos (by omega) (by omega)
+  have hk : 0 < k := Nat.mul_pos (by omega) (by omega)
   have hNest : blockLen T N=(k:ℝ)*innerLen T N := by unfold k; rw [hpart₁,hpart₂,Nat.cast_mul]; ring
   have hJ (j : ℕ) : (I j).J=R.U E Z te (j/k) := by
     have hpart₁' : blockLen E.T N=(nOuter E.T N:ℝ)*outerLen E.T N := by simpa only [hET] using hpart₁
     have hpart₂' : outerLen E.T N=(nInner E.T N:ℝ)*innerLen E.T N := by simpa only [hET] using hpart₂
-    simpa only [I,k,hET] using frame_omit_inner_J R E Z te j (by simpa only [hET] using (show 0<nInner T N by omega))
-      (by simpa only [hET] using (show 0<nOuter T N by omega)) (by simpa only [hET] using hlen) hpart₁' hpart₂'
+    simpa only [I,k,hET] using frame_omit_inner_J R E Z te j (by simpa only [hET] using (show 0 < nInner T N by omega))
+      (by simpa only [hET] using (show 0 < nOuter T N by omega)) (by simpa only [hET] using hlen) hpart₁' hpart₂'
   -- Use an enlarged nominal height for integrability on the whole prefix.
   let All := fun g : ℕ=>(⟨0,te,te+1,1,R.U E Z te g,0⟩:Step N)
   have hAllTime (g : ℕ) : (All g).InTime E.T := ⟨le_rfl,hte'.1,hte'.2.trans_eq hET.symm,by change te-0≤te+1; linarith⟩
@@ -213,12 +213,12 @@ theorem frame_omitted_work_proof
       _ ≤ _ := mul_le_mul_of_nonneg_right (frame_omit_nominal_count hH hH1 hBlen hte') (by positivity)
   have hRegSum : ∑ j∈range n,Reg j≤(N:ℝ)^(-cr)*likelihoodScale N := by
     simpa only [Reg,I,n,frameOmitRegular,frameOmitDist] using hRegular' R hRun S' (fun j hj=>(hsub j hj).2)
-  have hProj0 (j : ℕ) (hj : j<n) : 0≤Proj j := by unfold Proj frameOmitProjRow frameOmitProjW; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold charge; positivity)
-  have hFar0 (j : ℕ) (hj : j<n) : 0≤Far j := by
+  have hProj0 (j : ℕ) (hj : j < n) : 0≤Proj j := by unfold Proj frameOmitProjRow frameOmitProjW; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold charge; positivity)
+  have hFar0 (j : ℕ) (hj : j < n) : 0≤Far j := by
     unfold Far frameOmitFarRow
     exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold frameOmitFarW; split; exact frame_omit_force_nonneg _ _ _ _; exact le_rfl)
-  have hMix0 (j : ℕ) (hj : j<n) : 0≤Mix j := by unfold Mix frameOmitMixedRow; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>frame_omit_force_nonneg _ _ _ _)
-  have hReg0 (j : ℕ) (hj : j<n) : 0≤Reg j := by unfold Reg frameOmitRegular; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold Fω charge; positivity)
+  have hMix0 (j : ℕ) (hj : j < n) : 0≤Mix j := by unfold Mix frameOmitMixedRow; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>frame_omit_force_nonneg _ _ _ _)
+  have hReg0 (j : ℕ) (hj : j < n) : 0≤Reg j := by unfold Reg frameOmitRegular; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold Fω charge; positivity)
   obtain ⟨hOut₁,hOut₂⟩ := frame_omit_sum_assembly n Full Kept Inside Proj Far Mix Reg Abs (Cp*scTau N) Cs
     (mul_nonneg hCp.le hτ.le) hCs hProj0 hFar0 hMix0 hReg0 (fun j hj=>(hStep j hj).1) (fun j hj=>(hStep j hj).2)
   have hweak (e : ℝ) (he : d≤e) : (N:ℝ)^(-e)≤(N:ℝ)^(-d) :=

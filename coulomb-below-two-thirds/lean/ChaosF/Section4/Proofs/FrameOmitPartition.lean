@@ -7,14 +7,14 @@ namespace ChaosF.Proofs
 open Set Finset Classical MeasureTheory
 open scoped Interval
 
-theorem frame_omit_block_integral (l H te : ℝ) (k : ℕ) (hl : 0<l) (hk : 0<k)
+theorem frame_omit_block_integral (l H te : ℝ) (k : ℕ) (hl : 0 < l) (hk : 0 < k)
     (hH : H=(k:ℝ)*l) (hte : 0≤te) (f : ℕ→ℝ→ℝ)
     (hint : ∀ g,IntervalIntegrable (f g) volume 0 te) :
     ∑ j∈range (nSteps l te),∫ u in (startOf l j)..(endOf l te j),f (j/k) u =
     ∑ g∈range (nSteps H te),∫ u in (startOf H g)..(endOf H te g),f g u := frame_omit_block_integral_num l H te k hl hk hH hte f hint
 
 theorem frame_omit_inner_J {N : ℕ} (R : Run N) (E : Env) (Z : ℝ→Config N) (te : ℝ) (j : ℕ)
-    (hni : 0<nInner E.T N) (hno : 0<nOuter E.T N) (hl : 0<innerLen E.T N)
+    (hni : 0 < nInner E.T N) (hno : 0 < nOuter E.T N) (hl : 0 < innerLen E.T N)
     (hpart₁ : blockLen E.T N=(nOuter E.T N:ℝ)*outerLen E.T N)
     (hpart₂ : outerLen E.T N=(nInner E.T N:ℝ)*innerLen E.T N) :
     (R.inner E Z te j).J=R.U E Z te (j/(nOuter E.T N*nInner E.T N)) := by
