@@ -863,3 +863,25 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — rebuilt all 15 changed/new modules from source with both strict options, then full `lake build RieszChaos` succeeded with 19489 jobs. `PathLoss.lean` has no remaining `sorry` warnings. All three frozen statement texts were mechanically compared unchanged.
 - Root audit — all 55 generic declarations plus the three frozen theorems and the two infinite-lambda corollaries (60 declarations total) have exactly `[propext, Classical.choice, Quot.sound]`. No external name clashes; the 295-module closing closure excludes `Loss/PathLoss`. Only style/deprecation warnings remain.
 - `theorem_pathloss_gaussian`, `theorem_pathloss_mixture`, and `theorem_pathloss` are therefore all closed. M1/M5 members were accepted and stopped; `smy2pmnh6` continues with three members on `exactCoulomb_identity`, `eq:softgrad`, and `lemma_sign`.
+
+
+## 2026-12-25 — PARTIAL: exact-Coulomb identity support and explicit open inputs
+
+- Branch/code commit: `team-b/main` `5bf08d65c6c87b3803995a2f04604db1a7a7160e`.
+- Integrated 11 `EC*` support modules. Proved unconditionally `exactCoulomb_stoppedChangeOfMeasure_proof` (plus ENNReal level-event forms), `exactCoulomb_oneParticleL1Bound_proof`, `exactCoulomb_discardedQuadraticAvgBound_proof`, `ecHorizonCompatible_proof`, `exactCoulombRHS_zero`, and `ecQuadDiscSup_measurable`.
+- Added the telescoping reduction, rate arithmetic, global envelope, fixed-time and global stopped-remainder assembly, and three conditional closing terms ending in `exactCoulomb_identity_of_explicit_inputs` with `γ = ecGammaStar σ`.
+- REJECTED the submission as a proof of the frozen `exactCoulomb_identity` because 13 hypotheses remain undischarged: `ExactCoulombPkernelPathFTC`, `ExactCoulombPairingSplit`, `ExactCoulombQuadraticPathIntegrable`; the four truncated-L² inputs; `ExactCoulombDiscNonPairingBound`; both quadratic terminal-supremum bounds; `EcGlobalPathIntegrable`; `hJointMeas`; and `EcGlobalTermMeasurable`. The member continues once on these actual gaps.
+- First open analytic input: joint path FTC/regularity for `Pkernel`, with pairing split and quadratic path integrability. The truncated increment estimate is assigned to the parallel `eq:softgrad` member. Last compiling file: `ProofsB/ECClosing.lean` (all 11 modules compile; there is no failing Lean file to hide behind).
+- Checks — independent rebuild of the submission and all production modules with both strict options, then full `lake build RieszChaos` succeeded with 19511 jobs. All 62 public declarations have exactly `[propext, Classical.choice, Quot.sound]`, no external name clashes or forbidden constructs; the closure excludes `Soft/ExactCoulomb`. Only style/deprecation warnings remain.
+- The frozen root is unchanged and still open. The other members continue `eq:softgrad` and `lemma_sign`.
+
+
+## 2026-12-25 — PARTIAL: final exact-Coulomb support from `smy2pmnh6`
+
+- Branch/code commit: `team-b/main` `5a473553f6f239316690a1d5d2529fc51a64b467`.
+- Integrated nine further verified modules. Proved `exactCoulombPairingSplit_proof` and `exactCoulombTruncatedSelfZero_proof`, reducing the conditional identity from 13 to 11 inputs. Also proved `exactCoulomb_Pkernel_eq_canon`, the explicit continuous initial-time derivative/FTC, `physicalKernel_hasDerivWithinAt`, and `exactCoulombTruncatedMeasurable_soft`.
+- **STATEMENT_ISSUE:** `ExactCoulombTruncatedMeasurable D T` quantifies over every `t : ℝ`, but every `ExactCoulombOperators` constraint on `Pkernel N s t` is restricted to the soft time box. Modifying `Pkernel` arbitrarily/non-measurably outside that box preserves the setup and frozen conclusion while violating the predicate. The auxiliary predicate was NOT changed; the soft-terminal version is supplied instead, and the M2 dyadic assembly must be restricted or the operator record strengthened.
+- The conditional `exactCoulomb_identity_of_explicit_inputs'` still requires: `hFTC`, `hQint`, `hCont`, `hTMeas`, `hInc`, `hRes`, `hQuadTruncSup`, `hQuadDiscSup`, `hInts`, `hJointMeas`, and `hTermMeas`. The main structural gap for FTC/continuity is joint time continuity of the canonical kernel's phase derivative; the increment and terminal-supremum estimates remain substantive.
+- Checks — rebuilt all 20 submitted modules from source, then all nine new production modules with both strict options; full `lake build RieszChaos` succeeded with 19529 jobs. All 38 new public declarations have exactly `[propext, Classical.choice, Quot.sound]` through the root import, with no external name clashes; their 172-module closure excludes `Soft/ExactCoulomb`.
+- `eq:softgrad` remains unproved: the member left row/shell/Volterra estimates and `DiffRow.lean`, but no target increment theorem and no coordinator-verified final package. `lemma_sign` remains open after the verified integrability, `r=0`, reduction, and single-pair `r=1,u=0` support; the forest/Jacobian and switch/visit estimates are missing.
+- `smy2pmnh6` ended with M1–M4 and M5 accepted. The exact-Coulomb identity was not accepted, and no replacement swarm was started after the run ended.
