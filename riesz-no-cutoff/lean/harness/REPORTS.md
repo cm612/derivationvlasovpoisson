@@ -1328,3 +1328,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:41 UTC — N8/N9 uniform residual power comparison
 
 `mid_uniform_raw_residual` in MidResidualBudget.lean bounds all eq:mid1–3 quantities, baseline h^-1/2 r^d, r^d, sqrt(h)r^d and extra DB^d+r^dL²B^d+C₁M₁ by C(h^-1/2 r^d+N^-δ H), from the exact frozen shell data. In particular C₁M₁ is absorbed into C₁ h r^(-1+d) once h≤1. Uniform in z, exact scale comparisons with no fixed N loss. Both declarations standard axioms and strict compilation.
+
+### Dot P — 2026-12-25 17:43 UTC — N9 arbitrary-decay actual P exceptional set
+
+`mid_uniform_P_tail` in MidUniformPTail.lean proves for any a>0 the actual half-threshold event |P_r|>N^(-δ/8)/2 has probability ≤C_a N^-a uniformly in compact shell z and time. Chooses integer l≥4a/δ, uses proved high moment and indc_markov. Strict build and standard axioms. Thus the P-event is no longer a conditional input for N9. Relevant IndCShell root rebuilt, 130 modules, zero failures.
