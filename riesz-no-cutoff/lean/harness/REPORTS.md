@@ -1404,3 +1404,7 @@ MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection es
 ### Dot P — 2026-12-25 18:15 UTC — force-weighted visit prerequisite
 
 MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent initial and later spatial centers, removing the inappropriate requirement that the initial force be centered on the test trajectory. `mid_volume_visit_independent_centers_le` and `mid_visit_independent_centers_le` give exact a³b³/|r−s|³ joint bounds, uniform in both centers. No N2 files modified. Strict build, both standard axioms. Next integrate the singular weight against these two-radius bounds (with the one-time bound at small u).
+
+### Dot P — 2026-12-25 18:16 UTC — exact layer-cake tail integration
+
+`mid_normalized_weighted_tail` (MidWeightedTail.lean) integrates a finite measure's nonnegative weight having mass bound M and t^(-3/2) upper tail M t^(-3/2) above one; the resulting first norm is ≤3M. This gives the force-weighted visit row at α≤2 without even a logarithmic loss in the spatial layer cake. Strict build, standard axioms.
