@@ -3080,3 +3080,8 @@ Uniform backward jets give bounded Lipschitz physical velocity scores and a time
 ### 2026-12-25 20:42 UTC — W2 Part B: Dense/UniformBackwardFirstJet
 The genuine backward flow has an explicit first-jet bound and short-time modulus. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/UniformPhysicalEncounter
+Uniform oriented Coulomb encounters need the actual profile only up to the physical observation horizon. Pinned Lake build and standard-only axiom check passed.
+
