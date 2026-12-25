@@ -2572,3 +2572,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: source conflict degree
 
 `w2_hat_source_degree`: The source family incidence takes translated fine adjacency and the actual weighted tube count. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: source class cover
+
+`w2_hat_source_cover`: All selected source classes retain their third-label membership and exact translated weights. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
