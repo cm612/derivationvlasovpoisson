@@ -83,6 +83,7 @@ public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpAssembly
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpMarginal
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpConvJet
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpStrongProfile
+public import RieszChaos.ProofsB.StrongProfile.AlphaTwo.Closing
 public import RieszChaos.ProofsB.StrongProfile.Dilation.SPDilationMain
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
