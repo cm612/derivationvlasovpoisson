@@ -1655,3 +1655,6 @@ Across-scale sums stay in the cross-group entries, with no diagonal terms counte
 
 ### 2026-12-25 17:54 UTC — W2 Dense: SparseWindows
 Exact next dyadic scale in the marginal window, satisfying the parameter width, frequency and projection constraints and log m≥(j+1)^2 r_N. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: SparseSubsequence
+Independent strict increase of observation counts and active dyadic scales along the same subsequence. Pinned Lake build and standard-only axiom check passed.
