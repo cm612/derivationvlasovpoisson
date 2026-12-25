@@ -1368,3 +1368,9 @@ Import `ChaosF.Section4.Proofs.ContactListFinal` and close the exact frozen `Fra
 
 ### W1 — inner-list preparatory estimates
 All listed lemmas checked with standard axioms only. `ContactInnerInputs` reproduces the exact price tests as explicit inputs (not axioms). Capped omitted-column lemma separates regular omitted labels from exceptional ones; `ContactMissSubset` provides integrated bound for any weighted exceptional source subset. Remaining: combine ordinary/inner prices, exterior impulse, capped rows and speed tests on canonical grid, use miss and ratio/square estimates on the retained source list, then prune target near-neighbour closures.
+
+### W2 — Uniform selected near event (01:20 UTC)
+
+`signed_kernel_second_uniform` and its uniform near-law successors choose both constants before the datum, configuration size, restart, or prescribed list. The earlier theorem statements are unchanged. `signed_selected_near_events` (f9a99a9d) checks all three actual costs (linear, Huber square, and source flags) on one event for every certified list and cut, without measurable selection of the coarse witness.
+
+`signed_adaptive_near_placement_event` (7b4a394e) now joins those costs to the actual retained-tree incidence event: it constructs a measurable mark cut, bounds the total removed receiver weight, and proves the three literal clipped near estimates for each coarse survivor witness, with explicit finite-catalogue probability. `SignedFirstRootPlacements` (3549f982) implements the two exact orientations of the first visit–suffix tree, and `SignedActualNearMesh` (7905f8c4) works at all actual dyadic classes. These proofs replay with only the standard axioms. Still to instantiate the numeric choices, attach the repeated-source mixed tests and deterministic bias bounds in the four whole-list budgets, then use `signed_matchings_of_list_events`. The frozen `sign_matchings` declaration is untouched and remains open.
