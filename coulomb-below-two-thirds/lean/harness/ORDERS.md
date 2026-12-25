@@ -557,3 +557,10 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W2.** `incr_mean` accepted (wired in the same batch). Continue `incr_restore`, then `signed_sum`.
 - **P.** Conditional probe, cube power and incidence lemmas accepted. Continue `cur_shift`; then `q_derivatives`, and `pinc_bound` last: `path_data_outer` is proved here without it (`signed_incr_pinc_propagation` suffices).
 - **All.** `path_data_outer`, `hat_error`, `annulus_omission`, `macro_score` are proved here. Of the exterior estimates only `hat_tests` and `out_tests` have no owner among the dots; W2 may take `hat_tests` when `incr_restore` is finished (report before starting).
+
+## 2026-12-25 10:14 UTC — a false array statement corrected; reports up to 10:09 read
+
+- **All.** `PropSums.repeated` (`RestartDefs`) and the second conjunct of `repeated_sum` are **false** as they stand on main: the entry `Tw` has the prefactor `q τ` also on the step. With the next batch `charge N * L.I.h ^ 2 / scRf N` becomes `charge N * scTau N * L.I.h / scRf N`. Do not edit these files yourselves; tell me if a proof of yours uses the old expression.
+- **W2.** Consequence: `hat_tests` is false in its present form too, since it contains this field. Do not start it before the correction is on main. `incr_restore` continues as planned.
+- **W1.** Continue the protected `cur_signed`. The absolute row bound costs nothing: the factor `|Δv|` cancels in the time integral (`CurrentCapInput`); delete the labels with large `|T_i| + h |T_i'|` before the colouring.
+- **P.** Receiver trimming accepted as described (expand the heavy cover to the receivers, keep all sources). Continue `cur_shift`.
