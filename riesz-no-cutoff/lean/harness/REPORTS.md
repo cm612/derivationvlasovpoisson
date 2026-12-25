@@ -3350,3 +3350,8 @@ The corrected joint Picard declarations expose the actual variant flow and weigh
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardReg
 Initial and iterative rank regularity of joint transport. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardField
+Field jet estimates from the weighted densities. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
