@@ -1760,3 +1760,6 @@ The genuine symmetrised cutoff Coulomb kernel has a score difference multiplying
 
 ### 2026-12-25 18:21 UTC — W2 Dense: TimeOrderedSquare
 Exact time-ordering and the positive-lag bound for a squared integral under the Lebesgue time measure, excluding the null equal-time diagonal. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: DiagonalTimeIntegral
+The actual time-integrated kernel envelope reduces its squared value to the ordered product of radial envelopes, with bounded far and centring error. Pinned Lake build and standard-only axiom check passed.
