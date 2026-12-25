@@ -1926,3 +1926,7 @@ Actual selfField (the unsmoothed Coulomb field) has all joint parameter-position
 ### W1 — 2026-12-25 19:58 UTC
 
 Joint Vlasov phase field has smoothness, timed jet continuity and same-order norm bound 1+force jet, independent of parameter dimension. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+First variational estimate for an actual frozen-parameter characteristic is inhomogeneous in the previous field's joint derivative and has only physical phase derivative as Gronwall coefficient. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
