@@ -1181,3 +1181,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - `SPExpFieldHyp` is the exact remaining interface: short-time bounded Lipschitz C¹ self-consistency plus `SpExpFieldJetAll`. Helper lemmas derive the transport continuity/differentiability inputs from that jet. No Gaussian witness or `spExp_exists_local_strongSolution` sorry is used.
 - Integrated three modules under `ProofsB/StrongProfile/Exp/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20259 jobs. All 15 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Accepted `smy3ccba7/m2`. Strong-profile existence now waits only on `smy3ccba7/m1`'s self-consistent all-order field bootstrap (and separately `α=2`).
+
+
+## 2026-12-25 — S10 Wbp row component CLOSED
+
+- Branch/code: `team-b/main` `1dabb44dcbc2a617b4caaca97601972e55e039a1`.
+- Proved `S10RowInputs_wbp_mean`: for every `η≥0`, eventually in `N`, uniformly over profile times and labels, the expected mean row of `W^{b',-j}` is at most `C N^η ((b')^(1+d)+N⁻¹)`. Also proved the exact unconditional integrability field `S10RowInputs_int_wbp`.
+- The proof uses pair-evaluation Fubini under product laws, S2 conditional Q-closeness, and a uniform bare Riesz-kernel moment. It requires no flow, S5 or S9 hypothesis.
+- Integrated three modules under `ProofsB/S10/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20265 jobs. All 22 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3c5f4t/m1`. Still open and assigned: B1W/B0W (`m2`), B1B0W (`m3`), all_r/tail (`m4`), plus S5 variation and S9 velocity-shell input.
