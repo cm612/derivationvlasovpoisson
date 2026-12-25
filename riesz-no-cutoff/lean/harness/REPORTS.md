@@ -1923,3 +1923,6 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 
 ### 2026-12-25 18:43 UTC — W2 Dense: JointProfileDensity
 Uniform evolved log-density continuity and joint continuity on the actual profile/time/phase product, with no second-countability assumption on the Fréchet profile space. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: JointProfileAffinity
+Joint Borel affinity for the actual canonical observed Newton laws on the supported profile ball and time strip; both reference choices use the original population. Pinned Lake build and standard-only axiom check passed.
