@@ -1940,3 +1940,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:41 UTC — N6 finite nonnegative integral
 
 `mid_finite_lintegral`: triangle bound over any finite index set without boundedness of physical force coefficients. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:41 UTC — N6 exact four-label regrouping
+
+`mid_N6_group_identity`: exact Taylor decomposition of four-mark inner force sum grouped by i,j,m and summing k over complement. The linear part is a single centered vector sum with coefficient 1/N; the true remainder is retained. Strict Lean and standard transitive axioms.
