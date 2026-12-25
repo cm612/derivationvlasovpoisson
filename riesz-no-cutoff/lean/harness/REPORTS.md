@@ -1848,3 +1848,6 @@ Jointly measurable input/reference densities yield joint measurability of the ac
 
 ### 2026-12-25 18:35 UTC — W2 Dense: ObservedTimeMeasurable
 Actual observed affinity is measurable on the fixed classical time interval for both reference choices, without claims outside the interval. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: SummableTimes
+Summable dyadic time tests need only almost-everywhere measurability under the chosen time measure. Earlier support theorem unchanged. Pinned Lake build and standard-only axiom check passed.
