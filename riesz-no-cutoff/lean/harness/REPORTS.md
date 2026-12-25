@@ -1822,3 +1822,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — first variation with fixed parameter
 
 `w1_fixed_parameter_first_comp` isolates the large parameter derivative of the previous field on the fixed identity/projection, while the unknown first flow derivative is multiplied only by the spatial derivative. `w1_fixed_parameter_partial_deriv` identifies that coefficient as the actual phase derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. This is the first-order case of the nonlinear ODE-first jet ladder.
+
+### W1 — 2026-12-25 — differentiated backward flow integral
+
+`w1_parametric_integral_jets` is the exact dominated-derivative formula for any measure, and `w1_backward_jet_integral_le` differentiates the backward integral equation and bounds the actual kth jet before taking a phase/terminal supremum. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
