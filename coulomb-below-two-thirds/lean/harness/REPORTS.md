@@ -2548,3 +2548,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:42 UTC — W2: boundary scales
 
 `w2_hat_strong_boundary_scales` extends P's clock arithmetic to all radii up to R. Global position remains below Rdir and the largest short clock changes the correction by at most epsilon. Margins N^-0.0208545 and N^-0.1738915 are separate from the partner sum. Build and standard-axiom check passed. Next: ordinary-boundary transfer.
+
+### 2026-12-25 14:47 UTC — W2: exact third-edge field
+
+`w2_hat_strong_third_base`: Joint translated triple count and ordinary near-degree removal preserve the strong third budget. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
