@@ -53,6 +53,7 @@ public import RieszChaos.ProofsB.S5.S5DerivPropagate
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
 public import RieszChaos.ProofsB.S9.MicJWeighted
+public import RieszChaos.ProofsB.S9.MicJSpatialShellBound
 public import RieszChaos.ProofsB.S10.S10Rows
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
@@ -61,6 +62,7 @@ public import RieszChaos.ProofsB.StrongProfile.SFClassical
 public import RieszChaos.ProofsB.StrongProfile.Short.SPUniformSchwartz
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpJet
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpDilation
+public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpAssembly
 public import RieszChaos.ProofsB.StrongProfile.Dilation.SPDilationMain
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
