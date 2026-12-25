@@ -2697,3 +2697,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_Par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_index` records an exact equality with the two-label test. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — reindex the translated heavy direct tuple
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_index` records an exact equality with the three-label test and unchanged physical price. Pinned build and transitive standard-axiom audit passed.
+
