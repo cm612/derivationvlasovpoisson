@@ -3616,3 +3616,8 @@ Closing term: `exact RieszChaos.ProofsB.fixed_distribution_proof`. Exact source 
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortSupportedGrid
 Build the supported grid on a subsequence where t log N grows. Source 03423447 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortSparseCoulombBlocks
+Retain the actual Fisher bound at the variable observing time. Source 6e768ccc passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
