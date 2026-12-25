@@ -1798,3 +1798,7 @@ Dimension-free first derivative interpolation from uniform value and Lipschitz d
 ### W1 — 2026-12-25 — buffered derivative convergence
 
 Dimension-independent derivative Cauchy and derivative-limit estimates on buffered domains from uniform convergence and Lipschitz derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — iterated jet compactness step
+
+One-step iterated derivative convergence from bounded next-next jets on a convex open domain. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
