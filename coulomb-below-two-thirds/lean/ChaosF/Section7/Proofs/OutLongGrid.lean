@@ -48,16 +48,19 @@ private lemma out_long_grid_aux_index {N : ℕ} (T : ℝ) (te : ℝ) (jo k : ℕ
 
 /-- A single tested event carries the requested data at both orientations
 of all outer and auxiliary steps before its observation time. -/
-theorem out_long_grid (χ : ℝ → ℝ) (T pad Cf cf a B : ℝ) (_ha : 0 < a) (m : ℕ)
+theorem out_long_grid_of (T pad Cf cf a : ℝ)
+    (Q : ∀ {N : ℕ}, Step N → Env → Bool → Config N → Prop)
+    (hsame : ∀ {N : ℕ} (I I' : Step N) (E : Env) (b : Bool) (z : Config N),
+      I.a=I'.a → I.b=I'.b → I.h=I'.h → I.d=I'.d → Q I E b z → Q I' E b z)
     (h : ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T →
       ∀ N ≥ N₀, 2 ≤ N → ∀ I : Step N, (I.h = sch1 N ∨ I.h = scHm N) →
         I.d = scd1 N → I.InTime T → ∀ b,
         ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw E.f (I.from' b) N) G ∧
-          ∀ z ∈ G, out_LongData I E χ b z B (B * logScale N ^ m)) :
+          ∀ z ∈ G, Q I E b z) :
     ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N ≥ N₀, 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ (R : Run N) jo J I,
         IsLong R E Z te J jo I → I.InTime T → ∀ b,
-          out_LongData I E χ b (Z (I.from' b)) B (B * logScale N ^ m) := by
+          Q I E b (Z (I.from' b)) := by
   classical
   by_cases hT : 0 < T
   swap
@@ -110,7 +113,7 @@ theorem out_long_grid (χ : ℝ → ℝ) (T pad Cf cf a B : ℝ) (_ha : 0 < a) (
       _ = _ := by ring
   have hTest (k : OutLongGridIndex) (hk : k ∈ K) : ∃ G : Set (Config N),
       SampleGood (a + 1) 1 (productLaw E.f (t k) N) G ∧
-        ∀ z ∈ G, out_LongData (C k) E χ k.2.2 z B (B * logScale N ^ m) :=
+        ∀ z ∈ G, Q (C k) E k.2.2 z :=
     hg E hE hET N (by omega) hN2 (C k) (out_long_grid_scales T N k).1
       (out_long_grid_scales T N k).2 (mem_filter.mp hk).2 k.2.2
   let G := fun k => if hk : k ∈ K then Classical.choose (hTest k hk) else univ
@@ -163,6 +166,19 @@ theorem out_long_grid (χ : ℝ → ℝ) (T pad Cf cf a B : ℝ) (_ha : 0 < a) (
   have hz' : Z (t k) ∈ Classical.choose (hTest k hk) := by simpa only [G, dite_eq_left hk] using hz
   have hData := (Classical.choose_spec (hTest k hk)).2 _ hz'
   rw [htEq] at hData
-  exact out_long_data_same (C k) I E χ b _ B _ ha hb hh hd hData
+  exact hsame (C k) I E b _ ha hb hh hd hData
+
+theorem out_long_grid (χ : ℝ → ℝ) (T pad Cf cf a B : ℝ) (_ha : 0 < a) (m : ℕ)
+    (h : ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T →
+      ∀ N ≥ N₀, 2 ≤ N → ∀ I : Step N, (I.h = sch1 N ∨ I.h = scHm N) →
+        I.d = scd1 N → I.InTime T → ∀ b,
+        ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw E.f (I.from' b) N) G ∧
+          ∀ z ∈ G, out_LongData I E χ b z B (B * logScale N ^ m)) :
+    ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N ≥ N₀, 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ (R : Run N) jo J I,
+        IsLong R E Z te J jo I → I.InTime T → ∀ b,
+          out_LongData I E χ b (Z (I.from' b)) B (B * logScale N ^ m) :=
+  out_long_grid_of T pad Cf cf a (fun {N} I E b z => out_LongData I E χ b z B (B * logScale N ^ m))
+    (fun I I' E b z => out_long_data_same I I' E χ b z B _) h
 
 end ChaosF.Proofs
