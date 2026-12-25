@@ -1103,3 +1103,7 @@ Part B, VarSup/TimeRep. Coordinator varSup_time_rep A K ha hm ht h hr. Slot buil
 ### 2026-12-25 17:28 UTC — Represent the positive degree propagator terms
 
 Part B, VarSup/DysonRep. Coordinator varSup_dyson_rep A K ha hm h n from a continuous family whose negative has a uniform kernel. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:28 UTC — Transfer the square integrable kernel expansion to the operator
+
+Part B, VarSup/SeriesHS. C5 varSup_series_HS h hT A hm D hD hA hfin B ha hu hr under the majorant and coefficient hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
