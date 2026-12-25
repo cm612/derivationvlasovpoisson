@@ -3555,3 +3555,8 @@ Exact source 8f81a17c passed the fresh isolated pinned 19366-job build and separ
 ### 2026-12-25 21:43 UTC — W2 Part B: VariantSub/GridBlockPosterior
 Exact source b557b1f9 passed the fresh isolated pinned 19366-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. This turns any fixed Coulomb grid block into large-N posterior inputs for the actual subcritical flows. Frozen statements unchanged.
 
+
+
+### 2026-12-25 21:45 UTC — W2 Part B: exact theorem_variant_tv ready to wire
+Closing term: `exact RieszChaos.ProofsB.variant_tv_proof χ hχ α ρ hα_range hρ_nonneg hα_lim hρ_lim`. Lean definitionally compares the full frozen theorem type to this declaration. The exact source blob 5644e954d22a6031ef31e3716bd1ee497390dbbe passed a fresh isolated pinned Lake build (19,882 jobs, exit 0) and an independent Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the proof source. One common smooth initial datum, true variant Vlasov profiles and Newton flows for every N≥2, and both references on one subsequence. Uses qualitative kernel convergence by selecting a fixed Fisher block before each large N; no extra convergence-rate hypothesis. Frozen VariantPower.lean untouched; no import added to the root.
+
