@@ -1532,3 +1532,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:02 UTC — actual independent centered signal continuity
 
 `mid_centered_signal_continuous` gives continuity of the actual clamped centered N2 annular force time signal with the launch law fixed. Uses raw continuity, uniform finite cutoff bound and dominated convergence over the probability law. No time derivative of density needed. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:03 UTC — actual centered kernel flow reindexing
+
+`mid_centered_transport` proves exact cocycle transport of N2 centeredKernel for three physical times: both raw marks compose and both centered terms are exactly the same physical-time convolution via `mid_N2_mean_eq`. Strict build and standard axioms.
