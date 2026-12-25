@@ -3580,3 +3580,9 @@ Exact source d797a0fc passed a fresh direct pinned replay (19434 jobs) and separ
 ### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricGrid
 Exact source cd1d8813 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
 
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/JointFixedEvent
+Exact source 6138cb72 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+The exact JointFixedEvent source 6138cb72641f3200e6991f98bfe6cad81c51a254 also passed its isolated pinned build (exit 0, 6794 jobs) and isolated axiom check. This commit does not include ShortSupportedGrid or any short-time draft.
+
