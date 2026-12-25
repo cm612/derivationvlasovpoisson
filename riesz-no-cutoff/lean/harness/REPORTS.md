@@ -907,6 +907,22 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Replacement `smy2zjslh` is running. Remaining I1 inputs: local strong-profile existence (also closes flat by the proved implication), the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`. The newest orders point to the proved local classical thermal example in Part F for the existence argument.
 - Last compiling submitted file: `StatementCheck.lean`. The small-time HS-only strict-loss route was not repeated.
 
+### 2026-12-25 14:34 UTC — W2: Fisher–Gram transport
+
+`RieszChaos.infoGram_fisher_pullback` identifies the exact Fisher matrix on the doubled-box score convention with the Gram matrix of scores pulled back by the measure-preserving characteristics. It applies equally at time zero (identity) and at time t; the score evolution itself remains a separate input. Pinned Lean build and transitive standard-axiom check passed. Next: common frame bounds and the posterior specialization for `eq:average`.
+
+### 2026-12-25 14:42 UTC — W2: Fisher spectral comparison
+
+`infoGram_quad_integral` and `infoGram_spectral_of_frame` give the integral of the squared score combination and its exact Loewner sandwich. Build and standard-axiom check passed. Next: actual centered frame and information estimate.
+
+### 2026-12-25 14:43 UTC — W2: `eq:average` reduction
+
+`infoGram_average_of_gap` applies the proved full-posterior lemma to a uniform information gap, retaining the factor tending to one and all scale assumptions. No new probability hypothesis is used beyond the exact posterior inputs and the gap. Lean build and standard-axiom check passed. Next: identify the information gap from the evolved score frame.
+### Dot P — 2026-12-25 14:49 UTC — claim N3, common-velocity fibre change of variables
+
+Part F translated mat-specific proof delivered at a1c2210. I now take N3–N9 in the new directory `RieszChaos/ProofsB/Mid/` as ordered. N1/N2 statements are not yet on team-b/main (checked 3b8edbc8); will reuse when present.
+
+First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.lean, helpers `mid_near_identity_volume`, `mid_near_identity_weighted`, `mid_velocity_density_ratio`: a 1/2-Lipschitz perturbation of the identity on each common velocity fibre has inverse-volume cost 8 via normalized 3-dimensional Hausdorff measure; the bounded strong log derivative gives the pair density ratio exp(2M) for shifts ≤1. Exact weighted fibre inequality, fixed x_i,x_k and relative velocity, no independence of impulse, no N-loss. Four declarations compiled with pinned Lean 4.37.0, standard three axioms only. Next: product-fibre upgrade and common shift variations/annular impulse bounds.
 ### W1 — 2026-12-25 14:38 UTC — eq:aff-mod, fixed-density Hellinger estimate
 
 `w1_affinity_integral_modulus` in `ProofsB/InfoData/AffinityScalar.lean`, with `w1_affinity_sqrt_sub_sq` and `w1_affinity_pointwise`, is verified with the pinned Lean 4.37.0 and pinned Mathlib imports; all three #print axioms are exactly propext, Classical.choice, Quot.sound. No sorry or frozen statement changes. The estimate is |A(p,q)-A(p,r)| ≤ sqrt(∫|q-r|), with p a probability density, including zero distance; the proof uses a scalar AM–GM bound. The exact Newton pullback and uniform L¹ bound of the transported product derivative remain. Phase 1 translated near assembly is drafted with the now-integrated Team C class and W2 visits/tubes; its cold dependency build is still running, so this independent Part B support lemma was checked while waiting, not a claim that any translated field is closed.
@@ -914,6 +930,159 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 14:51 UTC — eq:aff-mod, transport integral reduction
 
 `TransportIntegral.lean`: `w1_transport_L1_of_occupation` and `w1_transport_pointwise_ftc` passed the pinned Lean/Mathlib build and #print axioms (three standard axioms only). The transport derivative is integrated pointwise off one null set, then Tonelli gives C|b-a| from the uniform Eulerian L¹ rate C; endpoint atoms or extra configuration-wise bounds are unnecessary. The full fixed-affinity node still needs the Eulerian product derivative estimate O(N) and the exact pullback, which are being formalized. No frozen statement or other team's file changed.
+
+
+
+### W2 — 2026-12-25 14:58 UTC — identify Fisher difference with the adjoint tube compression
+
+`infoGram_tube_gap_identity` gives the exact compressed matrix identity; `infoGram_fixed_profile_gap` applies the proved tube theorem under the two score-frame identities. Its constants are profile-dependent; the uniform oscillatory encounter bound is still needed. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 14:58 UTC — prove the lower bound for the centered bump frame
+
+`infoGram_centered_frame` retains the factor 1-r in the lower bound when the bumps miss mass at least 1-r. Next: use the centered parameter scores. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 14:58 UTC — transfer frame bounds through the evolved scores
+
+`infoGram_common_frame` gives common initial/evolved frame constants c/4 and 9C/4 from the half-norm perturbation. The transport bound is explicit. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — prove the pointwise optional-mixture weight bound
+
+`infoGram_mixture_weight` bounds the nonnegative lost score mass by δ(f+W), without a separate lower bound on f. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — bound the Hilbert–Schmidt cost of a mixture
+
+`infoGram_mixture_HS_bound` proves squared cost O((m^24/N)^2) from m^6 coordinates and the entry bound of order m^18/N. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — derive the fixed-data event bound from affinity
+
+`infoGram_fixed_event` gives the likelihood-event comparison on the actual fixed-data laws, with density formulas and a collision-free representative. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — reduce the frozen fixed-finite theorem to time-uniform affinity
+
+`infoGram_fixed_finite_of_uniform_affinity` has the exact frozen conclusion, under the explicit uniform affinity input O(N^(-3P/2)). Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — reduce the frozen fixed-distribution theorem to averaged affinity
+
+`infoGram_fixed_distribution_of_average` has the exact frozen conclusion under the explicit averaged affinity input with exponent -3cL_N/2. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — interpolate the affinities from the time grid
+
+`infoGram_affinity_of_grid` propagates grid bounds with the exact additive price C sqrt(N δ) of the W1 modulus. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — select eventual grid bounds by Markov and Borel–Cantelli
+
+`infoGram_grid_selection` handles a finite grid at each N and summable local failure budgets, without assuming independence. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — assemble the frozen fixed-finite conclusion from grid averages
+
+`infoGram_fixed_finite_of_grid_averages` selects one smooth datum and uses the time modulus, summable grid failure probabilities, and the mesh inequality. Construction of the law and analytic average remain explicit. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — reduce both frozen short-time conclusions to averaged estimates
+
+`infoGram_short_of_average` proves both exact short-time statements with explicit averaged subsequence and summability inputs; uses dominated convergence and same-datum subsequence selection. Pinned Lean checked; transitive axioms standard only.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — derive the exact centered initial parameter scores
+
+`infoGram_initial_score` computes the Fisher score in each direction from the within-box derivative of the log normalizer. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the bound on each optional-mixture entry
+
+`infoGram_mixture_entry` bounds the Gram entry cost by twice the mixture fraction times a bound on the score product. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — normalize the crossing clock and make model constants uniform
+
+`infoGram_model_uniform` uses the relative-speed change of clock to make all encounter tolerances uniform for speeds in [1,Wmax]. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the normalized transverse score contrast
+
+`infoGram_oscillatory_score` gives a positive order-one transverse component on the opposite cosine slices, with perturbation 2E+2Ld. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — restore the frequency in the local encounter gain
+
+`infoGram_encounter_gain` gives L/(16 Wmax r) for the kernel with the bounded additive field error explicit. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — find a fixed width in each cosine period
+
+`infoGram_cosine_period` identifies one subinterval for each sign, with the prescribed threshold. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the cosine slices have uniformly positive volume
+
+`infoGram_cosine_mass` retains at least 1/48 of any interval spanning four periods, uniformly over translates and frequency. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — identify the full posterior affinity with the fixed-datum affinity
+
+`infoGram_posterior_pointwise_fixed` checks both definitions using the exact Radon–Nikodym densities and the identity marginal at k=N. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the active block posterior over the other blocks
+
+`infoGram_average_independent_block` applies the product-law Fubini step with a.e. agreement, so the averaged posterior bound passes to the full data law. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — sum all disjoint scales in the information matrix
+
+`infoGram_scale_sum` gives the c L² t log m gap from the uniform per-scale entry mass and sufficient disjoint scales. The crossing-to-cube assembly remains next. Pinned Lean build and transitive standard-axiom audit passed.
 
 ### W1 — 2026-12-25 14:55 UTC — eq:param-der, scalar logarithmic mixture jets
 
@@ -931,6 +1100,129 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 
 `InfoData/PerturbInterface.lean` was successfully elaborated with the actual Fixed and PosteriorDefs imports on pinned Lean. #print axioms for `w1PerturbDatum`, `W1PerturbInput`, `W1PerturbExistence`, `w1PerturbLaw`, `W1PerturbParameterRegularity` is standard three only. These are typed proof obligations/explicit hypothesis interfaces, NOT claims of existence yet. `W1PerturbParameterRegularity M C` gives the exact normalized perturbation family and the existing `PosteriorDerivativeBounds` for the actual fixedQ with both choices, uniform over m, ell, N and other frozen block values, on [0, τ/L]. `W1PerturbExistence M C` isolates the first iteration result and score bound. W2 can use these as explicit hypotheses now. This interface was compiled before the 15:08 reprioritization; no further Part B proofs until the translated near and repeated clauses are delivered.
 
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterVolume
+
+`infoGram_encounter_box_volume` computes the crossing volume with a transverse normal that varies with both velocities; the spatial fibre volume is exactly unchanged. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterNormal
+
+`infoGram_transverse_properties` and `infoGram_transverse_measurable` construct the measurable unit normal with the needed lower projection onto the oscillatory axis. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: VelocitySlices
+
+`infoGram_velocity_slice_mass` gives frequency-uniform volume for each of the two opposite cosine-sign slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: VelocityGeometry
+
+`infoGram_velocity_geometry` supplies relative speed in [1,4], a unit transverse normal, and the two exact opposite cosine constraints on these slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterFlowCompare
+
+`infoGram_encounter_flow_compare` and `infoGram_encounter_separation` control deviation from free crossing and give the full trajectory separation with explicit small-time conditions. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterKernelPath
+
+`infoGram_encounter_kernel_path` proves the quantitative full-kernel lower bound L/(64r) for stable crossings under explicit field and score bounds; it includes the mean-field centering terms. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EntryLower
+
+`infoGram_entry_lower` transfers positive lower bounds for the exact kernel to full bump-pair entries without fixing the crossing velocities. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: GapStable
+
+`infoGram_gap_stable` and `infoGram_gap_error_split` pass a Frobenius lower bound through operator and optional-mixture errors. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: AverageRates
+
+`infoGram_posterior_rate` and `infoGram_grid_mesh_price` provide parameter and time-grid arithmetic for turning the information estimate into the fixed-data event. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterUnion
+
+`infoGram_encounter_union` turns the frequency-uniform single-clock volume bound into a t r² union bound using only geometric separation. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterPullback
+
+`infoGram_encounter_pullback` transfers measurable crossing-region mass through the Vlasov frame under common compact density bounds. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryBox
+
+`infoGram_oscillatory_box_volume` gives an explicit positive r³ coefficient independent of frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterTwoTolerances
+
+`infoGram_encounter_flow_two_tolerances` keeps the relative spatial tolerance distinct from the absolute velocity tolerance, so increasing the frequency does not shrink the crossing-volume coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterKernelUniform
+
+`infoGram_encounter_kernel_uniform` proves the exact L/(64r) bound with the independent tolerances. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryStable
+
+`infoGram_oscillatory_stable` extends the oscillatory crossing gain to nearby points in initial coordinates; its velocity error is O(r), while its relative spatial tolerance remains fixed. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterSupport
+
+`infoGram_oscillatory_initial_support` and its two support lemmas put the box and its flow pullback in compact sets independent of frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterCount
+
+`infoGram_encounter_count` turns crossing-region mass and whole-cell positivity into the c L²t lower bound at a single scale, with explicit common constants. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryScale
+
+`infoGram_oscillatory_scale` combines the actual oscillatory crossing, mass, robustness and cube counting into the exact one-scale estimate with frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterDisjoint
+
+`infoGram_encounter_disjoint` proves the lattice pair sets are disjoint across scale ratios above eight, using geometry at each centre. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: EncounterRadii
+
+`infoGram_encounter_radii` counts at least log(m)/(4 log 16) admissible geometric scales and `infoGram_log_time_cutoff` handles the required inverse-logarithmic time cutoff. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: EncounterAggregate
+
+`infoGram_encounter_aggregate` sums disjoint lattice-entry contributions at all admissible scales. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: OscillatoryFrobenius
+
+`infoGram_oscillatory_frobenius` proves the actual grid-kernel c L² t log m estimate under explicit common density, field and score bounds. The coefficient is independent of L; only the grid threshold may depend on the profile/frequency. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredEntry
+
+`infoGram_centered_entry` identifies the exact same entries with the centred parameter scores via the kernel-marginal cancellation in `tb_link`. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredSchatten
+
+`infoGram_centered_schatten` compresses Hilbert–Schmidt errors into the original unnormalised centred-bump family without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredGap
+
+`infoGram_centered_gap` absorbs the propagator remainder by increasing the mesh threshold at fixed frequency, preserving a frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: GridSpectral
+
+`infoGram_grid_spectral` proves common quantitative initial and evolved spectral bounds on the exact score frame under uniform density and propagator closeness. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: OscillatoryInformation
+
+`infoGram_oscillatory_information` proves the unmixed L² t log m information bound on the exact transported-score frame under explicit analytic profile bounds. Matching W1's parameterised construction and controlling the optional mixture uniformly remain separate. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: GapMixture
+
+`infoGram_mixture_gap_budget` and `infoGram_information_after_mixture` absorb the m²⁴/N perturbation at the actual posterior mesh and inverse-logarithmic time cutoff. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: SpectralMixture
+
+`infoGram_quad_hs` and `infoGram_spectral_hs_stable` transfer spectral bounds from the exact score matrix to the optional mixture without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: AveragedInformation
+
+`infoGram_average_with_mixture` proves the conditional eq:average bound (1+ρ_N)m^(-b L²t) from the actual full posterior, common spectral bounds, explicit regularity, and unmixed information estimates. It removes the mixed-gap and mixed-spectral premises. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:58 UTC — fixed-data estimates: MidGrid
+
+`infoGram_mid_grid` constructs a grid of mesh δ, cardinal at most T/(2δ)+3, with every test time still in [T/2,T]. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
 ### W1 — 2026-12-25 16:23 UTC — eq:perturb, uniform initial mass and envelopes
 
 `ProofsB/InfoData/PerturbInitial.lean` passes pinned Lean 4.37.0 on actual Part B imports. The five exact lemmas `w1_perturb_amplitude`, `w1_perturb_potential_bound`, `w1_perturb_exp_integrable`, `w1_perturb_weight_bounds`, `w1_perturb_initial_mass` all use only propext, Classical.choice, Quot.sound. In particular a_m m^(3+r) ≤ 1 for every r≤M+10, the full active-block potential is bounded independently of ell,m,L by 1+3 C(0), and the exact normalised f₀ is positive, integrable and mass one. No extra frozen hypotheses. Part F drafts handed to W2 at 4ea2fdc2 per chief 16:05. Next the uniform bounded log-gradient initial estimates, classical local existence and higher-order/parameter regularity. Part A's already proved uniform local-existence machinery is available as the existing path dependency of this Lean project; the exact Riesz/Coulomb field bridge will avoid re-proving the C¹ fixed point, but the quantitative higher-order bounds remain separate.
@@ -947,6 +1239,69 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 
 `PerturbLog.lean` compiles on pinned actual Part B imports. Five lemmas `w1_jb_smooth`, `w1_jb_component_le`, `w1_jb_fderiv_bound`, `w1_perturb_log_bounds`, `w1_perturb_log_deriv` have only propext, Classical.choice, Quot.sound. The actual log derivative is bounded by 2+|L|+3 C(1), and subtracting the exact L cos(L v₁) directional covector leaves a uniformly bounded remainder 2+3 C(1), independent of the block dimension and all parameters. This now combines with the quantitative fixed point and linear field estimate, with no N-loss. Next the local-existence bridge and score propagation, then high derivative/param-der iteration.
 
+### W2 — 2026-12-25 16:43 UTC — BlockScale
+
+checked dyadic rounding and posterior width for polynomial and log/log-log scales. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — FiniteDataGrid
+
+select one finite datum and both reference laws from a summable time-grid bound. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — FinitePolynomial
+
+derive the exact fixed finite conclusion from the polynomial affinity estimate and its explicit regularity input. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — ProductBlocks
+
+split the active block of a dependent infinite product without changing the measure. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — BlockAveraging
+
+lift the conditional posterior affinity to the common infinite product law, with all identifications explicit. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — AffinityBounds
+
+probability bound for the fixed affinity on the actual datum. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — DistributionMean
+
+derive the exact fixed distribution conclusion from the posterior nonnegative integral and measurable law. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:54 UTC — score evolution and next ownership
+
+`infoGram_score_evolution` verifies that a sufficiently regular actual transported parameter score satisfying the linearised differential equation equals the proved propagator, by the Volterra uniqueness argument. Pinned build and axiom audit passed with only propext, Classical.choice and Quot.sound. The fixed finite, distribution and short conclusions now build from exact analytic block certificates, not assumptions of their affinity conclusions. Remaining analytic inputs include the global measurable choice of one datum family, the uniform mesh threshold over inactive blocks, and the adapter from W1's [0,T] sharp estimates to the local argument currently exposed using PathLossProfile on [0,T+1]. W2 takes `corollary_dense` next, positive-part matrix estimate before the Baire step; does not take the supercritical variant.
+
+### W2 — 2026-12-25 16:56 UTC — AverageUniform
+
+choose the posterior exponent before L; the error and threshold may depend on L. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — PosteriorProduct
+
+derive the exact posterior mean under one infinite parameter law from analytic block data. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — ProductDatum
+
+construct the finite and smooth data laws on the common product parameter space. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — PosteriorRate
+
+turn the common Gram certificate into a uniform middle-interval posterior rate. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — FixedFromBlocks
+
+verify the exact fixed finite and fixed distribution conclusions with the analytic block certificates explicit. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. No averaged-affinity hypothesis remains. The explicit analytic inputs are the single global measurable datum family with time modulus, score and mixed-Gram identifications, and a common inactive-block mesh threshold. A local [0,T] adapter is still needed for field/score control because the current PathLossProfile uses [0,T+1].
+
+### W2 — 2026-12-25 16:56 UTC — FiniteScale
+
+choose an admissible polynomial active block without losing its logarithmic exponent. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — SmoothScale
+
+choose the smooth active scale exp(ε log N/log log N) with the correct amplitude width. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — GridCertificate
+
+identify the two actual score Grams, their common spectral bounds and the unmixed information gain. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
 ### W1 — 2026-12-25 16:36 UTC — classical local eq:perturb and uniform field estimates CLOSED
 
 `PerturbLocal.lean` passes pinned actual project single-file check: `w1_perturb_contDiff`, `w1_perturb_initial_local`, `w1_riesz_coulomb_field`, `w1_fixedClassical_of_localClass`, `w1_perturb_classical_uniform` each has only propext, Classical.choice, Quot.sound. For every parameter in the doubled box, the exact eq:perturb initial datum is C^(M+10), positive, mass one, uniformly exponentially velocity-tailed, and yields an actual classical Coulomb Vlasov solution on [0,τ/L] with characteristic transport, positive profile, mass one, ||ρ||∞+||E||∞≤C and ||∇E||∞≤CL, constants uniform in L,m,ell,η and frozen blocks. This proves the C1 existence and field part of eq:perturb (not full frozen W1PerturbExistence: higher phase derivative tails, score Lipschitz and sharp oscillatory score transport remain). Quantitative log-Hölder iteration avoids the exponential-in-L loss via the linear density estimate. Next inverse jet and score comparison, followed by higher/parameter derivatives.
@@ -983,6 +1338,69 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 
 `PerturbPartition.lean` passes pinned actual Part B imports; `w1_partition_taylor` and `w1ParamLinear_norm` have standard axioms only. On an actual open neighbourhood of the doubled box the normalising integral Z(η) is C³ with exact integrated affine-exponential Taylor tensors. Relative norm bound ||D^j Z|| ≤ (C(0)m³)^j Z for j≤3, with no dimension loss; integrable domination is uniform via exp(1+4 C(0)) exp(−⟨z⟩). This gives the hard differentiation-under-integral step for initial param-der. Next positive partition log composition and doubled-box coordinate derivatives, then mixture transport and nonlinear differentiated iteration.
 
+### W2 — 2026-12-25 17:03 UTC — AffinityTV
+
+check one-minus-affinity against total variation for the exact density laws. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortAffinity
+
+reduce both short-time alternatives to affinity estimates for their fixed data laws. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortClosure
+
+check simultaneous selection for both references at the short-time thresholds. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortRates
+
+prove constant-gap stability and summable Markov weights from the quadratic information gain. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortFromRates
+
+convert the two posterior rates to the exact frozen short-time conclusions. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ObservationRate
+
+use analytic block certificates at varying short times on the same data law. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortFromBlocks
+
+verify both exact corollary_short conclusions from the analytic block certificates, without assuming an averaged-affinity inequality. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. This is the exact conditional closure; existence of the analytic certificates from fully regular fixed perturbation families is not yet claimed.
+
+### W2 — 2026-12-25 17:03 UTC — ShortBlocks
+
+choose the next sparse smooth dyadic block with the required width, cutoff, and quadratic information gain. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortSubsequence
+
+select strictly increasing observation counts and strictly increasing active blocks simultaneously. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — SmallTimeParameters
+
+normalize W1 sharp oscillatory score and choose a uniform perturbative time-frequency region. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — PerturbBackground
+
+split the active block out of the infinite series and identify its exact normalized datum. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense PositiveDistance
+
+Positive-part HS norm is the distance to the negative semidefinite cone, yielding the dimension-free lower perturbation bound. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense SignedSymmetry
+
+Signed conjugation gives exactly equal positive and negative HS masses. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense OffDiagonal
+
+The off-diagonal block supplies a positive-part lower bound that survives its HS remainder. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense BaireSelection
+
+Select both increasing accuracy labels and increasing observation counts in the relative dense Gδ argument. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense SummableTimes
+
+Use the summable time-integral budget to obtain convergence for almost every time, without assuming pointwise time continuity. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
 ### W1 — 2026-12-25 17:04 UTC — dimension-free relative log jets
 
 `w1_relative_partition_log`: for a positive C³ partition, normalize by its value at the differentiated point, then apply the composition derivative bound to log at 1. The explicit constant `w1RelativeLogConstant` is a scalar independent of the parameter dimension. Strict Lean check and axiom check: only propext, Classical.choice, Quot.sound. Next: actual initial parameter-log bound.
@@ -991,6 +1409,65 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 
 `w1_perturb_initial_param` proves the exact `paramLogDerivativeBound` for `w1PerturbDatum` on the doubled closed box, including unique differentiability, parameter C³ regularity and every coordinate third-order bound, uniformly in m, ell, L and frozen parameters. The operator-norm estimate is stronger than the coordinate estimates; no dimension factor is introduced. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Nonlinear evolution and qt bounds remain open.
 
+### 2026-12-25 17:43 UTC — W2 Dense: CategoryClosure
+Exact likelihood-event monotonicity and residual-set closure from finite-time and integrated good sets. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: ProfileJets
+Embed the actual bounded-smooth profile topology into the countable product of bounded derivative jets. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: ProfileClosed
+Closed derivative-jet range and completeness/Baire for the actual profile space, with no conditional Baire assumption. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: RandomSelection
+Fubini selects a full-measure set of profiles from fixed-time summability, for countably prescribed times and almost every time. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DenseClosure
+Exact frozen conclusion from `DenseAnalyticInput`. Open analytic ingredients: relative openness/continuity of marginal affinities and local perturbation laws with summed expected likelihood-event probabilities. No edit to frozen node. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalTime
+Exact time integral of (d+h*r)^(-1), and its logarithmic upper bound at d=m^(-4). Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalVelocity
+Radial integration gives 224*pi*xi^2*log m for the time/velocity integral. The exact missing spatial input is an O((d+h*|w|)^(-1)) two-position-kernel convolution bound for the kinetic relative-position map, uniformly in the local profile family. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TransverseScalar
+MVT on parallel segments gives a uniform transverse score gap from bounded log-profile perturbations. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TransverseVelocity
+Embed the scalar transverse construction into Euclidean phase velocities with explicit bounded separation. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: UniformScorePair
+Uniform initial normalized score pair on the entire bounded CbSmoothProfile family; sign and compressed encounter estimates at positive times are not assumed proved. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: Scale
+Actual R_N bounds and grid projection cost at log m <= R_N/6. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallGain
+Dimension-free positive-part gain from the exact missing kinetic premises: off-diagonal HS-square >= c*t*xi^6*log m and diagonal/error HS-square <= C*t*xi^7*log m+K; no t-dependent choice of xi. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: AffinityGoodSets
+Finite-list and integrated affinity good sets are relatively open under the stated continuity and relatively dense from one profile pick per neighborhood. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: GoodSetsFromDecay
+Pointwise and a.e. scaled decay along the same increasing observation subsequence gives every fixed good-set test by dominated convergence. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:25 UTC — W2: Dense/MarginalEventAffinity
+General dominated-law likelihood-event bound using the genuine RN affinity (not the frozen helper lacking measurable density). Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: Dense/ActualMarginalAffinity
+Actual first-k marginals now satisfy the event/affinity bound under the smooth/finite datum interface, with no analytic density hypotheses. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/LawDensity
+W2 moves to the subcritical TV variant while Dense kinetic inputs stay explicit; Team C supercritical remains untouched. Exact density in both positive-cutoff and zero-cutoff regimes. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/ScaleDiverges
+The manuscript’s effective minimum tends to infinity for every diverging log m and rho→0, alpha→2; exact zero cutoff and exactly Coulomb exponents are handled. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/AffinityTV
+For both variant reference choices, 1−affinity ≤ TV on the actual finite-regularity laws. Vanishing affinity yields TV→1. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/TVFromAverages
+The exact variant-TV conclusion follows from one smooth variant-data construction with jointly usable measurable terminal affinities and both means tending to zero. One common strictly increasing subsequence and one fixed datum are selected; cutoff/variable-power information and common measurable parameter-law construction remain analytic inputs. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
 ### W1 — 2026-12-25 17:09 UTC — exact third-order log mixture bound
 
 `w1_mix_log_jets` and `w1_mix_param_opnorm`: the first three scalar derivatives of log(A exp u+B) have norm ≤1, uniformly over positive mixtures; after subtracting the scalar log at the base point, the composition estimate gives operator norm ≤6 D^j for log-jet input D^j. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This eliminates the mixture-specific part of eq:param-der; nonlinear parameter jets remain.
@@ -1035,6 +1512,83 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 
 `jet_of_holder_uniform` ported from the generic Part D proof: uniform spatial C^r, bounds and positive Hölder exponent on a compact time window, together with joint continuity of the order-zero map, give joint continuity at all jet orders. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This is the bridge from Coulomb gain-one estimates to the characteristic jet theorem.
 
+### 2026-12-25 17:29 UTC — W2: Dense/RadialEnvelope
+Exact integrable spatial majorant, with radial integral 4π/R. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: Dense/TwoTimeConvolution
+Bounded compression and pointwise separation give the double Coulomb estimate 36π(1+C)/R. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: Dense/KineticMapConvolution
+Small Lipschitz perturbations of translations satisfy the required separation and compression bound (no differentiated inverse or prescribed Jacobian). Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: Dense/RelativePosition
+Actual Vlasov two-characteristic position comparison, with explicit common horizon min(T,1/(16*max(1,2L))) in terms of a uniform field Lipschitz constant L. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: Dense/FrameConvolution
+Closes the spatial two-time convolution in the actual kinetic frame, with no new analytic hypotheses beyond the Lipschitz field. The bound is 648π/(d+|t−s|‖v−w‖), uniform on the explicit horizon. Remaining Dense diagonal tasks are clipping/compression and the outer time, velocity and score integrations; this is not a full corollary_dense proof. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:29 UTC — W2: VariantSub/RetainedScales
+Exact shell retention, cutoff avoidance and positive weight exp(−2), with omitted-floor cases treated correctly. Pinned Lake build and all theorem axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/ClipAffinity
+Clipped rescaled true marginal affinities dominate all fixed likelihood thresholds eventually. No measurable threshold-event family is assumed. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/LocalAffinitySelection
+Single local perturbation law: fixed-time summability of expected rescaled actual affinities yields joint almost-sure scaled decay at listed and Lebesgue-a.e. times. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/CategoryFromAffinity
+The residual conclusion follows directly from affinity continuity and local scaled decay by open tests and Baire, no time-continuity/atom condition on event probabilities. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/FromAffinityInputs
+Exact corollary_dense conclusion from `DenseAffinityAnalyticInput`, replacing separate probability-event certificates by the common actual marginal affinity package. Analytic continuity and posterior-family construction remain hypotheses. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/MarginalPosterior
+Exact equality between the posterior marginal affinity and the observed fixed-datum RN affinity. Keeps the original N in the mixed reference. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/MarginalAverage
+Averaging inactive coordinates transfers the genuine marginal posterior bound to the actual law. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/MarginalProduct
+The bound after averaging is under a single infinite product of parameter blocks. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/PosteriorPositiveRate
+Invoke the checked marginal posterior theorem with the exact positive-part Fisher-gap lower bound, retaining constants uniform across inactive coordinates. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: VariantSub/TVFromEffectiveWindow
+The exact variant-TV conclusion now follows from the effective-window exponential average (rather than assuming affinity convergence), with a single smooth datum and simultaneous reference choices. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: UniformEncounterCore
+Uniform two-ball signed kernel lower bound for the actual Vlasov encounter; constants depend only on explicit common field/score bounds, local score modulus, and bounded transverse pair. No profile-dependent compactness choice. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallVolume
+Exact crossing-box volume with independent small velocity balls and fixed position aperture; gives the ξ⁶ factor. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallCrossings
+Pull back the disjoint crossing slices in the actual Vlasov frame. The weighted mass of their union is bounded below by the exact t ξ⁶ r² scale. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: RadiusThenTime
+Correct order of choices for the dense proof: choose the small radius by the uniform coefficients and only then shorten the time horizon to preserve the velocity balls. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: InitialDensityContinuity
+Quantitative L¹ continuity of actual normalized exponential initial profiles from order-zero uniform control. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: PositiveCompression
+Principal compression contracts squared positive-part Frobenius norm by the negative-cone distance argument. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: FisherCompression
+Actual Fisher matrices are self-adjoint, and the two retained groups’ off-diagonal gain transfers to the full posterior positive-part exponent. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalVolumeIntegral
+Tonelli form of the inverse separation integral retaining exactly ξ² log m. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalFrameIntegral
+Actual time/time/velocity/relative-position diagonal integral at each anchor phase point costs t ξ² log m. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalSevenPower
+Actual dominating same-ball frame integral gains t ξ⁷ log m after anchor-velocity volume and squared score factor. Transferring the clipped kernel to this integral and controlling the compressed near/far remainders remain to be wired. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: EncounterAcrossScales
+Across-scale sums stay in the cross-group entries, with no diagonal terms counted toward the lower bound. Pinned Lake and standard-only axiom audit passed.
 ### W1 — 2026-12-25 17:26 UTC — actual characteristic on physical time window
 
 `w1_window_flow_jet` applies arbitrary-order flow regularity to the time-clamped field and proves equality with the original flow on [0,T] via zero field-difference Gronwall. Thus no high regularity or classical PDE outside the physical interval is assumed. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This resolves the technical obstacle in reusing the globally stated Part A flow theory.
@@ -1114,3 +1668,5 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 18:01 UTC — exact conditional closure of parameter regularity
 
 `w1_perturb_parameter_regularity_of_upgrade : W1ParameterJetUpgrade M C → W1PerturbParameterRegularity M C` now compiles with the three standard axioms. It assembles the same actual nonlinear Lipschitz family, all finite-datum and displayed-score estimates, exact initial jets, and exact both-choice fixedQ posterior bounds. The named missing input `W1ParameterJetUpgrade` quantifies a single K_L independent of active scale, dimension, frozen blocks and N, for C³ parameter log jets of this actual transported family. No frozen statement changed; the nonlinear upgrade is an explicit hypothesis, not an axiom, and the frozen parameter headline remains open. We have pursued actual parameter stability (closed Lipschitz m³) and the differentiated-iteration route (closed initial jets, exact X_r field bound, highest-order linear composition and uniform Picard Gronwall); missing is uniform mixed differentiated iterates and their C³ limit. W2 owns corollary_dense; after finishing the parameter composition reduction, W1 takes `theorem_variant_finite` as the next independent assigned node, then returns to the nonlinear upgrade.
+### 2026-12-25 17:54 UTC — W2 Dense: SparseWindows
+Exact next dyadic scale in the marginal window, satisfying the parameter width, frequency and projection constraints and log m≥(j+1)^2 r_N. Pinned Lake build and standard-only axiom check passed.

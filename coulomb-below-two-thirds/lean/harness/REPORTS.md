@@ -2537,6 +2537,285 @@ Merged main ba5593c7 as ordered. W2's new `hat_tests_row_mask_meas` makes it pos
 
 All 11 declarations compile and `#print axioms` gives only the standard axioms (matching uses propext alone). Next: instantiate the weighted confidence events using these means and the checked outer scale budgets, then exact tuple reindex/trim on translated survivors and scalar deterministic assembly.
 
+### 2026-12-25 14:42 UTC — W2: conditional hat_tests assembly
+
+`w2_hat_assemble_conditional` constructs the exact frozen witness with union deletion and common constants; five propagation fields, four marker fields, `StrongEdges`, and `OutTests` are explicit inputs. Pinned build and standard-axiom audit passed. SignedNodes unchanged. Next: close StrongEdges and substitute teammate proofs.
+
+### 2026-12-25 14:42 UTC — W2: pair incidence
+
+`w2_hat_strong_pair_degree` retains the ordinary ceiling of twice the coarse degree. Exact `w2_hat_StrongBoundary` names the boundary probability input without enlarging either small radius. Built and used by the standard-axiom partner audit. Next: the partner budget.
+
+### 2026-12-25 14:42 UTC — W2: partner budget
+
+`w2_hat_strong_partner_base` proves the exact translated partner field given `w2_hat_StrongBoundary`. Its `N Rdir²` size and `1/200000` output decay are unchanged; only the logarithms are absorbed. Pinned build and standard-axiom audit passed. Next: connect the generalized short-clock event.
+
+### 2026-12-25 14:42 UTC — W2: boundary scales
+
+`w2_hat_strong_boundary_scales` extends P's clock arithmetic to all radii up to R. Global position remains below Rdir and the largest short clock changes the correction by at most epsilon. Margins N^-0.0208545 and N^-0.1738915 are separate from the partner sum. Build and standard-axiom check passed. Next: ordinary-boundary transfer.
+
+### 2026-12-25 14:47 UTC — W2: exact third-edge field
+
+`w2_hat_strong_third_base`: Joint translated triple count and ordinary near-degree removal preserve the strong third budget. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: short boundary transfer
+
+`w2_hat_strong_boundary_transfer`: Past radius at most a boundary bin and the short clock imply ordinary Fine at κ+1. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: uniform boundary transfer
+
+`w2_hat_strong_boundary_eventual`: Hatted coarse survivors supply the uniformly small Q jets for every boundary bin. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: exact translated boundary event
+
+`w2_hat_strong_boundary`: Pushes the ordinary (κ+1) boundary event through the unchanged physical law, with the original y z min(y,z) u³ count. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: translated source tube count
+
+`w2_hat_source_tube_count`: The deterministic receiver-tube count only needs the weighted field for the tested path. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: source conflict degree
+
+`w2_hat_source_degree`: The source family incidence takes translated fine adjacency and the actual weighted tube count. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: source class cover
+
+`w2_hat_source_cover`: All selected source classes retain their third-label membership and exact translated weights. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: source-chain budget
+
+`w2_hat_source_chain`: Combines exact source counts, near/adjacency and the weighted translated tube test. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: guarded disjoint-family mass
+
+`w2_hat_strong_fixed_mass`: A per-family product bound under the actual joint law, after guard-conditioned integration. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: additive conflict penalty
+
+`w2_hat_strong_additive`: The translated factorial test controls multiplicity with an additive likelihood-scale times conflict term, not a multiplicative loss on the mean. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: four-label source classes
+
+`w2_hat_source_four`: Uses the same coarse geometric mean and the translated hard-core confidence estimate. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: exact source field
+
+`w2_hat_strong_source_base`: Assembles weighted tube, coarse adjacency and four-label event with the common exceptional labels. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: physical visit on the translated clock
+
+`w2_hat_strong_near`: The guarded translated fine visit supplies a physical reference encounter at the same suffix time. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: far direct-pair count
+
+`w2_hat_strong_far`: The suffix window and original coarse cylinder keep the class cost at N² max(y,R) z² u³ times the degree. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:52 UTC — W2: exact translated direct field
+
+`w2_hat_strong_direct_base`: The boundary and far class counts, weighted together, retain the requested factor h. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
+
+### 2026-12-25 14:52 UTC — W2: all four translated StrongEdges fields
+
+`w2_hat_strong_edges`: One actual OffGood law and one common deletion witness for third, partner, source and direct. The partner proof uses the verified ordinary-boundary transfer without any fixed power loss. Pinned build and transitive axiom audit passed with only propext, Classical.choice and Quot.sound. Next: wire the strong witness into the exact frozen-type closure.
+### P — 2026-12-25 14:25 UTC — translated fixed-radius matrix events
+
+Read chief's order 14:14 on main: StrongEdges assigned to W2; P will finish translated mat only. W2's measurable eligibility mask allows the gate-zero and nonzero branches to be treated in the same joint weighted confidence test (the earlier active-only alternative also checks).
+
+- `HatMatrixConfidence`: `hat_matrix_coarse_weight_symm`, `hat_matrix_confidence`. All geometry, uniform Qhat jets on eligible witnesses, density bounds, hatted/physical marginals, and radius scales discharged. Generic weighted test with main term `N^(d+2) * C * (z/R)^2 * m` applies to every measurable frozen majorant with the exact physical weight and actual gated fine path.
+- `HatMatrixTripleTest`: `hatMatrixTripleActual`, `hat_matrix_triple_test`: full distinct-label triple mass after deletion O(k), bound O_L(N τ³).
+- `HatMatrixFourTest`: `hatMatrixFourActual`, `hat_matrix_four_test`: adaptive four-label weighted incidence/event, leading O_L(N τ³ h dPlus).
+- `HatMatrixFiveTest`: `hatMatrixFiveActual`, `hat_matrix_five_test`: both five-label placements, same O_L(N τ³ h dPlus), adaptive incidence exactly as ordinary frozen test.
+
+All eight new declarations build with standard transitive axioms only. Next: physical reindexing, heavy/light adaptive trimming for distinct four/five terms and the translated partner boundary estimate; then grid confidence and deterministic packaging. No statement or other team's files changed.
+
+### P — 2026-12-25 14:27 UTC — translated reindex, adaptive trim, grid
+
+The twelve modules written since the preceding checkpoint are now checked. 29 declarations audited (all have exactly the standard three axioms). Physical reindexing is exact, including the four-label swap and both five-label placements. The heavy graph expansion and light weighted incidence are unchanged physical kernels; all fine visits use the actual translated trajectory. The six raw fixed-radius events and adaptive grid deletion are now combined, with coefficient `matrixGridK` as in the ordinary proof. `hat_matrix_grid_select_event` is the checked uniform translated triple/four/five bound. `hat_matrix_fine_price_cap` and `hat_matrix_small_direct_sum` use arbitrary fine paths, since the launch-speed estimate does not use the spatial path.
+
+Remaining: direct-partner boundary count on the actual shifted law (W1's short-occupation work is the relevant shared ingredient), then the three prior propagated fields from W1 and final packaging. I will derive the boundary reduction and exact mat wrapper while those ingredients develop. Read the new long queue; when Part F is finished, proceed to Part B lemma_mid N3 etc.
+
+### P — 2026-12-25 14:32 UTC — small direct partner transferred to ordinary boundary
+
+New checked root `hat_matrix_small_fine_eventual` (HatMatrixBoundaryFine), helpers `hat_matrix_boundary_scales` and `hat_matrix_small_fine_ordinary`. This bypasses a new nonlocal boundary probability proof:
+- On a coarse survivor the checked q jets give `|Qhat| ≤ D τ T0 ≤ Rdir` globally and `|Qhat'| ≤ D T0`, with margin 0.0208545 in the first inequality.
+- If z≥Rdir, a translated hit is an ordinary hit at (κ+1)z immediately.
+- If z<Rdir and physical past-price pr≤Rdir, applying the checked ordinary boundary-clock inequality with ordinary radius (κ+1)Rdir puts the hit within `(11+3(κ+1))*Rdir/(Bf/4)` of b. Qhat(b)=0. The derivative bound now yields |Qhat(t)|≤ε, uniformly in beta; exact exponent -0.9912845 versus -0.739, margin 0.2522845. Thus the actual translated fine event is contained in the ordinary fine event at (κ+1)z, preserving the original z and same physical pr.
+All three declarations pinned-Lean checked, only [propext, Classical.choice, Quot.sound]. This means the small partner term can use exactly the existing ordinary `stg_boundary` and `matrix_small_partner_weight`, pulled back by the exact reconstructed marginal, no boundary joint test or new assumption. W1/W2 may reuse this inclusion for their small-past regimes; it does not claim the large-past partner case. Next: packaging.
+
+### P — 2026-12-25 14:42 UTC — translated mat proof DELIVERED to W2
+
+`ChaosF.Proofs.hat_matrix_mat_of_prior` in `HatMatrixMatFinal.lean` proves the **exact translated PropSums.mat field on the law of frozen hat_tests**, with c=1/10000 and its own deletion set, taking the precise three previous W1 clauses as the explicit library input `HatMatrixPriorLaw P Bs T pad Cf cf κ (a+1) Cl ml χ`. It does not use ext. Its only outstanding cross-team input is this exact law theorem, to be supplied by combining W1's near, partner and repeated witnesses. No mat-specific estimate remains. Alternatively W2 can use `hat_matrix_mat_with_prior` on the common list with W1's three fields as local inputs `HatMatrixPrior`; it avoids repeating the W1 deletion sets. The exact law wrapper is checked and has no sorryAx.
+
+Five new files (HatMatrixLocalMat, HatMatrixLocalData, HatMatrixCoarseDegree, HatMatrixMat, HatMatrixMatFinal). Nine declarations independently Lean checked, all transitive #print axioms exactly [propext, Classical.choice, Quot.sound]. The dependency build before final packaging resolved 2016 modules; the final files and separate import audit exit 0. The small partner's probability is pulled back from the existing ordinary boundary with radius factor κ+1, using the checked short-clock inclusion, so no new power cost. Coarse guard/degree on hatted survivor, physical row/column on ordinary witness, and grid and boundary events are combined before selecting S, with the original S₀ fixed. Polylogarithmic coefficient is absorbed in N^(1/10000); no loss of cutoff power.
+
+W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their combined statement, or use `hat_matrix_mat_with_prior` during joint survivor assembly. I will now start Part B lemma_mid in ProofsB/Mid, as ordered; no shared assembly or general-field files edited.
+
+
+
+### W2 — 2026-12-25 15:02 UTC — exact matrix witness interface
+
+`w2_hat_assemble_conditional` now takes the matrix field on the exact frozen `RList` and retained-set premises. This permits the direct use of P's matrix theorem without assuming a stronger array statement. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:02 UTC — StrongEdges integrated
+
+`w2_hat_tests_with_strong` has the frozen `hat_tests` conclusion with the outstanding propagation, marker and exterior inputs explicit. It uses the completed unconditional `w2_hat_strong_edges`, including the small-partner margin; no change to SignedNodes. Pinned Lean and standard axioms checked.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — feed the W1 propagation clauses to the matrix theorem
+
+`w2_hat_matrix_prior` constructs the exact P input with the same frozen list; `w2_hat_matrix_field` uses P's theorem. Remaining dependencies are near, partner and repeated, not a separate matrix estimate. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the translated matrix clause into hat_tests
+
+`w2_hat_tests_with_matrix` obtains the exact frozen conclusion from W1's four propagation clauses, Team C's four remaining MarkSums fields and the translated OutTests. Both the StrongEdges and distinct PropSums.mat premises have been eliminated. No SignedNodes edit. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the constant-error scale arithmetic
+
+`hat_tests_constant_clause` obtains the exact exterior constant error from the translated positive weighted pair/row budget, with exponent 1000 eta in tiny. The weighted pair/row budget is explicit; this is not an OutTests witness. Pinned Lean build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — state the translated weighted pair/triple partner test
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_PartnerBound` is the exact analogue of `arr_DBound` for any suffix visit predictor: the original physical prices and matrix weights are unchanged. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — reindex the translated direct pair price
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_index` records an exact equality with the two-label test. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — reindex the translated heavy direct tuple
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_index` records an exact equality with the three-label test and unchanged physical price. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — split the translated direct term at the matrix threshold
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_split` keeps the positive Ww factor and separates light row mass from heavy columns at τ². Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — bound direct pair incidence on the hatted array
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_degree` uses hatted components for the degree while the exact hit and pair weight live on the reconstructed array. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — bound direct triple incidence on the hatted array
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_degree` uses the hatted components for the fine edge and the ordinary capped coarse rows for the heavy third edge. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:15 UTC — assemble the deterministic translated partner field
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_partner_reduce` has the exact weighted partner conclusion at budget 14(1+Cstar)^4 τ² from the pair/triple tests, with graph on Zh and weights on Z. The near tests use ordinary visits at κ+1; the far weighted conditional class test is next. Pinned build and transitive standard-axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — reuse the ordinary partner estimate up to the coarse radius
+
+`w2_hat_partner_bound_small` transfers both weighted tests via the κ+1 Fine inclusion with the physical price held fixed. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the translated weighted far tuple class
+
+`w2_hat_part_far_class` uses the exact joint law and an arbitrary conditional `arr_DFactor`, with no independence of the translated fine indicators. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — sum the translated far partner classes
+
+`w2_hat_part_far_sum` retains the original radius/velocity/positive-factor bin prices and pays only powers of the logarithm. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the weighted far partner test on OffGood
+
+`w2_hat_partner_far` proves the two/three-label far test with one deletion set and no fixed power loss. The descending fine shell is used at 2κ and costs only a factor four in the count. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — join the translated near and far partner tests
+
+`w2_hat_partner_bound_join` combines the two weighted price bounds without changing the tuple incidence budget. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — freeze exterior colours through translated resampling
+
+`w2_hat_ext_compare` proves the exact disjoint-family comparison with Q dependent on the exterior labels; the active offsets change no exterior label. Only the coarse cylinders factor after the exact joint-map pullback. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the conditional translated exterior factorial estimate
+
+`w2_hat_ext_mass` proves the colour-conditioned translated factorial bound with (z^2/R^2), using the proved conditional pair majorant. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — trim translated exterior classes with one deletion set
+
+`w2_hat_ext_class` has the confidence and incidence estimates on OffGood for colour-dependent classes, using the exact conditional mass. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the fixed-colour translated exterior weight test
+
+`w2_hat_ext_test` sums the exact exterior weight bins with the same leading budget, and a single deletion set on the translated law. Next: cap/select, palette and exact final field. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:29 UTC — convert OffGood to a joint good set for palette averaging
+
+`w2_hat_joint_good_of_off` uses exact Tonelli and the two exceptional probabilities; it converts two-stage confidence a+1 to joint confidence a. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:29 UTC — average the exterior palette on the joint mark-offset law
+
+`w2_hat_ext_palette` generalizes ordinary finite palette averaging to a measurable sample space. Its 1024 threshold and all exceptional label coefficients are unchanged. Pinned Lean build and standard-only transitive axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:29 UTC — sum the exterior weights over translated pairs
+
+`w2_hat_ext_pairs` passes the translated pair test through the actual coarse incidence and keeps the original N τ³ sq bound and polynomial coefficient. Pinned Lean build and standard-only transitive axiom audit passed.
+
 ### W1 — 2026-12-25 15:14 UTC — revised 15:08 scope and checker status
 
 I retain near/repeated only, as directed. My partner/exterior proof drafts are not kernel-checked, so I do not claim those clauses against W2; W2 should take both. Checked short occupation is 18a4797539f32f9bb70e687a01322e45c989565d. For the middle partner regime, use σ=min((16+3κ)y/u,T′−b), U=15u, r=κz; the short conditional matching bound is C(σU+r)/R·(r/R)^2. Multiplying the fixed-time coarse event of radius 20R+4σu and speed ≤3u gives the exact N² y z² u³ cost (no N-loss). For the exterior use arr_hat_conditional with resampling set image(M·1), arr_hat_update, and arr_ext_indep on the physical product law: all tuple labels avoid J, so the resampling does not change the physical J-colour, and Q′ is unchanged by its J-invariance. This provides the same (z/R)^2 majorant as arr_hat_mass, with the supremum over the fixed colour.
@@ -2547,10 +2826,49 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 
 `W1HatFiniteIndex.lean` passes pinned Lean 4.37.0 with the actual Mathlib cache and `#print axioms` returns only propext, Classical.choice, Quot.sound for `w1_hat_repeated_index_generic` and `w1_hat_tube_weights_generic`. These are exact generic identities for any fine predicate (not a translated/untranslated surrogate): the repeated three-label weights are reindexed on injective Fin 3 tuples, and the weighted tube count is exactly q/z² times the fine-pair cardinality. They require no model-specific imports, so are checked independently of the missing SignedDefs/RestartDefs oleans. The active near/repeated drafts now use these helpers and have no RList hypothesis: the final wrappers `w1_hat_prop_near` and `w1_hat_prop_repeated` have precisely the stronger arr_hat_On form requested by W2 (only the price and row hypotheses). The direct import check still lacks SignedDefs.olean; a narrower genuine-source build of SignedDefs/RestartDefs is running, and the public Lake cache has no artifacts for this repository revision. No unverified module pushed.
 
+
+
+### W2 — 2026-12-25 15:34 UTC — join the fixed-colour exterior cap and translated test
+
+`w2_hat_ext_fixed` combines the original cap/selection and the translated class test on a measurable joint good event. The actual external cost remains unchanged. Pinned Lean build and transitive standard-only axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:34 UTC — assemble the exterior colour event on OffGood
+
+`w2_hat_ext_event` uses the exact hatted-offset law to average colours, then transfers the verified joint witness back to the two-stage confidence event. Pinned Lean build and transitive standard-only axiom audit passed.
+
+
+
+
+### W2 — 2026-12-25 15:34 UTC — recover the separated exterior triple sum
+
+`w2_hat_ext_bound` bounds each eligible colour sum using the translated fine-pair test and original physical remainder. The N τ³ sq scaling is exactly the same. Pinned Lean build and transitive standard-only axiom audit passed.
+
+
+### W2 — 2026-12-25 15:36 UTC — exact translated propagation exterior field
+
+`w2_hat_prop_ext` supplies `PropSums.ext` for the frozen translated law, with its original scale and no additional hypotheses. The conditional colour proof freezes exterior labels and transfers the near contribution; the thin far contribution uses the translated pair control. Pinned `lake build` and transitive audit succeeded (`propext`, `Classical.choice`, `Quot.sound`).
+
+### W2 — 2026-12-25 15:36 UTC — integrate the exterior propagation field
+
+`w2_hat_tests_with_ext` plugs the exact exterior propagation witness into the frozen-type translated assembly, alongside the checked coarse, strong-edge and conditional matrix inputs. The remaining team inputs, including partner, are still explicit. Pinned `lake build` and transitive standard-only axiom audit passed.
+
+### W2 — 2026-12-25 15:40 UTC — exact translated propagation partner field
+
+`w2_hat_prop_partner` supplies the unconditional `PropSums.partner` field on the frozen translated law. It combines the small-shell ordinary pair/triple tests via the short-clock inclusion with the conditional weighted far-shell tests, and uses the retained translated adjacency and physical light-row bounds. The exact Λ₁ τ² scale is preserved, with only polylogarithmic contributions to Λ₁. Pinned `lake build` and transitive axiom audit passed (`propext`, `Classical.choice`, `Quot.sound`).
+
+### W2 — 2026-12-25 15:40 UTC — integrate both translated propagation fields
+
+`w2_hat_tests_with_partner_ext` supplies partner and ext alongside the translated StrongEdges and the conditional matrix proof, using one deletion witness and one budget in the exact frozen conclusion. The remaining inputs are near, repeated, MarkSums slow/fourth/third/partner, and translated OutTests; they remain explicit pending the responsible teams. `SignedNodes.lean` remains untouched. Pinned `lake build` (12884 jobs) and transitive axiom audit passed with standard axioms only.
 ### W1 — 2026-12-25 15:36 UTC — repeated: generic symmetry and incidence
 
 `W1HatRepeatCore.lean`: `w1_hat_repeated_swap_generic` and `w1_hat_repeated_degree_generic` checked with pinned Lean/Mathlib, using the exact unchanged Mathlib-only source of `MktTupDeg.lean` compiled directly; both axiom lists are the three standard axioms. The weighted source swap uses only symmetry of the fine weight, and the tuple incidence is bounded by 3(d₁+d₂)² for symmetric coarse/past relations with the two row counts. The active repeated draft now instantiates these helpers and the checked finite reindexing; no use of the old Fine/ypos formula in the generic deterministic algebra. This is another verified support, not closure of the actual translated field. Targeted definition build still in progress. The public Reservoir cache lookup for the current repository revision returned no outputs.
 
+### W2 — 2026-12-25 15:41 UTC — integrate exterior-error clauses independently
+
+`w2_hat_out_assemble` puts the four exact translated `OutTests` fields into the assembly interface, allowing separate confidence, deletion sets and decay constants. This is only witness plumbing, not a claim that the four analytic inputs are proved. Pinned `lake build` (11886 jobs), exact structure-field check, and transitive standard-only axiom audit passed.
 ### W1 — 2026-12-25 15:40 UTC — near: frozen-slot class and exact radius shrink
 
 `W1HatFrozenSlot.lean` checked on pinned Lean 4.37.0: `w1_hat_near_frozen_four` and `w1_hat_near_frozen_three` have only propext; `w1_hat_near_shrink_scale` has only the three standard axioms. The conditional resampling changes slot 1's position only, leaving every velocity and both past physical edges exactly fixed (the remaining tree edge starts at slot 0 or 2). The scalar normalization transports τR² to τz² by the exact factor (z/R)², with no exponent loss. Both draft class wrappers now use the generic frozen-slot predicates. No project-specific clause yet certified: still awaiting actual SignedDefs/RestartDefs oleans.
@@ -2558,6 +2876,9 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 
 `W1HatBudget.lean`: `w1_hat_raise_budget`, `w1_hat_past_union_budget` both pass pinned Lean 4.37.0 and have only propext, Classical.choice, Quot.sound. The former preserves the likelihood power after any fixed polynomial enlargement; the latter proves the exact common-deletion bound 4 M² logScale(N) p when the past-neighbour expansion costs (1+M) M p and the other two deletions cost M p each. The local near/repeated drafts now use these checked helpers. The genuine-source dependency build is still ongoing; no project-specific claim yet certified. The preceding report transport initially truncated the long history, corrected in the immediately following commit with the full original report hash verified.
 
+### W2 — 2026-12-25 16:03 UTC — integrate the translated slow, fourth and third marker clauses
+
+Merged Team C through efbd9f00. `w2_hat_tests_with_markers` supplies `MarkSums.slow`, `fourth` and `third` from their exact translated-law proofs, keeping one deletion set and the exact frozen conclusion. Remaining inputs: W1 near and repeated, translated marker partner, and translated OutTests. `SignedNodes.lean` remains untouched. Pinned `lake build` (12910 jobs) and transitive standard-only axiom audit passed.
 ### W1 — 2026-12-25 15:56 UTC — radius and speed weights
 
 `W1HatVisitScale.lean`: `w1_hat_visit_weight_generic` and `w1_hat_visit_shell_generic` both check with pinned Lean 4.37.0 and precisely the three standard axioms. These apply to arbitrary fine predicates: the U/min(1,speed) test controls zW even when absent edges have zero speed, and enlarging a radius by at most a factor two costs at most four by monotonicity of the predicate. Integrated in the local translated visit and near-shell drafts, together with the checked cardinal identity. Cold dependency build remains in progress (9027/10744 jobs); a fresh direct check still fails at missing ArrHatDefs.olean. No final clause certified.
@@ -2573,3 +2894,214 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W1 — 2026-12-25 16:17 UTC — full handoff to W2, chief order 16:05
 
 Per the new 16:05 order on main c0d1c3dc (now merged), the 46-module active dependency graph (39 draft dependency files plus 7 already tracked) for both translated fields is delivered in harness/wip as individual .lean.txt files with UNCHECKED headers, plus w1_near.lean.txt and w1_repeated.lean.txt (exact closing terms w1_hat_prop_near and w1_hat_prop_repeated, distinct intended modules), and w1_manifest.md with topological order. Copy the per-module .txt files into Proofs, dropping the .txt suffix; use the named final modules from the headers. The exact fields match W2's queries and need no RList premise. W1HatRepeatIndex, W1HatRepeatSwap, W1HatGeometry all passed the unchanged file-level reduced-import check with only propext, Classical.choice, Quot.sound. W1HatVisit/Tubes are already in Proofs; all other drafts are **not** ordinary kernel-certified. No dormant partner/exterior drafts included. W2 owns compilation and repair. I am stopping the Part F cold build and proceeding with Part B InfoData under the latest orders.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearDet
+
+Generic translated visit, degree and shell reduction (`w2_near_fine_degree`, `w2_near_visit_sum`, `w2_near_visit_card`); the exact Fine predicate and existing powers are retained. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearTuple
+
+Translated tube and tuple applications (`w2_near_tree_apply`, `w2_near_triple_apply`, `w2_near_tube_apply`); all probabilistic inputs are stated with translated Fine. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearCost
+
+Class and far deterministic prices and the class-grid bound (`w2_near_class_cost`, `w2_near_far_cost`, `w2_near_sumclass_card`); only logarithmic loss. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearTree
+
+Translated four-label tree event `w2_hat_near_tree_class`, using Team C's `arr_hat_class`; retains the ordinary physical majorant. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearTriple
+
+Translated three-label event `w2_hat_near_triple_class` with unchanged exponents. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearEvent
+
+Joint translated near event `w2_hat_near_event_all`; one union, confidence and only logarithmic rescaling. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearPointwise
+
+Exact translated weighted near reduction `w2_hat_near_pointwise`; frozen past prices and physical graph on reconstructed configurations. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearFinish
+
+Retained-list near finish `w2_hat_near_finish_after_tests`; deletion set is independent of the subsequent choice of retained list. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropRepeatPositive
+
+Checked translated positive class `w2_hat_positive_test` with one shell enlargement and unchanged powers. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropRepeatBound
+
+Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary geometry and exact translated fine predicate. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:28 UTC — all four translated marker fields on one witness
+
+`w2_hat_tests_with_all_markers` plugs in Team C/C6's `arr_hat_marker_partner` (9b046d2b), in addition to slow, fourth and third, with one common deletion witness. Pinned ordinary Lake finished 12936 jobs; axiom check is propext, Classical.choice, Quot.sound only. Exact remaining inputs at this layer: translated propagation near and repeated, and translated OutTests. Continue finishing those without a frozen edit.
+
+### W2 — 2026-12-25 16:32 UTC — translated propagation near is closed
+
+`w2_hat_prop_near` proves the exact `arr_hat_On` field with the genuine hatted predictor and frozen past list. One deletion union, ordinary position control pulled through the joint law; only logarithmic loss. Pinned Lake and transitive axioms check passed with propext, Classical.choice, Quot.sound only. The W1 handoff was also repaired independently: both `w1_hat_prop_near` and `w1_hat_prop_repeated` now pass the ordinary integrated build (12236 jobs) and the same transitive axiom audit. Next: repeated integration and exact `OutTests` inputs.
+
+### W2 — 2026-12-25 16:36 UTC — prove the exact translated repeated field
+
+`w2_hat_prop_repeated` proves the exact translated `arr_hat_On` field. The two ordered source placements are handled by the checked W1 symmetry/reindexing identities; the tube/degree and positive-class bounds are taken on one union. The scale is unchanged up to logarithms. Pinned ordinary Lake verification completed 13102 jobs, and the precise axiom check lists only propext, Classical.choice, Quot.sound. Next: plug in exact Team C exterior inputs, and advance Part B while they are built.
+
+### W2 — 2026-12-25 16:36 UTC — integrate every translated propagation and marker clause
+
+`w2_hat_tests_with_complete_propagation` uses a single common witness for every ArrTests field. Its only unfilled input is the exact translated `OutTests` witness. The frozen node was not edited. Team C's ordinary `out_tests` is not a substitute for the translated input. Pinned ordinary Lake verification completed 13102 jobs, and the precise axiom check lists only propext, Classical.choice, Quot.sound. Next: plug in exact Team C exterior inputs, and advance Part B while they are built.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatGeometry
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatOn
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatJoin
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatNearEvent
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatNearTreeClass
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatNearTripleClass
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatEncEvent
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatNearEventAll
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatWindowCounts
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearRelations
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearTupleApply
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearTubeApply
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearClassCost
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearFarCost
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearSumClasses
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearSumCard
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:53 UTC — translated exterior constant
+
+Integrates Team C’s exact out_o_hat_constant with the common witness. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
+
+### W2 — 2026-12-25 16:53 UTC — translated exterior tail
+
+Integrates Team C’s exact out_o_hat_tail; this tail is no longer conditional on a repeated-price input. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
+
+### W2 — 2026-12-25 16:53 UTC — translated exterior near
+
+Discharges the near field with Team C’s out_o_hat_near using the previously proved exact W2 propagation partner; only the exterior matrix remains explicit in this wrapper. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
+
+### W2 — 2026-12-25 16:58 UTC — complete exact `hat_tests` proof, no added hypotheses
+
+In `ChaosF.Section7.Proofs.HatTestsFinal`, the single closing term for the frozen node is `ChaosF.Proofs.w2_hat_tests_proof P Bs T pad Cf cf χ hP hχ κ a hκ ha Cl ml Ct mt`. Its result statement is byte-identical to `SignedNodes.hat_tests`; `SignedNodes.lean` was not edited. The last premise is discharged by Team C's `out_o_hat_matrix` using W2's checked translated partner estimate at its exact confidence. One deletion union and one common constant give all fields. Normal pinned build: 13404 jobs; `#print axioms` on the closing term lists only propext, Classical.choice, Quot.sound. No force-push, PR or main edit. Team A can import the module and use the term unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatNearSumAssembly
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatNearPriceCounts
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatNearDet
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatPropFromEvents
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatMonotone
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatNearReady
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatTubeData
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatTubeFromTests
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatSharedInputs
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatVisitTube
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatNearFinal
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatTubeReady
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatPositiveTest
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatPositiveClass
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:35 UTC — W2: checked W1 handoff W1HatRepeatEvent
+Integrated W1 translated near/repeated support into Proofs; pinned Lake and standard-only axiom audit pass, with SignedNodes unchanged.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatEventProof
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatDegree
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatIndex
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatPoint
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatBound
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatSwap
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatedDet
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatedFromEvents
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatedReady
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
+
+### 2026-12-25 17:43 UTC — W2: checked W1 handoff W1HatRepeatedFinal
+Integrated W1’s translated near/repeated proof support into Proofs. Pinned Lake and standard-only axiom audit pass; no frozen changes.
