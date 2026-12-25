@@ -1942,3 +1942,7 @@ Weighted density pullback bound at first and higher orders is linear in actual f
 ### W1 — 2026-12-25 20:01 UTC
 
 Uniform inverse physical bracket comparison on [-T,T] follows purely from field amplitude, without choosing a parameter/rank-dependent compactness constant. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Clock reflection preserves every joint derivative norm of the signed force, and its joint time continuity. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
