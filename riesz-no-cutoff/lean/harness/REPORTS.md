@@ -2024,3 +2024,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:18 UTC — N7 ij/jk transferred columns
 
 `mid_N7_double_j_transferred`: true scalar primitive difference after the j score IBP, with first mark map identity (ij) or constant (jk), giving C₁ D κ S /N. Only the exact impulse first row and primitive shifted first row enter. Standard axioms and strict Lean.
+
+### Dot P — 2026-12-25 22:20 UTC — N7 reusable shifted j IBP
+
+`mid_N7_j_diff_ibp`: exact second-mark derivative difference transferred to scalar primitive difference times the score and velocity-independent force, arbitrary shift, usable for all joint j projections. Strict Lean and standard transitive axioms.
