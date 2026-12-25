@@ -1977,3 +1977,6 @@ All actual bump derivatives are supported in the open phase balls. Pointwise dis
 
 ### 2026-12-25 18:54 UTC — W2 Dense: ActivePicardInput
 The actual finite lattice perturbation on every admissible frozen background meets the exact existence input and has exactly the normalized exponential initial density. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: ProfileDensityCaps
+Uniform upper and strictly positive lower bounds for the exact initial normalized exponential on any fixed nonempty compact phase box. Pinned Lake build and standard-only axiom check passed.
