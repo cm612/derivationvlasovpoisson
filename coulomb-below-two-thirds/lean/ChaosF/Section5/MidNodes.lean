@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section5.Proofs.BallVisits
+public import ChaosF.Section5.Proofs.BackTransfer
 public import ChaosF.Section5.Proofs.LightRows
 public import ChaosF.Section5.Proofs.CoefClass
 public import ChaosF.Section5.Proofs.WeightedError
@@ -276,8 +278,8 @@ theorem ball_visits (Bs : ℕ → ℝ) (T pad Cf cf a A CM C' : ℝ) (m' : ℕ) 
             (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, if InBalls y Cs (w i).1 then Q.I E N A I.b (w i) (w j) else 0) ≤ Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N) ∧
             (Q.Central N → ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if InBalls y Cs (w i).1 ∨ InBalls y Cs (w j).1 then
                 Q.I E N A I.b (w i) (w j) * ∑ k ∈ (edges (coefA I E back M w) (Q.tc N) i).erase j, edgeD (coefA I E back M w) Q.ell i k else 0) ≤
-              Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N * (charge N * scH N / Q.ell ^ 2))) := by
-  sorry
+              Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N * (charge N * scH N / Q.ell ^ 2))) :=
+  ChaosF.Proofs.ball_visits_proof Bs T pad Cf cf a A CM C' m' ha hA
 
 /-- **`central:linear` and `central:positive`** (L4834-4926), on lists missing `O_L(p)` labels; and the repeated-source sum `central:diag` on the list. -/
 theorem linear_positive_test (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
@@ -360,8 +362,8 @@ theorem backward_transfer (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → IsRecv C (recvBack I E) ∧
       ∀ Z : ℝ → Config N, (∀ i, fin I E Z true i = fin I E Z false i + bracket I.h (I.dev E Z false I.b i)) ∧
         ∀ i, ‖I.dev E Z false I.b i - ∑ k ∈ Finset.univ.erase i, coefA I E true (recvBack I E) (fin I E Z true) i k‖ ≤ C * (I.err E Z true i + I.h ^ 3 * ‖I.dev E Z false I.b i‖ ^ 2) ∧
-          ‖I.dev E Z false I.b i‖ ≤ C * ‖I.dev E Z true I.a i‖ := by
-  sorry
+          ‖I.dev E Z false I.b i‖ ≤ C * ‖I.dev E Z true I.a i‖ :=
+  ChaosF.Proofs.backward_transfer_proof T pad Cf cf
 
 /-- **The central shells** (L5252-5331), a deterministic lemma: the combination of the two ends of the displacement. -/
 theorem central_shell (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 1 ≤ A) (CD : ℝ) :
