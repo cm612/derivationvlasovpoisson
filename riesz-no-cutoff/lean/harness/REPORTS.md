@@ -1580,3 +1580,6 @@ Actual Fisher matrices are self-adjoint, and the two retained groups’ off-diag
 
 ### 2026-12-25 17:43 UTC — W2 Dense: DiagonalVolumeIntegral
 Tonelli form of the inverse separation integral retaining exactly ξ² log m. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalFrameIntegral
+Actual time/time/velocity/relative-position diagonal integral at each anchor phase point costs t ξ² log m. Pinned Lake and standard-only axiom audit passed.
