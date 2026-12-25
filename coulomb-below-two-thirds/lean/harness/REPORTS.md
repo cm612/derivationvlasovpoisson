@@ -2898,3 +2898,7 @@ Per the new 16:05 order on main c0d1c3dc (now merged), the 46-module active depe
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearDet
 
 Generic translated visit, degree and shell reduction (`w2_near_fine_degree`, `w2_near_visit_sum`, `w2_near_visit_card`); the exact Fine predicate and existing powers are retained. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearTuple
+
+Translated tube and tuple applications (`w2_near_tree_apply`, `w2_near_triple_apply`, `w2_near_tube_apply`); all probabilistic inputs are stated with translated Fine. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
