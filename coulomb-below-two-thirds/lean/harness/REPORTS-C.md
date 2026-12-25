@@ -1163,3 +1163,9 @@ Part B, VarSup/ProductRate. C4 varSup_rate_le α hf hp Z assumes positive C¹ in
 ### 2026-12-25 17:40 UTC — Deduce the square root time modulus from two integrated rates
 
 Part B, VarSup/Modulus. Coordinator varSup_affinity_modulus hS hf hd hq hr hmq hmr hc hD hb t s hl, given initial integrated rate ≤ CN and one-particle reference L¹ distance ≤ D|t−s|. No time derivative of the transported singular measure is assumed. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
+
+### 2026-12-25 17:40 UTC — Close the frozen ordinary out_tests declaration
+
+Closed ChaosF.S7.out_tests with the term
+`ChaosF.Proofs.out_o_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha`.
+Only the public import of OutOFinal and the body of out_tests changed. No extra hypotheses, default heartbeats. Slot build of the entire SignedNodes file passed, 740/740 modules in the dependency run. Independent comparison to origin/main, whole-file build review and exact-type Lean check passed; #print axioms ChaosF.S7.out_tests gives [propext, Classical.choice, Quot.sound]. The separate hat_tests assembly remains with W2. All four markers and the four translated inputs are already pushed. C1 and C3 now work on the initial rate, coordinator on the reference rate, C2 C4 C5 C6 next family and information estimates. No closure claimed for Part B.
