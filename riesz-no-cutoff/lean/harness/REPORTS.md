@@ -1736,3 +1736,6 @@ True canonical affinity continuity at each time from uniform short-time frame an
 
 ### 2026-12-25 18:12 UTC — W2 Dense: CategoryFromAffinity
 The category argument needs continuity only at times in the enumerated observation set. The previous support theorem and all frozen statements retain their types. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: SeriesNeighbourhood
+All tails of the sparse parameter series stay in any specified perturbation neighbourhood after a uniform starting index. Pinned Lake build and standard-only axiom check passed.
