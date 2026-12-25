@@ -1812,3 +1812,6 @@ Product Vlasov transport of retained states, with the square of the physical one
 
 ### 2026-12-25 18:25 UTC — W2 Dense: DiagonalRelative
 Exact measure-preserving shear and Fubini for the physical pair, with a retained anchor and relative velocity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:25 UTC — W2 Dense: PositiveFromDiagonalBudget
+Positive-part gain from the ξ⁶ cross block, a ξ⁷ diagonal budget, and a bounded Fisher comparison error. The exact missing Fisher identification remains explicit, including for the original-N mixture. Pinned Lake build and standard-only axiom check passed.
