@@ -1788,3 +1788,7 @@ Strict Lean, standard axioms: `mid_double_projection_of_abs_integral` transfers 
 ### Dot P — 2026-12-25 20:40 UTC — N4 Tonelli for absolute chord row
 
 Strict Lean and standard axioms: `mid_chord_lintegral_bound` integrates nonnegative chord with a measurable weight, preserving the uniform per-parameter lintegral bound exactly. No power from the unit interval.
+
+### Dot P — 2026-12-25 20:41 UTC — N4 common-change product row factorization
+
+Strict Lean and standard axioms: `mid_common_weight_row` factors a translated positive pair majorant and first-mark derivative row after the given measure transformation cost E, producing exact E L M.
