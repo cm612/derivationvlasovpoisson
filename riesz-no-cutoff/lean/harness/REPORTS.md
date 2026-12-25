@@ -1034,3 +1034,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:24 UTC — time-joint jet lifting
 
 `jet_of_holder_uniform` ported from the generic Part D proof: uniform spatial C^r, bounds and positive Hölder exponent on a compact time window, together with joint continuity of the order-zero map, give joint continuity at all jet orders. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This is the bridge from Coulomb gain-one estimates to the characteristic jet theorem.
+
+### W1 — 2026-12-25 17:26 UTC — actual characteristic on physical time window
+
+`w1_window_flow_jet` applies arbitrary-order flow regularity to the time-clamped field and proves equality with the original flow on [0,T] via zero field-difference Gronwall. Thus no high regularity or classical PDE outside the physical interval is assumed. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This resolves the technical obstacle in reusing the globally stated Part A flow theory.
