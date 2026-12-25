@@ -1278,3 +1278,7 @@ choose the posterior exponent before L; the error and threshold may depend on L.
 ### W2 — 2026-12-25 16:56 UTC — PosteriorProduct
 
 derive the exact posterior mean under one infinite parameter law from analytic block data. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — ProductDatum
+
+construct the finite and smooth data laws on the common product parameter space. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
