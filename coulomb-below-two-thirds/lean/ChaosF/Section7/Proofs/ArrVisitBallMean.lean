@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 open Set S6 MeasureTheory Filter
 open scoped ENNReal Topology
 
-private theorem arr_visit_first_mark_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
+theorem arr_visit_first_mark_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
     (h : ChaosData T pad Cf cf f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
     (x : Pos) {H : ℝ} (hH : 0 ≤ H) :
     RepulsiveChaos.markLaw f s {w | ‖w.1-x‖ ≤ H} ≤

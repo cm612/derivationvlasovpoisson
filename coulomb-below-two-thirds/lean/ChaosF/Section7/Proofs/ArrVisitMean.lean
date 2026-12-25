@@ -14,7 +14,7 @@ namespace ChaosF.Proofs
 open S6 Set MeasureTheory
 open scoped ENNReal
 
-private theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
+theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (p : Ω → Ω → Prop) (D : ℝ≥0∞)
     (V : Set Ω) (hV : MeasurableSet V)
     (hm : MeasurableSet {w : Fin 2 → Ω | p (w 0) (w 1)})

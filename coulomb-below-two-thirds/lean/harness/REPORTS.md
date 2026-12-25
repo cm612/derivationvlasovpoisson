@@ -2136,7 +2136,76 @@ Still to check: short coarse envelope (positive interval Markov composition has 
 - CurShiftPriceDegree, ShellMatrices, ShellDense, ShellTest, ShellSparse: cur_price_degree, cur_shift_fine_near, curRow, curFineMatrix, cur_row_nonneg/sum, cur_degree_weight, cur_dummy_sum/rows, cur_star_test_sum_fin, CurStarEvent, cur_triple_star_eq, cur_fine_matrix_rows, cur_shift_dense_shell, cur_shift_sparse_shell. The per-shell dense estimate and sparse receiver trim are now formalized.
 
 Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.
-Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.
+### W1 — 10:39 UTC: current displacement-linear cap and root-restricted pair test
+Six checked lemmas, all standard axioms. CurrentTcurImpulse proves the exact derivative and displacement bound from supremum partial impulse, including endpoints. CurrentSignedProjection uses the coarse fixed direction and current derivative control. CurrentSignedLinearCap proves |currentSignedWeight| ≤ C(q/ε²)Δ, using W2's signed_incr_fine_time_cap_uniform (exact sources from origin/dot/w2 checked in private overlay, checked axiom audit on the complete theorem). Thus the variance cap is genuinely uniform in the core profile; no score unfolding and only use of named score estimates. P's cur_receivers_proof supplies the deletion and C¹ cap, to be used on coarse marks prior to matching. CurrentRootPairBudget and CurrentEncounterBall compile against previous main, including the root spatial mass factor in the adaptive disjoint pair test. Main merged, retained FrameOmitFinal 800000 heartbeat line. Remaining: simultaneous coarse-ball test, weighted sum of actual shifts, then common-list matching concentration and OffGood assembly. All required lower-order derivative and mean estimates now available.
+
+### W1 — 10:45 UTC: simultaneous current receiver geometry (CHECKED)
+Six lemmas kernel-checked, standard axioms only. current_sampled_root_event proves the conditional sampled-centre test by independent dummy-coordinate marginalization (no measurable choice of good sets). current_root_ball_event handles adaptive finite directed edge lists excluding the centre label; current_ball_family makes all time-radius-label tests simultaneous; current_ball_transfer enlarges around one sampled receiver and pays only that label's incident edges. current_encounter_count supplies the total first moment; current_receiver_geometry combines these into uniform W*y^3+B mass and total W for every bounded-incidence adaptive list. The event is fully measurable; no spatial truncation or global position grid required. The remaining normalization is at r=7R, B=q/R², W=O_L(Nh), using the simple time/radius grids; then the two-colour impulse estimate and signed matching assembly.
+
+### W1 — 10:55 UTC: current two-colour bound and normalization (CHECKED)
+Nine lemmas checked in pinned Lean with standard axioms, no sorryAx. current_red_edges_local/cover/incidence/meas build a receiver-only measurable list by retaining both red endpoints with red-degree ≤m; it contains every red-red edge of a good full canonical list, and has incidence ≤2m. current_colour_one_pair and current_colour_sum derive the factor-eight bound for the actual supremum partial impulse, by pointwise colour Jensen followed by the time supremum. current_colour_source_law proves the independent complementary product marginal exactly. current_geometry_scales converts directed encounter counts to B=q/R² weights, total O_L(Nh) with ball error O_L(pB). current_weighted_scale controls all three terms of the hatted weighted maximal impulse theorem at O_L(Nh q/r) with the exact strict powers already in cur_sig_raw. Next: actual centred impulse kernel (drafted, checking once replay of changed main dependencies completes), first-colour conditional application, signed matching and OffGood. No score identity and no frozen statement changes.
+
+### W1 — 11:08 UTC: matching assembly, actual impulse kernel and leave-two bias CHECKED
+Fifteen more lemmas with exactly propext, Classical.choice, Quot.sound. CurrentMatchingCover and CurrentMatchingFamilyTail combine a fixed polynomial family of independent matchings and exact directed-edge summation, without assuming symmetry or changing the list after offsets. CurrentImpulseKernel has joint measurable centred partial impulses, time continuity, and a uniform cap; splitting the Bochner primitive into a generic lemma keeps the elaboration within the heartbeat limit. CurrentCoarseAdj handles measurable pair-local adjacency and full canonical degree, CurrentGeometryMesh provides the polynomial time-radius mesh, and CurrentBias verifies the exact leave-two centring correction O(δ+r+q). All compiled after the large main dependency replay. CurrentWeightedFibre, CurrentColourCost, CurrentFullImpulseCost and CurrentReceiverWeights are local working files, not yet claimed checked. The remaining substantive step is combining the weighted impulse tail on the first-colour fibre (source marginal already verified) with the averaged colour cost, followed by the checked matching lemmas and final OffGood wrapper.
+
+### W1 — 11:10 UTC: DRAFT checkpoint, do not integrate these four files yet
+CurrentColourCost, CurrentFullImpulseCost, CurrentWeightedFibre, CurrentReceiverWeights are the provisional conditional-colour assembly. Prior versions of the first and third exceeded 750000 heartbeat limit; refactored the former into a generic measurable-cost lemma and removed an unnecessary tactic in the latter. Checking these separately. All previously reported verified modules remain checked. The hatted first-colour fibre fixes the red-only finite edge list (degree bounded before conditioning), enumerates it with Finset.equivFin, transports the blue array by current_colour_source_law and uses current_hat_weighted_impulse at the exact centre law. Then use signed_conditional_colour_cost with factor 8, followed by current_leave_two_bias and the independent matching family tail. Drafts have no explicit sorry or axioms, but are not merge-ready until checked.
+
+### W1 — 11:18 UTC: conditional-colour weighted impulse and normalized geometry VERIFIED
+All fourteen lemmas in the eight files pass pinned Lean with exactly propext, Classical.choice, Quot.sound. The four 11:10 draft files are now checked and superseded. CurrentWeightedFibre and CurrentWeightedColourEvent were verified in the exact accepted Team C/W2 dependency overlay; all other files checked against the merged main. The complete conditional application freezes the red-only edge list and its weights, uses one actual hatted law for its blue product marginal, and integrates the colour average with factor eight. No conditioning on an adaptively chosen full list after offsets. CurrentBallTransferReceivers and CurrentReceiverGeometryReceivers explicitly require path moduli only on first endpoints of retained edges (unbounded-speed excluded marks no longer impose a spurious global modulus); CurrentScaledGeometryEvent normalizes W and B to the actual current scales with explicit finite-mesh exception. Remaining: aggregate physical Tcur from centred partial impulse plus checked leave-two bias, absorb confidence and logarithmic scales, then plug this into matching moments and OffGood. CurrentTcurBiased local draft is being checked.
+
+### W1 — protected current signed: verified weighted displacement and scale setup
+All 14 declarations in this batch checked by Lean and #print axioms (propext, Classical.choice, Quot.sound only). CurrentWeightedHattedEvent, CurrentDisplacementSum/Budget, and CurrentTcurBiased checked with exact previously checked Team C dependencies in the overlay; no placeholder. The hatted cost event gives the full receiver-list weighted impulse and mass, and the directed displacement budget is O(polylog Nh²q/r) on arbitrary sublists. Both orientations of each protected current visit edge occur in this list. CurrentSignedSetupScales proves the exact cutoff comparisons including derivative shifts and eighth-order cancellation hypotheses for all sufficiently large N. CurrentOffsetData supplies actual endpoint density/support, clipping is a.e. identity. Next: pair analytic packaging and matching-family assembly; cur_signed itself still open.
+
+### P — 2026-12-25 10:40 UTC — CUR_SHIFT COMPLETE, ROOT VERIFIED
+
+The exact frozen S7.cur_shift statement is proved by ChaosF.Proofs.cur_shift_proof. Ready for A to wire one line:
+
+    exact Proofs.cur_shift_proof P hP χ hχ Bs T pad Cf cf a ha Cl ml
+
+Import ChaosF.Section7.Proofs.CurShiftFinal. No edit to SignedNodes. The full proof uses the actual shifted-path comparison, exact two-stage marginal law and conditional fine event for both arrays, four source kernels, heavy-tuple receiver deletion with all third sources retained, the step-price graph's two-sided degree, and exact scalar exponents. Constants are uniform over the prescribed list and configuration. The common saving is 3135η before log absorption, with final c=3135η/2.
+
+Pinned Lean 4.37.0 / Mathlib b19a33db: strict direct module builds passed for the final ten new modules. Independent import audit of all 19 new declarations:
+- CurShiftAggregate: cur_aggregate_pair_cost.
+- CurShiftGoodAssembly: cur_shift_good_assembly.
+- CurShiftLaunchScales: cur_shift_launch_scales.
+- CurShiftMeanScales: curShiftBudgetBase, cur_mult_logb_le, cur_shift_mean_scales.
+- CurShiftSample: cur_shift_sample.
+- CurShiftShellAll: curStarSum, curPriceSum, cur_shift_shell_all.
+- CurShiftSourceRows: cur_near_source_rows, curBadSource, cur_bad_source_nonneg, cur_bad_source_rows.
+- CurShiftTrimNumerics: cur_trim_numerics, cur_dense_numerics, cur_shift_all_cost_scales.
+- CurShiftDensityBounds: cur_shift_density_bounds.
+- CurShiftFinal: cur_shift_proof.
+
+Actual exact-statement test: copied the unchanged theorem declaration from SignedNodes into an independent temporary module importing CurShiftFinal, gave it the single-line term above, and ran:
+
+    lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/CurShiftRootExact.lean
+
+Exit 0. #print axioms ChaosF.Proofs.cur_shift_proof and #print axioms ChaosF.S7.cur_shift_check both returned [propext, Classical.choice, Quot.sound] (Lean prints choice in the opened Classical namespace). No sorryAx, assumptions or frozen statement modifications. All preceding supporting modules audited standard axioms. Merged the 10:35 A batch; its General import-only split was rebuilt successfully. A's corrected repeated-sum field is not used. Next per orders: q_derivatives, then pinc_bound.
+
+### P — 2026-12-25 10:47 UTC — Q_DERIVATIVES COMPLETE; PINC TIME BOUND
+
+The exact frozen S7.q_derivatives is proved. Import ChaosF.Section7.Proofs.QDerivativeFinal and wire:
+
+    exact q_derivatives_proof P hP χ hχ Bs T pad Cf cf A hA C m Cl ml
+
+Reused W2's actual suffix jets and velocity bounds, with the positive multiplier witness at an arbitrary original offset, not necessarily the probe. The dprime bound gains gz^{-1} by absorbing the fixed coarse polylogarithm in the gz^{-2} estimate. QDerivativeTime differentiates the actual suffix shift even at the endpoints of [b,T']: the continuous force extension clamps on a larger interval strictly inside the padded reference window, and agrees on a neighborhood, rather than differentiating a function merely equal on the closed physical interval.
+
+Strict pinned direct Lean builds passed for QDerivativeTime, QDerivativeFinal, PincTimeBound. Independent exact frozen declaration copy /tmp/QDerivativeRootExact.lean with the wrapper above was checked using lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1; exit 0. #print axioms q_derivative_time, q_derivative_row_scale, q_derivatives_proof, q_derivatives_check and pinc_time_bound: only [propext, Classical.choice, Quot.sound]. No new placeholders, no changes to frozen nodes.
+PincTimeBound proves the actual unscaled pinc zeroth and time-derivative budgets for arbitrary w. For the remaining spatial first/second derivatives of pinc_bound, the existing scaled-offset jet bounds cannot simply be divided by R: that loses powers of R. Plan: derive uniform full-phase velocity jets using fixed lag v=min(1,pad/2), take the fixed displacement difference with h*w_x,w_v, compose with the full launch flow, and integrate those velocity jets over the actual suffix. The integration interval, not the offset scaling, supplies the required factor τ.
+
+### P — 2026-12-25 10:51 UTC — PINC UNscaled full-flow jets
+
+PincFullFlowJets.lean (pinc_full_flow_jets) is compiled with strict pinned Lean and independently #print axioms audited: [propext, Classical.choice, Quot.sound]. It proves actual full-phase C³ and uniform unscaled jets through order three on every travel time ≤ fixed lag v, with constant (B+1)v^{-3}. This removes the inappropriate R^{-j} loss. Next compose the full launch flow with velocity-component fixed shift, integrate through order two using frozen_integral_spatial_jets and signed_incr_spatial_jet_measurable, and prove the exact pinc_bound. PincVelocityJets draft exists locally but remains unverified; do not merge it yet.
+
+### P — 2026-12-25 11:30 UTC: unscaled pinc velocity and integral jet calculus
+
+Checked new `ChaosF.Section7.Proofs.PincGenericJets`:
+- `ChaosF.S7.pinc_velocity_composition_jets`: the difference of velocity components after a fixed phase translation along two C³ phase maps, with the launch velocity frozen, has uniform jets of orders 0, 1, 2 bounded by `2*(max 1 C+1)^3*‖w‖`. No scale enters this estimate.
+- `ChaosF.S7.pinc_integral_composition_jets`: integrate the velocity difference over the actual suffix; its spatial jets of positive orders through two are bounded by `K*τ*W`. Time is clamped solely for measurability; the integral is on the unchanged interval. The constant initial position impulse makes no contribution to positive-order jets.
+
+Pinned Lean 4.37.0 / Mathlib v4.37.0, strict direct compilation:
+`lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/PincGenericJets.olean ChaosF/Section7/Proofs/PincGenericJets.lean` exit 0. Independent `#print axioms` for both declarations: exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`. Only standard axiom dependencies. Still assembling the physical interval and flow identity with these lemmas and `pinc_full_flow_jets` / `pinc_time_bound`; the frozen `pinc_bound` is unchanged. The cloud checkout reset and the required 1,274 dependency modules are being replayed. No score identity used, no shared files changed.
 
 ### 2026-12-25 11:38 UTC — W2 takes corrected `hat_tests`
 

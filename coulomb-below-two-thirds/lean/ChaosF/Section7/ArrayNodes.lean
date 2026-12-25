@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section7.Proofs.MksAll
+public import ChaosF.Section7.Proofs.MltSMain
+public import ChaosF.Section7.Proofs.ArrVisitsTest
 public import ChaosF.Section7.Proofs.ArrTests
 public import ChaosF.Section7.Proofs.AnnOmission
 public import ChaosF.Section7.Proofs.ArrWeightedImpulse
@@ -76,8 +79,8 @@ theorem weighted_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
 /-! ## The groups of tests -/
 
 theorem visits_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Visits F L back Z (ypos F L back Z) κ Λ₁ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Visits F L back Z (ypos F L back Z) κ Λ₁ S :=
+  ChaosF.Proofs.arr_visits_test P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The tubes: overfull tubes supply disjoint witness pairs; union over a polynomial family of test paths relative to the labels. -/
 theorem tubes_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
@@ -116,13 +119,13 @@ theorem strong_edges_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf
 
 /-- The sums for the marker (L8130-8260). -/
 theorem mark_sums_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => MarkSums F L back Z (ypos F L back Z) κ Λ₁ S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => MarkSums F L back Z (ypos F L back Z) κ Λ₁ S₀ S :=
+  ChaosF.Proofs.mks_mark_sums P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The sums for the multiplier (L8353-8412). -/
 theorem mult_sums_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => MultSums F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => MultSums F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S :=
+  ChaosF.Proofs.mlt_mult_sums_test P hP Bs T pad Cf cf κ a hκ ha
 
 /-- **All tests on one array** (assembly, with `coarse_tests` for the array itself). -/
 theorem array_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
