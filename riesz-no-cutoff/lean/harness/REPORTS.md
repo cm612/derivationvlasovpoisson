@@ -2216,3 +2216,7 @@ mid_N8_DA_assembly converts two per-triple conditional coefficient first norms e
 ### Dot P — 2026-12-25 23:28 UTC — N9: exact cancellation algebra for a true shifted derivative
 
 mid_shifted_transport_balance verifies the cancellation of retained force, with D0A=U-R. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:28 UTC — N9: differential-level actual shifted transport identity
+
+mid_shifted_transport_differentials proves the cancellation in the full time-and-two-marks differential maps. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
