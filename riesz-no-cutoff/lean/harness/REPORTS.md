@@ -1272,3 +1272,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:09 UTC — N8 exact force discrepancy exponent
 
 `mid_N8_force_power` in MidN8ForcePower.lean specializes the conditional force split to b=N^-1/3 with sharp first row C b^(1+d) and outer second row C b^(-1/2+d); both contributions equal N^(-(1+d)/3), so the bound is 3C times that power, including d=0. Exact rpow identities, strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:11 UTC — N8 radial outer bound including d=0
+
+`mid_annulus_real_nonneg`, `mid_kout_spatial_nonneg` in MidN8OuterRadial.lean generalize the checked IndEbRad calculation to include d=0 (the proof used only d<1/2). Thus the Coulomb endpoint outer row squared is C b^-1, not a weakened power. No shared-file edits. Strict compile and both axiom audits standard. Also rebuilt the merged main + midpoint/IndEbRad/IndDbBall root DAG: 203 modules, zero failures, via strict pinned Lean.
