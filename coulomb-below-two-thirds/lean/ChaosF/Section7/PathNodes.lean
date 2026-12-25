@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.PthMarkerExcess
 public import ChaosF.Section7.Proofs.PthOmittedThird
 public import ChaosF.Section7.Proofs.PthMultExcess
 public import ChaosF.Section7.Proofs.PthOmittedStep
@@ -148,8 +149,8 @@ theorem mark_dev_outer (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pa
 /-- **The excess of the marker** (L8055-8262): factors which change have an encounter within `5R` near the step; targets near the omitted paths pay `h'/τ`; for the others `mark_dev_outer` (or `a₁` on inner steps) and `MarkSums`. -/
 theorem marker_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ K c' Λ₂ c _ S =>
     ∃ Q : Fin N → Fin N → Prop, (∀ i j, Q i j → Q j i) ∧ Cheap F L Z U Λ₂ c S Q ∧ ∀ back, ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ¬ Q i j ∧ RegPair F L Z K c' S i j),
-      mu F L Z back i j * (mk F L Z back i j - min (mk F L Z false i j) (mk F L Z true i j)) * |pairWork F L Z U back i j| ≤ Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c := by
-  sorry
+      mu F L Z back i j * (mk F L Z back i j - min (mk F L Z false i j) (mk F L Z true i j)) * |pairWork F L Z U back i j| ≤ Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c :=
+  ChaosF.Proofs.pth_marker_excess P Bs T pad Cf cf χ hP hχ
 
 /-- **The excess of the multiplier** (L8353-8412): a changing factor changes by `O(1/D_ℓ)` if the displacements are `≤ R/D_ℓ`; otherwise there is a strong past edge (`MultSums`). -/
 theorem mult_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ K c' Λ₂ c _ S =>
