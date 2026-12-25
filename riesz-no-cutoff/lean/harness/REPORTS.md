@@ -1456,3 +1456,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:37 UTC — enlarged dyadic first row
 
 `mid_enlarged_impulse_L1` gives exact first norm of the physical enlarged dyadic majorant C L J B^(3−α) and genuine integrability, using the one-time visit row with a finite sum. Thus all three enlarged uncentered rows (L¹, L², force-weighted L¹) have the correct manuscript scales, with the sole harmless shell-count factor. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:38 UTC — actual enlarged majorant joint measurability
+
+`mid_ball_impulse_joint_measurable`, `mid_enlarged_impulse_joint_measurable` in MidBallImpulseMeas.lean prove full measurability in both marks using the product with time last, rather than the previously timed-out swap elaboration. This allows direct application of the checked common-translation product estimate to the actual shell majorant. Strict build, both standard axioms.
