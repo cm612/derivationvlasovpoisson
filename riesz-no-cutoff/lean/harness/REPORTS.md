@@ -978,3 +978,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 16:56 UTC — initial high-order rapid decay CLOSED
 
 `PerturbPhaseDecay.lean` checked against actual project imports. `w1_perturb_initial_rapid_decay` has exactly the three standard transitive axioms. For every j≤M+10 and weight k, the actual normalised perturbation satisfies sup_z ⟨z⟩^k ||D^j f₀(z)||≤C_(L,j,k), uniformly in m,ell,η and frozen block values. This uses exact polynomial potential bounds, Faà di Bruno and x^n e^(−x)≤n!, plus the uniform lower normalisation constant. The required initial X_r estimates are now certified through more than the full M orders. Propagation of these finite phase norms and score Lipschitz remains; the actual initial-data partition Taylor series is also now checked and will be pushed separately.
+
+### W1 — 2026-12-25 16:57 UTC — exact parameter partition Taylor series CLOSED
+
+`PerturbPartition.lean` passes pinned actual Part B imports; `w1_partition_taylor` and `w1ParamLinear_norm` have standard axioms only. On an actual open neighbourhood of the doubled box the normalising integral Z(η) is C³ with exact integrated affine-exponential Taylor tensors. Relative norm bound ||D^j Z|| ≤ (C(0)m³)^j Z for j≤3, with no dimension loss; integrable domination is uniform via exp(1+4 C(0)) exp(−⟨z⟩). This gives the hard differentiation-under-integral step for initial param-der. Next positive partition log composition and doubled-box coordinate derivatives, then mixture transport and nonlinear differentiated iteration.
