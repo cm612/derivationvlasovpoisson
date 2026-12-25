@@ -1869,3 +1869,6 @@ Isolate the measurable radial envelope and two-particle frame map to separate th
 
 ### 2026-12-25 18:39 UTC — W2 Dense: DiagonalCutoffL2
 Bound the square of the genuine regularised J kernel on a retained block by the ordered radial integral and a bounded far/centring term. The geometric two-time integral transfer is explicit. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:39 UTC — W2 Dense: ClosureFromLocalBlocks
+Exact frozen dense conclusion over the user’s k, r and D is reduced to one measured local affinity certificate. Uniform profile frame bounds and time measurability are proved, not assumed. No frozen node edited. Pinned Lake build and standard-only axiom check passed.
