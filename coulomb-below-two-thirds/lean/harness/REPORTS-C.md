@@ -1023,3 +1023,7 @@ Part B, VarSup/Block. varSup_block hα D m₀ and varSup_posterior_lower ha hb h
 ### 2026-12-25 17:12 UTC — Sum the signed kernel expansion from degree two
 
 Part B, VarSup/Remainder. varSup_remainder h hT A hm D hD hA hfin proves absolute summability almost everywhere and the Hilbert–Schmidt property of the sum under the explicit majorant bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
+
+### 2026-12-25 17:12 UTC — Specialize the signed kernel series to the Vlasov frame
+
+Part B, VarSup/FrameRemainder. varSup_frame_remainder hf hΦ hα has only the profile, frame and 2 < α < 3 as inputs. This is the kernel series. Its identification with the propagator remainder remains separate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
