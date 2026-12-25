@@ -1750,3 +1750,7 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 — heterogeneous reference product law
 
 Exact heterogeneous product density, pair marginals, one-coordinate W replacement; standard axioms. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — uniform variant field and gradient
+
+`w1_variant_field_uniform` and `w1_variant_gradient_dom` prove the actual Vlasov field and one-factor derivative bounds uniform over N, without relying on a uniform score. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
