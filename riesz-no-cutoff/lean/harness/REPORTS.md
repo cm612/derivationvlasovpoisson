@@ -1988,3 +1988,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:04 UTC — N7 transferred i row
 
 `mid_N7_i_linear_row` bounds the true transferred linear scalar kernel in second norm by R G κ, from transfer first row R, g second row G and force second row κ. Conditional m integrated first; force can depend on i or j. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:05 UTC — N7 actual k-column
+
+`mid_N7_k_actual`: physical shifted vector difference with true A and outer force at fixed i. The k projection cancels the exact linear response and costs (C κ C₂² M/N²)², M=(h/r)M₂, i.e. manuscript κ X M₂/N before square. Both force sources; M3 Hessian second row/regularity only. Strict Lean and standard transitive axioms.
