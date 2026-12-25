@@ -3651,3 +3651,8 @@ The first half is reduced to ShortBoundedScaleFiniteInput: when t log N is bound
 ### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteBackgroundSeries
 Exact content 3546fa5f passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
 
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteBackgroundInput
+Exact content 1a5e3c0e passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
