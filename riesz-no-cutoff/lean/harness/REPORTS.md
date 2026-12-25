@@ -1468,3 +1468,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:40 UTC — full actual centered translated majorant rows
 
 `midCenteredMajorant`, `mid_centered_majorant_rows` (MidCenteredMajorantRows.lean) package a single nonnegative symmetric jointly measurable physical majorant with integrable rows C L J B^(1+d), squared rows C L J² B^(2d), and arbitrary-center force-weighted rows C J B^(2d), including the actual center correction. The constants are uniform in s, B,c,d; only the logarithmic shell count remains, and d≤2−α is handled exactly. Together with `mid_shifted_impulse_domination` and checked N3 translation, this closes the untranslated/translated absolute majorant part of N3/N7. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:42 UTC — localized actual annular derivatives
+
+MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocity_cutoff_derivative`: spatial derivative ≤C |Y|^(-1−α) supported on c≤|Y|≤2B; velocity derivative ≤C/ν supported on ν≤|W|≤2ν. The soft cutoff's exact transition region and zero velocity are handled; off support the derivative vanishes by local constancy/cancellation. Strict build, both standard axioms. Next physical flow variation and row integration.
