@@ -2954,3 +2954,7 @@ Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary ge
 ### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatGeometry
 
 Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatOn
+
+Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
