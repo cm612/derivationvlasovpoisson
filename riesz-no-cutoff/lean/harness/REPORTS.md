@@ -1983,3 +1983,6 @@ Uniform upper and strictly positive lower bounds for the exact initial normalize
 
 ### 2026-12-25 19:01 UTC — W2 Part B: Dense/DiagonalRadialFrame
 The retained initial pair integral in the actual Vlasov frame is bounded by the ξ⁷ two-time convolution estimate. The full physical transport, density loss, relative shear and Fubini steps are now verified, not hypotheses. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: Dense/ClippedGridBlock
+The actual lattice parameter block is globally continuous after coordinate clipping and agrees with the true affine perturbation on the whole doubled cube. Its pointwise jet bound pays no grid cardinality. Pinned Lake build and standard-only axiom check passed.
