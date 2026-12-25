@@ -3997,3 +3997,7 @@ Actual variant rank regularity and initial/zero weighted bounds propagate with s
 ### W1 — 2026-12-25 20:41 UTC
 
 Actual K_N field step with same-order local scale majorants, uniform in all kernel parameters and active dimension. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+First and higher variational inequalities for the actual K_N parametric paths on both time signs. Lean checked with three standard axioms. Actual finite variant ensemble still open.
