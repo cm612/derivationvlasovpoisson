@@ -1078,3 +1078,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:43 UTC — dimension-free mixed phase/parameter bump covector
 
 `w1_param_covector_phase_jets`: the ℓ-dimensional parameter covector z↦∑ h_i(z)e_i^* is C^{M+10}, with every phase derivative order r bounded by C(r)m^{3+r} in operator norm, hence C(r)m^9 through r=6. Strict Lean and axioms: only standard three. This is the sharper dimension-independent version of the initial mixed derivative ingredient used in eq:param-der.
+
+### W1 — 2026-12-25 17:44 UTC — all finite-order relative log jets
+
+`w1_relative_partition_log_N` generalizes the dimension-free normalized partition logarithm estimate to arbitrary finite n, with explicit scalar constant n! times 1+the sum of scalar log derivative norms at 1. In particular, the fourth derivatives needed in the compactness passage cause no loss in parameter dimension. Strict Lean, standard axioms only.
