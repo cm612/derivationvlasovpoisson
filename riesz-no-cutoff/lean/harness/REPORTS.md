@@ -1968,3 +1968,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:54 UTC — N7 force-weighted chord row
 
 `mid_chord_force_row`: exact L2 bound of a uniform chord envelope times outer force, integrating force mark first and Jensen over the true unit chord. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:56 UTC — N6 distinct physical quadruple
+
+`mid_quad_injective`: complementary label gives injective four-tuple, exact proof of distinctness for the physical nonlinear row adapter. Strict Lean and standard transitive axioms. Dependency replay for N4 Z, N5 actual both terms, N6 linear and remainder and grouped total, N7 empty and chord-force: 408 modules, 0 failures (pinned toolchain).
