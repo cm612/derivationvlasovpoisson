@@ -1066,3 +1066,29 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated eight modules under `ProofsB/S5/`, splitting the three large sources at declaration boundaries; every file is below 450 lines. The exact duplicate `continuous_predictionM` was removed in favour of the S3 theorem with named arguments. No other declaration was changed.
 - Checks: corrected clean rebuild and strict production build with both options; full `lake build RieszChaos`: 19917 jobs. All 48 declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no collisions or forbidden constructs; the 103-module closure excludes `Estimates/Sign`.
 - `smy37sdi3` ended accepted as conditional support. Continuation `smy39tf1n` has two members: m1 on the `h/u` refinement and m2 on derivative/determinant estimates.
+
+
+## 2026-12-25 — N2 derivative row bound CLOSED
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved `RieszChaos.N2.n2_deriv_row_L1`: `RowL1BoundCLM` for `partialVA`, with both row/column directions, genuine integrability, scale `L²B^d`, and arbitrary `N^η` losses. The argument uses flow-Lipschitz differences, not second derivatives.
+- Integrated 16 modules under `ProofsB/N2Deriv/`, with two declaration-boundary splits, and root-imported `N2DerivRowMain`.
+- Checks: clean strict rebuild, production strict build, and full `lake build RieszChaos`: 20009 jobs. All 126 audited declarations have no `sorryAx`; theorem proofs print exactly `[propext, Classical.choice, Quot.sound]`. No collisions or forbidden constructs.
+- This completes the derivative-row component of N2 only. Force-weighted N2 remains assigned to `smy3a83q9`; `lemma_mid` is not claimed. Accepted `smy38qapb/m1`.
+
+## 2026-12-25 — E4 physical increment decomposition support
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved the free-transport increment decomposition, physical increment C¹/centring/measurability, repeated-pair/triple force split, conditioned-pair and centred residual estimates, including `exactCoulombBackwardErrorTruncated_sub_decomp`, `_sub_eq_pairs_triples`, and the two physical residual bounds.
+- Integrated nine new modules under `ProofsB/E4Inc/` and root-imported `E4IncPhysicalTriple`; the duplicate force bridge was not re-added and two helper variants were renamed only to avoid collisions.
+- Checks: clean strict rebuild, production strict build, full `lake build RieszChaos`: 20009 jobs. All 49 new audited declarations (plus the previously integrated 18 bridge declarations) have no `sorryAx`; theorem proofs use exactly the three standard axioms.
+- This is support, not hInc. Open: E3 physical `Pkernel` gradient input, regularised-force row/column L² bounds and projection/cancellation, and the uniform `beG Q` input. hRes and both quadratic suprema remain open. Accepted `smy385yme/m1`; continuation `smy3ac72m`.
+
+## 2026-12-25 — Short-profile first-order/Schwartz support and Gaussian obstruction
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved `sp_exists_fixedField_firstOrder`, conditional all-order `spTransDens_uniformSchwartz_of_jet`, `sp_uniformSchwartz_of_fixedField_jet`, and the existential conditional form. `SpFieldJetAll` is the exact remaining convolution-gain input.
+- Proved the route obstruction: `spTransDens E 0 = spDatum`, whose velocity score `-2v` and logarithmic derivative are unbounded; hence `UniformBoundedLipschitzScore` and `UniformLogDerivativeBounds` fail for this Gaussian witness. This is not reported as a frozen statement error.
+- Ported Part D `JetDefs/Jet/FlowJet` by copying with provenance references, without a `RepulsiveChaos` dependency; mechanically split `Jet` and `SPJetSchwartz`, qualified imports, and integrated ten modules under `ProofsB/StrongProfile/{Jet,Short}/`.
+- Checks: the ten files match the mechanical source transformation modulo two trailing-space removals; strict production build and full `lake build RieszChaos`: 20009 jobs. All 88 explicit declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Strong/flat profile existence remains open and needs a non-Gaussian datum/local-existence route. Proving `SpFieldJetAll` alone cannot repair the Gaussian score obstruction. Accepted `smy385yor/m1`; continuation `smy3ageoj`.
