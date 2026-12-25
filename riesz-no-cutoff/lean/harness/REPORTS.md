@@ -1878,3 +1878,7 @@ The recursive JetH package implies ordinary C^m regularity and joint continuity 
 ### W1 — 2026-12-25 19:42 UTC
 
 Smooth saturation/linear phase embedding has bounded positive jets; the position coordinate itself need not be bounded. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:45 UTC
+
+Timed differentiated-integral formula and joint time continuity on open domains, with locally uniform integrable envelopes, Lean checked; standard axioms only. This supplies the time-continuous marginal/field jet induction; headline remains open.
