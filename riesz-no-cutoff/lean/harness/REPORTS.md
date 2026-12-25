@@ -1488,3 +1488,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:49 UTC — actual flow starting-velocity Jacobians
 
 `mid_velocity_jacobian` gives the physical single characteristic starting-velocity operator norm ≤C u for position and ≤C for velocity, uniformly in both arbitrary initial marks. Obtained from the checked co-moving finite difference, turning it into a Lipschitz bound and then the fderiv bound. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:51 UTC — true pulled-back annulus velocity derivative
+
+`mid_raw_velocity_derivative_left` proves the exact pointwise bound for the actual N2 rawKernel differentiated in first starting velocity. Spatial piece ≤C u |Y|^(-1−α) on c≤|Y|≤2B, velocity piece ≤C ν⁻¹ |Y|^(-α) on the additional ν≤|W|≤2ν. Uses actual flow differentiability and uniform Jacobian scales; this is no longer an abstract assumed derivative. Strict build and standard axioms.
