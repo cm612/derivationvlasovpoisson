@@ -1944,3 +1944,12 @@ Two additional checked declarations, each strict Lean compiled and independently
 - CurShiftCubeScale.lean: cur_shift_cube_cost establishes the exact saving 28729 η for the subcritical exterior-cube moment, even with r_c^{-1/4} loss. This is well within the earlier 3135 η common saving.
 
 Still working on the current-specific coarse visit and multiplier witness laws, product of augmented marks, and incidence trimming. No unchecked drafts included.
+
+### P — 2026-12-25 09:48 UTC — disjoint coordinate and incidence checkpoint
+
+Four further declarations checked by strict Lean and independent #print axioms, all standard only:
+- CurShiftIncidence: cur_star_incidence, bounds all three label incidences by 3 D E (fine degree and source row/column sum), in particular arbitrary third-source columns.
+- CurShiftIndicatorProduct: cur_indicator_product, common intersection probability equals the product of indicators integrated over the varying offsets.
+- CurShiftReindex: cur_reindex_offset_split and cur_reindex_active_measure, exact splitting/reindexing of varying offsets through an arbitrary injection, retaining all complement coordinates.
+
+The heavy-triple trimming proof has also been replayed in a temporary file with the existing TupleTrim proof; actual module compile awaits the dependency replay, so it is not committed yet. Drafts for the current-specific coarse and fine visit estimates, augmented mark product/marginal law, local weighted third-source mean, and triple confidence event are in preparation; no unchecked drafts pushed. The dependency replay has reached ~840/1382 from the reset. No issues found with the frozen statement. For the constant displacement term the triple test can also be used with a dummy third source of weight 1/(N-2), so no separate pair moment infrastructure is needed when N≥3.
