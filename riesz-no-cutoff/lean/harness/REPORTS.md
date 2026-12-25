@@ -4024,3 +4024,9 @@ Pinned replay and separate axiom audit of the exact candidate; no placeholders. 
 Passes the physical smooth-block Fisher gain to the genuinely finite ensemble and corrects the reference mixture. Pinned replay and independent standard-axiom check; no placeholders or frozen edit.
 
 
+
+
+### 2026-12-25 22:57 UTC — W2 Part B: InfoGram/FixedFiniteOscillatoryClosure
+Exact frozen closing term `RieszChaos.ProofsB.fixed_finite_proof`. Pinned replay completed (20040 jobs); a separate Lean Meta.isDefEq audit matched theorem_fixed_finite exactly and axiom print gave only propext, Classical.choice, Quot.sound. For each M≥6 and P≥1 select one finite-order datum; the likelihood bound is simultaneous for both references and all t in [T/2,T], for every sufficiently large N. The frequency is fixed before population selection; the oscillatory gain is uniform in the smooth truncations, transferred to the finite ensemble, and the affinity modulus is used after selecting a datum. No frozen edit.
+
+
