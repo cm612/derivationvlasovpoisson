@@ -1107,3 +1107,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterNormal
 
 `infoGram_transverse_properties` and `infoGram_transverse_measurable` construct the measurable unit normal with the needed lower projection onto the oscillatory axis. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: VelocitySlices
+
+`infoGram_velocity_slice_mass` gives frequency-uniform volume for each of the two opposite cosine-sign slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
