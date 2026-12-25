@@ -1156,3 +1156,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:17 UTC — N6 centered vector subset variance
 
 `mid_vector_subset_moment` in MidVectorMoment.lean proves the exact independent conditional sum identity E||Σ_{k∈S} A(Z_k)||²=|S| E||A||² for any subset S and centered bounded measurable vector A, including after fixing i,j,m. This supplies √N C₂ rather than N C₂ in the N6 linear term. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:18 UTC — N6/N7 exact second chord
+
+`mid_second_chord` in MidSecondChord.lean proves full second-order remainder formula g(v+t)−g(v)−Dg(v)t=∫₀¹(1−λ)D²g(v+λt)[t,t]dλ for a genuine C² observable. No smallness or truncation in t, and hence exact A²/N² scaling in N6/N7. Strict Lean and standard axiom audit.
