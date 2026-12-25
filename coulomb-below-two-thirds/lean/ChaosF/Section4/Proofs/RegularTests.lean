@@ -72,13 +72,6 @@ theorem regular_fixed_tests (T pad Cf cf a : ℝ) (ha : 0<a) :
   rw [hg]
   convert hS₂ Z (hz 1) using 2
   congr 1
-  ext i
-  simp only [mem_filter,Finset.mem_univ,true_and]
-  apply iff_of_eq
-  congr 1
-  congr 1
-  ext j
-  simp [regGraphGroup]
 
 theorem regular_grid_tests (T pad Cf cf a : ℝ) (ha : 0<a) :
     ∃ C Ct : ℝ,0<C ∧ 0<Ct ∧ ∃ mt m₁ N₀ : ℕ,∀ E : Env,E.Good pad Cf cf → E.T=T →

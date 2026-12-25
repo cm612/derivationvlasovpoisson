@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section3.SparseDefs
+public import ChaosF.Section3.Proofs.SparseFinal
 
 /-! # Part F, Section 3: the sparse part of the force integral, Lemma `ad:lemma` (L795-1216; nodes F-G2 to F-G5) -/
 
@@ -43,8 +44,8 @@ theorem sparse_part (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (ν c C₀ C₁ : ℝ) 
     ∃ c' : ℝ, 0 < c' ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ P : Params, P.ν = ν → P.Admissible N c C₁ m →
       ∀ tf ∈ Icc 0 (2 * P.H), ∀ (A : Finset (Fin N)) (entry : Fin N → ℝ) (γ : ℝ → Config N) (f : ℝ → Fin N → Pos),
         Given ζ P A entry γ f tf C₀ m →
-          sparseSum ζ P A entry γ tf (logScale N ^ mf * P.Rflat N) ≤ (N : ℝ) ^ (-c') * P.k := by
-  sorry
+          sparseSum ζ P A entry γ tf (logScale N ^ mf * P.Rflat N) ≤ (N : ℝ) ^ (-c') * P.k :=
+  ChaosF.Proofs.sf_sparse_part_of ζ hζ ν c C₀ C₁ hν hc hC₀ hC₁ m mf fun ν' C₀' h₁ h₂ m' => local_line_action ζ hζ ν' C₀' h₁ h₂ m'
 
 end Sparse
 
