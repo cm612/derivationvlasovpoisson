@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section4.Proofs.PrcNear
+public import ChaosF.Section4.Proofs.PrcDeg
+public import ChaosF.Section4.Proofs.PrcFin
+public import ChaosF.Section4.Proofs.PrcInner
+public import ChaosF.Section4.Proofs.InlTop
 public import ChaosF.Section4.Proofs.ContactBlockFinal
 public import ChaosF.Section4.Proofs.ContactClassAssembly
 public import ChaosF.Section3.WorkBounds
@@ -134,15 +139,15 @@ theorem block_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
 theorem near_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
-        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ I.Prices E back (C * logScale N ^ m) Dᶜ Z := by
-  sorry
+        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ I.Prices E back (C * logScale N ^ m) Dᶜ Z :=
+  ChaosF.Proofs.near_prices_of T pad Cf cf a ha (ChaosF.Proofs.prc_pairCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_tripleCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_degree T pad Cf cf (a + 1) (by linarith))
 
 /-- The strengthened prices on inner steps (L3569-3600). -/
 theorem inner_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
-        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ I.InnerPrices E back (C * logScale N ^ m) Dᶜ Z := by
-  sorry
+        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ I.InnerPrices E back (C * logScale N ^ m) Dᶜ Z :=
+  ChaosF.Proofs.inner_prices_of T pad Cf cf a ha (ChaosF.Proofs.prc_pairCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_tripleCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_degree T pad Cf cf (a + 1) (by linarith))
 
 /-- The omission test for `min(1, \bar B)` (L3703-3710): bounded rows towards the retained sources from all centres. -/
 theorem capped_kernel_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -212,8 +217,8 @@ theorem square_estimate (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
 theorem inner_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
-        ∃ S₀ S : Finset (Fin N), InnerLists (R.inner E Z te j) E χ Z (C * logScale N ^ m) m₁ S₀ S := by
-  sorry
+        ∃ S₀ S : Finset (Fin N), InnerLists (R.inner E Z te j) E χ Z (C * logScale N ^ m) m₁ S₀ S :=
+  ChaosF.Proofs.inner_lists_of (fun T pad Cf cf a ha => near_prices T pad Cf cf a ha) (fun T pad Cf cf a ha => inner_prices T pad Cf cf a ha) χ hχ T pad Cf cf a ha r hr
 
 /-- **The sum of the force differences** (L3669-3830): the second half of `S:lin` in absolute form.  The kernel is `K_ε` or `K^R`. -/
 theorem force_difference_sum (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
