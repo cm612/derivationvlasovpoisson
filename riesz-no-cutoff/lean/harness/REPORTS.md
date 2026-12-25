@@ -1890,3 +1890,7 @@ Actual parameter/phase joint characteristic C^k regularity and joint continuity 
 ### W1 — 2026-12-25 19:49 UTC
 
 Joint time continuity of composed maps' jets on open domains: finite Faà di Bruno sum. Lean checked, only standard axioms. No extra derivative to obtain time continuity.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Actual velocity integrated marginal has jointly time-continuous parameter-position jets, same order, no additional regularity. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
