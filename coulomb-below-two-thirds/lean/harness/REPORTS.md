@@ -2536,3 +2536,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:42 UTC — W2: conditional hat_tests assembly
 
 `w2_hat_assemble_conditional` constructs the exact frozen witness with union deletion and common constants; five propagation fields, four marker fields, `StrongEdges`, and `OutTests` are explicit inputs. Pinned build and standard-axiom audit passed. SignedNodes unchanged. Next: close StrongEdges and substitute teammate proofs.
+
+### 2026-12-25 14:42 UTC — W2: pair incidence
+
+`w2_hat_strong_pair_degree` retains the ordinary ceiling of twice the coarse degree. Exact `w2_hat_StrongBoundary` names the boundary probability input without enlarging either small radius. Built and used by the standard-axiom partner audit. Next: the partner budget.
