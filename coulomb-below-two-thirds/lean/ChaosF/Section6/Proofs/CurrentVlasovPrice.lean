@@ -21,7 +21,7 @@ of which labels were retained. -/
 theorem current_vlasov_cap_from_node (hcap : CurrentCapInput)
     (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf : ℝ) (hP : P.Ok)
     (χ : ℝ→ℝ) (hχ : RadialCutoff χ) :
-    ∃ K : ℝ,0<K ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ),
+    ∃ K : ℝ,0 < K ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ),
       N₀≤N→F.Setup L.I.a P Bs T pad Cf cf N→L.Ok F Λ→L.InnerL→∀ (Z : Config N) (i j : Fin N),
       |currentVlasovWeight F L Z i j|≤K*sStar2 F.E N ∧
         (currentVlasovWeight F L Z i j≠0→∃ t∈Icc L.I.a L.I.b,‖(F.rel L.I.a Z i j t).1‖≤20*scRf N) := by
@@ -62,7 +62,7 @@ theorem current_vlasov_deletion {N : ℕ} (F : Pred) (L : Restart N)
       ∃ t∈Icc I.a I.b,‖(I.ref F.E Z false t i).1-(I.ref F.E Z false t j).1‖≤I.d/2 := by
     obtain ⟨t,ht,hvisit⟩ := (hcap i j).2 hw
     refine ⟨t,by simpa only [ha,hb] using ht,?_⟩
-    simpa only [Step.ref,Step.from',if_false,Env.bar,ha,Pred.rel,Pred.path,Prod.fst_sub] using hvisit.trans hR
+    simpa [Step.ref,Step.from',Env.bar,ha,Pred.rel,Pred.path,Prod.fst_sub] using hvisit.trans hR
   exact current_deletion_price S _ m' K hK (current_vlasov_weight_symm F L (Z I.a) hsm)
     (current_contact_degree I F.E Z S₀ S δ Λ Λ' m m' _ hContact hS hList hv)
     (fun i _ j _=>(hcap i j).1)

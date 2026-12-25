@@ -828,3 +828,38 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Diagnostics — the 17 modules have 65 style/deprecation warnings but no errors or `sorry` warnings. The previous `PathLoss.lean:80` Gaussian `sorry` warning is gone; line 104 is the remaining mixture node.
 - Verdict — `smy2kh1n6/m1` was accepted after the independent checks and stopped; `smy2kh1n6/m2` continues `theorem_pathloss_mixture`.
 - OPEN: `theorem_pathloss_mixture`, hence the combined `theorem_pathloss`, remains open. Exact-Coulomb identity and soft-error nodes are unchanged by this commit.
+
+
+## 2026-12-25 — Verified mixture support; M1–M5 continue
+
+- Branch/code commit: `team-b/main` `011e4c9c7ee3ef6ab58ea64cd092df00264324cc`.
+- Compiled the four requested drafts independently from source and printed axioms. `MixBounds.lean` does not exist; the current file is `MixtureBounds.lean`, whose seven declarations were audited instead.
+- Kept from `MixtureFiniteBound`: `tendsto_nat_rpow_neg`, `mixture_referenceOneParticle_measurable`, `mixture_referenceOneParticle_nonneg`, `mixture_referenceOneParticle_pos`, `measureReal_mono_ae'`, and `mixture_finiteBound_uniform`.
+- Kept from `MixtureCLT`: `empiricalScale_sq_mul_sqrt`, `rpow_mul_empiricalScale_le_one`, `mixtureQuadraticCLTX_core_eventually`, and `mixtureQuadraticCLTX_general`.
+- Kept from `MixtureBounds`: `isCbOneBound_mono'`, `mixtureBackwardFamily`, `mixtureBackwardFamily_spec`, `mixtureBackwardFamily_empiricalField_ae_eq`, `integrable_mixture_pathwise_sum`, `mixture_goodPath_bad_prob_le`, and `mixture_quadraticForm_close_on_goodPath`.
+- Audited the successful `MixtureLiminfCommon` prefix: `standardNormalCDF_neg`, `eventually_log23_le_rpow`, `tendsto_rpow_neg_mul_log23`, `gaussLimA`, `gaussLimThr`, `gaussLimB`, `gaussLimS`, `gaussLimDX`, `gaussLimEY`, and `mixtureLimH`. The first nine already exist in `GaussianLiminfDefs`; only `mixtureLimH` was added, in `MixtureLiminfDefs.lean`.
+- EXCLUDED `mixture_liminf_common`: the full file does not elaborate (`T` cannot be inferred for `mixtureLimH`, and `eventually_gaussianHeadlineM_facts` is missing from imports). It was not pushed as a result. Deleted the two renamed Gaussian copies `MixtureHeadline.lean` and `MixtureLiminfFinite.lean`.
+- Integrated the mixture-specific support closure without parallel Gaussian support copies. Removed the duplicate `m3p_Bcrude_le`, split `M2MixLoss` into `M2MixLossCore`/`M2MixLoss`, and used declaration-local heartbeat limits (790000 for the loss core, 700000 for the finite bound).
+- Checks — all 20 new production modules rebuilt with both strict options; full `lake build RieszChaos` succeeded with 19459 jobs. All 79 new declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root import, with no external name clashes. Their 297-module closure excludes `Loss/PathLoss`. Only style/deprecation warnings remain.
+- This is support, not closure of `theorem_pathloss_mixture`. M3/M4 interfaces are now posted by `smy2pmnh6/m1`; M5 is building the four generic assembly modules against them. The other members continue `exactCoulomb_identity`, `eq:softgrad`, and `lemma_sign`.
+
+
+## 2026-12-25 — M1–M4 Gaussian/mixture coupling CLOSED
+
+- Branch/code commit: `team-b/main` `af7a358246583d846345b6f936e5d0d0938deca1`.
+- Accepted `smy2pmnh6/m1` after independently rebuilding the four core modules and auditing all 37 declarations. Added `MixtureCoupling`, `MixtureTransfer`, `MixtureUpperTransfer` (renamed to avoid overwriting the existing `MixtureCLT`), and `MixtureGaussLimDX`.
+- M1: `mixture_coupling_exists` gives both reference-law marginals and expected differing-label count at most 1. M2 supplies the vector-difference/Markov bounds, Gaussian second moment and quadratic-form transfer bound.
+- M3: `mixture_quadraticLoss_transfer` has `Cerr` before `W` and proves `Q_mix{P>5S/12} ≤ Q_gauss{P>S/3} + Cerr N^(-1/250)`. M4 gives general CDF/upper-tail transfer and `mixture_gaussLimDX_tendsto`, with the fixed positive eventual matrix-energy lower bound required for normalization.
+- Checks — strict source rebuild of the submitted and production modules, full `lake build RieszChaos` succeeded with 19467 jobs; all 37 declarations have exactly `[propext, Classical.choice, Quot.sound]`, no name clashes or warnings. The production closure excludes `Loss/PathLoss`.
+- M5's optional `MixtureInputs` closing adapter is NOT yet integrated; it must be audited against M5's reviewed generic modules. `theorem_pathloss_mixture` remains open until then. The other four members continue M5, exact-Coulomb identity, `eq:softgrad`, and `lemma_sign`.
+
+
+## 2026-12-25 — `theorem_pathloss_mixture` and combined `theorem_pathloss` CLOSED
+
+- Branch/code commit: `team-b/main` `87ab6cfc03b520905cf848181561d21f5d245351`.
+- Accepted `smy2pmnh6/m5` after independently rebuilding its full generic package and M1 bridge. Replaced the four production assembly modules (`GaussianFiniteMain`, `GaussianLiminfCommon`, `GaussianLiminfFinite`, `GaussianHeadline`) with the generic `ref`/`W` implementations; the old Gaussian-only versions were not retained as a parallel proof layer.
+- CLOSED `theorem_pathloss_mixture` directly by `theorem_pathloss_mixture_closed hbase`. Its constants are chosen before `W` and depend only on the profile and `M`, using M3 `MixtureQuadLossUniform` and M4 `RefLiminfCLTInput` from the accepted coupling/transfer package.
+- Updated the Gaussian proof body to the generic instantiation `theorem_pathloss_gaussian_closed_gen hbase`; the combined `theorem_pathloss` now closes by its existing pair constructor. Both `pathLoss_infiniteLambda_gaussian` and `pathLoss_infiniteLambda_mixture` are unconditional.
+- Checks — rebuilt all 15 changed/new modules from source with both strict options, then full `lake build RieszChaos` succeeded with 19489 jobs. `PathLoss.lean` has no remaining `sorry` warnings. All three frozen statement texts were mechanically compared unchanged.
+- Root audit — all 55 generic declarations plus the three frozen theorems and the two infinite-lambda corollaries (60 declarations total) have exactly `[propext, Classical.choice, Quot.sound]`. No external name clashes; the 295-module closing closure excludes `Loss/PathLoss`. Only style/deprecation warnings remain.
+- `theorem_pathloss_gaussian`, `theorem_pathloss_mixture`, and `theorem_pathloss` are therefore all closed. M1/M5 members were accepted and stopped; `smy2pmnh6` continues with three members on `exactCoulomb_identity`, `eq:softgrad`, and `lemma_sign`.

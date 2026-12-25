@@ -56,14 +56,14 @@ The manuscript obtains it by imposing the coarse receiver tests and
 deleting their exceptional labels *before* colouring into matchings. -/
 def CurrentProtectedSignedInput : Prop :=
   ∀ (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf : ℝ) (hP : P.Ok) (χ : ℝ→ℝ) (hχ : RadialCutoff χ)
-    (A : ℝ) (hA : 20≤A) (a : ℝ) (ha : 0<a) (Cl : ℝ) (ml : ℕ),
-    ∃ m₀ : ℕ,∀ m₁≥m₀,∃ C c : ℝ,0<C ∧ 0<c ∧ ∃ m N₀ : ℕ,
+    (A : ℝ) (hA : 20≤A) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ),
+    ∃ m₀ : ℕ,∀ m₁≥m₀,∃ C c : ℝ,0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ,
       ∀ (F : Pred) (N : ℕ) (L : Restart N),N₀≤N→F.Setup L.I.a P Bs T pad Cf cf N→
         L.Ok F (Cl*logScale N^ml)→L.InnerL→
       F.OffGood N L.I.a a fun Zh ξ=>let Z := shift Zh ξ
         ∃ S : Finset (Fin N),(Sᶜ.card:ℝ)≤C*logScale N^m*likelihoodScale N ∧
           S⊆F.canon L.I.a Z A m₁ ∧
-          |∑ i∈S,∑ j∈S.filter (fun j=>i<j),currentSignedWeight F L χ Zh Z i j|≤tiny L c ∧
+          |∑ i∈S,∑ j∈S.filter (fun j=>i < j),currentSignedWeight F L χ Zh Z i j|≤tiny L c ∧
           ∀ i∈S,∑ j∈S.erase i,|currentSignedWeight F L χ Zh Z i j|≤C*logScale N^m*sStar2 F.E N
 
 end ChaosF.Proofs

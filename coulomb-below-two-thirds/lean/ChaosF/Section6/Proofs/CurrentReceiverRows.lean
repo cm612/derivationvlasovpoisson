@@ -27,7 +27,7 @@ theorem current_receiver_rows_of_cap {N : ℕ}
       (∀ t∈Icc L.I.a L.I.b,‖y t‖+L.I.h*‖deriv y t‖≤2*D)→
       |F.workAt L.I.a Z (fun t=>(F.rel L.I.a Z i j t).1+y t)
         (Icc L.I.a L.I.b) i j|≤K ∧
-      ((∀ t∈Icc L.I.a L.I.b,20*scRf N<‖(F.rel L.I.a Z i j t).1‖)→
+      ((∀ t∈Icc L.I.a L.I.b,20*scRf N < ‖(F.rel L.I.a Z i j t).1‖)→
         F.workAt L.I.a Z (fun t=>(F.rel L.I.a Z i j t).1+y t)
           (Icc L.I.a L.I.b) i j=0)) :
     ∀ i∈S,∑ j∈S.erase i,|currentSignedWeight F L χ Zh Z i j|≤(m:ℝ)*(2*K) := by

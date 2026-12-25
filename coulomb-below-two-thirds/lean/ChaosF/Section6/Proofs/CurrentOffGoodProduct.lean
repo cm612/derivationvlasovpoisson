@@ -24,7 +24,7 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
   refine ⟨N₀,?_⟩
   intro F N s hN hS a Q hQ
   obtain ⟨hHprob,hOprob,hOunit,hpos⟩ := hdens F N s hN hS
-  have hD : ∀ z,0<F.hatDens N s z := fun z=>(hpos z).1
+  have hD : ∀ z,0 < F.hatDens N s z := fun z=>(hpos z).1
   obtain ⟨G,hGm,hGQ,Gh,hGh,hGhb,hGin⟩ := hQ
   have hd : ChaosData T pad Cf cf F.E.f := by rw [←hS.time]; exact hS.env.data
   have hθT : F.θ≤T := by have h:=hS.ok.stop; rwa [hS.time] at h
@@ -35,7 +35,7 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
     constructor <;> linarith [hsI.1,hsI.2]
   have hfc : Continuous (F.E.f s) := od_slice_cont hd hsW
   have hfm : Measurable (F.E.f s) := hfc.measurable
-  have hfpos : ∀ z,0<F.E.f s z := fun z=>hd.positive s hsW z
+  have hfpos : ∀ z,0 < F.E.f s z := fun z=>hd.positive s hsW z
   have hfint : Integrable (F.E.f s) := (hd.probability s hsW).1
   have hfone : ∫ z,F.E.f s z=1 := (hd.probability s hsW).2
   have hψB : IsBump 1 F.P.ψ := by rw [hS.prof]; exact hP.ψ
@@ -59,11 +59,11 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
   letI : IsProbabilityMeasure ν₀ := ⟨hν₀⟩
   let ν := Measure.pi (fun _ : Fin N=>ν₀)
   haveI : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
-  have hνunit : ν₀ {x | 1<‖x‖}=0 := by
-    have hset : MeasurableSet {x : Pos | 1<‖x‖} := measurableSet_lt measurable_const (continuous_norm.measurable)
+  have hνunit : ν₀ {x | 1 < ‖x‖}=0 := by
+    have hset : MeasurableSet {x : Pos | 1 < ‖x‖} := measurableSet_lt measurable_const (continuous_norm.measurable)
     rw [show ν₀=volume.withDensity (fun ξ=>ENNReal.ofReal (F.P.ψ ξ)) from rfl,withDensity_apply _ hset]
     calc
-      _ = ∫⁻ x in {x : Pos | 1<‖x‖},(0:ℝ≥0∞) := by
+      _ = ∫⁻ x in {x : Pos | 1 < ‖x‖},(0:ℝ≥0∞) := by
         apply lintegral_congr_ae
         filter_upwards [ae_restrict_mem hset] with x hx
         rw [hψB.support x hx,ENNReal.ofReal_zero]
@@ -147,7 +147,7 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
     ring
   have hstrict : ENNReal.ofReal (2*Real.exp (-a*likelihoodScale N))<
       ENNReal.ofReal (4*Real.exp (-a*likelihoodScale N)) :=
-    (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0<4*Real.exp (-a*likelihoodScale N))).2 (by linarith [Real.exp_pos (-a*likelihoodScale N)])
+    (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < 4*Real.exp (-a*likelihoodScale N))).2 (by linarith [Real.exp_pos (-a*likelihoodScale N)])
   obtain ⟨ξ,hξ,J,hJ,hJb,hgood⟩ := current_section_choice μ ν H hHm
     {ξ | ∀ i,‖ξ i‖≤1} hunit _ _ hstrict hmass'
   exact ⟨ξ,hξ,J,⟨hJ,hJb⟩,fun Z hZ=>hGQ _ (hgood Z hZ)⟩

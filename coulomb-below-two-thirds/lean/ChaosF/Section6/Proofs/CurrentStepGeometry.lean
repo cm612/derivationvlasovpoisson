@@ -16,7 +16,7 @@ theorem current_prices_geometry {N : ℕ} (I I' : Step N) (E : Env)
     | mk a' b' h' d' J' P' =>
       dsimp only at ha hb hh hd
       subst a';subst b';subst h';subst d'
-      exact hprice
+      exact ⟨hprice.speed,hprice.degree,hprice.sum₁,hprice.sum₂,hprice.max₁,hprice.max₂,hprice.max₃⟩
 
 theorem current_prices_mono {N : ℕ} (I : Step N) (E : Env) (back : Bool)
     (S : Finset (Fin N)) (Z : Config N) (Λ Λ' : ℝ) (hΛ : Λ≤Λ') (hh : 0≤I.h)

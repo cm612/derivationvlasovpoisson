@@ -16,7 +16,7 @@ structure CurrentPointData {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (Z : Config N) (A : ℝ) (mc : ℕ) (Λ Λa Bsh Bsig Bslow eSh eSig eSlow : ℝ) : Prop where
   annulus : ∀ D : Finset (Fin N),
     ((Dᶜ.filter fun i=>∃ k∈D,∃ u∈Icc L.I.a L.I.b,
-      ‖(L.I.path F.E false u (Z i)).1-(L.I.path F.E false u (Z k)).1‖<dPlus L.I.h N).card:ℝ)≤
+      ‖(L.I.path F.E false u (Z i)).1-(L.I.path F.E false u (Z k)).1‖ < dPlus L.I.h N).card:ℝ)≤
       Λa*(likelihoodScale N+∑ k∈D,(1+‖(Z k).2‖))
   slow : ∃ O : Finset (Fin N),(O.card:ℝ)≤Bslow*likelihoodScale N ∧
     ∑ i∈Finset.univ\O,∑ j∈(Finset.univ\O).erase i,|currentSlowWeight F L Z i j|≤eSlow
@@ -44,7 +44,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
     {Bs : ℕ→ℝ} (hsm : IsSmoothed Bs (F.E.K N) (scRho N) F.Kt)
     (hN : 2≤N) (hβ : BetaRange F.E.β)
     (ha : I.a=L.I.a) (hb : I.b=L.I.b) (hh' : I.h=L.I.h) (hd : I.d=L.I.d)
-    (hh : 0<I.h) (ht : I.a≤I.b) (hR : 20*scRf N≤I.d/2)
+    (hh : 0 < I.h) (ht : I.a≤I.b) (hR : 20*scRf N≤I.d/2)
     (hp : likelihoodScale N≤I.P) (hΛ₀ : 0≤Λ₀) (hΛ : Λ₀≤Λ)
     (hΛa : 0≤Λa) (hBsh : 0≤Bsh) (hBsig : 0≤Bsig) (hBslow : 0≤Bslow)
     (hKp : 0≤Kp) (hKv : 0≤Kv)
@@ -67,7 +67,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
   have hss : 0≤sStar2 F.E N := by unfold sStar2 charge Env.ε coreRadius; positivity
   have hAnn : ∀ D : Finset (Fin N),
     ((Dᶜ.filter fun i=>∃ k∈D,∃ u∈Icc I.a I.b,
-      ‖(I.path F.E false u (Z I.a i)).1-(I.path F.E false u (Z I.a k)).1‖<dPlus I.h N).card:ℝ)≤
+      ‖(I.path F.E false u (Z I.a i)).1-(I.path F.E false u (Z I.a k)).1‖ < dPlus I.h N).card:ℝ)≤
       Λa*(likelihoodScale N+∑ k∈D,(1+‖(Z I.a k).2‖)) := by
     intro D
     simpa only [Step.path,Step.from',if_false,ha,hb,hh'] using hData.annulus D
@@ -82,7 +82,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
   have hsep (i : Fin N) (hi : i∈Rann) (k : Fin N) (hk : k∉S₀) (u : ℝ) (hu : u∈Icc L.I.a L.I.b) :
       dPlus L.I.h N≤‖(F.rel L.I.a (Z I.a) i k u).1‖ := by
     have h := hRannSep i hi k hk u (by simpa only [ha,hb] using hu)
-    simpa only [hh',ha,Step.ref,Step.from',if_false,Env.bar,Pred.rel,Pred.path,Prod.fst_sub] using h
+    simpa [hh',ha,Step.ref,Step.from',Env.bar,Pred.rel,Pred.path,Prod.fst_sub] using h
   obtain ⟨Osh,hOsh,hShift⟩ := hShift S₀ hprices' Rann hRann hsep
   let R := Rann\Osh
   have hRcard : (Rᶜ.card:ℝ)≤(Λ₀+Λa*(1+Λ₀)+Bsh)*I.P := by
@@ -91,7 +91,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
       simp only [R,Finset.mem_compl,Finset.mem_sdiff,not_and_or,not_not] at hi
       simpa only [Finset.mem_union,Finset.mem_compl] using hi
     have hcard : (Rᶜ.card:ℝ)≤(Rannᶜ.card:ℝ)+Osh.card := by
-      exact_mod_cast (card_le_card hsub).trans (card_union_le Rannᶜ Osh)
+      exact_mod_cast (Finset.card_le_card hsub).trans (Finset.card_union_le Rannᶜ Osh)
     exact (hcard.trans (add_le_add hRannCard (hOsh.trans (mul_le_mul_of_nonneg_left hp hBsh)))).trans_eq (by ring)
   refine ⟨S,hS,hListS,?_⟩
   intro B hB Λ' hListB

@@ -14,7 +14,7 @@ The constant does not depend on the list or the realized offsets. -/
 theorem current_receiver_rows_from_node (hCap : CurrentCapInput)
     (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf : ℝ) (hP : P.Ok)
     (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (C : ℝ) (hC : 0≤C) (m : ℕ) :
-    ∃ K : ℝ,0<K ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ),
+    ∃ K : ℝ,0 < K ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ),
       N₀≤N→2≤N→F.Setup L.I.a P Bs T pad Cf cf N→L.Ok F Λ→L.InnerL→
       ∀ (Zh Z : Config N) (S : Finset (Fin N)) (A : ℝ) (m₁ : ℕ),
         20≤A→S⊆F.canon L.I.a Z A m₁→

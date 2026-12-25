@@ -25,7 +25,7 @@ theorem current_grid_restart_ok {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Pro
     (hO : outerLen T N∈Icc (sch1 N/2) (sch1 N))
     (hA : avgLen T N∈Icc (scTau N/2) (scTau N))
     (hpart : outerLen T N=(nInner T N:ℝ)*innerLen T N)
-    (j : ℕ) (hj : j<nSteps (innerLen T N) te) :
+    (j : ℕ) (hj : j < nSteps (innerLen T N) te) :
     let F := frameFinePred E Kt KR P T N te (j/nInner T N/nAvg T N)
     let L := currentGridRestart T N te j
     F.Setup L.I.a P Bs T pad Cf cf N ∧ L.InnerL ∧ L.Ok F Λ := by
@@ -33,7 +33,7 @@ theorem current_grid_restart_ok {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Pro
   obtain ⟨_,hsa,_,_,_,hb,hlen,hT',hTlen,_⟩ :=
     frame_fine_inner_geom E Kt KR P Bs T pad Cf cf te hE hET hN hte hKt hKR hni hna hI hO hA hpart j hj
   have hinner : L.InnerL := ⟨rfl,rfl,rfl,rfl⟩
-  have hH : 0<scH N := by unfold scH powScale; positivity
+  have hH : 0 < scH N := by unfold scH powScale; positivity
   have hp : 0≤likelihoodScale N := by unfold likelihoodScale; positivity
   have hmu : 1≤muPlus (scH N) N := by
     unfold muPlus ChaosF.hc scH scD scW powScale
@@ -66,7 +66,7 @@ theorem current_grid_restart_ok {N : ℕ} (E : Env) (Kt KR : Pos→Pos) (P : Pro
     have hh : 0≤L.h' := hH.le
     rcases ht with ht|ht <;> linarith [hm.1,hm.2]
   · change Measurable (inMark L.I.a L.I.b)
-    simpa only [inMark,Set.indicator,Pi.zero_apply] using
-      ((measurable_const : Measurable (fun _ : ℝ=>(1:ℝ))).indicator (measurableSet_Icc : MeasurableSet (Icc L.I.a L.I.b)))
+    unfold inMark
+    exact Measurable.ite measurableSet_Icc measurable_const measurable_const
 
 end ChaosF.Proofs

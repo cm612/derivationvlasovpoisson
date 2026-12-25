@@ -11,7 +11,7 @@ at distance below dPlus. The estimate pays for the *weighted* missing
 sources from IsContactList.omitted, not the number of all neighbours. -/
 theorem current_annulus_list {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config N)
     (χ : ℝ→ℝ) (c Λ Λa : ℝ) (m : ℕ) (S₀ : Finset (Fin N))
-    (hList : StepList I E χ Z c Λ m S₀) (hh : 0<I.h) (ht : I.a≤I.b)
+    (hList : StepList I E χ Z c Λ m S₀) (hh : 0 < I.h) (ht : I.a≤I.b)
     (hΛa : 0≤Λa) (hp : likelihoodScale N≤I.P)
     (hAnn : ∀ D : Finset (Fin N),
       ((Dᶜ.filter fun i=>∃ k∈D,∃ u∈Icc I.a I.b,
@@ -43,7 +43,7 @@ theorem current_annulus_list {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
   by_contra! hn
   have hm : i∈O := by
     refine Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp hi).1,?_⟩
-    exact ⟨k,Finset.mem_compl.mpr hk,u,hu,by simpa only [Step.ref,Step.from',if_false,Env.bar,Step.path] using hn⟩
+    exact ⟨k,Finset.mem_compl.mpr hk,u,hu,by simpa [Step.ref,Step.from',Env.bar,Step.path] using hn⟩
   exact (Finset.mem_sdiff.mp hi).2 hm
 
 /-- Delete complete physical components meeting an exceptional set,

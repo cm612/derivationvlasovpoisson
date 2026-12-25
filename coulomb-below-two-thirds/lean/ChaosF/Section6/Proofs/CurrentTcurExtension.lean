@@ -20,8 +20,8 @@ theorem current_tcur_extension {N : ℕ} (F : Pred) (L : Restart N)
       g t=Tcur F L χ Zh i j t ∧ deriv g t=deriv (Tcur F L χ Zh i j) t := by
   let s := -pad/2
   let b := F.E.T+pad/2
-  have hs : s<L.I.a := by dsimp [s]; linarith [hE.data.pad_pos]
-  have hbt : L.I.b<b := by dsimp [b]; linarith [hE.data.pad_pos]
+  have hs : s < L.I.a := by dsimp [s]; linarith [hE.data.pad_pos]
+  have hbt : L.I.b < b := by dsimp [b]; linarith [hE.data.pad_pos]
   have hsb : s≤b := hs.le.trans (hab.trans hbt.le)
   have hwin : Icc s b⊆paddedWindow F.E.T pad := by
     intro t ht
@@ -31,7 +31,7 @@ theorem current_tcur_extension {N : ℕ} (F : Pred) (L : Restart N)
   have hpath (k : Fin N) : ContinuousOn (F.path L.I.a Zh k) (Icc s b) := by
     intro t ht
     exact (hE.flow.deriv L.I.a hwa t (hwin ht) (Zh k)).continuousAt.continuousWithinAt
-  have he : 0<F.E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _
+  have he : 0 < F.E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
   have hcore := pi_core_continuous hE.cut he
   have hout : Continuous (outForce χ F.E.ζ (F.E.ε N) (rCur L)) := by
     unfold outForce RepulsiveChaos.radialForce
@@ -54,9 +54,12 @@ theorem current_tcur_extension {N : ℕ} (F : Pred) (L : Restart N)
   have hg : ContinuousOn g (Icc s b) := by
     unfold g
     apply ContinuousOn.sub _ hEc
-    apply ContinuousOn.smul continuousOn_const
+    refine ContinuousOn.const_smul ?_ (charge N)
     exact continuousOn_finsetSum _ (fun k _=>hout.comp_continuousOn ((hpath i).sub (hpath k)).fst)
   obtain ⟨G,hG,hGt⟩ := current_primitive_extension g s L.I.a L.I.b b hs hab hbt hg
-  exact ⟨G,hG,fun t ht=>by simpa only [Tcur,g] using hGt t ht⟩
+  have hEq : (fun t=>∫ v in L.I.a..t,(t-v) • g v)=Tcur F L χ Zh i j := by
+    funext t
+    rfl
+  exact ⟨G,hG,fun t ht=>by rw [←hEq]; exact hGt t ht⟩
 
 end ChaosF.Proofs

@@ -21,7 +21,10 @@ theorem current_workAt_swap {N : ℕ} (F : Pred) (s : ℝ) (Z : Config N)
   unfold Pred.workAt
   congr 1
   apply integral_congr_ae
-  exact ae_of_all _ (fun t=>by rw [hy,hc,cap_fine_odd hsm,inner_neg_left,inner_neg_right,neg_neg])
+  exact ae_of_all _ (fun t=>by
+    change inner ℝ (fineK F.E F.Kt N (x t)) (F.coef s Z i j t) =
+      inner ℝ (fineK F.E F.Kt N (y t)) (F.coef s Z j i t)
+    rw [hy,hc,cap_fine_odd hsm,inner_neg_left,inner_neg_right,neg_neg])
 
 /-- The difference used in the protected signed test is symmetric. -/
 theorem current_signed_symm {N : ℕ} (F : Pred) (L : Restart N)
