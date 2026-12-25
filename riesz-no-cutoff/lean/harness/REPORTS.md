@@ -1694,3 +1694,6 @@ Pointwise affinity continuity implies clipped time-test continuity by dominated 
 
 ### 2026-12-25 17:54 UTC — W2 Dense: CanonicalConclusion
 Both actual dense conclusions follow using only the canonical Newton family, pointwise affinity continuity, and local posterior blocks through their checked summability adapter. Frozen corollary remains open; no unconditional close claimed. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: ShortFrame
+Short-time Vlasov frame on the observed interval, including the clamped-flow adapter. Pinned Lake build and standard-only axiom check passed.
