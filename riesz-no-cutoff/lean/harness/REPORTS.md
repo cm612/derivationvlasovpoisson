@@ -924,3 +924,51 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:02 UTC — N3 active residence
 
 `mid_active_residence` (MidResidence.lean): on sufficiently short L, the time measure of relative separation ≤r and speed ≥ν along any two reference characteristics is at most 10r/ν. Uses the Lipschitz force and restart at the first of any two active visits; no L/ν restriction, no absolute velocity bound. Strict module build and transitive axiom audit pass (standard three only).
+
+## 2026-12-25 — Clamped truncated measurability; identity reduced to 10 inputs
+
+- Branch/code commit: `team-b/main` `23dc2b185ae0e930d17b5aa090b27e6b86dc1242`.
+- Applied the 11:34 ruling to the auxiliary `ExactCoulombTruncatedMeasurable`: it now quantifies `t ∈ Set.Icc s T`, not every real `t`. Added `dyadic_terminalSup_l2_le_clamped`, which applies chaining to the clamped process and preserves the restricted error on `[s,T]`. No frozen theorem or operator record changed.
+- Proved `exactCoulombTruncatedMeasurable_restricted_soft` and `exactCoulombTruncatedMeasurable_of_soft`, and used the existing full `exactCoulombTruncatedMeasurable_soft` to discharge `hTMeas`. The new `exactCoulomb_identity_of_explicit_inputs_clamped` has exactly ten inputs: `hFTC`, `hQint`, `hCont`, `hInc`, `hRes`, both quadratic suprema, `hInts`, `hJointMeas`, and `hTermMeas`.
+- Checks — independently rebuilt the candidate and both new modules with both strict options, then full `lake build RieszChaos` succeeded with 19551 jobs. All five audited declarations have exactly `[propext, Classical.choice, Quot.sound]`.
+- Replacement swarm `smy311qmr` is running E1–E4/I2 from the previous endpoints. The clamp was completed by the prior E1 member and integrated by the coordinator; it is not represented as a proof of `exactCoulomb_identity`.
+
+
+## 2026-12-25 — E3 row, dyadic, Schur and shell estimates CLOSED
+
+- Branch/code commit: `team-b/main` `a58dccd55dc0eebc140942b0fec64f2f5ed59b70`.
+- Proved `RieszChaos.ProofsB.E3.eq_softgrad_row` and `eq_softgrad_row_Pkernel` (TeX 3146(i)), `eq_softgrad_dyadic` (step 2), `eq_softgrad_schur` (step 3), and conditional `eq_softgrad_shell_short` (step 1 with the position Taylor/measurability/continuity hypotheses).
+- Integrated the complete dependency closure in 30 `ProofsB/E3/` modules. Split `SoftGrad` into six declaration-boundary modules and `SchurProof` into prelude/main modules; the previous `RowBound` module-path collision is avoided by the `E3/` directory.
+- Checks — independently rebuilt all 30 modules with both strict options, then full `lake build RieszChaos` succeeded with 19611 jobs. All 144 declarations have exactly `[propext, Classical.choice, Quot.sound]` through the root import. Only style/deprecation warnings remain; heartbeat overrides are declaration-local at 790000.
+- Remaining E3 work: instantiate the actual pointwise shell bound and its measurability inputs, prove the source-gradient estimate, and assemble `eq_softgrad_grad` / `eq_softgrad_grad_Pkernel`. The conditional shell theorem is not represented as the final gradient estimate.
+- Replacement swarm `smy318qih` is running E3/E4 and PLAN-MICRO S1/S2/S8. The chief has taken the other E1/E2 inputs, so those are not duplicated here.
+
+
+## 2026-12-25 — Zero-offset sign estimates CLOSED; general `lemma_sign` still open
+
+- Branch/code: `team-b/main` `e256006e40b7a8f0a9aa218daee0ff010bb13ecd`; main-merge/root-import sync `40e433dd048d74c4dc53bb542a5b70fa61c91395`.
+- Proved `lemma_sign_at_zero_offsets` and its absolute-value core for arbitrary `r ≤ 64` and arbitrary disjoint valid pair/triple families, plus `lemma_sign_single_pair_zero`, `initial_triple_integral_le`, both switch/product-law visit bounds, and `relative_visit_curve_bound`. The volume form correctly retains `1 + ‖velocity zi‖`; the product-law bound is uniform after profile integration.
+- Split the structural prefix of `Estimates/Sign` into `SignDefsPart1`, `SignDefsPart2` and an umbrella. All 1040 nonblank moved lines are preserved exactly; the complete Lemma 9/later-node suffix is byte-identical to its pre-split text. No frozen statement changed.
+- The arbitrary-offset frozen `lemma_sign` remains open: the probabilistic good set and the general-offset forest/Jacobian/visit estimates are not claimed. The zero-offset corollary is support, not a proof of that theorem.
+- Checks — rebuilt all three definition modules and all 15 proof modules from source with both strict options. After merging `omm/main` and correcting the root-import merge result, full `lake build RieszChaos` succeeded with 19583 jobs. All 145 new public declarations use only standard axioms; the 12 principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- Replaced the superseded M1–M3/S8 allocation per the 13:52 orders. Current `smy32832y` has eight members on E3, E4, S1, S2, N1, N2, scalar KC `p=4,q=2`, and strong-profile local existence.
+
+
+## 2026-12-25 — Second-chaos comparison and scalar KC support CLOSED
+
+- Branch/code: `team-b/main` comparison `de587bf18e64a0fb0d061983c04fb479481759df`; scalar KC `61525735c5c6239d2329c3bfc4f908da6c68ea05`.
+- Proved `RieszChaos.I1.secondChaos_l2_sub_le` and `secondChaos_l4_sub_le` uniformly over arbitrary spectral resolutions of HS operators `A,B`, with bounds by `hsNorm (A-B)^2` and its square. The proof uses a common finite orthonormal envelope, symmetric-matrix diagonalization, threshold truncations, and L²/Fatou limits.
+- Split the two accepted comparison sources into seven `ProofsB/I1Compare/` modules, all below 450 lines. Every declaration/comment line is preserved exactly once, apart from removing one trailing space. All 78 declarations use only standard axioms; the five principal comparison declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- Proved `exists_continuous_modification_scalar_sq` and its `AEMeasurable` form for `E|X_s-X_t|^4 ≤ C|s-t|²` on `[0,T]`. The 328-line production source is byte-identical to the independently reviewed copy; all five KC declarations print exactly the three standard axioms.
+- Checks — independent strict rebuilds of all submissions, strict production compilation, and full `lake build RieszChaos` after the latest `omm/main` merge: 19599 jobs. No frozen statement changed.
+- These are support results, not closure of `exists_continuousLimitModel`. Its remaining analytic inputs are a uniform two-endpoint HS modulus for `A_t` and time regularity of `m(A_t)`; the comparison and KC layers then supply the required scalar continuous modification.
+- `smy32832y/m7` accepted for KC; the other seven members continue E3/E4/S1/S2/N1/N2/strong-profile work.
+
+
+## 2026-12-25 — N1 midpoint transport algebra CLOSED
+
+- Branch/code: `team-b/main` `be38187260fa75077112c5c0c89e434049101d10`.
+- Proved the moving weighted-interval FTC and `D0P_impulseA_eq(_on) : D_0 A = U - R_{ik}`, the Newton/Vlasov pair-kernel chain rules, the shifted-velocity decomposition with the `-t·∇_{x_i}p^+` term, `mid_algebra_identity`, and `mid_algebra_identity_sum` over ordered distinct triples (TeX 1051–1066). The seven modules are under `ProofsB/N1/`, all below 450 lines.
+- Checks — independent clean rebuild with both strict options, production compilation after qualifying only the import paths, and full `lake build RieszChaos` after the latest `omm/main` merge: 19613 jobs. All 49 public declarations use only standard axioms; the root algebra/FTC declarations print exactly `[propext, Classical.choice, Quot.sound]`. No forbidden declarations and no frozen statement change.
+- N1 is closed; N2 and the later midpoint estimates remain separate, and `lemma_mid` is not claimed. The remaining regularity inputs are explicit differentiability/continuity hypotheses, not new analytic bounds.
+- `smy32832y/m1` accepted. Its replacement `smy33y0yy` takes the 14:22 priority of a uniform two-endpoint HS modulus for `A_t`; the trace-log job `smy32tjjn` continues separately.

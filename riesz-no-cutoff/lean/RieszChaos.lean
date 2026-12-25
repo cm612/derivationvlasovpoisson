@@ -30,6 +30,10 @@ public import RieszChaos.ProofsB.ECClosingFinal
 public import RieszChaos.ProofsB.ECSoftDeriv
 public import RieszChaos.ProofsB.ECTruncMeas
 public import RieszChaos.ProofsB.I1ContinuousModel
+public import RieszChaos.ProofsB.I1Compare.Comparison
+public import RieszChaos.ProofsB.I1Continuous.KCSq
+public import RieszChaos.ProofsB.N1.N1FTC
+public import RieszChaos.ProofsB.N1.N1Sum
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
@@ -98,6 +102,8 @@ public import RieszChaos.Estimates.Schatten
 public import RieszChaos.Estimates.Backward
 public import RieszChaos.Estimates.Mid
 public import RieszChaos.Estimates.Sign
+public import RieszChaos.ProofsB.Sign.SignZeroCorollary
+public import RieszChaos.ProofsB.Sign.SignVisitCurve
 public import RieszChaos.Estimates.LimitsRemark
 public import RieszChaos.Variants.ZeroDensity
 public import RieszChaos.Main.TheoremOverlap
