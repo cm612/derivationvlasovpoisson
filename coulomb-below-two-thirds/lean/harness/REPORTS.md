@@ -1871,3 +1871,13 @@ Six additional standalone declarations pass strict pinned Lean and independent i
 - `CurReceiverConfidence.lean`: `cur_receiver_confidence`, the extra confidence (5p) pays for a relative bad-time allowance (N^{-4}) while maintaining (e^{-ap}).
 
 No new proof assumptions or changes to node files. The root drafts are waiting for their imports to finish compiling in the restarted environment (the replay of 1209 local import modules has passed 1117).
+
+### P — 2026-12-25 08:29 UTC — GATE: cur_cap READY
+
+The full own proof of the frozen `S7.cur_cap` header now compiles, with no nonstandard axioms. Import `ChaosF.Section7.Proofs.CurCapRoot` in SignedNodes and close the existing theorem by precisely:
+```lean
+  exact ChaosF.Proofs.cur_cap_proof P hP χ hχ Bs T pad Cf cf C m
+```
+Files: `CurCapScale.lean`, `CurCapProjection.lean`, `CurCapRoot.lean` (using the previously committed scalar and generic projection modules). After the dependency replay I compiled all three strict Lean files with `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<file>.olean ChaosF/Section7/Proofs/<file>.lean`. An independent import of CurCapRoot and `#print axioms` for `cur_scales_exact`, `cur_shift_small`, `cur_cap_projection`, `cur_cap_proof` returned exactly `[propext, Classical.choice, Quot.sound]` for each. The projection is along the actual translated relative path, using the initial relative velocity, and the original score is bounded on its support. No coarse visit implies zero by support; slow initial speed implies zero by the frozen cutoff.
+
+Also checked `CurReceiverPrefix.lean` (`cur_receiver_prefix`, far centred prefix plus the integrated absolute near mass and omitted partner), and `CurReceiverAverage.lean` (`cur_receiver_average`, the hatted density bound transported to each time and the normalized time average). All standard axioms. The 08:28 orders were read; continuing `cur_slow`, `cur_receivers`, then `cur_shift` (the cap is now ready, having been completed during the replay).
