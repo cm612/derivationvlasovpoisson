@@ -1844,3 +1844,7 @@ Strict Lean and standard axioms: `mid_Z_shell_actual` proves true raw Z squared 
 ### Dot P — 2026-12-25 21:01 UTC — N5 actual arbitrary-clock impulse first rows
 
 Strict Lean and standard axioms: `mid_impulse_first_row` establishes both true weighted impulse real first rows and integrability C L J B^(1+d), with bounded measurable clock and same physical majorant. This is the direct unshifted i-projection factor for h∂vF and h∇x p.
+
+### Dot P — 2026-12-25 21:03 UTC — N5 direct unshifted proper i-projection
+
+Strict Lean and standard axioms: `mid_direct_i_projection` bounds true-shaped unshifted operator/vector product by direct first U row times second g row (R G)², and proves k-projection zero under exact U centering. No IBP.
