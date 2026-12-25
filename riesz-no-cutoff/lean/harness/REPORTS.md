@@ -2231,3 +2231,8 @@ A dominated parameter derivative passes through the actual singular Coulomb fiel
 ### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/LogParameterIntegral
 Differentiating the exact characteristic log identity leaves only the derivative of the field at the reference parameter. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ParameterMassZero
+A dominated derivative of a normalized density family has zero mass, as required for centring the linearized kernel. Pinned Lake build and standard-only axiom check passed.
+
