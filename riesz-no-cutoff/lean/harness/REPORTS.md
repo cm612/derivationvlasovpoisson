@@ -2080,3 +2080,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:40 UTC — N7 exact four-mark integral under arbitrary injective ordering
 
 `MidQuadIntegralOrder`: exact four-mark integral under arbitrary injective ordering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:41 UTC — N7 uniform conditional three-mark second norm on genuine finite law
+
+`MidTripleConditionalL2`: uniform conditional three-mark second norm on genuine finite law; strict Lean and standard transitive axioms.
