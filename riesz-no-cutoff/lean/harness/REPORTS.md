@@ -1715,3 +1715,6 @@ Exact Coulomb short-time stability of the evolved log-density with constant two.
 
 ### 2026-12-25 18:12 UTC — W2 Dense: AffinityDomination
 Monotonicity under common positive measure domination for the actual Hellinger affinity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: MarginalMeasureDomination
+Log-density ratio bounds pass to the observed particle, product, and original-N mixture laws. Pinned Lake build and standard-only axiom check passed.
