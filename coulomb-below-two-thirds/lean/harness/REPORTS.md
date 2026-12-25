@@ -1651,3 +1651,24 @@ theta and defect and uniform in admissible M. The two small wrappers
 in CentralDefectPieceInput replay the existing deterministic
 piece_derivatives and visit_weight arguments in a narrower import closure.
 Next: central_cubes (including the exceptional-light sets).
+
+### P — 2026-12-25 04:39 UTC: central cubes, ball families and scale preparation
+
+Seven new modules `CentralCubeScalar`, `CentralCubeClips`,
+`CentralCubePowers`, `CentralCubeBallUnion`, `CentralCubeMeanScale`,
+`CentralCubeIncidenceScale`, `CentralCubeFamilyScale` (16 checked and
+axiom-audited declarations, standard three only). The baseline term
+is priced by κ F0 of the actual row, with no assumed count of small
+rows; the full row's light cutoff tStar is converted to the tc cutoff
+using the checked degree estimate. Psi and Phi both satisfy IsClip.
+Ball visits are simultaneous at all actual dyadic light radii and
+the near radius, with O(log N) events and a single union of omissions.
+The frozen light_rows has only the global bound B ≤ Λ B_*'; even this
+weaker bound gives strict mean margins: ≤6 Λ^6 ph N^(-100000 eta)
+for the cubic and ≤2 Λ^4 ph N^(-100000 eta) for the mixed expectation.
+The exceptional incidence estimate uses the actual G_* factor,
+U(1+G_*m) ≤3h N^(-20000 eta) and
+(U/ell)(1+G_*m) ≤3 N^(32000 eta).
+Next: positive-price assembly, near exceptional contribution, and
+the baseline positive-test interface (the first conclusion of
+linear_positive_test, still open and explicitly identified).
