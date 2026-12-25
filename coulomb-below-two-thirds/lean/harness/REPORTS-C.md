@@ -300,3 +300,11 @@ The isolated whole PathNodes file with the term passed the independent audit. No
 Added in Section7/Proofs — PthRows, PthImpulse, PthUnclipped, ArrProbeGlue, OutAffineTop and OutAffineConvex. The latter three modules built in Lake and their four theorems passed the standard axiom check. They establish the shift identity for a matching and the convexity estimate for sums of top projections.
 
 C1 continues the block summation for inner_pairs and C2 assembles sparse data for long_inherited. C3 continues the slab estimates, C4 the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:13 UTC — sparse data and slab summation, isolated check only
+
+Sixteen confirmed closures. No new closing term. Added Section9/Proofs/LngAInhCrowd, LngAInhRegOne, LngAInhRegTwo, LngAInhSlab, LngBInhFree, LngBInhGiven, LngBInhSizes, LngBInhSparseData, LngBInhWork and LngCAssemble. All thirteen public results passed isolated checks with only propext, Classical.choice and Quot.sound. Full Lake verification is pending. No heartbeat increases or new statement issues.
+
+`ChaosF.Proofs.lngB_inh_sparse_data hfixed ζ hζ T pad Cf cf r hr` supplies Sparse.Given under the explicit hypothesis `hfixed : Work.FixedUnif`. The slab assembly lemma takes the individual capacity and weight bounds explicitly.
+
+C1 continues the omitted-pair bounds, C2 applies the sparse estimate, C3 specializes slab assembly to shellB, C4 continues the shifted probe volume, C5 the affine cover and C6 shift_small.
