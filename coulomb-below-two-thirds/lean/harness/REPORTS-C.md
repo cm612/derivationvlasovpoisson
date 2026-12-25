@@ -967,3 +967,7 @@ Part B, VarSup/Majorant. C5 proved varSupMajorant_finite μ P hp hs R hr D hD hs
 ### 2026-12-25 17:02 UTC — Extend the posterior density identities to Riesz flows
 
 Part B, VarSup/PosteriorMeasure. varSup_posteriorPointwiseAffinity_eq_densityIntegral hS hf0dens hqtdens hf0meas hqtmeas and the supporting density identities now use IsRieszParticleFlow postα S for arbitrary postα. Adapted the proofs from Information/PosteriorMeasure, without changing any existing file or definition. Slot and axiom checks passed, default heartbeats, propext, Classical.choice, Quot.sound. C1 and C2 on the expansion, C6 frame majorant, coordinator on posterior generalization.
+
+### 2026-12-25 17:03 UTC — Extend the initial likelihood concentration to arbitrary Riesz flows
+
+Part B, VarSup/PosteriorGood. varSup_hoeffding_goodPoint_P0_proof (postα := α) uses the inverse flow on collision-free configurations. The exceptional collision set is null by absolute continuity. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
