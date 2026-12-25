@@ -2276,3 +2276,7 @@ mid_raw_correction_actual_reg discharges exact raw certificate measZ and tdZ usi
 ### Dot P — 2026-12-25 23:37 UTC — N9: identify all physical partial derivatives of a joint differential
 
 mid_joint_derivative_partials derives the two velocity partial derivatives and first spatial derivative from the joint time and phase differential. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:37 UTC — N9: identify free derivative in full differential at endpoints
+
+mid_joint_free_derivative compares the checked free characteristic derivative and the joint differential using uniqueness on Icc 0 T. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
