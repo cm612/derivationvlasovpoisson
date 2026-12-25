@@ -1371,3 +1371,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent source rebuild with both strict options and production module build; full `lake build RieszChaos`: 20821 jobs. All 10 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 400000/790000. No frozen statement changed.
 - Status: accepted as support only. S5(ii), determinant/two-preimage assembly and `lemma_sign` remain open. `smy3mcd6x` takes the arbitrary-offset determinant adapter (m1) and two-preimage estimates (m2); `smy3m5o5y` continues explicit C1, variation initial values and good-event measurability.
 - Blocked: none new. Questions for chief: none.
+
+## 2026-12-25 — explicit independent-path and finite-iteration support
+
+- Branch/code: `team-b/main` `a66239b2d22d76f5e939ddee9f029640f42ccb8d`.
+- Independently reviewed `smy3lajo8/m4` artifacts. Repaired the declaration order in the abandoned independent-path draft (its spec referenced a later theorem), then proved the explicit scaled derivative bound `independentScaledDerivBoundExplicit = K * exp K + 1`, with `K = vlasovFieldLipConst hbase` depending only on the profile. This avoids inferring a uniform bound from `independentScaledDerivBound`'s `Classical.choose` spec.
+- Integrated eight generic affine/geometric iteration, normed-group telescoping and finite-product perturbation lemmas in `FiniteStep/S5FiniteStepTelescoping.lean`.
+- Checks: both strict options, production module builds, and full `lake build RieszChaos`: 20825 jobs. All 16 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 400000. No frozen statement changed.
+- Status: supporting results only. The canonical force C1 bound remains with `smy3m5o5y/m1`; S5(ii) and `lemma_sign` are not closed. No new blocker or question for the chief.
