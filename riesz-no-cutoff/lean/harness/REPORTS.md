@@ -3933,3 +3933,7 @@ Actual K_N Vlasov field on each time slice has same-order quantitative joint jet
 ### W1 — 2026-12-25 20:25 UTC
 
 Joint time continuity for variant kernel convolutions, with local integrable domination by translated phase weights. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
+
+### W1 — 2026-12-25 20:27 UTC
+
+Exact sharp pre-rescaling pointwise mark Lipschitz price b^(-1-alpha) off cutoff and integrated scalar tube price r^(-alpha), both uniform in alpha≤2. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
