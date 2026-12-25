@@ -1896,3 +1896,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:23 UTC — N6 actual N-fold conditioning
 
 `mid_conditional_complement` freezes any finite set of marked labels in the genuine N-fold product law and sums over its complement. A sharp sqrt N factor follows by measure-preserving subtype product splitting; no union bound. Standard axioms only, strict Lean passed.
+
+### Dot P — 2026-12-25 21:24 UTC — N6 frozen tuple marginal
+
+`mid_map_finite_tuple`: exact injective finite subtuple marginal of iid product, for arbitrary finite index types including frozen-mark subtypes. Standard axioms only, strict Lean passed.
