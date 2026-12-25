@@ -1320,3 +1320,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:35 UTC — N9 genuinely uniform exponent choice
 
 `mid_uniform_exponent_loss` in MidUniformExponent.lean resolves the subtle point that compact K does not imply continuity or a uniform gap d(z)<1/2. For any η>0 choose one fixed d₀<1/2 with d₀≤2−α, and prove r^{d₀}≤N^η r^{d(z)} uniformly using the polynomial lower bound and eventual r≤1. Thus the fixed-d high moments already checked by IndCMom can be used without a fixed power loss. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:39 UTC — N9 actual compact-uniform high moment of P
+
+`mid_uniform_P_moment` in MidUniformMoment.lean proves for every integer l≥1, one constant uniform in z∈K and s∈[0,T], `eLpNorm(P_r,2l) ≤ C_l N^(-δ/4)`, for the actual clamped triangular correction `mshPClamp`. Uses the *proved* indc_mom_thm with indf_M1L2, fixed-d selection with N^(δ/8) loss, and both h and inverse-moment strict hypotheses in ShellMidScaleData. No new analytic assumptions. Strict build and transitive standard axioms; rebuilt relevant pinned DAG 247 modules, zero failures.
