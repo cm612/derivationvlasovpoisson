@@ -59,6 +59,7 @@ public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
 public import RieszChaos.ProofsB.S9.MicJWeighted
 public import RieszChaos.ProofsB.S9.MicJSpatialShellBound
+public import RieszChaos.ProofsB.S9.Velocity.MicJVelShellClosure
 public import RieszChaos.ProofsB.S10.S10Rows
 public import RieszChaos.ProofsB.S10.S10RowWbpMain
 public import RieszChaos.ProofsB.S10.AllR.S10Tail
