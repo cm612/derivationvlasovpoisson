@@ -1688,3 +1688,6 @@ Riesz paths agree off collisions, so actual particle and marginal laws are invar
 
 ### 2026-12-25 17:54 UTC — W2 Dense: CanonicalDatum
 Use one canonical Newton flow for every parameter without changing subsequential likelihood events for the original datum. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ClippedContinuity
+Pointwise affinity continuity implies clipped time-test continuity by dominated convergence in the actual profile topology. Pinned Lake build and standard-only axiom check passed.
