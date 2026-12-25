@@ -68,7 +68,7 @@ theorem frame_omit_far_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Conf
     rw [←sum_filter]
     congr 1
     ext j
-    simp only [mem_filter,mem_erase,mem_univ,and_true,true_and]
+    simp only [mem_filter,mem_erase,Finset.mem_univ,and_true,true_and]
   have hRi (i : Fin N) : IntervalIntegrable (R i) volume I.a I.b := by
     simp_rw [hi]
     exact frame_omit_int_filter Finset.univ I.a I.b ht.order _ _ (fun j _=>(hforce i j).intervalIntegrable _ _)

@@ -24,7 +24,7 @@ theorem frame_omit_mixed_bound {N : ℕ} (E : Env) (X : Config N) (S J : Finset 
       frame_omit_mixed_rows J (fun i j=>frameOmitDist X i j<dm N)
         (fun i j=>by rw [frame_omit_dist_symm X i j]) _ (frame_omit_force_nonneg E X) (frame_omit_force_symm E X)
     _ ≤ _ := sum_le_sum fun i _=>sum_le_sum_of_subset_of_nonneg
-      (fun j hj=>mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hj).2.1,(mem_filter.mp hj).2.2.le⟩)
+      (fun j hj=>mem_filter.mpr ⟨Finset.mem_univ _,(mem_filter.mp hj).2.1,(mem_filter.mp hj).2.2.le⟩)
       (fun j _ _=>frame_omit_force_nonneg E X i j)
 
 theorem frame_omit_reg_sum {N : ℕ} (E : Env) (X : Config N) (S J : Finset (Fin N)) :
@@ -33,7 +33,7 @@ theorem frame_omit_reg_sum {N : ℕ} (E : Env) (X : Config N) (S J : Finset (Fin
   apply frame_omit_gate_tri
   intro p hp
   have h := (frame_omit_tri_mem _ _).mp hp
-  exact (frame_omitted_mem _ _).mpr ⟨h.2.2,Or.inl (mem_compl.mp (mem_sdiff.mp h.1).1)⟩
+  exact (frame_omitted_mem _ _).mpr ⟨h.2.2,Or.inl (Finset.mem_compl.mp (Finset.mem_sdiff.mp h.1).1)⟩
 
 theorem frame_omit_far_bound {N : ℕ} (E : Env) (X : Config N) (S : Finset (Fin N)) :
     ∑ p∈frameOmittedTri S,frameOmitFarW E X p.1 p.2≤frameOmitFarRow E X S := by
@@ -131,18 +131,18 @@ theorem frame_omit_pointwise {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
         rw [heK]
       by_cases hi : p.1∈J <;> by_cases hj : p.2∈J
       · unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
-        simp only [hi,hj,hc,not_le.mpr hc,mem_sdiff,mem_compl,hBoth.1,hBoth.2,heRaw,true_and,false_and,and_false,or_self,
+        simp only [hi,hj,hc,not_le.mpr hc,Finset.mem_sdiff,Finset.mem_compl,hBoth.1,hBoth.2,heRaw,true_and,false_and,and_false,or_self,
           not_true_eq_false,if_true,if_false,sub_self,abs_zero,add_zero,mul_zero,le_refl]
       · unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
-        simp only [hi,hj,hc,not_le.mpr hc,mem_sdiff,mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
+        simp only [hi,hj,hc,not_le.mpr hc,Finset.mem_sdiff,Finset.mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
           not_true_eq_false,not_false_eq_true,true_or,if_false,if_true,sub_zero,zero_add,add_zero]
         exact hg _ _
       · unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
-        simp only [hi,hj,hc,not_le.mpr hc,mem_sdiff,mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
+        simp only [hi,hj,hc,not_le.mpr hc,Finset.mem_sdiff,Finset.mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
           not_true_eq_false,not_false_eq_true,false_or,if_false,if_true,sub_zero,zero_add,add_zero]
         exact hg _ _
       · unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
-        simp only [hi,hj,hc,not_le.mpr hc,mem_sdiff,mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
+        simp only [hi,hj,hc,not_le.mpr hc,Finset.mem_sdiff,Finset.mem_compl,hBoth.1,hBoth.2,true_and,false_and,and_false,
           not_false_eq_true,or_self,if_false,if_true,sub_zero,zero_add]
         rw [heRaw]
         exact frame_omit_score_pair_bound E X u (E.K N) Cs hCs hScore _ _
@@ -184,9 +184,9 @@ theorem frame_omit_abs_pointwise {N : ℕ} (I : Step N) (E : Env) (X : Config N)
   have hsub : D⊆O := by
     intro p hp
     have h := (frame_omit_tri_mem _ _).mp (mem_filter.mp hp).1
-    exact (frame_omitted_mem S p).mpr ⟨h.2.2,Or.inl (mem_compl.mp h.1)⟩
+    exact (frame_omitted_mem S p).mpr ⟨h.2.2,Or.inl (Finset.mem_compl.mp h.1)⟩
   have hD : frameOmitAbs I E X S=∑ p∈D,Fω E X p.1 p.2 := by
-    simp only [D,frameOmitAbs,frameOmitTri,filter_filter,sum_filter,sum_product]
+    simp only [D,frameOmitAbs,frameOmitTri,filter_filter,sum_filter,Finset.sum_product]
   have hforce (i j : Fin N) : Fω E X i j≤frameOmitForce E X i j := by
     unfold Fω frameOmitForce
     exact mul_le_of_le_one_right (frame_omit_force_nonneg E X i j) (min_le_left _ _)

@@ -34,21 +34,23 @@ theorem frame_omit_step_budget (N : ℕ) (hN : 2≤N)
   have hp : 0≤p := by unfold p likelihoodScale; positivity
   have hpp : 0≤pp := (trp_pPlus_le N hN).1
   have hA : 0≤A := le_max_left _ _
-  have hB : 0≤B := by unfold B τ p scTau likelihoodScale charge; positivity
+  have hB : 0≤B := by
+    unfold B
+    exact add_nonneg hτ (div_nonneg (mul_nonneg hp (by unfold charge; positivity)) (sq_nonneg _))
   have hscale := frame_omit_scales N hN
   have hsmall₁ : pp*τ≤3*p*powScale (-80000) N := hscale.2.2.2.2.1
   have hsmall₂ : pp*B≤6*p*powScale (-80000) N := hscale.2.2.2.2.2
   have hpow (k k' : ℕ) (hk : k≤k') : L^k≤L^k' := pow_le_pow_right₀ hL hk
   have hL2 : 1≤L^2 := one_le_pow₀ hL
   have hdom : 2*(C₀*L^m₀)+(1+6*L^2)*(C'*L^m')≤(2*C₀+7*A)*L^(m₀+m'+2) := by
-    have h₁ := mul_le_mul_of_nonneg_left (hpow m₀ _ (by omega)) (show 0≤2*C₀ by positivity)
+    have h₁ := mul_le_mul_of_nonneg_left (hpow m₀ (m₀+m'+2) (by omega)) (show 0≤2*C₀ by positivity)
     have h₂ : (1+6*L^2)*(C'*L^m')≤7*A*L^(m₀+m'+2) := by
       calc
         _ ≤ (1+6*L^2)*(A*L^m') := mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg hL0 _)) (by positivity)
         _ ≤ (7*L^2)*(A*L^m') := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
         _ = 7*A*L^(2+m') := by rw [pow_add]; ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left (hpow _ _ (by omega)) (by positivity)
+        _ ≤ _ := mul_le_mul_of_nonneg_left (hpow (2+m') (m₀+m'+2) (by omega)) (by positivity)
     linarith only [h₁,h₂]
   have hproj' : proj≤h*((2*C₀+7*A)*L^(m₀+m'+2))*((1+C₀)*L^m₀*pp) := by
     refine hproj.trans ?_

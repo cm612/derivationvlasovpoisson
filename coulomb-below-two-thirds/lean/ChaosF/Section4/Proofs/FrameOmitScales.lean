@@ -29,9 +29,9 @@ theorem frame_omit_scales (N : ℕ) (hN : 2≤N) :
     · unfold S3.sc S3.eb scd powScale
       exact Real.rpow_le_rpow_of_exponent_le hn1 (by norm_num [eta])
   have hτ : scTau N=(N:ℝ)^(-(100194*eta)) := by unfold scTau powScale; congr 1; norm_num [eta]
-  have hq : charge N=(N:ℝ)^(-1:ℝ) := by unfold charge; rw [Real.rpow_neg_one]; rfl
+  have hq : charge N=(N:ℝ)^(-1:ℝ) := by unfold charge; rw [Real.rpow_neg_one]
   have hrat : likelihoodScale N*charge N/dm N^2=(N:ℝ)^(-(117239*eta)) := by
-    rw [trp_LS_eq,hq,hdm,←Real.rpow_add hn,←Real.rpow_mul_natCast hn.le,←Real.rpow_sub hn]
+    rw [trp_LS_eq,hq,hdm,←Real.rpow_add hn,←Real.rpow_natCast,←Real.rpow_mul hn.le,←Real.rpow_sub hn]
     congr 1
     norm_num [eta] <;> ring
   obtain ⟨hplus₀,hplus⟩ := trp_pPlus_le N hN
@@ -57,8 +57,8 @@ theorem frame_omit_scales (N : ℕ) (hN : 2≤N) :
       _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 (by norm_num [eta])) (by norm_num)
   have hdt : scd N≤scTau N := by unfold scd scTau powScale; exact Real.rpow_le_rpow_of_exponent_le hn1 (by norm_num [eta])
   have hdmD : dm N≤scd N := min_le_left _ _
-  refine ⟨hdmD,hdmD.trans hdt,hdt.trans (by have h : 0≤scTau N := by unfold scTau powScale; positivity
-      linarith),?_,h₁,?_⟩
+  have hτ0 : 0≤scTau N := by unfold scTau powScale; positivity
+  refine ⟨hdmD,hdmD.trans hdt,hdt.trans (by linarith),?_,h₁,?_⟩
   · unfold scH powScale
     exact Real.rpow_le_rpow_of_exponent_le hn1 (by norm_num [eta])
   · rw [mul_add]

@@ -71,22 +71,4 @@ theorem frame_omit_score_pair_bound {N : ℕ} (E : Env) (Z : Config N) (u : ℝ)
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (h (Z i) (Z j)) (norm_nonneg _)) hq
     _ = _ := by ring
 
-theorem frame_omit_gate_tri {ι : Type*} [Fintype ι] [LinearOrder ι]
-    (S B : Finset ι) (P : ι→ι→Prop) (w : ι→ι→ℝ)
-    (hB : frameOmitTri B⊆frameOmittedTri S) :
-    ∑ p∈frameOmittedTri S,(if p.1∈B ∧ p.2∈B ∧ P p.1 p.2 then w p.1 p.2 else 0)=
-      ∑ i∈B,∑ j∈B.filter (fun j=>i<j ∧ P i j),w i j := by
-  classical
-  have he : (frameOmittedTri S).filter (fun p=>p.1∈B ∧ p.2∈B ∧ P p.1 p.2)=
-      (frameOmitTri B).filter (fun p=>P p.1 p.2) := by
-    ext p
-    simp only [mem_filter,frame_omit_tri_mem]
-    constructor
-    · intro hp
-      exact ⟨⟨hp.2.1,hp.2.2.1,(frame_omitted_mem _ _).mp hp.1 |>.1⟩,hp.2.2.2⟩
-    · intro hp
-      exact ⟨hB ((frame_omit_tri_mem _ _).mpr hp.1),hp.1.1,hp.1.2.1,hp.2⟩
-  rw [←sum_filter,he]
-  simp only [frameOmitTri,filter_filter,sum_filter,sum_product]
-
 end ChaosF.Proofs

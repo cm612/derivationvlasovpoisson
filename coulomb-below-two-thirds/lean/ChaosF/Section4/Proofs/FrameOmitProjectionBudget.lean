@@ -24,7 +24,7 @@ theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Co
   have hv₀ (i : Fin N) : 0≤V i := by unfold V; exact intervalIntegral.integral_nonneg ht.order (fun _ _=>norm_nonneg _)
   have he : Sᶜ=S₀ᶜ∪(S₀\S) := by
     ext i
-    simp only [mem_compl,mem_union,mem_sdiff]
+    simp only [Finset.mem_compl,Finset.mem_union,Finset.mem_sdiff]
     constructor
     · intro hi
       by_cases h₀ : i∈S₀
@@ -32,7 +32,7 @@ theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Co
       · exact Or.inl h₀
     · exact fun h=>h.elim (fun h₀ hi=>h₀ (hsub hi)) And.right
   have hDis : Disjoint S₀ᶜ (S₀\S) :=
-    Finset.disjoint_left.mpr fun i hi hj=>(mem_compl.mp hi) (mem_sdiff.mp hj).1
+    Finset.disjoint_left.mpr fun i hi hj=>(Finset.mem_compl.mp hi) (Finset.mem_sdiff.mp hj).1
   have hbase : ∑ i∈S₀ᶜ,V i≤I.h*Λ*I.P := by
     have h := (sum_le_sum (fun i (hi : i∈S₀ᶜ)=>show I.h⁻¹*V i≤1+‖(Z I.a i).2‖+‖(Z I.b i).2‖+I.h⁻¹*V i by linarith [norm_nonneg (Z I.a i).2,norm_nonneg (Z I.b i).2])).trans hContact.omitted
     rw [←mul_sum] at h
@@ -40,7 +40,7 @@ theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Co
     rw [←mul_assoc,mul_inv_cancel₀ hh.ne',one_mul] at hm
     exact hm.trans_eq (by ring)
   have hextra (i : Fin N) (hi : i∈S₀\S) : V i≤I.h*(2*logScale N^2) := by
-    have hs := hContact.list.speed i (mem_sdiff.mp hi).1
+    have hs := hContact.list.speed i (Finset.mem_sdiff.mp hi).1
     calc
       _ ≤ ∫ _ in I.a..I.b,2*logScale N^2 := intervalIntegral.integral_mono_on ht.order (hv i) intervalIntegrable_const hs
       _ ≤ _ := by rw [intervalIntegral.integral_const,smul_eq_mul]; exact mul_le_mul_of_nonneg_right ht.length (by positivity)
@@ -50,7 +50,7 @@ theorem frame_omit_speed_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Co
       _ = ((S₀\S).card:ℝ)*(I.h*(2*logScale N^2)) := by rw [sum_const,nsmul_eq_mul]
       _ ≤ _ := by
         have hcard : ((S₀\S).card:ℝ)≤(Sᶜ.card:ℝ) := by
-          exact_mod_cast card_le_card (show S₀\S⊆Sᶜ from fun i hi=>mem_compl.mpr (mem_sdiff.mp hi).2)
+          exact_mod_cast card_le_card (show S₀\S⊆Sᶜ from fun i hi=>Finset.mem_compl.mpr (Finset.mem_sdiff.mp hi).2)
         exact (mul_le_mul_of_nonneg_right (hcard.trans hList.missing) (by positivity)).trans_eq (by ring)
   rw [intervalIntegral.integral_finsetSum (fun i _=>hv i),he,sum_union hDis]
   exact (add_le_add hbase hextraSum).trans_eq (by ring)
@@ -89,10 +89,9 @@ theorem frame_omit_projection_row {N : ℕ} (hN : 2≤N) (X : Config N)
     _ = charge N*((N:ℝ)*d+(N:ℝ)*B+d*∑ j : Fin N,b j) := by
       simp only [←mul_sum,sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
       unfold d B
-      simp only [←mul_sum]
       ring
     _ ≤ charge N*((N:ℝ)*d+(N:ℝ)*B+d*((N:ℝ)*V+B)) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hsum hd) _) hq
+      mul_le_mul_of_nonneg_left (add_le_add_right (mul_le_mul_of_nonneg_left hsum hd) _) hq
     _ = d+B+d*V+(charge N*d)*B := by
       calc
         _ = (charge N*(N:ℝ))*d+(charge N*(N:ℝ))*B+

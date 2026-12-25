@@ -64,7 +64,10 @@ theorem frame_omit_block_integral (l H te : ℝ) (k : ℕ) (hl : 0<l) (hk : 0<k)
     · exact hint g
   rw [frame_fine_reindex _ k g hk]
   change ∑ i∈range p, _ = _
-  rw [sum_congr rfl (fun i hi=>he i (mem_range.mp hi)),sum_range_sub,hclip.1,hclip.2]
+  rw [sum_congr rfl (fun i hi=>he i (mem_range.mp hi))]
+  have htel : (∑ i∈range p,(P (ep (i+1))-P (ep i)))=P (ep p)-P (ep 0) :=
+    Finset.sum_range_sub (fun i=>P (ep i)) p
+  rw [htel,hclip.1,hclip.2]
   symm
   have ht := frame_fine_interval H te hHp hte g hg'
   exact frame_omit_primitive hte

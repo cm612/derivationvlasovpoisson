@@ -57,7 +57,7 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     fun _ hu=>RepulsiveChaos.stop_padded hE.data.toRepulsive (hsub hu)
   have hscore (i : Fin N) : ContinuousOn (fun u=>score E.f u (Z u i)) (Icc I.a I.b) :=
     (RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive).comp
-      (continuousOn_id.prodMk (hz i).continuousOn) (fun u hu=>⟨hpad hu,mem_univ _⟩)
+      (continuousOn_id.prodMk (hz i).continuousOn) (fun u hu=>⟨hpad hu,Set.mem_univ _⟩)
   have hraw (i j : Fin N) : IntervalIntegrable (fun u=>pairScore E.f (E.K N) u (Z u i) (Z u j)) volume I.a I.b := by
     apply ContinuousOn.intervalIntegrable_of_Icc _ ht.order
     unfold pairScore
