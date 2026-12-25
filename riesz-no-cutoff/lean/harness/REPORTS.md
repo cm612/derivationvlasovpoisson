@@ -1028,3 +1028,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_mixture_entry` bounds the Gram entry cost by twice the mixture fraction times a bound on the score product. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — normalize the crossing clock and make model constants uniform
+
+`infoGram_model_uniform` uses the relative-speed change of clock to make all encounter tolerances uniform for speeds in [1,Wmax]. Pinned Lean build and transitive standard-axiom audit passed.
+
