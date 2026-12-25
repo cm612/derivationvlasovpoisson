@@ -1776,3 +1776,13 @@ Closing term in MidNodes (add import MidLinearRoot):
   Proofs.linear_positive_test_proof Bs T pad Cf cf a A CM ha hA
 ```
 This also discharges the positive-test input in the already merged central_cubes. The proof chooses a single common list before the colour average, with all-source edge-square bounds, so it does not assume class-dependent deletions are fixed. Both the actual uncapped clipped diagonal and the stated capped diagonal are treated; parameters are uniform for every Q.Ok, with no centrality assumption. Next linear_exchange via the stronger cap, then piece_endpoint.
+
+### P — 2026-12-25 07:04 UTC: LINEAR_EXCHANGE ROOT READY
+
+MidLinearExchangePoint, MidLinearExchangeAbsorb, MidLinearExchangeRoot built using pinned Lean 4.37 with strict implicit flags. Each of mid_linear_exchange_point, mid_linear_exchange_absorb, linear_exchange_proof passed its transitive `#print axioms`: precisely [propext, Classical.choice, Quot.sound]. Full frozen header compared whitespace-normalised, result True. Exact proof uses the short-list signed test on the intersection with the visit and coefficient-class lists, then both directed row and column incidence bounds and the verified all-piece pPlus scale. The coefficients remain summed over every original source label. No new axioms, sorry or open dependencies.
+
+Closing term in MidNodes (import MidLinearExchangeRoot):
+```lean
+  Proofs.linear_exchange_proof Bs T pad Cf cf a A CM ha hA
+```
+Next piece_endpoint and mid_endpoint under the chief's orders.
