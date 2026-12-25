@@ -1030,3 +1030,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:23 UTC — arbitrary finite-order characteristic jets
 
 `flow_jet` ported from the generic Part D augmented-flow proof, checked with only Mathlib and Part A dependencies: bounded Hölder spatial derivatives through arbitrary m for the field imply bounded Hölder jets of its flow on a bounded time square, using cutoff in the derivative variable and induction. The earlier `PerturbFlowJet` file is unchanged. Strict Lean and #print axioms: only the three standard axioms. The prior C²-only flow bottleneck is removed.
+
+### W1 — 2026-12-25 17:24 UTC — time-joint jet lifting
+
+`jet_of_holder_uniform` ported from the generic Part D proof: uniform spatial C^r, bounds and positive Hölder exponent on a compact time window, together with joint continuity of the order-zero map, give joint continuity at all jet orders. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This is the bridge from Coulomb gain-one estimates to the characteristic jet theorem.
