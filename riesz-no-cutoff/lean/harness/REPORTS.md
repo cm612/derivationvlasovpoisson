@@ -1560,3 +1560,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:12 UTC — fixed-cutoff derivative domination for differentiation
 
 `mid_raw_derivative_uniform` proves the global cutoff-dependent supremum C(c^(-1−α)+ν⁻¹c^(-α)) of the actual raw velocity derivative. It is used only for dominated differentiation under integrals at fixed parameters, never for the sharp analytic row rate (already proved separately). Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:14 UTC — exact derivative through finite-law centering
+
+`mid_differentiate_mean`, `mid_centered_fderiv` prove the exact vector differentiation-under-integral and centered derivative formula under measurable bounded fixed-scale derivative. Strict build, both standard axioms. The physical raw kernel fits those inputs by the previous checked lemmas.
