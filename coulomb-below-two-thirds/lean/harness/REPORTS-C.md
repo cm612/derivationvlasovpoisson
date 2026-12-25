@@ -833,3 +833,12 @@ Section7/Proofs/OutOAssemble.lean supplies `ChaosF.Proofs.out_o_assemble P hP Bs
 ### 2026-12-25 16:04 UTC — Prove the outer four-label matrix test at the restart radius
 
 Section7/Proofs/OutOMatFour{Mean,Event,Trim,Selected}.lean and OutOMatFour.lean supply `ChaosF.Proofs.out_o_mat_four_test P hP Bs T pad Cf cf κ a hκ ha`. The cost N τ³ h r has exponent −19132.5 in eta units before the outer τ. No open theorem input. All nine public declarations passed isolated checks with propext, Classical.choice and Quot.sound. Local maxHeartbeats 700000 in Mean and Event, 650000 in OutOMatFour. No new statement issue. C1 handles deterministic expansion, C2 finished this clause, C3 continues five labels, C6 is on partner and C4–C5 delivered their latest inputs.
+
+### 2026-12-25 16:08 UTC — matrix bounds and selection
+
+Orders of 16:05 read. The two preceding local commits were held for the new order and pushed with this report.
+
+* Section7/Proofs/OutOMatFiveLocal.lean supplies out_o_mat_five_local at a fixed radius under explicit light and heavy bounds. OutOMatFiveHeavy and OutOMatFiveLight restrict the capped-row premise to S₀ and use the appropriate near predicate. All seven public declarations in these files passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 750000 in Local and Light.
+* Section7/Proofs/OutOMatScales.lean and OutOMatPay.lean supply out_o_mat_displacement hn L ho and out_o_mat_pay. The displacement q/Z₀ has exponent −289384.5. The unit and four-label costs after scaling have exponent at most −119326.5. The five-label incidence term after τ h² is at most −120994 at β = 739/1000. The target p h is −119268 in eta units. Both declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. No override or open input.
+
+C1 continues deterministic expansion, C3 uniform selection, C6 partner. C2, C4 and C5 have delivered their latest files. No statement issue. The translated OutTests assembly will use separate inputs for W2.
