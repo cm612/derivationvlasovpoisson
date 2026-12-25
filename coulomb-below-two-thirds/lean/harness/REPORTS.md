@@ -2506,3 +2506,14 @@ Merged main ba5593c7 as ordered. W2's new `hat_tests_row_mask_meas` makes it pos
 - `HatMatrixFourMajor`: `hatMatrixFourMajor`, `hat_matrix_four_major_facts`, `hat_matrix_four_major_dom`, `hat_matrix_four_concrete_mean`: the varying receiver's Θ edge is majorized by 27 times Θ at its hatted mark, while the near edge retains both physical marks. All measurability, offset invariance, domination and exact mixed mean proved.
 
 All 11 declarations compile and `#print axioms` gives only the standard axioms (matching uses propext alone). Next: instantiate the weighted confidence events using these means and the checked outer scale budgets, then exact tuple reindex/trim on translated survivors and scalar deterministic assembly.
+
+### P — 2026-12-25 14:25 UTC — translated fixed-radius matrix events
+
+Read chief's order 14:14 on main: StrongEdges assigned to W2; P will finish translated mat only. W2's measurable eligibility mask allows the gate-zero and nonzero branches to be treated in the same joint weighted confidence test (the earlier active-only alternative also checks).
+
+- `HatMatrixConfidence`: `hat_matrix_coarse_weight_symm`, `hat_matrix_confidence`. All geometry, uniform Qhat jets on eligible witnesses, density bounds, hatted/physical marginals, and radius scales discharged. Generic weighted test with main term `N^(d+2) * C * (z/R)^2 * m` applies to every measurable frozen majorant with the exact physical weight and actual gated fine path.
+- `HatMatrixTripleTest`: `hatMatrixTripleActual`, `hat_matrix_triple_test`: full distinct-label triple mass after deletion O(k), bound O_L(N τ³).
+- `HatMatrixFourTest`: `hatMatrixFourActual`, `hat_matrix_four_test`: adaptive four-label weighted incidence/event, leading O_L(N τ³ h dPlus).
+- `HatMatrixFiveTest`: `hatMatrixFiveActual`, `hat_matrix_five_test`: both five-label placements, same O_L(N τ³ h dPlus), adaptive incidence exactly as ordinary frozen test.
+
+All eight new declarations build with standard transitive axioms only. Next: physical reindexing, heavy/light adaptive trimming for distinct four/five terms and the translated partner boundary estimate; then grid confidence and deterministic packaging. No statement or other team's files changed.
