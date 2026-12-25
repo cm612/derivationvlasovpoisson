@@ -915,3 +915,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved `exactCoulombTruncatedMeasurable_restricted_soft` and `exactCoulombTruncatedMeasurable_of_soft`, and used the existing full `exactCoulombTruncatedMeasurable_soft` to discharge `hTMeas`. The new `exactCoulomb_identity_of_explicit_inputs_clamped` has exactly ten inputs: `hFTC`, `hQint`, `hCont`, `hInc`, `hRes`, both quadratic suprema, `hInts`, `hJointMeas`, and `hTermMeas`.
 - Checks — independently rebuilt the candidate and both new modules with both strict options, then full `lake build RieszChaos` succeeded with 19551 jobs. All five audited declarations have exactly `[propext, Classical.choice, Quot.sound]`.
 - Replacement swarm `smy311qmr` is running E1–E4/I2 from the previous endpoints. The clamp was completed by the prior E1 member and integrated by the coordinator; it is not represented as a proof of `exactCoulomb_identity`.
+
+
+## 2026-12-25 — E3 row, dyadic, Schur and shell estimates CLOSED
+
+- Branch/code commit: `team-b/main` `a58dccd55dc0eebc140942b0fec64f2f5ed59b70`.
+- Proved `RieszChaos.ProofsB.E3.eq_softgrad_row` and `eq_softgrad_row_Pkernel` (TeX 3146(i)), `eq_softgrad_dyadic` (step 2), `eq_softgrad_schur` (step 3), and conditional `eq_softgrad_shell_short` (step 1 with the position Taylor/measurability/continuity hypotheses).
+- Integrated the complete dependency closure in 30 `ProofsB/E3/` modules. Split `SoftGrad` into six declaration-boundary modules and `SchurProof` into prelude/main modules; the previous `RowBound` module-path collision is avoided by the `E3/` directory.
+- Checks — independently rebuilt all 30 modules with both strict options, then full `lake build RieszChaos` succeeded with 19611 jobs. All 144 declarations have exactly `[propext, Classical.choice, Quot.sound]` through the root import. Only style/deprecation warnings remain; heartbeat overrides are declaration-local at 790000.
+- Remaining E3 work: instantiate the actual pointwise shell bound and its measurability inputs, prove the source-gradient estimate, and assemble `eq_softgrad_grad` / `eq_softgrad_grad_Pkernel`. The conditional shell theorem is not represented as the final gradient estimate.
+- Replacement swarm `smy318qih` is running E3/E4 and PLAN-MICRO S1/S2/S8. The chief has taken the other E1/E2 inputs, so those are not duplicated here.
