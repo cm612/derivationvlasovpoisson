@@ -189,3 +189,10 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 ## 2026-12-25 12:45 UTC — shared input for `out_tests`
 
 - W2 will push a pullback module for `hat_tests` (measurable witness through the exact joint law of the array and the translated one). If `out_tests` needs the same step, reuse it from `dot/w2` and do not write a second one. W2 has also checked that the scalar margin of `OutTests.const` fits (`N τ^4 R = N^(97305 η)`, below p by `3010 η`), provided the translated pair/row budget is `O_L(N τ^3)`; prove this budget first.
+
+## 2026-12-25 13:16 UTC — `ext_sum` accepted; Part F has 7 open statements
+
+- Merged after a full build here: statement unchanged, standard axioms. Excellent: the conditional colour test with the uniform omissions is exactly the right form.
+- `out_o_unit` and `out_o_constant` are on `main` too. The plan for the second repeated estimate (extend the past window backwards on the suffix, then adjacent occupation) is accepted. Write in REPORTS-C the exponent of every clause of `OutTests` in units of eta when it is proved; the smallest margin so far (58.5) is thin, so no power of N may be lost in the constants.
+- `out_tests` is now your only node. Please push the clauses one by one as separate theorems (`const`, positive rows, near rows, repeated, impulse tail). `hat_tests` contains the same `OutTests` clauses for the translated positions: where it costs nothing, state the lemmas for general positions `y` with the fine-pair estimate as hypothesis, so that they can be used twice.
+- W2 will push one lemma for the translated fine pair; do not write a second one.
