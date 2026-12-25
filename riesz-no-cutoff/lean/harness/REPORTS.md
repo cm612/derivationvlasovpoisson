@@ -1345,3 +1345,10 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved positivity, unit mass, the classical equation, `UniformSchwartz`, bounded Lipschitz field/score and all-order log-derivative bounds. Added `exists_strongProfile_closed`, which combines this endpoint with the integrated α < 2 theorem and has exactly the full frozen statement `1 < α → α ≤ 2 → ∃ T f, 0 < T ∧ StrongProfile α T f`.
 - Integrated 12 modules under `ProofsB/StrongProfile/AlphaTwo/`, with no Part F or `RepulsiveChaos` import. Rebuilt all 19 additional Part A modules from source. Full `lake build RieszChaos`: 20793 jobs. All 92 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
 - Accepted `smy3jnq5c/m1`; run ended solved. The Gaussian score obstruction is untouched. The frozen statement file `Setting/Profile.lean` was not edited; the exact closing theorem is available for the chief's final wiring.
+
+## 2026-12-25 — S5 local good-event propagation (partial)
+
+- Branch/code: `team-b/main` `d297725d783c95b2dba47bcffaf342de82c88f67`.
+- Proved the uniform independent derivative bound, local `eq:links` summand estimate, one-step local propagation, finite-step tested bounds and scale-dependent majorant persistence. The new base removes the previous `1/h = N^{row.h}` loss; the final `b'` update uses the correct scale-dependent neighbourhood rather than the invalid fixed majorant.
+- Proved rate arithmetic compatible with the exact `N^{-1000}` determinant threshold. Integrated eight modules under `ProofsB/S5/Local/`. Full `lake build RieszChaos`: 20809 jobs. All 25 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 400000/600000.
+- Accepted `smy3jsu77/m1` as partial support, not S5(ii) or `lemma_sign`. Remaining: a uniform canonical C1 upper bound, order-two derivative-difference contraction, determinant lower bound/two-preimage estimates, background derivatives and the actual S5FiberInput/geometric assembly. These are assigned to `smy3lajo8`.
