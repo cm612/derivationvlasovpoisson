@@ -4,6 +4,12 @@ public import RieszChaos.Basic
 public import RieszChaos.ProofsB.RieszFlowAux
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.ProofsB.KernelGeometry
+public import RieszChaos.ProofsB.SmallTimeTubes
+public import RieszChaos.ProofsB.EnergySeparation
+public import RieszChaos.ProofsB.GaussianQuadraticTail
+public import RieszChaos.ProofsB.GaussianMatrixTail
+public import RieszChaos.ProofsB.QuadraticFormGaussian
+public import RieszChaos.ProofsB.ReplacementStep
 public import RieszChaos.ProofsB.IndependentFlowSupport
 public import RieszChaos.ProofsB.SigmaReduction
 public import RieszChaos.ProofsB.RegularisedFlowAux
