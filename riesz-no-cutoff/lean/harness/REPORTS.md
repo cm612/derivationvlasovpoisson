@@ -2691,3 +2691,9 @@ The chosen original-N mesh keeps both the m⁶ population error and the m²⁴/N
 ### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseAperture
 One fixed aperture separates the ξ⁶ and ξ⁷ coefficients; every bounded remainder is eventually negligible on the same grid. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: Dense/ShortActualEntrySplit
+Proves the exact split of the physical uncut grid entry and bounds the genuine omitted-core squared Frobenius cost by O(m⁻²). Pinned Lake build and standard-only axiom check passed.
+
