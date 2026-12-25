@@ -2204,3 +2204,7 @@ mid_N8_shifted_rows shows that conditional on i,k, the actual translated velocit
 ### Dot P — 2026-12-25 23:17 UTC — N8: both physical impulse derivative row interfaces
 
 mid_N8_impulse_derivative_facts packages joint measurability and both sharp ordinary and mutual-force-weighted rows in the common i,k ordering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:18 UTC — N8: physical force split with three missing means
+
+mid_N8_force_split_triple proves the exact expression using complementary centered force and the two other marked forces, minus 3E/N. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
