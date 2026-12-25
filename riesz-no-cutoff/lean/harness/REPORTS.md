@@ -1252,3 +1252,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:00 UTC — N7 i,k column
 
 `mid_N7_ik` in MidN7IK.lean proves (κ X M₁/N)² at fixed j when the canceled linear term leaves the second-chord first-row weight with joint i,k integral C₂²(h/r)M₁/N². This precise hweight input is the N3 double common-translation estimate with enlarged-shell majorants and one derivative row; outer force F may depend on i,j. It remains to instantiate hweight with the actual shifted A² and M₁ physical row. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:02 UTC — N7 i,j or j,k column
+
+`mid_N7_ij_jk` in MidN7IJJK.lean proves the exact squared norm (κ C₁ D/N)² at the other mark fixed. Takes the first j-row of the actual p chord after IBP, ∫_j a≤‖A‖D/N, and integrates the remaining impulse first row C₁ (either side). Uniform outer-force L² κ is taken last by the weighted projection estimate; no supremum of A needed. Strict build and standard axioms.
