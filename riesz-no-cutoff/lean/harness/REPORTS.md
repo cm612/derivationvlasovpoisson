@@ -1352,3 +1352,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved the uniform independent derivative bound, local `eq:links` summand estimate, one-step local propagation, finite-step tested bounds and scale-dependent majorant persistence. The new base removes the previous `1/h = N^{row.h}` loss; the final `b'` update uses the correct scale-dependent neighbourhood rather than the invalid fixed majorant.
 - Proved rate arithmetic compatible with the exact `N^{-1000}` determinant threshold. Integrated eight modules under `ProofsB/S5/Local/`. Full `lake build RieszChaos`: 20809 jobs. All 25 declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 400000/600000.
 - Accepted `smy3jsu77/m1` as partial support, not S5(ii) or `lemma_sign`. Remaining: a uniform canonical C1 upper bound, order-two derivative-difference contraction, determinant lower bound/two-preimage estimates, background derivatives and the actual S5FiberInput/geometric assembly. These are assigned to `smy3lajo8`.
+
+## 2026-12-25 — S5 inverse toolkit and explicit local smallness support
+
+- Branch/code: `team-b/main` `3b07f9120f09c30e9cad78dfa5ca2e1b9f3d82a3`.
+- Integrated the accepted `smy3lajo8/m3` Neumann-series toolkit: explicit inverse/Lipschitz bounds, CLM inverse identities, injectivity and determinant-nonzero results, plus scaled `u • id` wrappers. This is standalone quantitative support, not an S5(ii) completion.
+- Independently reviewed and integrated `smy3lajo8/m6`'s `LocalSmallnessCore` arithmetic: for fixed constants both local contraction/smallness bundles hold eventually, with exact margins `761/1000000` and `99/100000`; in particular `Kloc < 1` follows once both order-one force constants have a uniform majorant. No bound on a `Classical.choose` constant is inferred from its spec.
+- Added a concrete non-vacuity/geometric model using the proved strong-profile theorem; no frozen statement changed.
+- Checks: both modules rebuilt with `-DautoImplicit=false -DrelaxedAutoImplicit=false`; full `lake build RieszChaos`: 20813 jobs. All 58 explicit new declarations print exactly `[propext, Classical.choice, Quot.sound]`; no forbidden tokens or heartbeat overrides.
+- Open/assigned: uniform explicit C1 remains open. Replacement `smy3m5o5y`: m1 explicit C1, m2 local order-two difference support, m3 only S5 variation initial values, m4 good-event measurability. E4 remains with `smy3j3xoy/m1`; hInc is not closed.
+- Blocked: none new; the previous whole-S5VariationInput route was split after the initial `deriv`/u=0 issue. Questions for chief: none.
