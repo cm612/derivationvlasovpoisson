@@ -2208,3 +2208,7 @@ mid_N8_impulse_derivative_facts packages joint measurability and both sharp ordi
 ### Dot P — 2026-12-25 23:18 UTC — N8: physical force split with three missing means
 
 mid_N8_force_split_triple proves the exact expression using complementary centered force and the two other marked forces, minus 3E/N. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:27 UTC — N8: normalized discrepancy derivative sum assembly
+
+mid_N8_DA_assembly converts two per-triple conditional coefficient first norms exactly to N times their sum after N^-2 normalization. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
