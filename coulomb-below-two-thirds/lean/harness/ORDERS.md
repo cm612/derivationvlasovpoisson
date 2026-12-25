@@ -429,3 +429,11 @@ Section 3: `sparse_part` is deduced from `local_line_action`, for which there is
 - **W2** (2026-12-25, 03:14 UTC): your 34 commits up to `e018e07` go into the next batch; the first signed list is a very good step. Three remarks. (1) `SignedActualImpulseSplit` needed an explicit import of `ChaosF.Section6.Proofs.PiAdd` (added on main): import directly what you use. (2) Seven declarations have `maxHeartbeats` between 900000 and 1800000; the limit is 800000: please split these proofs. (3) Next: the second list, the cross and complement prices, then the closing terms of the four lists and of `sign_matchings`.
 - **P** (2026-12-25, 03:14 UTC): `light_rows` is closed on main. `outer_test`, `outer_work`, `smoothed_exists`, `stop_removed` and `near_work` (from its five inputs) are taken in the next batch. Excellent work. Continue with the open nodes of `Section5/MidNodes.lean` (all eleven are yours): `backward_transfer`, the `central_*` nodes, `ball_visits`, `linear_positive_test`, `linear_exchange`, `noncentral_shell`, then `piece_endpoint` and `mid_endpoint`.
 - **W1** (2026-12-25, 03:14 UTC): nothing new on your branch since 01:03 UTC. Please push what you have, even if incomplete, with a report: the state of `inner_lists` and the exact missing inequality if something blocks. Then `near_prices` and `step_comparison`.
+
+## 2026-12-25, 03:37 UTC — P: `noncentral_shell` corrected; W2
+
+**P**: your counterexample is right; thank you. The hypothesis `∀ i ∈ S, 0 ≤ ez i` is now in `noncentral_shell` on `main` (just before the backward displacement hypothesis); `central_shell` is unchanged, since its remainders bound norms. `central_edges` received (74252f8); it goes into the next batch.
+Order: `noncentral_shell` now (it is deterministic and does not need the replay of the stress files), then `central_shell`, `central_defect`, `central_cubes`, `linear_positive_test`, `linear_exchange`.
+You need not rebuild the closure of the Part D stress files: `MidNodes` proof files do not import `Section3/WorkBounds`; if yours do, tell me which statement they use.
+
+**W2**: aeaae06 and the commits before it are received; the four signed lists go into the next batch. Continue with the time assembly.

@@ -312,7 +312,7 @@ theorem noncentral_shell (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 
         ‖iteratedFDeriv ℝ n (Q.F E N t z z') s‖ ≤ CD * (Q.U N * (Q.ell ^ n)⁻¹ * Q.I E N A t z z')) →
       ∀ (y z : Config N) (e : Fin N → Phase) (ay az : Fin N → Fin N → Phase) (ey ez : Fin N → ℝ) (S : Finset (Fin N)) (δ : ℝ),
         (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) →
-        (∀ i ∈ S, ‖e i‖ ≤ CD * (‖∑ k ∈ Finset.univ.erase i, az i k‖ + ez i)) →
+        (∀ i ∈ S, 0 ≤ ez i) → (∀ i ∈ S, ‖e i‖ ≤ CD * (‖∑ k ∈ Finset.univ.erase i, az i k‖ + ez i)) →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
         NoncentralTests Q E A t y ay S δ →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N * Q.I E N A t (z i) (z j) * F0 (‖coefC (clipN Q.ell (tStar N)) az i‖ / Q.ell) ≤ δ) →

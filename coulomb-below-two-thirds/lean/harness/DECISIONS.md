@@ -131,3 +131,8 @@ The statement is unchanged. The Lean proof does not follow L926-1080 (convex tra
 It uses one functional, the sum over i ≠ j of χ_i χ_j ⟨T(x_i − x_j), v_i − v_j⟩, with T(x) = (1 + log(1+|x|/ε)) x/|x| and exponential weights χ carried by the free transport.
 Its time derivative is a kinetic term plus a pressure term, both nonnegative, up to the budgets E and D.
 Files `Section3/Proofs/Ln*.lean`; the inequality for three points is `la_tri` in `LnT.lean`. `Sparse.sparse_part` is deduced from `local_line_action`.
+
+## 2026-12-25, 03:37 UTC: Correction of `S5.noncentral_shell` (counterexample of dot P)
+
+The backward displacement hypothesis allowed a remainder `ez` of any sign, which makes the statement false (REPORTS, commit f6b22b7: a large negative remainder at a third label cancels the positive budget).
+In the paper (L4974-5005) the remainder R_i is a nonnegative quantity (`w:all`). The hypothesis `∀ i ∈ S, 0 ≤ ez i` is added. `central_shell` is not concerned: there both remainders bound norms. Lean statement only; nothing changes in the text.
