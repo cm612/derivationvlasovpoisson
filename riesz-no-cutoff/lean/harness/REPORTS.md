@@ -2261,3 +2261,8 @@ The two-profile Vlasov log identity integrates on the actual observation strip. 
 ### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/ShortCenteredParameterRow
 The zero-mass parameter field derivative and the actual centred pulled-back kernel row agree exactly. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/LogParameterSlope
+Dominated convergence for the reference difference quotient avoids mixed score differentiability in the linearized-score identification. Pinned Lake build and standard-only axiom check passed.
+
