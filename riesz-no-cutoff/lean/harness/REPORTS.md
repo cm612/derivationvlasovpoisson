@@ -1216,3 +1216,7 @@ MidModeAlgebra.lean defines the selectable P/C modes and proves regularity, pres
 ### Dot P — 2026-12-25 16:43 UTC — N7 raw projection to mode norm
 
 MidModeContraction.lean proves the mixed mode equals the centers applied after its raw conditional projection, and hence `midMode_norm_le`: each individual mode is bounded in L² by the corresponding actual uncentered conditional expectation. No constant loss. Seven declarations audited, standard axioms, strict build.
+
+### Dot P — 2026-12-25 16:45 UTC — N7 exact subset decomposition
+
+`midMode_congr`, `midMode_sum` in MidModeSum.lean prove exact Hoeffding decomposition over the powerset of any distinct list of marks, including the eight N7 projections. No analytic assumptions required. Strict build and both standard-axiom audits pass.
