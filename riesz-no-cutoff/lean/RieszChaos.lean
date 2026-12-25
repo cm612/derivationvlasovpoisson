@@ -29,6 +29,8 @@ public import RieszChaos.ProofsB.ExactCoulombIdentityDiagonal
 public import RieszChaos.ProofsB.ECClosingFinal
 public import RieszChaos.ProofsB.ECSoftDeriv
 public import RieszChaos.ProofsB.ECTruncMeas
+public import RieszChaos.ProofsB.E3Grad.E3GradClosing
+public import RieszChaos.ProofsB.E3Grad.PhysicalGradMeas
 public import RieszChaos.ProofsB.I1ContinuousModel
 public import RieszChaos.ProofsB.I1Compare.Comparison
 public import RieszChaos.ProofsB.I1Continuous.KCSq
