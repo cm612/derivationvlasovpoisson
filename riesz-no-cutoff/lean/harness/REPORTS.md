@@ -1012,3 +1012,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:17 UTC — N3 velocity cutoff variation
 
 `mid_velocity_cutoff_difference` in MidVelocityCutoff.lean proves |χ(|W'|/ν)−χ(|W|/ν)|≤M|W'−W|/ν uniformly in ν, using the derivative on the compact transition interval and nonexpansive clipping. Strict Lean build and standard transitive axioms. The spatial and velocity finite-difference ingredients are now available separately.
+
+### Dot P — 2026-12-25 15:19 UTC — N3 full annulus finite difference
+
+`mid_annulus_raw_difference` (MidAnnulusDifference.lean) proves the exact raw kernel finite-difference estimate at spatial increments ≤c/2: spatial term C|Y|^{-1−α}|δY| supported on |Y|≥c/2 and original |W|≥ν; velocity term C c^{-α}|δW|/ν without any support restriction. Helpers midAnnulusSpace, mid_annulus_space_eq, mid_annulus_space_norm, mid_annulus_raw_factor. All five audited declarations have standard axioms only, strict build passes. Combined with checked co-moving u³/u² and singular duration, this gives the precise common-velocity impulse Lipschitz scale.
