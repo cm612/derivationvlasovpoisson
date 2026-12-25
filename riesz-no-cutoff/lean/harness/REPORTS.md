@@ -1444,3 +1444,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:34 UTC — physical enlarged-ball L² row
 
 `mid_ball_impulse_L2` proves genuine square integrability and ∫ |absolute ball impulse|²≤C L a^(4−2α) for the actual profile law, by the checked N2 double-time visit integral and Fubini, with the clamped indicator made equal to the true one on the physical interval. This is the exact C₂² scale for enlarged shells after bounded common translation. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:35 UTC — exact enlarged dyadic L² row
+
+`mid_enlarged_impulse_L2` gives actual square integrability and C L J² B^(4−2α) for the full enlarged dyadic majorant, by finite-sum Cauchy–Schwarz and the physical single-ball squared row. The factor J is precisely the permitted logarithmic loss in the second norm, no fixed power lost. Strict build, standard axioms. This completes the two crucial weighted-first/squared-row estimates for the physical translated majorant.
