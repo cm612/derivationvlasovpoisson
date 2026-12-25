@@ -1632,3 +1632,7 @@ Strict Lean, standard axioms: `mid_actual_second_impulse_derivative_rows` proves
 ### Dot P — 2026-12-25 19:37 UTC — N2 weighted derivative impulse domination
 
 Strict Lean, standard axioms: `mid_weighted_impulse_domination` integrates both instantaneous raw orientations into the same physical spatial and velocity shell-sum majorants.
+
+### Dot P — 2026-12-25 19:39 UTC — N2 actual centered impulse derivative domination
+
+Strict Lean, standard axioms: `mid_centered_impulse_domination` integrates the genuine first-mark derivative (either row) against the physical shell sums, adding only the exact centering cost C(J+1)L²B^d.
