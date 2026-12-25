@@ -8,6 +8,37 @@ namespace ChaosF.Proofs
 open Set MeasureTheory Finset ChaosF.S6 ChaosF.S7
 open scoped ENNReal
 
+/-- Rewrite the exact centred impulse sum on the source subset. -/
+theorem current_impulse_sum_actual {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ→ℝ) (hχ : RadialCutoff χ)
+    (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf : ℝ) (hF : F.Setup L.I.a P Bs T pad Cf cf N)
+    (hr : 0<rCur L) (μ : Measure Phase) [IsProbabilityMeasure μ]
+    (Z : Config N) (J : Finset (Fin N)) (z : Phase) (s : ℝ) (hs : L.I.a≤s)
+    (hT : ∀ u∈Icc L.I.a s,u∈Icc 0 F.E.T) :
+    (∑ i∈J,currentCenteredImpulse F L χ μ z (Z i) s)=
+      ∫ u in L.I.a..s,∑ l∈J,
+        (charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (currentMarkPath F L z u-(F.E.φ u L.I.a (Z l)).1) -
+        ∫ y,charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (currentMarkPath F L z u-(F.E.φ u L.I.a y).1) ∂μ) := by
+  let g := currentImpulseKernel F L χ z
+  have hc := current_impulse_kernel_cont L χ hχ P Bs T pad Cf cf hF
+  let e := fun p : ℝ×Phase=>((z,p.1),p.2)
+  have he : Continuous e := (continuous_const.prodMk continuous_fst).prodMk continuous_snd
+  have hgm : Measurable (Function.uncurry g) := (hc.comp he).measurable
+  have hgb (u : ℝ) (_ : u∈Icc L.I.a s) (y : Phase) : ‖g u y‖≤charge N*(16/(rCur L)^2) :=
+    current_impulse_kernel_cap L χ hχ P Bs T pad Cf cf hF hr z y u
+  have hi (k : Fin N) : IntervalIntegrable (fun u=>g u (Z k)-∫ y,g u y ∂μ) volume L.I.a s :=
+    arr_weighted_ui_center_integrable g μ hgm hs hgb (Z k)
+  change (∑ i∈J,∫ u in L.I.a..s,g u (Z i)-∫ y,g u y ∂μ)=_
+  rw [←intervalIntegral.integral_finsetSum (fun i _=>hi i)]
+  apply intervalIntegral.integral_congr
+  intro u hu
+  have hu' : u∈Icc L.I.a s := by rwa [uIcc_of_le hs] at hu
+  have hK (y : Phase) : g u y=charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L)
+      (currentMarkPath F L z u-(F.E.φ u L.I.a y).1) := by
+    unfold g currentImpulseKernel
+    rw [show currentMarkPath F L y u=(F.E.φ u L.I.a y).1 from by
+      unfold currentMarkPath; rw [RepulsiveChaos.tpClamp_of_mem (hT u hu')]]
+  simp_rw [hK]
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 750000 in
 /-- The weighted current impulse event on a fixed receiver-colour
@@ -67,36 +98,18 @@ theorem current_weighted_fibre (χ : ℝ→ℝ) (hχ : RadialCutoff χ)
       exact (continuousOn_finsetSum _ (fun i _=>hd.2.1 _ _)).norm
   have hbad : MeasurableSet {Y | Cst< D Y} := measurableSet_lt measurable_const hDm
   have hT (u : ℝ) (hu : u∈I) : u∈Icc 0 F.E.T := ⟨ha.trans hu.1,hu.2.trans hb⟩
-  have hK (r : Fin n) (u : ℝ) (hu : u∈I) (y : Phase) :
-      currentImpulseKernel F L χ (z r) u y =
-        charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (x r u-(F.E.φ u L.I.a y).1) := by
-    unfold currentImpulseKernel
-    change _=_
-    rw [show currentMarkPath F L y u=(F.E.φ u L.I.a y).1 from by unfold currentMarkPath; rw [RepulsiveChaos.tpClamp_of_mem (hT u hu)]]
   have heq (Z : Config N) (r : Fin n) (s : ℝ) (hs : s∈I) :
       (∑ i : {i // ¬p i},v (z r) (e Z i) s)=
       ∫ u in L.I.a..s,∑ l∈J,
         (charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (x r u-(F.E.φ u L.I.a (Z l)).1) -
         ∫ y,charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (x r u-(F.E.φ u L.I.a y).1) ∂μ) := by
-    let g := currentImpulseKernel F L χ (z r)
-    have hgm : Measurable (Function.uncurry g) :=
-      (current_impulse_kernel_cont L χ hχ P Bs T pad Cf cf hF).measurable.comp
-        ((measurable_const.prodMk measurable_fst).prodMk measurable_snd)
-    have hgb (u : ℝ) (_ : u∈Icc L.I.a s) (y : Phase) : ‖g u y‖≤ charge N*(16/(rCur L)^2) :=
-      current_impulse_kernel_cap L χ hχ P Bs T pad Cf cf hF hr _ _ _
-    have hi (k : Fin N) : IntervalIntegrable (fun u=>g u (Z k)-∫ y,g u y ∂μ) volume L.I.a s :=
-      arr_weighted_ui_center_integrable g μ hgm hs.1 hgb (Z k)
     have hsum : (∑ i : {i // ¬p i}, v (z r) (e Z i) s)=∑ i∈J,v (z r) (Z i) s := by
       unfold e J
       rw [←Finset.sum_subtype_eq_sum_filter]
+      simp
     rw [hsum]
-    change (∑ i∈J,∫ u in L.I.a..s,g u (Z i)-∫ y,g u y ∂μ)=_
-    rw [←intervalIntegral.integral_finsetSum (fun i _=>hi i)]
-    apply intervalIntegral.integral_congr
-    intro u hu
-    rw [uIcc_of_le hs.1] at hu
-    have hu' : u∈I := ⟨hu.1,hu.2.trans hs.2⟩
-    simp_rw [show ∀ y,g u y=charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (x r u-(F.E.φ u L.I.a y).1) from hK r u hu']
+    exact current_impulse_sum_actual L χ hχ P Bs T pad Cf cf hF hr μ Z J (z r) s hs.1
+      (fun u hu=>hT u ⟨hu.1,hu.2.trans hs.2⟩)
   have hset : e ⁻¹' {Y | Cst< D Y}={Z | Cst<
       ∑ r,w r*sSup ((fun s=>‖∫ u in L.I.a..s,∑ l∈J,
         (charge N • outForce χ F.E.ζ (F.E.ε N) (rCur L) (x r u-(F.E.φ u L.I.a (Z l)).1) -

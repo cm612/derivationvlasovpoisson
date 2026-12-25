@@ -1,8 +1,9 @@
 module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 namespace ChaosF.Proofs

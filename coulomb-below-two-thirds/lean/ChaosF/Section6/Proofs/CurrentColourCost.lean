@@ -41,7 +41,9 @@ theorem current_colour_cost_meas_model {α : Type*} [MeasurableSpace α] {N : �
       apply Finset.measurable_sum
       intro k _
       by_cases hk : c k=false
-      · simpa only [if_pos hk] using (hvm t ht).comp ((measurable_pi_apply i).prodMk (measurable_pi_apply k))
+      · simp only [if_pos hk]
+        change Measurable ((fun p : α×α=>v p.1 p.2 t) ∘ fun Z : Fin N→α=>(Z i,Z k))
+        exact (hvm t ht).comp (show Measurable (fun Z : Fin N→α=>(Z i,Z k)) from (measurable_pi_apply i).prodMk (measurable_pi_apply k))
       · simp only [if_neg hk]; exact measurable_const
     · intro Z
       apply ContinuousOn.norm
@@ -53,7 +55,7 @@ theorem current_colour_cost_meas_model {α : Type*} [MeasurableSpace α] {N : �
   have hEq : (fun Z : Fin N→α=>∑ e∈currentRedEdges Z (currentRed c) adj hit fast m,B*C Z e.1)=
       fun Z=>∑ e : Fin N×Fin N,if e∈currentRedEdges Z (currentRed c) adj hit fast m then B*C Z e.1 else 0 := by
     funext Z
-    rw [←sum_filter,filter_mem_eq_inter,univ_inter]
+    rw [←sum_filter,filter_mem_eq_inter,Finset.univ_inter]
   change Measurable (fun Z : Fin N→α=>∑ e∈currentRedEdges Z (currentRed c) adj hit fast m,B*C Z e.1)
   rw [hEq]
   exact Finset.measurable_sum _ (fun e _=>Measurable.ite
