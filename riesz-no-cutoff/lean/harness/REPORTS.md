@@ -3070,3 +3070,8 @@ Uniform rescaled joint Picard jets yield actual phase-only limit jets without a 
 ### 2026-12-25 20:42 UTC — W2 Part B: Dense/PerturbFamilyWithPhaseJets
 The nonlinear perturbation family retains uniform phase-only inverse jets without a lattice-frequency loss. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/PhysicalScoreCaps
+Uniform backward jets give bounded Lipschitz physical velocity scores and a time-position modulus. Pinned Lake build and standard-only axiom check passed.
+
