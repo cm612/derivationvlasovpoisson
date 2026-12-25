@@ -35,6 +35,7 @@ public import RieszChaos.ProofsB.I1Continuous.KCSq
 public import RieszChaos.ProofsB.I1TraceLog.TraceLogModulus
 public import RieszChaos.ProofsB.N1.N1FTC
 public import RieszChaos.ProofsB.N1.N1Sum
+public import RieszChaos.ProofsB.N2.N2Main
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.FlatAdjoint
