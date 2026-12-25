@@ -1480,3 +1480,9 @@ Chief: import `ChaosF.Section5.Proofs.BallVisits` and close:
 ```lean
 exact ChaosF.Proofs.ball_visits_proof Bs T pad Cf cf a A CM C' m' ha hA
 ```
+
+### P — central_edges: central row budget, scale margins and diagonal expectation checked
+
+Ten modules CentralEdgeRows, CentralEdgeScales, CentralDiagArith, CentralDiagMass, CentralDiagForce, CentralDiagFubini, CentralDiagLag, CentralDiagTime, CentralDiagMeanArith, CentralDiagMean. Central implies r≤rc≤h and ell=r/v (no saturation); hence tc≥tStar. The first two conclusions of central_edges follow deterministically from coef_lists: retained row degree ≤K and total rowD≤K*h/ell², stronger than the required K*(h/ell²+p). The costs U*(1+m), Qr*kappa, Qr*qh/(ell*tc), and Qr*(h/tau)^3 have the strictly positive explicit scale margins checked in central_edge_scales.
+
+The actual full-core repeated-source expectation (central:diag) is proved conditionally and uniformly in the issuing mark: N²*(U/ell)*∫ I(z,w)*coefEnvelope(z,w) dμ(w)≤C L² h. This includes the mean-field term, core transition, and both actual lag cases. It uses ie_pair_real from Part F S2, the sharp elementary weighted mixed minimum min(y³,r³,y³r³/d³)/y²≤4r³/(r+d)², and preserves the opposite-time integration instead of applying a global Cauchy-Schwarz loss. The initial lag contributes log((r+h)/r) and the dyadic lag ≤4h/v; N^-5 lower radius gives the required log bound. All 19 declarations build and pass #print axioms (/tmp/CentralDiagAxioms.lean) with only [propext, Classical.choice, Quot.sound]. No new assumptions or frozen edits. The remaining central_edges steps are the sampled bounded diagonal test and the weighted three-/four-label terms (including shared-source positional restriction).
