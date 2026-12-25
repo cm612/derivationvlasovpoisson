@@ -3993,3 +3993,7 @@ Actual K_N parametric Picard data, with arbitrary prescribed derivative order J 
 ### W1 — 2026-12-25 20:41 UTC
 
 Actual variant rank regularity and initial/zero weighted bounds propagate with same-order derivative estimates. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+Actual K_N field step with same-order local scale majorants, uniform in all kernel parameters and active dimension. Lean checked with three standard axioms. Actual finite variant ensemble still open.
