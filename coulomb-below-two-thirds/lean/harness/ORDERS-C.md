@@ -147,3 +147,12 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - `regular_pairs` is restated there with the order `∃ mt, ∀ C' m', ∃ c N₀` (`FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs`): prove that form.
 - The general tuple test is proved here: `Section7/Proofs/TutTest` (`tut_tuple_test`, `tut_remove`, `tut_count`, `tut_shell`), pushed with the next batch. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay with my writers.
 - Yours: `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum`, `long_lists` and the remaining outer nodes, `regular_pairs`, then `out_tests` as a separate proof module (I wire it in SignedNodes). `regular_pairs` and `long_lists` first, since `omitted_work` and `path_data_outer` wait only for them and for the array and exterior tests.
+
+## 2026-12-25 10:14 UTC — `regular_pairs` accepted; the statement of `repeated_sum` was false and is corrected
+
+- **`regular_pairs`.** `omi_regular_uniform` has exactly the form wanted here; it is wired in the next batch.
+- **`repeated_sum`, second conjunct (= field `PropSums.repeated` in `RestartDefs`): FALSE as it stands on main.** `Tw` integrates over all of `[α,θ]` with the prefactor `q τ`, including the step, where the text keeps `q h`. On the step the past edge `ik` and `Θ_{ik}` may come from the same encounter, and the sum is of order `N τ · q τ h / R`. **Corrected form:** replace `charge N * L.I.h ^ 2 / scRf N` by `charge N * scTau N * L.I.h / scRf N` in `PropSums.repeated`, and `scTau L.nn + L.I.h ^ 2 / scRf L.nn` by `scTau L.nn + scTau L.nn * L.I.h / scRf L.nn` in `repeated_sum`. The users `PthPropScale` and `PthPropEstimate` have been recompiled here with the new form. I make the change on main with the next batch: do **not** edit `RestartDefs` or `ArrayNodes`, but prove the corrected form as an explicit statement in your proof module.
+- For `matrix_sum` the coincidence terms use the corrected bound, times `h² B_*`; there is room.
+- **`ext_sum`**: do not apply `weighted_impulse` to the fine weights `q/z²` (one pair at `z = ε` violates the ball mass on the outer level). Coarse weights `q/R²` first, then the offsets, as in the text.
+- **`near_sum`**: "disjoint tuples times degree" is not enough in all classes; count only targets which have a fine partner, and use the additive upper tail `C (mean + p Δ)`.
+- `matrix_sum`, `out_tests` and the outer nodes have not been fully audited here: report at once any clause which looks false.
