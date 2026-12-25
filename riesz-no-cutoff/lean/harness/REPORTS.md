@@ -3017,3 +3017,9 @@ CLOSED exact eq:param-der: `RieszChaos.ProofsB.w1_perturb_parameter_regularity (
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/UniformShortFrame
 Constructs a common-Lipschitz measurable exact frame, with its globally clamped auxiliary flow exposed separately. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortFrameClampedConvolution
+Proves the needed lag convolution bound on the clamped auxiliary flow without extending the physical density. Pinned Lake build and standard-only axiom check passed.
+
