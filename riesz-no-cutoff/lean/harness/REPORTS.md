@@ -1412,3 +1412,7 @@ MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent i
 ### Dot P — 2026-12-25 18:19 UTC — actual initial-force-weighted later visit
 
 `mid_force_weighted_visit` (MidForceWeightedVisit.lean) proves ∫_visit |K(ζ−x)| dμ_s ≤ C a³ max(a,|r−s|)^(-α) for the actual Vlasov flow and *arbitrary* ζ, uniformly for short times, 0<a≤1 and α≤2. This is the two-time factor from the manuscript, including the Coulomb endpoint. Uses independent-center geometry, the exact initial-law radial integrability, and normalized layer cake; no loss or velocity cap. Strict build and standard axioms. The remaining weighted impulse estimates now reduce to integrating this row over time and summing enlarged shells.
+
+### Dot P — 2026-12-25 18:21 UTC — sharp weighted-visit time integral
+
+`mid_weighted_visit_time` gives ∫₀ᴸ max(a,u)^(-α) du ≤ (1+1/(α−1)) a^(1−α) for any horizon, α>1. Thus multiplication by a^(3−α) gives exactly a^(4−2α), uniformly at α=2. Strict build, standard axioms.
