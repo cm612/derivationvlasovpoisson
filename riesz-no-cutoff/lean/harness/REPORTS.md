@@ -920,3 +920,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:00 UTC — N3 co-moving variations
 
 `mid_common_velocity_variation` in MidVariation.lean, with `mid_flow_lip` and `mid_single_velocity_variation`: for every launch time, common increment a changes the relative positions by at most C u³‖a‖ and relative velocities by C u²‖a‖. Absolute velocities unrestricted; free part cancels exactly. Strict Lean compile and all three transitive axiom checks pass, standard axioms only.
+
+### Dot P — 2026-12-25 15:02 UTC — N3 active residence
+
+`mid_active_residence` (MidResidence.lean): on sufficiently short L, the time measure of relative separation ≤r and speed ≥ν along any two reference characteristics is at most 10r/ν. Uses the Lipschitz force and restart at the first of any two active visits; no L/ν restriction, no absolute velocity bound. Strict module build and transitive axiom audit pass (standard three only).
