@@ -813,3 +813,7 @@ Section7/Proofs/OutOImpPointWeighted.lean and OutOImpPoint.lean supply `ChaosF.P
 ### 2026-12-25 15:59 UTC — Bound the outer step kernel at the restart radius
 
 Section7/Proofs/OutOMatKernel.lean and OutOMatGap.lean supply the kernel and gap estimates. In particular `ChaosF.Proofs.out_o_mat_gap_kernel F L b Z hE ht hN hO hsm₁ hsm₂ S₀ hlist i j hi hj hij` bounds h² B at radius r by 16 N^(−10000 η) on S₀. Its smallness hypotheses are explicit. No open theorem assumption. Four public declarations passed isolated builds and #print axioms with propext, Classical.choice and Quot.sound. Local maxHeartbeats 500000 in OutOMatGap. No statement issue. C3 handles selection, C2 four labels, C6 partner. C1, C4 and C5 have delivered their current proofs.
+
+### 2026-12-25 15:59 UTC — Prove the fixed radius five-label outer matrix estimate
+
+Section7/Proofs/OutOMatFive.lean supplies `ChaosF.Proofs.out_o_mat_five_event P Bs T pad Cf cf κ hκ` at fixed radius with the price restricted to pr ≤ rr. The free leaf mean is O(q h r). Eight public declarations passed isolated compilation and #print axioms with propext, Classical.choice and Quot.sound. Two local maxHeartbeats settings of 750000. No open theorem input. Uniform selection and deterministic expansion remain. No new statement issue. C3 continues five labels, C2 four labels, C6 partner. C1, C4 and C5 have delivered their current proofs.
