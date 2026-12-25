@@ -2280,3 +2280,7 @@ mid_joint_derivative_partials derives the two velocity partial derivatives and f
 ### Dot P — 2026-12-25 23:37 UTC — N9: identify free derivative in full differential at endpoints
 
 mid_joint_free_derivative compares the checked free characteristic derivative and the joint differential using uniqueness on Icc 0 T. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:38 UTC — N9: actual retained instantaneous force first rows
+
+mid_retained_first_row gives joint measurability, exact centering, uniform first rows in both orientations and pointwise finite bound of actual retained R. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
