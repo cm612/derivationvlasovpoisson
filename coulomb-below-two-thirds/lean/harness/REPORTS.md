@@ -1993,3 +1993,16 @@ The next 12 modules compile in the pinned environment, strict direct Lean as abo
 - CurShiftStarTrim: cur_star_trim, cur_ordered_pair_swap (sparse star trimming including third-source incidence and ordered-pair reversal).
 
 Still to check: short coarse envelope (positive interval Markov composition has an elaboration timeout, degenerate interval and occupation mean are proved in the draft); the four kernel means, then concrete fine-family conditional product, confidence event, and final scale assembly. No frozen statements changed.
+
+### P — 2026-12-25 10:25 UTC — cur_shift simultaneous event and per-shell estimates proved
+
+17 more new modules passed strict pinned Lean and imported `#print axioms` checks; **44 declarations**, all [propext, Classical.choice, Quot.sound].
+- CurShiftCoarseVisit: curCoarseVisit, cur_coarse_visit_of_hit, cur_coarse_visit_time_meas, cur_coarse_visit_meas, cur_coarse_visit_prob (actual length b-a, including b=a).
+- CurShiftFineEvent: curShiftFine, cur_shift_rel_swap/dz_swap/y_swap, cur_shift_fine_symm/meas/coarse.
+- CurShiftFineCondition, FrozenShellCap: cur_fine_conditional_product, cur_frozen_shell_cap.
+- CurShiftPairCombined: curFinePrice, curFineWorkPrice, curMultCount, cur_shift_pair_combined.
+- CurShiftKernelTransport, KernelMean: cur_shift_transport_kernel/indicator, curShiftKernel, cur_shift_kernel_mean (all four kernel means).
+- CurShiftWeightMoment, TripleDef, TripleEvent, MassDef, AllEvents: curShiftLocalW, cur_shift_weight_moment, curShiftTriple, cur_shift_triple_event, curShiftMean, curShiftMass, cur_shift_all_events. Thus the simultaneous measurable weighted confidence event for both actual arrays, all shells and all four costs is proved, including adaptive weights and arbitrary third sources.
+- CurShiftPriceDegree, ShellMatrices, ShellDense, ShellTest, ShellSparse: cur_price_degree, cur_shift_fine_near, curRow, curFineMatrix, cur_row_nonneg/sum, cur_degree_weight, cur_dummy_sum/rows, cur_star_test_sum_fin, CurStarEvent, cur_triple_star_eq, cur_fine_matrix_rows, cur_shift_dense_shell, cur_shift_sparse_shell. The per-shell dense estimate and sparse receiver trim are now formalized.
+
+Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.
