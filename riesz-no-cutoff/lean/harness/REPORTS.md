@@ -3110,3 +3110,8 @@ Normalized mass forces the actual tangent density to have zero integral, includi
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinFieldParameter
 The uncut Coulomb field differentiates under the integral on a closed coordinate interval. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateDensityEnvelope
+Uniform coordinate scores and Hessians yield density and derivative envelopes. Pinned Lake build and standard-only axiom check passed.
+
