@@ -1070,3 +1070,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_posterior_pointwise_fixed` checks both definitions using the exact Radon–Nikodym densities and the identity marginal at k=N. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — integrate the active block posterior over the other blocks
+
+`infoGram_average_independent_block` applies the product-law Fubini step with a.e. agreement, so the averaged posterior bound passes to the full data law. Pinned Lean build and transitive standard-axiom audit passed.
+
