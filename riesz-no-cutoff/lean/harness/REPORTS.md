@@ -1952,3 +1952,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:46 UTC — N6 final coefficient count
 
 `mid_N6_total_sum`: exact whole inner-force first-norm rate L+N²R from grouped linear L and per-quadruple remainder R (the latter includes N⁻²). No loss by union bound. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:48 UTC — N7 fixed-cutoff outer force
+
+`mid_outer_force_uniform` legitimizes Bochner integrals by crude fixed-cutoff bound; no quantitative N7 estimate uses this in place of the sharp outer-force second row. Strict Lean and standard transitive axioms.
