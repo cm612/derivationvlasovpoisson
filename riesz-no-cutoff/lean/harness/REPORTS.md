@@ -1776,3 +1776,7 @@ Strict Lean, standard axioms: `mid_shifted_difference_single_of_rows` gives exac
 ### Dot P — 2026-12-25 20:33 UTC — N4 actual shifted-difference single projections
 
 Strict Lean and standard axioms: `mid_shell_shifted_single` proves both actual shifted-difference single projections for true shlP gradient, true n2A/N, and true A or LU impulse. Rate C L J² B^(2d) M/N before division by L. Only exact M3 second-gradient derivative regularity and row remain explicit; all A/U products, measurability, finite gradient bounds are discharged.
+
+### Dot P — 2026-12-25 20:36 UTC — N4 synchronized actual common-shift majorant
+
+Strict Lean and standard axioms: `mid_physical_common_majorant` chooses the same shell-enlargement constant K in actual A/N smallness and physical translated impulse majorant, supplies product-law change cost E, and uniform squared majorant row C₂ L J² B^(2d) for all chord parameters. This removes any mismatch between existential translation and majorant constants.
