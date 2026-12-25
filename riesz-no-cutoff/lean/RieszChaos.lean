@@ -103,6 +103,8 @@ public import RieszChaos.Estimates.Schatten
 public import RieszChaos.Estimates.Backward
 public import RieszChaos.Estimates.Mid
 public import RieszChaos.Estimates.Sign
+public import RieszChaos.ProofsB.Sign.SignZeroCorollary
+public import RieszChaos.ProofsB.Sign.SignVisitCurve
 public import RieszChaos.Estimates.LimitsRemark
 public import RieszChaos.Variants.ZeroDensity
 public import RieszChaos.Main.TheoremOverlap
