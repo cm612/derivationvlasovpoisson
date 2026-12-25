@@ -3270,3 +3270,8 @@ The cutoff-valid posterior densities are jointly measurable and produce the exac
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorCube
 The posterior cube bound holds for the regular-cutoff flow as well as the singular flow. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorLarge
+The large-population Gaussian posterior estimate uses only the exact, kernel-independent transport interface. Pinned Lake build and standard-only axiom check passed.
+
