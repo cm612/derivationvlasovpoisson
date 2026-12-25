@@ -3360,3 +3360,8 @@ Field jet estimates from the weighted densities. Pinned Lean build and fresh axi
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardPathBounds
 Controls joint path slopes and the top derivative. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardTransportStep
+Estimates transport of the first and top derivatives. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
