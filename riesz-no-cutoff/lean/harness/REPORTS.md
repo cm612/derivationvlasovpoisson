@@ -1700,3 +1700,7 @@ Strict Lean and standard axioms: `mid_primitive_direction_bound` gives a uniform
 ### Dot P — 2026-12-25 20:05 UTC — N4 pair-to-velocity derivative adapter
 
 Strict Lean and standard axioms: `mid_pair_velocity_slice` gives exact velocity derivative of a differentiable pair kernel using the canonical injection (0,v;0). Abstracting the kernel resolves the nested-product typeclass issue in direct physical elaboration.
+
+### Dot P — 2026-12-25 20:06 UTC — N4 abstract primitive velocity regularity adapter
+
+Strict Lean and standard axioms: `mid_pair_velocity_reg` obtains all slice differentiability, pair measurability, measurable slice derivative, and uniform derivative bound from pair differentiability and directional bound, preserving the constant.
