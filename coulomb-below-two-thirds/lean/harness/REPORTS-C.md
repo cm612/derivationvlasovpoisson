@@ -1185,3 +1185,7 @@ Part B, VarSup/RapidMoment. C3 varSup_rapid_moment hf hc h from tenth-power deca
 ### 2026-12-25 17:43 UTC — Control the time variation of the Vlasov density on the closed interval
 
 Part B, VarSup/ReferenceRate. Coordinator varSup_reference_deriv and varSup_reference_dist use the classical equation, spatial derivative decay and a field bound. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:46 UTC — Control the field and spatial row by a common decay constant
+
+Part B, VarSup/FieldRow. C5 varSup_field_row hα C hc for any positive measurable density obeying the chosen decay bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–6 and coordinator next family and information gap. No closure of theorem_variant_supercritical.
