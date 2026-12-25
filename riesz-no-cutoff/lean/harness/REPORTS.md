@@ -1976,3 +1976,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:57 UTC — N6 complete physical inner force estimate
 
 `mid_N6_total_actual`: full N^{-2} distinct four-mark translated difference against the physical centered inner force, either source i or j, at the exact rate C e^(1+d) [H sqrt N sqrt L J B^d + M L J² B^(2d)]. Substitute H=M₁ and M=(h/r)M₁; matches N6 with no N-power loss. Only M3 first derivative and second derivative of vector g rows and legitimacy explicitly required. Strict Lean and transitive #print axioms standard three.
+
+### Dot P — 2026-12-25 22:01 UTC — N7 k true vector projection
+
+`mid_N7_k_vector`: exact translated vector kernel at fixed i, zeroth k projection using centered A and exact second chord, with actual force row in m. Bound (R² M κ/N²)² where M is the Hessian second row (h/r)M₂. Only row inputs; no assumption on shift vs velocity width. Strict Lean and transitive standard axioms.
