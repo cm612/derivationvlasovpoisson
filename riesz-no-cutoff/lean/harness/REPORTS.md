@@ -930,3 +930,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W1 — 2026-12-25 14:51 UTC — eq:aff-mod, transport integral reduction
 
 `TransportIntegral.lean`: `w1_transport_L1_of_occupation` and `w1_transport_pointwise_ftc` passed the pinned Lean/Mathlib build and #print axioms (three standard axioms only). The transport derivative is integrated pointwise off one null set, then Tonelli gives C|b-a| from the uniform Eulerian L¹ rate C; endpoint atoms or extra configuration-wise bounds are unnecessary. The full fixed-affinity node still needs the Eulerian product derivative estimate O(N) and the exact pullback, which are being formalized. No frozen statement or other team's file changed.
+
+
+
+### W2 — 2026-12-25 14:58 UTC — identify Fisher difference with the adjoint tube compression
+
+`infoGram_tube_gap_identity` gives the exact compressed matrix identity; `infoGram_fixed_profile_gap` applies the proved tube theorem under the two score-frame identities. Its constants are profile-dependent; the uniform oscillatory encounter bound is still needed. Pinned Lean checked; transitive axioms standard only.
+
