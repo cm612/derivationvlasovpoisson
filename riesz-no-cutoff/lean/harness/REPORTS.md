@@ -3601,3 +3601,8 @@ Exact source 3ea49ea2 passed a fresh direct pinned replay (19434 jobs) and separ
 ### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/FullPosteriorOnCanonicalGrid
 Exact source a7ebafc3 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
 
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/SmoothFixedProductLaw
+Exact source f7b50fa0 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
