@@ -2804,3 +2804,9 @@ Reverse clock on actual path differentiates to precisely signed force and reinde
 ### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveInitialGram
 Identifies the normalized lattice initial Fisher matrix with the same centered L2 bump Gram used by the uncut comparison. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/FixedMixtureScore
+Differentiates the actual original-N mixed density, giving exact scalar weighting of the pure parameter score. Pinned Lake build and standard-only axiom check passed.
+
