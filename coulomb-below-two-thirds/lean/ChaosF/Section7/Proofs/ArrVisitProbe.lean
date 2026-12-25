@@ -12,7 +12,7 @@ namespace ChaosF.Proofs
 open Set MeasureTheory S6 S7
 open scoped ENNReal
 
-private theorem arr_visit_speed_shift {F : Pred} {N : ℕ} (P : Prof) (Bs : ℕ → ℝ)
+theorem arr_visit_speed_shift {F : Pred} {N : ℕ} (P : Prof) (Bs : ℕ → ℝ)
     (T pad Cf cf s : ℝ) (h : F.Setup s P Bs T pad Cf cf N)
     (hexp : Real.exp (max 1 Cf * scTau N) ≤ 2) (hr : 16 * scRf N ≤ scBf N)
     (U : ℝ) (hU : scBf N / 4 ≤ U) (w : Fin 2 → Phase) (ξ : Pos) (hξ : ‖ξ‖ ≤ 3)

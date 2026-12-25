@@ -44,7 +44,7 @@ lemma lngC_part_cover {α : Type} [DecidableEq α] (F : Finset α) (p : α → �
     _ = (lngC_slabCount (2*A) l : ℝ) * R := by simp [L]
     _ ≤ _ := mul_le_mul_of_nonneg_right (hb.trans (by rw [mul_div_assoc]; gcongr; norm_num)) hR
 
-theorem lngC_part_count (hN : 2 ≤ N) (h8 : 8 ≤ sc lngC_part_δ N)
+theorem lngC_part_count {N : ℕ} (hN : 2 ≤ N) (h8 : 8 ≤ sc lngC_part_δ N)
     {P : Pm} (hm : 4 ≤ P.m) (hP : 0 ≤ P.Lc N)
     (hL : P.Lc N ≤ sc lngC_part_δ N)
     {D : Block N} (hf : lngC_PartFlow D) (htf : D.tf ≤ 2*sc xT N)

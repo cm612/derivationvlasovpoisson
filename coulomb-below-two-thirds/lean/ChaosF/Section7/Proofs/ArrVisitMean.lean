@@ -16,19 +16,27 @@ open scoped ENNReal
 
 private theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (p : Ω → Ω → Prop) (D : ℝ≥0∞)
+    (V : Set Ω) (hV : MeasurableSet V)
     (hm : MeasurableSet {w : Fin 2 → Ω | p (w 0) (w 1)})
     (h : ∀ x, μ {y | p x y} ≤ D) :
-    (Measure.pi fun _ : Fin 2 => μ) {w | p (w 0) (w 1)} ≤ D := by
+    (Measure.pi fun _ : Fin 2 => μ) {w | w 0 ∈ V ∧ p (w 0) (w 1)} ≤ D * μ V := by
   let e := MeasurableEquiv.piFinTwo (fun _ : Fin 2 => Ω)
   have he := measurePreserving_piFinTwo (fun _ : Fin 2 => μ)
-  let A : Set (Ω × Ω) := {z | p z.1 z.2}
-  have hA' : e ⁻¹' A = {w : Fin 2 → Ω | p (w 0) (w 1)} := rfl
+  let A : Set (Ω × Ω) := {z | z.1 ∈ V ∧ p z.1 z.2}
+  have hA' : e ⁻¹' A = {w | w 0 ∈ V ∧ p (w 0) (w 1)} := rfl
   have hA : MeasurableSet A := by
     have hc : e.symm ⁻¹' (e ⁻¹' A) = A := by ext; simp
     rw [← hc,hA']
-    exact e.symm.measurable hm
+    exact e.symm.measurable ((measurable_pi_apply 0 hV).inter hm)
   rw [← hA', he.measure_preimage hA.nullMeasurableSet, Measure.prod_apply hA]
-  exact (lintegral_mono h).trans_eq (by simp)
+  calc
+    _ ≤ ∫⁻ x, V.indicator (fun _ => D) x ∂μ := by
+      apply lintegral_mono
+      intro x
+      by_cases hx : x ∈ V
+      · simpa only [A,preimage_setOf_eq,mem_setOf_eq,hx,true_and,indicator_of_mem] using h x
+      · simp [A,hx]
+    _ = D * μ V := by rw [lintegral_indicator hV,lintegral_const,Measure.restrict_apply_univ]
 
 private theorem arr_visit_velocity {F : Pred} {N : ℕ} (s : ℝ) (P : Prof)
     (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (h : F.Setup s P Bs T pad Cf cf N)
@@ -42,13 +50,14 @@ private theorem arr_visit_velocity {F : Pred} {N : ℕ} (s : ℝ) (P : Prof)
   simpa only [Pred.rel,Pred.path,Z,ite_eq_left rfl,ite_eq_right hji] using
     cap_rel_vel_bound s Z P Bs T pad Cf cf h i j t ht
 
-theorem arr_visit_mean (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+theorem arr_visit_mean_restrict (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s b T' : ℝ),
       N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ U : ℝ, scBf N / 4 ≤ U →
+      ∀ V : Set Phase, MeasurableSet V →
       (Measure.pi fun _ : Fin 2 => RepulsiveChaos.markLaw F.E.f s)
         (arr_probe_coarse N F s b T' (fun w =>
-          ‖(F.E.φ F.α s (w 0) - F.E.φ F.α s (w 1)).2‖ ≤ 4*U)) ≤
-        ENNReal.ofReal (C*scTau N*scRf N^2*U^4) := by
+          w 0 ∈ V ∧ ‖(F.E.φ F.α s (w 0) - F.E.φ F.α s (w 1)).2‖ ≤ 4*U)) ≤
+        ENNReal.ofReal (C*scTau N*scRf N^2*U^4) * RepulsiveChaos.markLaw F.E.f s V := by
   obtain ⟨N₁,hpad⟩ := arr_probe_window P Bs T pad Cf cf
   obtain ⟨N₂,hscales⟩ := pth_work_scales Cf
   let D := coarseMassK Cf cf + Cf*RepulsiveChaos.spatialBallConstant^2
@@ -58,7 +67,7 @@ theorem arr_visit_mean (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
     dsimp [C]
     positivity
   refine ⟨C,hC,N₁+N₂,?_⟩
-  intro F N s b T' hN h U hU
+  intro F N s b T' hN h U hU V hV
   have hτpad := (hpad F N s (by omega) h).1
   have hsmall := (hscales N (by omega) h.two).1
   have hCf := h.env.data.C_pos
@@ -101,7 +110,13 @@ theorem arr_visit_mean (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
       (hw F.α (hwin ⟨le_rfl,h.ok.order⟩))).1
     exact measurableSet_le (((hc.comp (continuous_apply 0)).sub
       (hc.comp (continuous_apply 1))).snd.norm.measurable) measurable_const
-  refine arr_visit_fin_two μ p _ (arr_probe_coarse_meas s P Bs T pad Cf cf h hτpad b T' _ hQ) ?_
+  have heq : arr_probe_coarse N F s b T' (fun w : Fin 2 → Phase =>
+      w 0 ∈ V ∧ ‖(F.E.φ F.α s (w 0)-F.E.φ F.α s (w 1)).2‖ ≤ 4*U) =
+      {w | w 0 ∈ V ∧ p (w 0) (w 1)} := by
+    ext w
+    simp only [arr_probe_coarse, mem_setOf_eq, p, and_assoc]
+  rw [heq]
+  refine arr_visit_fin_two μ p _ V hV (arr_probe_coarse_meas s P Bs T pad Cf cf h hτpad b T' _ hQ) ?_
   intro w₀
   have hsub : {w₁ | p w₀ w₁} ⊆ {w₁ : Phase | ∃ t ∈ Icc F.α (F.α+scTau N),
       ‖(F.E.φ t s w₀).1-(F.E.φ t s w₁).1‖ ≤ 20*scRf N ∧
@@ -135,5 +150,22 @@ theorem arr_visit_mean (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
       apply mul_le_mul_of_nonneg_right _ hτ.le
       dsimp [C]
       linarith
+
+theorem arr_visit_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s b T' : ℝ),
+      N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ U : ℝ, scBf N / 4 ≤ U →
+      (Measure.pi fun _ : Fin 2 => RepulsiveChaos.markLaw F.E.f s)
+        (arr_probe_coarse N F s b T' (fun w =>
+          ‖(F.E.φ F.α s (w 0) - F.E.φ F.α s (w 1)).2‖ ≤ 4*U)) ≤
+        ENNReal.ofReal (C*scTau N*scRf N^2*U^4) := by
+  obtain ⟨C,hC,N₀,hh⟩ := arr_visit_mean_restrict P hP Bs T pad Cf cf
+  refine ⟨C,hC,N₀,?_⟩
+  intro F N s b T' hN h U hU
+  have hs : s ∈ paddedWindow F.E.T pad := by
+    have hp := h.env.data.pad_pos
+    exact ⟨by linarith [h.ok.start,h.mem.1],by linarith [h.ok.stop,h.mem.2]⟩
+  haveI := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  simpa only [mem_univ,true_and,measure_univ,mul_one] using
+    hh F N s b T' hN h U hU univ MeasurableSet.univ
 
 end ChaosF.Proofs

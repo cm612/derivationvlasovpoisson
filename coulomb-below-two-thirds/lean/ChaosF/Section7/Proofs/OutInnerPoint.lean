@@ -19,7 +19,7 @@ the deviation. The inner part is paid by the prices at distance at most (d). -/
 theorem out_inner_point (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : ℝ)
     (hCf : 0 < Cf) :
     ∃ K : ℝ, 0 < K ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N →
-      ∀ (I : Step N) (E : Env), E.Good pad Cf cf → I.Inner → I.InTime E.T →
+      ∀ (I : Step N) (E : Env), E.Good pad Cf cf → I.Scales → I.InTime E.T →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ (back : Bool) (S S' : Finset (Fin N)), S' ⊆ S →
       ∀ (Λ L δ : ℝ) (m : ℕ), 0 ≤ Λ → 0 ≤ L → 0 ≤ δ → δ ≤ I.d / 8 →
       I.IsContactList E Z δ Λ m S → I.IsContactList E Z δ L m S' →
@@ -43,7 +43,7 @@ theorem out_inner_point (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : 
   refine ⟨129 + Cs, by positivity, max Nc Nd, ?_⟩
   intro N hN hN2 I E hE hI ht Z hZ back S S' hsub Λ L δ m hΛ hL hδ0 hδ hlist hlist' hprices
     hrelative i hi hmiss u hu hExt
-  have hscale : I.Scales := Or.inl hI
+  have hscale : I.Scales := hI
   obtain ⟨hh, _, hd, _, _⟩ := miss_step_scales I hN2 hscale
   have hε : 0 < E.ε N := by unfold Env.ε coreRadius; positivity
   have hεd : E.ε N ≤ I.d / 16 := hcore N (le_trans (le_max_left _ _) hN) hN2 E.β hE.beta I hscale

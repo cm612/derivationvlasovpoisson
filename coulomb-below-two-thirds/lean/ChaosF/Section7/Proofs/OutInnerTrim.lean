@@ -31,7 +31,7 @@ private lemma out_inner_bad {ι : Type} (S : Finset ι) (f : Bool → ι → ℝ
 
 theorem out_inner_trim {N : ℕ} (hN : 2 ≤ N) (I : Step N) (E : Env) (χ : ℝ → ℝ)
     (_hχ : RadialCutoff χ) {pad Cf cf : ℝ} (_hE : E.Good pad Cf cf) (ht : I.InTime E.T)
-    (hI : I.Inner) (Z : ℝ → Config N) (hZ : E.Solution Z) (S : Finset (Fin N))
+    (hI : I.Scales) (Z : ℝ → Config N) (hZ : E.Solution Z) (S : Finset (Fin N))
     (δ Λ Λ' M : ℝ) (m₁ : ℕ) (hS : I.IsContactList E Z δ Λ m₁ S)
     (hp : likelihoodScale N ≤ I.P) (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hM : 0 ≤ M)
     (hFast : ∀ u ∈ Icc I.a I.b,
@@ -44,7 +44,7 @@ theorem out_inner_trim {N : ℕ} (hN : 2 ≤ N) (I : Step N) (E : Env) (χ : ℝ
       I.IsContactList E Z δ (3 * ((1 + logScale N ^ 2) * (Λ + (m₁ : ℝ) * (4 * Λ' + 2 * M)) + Λ')) m₁ S' ∧
       ∀ back, ∀ i ∈ S', I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S i ≤
         I.h * (charge N / I.d ^ 2 + I.h) := by
-  obtain ⟨hh, _, hd, _, _⟩ := miss_step_scales I hN (Or.inl hI)
+  obtain ⟨hh, _, hd, _, _⟩ := miss_step_scales I hN hI
   let K := outForce χ E.ζ (E.ε N) I.d
   let c := I.h * (charge N / I.d ^ 2 + I.h)
   have hq : 0 ≤ charge N := by unfold charge; positivity

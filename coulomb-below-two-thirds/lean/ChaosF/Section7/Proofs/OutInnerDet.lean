@@ -55,7 +55,7 @@ theorem out_inner_det (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : 
     hδ.trans ((mul_le_mul_of_nonneg_right he hd.le).trans_eq (by ring))
   obtain ⟨U, hU, htest⟩ := out_inner_tests I E χ Z htE hh hd hp B' m' hB'.le hL hData
   have hm := hmiss E hE hET N (by omega) hN2 I (Or.inl hI) ht Z hZ δ S hδd hS.source
-  obtain ⟨S', hsub, hdis, hraw, hrow⟩ := out_inner_trim hN2 I E χ hχ hE htE hI Z hZ S
+  obtain ⟨S', hsub, hdis, hraw, hrow⟩ := out_inner_trim hN2 I E χ hχ hE htE (Or.inl hI) Z hZ S
     δ (B*L^m) (B'*L^m') (A*L^l) m₁ hS.source hp (by positivity) (by positivity) (by positivity)
     hFast hm U hU
   specialize htest S' (fun i hi => mem_compl.mpr (Finset.disjoint_left.mp hdis hi))
@@ -97,7 +97,7 @@ theorem out_inner_det (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : 
   · intro b i hi u hu
     have ha : 0 ≤ a0 I.d N := by unfold a0 scD likelihoodScale charge; positivity
     have hpr := contact_prices_restrict I E hE htE hN2 hh b _ _ _ hsub _ (D*L^k) hBD (hS.prices b).1
-    refine (hpoint N (by omega) hN2 I E hE hI htE Z hZ b S S' hsub
+    refine (hpoint N (by omega) hN2 I E hE (Or.inl hI) htE Z hZ b S S' hsub
       (B*L^m) (D*L^k) δ m₁ (by positivity) (by positivity) hδ0 hδd hS.source hret hpr
       ?_ i hi (hrow b i hi) u hu ?_).trans
       (mul_le_mul_of_nonneg_right hKC (add_nonneg (by positivity)
