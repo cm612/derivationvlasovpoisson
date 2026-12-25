@@ -3925,3 +3925,7 @@ Uniform translated L1 bound for all allowed K_N including zero cutoff, independe
 ### W1 — 2026-12-25 20:25 UTC
 
 Actual variant kernel measurability and same-order joint convolution jets; constant independent of parameter dimension, force exponent and cutoff. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
+
+### W1 — 2026-12-25 20:25 UTC
+
+Actual K_N Vlasov field on each time slice has same-order quantitative joint jets with all constants uniform over alpha,rho and parameter dimension. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
