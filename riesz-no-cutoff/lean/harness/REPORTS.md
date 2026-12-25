@@ -4361,3 +4361,7 @@ integrable genuine parameter density derivative and exact mass-zero and field de
 ### W1 — 2026-12-25 22:30 UTC
 
 velocity parameter continuity from uniform density and Hessian bounds. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+exact dominated reference log quotient derivative. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
