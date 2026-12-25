@@ -3570,3 +3570,8 @@ Returning to the explicit inputs of `theorem_fixed_distribution`. For the same c
 ### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricMesh
 Exact source 2a3e2e32 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
 
+
+
+### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricTail
+Exact source d797a0fc passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
