@@ -1679,3 +1679,6 @@ Exact local summability certificate from the one-law positive-part blocks. Still
 
 ### 2026-12-25 17:54 UTC — W2 Dense: ProfileSeries
 Absolute summability at every derivative order yields an actual convergent smooth perturbation series via the closed jet embedding. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ContinuousBlockSeries
+Uniform summable bounds on every derivative norm give a continuous common profile perturbation map. Pinned Lake build and standard-only axiom check passed.
