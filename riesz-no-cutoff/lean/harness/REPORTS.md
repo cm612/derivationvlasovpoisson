@@ -3255,3 +3255,8 @@ Both singular and regular variant Newton flows satisfy the same measurable and v
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorMeasure
 The general flow interface gives the exact posterior density and affinity identities. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorGood
+The configuration good-point bound uses only the almost-everywhere inverse identity and hence also holds with positive cutoff. Pinned Lake build and standard-only axiom check passed.
+
