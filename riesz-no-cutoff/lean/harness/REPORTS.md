@@ -1624,3 +1624,7 @@ Strict Lean and standard axioms: `mid_centered_second_velocity_derivative` is th
 ### Dot P — 2026-12-25 19:34 UTC — N2 actual second-mark impulse derivative
 
 Strict Lean and standard axioms: `mid_actual_impulse_second_velocity_derivative` differentiates the true centered weighted A/LU in its second starting velocity, justified by bounded dominated differentiation at each fixed cutoff.
+
+### Dot P — 2026-12-25 19:36 UTC — N2 actual second-velocity impulse rows
+
+Strict Lean, standard axioms: `mid_actual_second_impulse_derivative_rows` proves the two orientations of the second-mark A/LU derivative at C (J+1) L² B^d.
