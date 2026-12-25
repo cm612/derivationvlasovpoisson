@@ -1195,3 +1195,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredSchatten
 
 `infoGram_centered_schatten` compresses Hilbert–Schmidt errors into the original unnormalised centred-bump family without a dimension factor. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: CenteredGap
+
+`infoGram_centered_gap` absorbs the propagator remainder by increasing the mesh threshold at fixed frequency, preserving a frequency-independent coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
