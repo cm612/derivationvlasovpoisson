@@ -1151,3 +1151,7 @@ Part B, VarSup/Hellinger. C3 varSup_hellinger uses nonnegative integrable densit
 ### 2026-12-25 17:38 UTC — Express the affinity by the transported density
 
 Part B, VarSup/AffinityFormula. C6 varSup_joint_prob and varSup_affinity_formula for measurable positive probability densities and a particle flow. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C2 C4 pair and product bounds, coordinator time modulus, C1 C3 C5 C6 reference and information estimates. Independent uniform operator audit passed for a single profile.
+
+### 2026-12-25 17:40 UTC — Integrate the weighted ordered pair sum under the product law
+
+Part B, VarSup/PairRate. C2 varSup_pair_rate with measurable weights, uniform row bound and N ≥ 2. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
