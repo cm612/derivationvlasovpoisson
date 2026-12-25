@@ -300,3 +300,63 @@ The isolated whole PathNodes file with the term passed the independent audit. No
 Added in Section7/Proofs — PthRows, PthImpulse, PthUnclipped, ArrProbeGlue, OutAffineTop and OutAffineConvex. The latter three modules built in Lake and their four theorems passed the standard axiom check. They establish the shift identity for a matching and the convexity estimate for sums of top projections.
 
 C1 continues the block summation for inner_pairs and C2 assembles sparse data for long_inherited. C3 continues the slab estimates, C4 the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:13 UTC — sparse data and slab summation, isolated check only
+
+Sixteen confirmed closures. No new closing term. Added Section9/Proofs/LngAInhCrowd, LngAInhRegOne, LngAInhRegTwo, LngAInhSlab, LngBInhFree, LngBInhGiven, LngBInhSizes, LngBInhSparseData, LngBInhWork and LngCAssemble. All thirteen public results passed isolated checks with only propext, Classical.choice and Quot.sound. Full Lake verification is pending. No heartbeat increases or new statement issues.
+
+`ChaosF.Proofs.lngB_inh_sparse_data hfixed ζ hζ T pad Cf cf r hr` supplies Sparse.Given under the explicit hypothesis `hfixed : Work.FixedUnif`. The slab assembly lemma takes the individual capacity and weight bounds explicitly.
+
+C1 continues the omitted-pair bounds, C2 applies the sparse estimate, C3 specializes slab assembly to shellB, C4 continues the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:18 UTC — shift_small and conditional inner_pairs, isolated check only
+
+Sixteen closures confirmed. The independently audited import for shift_small is `ChaosF.Section7.Proofs.PthShiftSmall`. The closing term is `ChaosF.Proofs.pth_shift_small P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Whole PathNodes checked with the isolated RestartDefs copy importing PredDefs in place of PredNodes. The file sets backward.isDefEq.respectTransparency false.
+
+The independently audited import for inner_pairs is `ChaosF.Section9.Proofs.OmiInnerPairs`. The term is `ChaosF.Proofs.omi_inner_pairs ζ hζ T pad Cf cf a ha r hr (ChaosF.macro_score ζ hζ T pad Cf cf a ha r hr)`. Conditional on macro_score, still open. Whole OmittedNodes checked with its exact instantiated statement as hmacro, using hmacro as the last argument. Run.scoreWork is unfolded in the helper. The relative cutoff error is of order N^(-117239/1000000).
+
+Added Section7/Proofs/PthShiftSmall and Section9/Proofs/OmiInnerPair, OmiInnerCap, OmiInnerIntegral, OmiInnerSum, OmiInnerPartition, OmiInnerGain, OmiInnerPairs and LngCShellAssemble. The latter specializes assembly to shellB given local slab estimates and a weight budget. All sixteen public declarations and both isolated node checks use only propext, Classical.choice and Quot.sound. Full Lake checks pending. No heartbeat increase or new statement issue.
+
+C1 splits regular components, C2 continues the sparse estimate, C3 the local shell capacities, C4 the matching probe, C5 the corrected top projections and C6 path_diff.
+
+## 2026-12-25 01:27 UTC — coef_change, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthCoefChange`. The closing term is `ChaosF.Proofs.pth_coef_change P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The isolated whole PathNodes file using RestartDefs with PredDefs in place of PredNodes passed the independent audit. Only propext, Classical.choice and Quot.sound for the node and all 29 public declarations checked in this batch. Official PathNodes build pending. No heartbeat changes. PthPathDiff sets backward.isDefEq.respectTransparency false.
+
+The squared estimate is 16 Λ₁² Λ₀ τ h. With c = 1/100 the remaining squared margins after log absorption are 9944 η and 51241 η. The coefficient argument is at L8362–8380 in the current TeX. The reference to L8330–8352 is stale. No change of statement requested.
+
+Added Section7/Proofs/PthCoefChange, PthCoefDev, PthCoefGain, PthCoefSum, PthCoefSupport, PthPathDiff, ArrProbeVolume, OutAffineProjection, OutAffineLabel and Section9/Proofs/LngCShellLocal, OmiRegularSplit. The two affine modules and ArrProbeVolume built in Lake. ArrProbeVolume takes the fixed-family probe volume estimate explicitly. LngCShellLocal requires slab witnesses with budget, capacity and support estimates.
+
+C1 compares the two suffix weights, C2 continues long_inherited, C3 the local capacities, C4 the matching probability, C5 the labelled affine partition and C6 the single-orientation path difference.
+
+## 2026-12-25 01:35 UTC — path_diff and conditional suffix_inner, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthPathCompare`. The closing term is `ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The proof retains twice the time-weighted direct impulse and adds the past difference only for the backward comparison.
+
+Import `ChaosF.Section7.Proofs.PthSuffixInner` for the conditional term `ChaosF.Proofs.pth_suffix_inner P Bs T pad Cf cf χ hP hχ (propagation P Bs T pad Cf cf χ hP hχ) (suffix_compare P Bs T pad Cf cf χ hP hχ)`. Both dependencies remain open. Checked with their exact instantiated statements as hprop and hcomp. The excluded pairs are preserved and the final exponent is min(u,v/2)/2 for suffix and propagation exponents u and v.
+
+Added Section7/Proofs/PthPathOrientation, PthPathCompare, PthInnerTw, PthInnerGain, PthInnerTransfer and PthSuffixInner. Both whole PathNodes copies passed independent audit using the isolated RestartDefs with PredDefs in place of PredNodes. All ten public declarations and both isolated nodes use only propext, Classical.choice and Quot.sound. Official build pending. The first two files set backward.isDefEq.respectTransparency false. No heartbeat changes or new statement issues.
+
+C1 works on integrating the suffix bound, C2 on encounter entries, C3 on slab capacities, C4 on probes, C5 on the affine partition and C6 on suffix errors.
+
+## 2026-12-25 01:43 UTC — suffix_regular, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthSuffixRegular`. The closing term is `ChaosF.Proofs.pth_suffix_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The common ball uses c₂ = 1/(8(1+exp(max 1 Cf))) and 8ρ ≤ R. The resulting scale is ℓ²/τ on each level. The current inner argument is at L8337–8357. No new statement issue.
+
+Added Section7/Proofs/PthRegularFlow, PthRegularGeometry, PthRegularIntegral, PthRegularKernel, PthRegularWeight, PthSuffixError, PthSuffixPoint, PthSuffixRegular, OutAffineVariation and Section9/Proofs/LngBInhEncounter. OutAffineVariation also built with Lake. All nineteen public helpers and the isolated node use only propext, Classical.choice and Quot.sound. No heartbeat changes. PthSuffixError sets backward.isDefEq.respectTransparency false.
+
+C1 handles step integrals, C2 encounter separation, C3 local capacities, C4 probe probabilities, C5 variation estimates and C6 the step marker.
+
+## 2026-12-25 01:46 UTC — step_regular, isolated check only
+
+Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthStepRegular`. The closing term is `ChaosF.Proofs.pth_step_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The marker gives strict separation above 3R and c′ ≤ 1/8 keeps the physical separation above R. The combined bound has constant 32 max(1, Bs 1). Current references are L8058–8075, L8295–8303 and L8353–8357. No new statement issue.
+
+Added Section7/Proofs/PthStepIntegral, PthStepJoin, PthStepMarker, PthStepPhysical, PthStepPoint, PthStepRegular, PthStepSmall and PthStepTwo. The node and all twelve public helpers use only propext, Classical.choice and Quot.sound. PthStepMarker sets backward.isDefEq.respectTransparency false and sets maxHeartbeats 500000 locally for pth_step_marker.
+
+C1 handles projected visit durations, C2 encounter geometry, C3 slab capacities, C4 matching probes, C5 variation estimates and C6 shell coverage for work_diff.
+
+## 2026-12-25 01:56 UTC — work and encounter integrals, isolated check only
+
+Sixteen closures confirmed. No new node closing term. Added Section7/Proofs/PthWorkCore, PthWorkFine, PthWorkKernel, PthWorkMajorant, PthWorkOccupation, PthWorkProfile, PthWorkShell, PthWorkVelocity, PthWorkVisit and Section9/Proofs/LngBInhEncData, LngBInhEncIntegral, LngBInhEncSep. All 31 public declarations checked with only propext, Classical.choice and Quot.sound. No heartbeat changes. The Section 7 check uses the scratch RestartDefs import adjustment as before.
+
+For work_diff the one-sided comparison uses the closer endpoint and the profile integral on a shell is at most 28z/w. For long_inherited each encounter contributes at least one to the signed test integral. No additional open assumptions on these lemmas. The sparse argument still needs Work.FixedUnif. No new statement issue. C1 handles the coefficient comparison, C2 the encounter sum, C3 slab capacities, C4 probe probabilities, C5 variation estimates and C6 the speed scales.
