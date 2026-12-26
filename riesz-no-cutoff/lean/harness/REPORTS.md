@@ -2604,3 +2604,7 @@ Checked physical parts 9 and 10 uniformly at the actual raw budget, with only M3
 ### Dot P — 2026-12-26 00:55 UTC — N9: stronger exponent approximation interface
 
 Checked uniform polynomial-length exponent replacement with d minus d0 bounded by arbitrary eta and polynomial lower exponent at least one. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:55 UTC — N8: exact physical DA component
+
+Checked part 3 matches the already-verified physical D A term exactly at N^-2 normalization. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
