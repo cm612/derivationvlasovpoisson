@@ -2648,3 +2648,7 @@ The actual DA component is measurable, using checked primitive regularity. Lean 
 ### Dot P — 2026-12-26 01:09 UTC — N5: exact drift and spatial components
 
 Exact physical N5 components match shift statistics (spatial sign retained). Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:10 UTC — N9: physical part L2 to L1
+
+Generic physical part uniform second norm implies uniform extended first norm without any N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
