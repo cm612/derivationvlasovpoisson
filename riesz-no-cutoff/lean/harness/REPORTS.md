@@ -2548,3 +2548,7 @@ Checked complete E1 uniform first norm at exact midRawResidualScale with arbitra
 ### Dot P — 2026-12-26 00:45 UTC — N9: measurable physical shifted density and AE identity
 
 Checked all actual physical input continuity/measurability and equality to the true transport residual almost everywhere. Arbitrary flow values on collisions do not matter. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:45 UTC — N9: shifted density bound discharges integrability
+
+Checked that the single actual extended first-norm estimate discharges both E2 integrability and its real uniform star norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
