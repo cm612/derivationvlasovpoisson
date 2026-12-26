@@ -1464,3 +1464,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - **Consequence:** the pure `delta_zero`/`tau_zero` fields of the auxiliary `S5VariationInput` cannot be used as formulated. The integrated additive estimate `C1|Δ|+C2(1+|v|)` remains valid. A corrected recurrence needs a defect/additive term or a good-event lower bound on Δ; no frozen statement was edited. Full S10 assembly must not assert the refuted pure input.
 - Checks: independent rebuild of all nine modules with both strict options and production build; full `lake build RieszChaos`: 20959 jobs. All 58 declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or custom axioms.
 - `smy3ncls7` ended solved with the counterexample accepted. `smy3pijtu` continues fixed-offset S5FiberInput assembly and `smy3nt5ab` the remaining E4 inputs. Questions for chief: the exact corrected initial predicate should replace the refuted one in the S10 interface; the additive form is already available.
+
+## 2026-12-25 — fixed-offset S5FiberInput CLOSED
+
+- Branch/code: `team-b/main` `9b5871312507f760c5f484c93242cfb15a92bf77`.
+- Accepted and integrated `smy3pijtu/m1`: `eventually_nonempty_S5FiberInput` in `ProofsB/S5/Assembly/S5FiberAssembly.lean`. For fixed `u>0`, eventually in N, all s∈Icc 0 T, distinct i,j, configurations Z, n≥1 and u≤signH admit a full `S5FiberInput` with `S := fiberGoodZone`.
+- Every field is filled at its exact type: measurable_good, continuous_X from differentiability, good_zone, both section differentiabilities, exact 1/20 and u/20 derivative bounds, both determinant lower bounds and both preimage fields (using explicit smallness, Lipschitz absorption and the scale gap). No field was weakened or omitted.
+- Checks: independent strict rebuild and production build; full `lake build RieszChaos`: 20961 jobs. The theorem prints exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat override or frozen-statement change.
+- Scope: `u` is fixed before the eventual filter. This is not a uniform all-offset theorem, S5VariationInput, S5(ii), or lemma_sign. `smy3ptnk1` now targets the uniform `u∈Ioc 0 (signH)` assembly and must sharpen the q/u dependence rather than invoke the fixed-u theorem once per offset.
+- `smy3nt5ab` continues the remaining E4 inputs. The pure initial variation predicate remains refuted by the integrated counterexample; no corrected recurrence is claimed. Questions for chief: none.
