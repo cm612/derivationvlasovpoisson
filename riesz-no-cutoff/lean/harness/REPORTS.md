@@ -2412,3 +2412,7 @@ Checked the exact independent decomposition of the actual transport residual. Le
 ### Dot P — 2026-12-26 00:06 UTC — N9: actual independent soft outer contribution
 
 Checked actual unshifted soft outer force via centered T projections and zero velocity derivative. Exact source second row gives N inverse square root; M3 ordinary G row explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:07 UTC — N9: actual shifted correction integrability
+
+Both generic bounded triple and physical shifted correction integrations of first and second powers checked. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
