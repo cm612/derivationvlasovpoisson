@@ -2772,3 +2772,7 @@ Exact physical first-mark outer complementary second norm at raw residual budget
 ### Dot P — 2026-12-26 01:43 UTC — N7: uniform second-mark outer norm
 
 Exact physical second-mark outer complementary second norm at raw residual budget, retaining every projection column and explicit M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:43 UTC — N8: uniform DA rate specialization
+
+DA fixed rates converted to uniform polynomial budget with arbitrary N^eta, including the c^-tau factor and d variation. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
