@@ -2440,3 +2440,7 @@ Checked annular, outer, inner and slow source integrability separately against t
 ### Dot P — 2026-12-26 00:13 UTC — N9: exact Z norm conversion to L U
 
 Checked all four terms at the scale of L U, with at most fifth power of arbitrary loss factor. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:15 UTC — N9: actual centered omitted-force identity
+
+Checked exact physical K minus E minus R equals the sum of genuinely omitted soft outer, soft inner and slow centered kernels. No hard cutoff replacement. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
