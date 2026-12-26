@@ -2724,3 +2724,7 @@ Explicit actual vector-gradient M3 rows, with p rows only for sourceJ=true. Lean
 ### Dot P — 2026-12-26 01:33 UTC — N9: bundle exact primitive inputs
 
 Explicit M3 row interfaces matching the checked physical theorems; no assertion of their truth and no frozen statement change. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:34 UTC — N9: seven physical parts assembled
+
+All seven proved terms are integrated; only actual parts 3,4,5,8 remain as exact hypotheses, not axioms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
