@@ -1557,3 +1557,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild of all seven modules with both strict options; full `lake build RieszChaos`: 21111 jobs. Expanded the audit to all 36 declarations: exactly `[propext, Classical.choice, Quot.sound]`. `SharpFreeReference.lean` is a documented 475-line single-proof exception with declaration-local heartbeat 600000; no frozen statement changed.
 - Scope/limitations: no full StrongProfile counterexample to the pure C|Δ| bound is claimed. The sharp remainders can be used in the additive S5 interface, but actual recurrence construction, S5(ii), S10RowInputs, lemma_sign and unconditional S11 assembly remain open. `smy3sbr9s` ended solved.
 - `smy3ryzkn/m2` continues the physical fourth-moment estimate. Questions for chief: none.
+
+## 2026-12-26 — truncated quadratic terminal supremum CLOSED unconditionally
+
+- Branch/code: `team-b/main` `cab5dfc74c86bc406dc1171325d7e3283dc3735f`.
+- Accepted and integrated `smy3ryzkn/m2`: abstract `pairKernelAverage_fourth_le` with constants 100 and physical `truncatedQuadraticFourthMomentIncrement_proved`/`_predicate_proved`. The abstract bound handles N=1, separately centred bounded measurable kernels, iid slice moments, Hölder/Young cross terms, and requires no symmetry hypothesis.
+- Physical proof: uniform pointwise `L=4 CP Cq`, fixed-frame HS and row-L2 increment bounds `O(d sqrt(1+ell) min(sqrt Δ,Δ/sqrt d))`, pullback invariance of HS and row-square integrals, and absorption of the `N^(-1/2)L²K` term using `σ<1/6`. No fixed power of N is lost.
+- **Closure checked:** `M2FourthPair.Closing.exactCoulombTruncatedQuadraticSupBound_proved` instantiates the already integrated L4 assembly with the physical predicate and proves exactly `ExactCoulombTruncatedQuadraticSupBound D T`, with standard axioms. This is no longer a conditional reduction.
+- Checks: clean rebuild of all nine submitted modules with both strict options; production split into 12 modules and full `lake build RieszChaos`: 21137 jobs. All 38 declarations print exactly `[propext, Classical.choice, Quot.sound]`. Six split declaration blocks were verified byte-for-byte. `PhysIncrement.lean` is a documented 561-line single-proof exception; the other modules are below 450 lines.
+- Open: `exactCoulomb_identity` and `exactCoulomb_softerror_bound_truncated` remain. All four E4 inputs `hInc`, `hRes`, `hQuadTruncSup`, and `hQuadDiscSup` are now closed, so the next step is to assemble those with the main team's existing regularity/measurability results rather than prove new E4 estimates. `smy3ryzkn` ended solved.
+- `smy3sbr9s` also ended solved with the sharp initial interface. Questions for chief: none.
