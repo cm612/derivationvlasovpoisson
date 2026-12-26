@@ -2784,3 +2784,7 @@ Part 3 now fully measurable and at the exact uniform extended first-norm residua
 ### Dot P — 2026-12-26 01:45 UTC — N8: uniform actual soft mutual norm and L1
 
 Part 8 now at exact uniform residual budget, including real L2 projection estimate, and measurable extended first norm on the product law. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:45 UTC — N9: all eleven physical residual parts assembled
+
+Actual shifted density bounded at the exact raw residual scale with only MidResidualM3Data explicit. No missing residual term, no fixed N-power loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
