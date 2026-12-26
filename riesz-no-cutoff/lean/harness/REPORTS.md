@@ -1473,3 +1473,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent strict rebuild and production build; full `lake build RieszChaos`: 20961 jobs. The theorem prints exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat override or frozen-statement change.
 - Scope: `u` is fixed before the eventual filter. This is not a uniform all-offset theorem, S5VariationInput, S5(ii), or lemma_sign. `smy3ptnk1` now targets the uniform `u∈Ioc 0 (signH)` assembly and must sharpen the q/u dependence rather than invoke the fixed-u theorem once per offset.
 - `smy3nt5ab` continues the remaining E4 inputs. The pure initial variation predicate remains refuted by the integrated counterexample; no corrected recurrence is claimed. Questions for chief: none.
+
+## 2026-12-25 — discarded quadratic terminal supremum CLOSED
+
+- Branch/code: `team-b/main` `4f1aa115b14533c11383fb3ae92ea1874148ef43`.
+- Accepted and integrated `smy3nt5ab/m3`: `exactCoulombDiscardedQuadraticSupBound_proved` at exactly `ExactCoulombDiscardedQuadraticSupBound D T` for every setup and `0<T≤T0`.
+- Proved fixed-frame pullback and HS invariance, discarded row/column L1 bounds, Schur/HS increment estimates, product-law pair-average increments, dyadic terminal-sup chaining, ENNReal sSup and L2-to-L1 conversion. Final absorption uses `sqrt(1+log(1/d)) ≤ 1+log N` and `(1+log N)^2 ≤ N^σ`, yielding exactly `C*a/d`; no untruncated |x|^-4 route is used.
+- Checks: independent rebuild of all source modules and final production build; full `lake build RieszChaos`: 20979 jobs. All 41 declarations print exactly `[propext, Classical.choice, Quot.sound]`. No frozen statement changed.
+- Integration cleanup: eight modules under `ProofsB/E4DiscSup/`, all below 450 lines, with qualified imports and declaration-local heartbeat overrides only (790000).
+- Status: hInc and the discarded quadratic supremum are closed. `ExactCoulombDiscNonPairingBound` (hRes) and `ExactCoulombTruncatedQuadraticSupBound` remain with `smy3nt5ab/m1,m2`; the full identity/soft-error theorem is not claimed. `smy3ptnk1` continues the uniform all-offset S5 fibre assembly. Questions for chief: none.
