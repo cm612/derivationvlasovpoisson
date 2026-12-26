@@ -65,3 +65,6 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-26: sharp free-reference single-proof module-size exception
 `ProofsB/S5/Sharp/SharpFreeReference.lean` is 475 lines and contains `norm_fderiv_independentPath_sub_freeFlow_le_sharp` with two small phase-norm helpers. Its long proof was preserved verbatim rather than restructured during integration; the other six sharp-initial modules are below 450 lines. The only heartbeat override is declaration-local `maxHeartbeats 600000`.
+
+## 2026-12-26: physical fourth-moment single-proof module-size exception
+`ProofsB/M2FourthPair/PhysIncrement.lean` is 561 lines and contains `truncatedQuadraticFourthMomentIncrement_proved`. The long physical increment proof was preserved verbatim; its compatibility predicate was moved to `PhysIncrementPredicate.lean`. All other fourth-moment modules, including the declaration-boundary splits `PairMomentsCore/Fourth` and `RowBoundsCore/Aux`, are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.

@@ -32,6 +32,7 @@ public import RieszChaos.ProofsB.E4Free.E4FreeQuadIncrement
 public import RieszChaos.ProofsB.E4DiscSup.E4DiscSupMain
 public import RieszChaos.ProofsB.E4DiscSup.E4DiscQuadraticBound
 public import RieszChaos.ProofsB.E4TruncSup.Assembly
+public import RieszChaos.ProofsB.M2FourthPair.Closing
 public import RieszChaos.ProofsB.E4Disc.TransportBound
 public import RieszChaos.ProofsB.ECSoftDeriv
 public import RieszChaos.ProofsB.ECTruncMeas
