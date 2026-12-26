@@ -2728,3 +2728,7 @@ Explicit M3 row interfaces matching the checked physical theorems; no assertion 
 ### Dot P — 2026-12-26 01:34 UTC — N9: seven physical parts assembled
 
 All seven proved terms are integrated; only actual parts 3,4,5,8 remain as exact hypotheses, not axioms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:35 UTC — N9: frozen conclusion from M3 and four parts
+
+Exact unchanged conclusion of lemma_mid now follows from explicit M3 inputs and four remaining physical part bounds; all seven checked pieces included. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
