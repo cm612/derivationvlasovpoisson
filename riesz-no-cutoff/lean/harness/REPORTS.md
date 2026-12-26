@@ -2640,3 +2640,7 @@ Distinct physical four labels equal injective tuple statistic exactly. Lean exit
 ### Dot P — 2026-12-26 01:08 UTC — N6: exact centered force split
 
 Physical centered force equals the inner and outer centered kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:08 UTC — N8: DA component measurability
+
+The actual DA component is measurable, using checked primitive regularity. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
