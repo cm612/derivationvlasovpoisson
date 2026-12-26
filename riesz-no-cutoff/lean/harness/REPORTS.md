@@ -2452,3 +2452,7 @@ Checked first norm at exactly twice N D R; no additional loss from centering. Le
 ### Dot P — 2026-12-26 00:17 UTC — N8: marked singular weights and mean rows
 
 Checked both singular marked force row costs and uniform missing means without a pointwise singular force supremum. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:17 UTC — N9: physical centered inner and slow contributions
+
+Checked both actual independent discarded source norms, with exact c and cubic velocity factors. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
