@@ -70,6 +70,7 @@ public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepTelescoping
 public import RieszChaos.ProofsB.S5.Variation.S5InitialVariationBoundary
 public import RieszChaos.ProofsB.S5.TwoPreimage.S5TwoPreimageAll
 public import RieszChaos.ProofsB.S5.RadiusOne.RadiusOneAll
+public import RieszChaos.ProofsB.S5.Perturb.RadiusOneCompose
 public import RieszChaos.ProofsB.S5.S5InverseToolkit
 public import RieszChaos.ProofsB.S5.Limit.S5DetAllOffset
 public import RieszChaos.ProofsB.S5.Limit.S5DetLower
