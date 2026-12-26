@@ -2508,3 +2508,7 @@ Checked conversion from finite extended absolute first norm, probability L1-L2 c
 ### Dot P — 2026-12-26 00:34 UTC — N9: force triple measurability and integrability
 
 Checked arbitrary measurable two-mark derivative/force triple sums and bounded-pair square-integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:34 UTC — N9: physical small force measurability
+
+Checked both exact soft small-force kernels and their centered counterparts. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
