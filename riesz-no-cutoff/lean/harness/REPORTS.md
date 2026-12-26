@@ -2516,3 +2516,7 @@ Checked both exact soft small-force kernels and their centered counterparts. Lea
 ### Dot P — 2026-12-26 00:35 UTC — N9: independent five-term AE identity
 
 Checked the exact independent residual decomposition almost everywhere on the true product law, with actual soft outer, inner and slow means. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:35 UTC — N9: independent averaged shell first norm
+
+Checked actual averaged shell hint integrability and h inverse square root r^d bound from the closed M1 theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
