@@ -2468,3 +2468,7 @@ Checked actual source measurability and square integrability for every radius, i
 ### Dot P — 2026-12-26 00:24 UTC — N9: actual uniform B real norm
 
 Checked real and extended second norm equality and uniform actual B norm conversion. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:25 UTC — N9: phase partial derivative measurability
+
+Checked the three phase partials of a continuous pair kernel by the parameter derivative theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
