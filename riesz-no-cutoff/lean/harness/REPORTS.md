@@ -1539,3 +1539,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild of all six modules with both strict options; full `lake build RieszChaos`: 21097 jobs. Expanded the audit to all 41 new declarations, including structures/definitions and linearity lemmas: every one prints exactly `[propext, Classical.choice, Quot.sound]`. No heartbeat overrides or frozen-statement changes.
 - Scope: this is algebraic and good-event scale support, not construction of the actual `S5VariationInputAdd`; `delta_bounds`, `delta_coarse`, `delta_final`, `tau_bounds` and `tau_step` remain the analytic S5(ii) content. The bad-event argument and full S11/m1_unweighted interface occur only in the member's prose ledger and are NOT accepted as compiled results. S5(ii), lemma_sign and eq:transcost remain open.
 - `smy3sbr9s/m2` continues the sharp initial interface; `smy3ryzkn/m2` continues the physical fourth moment. Questions for chief: the additive interface is now available for the previously reported pure-initial STATEMENT_ISSUE.
+
+## 2026-12-26 — frozen discarded exact-Coulomb soft-error bound CLOSED
+
+- Branch/code: `team-b/main` `8b01830a78c0dbee2883dedccc2ce2b5b05b7ef7`.
+- Replaced only the `sorry` in `RieszChaos.exactCoulomb_softerror_bound_discarded` by `ProofsB.exactCoulomb_softerror_bound_discarded_of_nonpairing D hTpos hT (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT)`, adding the corresponding transport import. The frozen statement was mechanically verified byte-identical to HEAD.
+- The conditional closing term and every dependency checked along its path (non-pairing assembly, pairing bound, inner-supremum decomposition, discarded L1 definition and quadratic measurability) print exactly `[propext, Classical.choice, Quot.sound]`.
+- Checks: rebuilt `RieszChaos.Soft.ExactCoulomb` before auditing (avoiding the stale pre-edit olean), then full `lake build RieszChaos`: 21097 jobs. The discarded theorem itself prints exactly `[propext, Classical.choice, Quot.sound]`.
+- Open: `exactCoulomb_identity` and `exactCoulomb_softerror_bound_truncated` remain the two sorries in `Soft/ExactCoulomb.lean`; the truncated quadratic supremum still awaits its physical fourth-moment input. No claim is made for those nodes.
+- `smy3ryzkn/m2` and `smy3sbr9s/m2` continue the fourth moment and sharp initial interface respectively. Questions for chief: none.
