@@ -1482,3 +1482,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild of all source modules and final production build; full `lake build RieszChaos`: 20979 jobs. All 41 declarations print exactly `[propext, Classical.choice, Quot.sound]`. No frozen statement changed.
 - Integration cleanup: eight modules under `ProofsB/E4DiscSup/`, all below 450 lines, with qualified imports and declaration-local heartbeat overrides only (790000).
 - Status: hInc and the discarded quadratic supremum are closed. `ExactCoulombDiscNonPairingBound` (hRes) and `ExactCoulombTruncatedQuadraticSupBound` remain with `smy3nt5ab/m1,m2`; the full identity/soft-error theorem is not claimed. `smy3ptnk1` continues the uniform all-offset S5 fibre assembly. Questions for chief: none.
+
+## 2026-12-25 — all-offset S5 fibre input: exact reduction and obstruction
+
+- Branch/code: `team-b/main` `25f3ceae340a3b7e43d34afdd6ad74eb85f5a58b`.
+- Accepted and integrated `smy3ptnk1/m1`: factorized one-step and closed-ball perturbation with the exact `q/h` factor, the growing global-majorant coefficient, and the `UniformScaledPerturbation` / `UniformEarlyRowMajorant` predicates under `ProofsB/S5/Uniform/`.
+- Proved three conditional full-field assembly theorems: if the scaled derivative error is bounded by `(u/signH)*Δ` uniformly for all offsets with Δ→0 (or the 1/20 threshold), then all S5FiberInput fields follow uniformly. Also proved `not_uniform_of_fixed_offset_eventual`, refuting any naive conversion from fixed-u eventual bounds to a uniform threshold.
+- **Open blocker:** the actual all-offset theorem is not proved. The early-time majorant route fails in a close-pair boundary layer; a full StrongProfile + PredictionGood dynamical counterexample is not yet constructed. Replacement `smy3qvjvh` must either construct that counterexample or prove a new uniform estimate/formulation; the global-majorant route is not retried.
+- Checks: independent strict rebuild and production build; full `lake build RieszChaos`: 20987 jobs. All 11 declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides remain declaration-local below 800000. No frozen statement changed.
+- Integration: four modules below 450 lines with preserved declarations/namespace contexts and qualified imports. Fixed-u S5FiberInput remains closed; all-offset remains open. `smy3nt5ab` continues hRes and the truncated quadratic supremum. Questions for chief: none.
