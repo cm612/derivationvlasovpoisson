@@ -59,3 +59,6 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-26: L4 dyadic-chaining single-proof module-size exception
 `ProofsB/E4TruncSup/L4Sup.lean` is 486 lines and contains the single theorem `dyadic_terminal_sup_lintegral_sq_le`. It preserves the reviewed L4 chaining proof verbatim; shortening below 450 lines would require restructuring internal estimates rather than a declaration-boundary split. `L4Core.lean`, `L4Chain.lean`, `Defs.lean` and `Assembly.lean` are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-26: discarded-transport chaining single-proof module-size exception
+`ProofsB/E4Disc/ChainingOscSq.lean` is 583 lines and contains `weighted_dyadOsc_sq_le` together with its small `min_sqrt_div_mono` helper. The long proof was preserved verbatim rather than restructured during integration. The other eighteen discarded-transport dependency/final modules are below 450 lines, split at checked declaration and namespace boundaries. `TransportBound.lean` has declaration-local `maxHeartbeats 750000`; there are no file-wide heartbeat overrides.
