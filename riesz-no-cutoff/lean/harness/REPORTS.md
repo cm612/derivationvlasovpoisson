@@ -2644,3 +2644,7 @@ Physical centered force equals the inner and outer centered kernels. Lean exit 0
 ### Dot P — 2026-12-26 01:08 UTC — N8: DA component measurability
 
 The actual DA component is measurable, using checked primitive regularity. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:09 UTC — N5: exact drift and spatial components
+
+Exact physical N5 components match shift statistics (spatial sign retained). Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
