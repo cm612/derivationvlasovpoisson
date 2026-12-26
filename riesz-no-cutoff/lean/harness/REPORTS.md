@@ -2616,3 +2616,7 @@ Checked the full force derivative scale algebra; the complementary N^(2-d)/3, we
 ### Dot P — 2026-12-26 01:03 UTC — N5: compact-scale coefficient algebra
 
 Checked exact N5 coefficient bound with arbitrary exponent loss only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:04 UTC — N5: uniform actual spatial norm
+
+Uniform physical spatial N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
