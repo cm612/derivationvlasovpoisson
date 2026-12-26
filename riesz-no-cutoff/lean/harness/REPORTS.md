@@ -1427,3 +1427,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild of all final modules with both strict options and production build; full `lake build RieszChaos`: 20891 jobs. All 42 new declarations plus the hInc wrapper and adapter print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 790000. No frozen statement changed.
 - `smy3mp6fb` ended with both support and final directions accepted. hRes and both terminal-supremum bounds remain open and are now assigned to `smy3nt5ab`: m1 `ExactCoulombDiscNonPairingBound`, m2 `ExactCoulombTruncatedQuadraticSupBound`, m3 `ExactCoulombDiscardedQuadraticSupBound`. The full exact-Coulomb identity and truncated soft-error theorem are not claimed.
 - Other open work: `smy3ncls7` adjudicates the S5 pure initial variation issue and `smy3mcd6x/m2` the two-preimage estimates. Questions for chief: none.
+
+## 2026-12-25 — S5 two-preimage and section-injectivity support CLOSED
+
+- Branch/code: `team-b/main` `2f16bf547c5ef7185e6be811c2893b9d2c031d12`.
+- Accepted and integrated `smy3mcd6x/m2`: eight modules and an umbrella under `ProofsB/S5/TwoPreimage/`, covering convex coercivity/injectivity, scaled-ball geometry, free-flow quadratic error, local-good h/u closeness, exact preimage radii and scaling adapters.
+- Proved `fiberX_preimage_close_x_of_local_good` and `_v_...` with exact radii `(1/2)*signBPrime` and `(1/2)*(signBPrime/signH)`, using LocalSmallnessCore, Lipschitz absorption and the scale gap `16 signB*predictionTarget 0 ≤ signBPrime`; all three scale conditions have eventual proofs.
+- Proved good-zone section equality from the local derivative fields and the exact S5FiberInput preimage-field shapes. The scaling adapter converts a scaled perturbation δ to x-section δ and v-section hδ.
+- Checks: independent rebuild with both strict options and production build; full `lake build RieszChaos`: 20909 jobs. All 39 declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
+- Status: support, not full S5FiberInput. Missing quantitative facts are explicitly `ρ≥1` and `‖fderiv scaledPath - freeScaledCLM‖≤δ`; only ∃ρ>0 and a full-derivative norm bound Dstar were available. Replacement `smy3o185o` assigns these separately (m1 derivative perturbation, m2 radius-one neighbourhood).
+- `smy3mcd6x` ended solved with determinant support previously integrated and this preimage result. `smy3nt5ab` continues hRes and both terminal suprema; `smy3ncls7` continues the pure initial variation issue. Questions for chief: none.
