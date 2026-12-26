@@ -2692,3 +2692,7 @@ Actual U part measurable, integrable, square-integrable with crude primitive bou
 ### Dot P — 2026-12-26 01:20 UTC — N4: actual impulse part uniform L1 bound
 
 Part 2 at exact uniform raw residual budget from the already checked actual N4 L2 theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:21 UTC — N7: exact outer projection scale algebra
+
+Seven physical coefficients with 192 projection factor bounded by exact mid2Second using only arbitrary Q losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
