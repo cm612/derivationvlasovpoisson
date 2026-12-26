@@ -2652,3 +2652,7 @@ Exact physical N5 components match shift statistics (spatial sign retained). Lea
 ### Dot P — 2026-12-26 01:10 UTC — N9: physical part L2 to L1
 
 Generic physical part uniform second norm implies uniform extended first norm without any N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:12 UTC — N6 and N7: exact physical complement
+
+Actual complementary forces exactly split into grouped inner and ordered injective outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
