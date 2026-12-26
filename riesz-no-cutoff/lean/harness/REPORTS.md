@@ -2612,3 +2612,7 @@ Checked part 3 matches the already-verified physical D A term exactly at N^-2 no
 ### Dot P — 2026-12-26 00:56 UTC — N8: exact DA residual scale arithmetic
 
 Checked the full force derivative scale algebra; the complementary N^(2-d)/3, weighted first row and velocity factors retain exact exponents. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:03 UTC — N5: compact-scale coefficient algebra
+
+Checked exact N5 coefficient bound with arbitrary exponent loss only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
