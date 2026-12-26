@@ -2704,3 +2704,7 @@ All four soft mutual squared terms absorbed into the raw residual budget with ar
 ### Dot P — 2026-12-26 01:27 UTC — N8: DA real-to-extended envelope
 
 Actual weighted DA terms converted to the exact residual budget in extended first norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:28 UTC — N8: exact physical DA term bound
+
+Fixed physical part 3 measurable and bounded by the checked actual DA estimate with precise M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
