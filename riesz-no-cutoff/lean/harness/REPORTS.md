@@ -2400,3 +2400,7 @@ Checked actual soft inner and slow terms under both original and translated laws
 ### Dot P — 2026-12-26 00:05 UTC — N9: centered soft outer rows
 
 Checked the genuine soft outer kernel, centered row, and its zero velocity derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:05 UTC — N9: uniform actual retained term
+
+Checked the uniform full retained term estimate with arbitrary small power loss; only quantitative M3 first derivative rows are inputs. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
