@@ -1510,3 +1510,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: strict source build; full `lake build RieszChaos`: 21001 jobs. The new theorem prints exactly `[propext, Classical.choice, Quot.sound]`; one 41-line module, no heartbeat override, no frozen statement changed.
 - Open: hRes is now reduced to `ExactCoulombDiscTransportBound`, assigned to `smy3ryzkn/m3`; once proved, the existing separate-bounds assembly closes `ExactCoulombDiscNonPairingBound`. The truncated quadratic supremum remains split between pair fourth moment and conditional L4 assembly. Full exactCoulomb_identity and soft-error theorems are not claimed.
 - Other work: `smy3sbr9s` investigates the corrected additive S5 variation recurrence and sharp initial interface. Questions for chief: none new.
+
+## 2026-12-26 — conditional L4 truncated-supremum assembly integrated
+
+- Branch/code: `team-b/main` `0345741211559a7b3cf226f9a161f8a87cae7ec8`.
+- Accepted and integrated `smy3ryzkn/m1`: `exactCoulombTruncatedQuadraticSupBound_of_fourthMoment` and real/ENNReal variants. The explicit remaining input is `TruncatedQuadraticFourthMomentIncrement D T`: eventually, every increment has real fourth moment at most `(C*d*sqrt ℓ)^4*(t'-t)^2`, with `d=softCutoffScale` and `ℓ=softLogScale`.
+- The L4 dyadic chain gives terminal-sup L1 at most `16*A*sqrt(T-s)`, hence the exact target with constant `16*sqrt(T)*C`, avoiding the logarithmic loss of the naive L2 chain. Zero diagonal, terminal-time continuity, configuration measurability, fourth-power integrability and real-to-ENNReal conversion are all proved.
+- Checks: independent clean rebuild of all three submitted modules with both strict options; production split into five modules and full `lake build RieszChaos`: 21031 jobs. All 22 declarations print exactly `[propext, Classical.choice, Quot.sound]`. Declaration blocks were preserved byte-for-byte; no heartbeat overrides or frozen-statement changes.
+- Integration note: `L4Sup.lean` is a documented 486-line single-proof exception in DEVLOG; the other four modules are below 450 lines. A corrupt truncated generated `Defs.setup.json` from the first failed parallel build was moved to scratch and regenerated successfully; the final root build is green.
+- Status: conditional support only. `smy3ryzkn/m2` must prove the physical fourth-moment input, and `smy3ryzkn/m3` the discarded transport bound. The unconditional truncated quadratic supremum, hRes, exactCoulomb_identity and full soft-error theorems are not claimed closed.
+- `smy3sbr9s` continues the additive S5 variation recurrence and sharp initial interface. Questions for chief: none.
