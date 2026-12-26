@@ -2564,3 +2564,7 @@ Checked exact frozen conclusion, replacing the separate shifted integrability an
 ### Dot P — 2026-12-26 00:46 UTC — N9: closure from M3 rows and shifted density estimate
 
 Checked frozen conclusion from the exact M3 primitive rows and only the quantitative physical shifted residual density estimate. Independent residual, cutoff, finite-N, all integrability and measure obligations now discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: exact eleven shifted density components
+
+Checked all eleven true physical density components pointwise, using three marked missing means and both genuine soft transition terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
