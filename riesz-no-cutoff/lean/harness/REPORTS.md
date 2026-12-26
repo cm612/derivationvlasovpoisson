@@ -2420,3 +2420,7 @@ Both generic bounded triple and physical shifted correction integrations of firs
 ### Dot P — 2026-12-26 00:07 UTC — N9: retained term integrability
 
 Checked generic normalized finite triple and physical retained term measurability and first and second integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:07 UTC — N9: first source row under exact centering
+
+First source row under exact centering at most factor two, allowing unbounded integrable kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
