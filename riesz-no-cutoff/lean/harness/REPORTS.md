@@ -2408,3 +2408,7 @@ Checked the uniform full retained term estimate with arbitrary small power loss;
 ### Dot P — 2026-12-26 00:05 UTC — N9: physical independent residual identity
 
 Checked the exact independent decomposition of the actual transport residual. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:06 UTC — N9: actual independent soft outer contribution
+
+Checked actual unshifted soft outer force via centered T projections and zero velocity derivative. Exact source second row gives N inverse square root; M3 ordinary G row explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
