@@ -2392,3 +2392,7 @@ Checked the actual shifted marked difference estimate with the weighted M3 row e
 ### Dot P — 2026-12-26 00:04 UTC — N9: independent retained cancellation
 
 Checked the finite-sum independent retained balance. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:04 UTC — N8: physical small mutual sums
+
+Checked actual soft inner and slow terms under both original and translated laws. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
