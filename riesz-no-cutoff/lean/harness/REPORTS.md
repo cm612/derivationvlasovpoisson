@@ -2744,3 +2744,7 @@ Measurable tuple and grouped inner statistics, square integrability of bounded o
 ### Dot P — 2026-12-26 01:37 UTC — N8: fixed soft mutual legitimacy
 
 Actual physical part 8 measurable and square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:38 UTC — N6 and N7: physical complement legitimacy
+
+Both actual complementary parts measurable; true outer square-integrable under the reference law. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
