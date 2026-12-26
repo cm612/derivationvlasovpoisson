@@ -2592,3 +2592,7 @@ Checked indices 9, 10 and 2 evaluation at the exact N^-2 normalization. Lean exi
 ### Dot P — 2026-12-26 00:54 UTC — N9: generic shifted sum measurability and finite norms
 
 Checked physical translated differences and direct shifted values, measurable and square integrable under finite-scale bounds. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:54 UTC — N9: positive raw residual budget
+
+Checked all scale terms nonnegative and midU bounded by the full residual budget. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
