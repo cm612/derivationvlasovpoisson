@@ -2484,3 +2484,7 @@ Defined the exact P Z W interfaces and fixed-scale legitimacy predicate. Lean ex
 ### Dot P — 2026-12-26 00:26 UTC — N9: physical fixed-scale legitimacy
 
 Checked all fixed-scale physical obligations except integrability of the exact shifted residual E2, now the single explicit input. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:26 UTC — N9: admissibility and finite inactive scales
+
+Checked eventual physical scale admissibility and zero correction legitimacy for inactive particle numbers without changing the source. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
