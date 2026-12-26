@@ -2636,3 +2636,7 @@ Actual centered regularized marked force measurable and bounded. Lean exit 0; al
 ### Dot P — 2026-12-26 01:07 UTC — N7: complementary tuple reindexing
 
 Distinct physical four labels equal injective tuple statistic exactly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:08 UTC — N6: exact centered force split
+
+Physical centered force equals the inner and outer centered kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
