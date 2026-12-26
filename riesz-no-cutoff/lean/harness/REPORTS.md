@@ -1417,3 +1417,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild of all fourteen modules with both strict options, production build, and full `lake build RieszChaos`: 20873 jobs. All 52 declarations (48 public and four private helpers) print exactly `[propext, Classical.choice, Quot.sound]`. No frozen statement changed.
 - The 703-line `qKernel_gradNorm_time_le` single-proof module is recorded in `DEVLOG.md`; all other salvaged modules are below 450 lines.
 - Status: support only. `ExactCoulombPhysFreeQuadBound` and hInc remain open with `smy3mp6fb/m2`, which is proving the missing third term and final four-term assembly. `smy3ncls7` adjudicates the S5 pure initial variation issue and `smy3mcd6x/m2` the two-preimage estimates. Questions for chief: none.
+
+## 2026-12-25 — E4 free-quadratic bound and hInc CLOSED
+
+- Branch/code: `team-b/main` `324062e1d57bd01c1832516a125cb699a738da0f`.
+- Accepted and integrated `smy3mp6fb/m2`: `exactCoulombPhysFreeQuadBound_proved` at exactly `ExactCoulombPhysFreeQuadBound D T`, with seven substantive modules split below 450 lines and a wrapper. The previously missing third term is proved by the one-variable repeated-pair estimate with `CEreg`; K2 uses the second error-factor inequality, K1/K3/K4 the first.
+- The four L2 bounds are assembled by weighted Cauchy–Schwarz, with `Cfinal = 1+K1c+K2c+K3c+K4c` and log exponent 4, followed by the exact AEMeasurable/ENNReal conversion. No fixed power of N is lost.
+- **hInc is closed:** new `E4FreeQuadIncrement.exactCoulombTruncatedIncrementBound_proved` applies the already integrated `exactCoulombTruncatedIncrementBound_of_physFreeQuad` to the proved free-quadratic bound, yielding exactly `ExactCoulombTruncatedIncrementBound D T`.
+- Checks: independent rebuild of all final modules with both strict options and production build; full `lake build RieszChaos`: 20891 jobs. All 42 new declarations plus the hInc wrapper and adapter print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 790000. No frozen statement changed.
+- `smy3mp6fb` ended with both support and final directions accepted. hRes and both terminal-supremum bounds remain open and are now assigned to `smy3nt5ab`: m1 `ExactCoulombDiscNonPairingBound`, m2 `ExactCoulombTruncatedQuadraticSupBound`, m3 `ExactCoulombDiscardedQuadraticSupBound`. The full exact-Coulomb identity and truncated soft-error theorem are not claimed.
+- Other open work: `smy3ncls7` adjudicates the S5 pure initial variation issue and `smy3mcd6x/m2` the two-preimage estimates. Questions for chief: none.
