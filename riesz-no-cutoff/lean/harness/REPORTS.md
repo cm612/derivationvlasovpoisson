@@ -2680,3 +2680,7 @@ Fixed-scale N6 estimates bounded by exact first residual-table budget with arbit
 ### Dot P — 2026-12-26 01:16 UTC — N6: compact-scale actual grouped inner bound
 
 Both physical grouped inner terms receive the exact uniform extended L1 bound, only the M3 derivative rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:19 UTC — N5: physical drift and spatial L1 bounds
+
+Parts 0 and 1 now at exact uniform raw residual budget, measurable and extended L1; quantitative M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
