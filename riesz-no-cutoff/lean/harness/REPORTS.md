@@ -2580,3 +2580,7 @@ Checked normalized eleven physical components and equality to actual shifted res
 ### Dot P — 2026-12-26 00:52 UTC — N9: finite E2 uniform term assembly
 
 Checked finite eleven-piece extended first-norm assembly; a finite parameter-independent sum of constants, no additional N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:53 UTC — N4: uniform physical shifted impulse second norm
+
+Checked normalized actual g+ U on uniform compact family at exactly midU, modulo the three M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
