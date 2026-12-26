@@ -2672,3 +2672,7 @@ Bounded measurable physical shifted impulse gives square integrability. Lean exi
 ### Dot P — 2026-12-26 01:14 UTC — N5: fixed-scale drift and spatial legitimacy
 
 Both physical N5 parts measurable and square-integrable from crude primitive boundedness. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:15 UTC — N6: exact inner complementary scale algebra
+
+Fixed-scale N6 estimates bounded by exact first residual-table budget with arbitrary losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
