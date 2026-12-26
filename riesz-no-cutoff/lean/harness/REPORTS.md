@@ -1501,3 +1501,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Open: S5VariationInput still uses the formally refuted pure initial C|Δ| predicate; the additive/defect recurrence and then S10/S5(ii)/lemma_sign remain open. This commit does not close them.
 - E4 handoff: `smy3nt5ab/m1,m2` ended without solutions. The last hRes compiling file is `TransportAux.lean` (`physKernel_beG_increment_l2_bound`); the missing piece is transport assembly. The truncated-supremum artifacts stop after `L4Chain` and generic pair-moment support; the concrete pair fourth moment is missing. Replacement `smy3ryzkn` splits these into transport, pair fourth moment, and conditional L4 assembly. hRes, the truncated supremum, exactCoulomb_identity and the full soft-error theorems are not claimed closed.
 - Blocked/questions for chief: no all-offset blocker remains. The exact corrected initial variation interface still needs to replace the refuted pure predicate, as previously reported.
+
+## 2026-12-26 — separate discarded quadratic non-pairing bound CLOSED
+
+- Branch/code: `team-b/main` `fdfc0abdabc3d7f4ab35c511546b909d152f627d`.
+- Proved `exactCoulombDiscQuadraticBound_proved : ExactCoulombDiscQuadraticBound D T` for every setup and `0<T≤T0`, with logarithmic exponent `k=0`. This is the separate predicate consumed by `nonPairingBound_of_separate_closed`, distinct from the previously closed `ExactCoulombDiscardedQuadraticSupBound`.
+- Proof: rewrite `exactCoulombDiscQuadraticInnerSup` as `ecQuadDiscSup`, apply `exactCoulombDiscardedQuadraticSupBound_proved`, then use `pairingConst_le_discardFactorLog` to absorb `a/d` into `exactCoulombDiscardFactorLog σ N 0`. No new analytic hypothesis or untruncated kernel is used.
+- Checks: strict source build; full `lake build RieszChaos`: 21001 jobs. The new theorem prints exactly `[propext, Classical.choice, Quot.sound]`; one 41-line module, no heartbeat override, no frozen statement changed.
+- Open: hRes is now reduced to `ExactCoulombDiscTransportBound`, assigned to `smy3ryzkn/m3`; once proved, the existing separate-bounds assembly closes `ExactCoulombDiscNonPairingBound`. The truncated quadratic supremum remains split between pair fourth moment and conditional L4 assembly. Full exactCoulomb_identity and soft-error theorems are not claimed.
+- Other work: `smy3sbr9s` investigates the corrected additive S5 variation recurrence and sharp initial interface. Questions for chief: none new.
