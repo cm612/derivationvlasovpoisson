@@ -2432,3 +2432,7 @@ Checked conversion of the physical i,j,k; m force sum to the grouped i,j,m; k N6
 ### Dot P — 2026-12-26 00:12 UTC — N9: uniform common shift threshold
 
 Checked that the original strict mid0 margin supplies the uniform translation smallness with fixed exponent approximation; no fixed power lost. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:13 UTC — N9: all four physical force pieces integrable
+
+Checked annular, outer, inner and slow source integrability separately against the unmodified law, with their combined interface. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
