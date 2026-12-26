@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
+public import RieszChaos.ProofsB.E4Disc.TransportBound
 public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.Setup
@@ -155,6 +156,7 @@ theorem exactCoulomb_softerror_bound_discarded {σ T0 : ℝ} {χ : ℝ → ℝ}
       ∀ s ∈ Set.Icc (0 : ℝ) T,
         exactCoulombBackwardErrorDiscL1 D T N s ≤
           ENNReal.ofReal (C * exactCoulombDiscardFactorLog σ N k) := by
-  sorry
+  exact ProofsB.exactCoulomb_softerror_bound_discarded_of_nonpairing D hTpos hT
+    (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT)
 
 end RieszChaos
