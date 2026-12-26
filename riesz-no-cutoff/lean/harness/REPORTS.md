@@ -2716,3 +2716,7 @@ Physical part 8 equals the checked shifted soft mutual statistic exactly. Lean e
 ### Dot P — 2026-12-26 01:32 UTC — N9: second-moment to raw L2 bound
 
 Generic real L2 bound from genuine physical square moment. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:33 UTC — N7: precise primitive row interface
+
+Explicit actual vector-gradient M3 rows, with p rows only for sourceJ=true. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
