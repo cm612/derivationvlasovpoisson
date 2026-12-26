@@ -1575,3 +1575,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: rebuilt `RieszChaos.Soft.ExactCoulomb`, then full `lake build RieszChaos`: 21139 jobs. Both `exactCoulomb_softerror_bound_truncated` and the previously closed discarded theorem print exactly `[propext, Classical.choice, Quot.sound]`.
 - Open: `exactCoulomb_identity` is now the only sorry in `Soft/ExactCoulomb.lean`. Its E4 inputs and the truncated/discarded soft-error bounds are closed, but the full identity still needs the main team's global path integrability and joint measurability inputs (`hQint`, `hInts`, `hJointMeas`), which remain reserved and are not claimed here.
 - `smy3ryzkn` and `smy3sbr9s` are both ended solved. Questions for chief: none new.
+
+## 2026-12-26 — STATEMENT_ISSUE: normalized background variation recurrence is false at N=3
+
+- Branch/code: `team-b/main` `e79c07d06b691c033c8f8ae00a62a0f597d6558b`.
+- Accepted and integrated `smy3uylek/m1`: `RieszChaos.not_nonempty_S5VariationInputAdd_Zthree`. For every `α,T,f,χ,row,flow,n≥1,s,C0,C0'`, no `S5VariationInputAdd` exists at `N=3`, `i=0`, `j=1`, and the explicit configuration `Zthree`.
+- Exact obstruction: `predictionIndexSet 0 1={2}` has empty erase-2, so the first background update is free. For every `u>0`, `variationSize(backgroundVariation ... 1 2 u Zthree) = 2*predictionW`, with `predictionW=(2/3)*‖rieszKernel α e‖>0`. Since `predictionJ 2 2=0`, both `predictionBStar` terms vanish. `delta_bounds` forces `delta 1 2≥2W`, while `delta_final` at n=1 or `delta_coarse` at n≥2 gives `delta 1 2≤W`.
+- Consequence: the auxiliary normalized recurrence needs a constant at least 2 on `predictionW`, or an equivalent renormalization of `predictionJ`/the recurrence constant. This is consistent with the implicit TeX constant and the separate factor 2 in `trpred_of_S5`. No frozen statement was edited; the auxiliary `S5VariationInputAdd` correction remains to be made before any actual recurrence construction.
+- Checks: independent strict rebuild and full `lake build RieszChaos`: 21141 jobs. All 24 declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- Scope: this does not refute eventual large-N existence with an unconstrained `Rdelta`, does not address `tau_step`, and is not an S5(ii) or lemma_sign counterexample. `smy3uylek/m2,m3` continue tested recurrence and sharp-remainder scale work.
