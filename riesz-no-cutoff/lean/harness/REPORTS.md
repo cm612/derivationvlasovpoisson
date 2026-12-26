@@ -2428,3 +2428,7 @@ First source row under exact centering at most factor two, allowing unbounded in
 ### Dot P — 2026-12-26 00:12 UTC — N9: exact four-mark reindexing
 
 Checked conversion of the physical i,j,k; m force sum to the grouped i,j,m; k N6 and N7 form. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:12 UTC — N9: uniform common shift threshold
+
+Checked that the original strict mid0 margin supplies the uniform translation smallness with fixed exponent approximation; no fixed power lost. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
