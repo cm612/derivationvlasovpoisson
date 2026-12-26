@@ -2700,3 +2700,7 @@ Seven physical coefficients with 192 projection factor bounded by exact mid2Seco
 ### Dot P — 2026-12-26 01:21 UTC — N8: exact soft mutual scale algebra
 
 All four soft mutual squared terms absorbed into the raw residual budget with arbitrary Q losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:27 UTC — N8: DA real-to-extended envelope
+
+Actual weighted DA terms converted to the exact residual budget in extended first norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
