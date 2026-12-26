@@ -2656,3 +2656,7 @@ Generic physical part uniform second norm implies uniform extended first norm wi
 ### Dot P — 2026-12-26 01:12 UTC — N6 and N7: exact physical complement
 
 Actual complementary forces exactly split into grouped inner and ordered injective outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:12 UTC — N6 and N7: physical complementary definitions
+
+Separate physical inner and outer definitions and exact component identity for both source choices. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
