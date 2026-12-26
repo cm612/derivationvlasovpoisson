@@ -2544,3 +2544,7 @@ Checked all five actual force/averaged-shell terms and their summed first norm, 
 ### Dot P — 2026-12-26 00:44 UTC — N9: uniform complete independent residual
 
 Checked complete E1 uniform first norm at exact midRawResidualScale with arbitrary power loss and exact shell count control. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:45 UTC — N9: measurable physical shifted density and AE identity
+
+Checked all actual physical input continuity/measurability and equality to the true transport residual almost everywhere. Arbitrary flow values on collisions do not matter. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
