@@ -2764,3 +2764,7 @@ Second moment at the N7 table bound converted to the exact raw residual L2 budge
 ### Dot P — 2026-12-26 01:41 UTC — N9: frozen conclusion from M3 and narrowed remainder
 
 Exact frozen conclusion from explicit M3 rows, DA and mutual parts and both outer second norms. N6 and complement legitimacy are fully discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:42 UTC — N7: uniform first-mark outer norm
+
+Exact physical first-mark outer complementary second norm at raw residual budget, with precise explicit M3 rows and arbitrary N^eta only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
