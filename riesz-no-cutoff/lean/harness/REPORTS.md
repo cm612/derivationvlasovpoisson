@@ -1567,3 +1567,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: clean rebuild of all nine submitted modules with both strict options; production split into 12 modules and full `lake build RieszChaos`: 21137 jobs. All 38 declarations print exactly `[propext, Classical.choice, Quot.sound]`. Six split declaration blocks were verified byte-for-byte. `PhysIncrement.lean` is a documented 561-line single-proof exception; the other modules are below 450 lines.
 - Open: `exactCoulomb_identity` and `exactCoulomb_softerror_bound_truncated` remain. All four E4 inputs `hInc`, `hRes`, `hQuadTruncSup`, and `hQuadDiscSup` are now closed, so the next step is to assemble those with the main team's existing regularity/measurability results rather than prove new E4 estimates. `smy3ryzkn` ended solved.
 - `smy3sbr9s` also ended solved with the sharp initial interface. Questions for chief: none.
+
+## 2026-12-26 — frozen truncated exact-Coulomb soft-error bound CLOSED
+
+- Branch/code: `team-b/main` `64034e8d9a9ec75928cbbd9f3560ce157b152860`.
+- Replaced only the `sorry` in `RieszChaos.exactCoulomb_softerror_bound_truncated` by the existing four-input theorem with `exactCoulombTruncatedSelfZero_proof`, `EcS.ecs_hCont`, `ecr_truncatedMeasurable_proof`, and `E4Inc.exactCoulombTruncatedIncrementBound_proved`. Added direct imports for those results. The frozen statement was mechanically verified byte-identical to HEAD.
+- Checks: rebuilt `RieszChaos.Soft.ExactCoulomb`, then full `lake build RieszChaos`: 21139 jobs. Both `exactCoulomb_softerror_bound_truncated` and the previously closed discarded theorem print exactly `[propext, Classical.choice, Quot.sound]`.
+- Open: `exactCoulomb_identity` is now the only sorry in `Soft/ExactCoulomb.lean`. Its E4 inputs and the truncated/discarded soft-error bounds are closed, but the full identity still needs the main team's global path integrability and joint measurability inputs (`hQint`, `hInts`, `hJointMeas`), which remain reserved and are not claimed here.
+- `smy3ryzkn` and `smy3sbr9s` are both ended solved. Questions for chief: none new.
