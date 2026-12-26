@@ -2376,3 +2376,7 @@ mid_triple_bounded is the purely finite-scale boundedness and square integrabili
 ### Dot P — 2026-12-25 23:55 UTC — N9: uniform arbitrary exponent loss for all lengths
 
 mid_uniform_all_exponent extends the checked compact-family exponent replacement to every polynomially bounded length, with arbitrarily small N^eta loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:02 UTC — N8: dominated distinct triple summation
+
+Checked the generic dominated distinct-triple norm estimate. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
