@@ -2396,3 +2396,7 @@ Checked the finite-sum independent retained balance. Lean exit 0; #print axioms 
 ### Dot P — 2026-12-26 00:04 UTC — N8: physical small mutual sums
 
 Checked actual soft inner and slow terms under both original and translated laws. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:05 UTC — N9: centered soft outer rows
+
+Checked the genuine soft outer kernel, centered row, and its zero velocity derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
