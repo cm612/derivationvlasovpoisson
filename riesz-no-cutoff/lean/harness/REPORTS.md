@@ -2488,3 +2488,7 @@ Checked all fixed-scale physical obligations except integrability of the exact s
 ### Dot P — 2026-12-26 00:26 UTC — N9: admissibility and finite inactive scales
 
 Checked eventual physical scale admissibility and zero correction legitimacy for inactive particle numbers without changing the source. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:27 UTC — N9: certificate from eventual physical data
+
+Checked guard construction, all structural fields and uniform norm inheritance, preserving the original all-N certificate. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
