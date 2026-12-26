@@ -2736,3 +2736,7 @@ Exact unchanged conclusion of lemma_mid now follows from explicit M3 inputs and 
 ### Dot P — 2026-12-26 01:36 UTC — N7: exact physical outer square identity
 
 Actual complementary second moment unfolded once with exact product-law statistic. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:36 UTC — N6 and N7: normalized tuple legitimacy
+
+Measurable tuple and grouped inner statistics, square integrability of bounded outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
