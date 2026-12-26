@@ -2448,3 +2448,7 @@ Checked exact physical K minus E minus R equals the sum of genuinely omitted sof
 ### Dot P — 2026-12-26 00:15 UTC — N9: independent centered small mutual contribution
 
 Checked first norm at exactly twice N D R; no additional loss from centering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:17 UTC — N8: marked singular weights and mean rows
+
+Checked both singular marked force row costs and uniform missing means without a pointwise singular force supremum. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
