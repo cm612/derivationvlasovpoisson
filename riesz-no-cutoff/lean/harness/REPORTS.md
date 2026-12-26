@@ -2492,3 +2492,7 @@ Checked eventual physical scale admissibility and zero correction legitimacy for
 ### Dot P — 2026-12-26 00:27 UTC — N9: certificate from eventual physical data
 
 Checked guard construction, all structural fields and uniform norm inheritance, preserving the original all-N certificate. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:27 UTC — N9: actual Z evaluation on true time interval
+
+Checked equality of the globally clamped raw correction with the physical shifted primitive. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
