@@ -2688,3 +2688,7 @@ Parts 0 and 1 now at exact uniform raw residual budget, measurable and extended 
 ### Dot P — 2026-12-26 01:19 UTC — N4: actual U part fixed-scale legitimacy
 
 Actual U part measurable, integrable, square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:20 UTC — N4: actual impulse part uniform L1 bound
+
+Part 2 at exact uniform raw residual budget from the already checked actual N4 L2 theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
