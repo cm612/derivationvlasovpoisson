@@ -2740,3 +2740,7 @@ Actual complementary second moment unfolded once with exact product-law statisti
 ### Dot P — 2026-12-26 01:36 UTC — N6 and N7: normalized tuple legitimacy
 
 Measurable tuple and grouped inner statistics, square integrability of bounded outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:37 UTC — N8: fixed soft mutual legitimacy
+
+Actual physical part 8 measurable and square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
