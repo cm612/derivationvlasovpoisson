@@ -2384,3 +2384,7 @@ Checked the generic dominated distinct-triple norm estimate. Lean exit 0; #print
 ### Dot P — 2026-12-26 00:03 UTC — N8: small mutual force summation
 
 Checked the exact inner and slow mutual force row sums. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:03 UTC — N8: physical marked difference row
+
+Checked the actual shifted marked difference estimate with the weighted M3 row explicit. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
