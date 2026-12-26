@@ -2788,3 +2788,7 @@ Part 8 now at exact uniform residual budget, including real L2 projection estima
 ### Dot P — 2026-12-26 01:45 UTC — N9: all eleven physical residual parts assembled
 
 Actual shifted density bounded at the exact raw residual scale with only MidResidualM3Data explicit. No missing residual term, no fixed N-power loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:46 UTC — N9: exact midpoint conclusion from M3 alone
+
+The exact frozen conclusion follows using only the M3 primitive bundle, actual reference frame and frozen scale/profile/flow hypotheses. All N3-N9 analytic and structural estimates are discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
