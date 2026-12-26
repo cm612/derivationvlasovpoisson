@@ -2732,3 +2732,7 @@ All seven proved terms are integrated; only actual parts 3,4,5,8 remain as exact
 ### Dot P — 2026-12-26 01:35 UTC — N9: frozen conclusion from M3 and four parts
 
 Exact unchanged conclusion of lemma_mid now follows from explicit M3 inputs and four remaining physical part bounds; all seven checked pieces included. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:36 UTC — N7: exact physical outer square identity
+
+Actual complementary second moment unfolded once with exact product-law statistic. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
