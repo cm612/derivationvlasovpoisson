@@ -2768,3 +2768,7 @@ Exact frozen conclusion from explicit M3 rows, DA and mutual parts and both oute
 ### Dot P — 2026-12-26 01:42 UTC — N7: uniform first-mark outer norm
 
 Exact physical first-mark outer complementary second norm at raw residual budget, with precise explicit M3 rows and arbitrary N^eta only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:43 UTC — N7: uniform second-mark outer norm
+
+Exact physical second-mark outer complementary second norm at raw residual budget, retaining every projection column and explicit M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
