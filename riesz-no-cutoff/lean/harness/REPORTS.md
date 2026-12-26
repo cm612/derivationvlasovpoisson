@@ -2568,3 +2568,7 @@ Checked frozen conclusion from the exact M3 primitive rows and only the quantita
 ### Dot P — 2026-12-26 00:47 UTC — N9: exact eleven shifted density components
 
 Checked all eleven true physical density components pointwise, using three marked missing means and both genuine soft transition terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: exact finite sum of shifted terms
+
+Checked interchange of eleven components and normalized distinct triple sum and finite first-norm triangle bound. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
