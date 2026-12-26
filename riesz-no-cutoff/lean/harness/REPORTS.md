@@ -2632,3 +2632,7 @@ Both exact marked physical parts identified with shifted triple statistics. Lean
 ### Dot P — 2026-12-26 01:06 UTC — N8: actual marked force facts
 
 Actual centered regularized marked force measurable and bounded. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:07 UTC — N7: complementary tuple reindexing
+
+Distinct physical four labels equal injective tuple statistic exactly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
