@@ -1437,3 +1437,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent rebuild with both strict options and production build; full `lake build RieszChaos`: 20909 jobs. All 39 declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
 - Status: support, not full S5FiberInput. Missing quantitative facts are explicitly `ρ≥1` and `‖fderiv scaledPath - freeScaledCLM‖≤δ`; only ∃ρ>0 and a full-derivative norm bound Dstar were available. Replacement `smy3o185o` assigns these separately (m1 derivative perturbation, m2 radius-one neighbourhood).
 - `smy3mcd6x` ended solved with determinant support previously integrated and this preimage result. `smy3nt5ab` continues hRes and both terminal suprema; `smy3ncls7` continues the pure initial variation issue. Questions for chief: none.
+
+## 2026-12-25 — radius-one S5 good neighbourhood CLOSED eventually
+
+- Branch/code: `team-b/main` `5ffe1d2958a3cce44505f91ea48bce1c681f7e58`.
+- Accepted and integrated `smy3o185o/m2`: factor-two majorant persistence, closed-unit-ball row-sum persistence, unit-ball tested-family propagation, and the `fiberGoodZone` package under `ProofsB/S5/RadiusOne/`.
+- Proved `eventually_testedFamily_local_deriv_bounds_of_good_radius_one`: on every PredictionGood-1 centre's closed unit scaled ball, the row sum is at most `2*predictionTarget 0` and the tested derivative is bounded by explicit `m2Dstar`, uniformly in s, Z, n and indices. The explicit independent bound and canonical force C1 remove all N-dependent choices; `m2Dstar ≤ max Dind 4` eventually.
+- Proved exact `S5FiberInput.good_zone` compatibility for `fiberGoodZone`, its eventual derivative/row-sum bounds, and differentiability of fiberX and both sections. No good_zone rescaling is needed; the result is eventual in N, with explicit fixed-N thresholds retained in the wrapper.
+- Checks: independent rebuild with both strict options and production build; full `lake build RieszChaos`: 20921 jobs. All 25 explicit declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
+- Status: radius one and the uniform full-derivative norm bound are closed. The separate scaled perturbation `‖fderiv scaledPath - freeScaledCLM‖≤δ` remains with `smy3o185o/m1`; full S5FiberInput is not claimed. `smy3nt5ab` continues hRes/terminal suprema and `smy3ncls7` the pure initial variation issue. Questions for chief: none.
