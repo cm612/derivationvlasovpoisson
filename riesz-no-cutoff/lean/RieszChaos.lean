@@ -72,6 +72,7 @@ public import RieszChaos.ProofsB.S5.Counterexample.CounterexampleFinal
 public import RieszChaos.ProofsB.S5.TwoPreimage.S5TwoPreimageAll
 public import RieszChaos.ProofsB.S5.RadiusOne.RadiusOneAll
 public import RieszChaos.ProofsB.S5.Perturb.RadiusOneCompose
+public import RieszChaos.ProofsB.S5.Assembly.S5FiberAssembly
 public import RieszChaos.ProofsB.S5.S5InverseToolkit
 public import RieszChaos.ProofsB.S5.Limit.S5DetAllOffset
 public import RieszChaos.ProofsB.S5.Limit.S5DetLower
