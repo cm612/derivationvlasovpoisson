@@ -2676,3 +2676,7 @@ Both physical N5 parts measurable and square-integrable from crude primitive bou
 ### Dot P — 2026-12-26 01:15 UTC — N6: exact inner complementary scale algebra
 
 Fixed-scale N6 estimates bounded by exact first residual-table budget with arbitrary losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:16 UTC — N6: compact-scale actual grouped inner bound
+
+Both physical grouped inner terms receive the exact uniform extended L1 bound, only the M3 derivative rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
