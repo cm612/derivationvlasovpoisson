@@ -2524,3 +2524,7 @@ Checked actual averaged shell hint integrability and h inverse square root r^d b
 ### Dot P — 2026-12-26 00:38 UTC — N9: exact frozen conclusion from physical inputs
 
 Checked exact lemma_mid conclusion using actual kernels and law, no abstract certificate inputs. The quantitative physical Z/W bounds are already checked modulo M3; residual assembly still remains. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:39 UTC — N9: independent uniform scale algebra
+
+Checked all independent residual powers with at most cubic arbitrary loss Q, including D absorbed by r^d. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
