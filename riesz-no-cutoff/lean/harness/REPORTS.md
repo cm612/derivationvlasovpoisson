@@ -2380,3 +2380,7 @@ mid_uniform_all_exponent extends the checked compact-family exponent replacement
 ### Dot P — 2026-12-26 00:02 UTC — N8: dominated distinct triple summation
 
 Checked the generic dominated distinct-triple norm estimate. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:03 UTC — N8: small mutual force summation
+
+Checked the exact inner and slow mutual force row sums. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
