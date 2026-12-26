@@ -2620,3 +2620,7 @@ Checked exact N5 coefficient bound with arbitrary exponent loss only. Lean exit 
 ### Dot P — 2026-12-26 01:04 UTC — N5: uniform actual spatial norm
 
 Uniform physical spatial N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:05 UTC — N5: uniform actual drift norm
+
+Uniform physical drift N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
