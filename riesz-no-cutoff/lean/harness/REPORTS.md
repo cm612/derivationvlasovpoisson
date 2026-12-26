@@ -2588,3 +2588,7 @@ Checked normalized actual g+ U on uniform compact family at exactly midU, modulo
 ### Dot P — 2026-12-26 00:53 UTC — N8: exact physical small force and U part evaluation
 
 Checked indices 9, 10 and 2 evaluation at the exact N^-2 normalization. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:54 UTC — N9: generic shifted sum measurability and finite norms
+
+Checked physical translated differences and direct shifted values, measurable and square integrable under finite-scale bounds. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
