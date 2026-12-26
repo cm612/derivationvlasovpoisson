@@ -2684,3 +2684,7 @@ Both physical grouped inner terms receive the exact uniform extended L1 bound, o
 ### Dot P — 2026-12-26 01:19 UTC — N5: physical drift and spatial L1 bounds
 
 Parts 0 and 1 now at exact uniform raw residual budget, measurable and extended L1; quantitative M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:19 UTC — N4: actual U part fixed-scale legitimacy
+
+Actual U part measurable, integrable, square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
