@@ -2624,3 +2624,7 @@ Uniform physical spatial N5 second norm conditional on displayed quantitative M3
 ### Dot P — 2026-12-26 01:05 UTC — N5: uniform actual drift norm
 
 Uniform physical drift N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:06 UTC — N8: exact marked density components
+
+Both exact marked physical parts identified with shifted triple statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
