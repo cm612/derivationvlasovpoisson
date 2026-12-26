@@ -2444,3 +2444,7 @@ Checked all four terms at the scale of L U, with at most fifth power of arbitrar
 ### Dot P — 2026-12-26 00:15 UTC — N9: actual centered omitted-force identity
 
 Checked exact physical K minus E minus R equals the sum of genuinely omitted soft outer, soft inner and slow centered kernels. No hard cutoff replacement. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:15 UTC — N9: independent centered small mutual contribution
+
+Checked first norm at exactly twice N D R; no additional loss from centering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
