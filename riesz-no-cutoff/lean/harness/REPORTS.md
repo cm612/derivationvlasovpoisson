@@ -1446,3 +1446,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved exact `S5FiberInput.good_zone` compatibility for `fiberGoodZone`, its eventual derivative/row-sum bounds, and differentiability of fiberX and both sections. No good_zone rescaling is needed; the result is eventual in N, with explicit fixed-N thresholds retained in the wrapper.
 - Checks: independent rebuild with both strict options and production build; full `lake build RieszChaos`: 20921 jobs. All 25 explicit declarations print exactly `[propext, Classical.choice, Quot.sound]`; no heartbeat overrides or frozen-statement changes.
 - Status: radius one and the uniform full-derivative norm bound are closed. The separate scaled perturbation `‖fderiv scaledPath - freeScaledCLM‖≤δ` remains with `smy3o185o/m1`; full S5FiberInput is not claimed. `smy3nt5ab` continues hRes/terminal suprema and `smy3ncls7` the pure initial variation issue. Questions for chief: none.
+
+## 2026-12-25 — S5 free-transport derivative perturbation CLOSED
+
+- Branch/code: `team-b/main` `4b409fab5fa238ae0eba29a7c5af7b6258e730b0`.
+- Accepted and integrated `smy3o185o/m1`: direct one-step perturbation `9*C1*Dstar*R`, explicit free-reference comparison, eventual smallness and exact scaling-adapter section bounds under `ProofsB/S5/Perturb/`. The direct order-one route needs no order-two force constant.
+- Proved `‖fderiv scaledPath_ind - freeScaledCLM‖ ≤ 2*K*exp(1+K)*h`, `scaledLocalDelta → 0`, `h*scaledLocalDelta → 0`, and the exact x/v section `1/20` and `u/20` bounds on `fiberGoodZone` for each fixed `u>0` and `n≥1`. Radius-one composition uses the uniform explicit `radiusOneDelta`, with no choose-derived bounds.
+- Checks: independent rebuild with both strict options and production build; full `lake build RieszChaos`: 20941 jobs. All 36 declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local and below 800000. No frozen statement changed.
+- `FreeReference.lean` was split at the checked declaration boundary into 314/171-line modules; `RadiusOneCompose.lean` is 450 lines, all others below 450.
+- `smy3o185o` ended solved with radius one and derivative perturbation accepted. **Fixed-offset S5FiberInput assembly is now assigned to `smy3pijtu`**; the current results are not uniform over all u∈(0,h], so no all-offset or S5(ii) claim is made. `smy3nt5ab` and `smy3ncls7` continue their E4 and initial-variation targets. Questions for chief: none.
