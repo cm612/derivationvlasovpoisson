@@ -2660,3 +2660,7 @@ Actual complementary forces exactly split into grouped inner and ordered injecti
 ### Dot P — 2026-12-26 01:12 UTC — N6 and N7: physical complementary definitions
 
 Separate physical inner and outer definitions and exact component identity for both source choices. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:13 UTC — N8: both marked parts at uniform budget
+
+Parts 6 and 7 physically measurable, extended first norms satisfy exact residual budget with arbitrary N^eta and quantitative M3 weighted rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
