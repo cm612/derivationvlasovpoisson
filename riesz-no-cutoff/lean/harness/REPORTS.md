@@ -2572,3 +2572,7 @@ Checked all eleven true physical density components pointwise, using three marke
 ### Dot P — 2026-12-26 00:47 UTC — N9: exact finite sum of shifted terms
 
 Checked interchange of eleven components and normalized distinct triple sum and finite first-norm triangle bound. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: actual physical E2 part interface
+
+Checked normalized eleven physical components and equality to actual shifted residual density at a fixed admissible scale. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
