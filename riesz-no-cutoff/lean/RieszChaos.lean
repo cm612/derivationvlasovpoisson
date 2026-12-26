@@ -80,6 +80,9 @@ public import RieszChaos.ProofsB.S5.Assembly.S5FiberAssembly
 public import RieszChaos.ProofsB.S5.Uniform.UniformObstruction
 public import RieszChaos.ProofsB.S5.Uniform.UniformMain
 public import RieszChaos.ProofsB.S5.Additive.AdditiveScaleLedger
+public import RieszChaos.ProofsB.S5.Sharp.SharpInitialVariationBounds
+public import RieszChaos.ProofsB.S5.Sharp.SharpTimeInitial
+public import RieszChaos.ProofsB.S5.Sharp.PredictionGoodModel
 public import RieszChaos.ProofsB.S5.S5InverseToolkit
 public import RieszChaos.ProofsB.S5.Limit.S5DetAllOffset
 public import RieszChaos.ProofsB.S5.Limit.S5DetLower

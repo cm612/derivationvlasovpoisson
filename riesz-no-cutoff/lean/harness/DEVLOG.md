@@ -62,3 +62,6 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-26: discarded-transport chaining single-proof module-size exception
 `ProofsB/E4Disc/ChainingOscSq.lean` is 583 lines and contains `weighted_dyadOsc_sq_le` together with its small `min_sqrt_div_mono` helper. The long proof was preserved verbatim rather than restructured during integration. The other eighteen discarded-transport dependency/final modules are below 450 lines, split at checked declaration and namespace boundaries. `TransportBound.lean` has declaration-local `maxHeartbeats 750000`; there are no file-wide heartbeat overrides.
+
+## 2026-12-26: sharp free-reference single-proof module-size exception
+`ProofsB/S5/Sharp/SharpFreeReference.lean` is 475 lines and contains `norm_fderiv_independentPath_sub_freeFlow_le_sharp` with two small phase-norm helpers. Its long proof was preserved verbatim rather than restructured during integration; the other six sharp-initial modules are below 450 lines. The only heartbeat override is declaration-local `maxHeartbeats 600000`.
