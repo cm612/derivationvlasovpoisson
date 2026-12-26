@@ -2748,3 +2748,7 @@ Actual physical part 8 measurable and square-integrable with crude primitive bou
 ### Dot P — 2026-12-26 01:38 UTC — N6 and N7: physical complement legitimacy
 
 Both actual complementary parts measurable; true outer square-integrable under the reference law. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:38 UTC — N6 and N7: complementary physical L1 assembly
+
+Exact physical inner L1 and outer L2 estimates imply each complete complementary part at the raw residual budget with no loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
