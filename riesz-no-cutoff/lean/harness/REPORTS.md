@@ -2720,3 +2720,7 @@ Generic real L2 bound from genuine physical square moment. Lean exit 0; all decl
 ### Dot P — 2026-12-26 01:33 UTC — N7: precise primitive row interface
 
 Explicit actual vector-gradient M3 rows, with p rows only for sourceJ=true. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:33 UTC — N9: bundle exact primitive inputs
+
+Explicit M3 row interfaces matching the checked physical theorems; no assertion of their truth and no frozen statement change. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
