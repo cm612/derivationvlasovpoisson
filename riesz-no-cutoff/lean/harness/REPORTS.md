@@ -2436,3 +2436,7 @@ Checked that the original strict mid0 margin supplies the uniform translation sm
 ### Dot P — 2026-12-26 00:13 UTC — N9: all four physical force pieces integrable
 
 Checked annular, outer, inner and slow source integrability separately against the unmodified law, with their combined interface. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:13 UTC — N9: exact Z norm conversion to L U
+
+Checked all four terms at the scale of L U, with at most fifth power of arbitrary loss factor. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
