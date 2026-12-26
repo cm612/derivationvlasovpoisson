@@ -2540,3 +2540,7 @@ Checked physical complementary-label decomposition for both differences, with th
 ### Dot P — 2026-12-26 00:44 UTC — N9: complete fixed-scale independent residual
 
 Checked all five actual force/averaged-shell terms and their summed first norm, with only primitive ordinary and weighted M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:44 UTC — N9: uniform complete independent residual
+
+Checked complete E1 uniform first norm at exact midRawResidualScale with arbitrary power loss and exact shell count control. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
