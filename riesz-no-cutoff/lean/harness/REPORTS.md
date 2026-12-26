@@ -2460,3 +2460,7 @@ Checked both actual independent discarded source norms, with exact c and cubic v
 ### Dot P — 2026-12-26 00:18 UTC — N9: uniform actual shifted correction norm
 
 Checked the actual Z second norm uniformly on the entire scale family at L U with arbitrary N^eta loss. Only the exact M3 ordinary derivative rows and fixed-scale regularity remain explicit. Dependency replay of all N8/N9 roots 454 modules, 0 failures. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:24 UTC — N9: physical shell source integrability
+
+Checked actual source measurability and square integrability for every radius, including the totalized nonpositive branch. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
