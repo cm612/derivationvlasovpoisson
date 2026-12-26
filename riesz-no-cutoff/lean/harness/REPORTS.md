@@ -2424,3 +2424,7 @@ Checked generic normalized finite triple and physical retained term measurabilit
 ### Dot P — 2026-12-26 00:07 UTC — N9: first source row under exact centering
 
 First source row under exact centering at most factor two, allowing unbounded integrable kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:12 UTC — N9: exact four-mark reindexing
+
+Checked conversion of the physical i,j,k; m force sum to the grouped i,j,m; k N6 and N7 form. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
