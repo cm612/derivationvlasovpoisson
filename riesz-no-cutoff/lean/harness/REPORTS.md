@@ -2500,3 +2500,7 @@ Checked equality of the globally clamped raw correction with the physical shifte
 ### Dot P — 2026-12-26 00:28 UTC — N9: actual physical certificate reduction
 
 Checked full guarded physical certificate from actual Z and W bounds already proved modulo M3, eventual shifted residual integrability and uniform physical residual estimate. Independent residual integrability, P first/tail, source norm, all scale and guard obligations discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:34 UTC — N9: real first-norm assembly
+
+Checked conversion from finite extended absolute first norm, probability L1-L2 comparison and five-piece real first-norm assembly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
