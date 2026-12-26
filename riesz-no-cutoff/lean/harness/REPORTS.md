@@ -2536,3 +2536,7 @@ Checked measurability of the actual shifted density for continuous p/A and measu
 ### Dot P — 2026-12-26 00:40 UTC — N9: exact shifted force split
 
 Checked physical complementary-label decomposition for both differences, with three missing means and the true soft outer, inner and slow mutual terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:44 UTC — N9: complete fixed-scale independent residual
+
+Checked all five actual force/averaged-shell terms and their summed first norm, with only primitive ordinary and weighted M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
