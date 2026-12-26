@@ -3,6 +3,9 @@ module
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
 public import RieszChaos.ProofsB.E4Disc.TransportBound
+public import RieszChaos.ProofsB.E4Free.E4FreeQuadIncrement
+public import RieszChaos.ProofsB.EcSCont
+public import RieszChaos.ProofsB.EcRTruncMeas
 public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.Setup
@@ -141,7 +144,11 @@ theorem exactCoulomb_softerror_bound_truncated {σ T0 : ℝ} {χ : ℝ → ℝ}
       ∀ s ∈ Set.Icc (0 : ℝ) T,
         exactCoulombBackwardErrorTruncatedL2 D T N s ≤
           ENNReal.ofReal (C * exactCoulombErrorFactorLog σ N k) := by
-  sorry
+  exact ProofsB.exactCoulomb_softerror_bound_truncated_of_inputs D hTpos hT
+    (ProofsB.exactCoulombTruncatedSelfZero_proof D hTpos hT)
+    (ProofsB.EcS.ecs_hCont D hTpos hT)
+    (ProofsB.ecr_truncatedMeasurable_proof D hTpos hT)
+    (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT)
 
 /-- **OPEN analytic node (discarded-force bound, TeX 3385–3392).** For
 fixed `T ∈ (0,T0]`, the `L¹(G_s)` norms (`G_s = productLaw f s N`) of the
