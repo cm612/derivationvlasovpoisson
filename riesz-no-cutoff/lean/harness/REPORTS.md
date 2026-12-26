@@ -2560,3 +2560,7 @@ Checked sum of uniform norms, unchanged loss exponent, and all real residual leg
 ### Dot P — 2026-12-26 00:46 UTC — N9: frozen conclusion from single shifted density bound
 
 Checked exact frozen conclusion, replacing the separate shifted integrability and real residual requirements by the actual measurable density first norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:46 UTC — N9: closure from M3 rows and shifted density estimate
+
+Checked frozen conclusion from the exact M3 primitive rows and only the quantitative physical shifted residual density estimate. Independent residual, cutoff, finite-N, all integrability and measure obligations now discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
