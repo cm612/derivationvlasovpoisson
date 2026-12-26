@@ -2752,3 +2752,7 @@ Both actual complementary parts measurable; true outer square-integrable under t
 ### Dot P — 2026-12-26 01:38 UTC — N6 and N7: complementary physical L1 assembly
 
 Exact physical inner L1 and outer L2 estimates imply each complete complementary part at the raw residual budget with no loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:39 UTC — N9: narrow complementary remainder to outer L2
+
+Only actual DA and soft mutual parts plus two precise outer L2 estimates remain alongside M3; all other pieces now combined. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
