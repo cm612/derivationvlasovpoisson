@@ -2600,3 +2600,7 @@ Checked all scale terms nonnegative and midU bounded by the full residual budget
 ### Dot P — 2026-12-26 00:55 UTC — N8: uniform exact inner and slow E2 pieces
 
 Checked physical parts 9 and 10 uniformly at the actual raw budget, with only M3 ordinary first row. Sharp inner radius and cubic velocity factor preserved. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:55 UTC — N9: stronger exponent approximation interface
+
+Checked uniform polynomial-length exponent replacement with d minus d0 bounded by arbitrary eta and polynomial lower exponent at least one. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
