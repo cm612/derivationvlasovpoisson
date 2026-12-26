@@ -2576,3 +2576,7 @@ Checked interchange of eleven components and normalized distinct triple sum and 
 ### Dot P — 2026-12-26 00:47 UTC — N9: actual physical E2 part interface
 
 Checked normalized eleven physical components and equality to actual shifted residual density at a fixed admissible scale. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:52 UTC — N9: finite E2 uniform term assembly
+
+Checked finite eleven-piece extended first-norm assembly; a finite parameter-independent sum of constants, no additional N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
