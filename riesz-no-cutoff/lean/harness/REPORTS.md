@@ -2532,3 +2532,7 @@ Checked all independent residual powers with at most cubic arbitrary loss Q, inc
 ### Dot P — 2026-12-26 00:39 UTC — N9: shifted density measurable
 
 Checked measurability of the actual shifted density for continuous p/A and measurable physical F/U/R and discrepancy. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:40 UTC — N9: exact shifted force split
+
+Checked physical complementary-label decomposition for both differences, with three missing means and the true soft outer, inner and slow mutual terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
