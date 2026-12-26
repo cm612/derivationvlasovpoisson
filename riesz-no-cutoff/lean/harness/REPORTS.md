@@ -2528,3 +2528,7 @@ Checked exact lemma_mid conclusion using actual kernels and law, no abstract cer
 ### Dot P — 2026-12-26 00:39 UTC — N9: independent uniform scale algebra
 
 Checked all independent residual powers with at most cubic arbitrary loss Q, including D absorbed by r^d. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:39 UTC — N9: shifted density measurable
+
+Checked measurability of the actual shifted density for continuous p/A and measurable physical F/U/R and discrepancy. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
