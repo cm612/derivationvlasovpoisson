@@ -2760,3 +2760,7 @@ Only actual DA and soft mutual parts plus two precise outer L2 estimates remain 
 ### Dot P — 2026-12-26 01:40 UTC — N7: exact outer L2 scale conversion
 
 Second moment at the N7 table bound converted to the exact raw residual L2 budget. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:41 UTC — N9: frozen conclusion from M3 and narrowed remainder
+
+Exact frozen conclusion from explicit M3 rows, DA and mutual parts and both outer second norms. N6 and complement legitimacy are fully discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
