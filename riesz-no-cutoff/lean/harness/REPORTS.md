@@ -2756,3 +2756,7 @@ Exact physical inner L1 and outer L2 estimates imply each complete complementary
 ### Dot P — 2026-12-26 01:39 UTC — N9: narrow complementary remainder to outer L2
 
 Only actual DA and soft mutual parts plus two precise outer L2 estimates remain alongside M3; all other pieces now combined. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:40 UTC — N7: exact outer L2 scale conversion
+
+Second moment at the N7 table bound converted to the exact raw residual L2 budget. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
