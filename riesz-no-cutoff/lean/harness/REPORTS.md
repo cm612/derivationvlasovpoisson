@@ -2664,3 +2664,7 @@ Separate physical inner and outer definitions and exact component identity for b
 ### Dot P — 2026-12-26 01:13 UTC — N8: both marked parts at uniform budget
 
 Parts 6 and 7 physically measurable, extended first norms satisfy exact residual budget with arbitrary N^eta and quantitative M3 weighted rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:13 UTC — N4: generic fixed shifted impulse legitimacy
+
+Bounded measurable physical shifted impulse gives square integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
