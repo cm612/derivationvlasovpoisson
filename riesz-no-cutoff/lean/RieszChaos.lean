@@ -68,6 +68,7 @@ public import RieszChaos.ProofsB.S5.Local.S5LocalDiffStep
 public import RieszChaos.ProofsB.S5.Local.S5IndependentDerivExplicit
 public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepTelescoping
 public import RieszChaos.ProofsB.S5.Variation.S5InitialVariationBoundary
+public import RieszChaos.ProofsB.S5.Counterexample.CounterexampleFinal
 public import RieszChaos.ProofsB.S5.TwoPreimage.S5TwoPreimageAll
 public import RieszChaos.ProofsB.S5.RadiusOne.RadiusOneAll
 public import RieszChaos.ProofsB.S5.Perturb.RadiusOneCompose
