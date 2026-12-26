@@ -2708,3 +2708,7 @@ Actual weighted DA terms converted to the exact residual budget in extended firs
 ### Dot P — 2026-12-26 01:28 UTC — N8: exact physical DA term bound
 
 Fixed physical part 3 measurable and bounded by the checked actual DA estimate with precise M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:28 UTC — N8: exact soft mutual physical component
+
+Physical part 8 equals the checked shifted soft mutual statistic exactly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
