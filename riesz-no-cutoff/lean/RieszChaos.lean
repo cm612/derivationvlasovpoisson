@@ -30,6 +30,7 @@ public import RieszChaos.ProofsB.ECClosingFinal
 public import RieszChaos.ProofsB.E4Free.E4FreeQuadBound
 public import RieszChaos.ProofsB.E4Free.E4FreeQuadIncrement
 public import RieszChaos.ProofsB.E4DiscSup.E4DiscSupMain
+public import RieszChaos.ProofsB.E4DiscSup.E4DiscQuadraticBound
 public import RieszChaos.ProofsB.ECSoftDeriv
 public import RieszChaos.ProofsB.ECTruncMeas
 public import RieszChaos.ProofsB.E3Grad.E3GradClosing
