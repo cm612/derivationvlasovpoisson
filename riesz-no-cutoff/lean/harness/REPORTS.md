@@ -2472,3 +2472,7 @@ Checked real and extended second norm equality and uniform actual B norm convers
 ### Dot P — 2026-12-26 00:25 UTC — N9: phase partial derivative measurability
 
 Checked the three phase partials of a continuous pair kernel by the parameter derivative theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:25 UTC — N9: true independent marked pair bound
+
+Checked actual K_ij minus 2 E_i contribution using T0/T1 and the exact ordinary and weighted M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
