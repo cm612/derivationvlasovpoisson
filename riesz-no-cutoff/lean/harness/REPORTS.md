@@ -2456,3 +2456,7 @@ Checked both singular marked force row costs and uniform missing means without a
 ### Dot P — 2026-12-26 00:17 UTC — N9: physical centered inner and slow contributions
 
 Checked both actual independent discarded source norms, with exact c and cubic velocity factors. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:18 UTC — N9: uniform actual shifted correction norm
+
+Checked the actual Z second norm uniformly on the entire scale family at L U with arbitrary N^eta loss. Only the exact M3 ordinary derivative rows and fixed-scale regularity remain explicit. Dependency replay of all N8/N9 roots 454 modules, 0 failures. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
