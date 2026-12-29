@@ -1997,3 +1997,7 @@ Part B, VarSup/ShiftIdentify. varSup_shift_identify B A C ν η hν hη hlim htv
 ### 2026-12-29 18:56 UTC — Establish joint operator continuity on the time square
 
 Part B, VarSup/ShiftContinuity. varSup_shift_continuous hf D uses propagator uniqueness and continuity of the Dyson solution. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:56 UTC — Represent the shifted propagator by a signed expansion
+
+Part B, VarSup/ShiftExpansion. varSup_shift_expansion hf ha D hs ht hst identifies every time-ordered coefficient after translating time by s. The generator is clamped only outside the profile. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 480000. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
