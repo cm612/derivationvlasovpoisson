@@ -2314,3 +2314,7 @@ Part B, VarSup/CylinderApprox. Concatenating two finite lists of observations pr
 ### 2026-12-29 19:46 UTC — Close continuous cylinder approximation under almost-sure limits
 
 Part B, VarSup/CylinderDiagonal. Diagonal approximants with summable error probabilities converge almost surely by Borel–Cantelli. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:47 UTC — Recover arbitrary observed directions measurably from a countable basis
+
+Part B, VarSup/GaussianRecover. Finite linear combinations admit measurable representatives. The Hilbert space approximation then provides a common observable by an almost-sure subsequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
