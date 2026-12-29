@@ -1896,3 +1896,7 @@ Part B, VarSup/LossLimit. varSup_loss_limit hbase hframe hσ x v v’ e u gives 
 ### 2026-12-29 18:34 UTC — Majorise the spatial singularity by summable shell coefficients
 
 Part B, VarSup/LossDyadic. varSup_loss_dyadic ha x y majorises the spatial weight including the diagonal. varSup_loss_dyadic_sum ha C sums the weighted coefficients when α < 2. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:34 UTC — Represent the deviation of the full covariance by a kernel
+
+Part B, VarSup/LossCovRep. varSup_loss_covariance_rep hk ha gives the sum of a deviation kernel, its transpose and their row product. varSup_loss_rep_add handles Schur integrability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
