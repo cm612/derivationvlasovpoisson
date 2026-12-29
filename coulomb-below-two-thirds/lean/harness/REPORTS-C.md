@@ -1969,3 +1969,7 @@ Part B, VarSup/ShiftGaussian. varSup_shift_gaussian and varSup_shift_gaussian_co
 ### 2026-12-29 18:51 UTC — Separate covariance operators using finite coordinate matrices
 
 Part B, VarSup/ShiftBasis. varSup_shift_basis B A C h identifies the operators on the dense span. varSup_shift_covMatrix_tendsto gives convergence of the finite matrices. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:52 UTC — Reduce shifted mutual contiguity to unshifted mutual contiguity
+
+Part B, VarSup/ShiftContiguity. After importing VarSup.ShiftContiguity the proposed term is `exact ProofsB.varSup_shift_contiguity @theorem_main_contiguity hα1 hαmax hbase hstrong S _hS s t hs ht hst A hA`. The only open input is theorem_main_contiguity. This entry records a conditional result, with the shifted law unfolded. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
