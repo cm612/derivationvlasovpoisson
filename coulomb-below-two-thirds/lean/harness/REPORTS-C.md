@@ -1333,3 +1333,7 @@ Part B, VarSup/LocalMeas. C5 varSup_local_frame_meas hT hΦ and varSup_local_gen
 ### 2026-12-29 14:59 UTC — Derive the supercritical count and signed bound on whole pairs of balls
 
 Part B, VarSup/EncounterPairs. Coordinator varSup_crossing_pairs hα d B c F T hB hc hF hT gives constants a,b and m₀ before the profile and mesh. At r=4B/(δm) there are at least a m¹⁰ distinct ordered pairs with J_kernel ≥ b m^(α−1) throughout both 1/m balls. Requires the site cover, t ≥ T/2 and VarSupWindow. Integrating against the bumps and identifying the operator entries remain. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 14:59 UTC — Bound the two-edge rows on a genuinely short profile interval
+
+Part B, VarSup/LocalRows. C6 varSup_local_rows hα hT L C hL hC allows any T+1 > 0. It needs a positive density, frame, field Lipschitz and eighth moment pointwise bounds. No full BaseProfile is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000,maxHeartbeats 480000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
