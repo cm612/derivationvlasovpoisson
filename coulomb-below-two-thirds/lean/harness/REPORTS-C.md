@@ -2854,3 +2854,7 @@ Part B, VarSup/ProcessEnvelope. Use uniform meshes and Fatou to control the path
 ### 2026-12-29 21:11 UTC — Control the empirical kernel over the terminal parameter
 
 Part B, VarSup/ProcessFieldEnvelope. The section and increment estimates with exponent seven fifths imply a measurable majorant with vanishing first moment uniformly over the terminal times. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
+
+### 2026-12-29 21:12 UTC — Split the empirical derivative into a pair sum and the missing self term
+
+Part B, VarSup/ProcessFieldAlgebra. Generalize the ordered-pair decomposition to any exponent and any velocity differential, retaining the exact normalization. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
