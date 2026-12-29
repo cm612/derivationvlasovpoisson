@@ -2494,3 +2494,7 @@ Part B, VarSup/ECIdentity. The only inputs beyond the frozen data are the trunca
 ### 2026-12-29 20:18 UTC — Separate the Coulomb overlap quantities from the microscopic node
 
 Part B, VarSup/OverlapData. The correction and weight are measurable at all profile times. The transport assumptions spell out definitions in Estimates/Micro without importing it. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:18 UTC — Control endpoint differences by integrating the first moment of the derivative
+
+Part B, VarSup/OverlapFTC. Tonelli and the interval fundamental theorem apply on the open time interval with continuous endpoints. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
