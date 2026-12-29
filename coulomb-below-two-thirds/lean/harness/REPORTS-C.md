@@ -2754,3 +2754,7 @@ Part B, VarSup/ProcessEndpoint. The residual path starts at zero and its termina
 ### 2026-12-29 20:56 UTC — Control the stopped supremum by a measurable integral
 
 Part B, VarSup/ProcessPeak. The supremum uses only countably many jointly measurable derivative versions. Interior differentiability and continuity of the endpoint discrepancy suffice. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:57 UTC — Extract uniform endpoint and residual estimates from the subcritical correction
+
+Part B, VarSup/ProcessMicroLimit. Uses the three conclusions of lemma_micro_subcritical as explicit inputs and preserves the order of its limits. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
