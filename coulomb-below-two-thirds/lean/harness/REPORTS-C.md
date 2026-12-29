@@ -3238,3 +3238,7 @@ Part B, VarSup/ProcessGradSlice. Restrict the joint phase derivative to the firs
 ### 2026-12-29 22:14 UTC — Reduce microscopic control to one pointwise gradient bound
 
 Part B, VarSup/ProcessGradM3. Assemble the three estimates with common constants and independent shell and duration quantifiers. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 verified the short-time derivative of the flow, C2 transferred the integrand estimate, C3 bounded the shell kernel, C4 handles the derivative formula, C5 bounded the field and C6 assembles the pointwise bound.
+
+### 2026-12-29 22:14 UTC — Differentiate the symmetrized shell kernel in its first phase argument
+
+Part B, VarSup/ProcessGradFormula. Differentiate the score difference and both localized force terms with the second phase held fixed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 verified the short-time derivative of the flow, C2 transferred the integrand estimate, C3 bounded the shell kernel, C4 handles the derivative formula, C5 bounded the field and C6 assembles the pointwise bound.
