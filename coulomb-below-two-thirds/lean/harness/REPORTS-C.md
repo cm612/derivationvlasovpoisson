@@ -1477,3 +1477,7 @@ Part B, VarSup/MixturePosterior. C2 varSup_mix_posterior ha hD P t g W hW hmW δ
 ### 2026-12-29 15:22 UTC — Recover density derivatives on each open parameter line
 
 Part B, VarSup/ScoreLine. Coordinator VarSupScoreLine.density_deriv h ha hs z gives the density derivative from the scalar log derivative, retaining the two actual measurable slices. The local regular family and its uniform bounds are explicit hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:22 UTC — Differentiate a second profile along the fixed reference characteristic
+
+Part B, VarSup/ScoreCharacteristic. C6 varSup_log_characteristic hT hΦ hg hpos ht z hi derives the exact log increment from the classical Vlasov equation. The force difference is evaluated on the reference trajectory throughout the interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
