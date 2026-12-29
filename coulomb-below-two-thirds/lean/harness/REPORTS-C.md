@@ -1297,3 +1297,7 @@ Part B, VarSup/EncounterCount. C4 varSup_count hm hR₀ hC hcov hUm hU hF0 hF hu
 ### 2026-12-29 14:54 UTC — Construct a separated covering lattice with explicit cardinality
 
 Part B, VarSup/EncounterLattice. C1 varSup_lattice hR hm supplies a 1/m separated net of a phase ball, contained in the radius 2R+4 ball with at most (2R+5)⁶ m⁶ centres. The proof adapts TbGrid to the local imports. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:56 UTC — Prove disjointness of the pulled-back crossings
+
+Part B, VarSup/EncounterSeparated. C3 varSup_crossing_disjoint hX hE hb hθ ht hδ hd hr hEt v v' e w hw hn verifies the time-disjointness hypothesis from bounded acceleration and velocity separation. No positivity of the kernel is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
