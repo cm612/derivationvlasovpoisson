@@ -1525,3 +1525,7 @@ Part B, VarSup/ActiveLine. C3 varSup_active_line h ha hD hH hS hη i proves the 
 ### 2026-12-29 15:31 UTC — Sum all polynomially weighted smooth amplitudes
 
 Part B, VarSup/SmoothScale. C5 varSup_summable_amplitude D k and varSup_amplitude_small D M for every exponent and regularity order by eventual geometric comparison. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:31 UTC — Bound the sum of rescaled bump derivatives at every phase point
+
+Part B, VarSup/SmoothBumps. C6 varSup_bumps_sum r bounds the sum by C_r*m^(3+r), using vanishing on the support boundary and grid separation. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
