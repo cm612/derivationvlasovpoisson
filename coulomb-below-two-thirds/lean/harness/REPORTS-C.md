@@ -3024,3 +3024,7 @@ Part B, VarSup/ProcessPropHS. The constant depends only on the time horizon and 
 ### 2026-12-29 21:38 UTC — Bound regularized generators uniformly in operator norm
 
 Part B, VarSup/ProcessRegSchur. Apply the Schur test to the common physical Riesz majorant along the transported measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:39 UTC — Bound the generator primitive in Hilbert–Schmidt norm
+
+Part B, VarSup/ProcessPrimitiveHS. An auxiliary subcritical power controls the absolute time integral in each column. Kernel representation identifies that integral with the operator primitive. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
