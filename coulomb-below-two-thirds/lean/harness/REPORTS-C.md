@@ -3218,3 +3218,7 @@ Part B, VarSup/ProcessGradDeriv. The pointwise majorant on mshDv is the explicit
 ### 2026-12-29 22:12 UTC — Bound the shell-force derivative including support
 
 Part B, VarSup/ProcessGradKernel. Rescale to the unit shell. The derivative vanishes outside twice the radius. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:12 UTC — Control the position variation by elapsed time
+
+Part B, VarSup/ProcessGradFlow. Use two trajectories with common initial position to bound the velocity derivative of the characteristic. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
