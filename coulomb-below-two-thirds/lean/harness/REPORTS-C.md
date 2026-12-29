@@ -2202,3 +2202,7 @@ Part B, VarSup/FractionSplit. The split preserves the product probability and de
 ### 2026-12-29 19:29 UTC — Prove the projected total-variation comparison for a common bounded test
 
 Part B, VarSup/ProjectionBound. The measured data can live in any measurable space. The conditional average over an independent reference remainder determines the projected positive excess, up to the full likelihood overlap error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:30 UTC — Identify the retained configuration and independent discarded observation
+
+Part B, VarSup/FractionPair. The product identity is stable under measure-preserving precomposition, including transport under the reweighted particle law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
