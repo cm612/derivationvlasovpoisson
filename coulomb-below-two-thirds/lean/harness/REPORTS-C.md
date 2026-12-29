@@ -1924,3 +1924,7 @@ Part B, VarSup/LossEnvelope. varSup_loss_envelope hf hα bounds the physical ker
 ### 2026-12-29 18:38 UTC — Assemble the uniform nonlinear error of the Dyson expansion
 
 Part B, VarSup/LossDyson. varSup_loss_dyson ht K hm hC hR hu hr hc A ha hrep represents the covariance deviation by a Schur kernel bounded above by the symmetrised first term plus a constant. The assumptions are explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:39 UTC — Transfer the integrated square estimate to both generator orientations
+
+Part B, VarSup/LossRows. varSup_loss_rows hf hC hbound uses symmetry of the spatial majorant and the bounded field and score. Its remaining input is the unsigned row estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
