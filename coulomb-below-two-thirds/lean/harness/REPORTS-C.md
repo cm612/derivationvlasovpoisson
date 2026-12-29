@@ -1289,3 +1289,7 @@ Part B, VarSup/EncounterStability. C3 varSup_encounter_stability hX hE hb hθ h�
 ### 2026-12-29 14:54 UTC — Sum the lower volume over a separated finite set of crossing times
 
 Part B, VarSup/EncounterUnion. C2 varSup_crossing_union ht hprob hX hf hc hlow hv hv' he hd hr hdisj yields a measurable union of product mass ≥ c² δ⁹ W⁴ t r²/40. The time disjointness is an explicit hypothesis. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:54 UTC — Count intersecting centre pairs from the product mass
+
+Part B, VarSup/EncounterCount. C4 varSup_count hm hR₀ hC hcov hUm hU hF0 hF hu bounds the mass by the cardinality times F² W⁴/m¹². Requires a finite initial measure, the displayed cover and a local density upper bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
