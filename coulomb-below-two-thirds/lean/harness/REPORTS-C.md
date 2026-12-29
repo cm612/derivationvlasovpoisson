@@ -1677,3 +1677,7 @@ Part B, VarSup/PicardODEHigher. VarSupPicard.signed_actual_top_jet and joint_tra
 ### 2026-12-29 15:48 UTC — Propagate regularity and zeroth order control for the uncut iterates
 
 Part B, VarSup/PicardIterations. C6 VarSupPicard.JointPicard.rank_reg and uniform_zero_bound for rescaled parameter data. Uses the actual flow recursion, a weighted initial derivative bound and first field bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:48 UTC — Control the first Picard class and weighted field differences
+
+Part B, VarSup/PicardFirst. C3 VarSupPicard.uncut_first_class_field hα, uncut_first_class_transport and uncut_weighted_field_difference hα for fixed 2<α<3 with the clamped force. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
