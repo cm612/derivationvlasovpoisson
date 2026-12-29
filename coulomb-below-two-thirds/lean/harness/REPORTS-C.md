@@ -2398,3 +2398,7 @@ Part B, VarSup/ProjectionSup. The real supremum of the empty set is handled expl
 ### 2026-12-29 19:58 UTC — Compute the terminal observation law under the starting tilt
 
 Part B, VarSup/GaussianShiftLaw. The coordinate covariance is the identity plus the fraction times the shifted covariance defect, assuming P.Joint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 19:59 UTC — Bound Gaussian TV by the same clipped overlap as for particles
+
+Part B, VarSup/ProjectionGaussianCut. For any sampling fraction and both endpoints, assuming P.Joint and the given coordinate laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
