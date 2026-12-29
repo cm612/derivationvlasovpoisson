@@ -1673,3 +1673,7 @@ Part B, VarSup/PicardODEFirst. VarSupPicard.signed_actual_first_jet from backwar
 ### 2026-12-29 15:48 UTC — Bound the highest transported derivatives by the signed flow recurrence
 
 Part B, VarSup/PicardODEHigher. VarSupPicard.signed_actual_top_jet and joint_transport_top under lower order and joint phase derivative bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:48 UTC — Propagate regularity and zeroth order control for the uncut iterates
+
+Part B, VarSup/PicardIterations. C6 VarSupPicard.JointPicard.rank_reg and uniform_zero_bound for rescaled parameter data. Uses the actual flow recursion, a weighted initial derivative bound and first field bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
