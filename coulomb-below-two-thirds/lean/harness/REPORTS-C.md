@@ -2446,3 +2446,7 @@ Part B, VarSup/ECReduction. Uses the existing quadratic path integration and flo
 ### 2026-12-29 20:08 UTC — Obtain measurable discarded and continuous truncated quadratic averages
 
 Part B, VarSup/ECQuad. Joint in clamped starting time and configuration at each fixed terminal. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:10 UTC — Prove continuity of the truncated kernel pairing in starting time
+
+Part B, VarSup/ECPairing. Uses uniform domination on the clamped time interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
