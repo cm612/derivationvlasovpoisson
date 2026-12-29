@@ -3246,3 +3246,7 @@ Part B, VarSup/ProcessGradFormula. Differentiate the score difference and both l
 ### 2026-12-29 22:14 UTC — Prove the differentiated shell majorant with a common short horizon
 
 Part B, VarSup/ProcessGradPoint. Combine the velocity variation, differentiated kernel and centring field using the exact localized powers. No gradient assumption remains. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 verified the short-time derivative of the flow, C2 transferred the integrand estimate, C3 bounded the shell kernel, C4 handles the derivative formula, C5 bounded the field and C6 assembles the pointwise bound.
+
+### 2026-12-29 22:14 UTC — Prove microscopic control throughout the short-proof range
+
+Part B, VarSup/ProcessMicroBelow. The conclusion of lemma_micro_subcritical holds from the base profile and the stated flow assumptions for 1 < alpha < 9 minus the square root of 51. No additional estimate remains in this range. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 verified the short-time derivative of the flow, C2 transferred the integrand estimate, C3 bounded the shell kernel, C4 handles the derivative formula, C5 bounded the field and C6 assembles the pointwise bound.
