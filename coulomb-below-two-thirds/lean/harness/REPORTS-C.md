@@ -3144,3 +3144,7 @@ Part B, VarSup/ProcessMicroFinite. Range strictly between one and three halves. 
 ### 2026-12-29 21:59 UTC — Bound the centred outer force in second moment uniformly in time
 
 Part B, VarSup/ProcessOuterRad. Combine radial integration on the annulus with the uniform spatial and first-moment estimates. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:00 UTC — Verify regularity and bounded derivative of the triangular shell primitive
+
+Part B, VarSup/ProcessOuterSmooth. Uniform bounds here are for a fixed shell and duration. The scale-sensitive gradient estimate is a separate input. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
