@@ -1880,3 +1880,7 @@ Part B, VarSup/LossModelLimit. varSup_loss_model_pos α e W A he heW hA hi uses 
 ### 2026-12-29 18:32 UTC — Represent every Dyson coefficient on the profile horizon
 
 Part B, VarSup/LossExpansion. varSup_loss_expansion hf hα D ht recovers the original propagator from the summable signed expansion with represented coefficients, using varSup_loss_uniform hf hα D. It needs only the base data and 1 < α < 3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:32 UTC — Sum nonnegative sections with square-integrable bounds
+
+Part B, VarSup/LossMinkowski. varSup_loss_minkowski F hm b hb gives the square bound from the sum of the individual L² bounds by Tonelli and Hölder. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
