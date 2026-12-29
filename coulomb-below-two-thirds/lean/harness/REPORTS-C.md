@@ -1565,3 +1565,7 @@ Part B, VarSup/TiltScore. C2 varSup_tilt_score ha hD hj hp hz b k he η hη i z 
 ### 2026-12-29 15:35 UTC — Derive the active score formula from the initial tilt and profile jets
 
 Part B, VarSup/TiltFamily. C2 varSup_tilt_family phys vel jets ha hD hH hS hκ b he deduces the centred bump identity from initial values, with zero score mean proved by differentiating unit mass. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:35 UTC — Freeze inactive layers of the infinite tilt exactly
+
+Part B, VarSup/SmoothSplit. C6 varSup_background_box hp j and varSup_series_split hp j η identify the updated datum even for active values outside the original box. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
