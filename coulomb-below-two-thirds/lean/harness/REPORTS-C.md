@@ -1753,3 +1753,7 @@ Part B, VarSup/PicardProductContinuity. C4 varSup_series_uniform D via a uniform
 ### 2026-12-29 15:56 UTC — Allow arbitrary resampling on the enlarged posterior box
 
 Part B, VarSup/PicardWide. C2 varSup_wide_input D M hM and varSup_wide_datum L hp j η for sequences with four times the prior amplitude in every coordinate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:58 UTC — Assemble the actual smooth uncut profiles and their parameter bounds
+
+Part B, VarSup/PicardUniform. VarSupPicard.uncut_information_profiles hα M hM C ε hε gives one τ and physical estimates uniform over frequency and PerturbInput. The same clamped solution has log jets through order three, the actual Vlasov frame and all-order rapid decay whenever its initial density is rapid. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 680000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
