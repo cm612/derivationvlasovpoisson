@@ -2258,3 +2258,7 @@ Part B, VarSup/CylinderMoments. The smooth centred test family has finite second
 ### 2026-12-29 19:37 UTC — Normalize the endpoint Gaussian change of measure
 
 Part B, VarSup/CylinderTilt. The endpoint density is integrable, the tilted law is a probability and all bounded continuous statistics satisfy the density identity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:38 UTC — Identify the limiting law by one-sided bounded tests
+
+Part B, VarSup/CylinderOrder. Both signs follow by subtracting from a constant and using equal mass. Positive cuts suffice to prove the one-sided bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
