@@ -1321,3 +1321,7 @@ Part B, VarSup/EncounterMany. C4 varSup_crossing_many H hr hm hC hcov combines t
 ### 2026-12-29 14:58 UTC — Obtain the signed integrated physical interaction from stable trajectories
 
 Part B, VarSup/EncounterSigned. Coordinator varSup_crossing_signed hα H hr hr' hσ h proves the bound L r^(1−α)/8192. The pointwise separation proves noncollision and continuity on the full interval. The independent audit of the first 15 encounter modules found no sign, import or axiom issue. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 14:59 UTC — Prove scaling and support estimates for the smooth grid bumps
+
+Part B, VarSup/EncounterBump. C1 varSup_iteratedFDeriv_bumpAt m c k z, varSup_bump_dist hm hz and varSup_bump_eq hm hz give derivative scaling, support inside radius 1/(2m) and plateau m³ on the radius 1/(4m) ball. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
