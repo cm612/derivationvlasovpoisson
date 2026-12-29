@@ -2009,3 +2009,7 @@ Part B, VarSup/ShiftFixes. varSup_shift_fixes D hs ht uses composition and prese
 ### 2026-12-29 18:58 UTC — Prove strict loss for every nondegenerate shifted interval
 
 Part B, VarSup/ShiftStrict. varSup_shift_strict hf ha D hs ht hst proves U(t,s) U(t,s)* ≠ 1 under BaseProfile and 1 < α < 2 for all 0 ≤ s < t ≤ T. No TV, particle or strong-profile assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:58 UTC — Extract a subsequence with positive limiting sample fraction
+
+Part B, VarSup/ShiftCompact. varSup_shift_compact s t hs ht hgap k hk hbad preserves the time gap at the limit and guarantees 1 ≤ k along the extracted subsequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
