@@ -1509,3 +1509,7 @@ Part B, VarSup/ScoreDirection. C1 varSup_directional_score_continuous ha hD g η
 ### 2026-12-29 15:28 UTC — Restrict logarithmic derivatives to the posterior box
 
 Part B, VarSup/ScoreRestrict. C2 varSup_jet_restrict and varSup_fisher_score_ordinary from jets on a larger box. varSup_parameter_line ha hlt hη v supplies a centred line in its interior. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:29 UTC — Bound both reference errors with uniform posterior constants
+
+Part B, VarSup/ScoreErrors. C4 varSup_reference_error ha hD P t g W hW hmW δ hδ hN hδN he h0 hp hm0 hm hj0 hj gives the posterior assumptions and Fisher error ≤ 2*((6*D)^3)^2*m^18/N for δ≤1/N. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
