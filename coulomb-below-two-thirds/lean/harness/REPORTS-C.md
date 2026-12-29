@@ -3206,3 +3206,7 @@ Part B, VarSup/ProcessGradL1. Use the single-radius visit bound with the assumed
 ### 2026-12-29 22:09 UTC — Prove the weighted shell-gradient bound from the pointwise estimate
 
 Part B, VarSup/ProcessGradW. Use the weighted visit estimate and integrate the residual power for positive d. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:10 UTC — Reduce the short microscopic estimate to IndM3 alone
+
+Part B, VarSup/ProcessMicroShort. Apply the existing shell estimates, the new IndOuter proof and the independent dyadic summation below nine minus the square root of 51. IndM3 is explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
