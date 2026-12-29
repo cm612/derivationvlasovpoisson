@@ -3194,3 +3194,7 @@ Part B, VarSup/ProcessGrad. This records the scale-sensitive pointwise estimate 
 ### 2026-12-29 22:08 UTC — Use Tonelli for the weighted velocity gradient
 
 Part B, VarSup/ProcessGradTon. Dominate by the time integral of the majorant and use the clamped flow for joint measurability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:08 UTC — Derive the squared shell-gradient row from the pointwise estimate
+
+Part B, VarSup/ProcessGradL2. Apply the two-time visit argument to the majorant with prefactor proportional to h divided by r. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
