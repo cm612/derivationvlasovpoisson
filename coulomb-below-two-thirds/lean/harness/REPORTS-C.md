@@ -2650,3 +2650,7 @@ Part B, VarSup/ProcessStopped. The joint grid and modulus follow from three stop
 ### 2026-12-29 20:42 UTC — Control integrable diagonal terms under finite product laws
 
 Part B, VarSup/ProcessLLN. Projects the strong law to the exact initial configuration space. No fourth moment is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:42 UTC — Deduce both process conclusions from three stopped estimates
+
+Part B, VarSup/ProcessConclusion. Use varSup_process P hx hy hym he hl hp with stopped field error, log-likelihood modulus and pointwise comparison. These three analytic inputs remain explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
