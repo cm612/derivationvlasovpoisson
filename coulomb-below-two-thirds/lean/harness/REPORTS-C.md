@@ -2706,3 +2706,7 @@ Part B, VarSup/ProcessRegTrace. The bound uses the actual trace identity and the
 ### 2026-12-29 20:49 UTC — Generalize the likelihood derivative to arbitrary Riesz exponents
 
 Part B, VarSup/OverlapSource. New varSup_process_source. The exact previous Coulomb signature is retained by specialization. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:49 UTC — Control the entire stopped prefix by first moments of increments
+
+Part B, VarSup/ProcessVariation. A real-valued continuous residual with integrable majorants for prefix increments satisfies the stated maximal inequality. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
