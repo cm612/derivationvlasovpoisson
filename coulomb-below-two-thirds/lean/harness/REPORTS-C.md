@@ -2586,3 +2586,7 @@ Next, for theorem_process C1 handles the joint CLT, C2 the left grid, C3 the bar
 ### 2026-12-29 20:32 UTC — Exclude the first barrier hit by comparison on its prefix
 
 Part B, VarSup/ProcessBarrier. A common barrier and tolerance suffice for paths near a compact subset of an open set. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:32 UTC — Pass from finite spectral polynomials to the prescribed second chaos
+
+Part B, VarSup/ProcessSpectral. Every contributing eigenvector is centred and the Gaussian truncations converge in measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
