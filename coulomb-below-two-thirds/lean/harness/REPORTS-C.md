@@ -2690,3 +2690,7 @@ Part B, VarSup/ProcessDiagLimit. Uses the integrable diagonal law of large numbe
 ### 2026-12-29 20:46 UTC — Choose a common regularization for the two quadratic comparisons
 
 Part B, VarSup/ProcessQuadLimit. The spectral cutoff is fixed before taking the sample limit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:48 UTC — Control the terminal time of the actual regularized kernel
+
+Part B, VarSup/ProcessRegTime. For fixed cutoff, uses the terminal representation from BeInstance. Uniform in the two phase points and initial time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
