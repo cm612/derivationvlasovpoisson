@@ -1285,3 +1285,7 @@ Part B, VarSup/EncounterPullback. C5 varSup_crossing_volume hX hf hc hlow hv hv'
 ### 2026-12-29 14:53 UTC — Control two trajectories and both velocity errors through a crossing
 
 Part B, VarSup/EncounterStability. C3 varSup_encounter_stability hX hE hb hθ hδ hd hr hEt hσ z z' v v' e w hw hv hv' hy s hs gives the trajectory tolerance from the two crossing states and E*t ≤ δ. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:54 UTC — Sum the lower volume over a separated finite set of crossing times
+
+Part B, VarSup/EncounterUnion. C2 varSup_crossing_union ht hprob hX hf hc hlow hv hv' he hd hr hdisj yields a measurable union of product mass ≥ c² δ⁹ W⁴ t r²/40. The time disjointness is an explicit hypothesis. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
