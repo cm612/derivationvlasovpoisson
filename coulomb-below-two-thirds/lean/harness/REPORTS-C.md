@@ -1461,3 +1461,7 @@ Part B, VarSup/ScoreGram. C1 varSup_time_gram D ht hm hp g a η he hs v hv uses 
 ### 2026-12-29 15:20 UTC — Differentiate the characteristic log identity at a vanishing field difference
 
 Part B, VarSup/ScoreSlope. Coordinator varSup_log_parameter_slope uses dominated convergence with just continuity of the velocity score in the varying parameter. varSup_centered_parameter_row identifies the force derivative with the pulled-back row from its zero mass and integrability. Adapted the scalar and centring arguments from W1 to the uncut Riesz kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:20 UTC — Choose one encounter window uniformly over the local profiles
+
+Part B, VarSup/LocalWindow. C6 varSup_local_window hκ d L H E S c F hL hE hS hc hF derives the flow Lipschitz bound 2 and the crossing budgets using local control and the given frame, density and normalized score bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
