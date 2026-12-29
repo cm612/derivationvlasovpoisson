@@ -1773,3 +1773,7 @@ Part B, VarSup/PicardSelection. VarSupPicard.uncut_select hα D fixes all physic
 ### 2026-12-29 16:00 UTC — Obtain a smooth probability profile for every parameter in the prior
 
 Part B, VarSup/PicardCertificate. VarSupPicard.Selection.certificate s hS ht hp and Selection.meas s ht yield, on each shorter interval, the full uncut datum conditions and joint measurability. Includes uniform rapid decay in time and Lipschitz score. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 16:01 UTC — Identify every resampled active law of the same solution map
+
+Part B, VarSup/PicardSlices. C5 VarSupPicard.Selection.slices s is unconditional on any additional nonlinear estimates. Uses uniqueness on the common strip, including all enlarged-box endpoints. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
