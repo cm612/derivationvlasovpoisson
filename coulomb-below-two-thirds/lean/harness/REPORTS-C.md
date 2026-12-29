@@ -2634,3 +2634,7 @@ Part B, VarSup/ProcessSample. Uses the stated zero default on collisions and the
 ### 2026-12-29 20:39 UTC — Approximate the Gaussian path jointly on each fixed time grid
 
 Part B, VarSup/ProcessGridLimit. Finite spectral polynomials approximate the second coordinate using the supplied resolution. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:39 UTC — Control the empirical modulus for all adjoint tests together
+
+Part B, VarSup/ProcessAdjointModulus. This bound is uniform over sample size and permits any continuous representative from the frozen statement. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
