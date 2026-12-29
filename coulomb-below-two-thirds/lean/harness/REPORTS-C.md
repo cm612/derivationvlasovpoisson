@@ -1325,3 +1325,7 @@ Part B, VarSup/EncounterSigned. Coordinator varSup_crossing_signed hα H hr hr' 
 ### 2026-12-29 14:59 UTC — Prove scaling and support estimates for the smooth grid bumps
 
 Part B, VarSup/EncounterBump. C1 varSup_iteratedFDeriv_bumpAt m c k z, varSup_bump_dist hm hz and varSup_bump_eq hm hz give derivative scaling, support inside radius 1/(2m) and plateau m³ on the radius 1/(4m) ball. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 14:59 UTC — Establish short-interval measurability for the clamped kernels
+
+Part B, VarSup/LocalMeas. C5 varSup_local_frame_meas hT hΦ and varSup_local_generator_meas hT hΦ hscore hfield only require T+1 nonnegative. Field and score continuity are local inputs. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
