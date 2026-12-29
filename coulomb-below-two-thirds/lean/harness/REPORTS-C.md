@@ -1501,3 +1501,7 @@ Part B, VarSup/ScoreForce. C6 varSup_force_deriv h ha hs x hI proves integrabili
 ### 2026-12-29 15:25 UTC — Identify a nonlinear parameter derivative with the true short-time propagator
 
 Part B, VarSup/ScoreTransport. Coordinator varSup_score_pointwise hα hκ h hΦ ht z derives the scalar integral equation and varSup_score_transport hα hκ h hf D v hv lifts it to L². The inputs are a classical positive parameter line with the listed bounds, continuity and log derivatives, local control, D and the initial representative. No linearised equation for the variation is assumed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:28 UTC — Prove joint continuity of the directional parameter score
+
+Part B, VarSup/ScoreDirection. C1 varSup_directional_score_continuous ha hD g η v hr hη hp hc hJ uses uniform differences from log jets on an enlarged box and continuous positive profiles. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
