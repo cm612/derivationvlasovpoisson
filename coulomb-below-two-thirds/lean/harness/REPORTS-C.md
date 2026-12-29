@@ -1489,3 +1489,7 @@ Part B, VarSup/ScoreDensity. C1 varSup_density_dom h ha hs z gives the common we
 ### 2026-12-29 15:24 UTC — Control the singular parameter derivative envelope uniformly in position
 
 Part B, VarSup/ScoreMajorant. C5 varSup_kernel_envelope hα gives integrability and a uniform bound for ⟨z⟩⁻⁸ times the Riesz kernel norm. varSup_envelope_integrable also covers the scalar mass derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:24 UTC — Differentiate the log density along the actual reference trajectory
+
+Part B, VarSup/ScoreVariation. Coordinator varSup_score_variation h hκ hΦ V M hM hd ht z differentiates the nonlinear characteristic equation at the base parameter. The bounded field derivative controls the time difference quotient, requiring only parameter continuity of the velocity score. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
