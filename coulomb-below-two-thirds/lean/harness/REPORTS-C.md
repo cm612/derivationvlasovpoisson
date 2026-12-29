@@ -1613,3 +1613,7 @@ Part B, VarSup/PicardInitial. VarSupPicard.perturb_initial_rapid_decay for arbit
 ### 2026-12-29 15:43 UTC — Supply the perturbation hypotheses on every sufficiently fine mesh
 
 Part B, VarSup/PicardMesh. C5 varSup_mesh_input D M hM and varSup_mesh_datum L hp j η supply uniform perturbation data on the enlarged box, with arbitrary regularity M≥6. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:44 UTC — Differentiate the Riesz convolution on parameter and phase space
+
+Part B, VarSup/PicardConvolution. C1 VarSupPicard.uncut_kernel_jets_uniform hα r and uncut_timed_kernel_jet keep all derivatives on the density, with the weighted kernel constant at fixed 2<α<3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
