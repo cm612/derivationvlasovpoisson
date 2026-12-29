@@ -1437,3 +1437,7 @@ Part B, VarSup/LocalSmall. C5 varSup_local_small hα hT L H E S hL hH hE hS fixe
 ### 2026-12-29 15:16 UTC — Control the Fisher entry error under the reference mixture
 
 Part B, VarSup/MixtureEntry. C2 varSup_mixture_fisher_entry bounds each entry difference by 2δB² for a positive normalized fixed reference and a positive varying probability density with differentiability, entry integrability and scores bounded by B. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:16 UTC — Absorb entrywise mixture errors uniformly over all admissible meshes
+
+Part B, VarSup/MixtureScale. C4 varSup_mixture_scale K C hK hC ε hε makes the squared matrix error at most ε when each entry costs C m¹⁸/N and the dimension is at most K m⁶. The eventual threshold precedes m. varSup_spectral_hs_stable gives the resulting spectral bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
