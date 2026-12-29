@@ -1373,3 +1373,7 @@ Part B, VarSup/LocalIntegrability. C5 varSup_local_integrable hf D ht hR control
 ### 2026-12-29 15:04 UTC — Integrate the crossing gain against the two bump functions
 
 Part B, VarSup/EncounterEntry. C2 varSup_entry_lower hm hb hc hlow hx hy J hi hJ converts the 1/m neighbourhood bound to b(c W²/4⁶)² m^(α−7), using an integrable kernel and a positive initial density floor on the radius-25 ball. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:05 UTC — Establish the centred operator entries at the smallest scale
+
+Part B, VarSup/LocalEntry. Coordinator varSup_local_entries hα d B c F T hB hc hF hT proves ≥ a m¹⁰ actual centred J_t entries, each ≥ b m^(α−7). The hypotheses are local propagator and Schur control, VarSupWindow, the site net and an initial lower bound on radius 25. It uses the preceding integration and centring lemmas without any assumed entry bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
