@@ -2610,3 +2610,7 @@ Part B, VarSup/ProcessJoint. The proof uses a single finite vector for the entir
 ### 2026-12-29 20:35 UTC — Control path increments by normalized partition energies
 
 Part B, VarSup/ProcessMesh. The proof uses arbitrary continuous paths, a left mesh and Cauchy–Schwarz. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:36 UTC — Bound the initial empirical increments of adjoint tests
+
+Part B, VarSup/ProcessMoment. The test classes are centred. Their initial empirical sums satisfy a uniform second moment estimate including n = 0. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
