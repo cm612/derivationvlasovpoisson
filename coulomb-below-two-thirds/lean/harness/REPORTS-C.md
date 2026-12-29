@@ -2882,3 +2882,7 @@ Part B, VarSup/ProcessFieldPath. The actual Newtonian derivative and both endpoi
 ### 2026-12-29 21:14 UTC — Prove cancellation of both empirical kernel projections
 
 Part B, VarSup/ProcessFieldCenter. The mean field cancels one projection and the signed adjoint identity cancels the other. Section integrability and measurability are checked for the full Riesz range. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:15 UTC — Construct a common Riesz weight for the increment estimates
+
+Part B, VarSup/ProcessWeight. Both sections and the full product have bounded moments at exponent seven fifths uniformly on the profile interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
