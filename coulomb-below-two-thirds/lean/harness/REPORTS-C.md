@@ -1653,3 +1653,7 @@ Part B, VarSup/PicardBracket. VarSupPicard.bracket_positive_jets and potential_p
 ### 2026-12-29 15:46 UTC — Differentiate the characteristic integral identity on a parameter domain
 
 Part B, VarSup/PicardODE. VarSupPicard.backward_jet_actual and backward_flow_integral for the augmented characteristic field. Derivatives are taken through the integral under the joint flow bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:47 UTC — Obtain the logarithmic parameter derivatives from inverse flow derivatives
+
+Part B, VarSup/PicardLog. VarSupPicard.param_log_from_inverse_jets and perturb_joint_log_jets with the m^9 parameter rescaling, from inverse jets and PerturbInput. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
