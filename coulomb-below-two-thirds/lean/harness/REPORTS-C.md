@@ -1385,3 +1385,7 @@ Part B, VarSup/LocalBounds. C5 varSup_pulled_meas hbase hframe ht and varSup_pul
 ### 2026-12-29 15:06 UTC — Prove norm continuity of the far-field approximations on the short interval
 
 Part B, VarSup/LocalFar. C6 varSup_farT_tendsto and the underlying bounded far-kernel estimates adapt the cutoff argument to VarSupLocal and the given frame. No positive lower bound on the profile index. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 240000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:06 UTC — Control the spatial marginal and its velocity slices from local decay
+
+Part B, VarSup/LocalSpatial. C2 varSup_phase_spatial hbase hmeas, varSup_spatialDensity_bound hbase hmeas and varSup_spatialDensity_integrable establish marginal domination and pointwise bounds from decay on the local interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
