@@ -1957,3 +1957,7 @@ Part B, VarSup/LossStrict. Exact closing term for Main/Covariance.lean with publ
 
 The strict-loss specialization passed the whole frozen file replay in scratch with no change except the public import and proof. The 42 new public declarations in 28 modules have standard axioms only. We will now extend the estimate to arbitrary starting times. The aim is a uniform necessity result from the shifted TV formula, and the shifted contiguity reduction from the unshifted one. These are reductions with explicit inputs. The TV formula and unshifted contiguity remain open. We keep the work in new VarSup files. Definitions local to TheoremMain will be unfolded in supporting lemmas, leaving all edits to the frozen files with the owner.
 C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:51 UTC — Transfer total variation convergence to weak convergence of projections
+
+Part B, VarSup/ShiftWeak. varSup_shift_weak ν η h f hf uses the TV bound on preimages and the open-set convergence criterion. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
