@@ -1657,3 +1657,7 @@ Part B, VarSup/PicardODE. VarSupPicard.backward_jet_actual and backward_flow_int
 ### 2026-12-29 15:47 UTC — Obtain the logarithmic parameter derivatives from inverse flow derivatives
 
 Part B, VarSup/PicardLog. VarSupPicard.param_log_from_inverse_jets and perturb_joint_log_jets with the m^9 parameter rescaling, from inverse jets and PerturbInput. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:47 UTC — Bound the full rescaled initial jets uniformly in the mesh
+
+Part B, VarSup/PicardJointInitial. VarSupPicard.perturb_joint_initial_jets M C L from the perturbation input, including mixed phase and four parameter derivatives. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
