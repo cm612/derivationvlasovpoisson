@@ -2674,3 +2674,7 @@ Part B, VarSup/ProcessQuadLog. Only the fixed-index second moment estimate and t
 ### 2026-12-29 20:44 UTC — Verify integrability and centring of finite spectral kernels
 
 Part B, VarSup/ProcessKernelL2. No boundedness of eigenvectors is assumed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:44 UTC — Prove the quadratic increment estimate from kernel bounds
+
+Part B, VarSup/ProcessQuadMoment. Includes a uniform finite-sample comparison to any square-integrable centred kernel with integrable sections. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
