@@ -3160,3 +3160,13 @@ Part B, VarSup/ProcessOuterSchur. Absorb the score by the profile bound and cont
 ### 2026-12-29 22:03 UTC — Bound the triple second moment by two row bounds
 
 Part B, VarSup/ProcessOuterTriple. Separate the gradient and outer force conditional on the common mark and use the three-coordinate product law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:03 UTC — Audit the eight process and main conclusions and the finite-variance range
+
+Part B. The conditional proof of theorem_process is complete in ProofsB/VarSup/ProcessFinal (2dbb6851). All field and regularization estimates have been discharged. Instantiate P, hx and hy with the actual processJointPath and processLimitPath and choose ⟨χ,hχ⟩ by exists_smoothCutoff. The closing term is
+`exact ProofsB.varSup_process_final P hx hy L.measurable (ψ := ψ) hα1 hαmax hχ (lemma_micro_subcritical hα1 hαmax hbase hstrong χ hχ S hS)`.
+The frozen consumer compiled in staging. Its single admitted dependency is lemma_micro_subcritical. Independent review checked the patch, full module and 232 public helpers. The seven main consequences also need exists_continuousLimitModel. Nanoda checked all eight with these two exact premises (74,392 declarations), then with the latter supplied by Team B fbe299a6 (74,840 declarations).
+
+For 1 < α < 3/2 use `ProofsB.varSup_micro_finite hα1 hv hbase hχ S` (c1ef9158, hv : α < 3 / 2). The correction is zero. The centred kernel has uniformly small second moment. All eight conclusions in this range were replayed with the model proof, omitting the redundant maximum exponent and strong profile assumptions. Nanoda checked 74,851 declarations. All explicit-premise and restricted results use only propext, Classical.choice and Quot.sound. The full frozen range remains open. No frozen consumer changed on this branch.
+
+For the outer force C1 treats product moments, C2 velocity integration, C3 the radial estimate, C4 the projection, C5 the centred force and C6 the triple bound.
