@@ -1884,3 +1884,7 @@ Part B, VarSup/LossExpansion. varSup_loss_expansion hf hα D ht recovers the ori
 ### 2026-12-29 18:32 UTC — Sum nonnegative sections with square-integrable bounds
 
 Part B, VarSup/LossMinkowski. varSup_loss_minkowski F hm b hb gives the square bound from the sum of the individual L² bounds by Tonelli and Hölder. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:33 UTC — Represent a uniformly summable tail by a bounded kernel
+
+Part B, VarSup/LossTail. varSup_loss_tail A K ha hr hm b hb hb0 hk applies the counting-measure representation with a constant envelope. The operator and pointwise tails are identified. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
