@@ -2168,3 +2168,7 @@ Part B, VarSup/ProjectionContinuous. The discarded-block integral and its averag
 ### 2026-12-29 19:26 UTC — Project a cylindrical weight through an independent remainder
 
 Part B, VarSup/ProjectionPair. The identity uses the joint pushforward under the reference law, so the same test applies to partial particle sums and to Gaussian projections. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:26 UTC — Pass to the Gaussian scale for arbitrary retained counts
+
+Part B, VarSup/FractionScale. Weak convergence of the rescaled sample laws includes bounded subsequences of counts, which necessarily have limiting fraction zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
