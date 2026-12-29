@@ -2418,3 +2418,7 @@ Part B, VarSup/ECWindow. Uses continuous terminal paths and measurable represent
 ### 2026-12-29 20:05 UTC — Isolate decay of the five error terms after stopping
 
 Part B, VarSup/ECRate. Uses the rate calculation of ECGlobalStopped with the exact time factor T and positive threshold. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:05 UTC — Localize the stopped remainder estimate to the profile interval
+
+Part B, VarSup/ECStopped. Adapts ECGlobalStopped to the actual time-restricted integrand. All analytic inputs remain explicit, in particular integral control of backward errors and measurability on the interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
