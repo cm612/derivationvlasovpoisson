@@ -2886,3 +2886,7 @@ Part B, VarSup/ProcessFieldCenter. The mean field cancels one projection and the
 ### 2026-12-29 21:15 UTC — Construct a common Riesz weight for the increment estimates
 
 Part B, VarSup/ProcessWeight. Both sections and the full product have bounded moments at exponent seven fifths uniformly on the profile interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:16 UTC — Control the single-particle correction in the empirical equation
+
+Part B, VarSup/ProcessFieldSingle. The exact missing-field term is bounded by a constant times the inverse square root of the particle count. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
