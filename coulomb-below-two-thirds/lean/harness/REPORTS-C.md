@@ -1701,3 +1701,7 @@ Part B, VarSup/PicardTimedLimit. VarSupPicard.timed_finite_jet_limit and uncut_t
 ### 2026-12-29 15:50 UTC — Prove bounded Lipschitz control of the transported velocity score
 
 Part B, VarSup/PicardScore. VarSupPicard.uncut_score_bound from the first two inverse derivatives, the initial log gradient and its Lipschitz bound, independent of the density lower bound at infinity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:50 UTC — Compare actual short-time nonlinear solutions through their initial log-distance
+
+Part B, VarSup/PicardStability. C4 VarSupPicard.uncut_nonlinear_stability hα and uncut_common_stability hα M C R K A … under field, decay, regularity and positivity estimates. Includes uniqueness for equal initial laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
