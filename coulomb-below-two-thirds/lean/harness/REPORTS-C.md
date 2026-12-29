@@ -3040,3 +3040,7 @@ Part B, VarSup/ProcessEvolution. Combine the common kernel representation, primi
 ### 2026-12-29 21:43 UTC — Control the regularization pairing by the pointwise backward bound
 
 Part B, VarSup/ProcessPairError. Use the integrable three-dimensional comparison power above alpha plus one. Requires the stated common bound on P. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 500000. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:44 UTC — Derive the backward kernel bound by Grönwall
+
+Part B, VarSup/ProcessPBound. Takes the integrated column bound as an explicit premise. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
