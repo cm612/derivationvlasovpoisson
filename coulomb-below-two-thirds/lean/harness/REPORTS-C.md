@@ -3174,3 +3174,7 @@ For the outer force C1 treats product moments, C2 velocity integration, C3 the r
 ### 2026-12-29 22:04 UTC — Bound the projected outer interaction in second moment
 
 Part B, VarSup/ProcessOuterProjection. Convert the velocity derivative by integration by parts and apply the uniform Schur estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:04 UTC — Verify boundedness and the two independent centring identities
+
+Part B, VarSup/ProcessOuterData. The crude bound may depend on the fixed cutoffs and is used for integrability only. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
