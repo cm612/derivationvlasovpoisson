@@ -1649,3 +1649,7 @@ Part B, VarSup/PicardReg. VarSupPicard.joint_flow_regularity and joint_flow_wind
 ### 2026-12-29 15:46 UTC — Control the Euclidean bracket and affine bump covectors
 
 Part B, VarSup/PicardBracket. VarSupPicard.bracket_positive_jets and potential_positive_jets on the weighted phase space for resampled tilts. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:46 UTC — Differentiate the characteristic integral identity on a parameter domain
+
+Part B, VarSup/PicardODE. VarSupPicard.backward_jet_actual and backward_flow_integral for the augmented characteristic field. Derivatives are taken through the integral under the joint flow bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
