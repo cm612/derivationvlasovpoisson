@@ -1345,3 +1345,7 @@ Part B, VarSup/LocalGenerator. C5 varSup_local_generator hα E S hE hS gives the
 ### 2026-12-29 15:01 UTC — Bound the masses of the normalized bump functions from both sides
 
 Part B, VarSup/EncounterMass. C2 varSup_mass_ge and varSup_mass_le under a finite initial measure and local lower and upper density bounds give both constants times m⁻³. The bounded bump integrability lemma works for every finite measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:01 UTC — Represent the local characteristic operator by its Dyson series
+
+Part B, VarSup/LocalFlow. C6 varSup_local_flow hT D and varSup_local_flow_solution hT D identify the actual propagator on [0,T+1] with the bounded extension and its series, assuming the local represented propagator data. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
