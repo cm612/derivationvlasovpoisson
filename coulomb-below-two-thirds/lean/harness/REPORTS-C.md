@@ -1617,3 +1617,7 @@ Part B, VarSup/PicardMesh. C5 varSup_mesh_input D M hM and varSup_mesh_datum L h
 ### 2026-12-29 15:44 UTC — Differentiate the Riesz convolution on parameter and phase space
 
 Part B, VarSup/PicardConvolution. C1 VarSupPicard.uncut_kernel_jets_uniform hα r and uncut_timed_kernel_jet keep all derivatives on the density, with the weighted kernel constant at fixed 2<α<3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:44 UTC — Deduce the short-time frame from first derivatives of the field
+
+Part B, VarSup/PicardFrameSmooth. C4 varSup_picard_frame_smooth hκ hφ hm hc htr hf hh he hed hec derives both time-phase C¹ assertions using the global clamped field. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
