@@ -2818,3 +2818,7 @@ Part B, VarSup/ProcessOpLimit. At each threshold the actual finite matrix coeffi
 ### 2026-12-29 21:05 UTC — Prove continuity of the trace correction via the Klein bounds
 
 Part B, VarSup/ProcessKlein. At a fixed endpoint the Hilbert–Schmidt sandwich converges with an eventual inverse norm bound. This supplies the deterministic term independently of the particle limit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
+
+### 2026-12-29 21:06 UTC — Control operator norm and spectral mass by Hilbert–Schmidt convergence
+
+Part B, VarSup/ProcessHSLimit. Extend a normalized vector to a basis for the pointwise operator bound and use the Hilbert space of square summable families for norm continuity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
