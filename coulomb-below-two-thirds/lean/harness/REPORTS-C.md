@@ -2890,3 +2890,7 @@ Part B, VarSup/ProcessWeight. Both sections and the full product have bounded mo
 ### 2026-12-29 21:16 UTC — Control the single-particle correction in the empirical equation
 
 Part B, VarSup/ProcessFieldSingle. The exact missing-field term is bounded by a constant times the inverse square root of the particle count. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:17 UTC — Prove uniform initial and increment moments of the projected pair statistic
+
+Part B, VarSup/ProcessFieldFamily. The Riesz weight and both cancellation identities apply also to differences of terminal tests, giving the common Lipschitz moment bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
