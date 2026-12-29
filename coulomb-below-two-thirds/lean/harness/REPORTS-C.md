@@ -2582,3 +2582,7 @@ Part B, theorem_overlap (TeX 225–233 and 368–429). Conditional reduction onl
 The full frozen file compiled in isolation. Independent audit confirmed the exact statement and sole open dependency lemma_micro_coulomb. All 22 support results and the explicit-premise version use only propext, Classical.choice and Quot.sound. Nanoda checked 52,426 declarations for the latter. The actual consumer inherits sorryAx from the open microscopic estimate. No frozen files changed.
 
 Next, for theorem_process C1 handles the joint CLT, C2 the left grid, C3 the barrier argument, C4 empirical moduli, C5 the spectral truncation and C6 weak convergence. The coordinator handles localization and removal of the stop.
+
+### 2026-12-29 20:32 UTC — Exclude the first barrier hit by comparison on its prefix
+
+Part B, VarSup/ProcessBarrier. A common barrier and tolerance suffice for paths near a compact subset of an open set. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
