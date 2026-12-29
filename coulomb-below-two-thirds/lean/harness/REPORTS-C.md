@@ -1353,3 +1353,7 @@ Part B, VarSup/LocalFlow. C6 varSup_local_flow hT D and varSup_local_flow_soluti
 ### 2026-12-29 15:02 UTC — Identify centred grid directions and their exact covariance
 
 Part B, VarSup/EncounterLp. C1 varSup_raw_coe and varSup_bump_coe identify both representatives. Under a probability law varSup_bumpLp_centred and varSup_bump_gram_entry give the centred integral and covariance identities. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:02 UTC — Control the covariance remainder on an arbitrary positive lifetime
+
+Part B, VarSup/LocalOperator. Coordinator varSup_local_operator hα hT L H E S hL hH hE hS selects one short δ and HS bound across the VarSupLocal class, also giving the uniform Schur estimates. The index τ−1 realizes [0,τ]. A continuous represented LinearisedPropagatorData remains an explicit input. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
