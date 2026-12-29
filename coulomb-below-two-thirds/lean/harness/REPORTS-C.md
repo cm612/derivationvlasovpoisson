@@ -3008,3 +3008,7 @@ The new process assembly exposed a duplicate helper name. A cross-module scan re
 ### 2026-12-29 21:37 UTC — Compare regularized and singular generators by a power of the radius
 
 Part B, VarSup/ProcessFieldDifference. Both the force and its centring field admit the bound at any larger admissible singularity exponent. The regularized linear kernel also has a uniform full-force majorant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:37 UTC — Construct the regularized evolution over the prescribed frame
+
+Part B, VarSup/ProcessCommonBase. The operator, propagator and backward solution use the same base family as the chosen linearized data. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
