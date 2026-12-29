@@ -3136,3 +3136,7 @@ Part B, VarSup/ProcessOuterAbs. Bound the first absolute moment and prove integr
 ### 2026-12-29 21:58 UTC — Identify the outer projection by velocity integration by parts
 
 Part B, VarSup/ProcessOuterIBP. Apply the base-profile velocity identity to a bounded differentiable kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 21:59 UTC — Prove the microscopic estimate below the variance threshold
+
+Part B, VarSup/ProcessMicroFinite. Range strictly between one and three halves. Zero correction, common estimate in N and time, full one-sided radius limit. No claim at or above the endpoint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
