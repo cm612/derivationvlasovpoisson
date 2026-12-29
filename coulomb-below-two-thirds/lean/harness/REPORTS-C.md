@@ -2033,3 +2033,7 @@ Part B, VarSup/BlockIndices. varSup_block_indices k h gives m → ∞ with m k �
 ### 2026-12-29 19:03 UTC — Bound the variance of the empirical block frequency
 
 Part B, VarSup/BlockVariance. varSup_block_variance μ hm A hA p hp hind bounds the mean square deviation by 1/m under the stated pair intersection law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:03 UTC — Identify every injective block with the first marginal
+
+Part B, VarSup/BlockMarginal. varSup_block_marginal hf ha hN hS t hk e combines permutation symmetry off collisions with product invariance for N ≥ 2. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
