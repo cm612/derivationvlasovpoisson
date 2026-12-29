@@ -2594,3 +2594,7 @@ Part B, VarSup/ProcessSpectral. Every contributing eigenvector is centred and th
 ### 2026-12-29 20:33 UTC — Compare stopped paths with a compact set on a left grid
 
 Part B, VarSup/ProcessTube. The comparison uses no observations beyond the first hit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:33 UTC — Pass between weak convergence and eventual open-set bounds
+
+Part B, VarSup/ProcessEvents. The estimate uses outer probability and is valid for different domain spaces along the sequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
