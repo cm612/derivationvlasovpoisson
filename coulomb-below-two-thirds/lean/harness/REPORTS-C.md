@@ -2124,3 +2124,7 @@ Independent audit of 30 Shift and Block modules, 43 public support results, stan
 * remark_timeShift_necessity_uniform follows from remark_timeShift_tv alone. The compactness argument excludes a positive limit for k/N using a nonidentity covariance on every positive interval. The wrappers for this and the dichotomy need the error and Gaussian definitions currently in TheoremMain and Covariance.
 
 C1–C2 Gaussian likelihood, C3 and C6 particle-law change of measure, C4 moving-time weak convergence, C5 spectral approximation. Coordinator combines these to reduce main contiguity to the process inputs.
+
+### 2026-12-29 19:16 UTC — Pass finite chaos truncations to every bounded likelihood test
+
+Part B, VarSup/LaplaceSequence. A single sequence approximates the trace-log sum and the second chaos together. Convergence in distribution then controls every bounded continuous exponential cut. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
