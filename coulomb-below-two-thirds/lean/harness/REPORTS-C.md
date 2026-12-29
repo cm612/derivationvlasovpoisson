@@ -3152,3 +3152,7 @@ Part B, VarSup/ProcessOuterSmooth. Uniform bounds here are for a fixed shell and
 ### 2026-12-29 22:01 UTC — Prove centring of the differentiated shell average
 
 Part B, VarSup/ProcessOuterCenter. Differentiate the zero row integral using the common derivative bound for each fixed shell. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:01 UTC — Obtain a uniform Schur estimate for the sharp outer interaction
+
+Part B, VarSup/ProcessOuterSchur. Absorb the score by the profile bound and control the centred sharp kernel by an integrable power. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
