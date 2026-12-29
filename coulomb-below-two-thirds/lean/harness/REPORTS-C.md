@@ -3202,3 +3202,7 @@ Part B, VarSup/ProcessGradL2. Apply the two-time visit argument to the majorant 
 ### 2026-12-29 22:09 UTC — Derive the uniform first-moment gradient bound
 
 Part B, VarSup/ProcessGradL1. Use the single-radius visit bound with the assumed pointwise shell majorant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:09 UTC — Prove the weighted shell-gradient bound from the pointwise estimate
+
+Part B, VarSup/ProcessGradW. Use the weighted visit estimate and integrate the residual power for positive d. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
