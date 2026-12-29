@@ -1920,3 +1920,7 @@ Part B, VarSup/LossKernelLimit. varSup_loss_kernel_limit hbase hα hframe hσ x 
 ### 2026-12-29 18:38 UTC — Dominate the encounter generator by a power envelope
 
 Part B, VarSup/LossEnvelope. varSup_loss_envelope hf hα bounds the physical kernel at separation a. varSup_loss_field_integrable hr g hm hb gives integrability at fixed positive encounter radius. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:38 UTC — Assemble the uniform nonlinear error of the Dyson expansion
+
+Part B, VarSup/LossDyson. varSup_loss_dyson ht K hm hC hR hu hr hc A ha hrep represents the covariance deviation by a Schur kernel bounded above by the symmetrised first term plus a constant. The assumptions are explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
