@@ -1473,3 +1473,7 @@ Part B, VarSup/ScoreRow. C3 varSup_score_row hf D u v hv hc hb heq identifies a 
 ### 2026-12-29 15:21 UTC — Deduce posterior regularity and density assumptions for either reference
 
 Part B, VarSup/MixturePosterior. C2 varSup_mix_posterior ha hD P t g W hW hmW δ hδ he h0 hp hm0 hm hj0 hj gives the common derivative bound (6D)³ and all density assumptions from positive normalized, jointly measurable input laws and parameter log jets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000,maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:22 UTC — Recover density derivatives on each open parameter line
+
+Part B, VarSup/ScoreLine. Coordinator VarSupScoreLine.density_deriv h ha hs z gives the density derivative from the scalar log derivative, retaining the two actual measurable slices. The local regular family and its uniform bounds are explicit hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
