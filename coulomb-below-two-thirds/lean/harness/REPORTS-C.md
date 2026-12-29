@@ -1453,3 +1453,7 @@ Part B, VarSup/MixtureJets. C2 varSup_mix_jet_bound ha hD g hp hJ δ hδ W hW gi
 ### 2026-12-29 15:18 UTC — Identify the score evolution with the represented propagator from scalar rows
 
 Part B, VarSup/ScoreEvolution. C3 varSup_score_evolution_ae D u hu J hJ hRep hPoint lifts the scalar row equation to the L² integral equation and identifies D.Ufam. Requires L² continuity, joint measurability and actual row agreement. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:19 UTC — Identify the two Fisher matrices from score representatives
+
+Part B, VarSup/ScoreGram. C1 varSup_time_gram D ht hm hp g a η he hs v hv uses the actual frame pushforward and score representatives. varSup_initial_gram and varSup_initial_gram_density identify the centred grid for either form of the normalized bump means. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
