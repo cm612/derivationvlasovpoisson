@@ -2144,3 +2144,7 @@ Part B, VarSup/LikelihoodReverse. For every almost-everywhere measurable finite 
 ### 2026-12-29 19:18 UTC — Recover the untruncated exponential mean from the cuts
 
 Part B, VarSup/LaplaceMean. Increasing bounded cuts yield integrability by monotone convergence, and upper and lower estimates for the cuts give mean one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:19 UTC — Normalize the full Gaussian quadratic likelihood
+
+Part B, VarSup/LaplaceLimit. Theorem varSup_laplace_normalized proves integrability and exact mean one of exp(-(I₂/2 + m(A))) for every spectral resolution and isonormal field. No particle limit or open process theorem is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
