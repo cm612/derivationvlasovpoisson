@@ -2730,3 +2730,7 @@ Part B, VarSup/ProcessPrefixFTC. The pathwise integral estimate applies to finit
 ### 2026-12-29 20:53 UTC — Choose measurable transport derivatives independently at each terminal time
 
 Part B, VarSup/ProcessSweep. Interior differentiability suffices and the interval with zero terminal time is included. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:53 UTC — Differentiate the scalar correction along the backward path
+
+Part B, VarSup/ProcessTraceDeriv. The trace correction has derivative minus the regularized pairing with the stated endpoint values. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
