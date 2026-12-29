@@ -2534,3 +2534,7 @@ Part B, VarSup/OverlapVersion. Uses measurable sections, continuous paths on the
 ### 2026-12-29 20:22 UTC — Obtain a common bound from eventual bounds along all choices
 
 Part B, VarSup/OverlapUniform. Uses approximate maximizers and boundedness at each fixed size. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:22 UTC — Differentiate the corrected likelihood along a good trajectory
+
+Part B, VarSup/OverlapPath. No joint measurability of the transport derivative is assumed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
