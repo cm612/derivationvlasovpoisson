@@ -2073,3 +2073,7 @@ Part B, VarSup/BlockSuffices. Under the explicit full-law event hypothesis, disj
 ### 2026-12-29 19:09 UTC — Transport base and strong profiles to shifted time intervals
 
 Part B, VarSup/ShiftProfile. The translated PDE uses the identity derivative. Vlasov mass preservation at s gives the required normalization at the shifted origin. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:10 UTC — Deduce fixed shifted necessity from the unshifted dichotomy
+
+Part B, VarSup/ShiftFixed. The explicit premise is theorem_main_dichotomy. The reduction at t-s uses the translated base and strong profiles. Neither the premise nor the shifted statement is claimed unconditionally. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
