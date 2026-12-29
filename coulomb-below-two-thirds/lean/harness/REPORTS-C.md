@@ -2226,3 +2226,7 @@ Part B, VarSup/ProjectionTwo. Under the target reference law the retained observ
 ### 2026-12-29 19:32 UTC — Pass bounded two-time process tests to the limit
 
 Part B, VarSup/ProjectionMoving. Both likelihood evaluations and the final empirical vector can be tested jointly at varying deterministic endpoints, with heterogeneous sample spaces. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:33 UTC — Identify the shifted marginal under the starting-time density
+
+Part B, VarSup/ProjectionFlow. Flow composition away from collisions gives the exact shifted law. The Vlasov frame supplies normalization of the weighted measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
