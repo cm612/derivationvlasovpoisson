@@ -3132,3 +3132,7 @@ Part B, VarSup/ProcessMicroL2. Bound the square of the symmetrized generator err
 ### 2026-12-29 21:58 UTC — Separate the projected pair and centred triple contributions
 
 Part B, VarSup/ProcessOuterAbs. Bound the first absolute moment and prove integrability under the product law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 21:58 UTC — Identify the outer projection by velocity integration by parts
+
+Part B, VarSup/ProcessOuterIBP. Apply the base-profile velocity identity to a bounded differentiable kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
