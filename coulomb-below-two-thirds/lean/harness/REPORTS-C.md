@@ -1781,3 +1781,7 @@ Part B, VarSup/PicardSlices. C5 VarSupPicard.Selection.slices s is unconditional
 ### 2026-12-29 16:02 UTC — Establish the time modulus for the selected profiles and both references
 
 Part B, VarSup/PicardModulus. C1 VarSupPicard.Certificate.modulus h hα hw hm gives a finite constant independent of N and all mixing weights between zero and one. Certificate.density and Certificate.mixed give the actual marginal hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The fixed-exponent supercritical theorem remains in assembly. C1 has supplied the time modulus, C2 and C4 the continuous product law, C3 and C6 the physical bounds, C5 the common active family. Coordinator verifies the two reference choices and the frozen conclusion.
+
+### 2026-12-29 16:03 UTC — Select a single smooth profile for all populations and both likelihood events
+
+Part B, VarSup/Uncut. VarSupPicard.Selection.outcome s hα W hw hm S hS proves the full likelihood estimate with one T, smooth profile, c,C,N₀, both references, and every t in [T/2,T]. Selection and particle flows are constructed independently. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 380000. The fixed-exponent supercritical theorem remains in assembly. C1 has supplied the time modulus, C2 and C4 the continuous product law, C3 and C6 the physical bounds, C5 the common active family. Coordinator verifies the two reference choices and the frozen conclusion.
