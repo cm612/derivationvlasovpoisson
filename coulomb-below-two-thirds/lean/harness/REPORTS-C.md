@@ -2722,3 +2722,7 @@ Part B, VarSup/ProcessBackDeriv. The proof establishes differentiability itself 
 ### 2026-12-29 20:52 UTC — Transfer a measurable quantity against an arbitrary product-law majorant
 
 Part B, VarSup/ProcessLevel. Composition with the inverse particle flow allows a nonmeasurable upper envelope. The exceptional configurations are null under both laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:52 UTC — Detect a strict stopped error at a countable family of earlier times
+
+Part B, VarSup/ProcessPrefixFTC. The pathwise integral estimate applies to finite upper integrals and interior derivatives. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
