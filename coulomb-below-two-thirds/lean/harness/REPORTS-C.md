@@ -2140,3 +2140,7 @@ Part B, VarSup/LikelihoodCompact. Compactness allows the choice of a single cuto
 ### 2026-12-29 19:18 UTC — Control the reverse likelihood cutoff by dominated convergence
 
 Part B, VarSup/LikelihoodReverse. For every almost-everywhere measurable finite log-likelihood, the cuts min(K exp(-Y),1) have expectations arbitrarily close to one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:18 UTC — Recover the untruncated exponential mean from the cuts
+
+Part B, VarSup/LaplaceMean. Increasing bounded cuts yield integrability by monotone convergence, and upper and lower estimates for the cuts give mean one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
