@@ -2180,3 +2180,9 @@ Part B, VarSup/ProjectionRatio. A signed integrable reference test has event err
 ### 2026-12-29 19:27 UTC — Prove the vector central limit theorem for finite configuration laws
 
 Part B, VarSup/FractionCLT. The infinite iid central limit theorem transfers to the literal N-fold product by the measure-preserving finite prefix. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:27 UTC — Audit likelihood contiguity conditional on the process results
+
+The fifth conditional reduction, theorem_main_contiguity, passed independent whole-file and explicit-premise replay. It instantiates theorem_process and exists_continuousLimitModel with an empty test family. Its support result is `ProofsB.varSup_likelihood_contiguity hbase ha S _hS D W res X Y hx hy h t ht A hA`, where h is the weak likelihood-path limit and hx, hy identify the evaluations. There is no dependence on the empirical residual. The model result from the separate Team B snapshot was not used here. The theorem_process input is open.
+
+The 17 Laplace and Likelihood results in 16 modules independently passed the standard-axiom check, as did all five explicit-premise proof terms. The full scratch replay preserves all five frozen signatures and leaves only the direct TV comparisons as placeholders in TheoremMain. Production versions of the five conditional results still inherit sorryAx from open inputs. No edits to frozen modules. C1–C6 now address the projection step of the TV comparison (TeX 677–731).
