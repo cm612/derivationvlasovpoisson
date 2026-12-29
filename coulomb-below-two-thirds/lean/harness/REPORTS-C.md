@@ -1725,3 +1725,7 @@ Part B, VarSup/PicardParameter. VarSupPicard.uncut_parameter_family_jets hα M C
 ### 2026-12-29 15:52 UTC — Pass arbitrary finite phase order to the limiting inverse flow
 
 Part B, VarSup/PicardPhysical. VarSupPicard.uncut_physical_rank_limit hα hT hR hK hA J hJ at every J≥1 for fixed initial weight and the same convergent Picard sequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:53 UTC — Establish rapid decay of all derivatives of the product datum
+
+Part B, VarSup/PicardRapid. C6 varSup_initial_rapid L D hp for every sequence of parameters in the prior box, using a sufficiently fine active description at each given derivative order. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
