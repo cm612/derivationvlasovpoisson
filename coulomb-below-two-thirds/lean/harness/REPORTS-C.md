@@ -3060,3 +3060,7 @@ Part B, VarSup/ProcessH1. Apply the inverse-square time integral to the score di
 ### 2026-12-29 21:46 UTC — Prove the cutoff generator Hilbert–Schmidt bound
 
 Part B, VarSup/ProcessTRHS. Combine the kernel supremum with the uniform Schur bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:47 UTC — Control terminal increments of the propagator
+
+Part B, VarSup/ProcessULip. Integrate the evolution in Hilbert–Schmidt norm on both time orderings. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
