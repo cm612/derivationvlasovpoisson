@@ -2326,3 +2326,7 @@ Part B, VarSup/CylinderDirection. The inverse adjoint propagator preserves the c
 ### 2026-12-29 19:49 UTC — Approximate quadratic Gaussian chaos by finite continuous tests
 
 Part B, VarSup/CylinderChaos. The closure argument for finite spectral sums uses only directions with nonzero eigenvalue. Threshold truncations converge along a subsequence almost surely. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:49 UTC — Rotate observed and residual Gaussian directions in the direct sum
+
+Part B, VarSup/GaussianRotation. The two isometries have mutually orthogonal ranges, and their weighted sum recovers the first input, including at fractions zero and one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
