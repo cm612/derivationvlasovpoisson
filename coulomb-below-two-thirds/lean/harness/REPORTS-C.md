@@ -2928,3 +2928,7 @@ Part B, VarSup/ProcessSmoothConv. An integrable dominating bound for the derivat
 ### 2026-12-29 21:21 UTC — Control terminal increments of the backward Dyson tests
 
 Part B, VarSup/ProcessDysonLip. Use an exponentially weighted supremum and the backward equation to bound the terminal increments uniformly over earlier times and all marks. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:21 UTC — Remove a near-field cutoff uniformly for Banach-valued convolutions
+
+Part B, VarSup/ProcessAuxUniform. The gain between two admissible exponents absorbs the shrinking ball. The same lemma handles both test values and their continuous linear derivatives. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
