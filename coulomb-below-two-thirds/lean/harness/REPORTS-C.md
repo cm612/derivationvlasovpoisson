@@ -1721,3 +1721,7 @@ Part B, VarSup/PicardRanks. C6 VarSupPicard.JointPicard.uniform_order_rank hα h
 ### 2026-12-29 15:52 UTC — Prove the third-order logarithmic jets of the nonlinear family
 
 Part B, VarSup/PicardParameter. VarSupPicard.uncut_parameter_family_jets hα M C yields the clamped family, approximating sequence and VarSupLogJets with (K_L*m^9)^j for j≤3 on doubled boxes. Time τ/L and constants chosen uniformly in all admissible active blocks. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:52 UTC — Pass arbitrary finite phase order to the limiting inverse flow
+
+Part B, VarSup/PicardPhysical. VarSupPicard.uncut_physical_rank_limit hα hT hR hK hA J hJ at every J≥1 for fixed initial weight and the same convergent Picard sequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
