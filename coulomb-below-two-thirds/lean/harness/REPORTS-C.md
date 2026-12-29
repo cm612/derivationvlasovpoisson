@@ -1709,3 +1709,7 @@ Part B, VarSup/PicardStability. C4 VarSupPicard.uncut_nonlinear_stability hα an
 ### 2026-12-29 15:50 UTC — Choose a uniform time and nonlinear solution for every active parameter
 
 Part B, VarSup/PicardFamily. VarSupPicard.uncut_param_picard_family hα M C supplies actual global clamped fields and flows, probability transport and uniform convergence of the inverse Picard iterates for PerturbInput. Constants chosen before the active dimension. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:51 UTC — Prove the classical uncut Vlasov equation for the Picard transport
+
+Part B, VarSup/PicardClassical. C3 VarSupPicard.uncut_classical_from_flow hα hT hTδ … on [0,T] with κ=T−1 and uncut_weighted_integrability hα from the integrable phase envelope. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
