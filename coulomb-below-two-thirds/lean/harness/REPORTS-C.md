@@ -2878,3 +2878,7 @@ Part B, VarSup/ProcessFieldMajorant. Domination of the centred kernel by a weigh
 ### 2026-12-29 21:14 UTC — Differentiate the adjoint samples on collision-free trajectories
 
 Part B, VarSup/ProcessFieldPath. The actual Newtonian derivative and both endpoint identities follow directly from the physical test equations. The same velocity derivative applies for every particle count. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:14 UTC — Prove cancellation of both empirical kernel projections
+
+Part B, VarSup/ProcessFieldCenter. The mean field cancels one projection and the signed adjoint identity cancels the other. Section integrability and measurability are checked for the full Riesz range. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
