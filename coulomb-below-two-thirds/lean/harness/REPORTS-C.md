@@ -2262,3 +2262,7 @@ Part B, VarSup/CylinderTilt. The endpoint density is integrable, the tilted law 
 ### 2026-12-29 19:38 UTC — Identify the limiting law by one-sided bounded tests
 
 Part B, VarSup/CylinderOrder. Both signs follow by subtracting from a constant and using equal mass. Positive cuts suffice to prove the one-sided bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:38 UTC — Convert static smooth tests to frozen process tests
+
+Part B, VarSup/CylinderProcess. Time derivatives vanish, the field evaluation is definitional, and the empirical sums agree at every sample size including zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
