@@ -1457,3 +1457,7 @@ Part B, VarSup/ScoreEvolution. C3 varSup_score_evolution_ae D u hu J hJ hRep hPo
 ### 2026-12-29 15:19 UTC — Identify the two Fisher matrices from score representatives
 
 Part B, VarSup/ScoreGram. C1 varSup_time_gram D ht hm hp g a η he hs v hv uses the actual frame pushforward and score representatives. varSup_initial_gram and varSup_initial_gram_density identify the centred grid for either form of the normalized bump means. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:20 UTC — Differentiate the characteristic log identity at a vanishing field difference
+
+Part B, VarSup/ScoreSlope. Coordinator varSup_log_parameter_slope uses dominated convergence with just continuity of the velocity score in the varying parameter. varSup_centered_parameter_row identifies the force derivative with the pulled-back row from its zero mass and integrability. Adapted the scalar and centring arguments from W1 to the uncut Riesz kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
