@@ -2858,3 +2858,7 @@ Part B, VarSup/ProcessFieldEnvelope. The section and increment estimates with ex
 ### 2026-12-29 21:12 UTC — Split the empirical derivative into a pair sum and the missing self term
 
 Part B, VarSup/ProcessFieldAlgebra. Generalize the ordered-pair decomposition to any exponent and any velocity differential, retaining the exact normalization. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:12 UTC — Remove the stopped field assumption under a differentiated test estimate
+
+Part B, VarSup/ProcessFieldCost. The pair and single-particle costs vanish together, giving uniform empirical comparison on every stopped prefix. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
