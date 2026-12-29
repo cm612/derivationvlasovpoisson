@@ -1293,3 +1293,7 @@ Part B, VarSup/EncounterUnion. C2 varSup_crossing_union ht hprob hX hf hc hlow h
 ### 2026-12-29 14:54 UTC — Count intersecting centre pairs from the product mass
 
 Part B, VarSup/EncounterCount. C4 varSup_count hm hR₀ hC hcov hUm hU hF0 hF hu bounds the mass by the cardinality times F² W⁴/m¹². Requires a finite initial measure, the displayed cover and a local density upper bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:54 UTC — Construct a separated covering lattice with explicit cardinality
+
+Part B, VarSup/EncounterLattice. C1 varSup_lattice hR hm supplies a 1/m separated net of a phase ball, contained in the radius 2R+4 ball with at most (2R+5)⁶ m⁶ centres. The proof adapts TbGrid to the local imports. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
