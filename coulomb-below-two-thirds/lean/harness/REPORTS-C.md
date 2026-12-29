@@ -2514,3 +2514,7 @@ Part B, VarSup/OverlapSource. Includes the signed one-particle term and requires
 ### 2026-12-29 20:19 UTC — Transfer integrals under the particle likelihood tilt
 
 Part B, VarSup/OverlapDensity. Both integrability and the value of the weighted integral pass through the flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:20 UTC — Bound the one-particle term uniformly on the overlap interval
+
+Part B, VarSup/OverlapSelf. The field and score bounds suffice for this estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
