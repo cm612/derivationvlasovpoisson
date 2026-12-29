@@ -55,7 +55,7 @@ private theorem varSup_layer_majorants (D : ℝ) :
   · intro r
     exact (varSup_summable_amplitude D (3 + r)).mul_left (C r)
 
-theorem varSup_series_bound (D : ℝ) (r : ℕ) :
+theorem varSup_smooth_series_bound (D : ℝ) (r : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p : VarSupParams, VarSupBox varSupEll D p → ∀ z : Phase,
       ‖iteratedFDeriv ℝ r (varSupSeries p) z‖ ≤ C := by
   obtain ⟨v, hv, hsum, hbound⟩ := varSup_layer_majorants D

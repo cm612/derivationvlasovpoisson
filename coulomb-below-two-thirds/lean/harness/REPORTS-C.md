@@ -1573,3 +1573,7 @@ Part B, VarSup/SmoothSplit. C6 varSup_background_box hp j and varSup_series_spli
 ### 2026-12-29 15:36 UTC — Prove joint measurability of the normalised product family
 
 Part B, VarSup/SmoothMeas. C4 varSup_series_meas, varSup_datum_meas L and varSup_datum_nonneg L p z on the total parameter space, including off-box points. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:36 UTC — Disambiguate smooth series and operator series in the joint import
+
+Part B, VarSup/SmoothSeries. The dyadic bound is named varSup_smooth_series_bound D r to avoid a name collision with the propagator estimate. Statement unchanged. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
