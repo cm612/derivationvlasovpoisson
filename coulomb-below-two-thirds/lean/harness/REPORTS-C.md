@@ -1928,3 +1928,7 @@ Part B, VarSup/LossDyson. varSup_loss_dyson ht K hm hC hR hu hr hc A ha hrep rep
 ### 2026-12-29 18:39 UTC — Transfer the integrated square estimate to both generator orientations
 
 Part B, VarSup/LossRows. varSup_loss_rows hf hC hbound uses symmetry of the spatial majorant and the bounded field and score. Its remaining input is the unsigned row estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:40 UTC — Produce encounter radii exceeding an arbitrary threshold
+
+Part B, VarSup/LossDiverges. varSup_loss_diverges ha hσ F e W A he heW hA hm hb hl M compares the positive limit with M r^(α − 1). The envelope and scaled limit are explicit hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
