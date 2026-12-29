@@ -1301,3 +1301,7 @@ Part B, VarSup/EncounterLattice. C1 varSup_lattice hR hm supplies a 1/m separate
 ### 2026-12-29 14:56 UTC — Prove disjointness of the pulled-back crossings
 
 Part B, VarSup/EncounterSeparated. C3 varSup_crossing_disjoint hX hE hb hθ ht hδ hd hr hEt v v' e w hw hn verifies the time-disjointness hypothesis from bounded acceleration and velocity separation. No positivity of the kernel is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:56 UTC — Keep the normalized score difference in the transverse cone
+
+Part B, VarSup/EncounterScore. C6 varSup_encounter_score he hcos hcos' hp hq hA combines the two cosine windows with a normalized score approximation. varSup_encounter_score_time transfers the initial approximation under the stated velocity and score drift bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
