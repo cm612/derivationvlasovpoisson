@@ -1365,3 +1365,7 @@ Part B, VarSup/LocalPairing. C3 varSup_J_test_pairing D ht hI hGφ hKψ derives 
 ### 2026-12-29 15:03 UTC — Remove both centring constants from the local integrated pairing
 
 Part B, VarSup/LocalCentring. C4 varSup_local_centring D ht x y a b uses the separately centred kernel and its Schur adjoint to remove both constants inside the time integral. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:04 UTC — Prove joint and integrated kernel integrability under local Schur bounds
+
+Part B, VarSup/LocalIntegrability. C5 varSup_local_integrable hf D ht hR controls the symmetrized kernel on time and both phase points. varSup_local_J_integrable hf D ht hR controls its time integral. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
