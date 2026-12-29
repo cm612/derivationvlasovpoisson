@@ -1641,3 +1641,7 @@ Part B, VarSup/PicardField. C1 VarSupPicard.uncut_phase_field hα r, uncut_timed
 ### 2026-12-29 15:45 UTC — Extend data to open parameter boxes before differentiating the flow
 
 Part B, VarSup/PicardReserve. VarSupPicard.reserve_open, reserve_antitone and the saturation and top-order composition estimates for the inverse flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:46 UTC — Derive joint flow regularity on open parameter domains
+
+Part B, VarSup/PicardReg. VarSupPicard.joint_flow_regularity and joint_flow_window under time-continuous jets and uniform Lipschitz assumptions on the augmented field. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
