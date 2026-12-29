@@ -1337,3 +1337,7 @@ Part B, VarSup/EncounterPairs. Coordinator varSup_crossing_pairs hα d B c F T h
 ### 2026-12-29 14:59 UTC — Bound the two-edge rows on a genuinely short profile interval
 
 Part B, VarSup/LocalRows. C6 varSup_local_rows hα hT L C hL hC allows any T+1 > 0. It needs a positive density, frame, field Lipschitz and eighth moment pointwise bounds. No full BaseProfile is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000,maxHeartbeats 480000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:01 UTC — Dominate the local signed generator by the frame kernel
+
+Part B, VarSup/LocalGenerator. C5 varSup_local_generator hα E S hE hS gives the uniform Schur estimate and the representation of the negative generator from local continuity, propagator data, row, field and score bounds. The exponent is retained for compatibility. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
