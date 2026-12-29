@@ -1397,3 +1397,7 @@ Part B, VarSup/LocalContinuity. C6 varSup_pulled_continuous hbase hmeas hα hfra
 ### 2026-12-29 15:07 UTC — Integrate out the local velocity score
 
 Part B, VarSup/LocalVelocityMean. C1 varSup_velocity_mean h ht hC hC0 hD hGm hG gives the vanishing mean for a position-dependent coefficient from C² slices, decay of the first derivative and the weighted integrability bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:08 UTC — Index the fixed lattice by the finite parameter coordinates
+
+Part B, VarSup/EncounterIndex. C4 varSup_sites_spec hm and varSup_reindex s hs identify ordered site pairs with distinct pairs of finite indices without losing cardinality. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
