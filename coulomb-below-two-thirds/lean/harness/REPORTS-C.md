@@ -2113,3 +2113,14 @@ Part B, VarSup/LikelihoodIneq. Truncating the density at K in one direction and 
 ### 2026-12-29 19:16 UTC — Preserve exponential means through bounded truncations
 
 Part B, VarSup/LaplaceTail. An exponential moment at any p > 1 bounds the omitted expectation above exp(t) by C exp((1-p)t). Thus convergence for all bounded cuts and convergence of the means to one give arbitrarily large truncated means up to one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:16 UTC — Record independent replay of four conditional marginal and shift results
+
+Independent audit of 30 Shift and Block modules, 43 public support results, standard axioms only. Four conditional proofs passed in an isolated copy of the entire TheoremMain module. An independent second replay confirmed the four frozen signatures verbatim and the exact statements of the open inputs. Printed axioms for each explicit-hypothesis version were propext, Classical.choice and Quot.sound only. The production versions still inherit sorryAx from their open inputs. No new unconditional node claimed. No changes to the chief’s files.
+
+* theorem_main_dichotomy follows from theorem_main_tv (necessity by compactness and strict loss) and theorem_main_contiguity (sufficiency by block averages). The isolated replay moved the latter declaration before the dichotomy for scope.
+* remark_timeShift_contiguity uses `exact ProofsB.varSup_shift_contiguity @theorem_main_contiguity hα1 hαmax hbase hstrong S _hS s t hs ht hst A hA`.
+* remark_timeShift_necessity uses `exact ProofsB.varSup_shift_fixed @theorem_main_dichotomy hα1 hαmax hbase hstrong S _hS hs ht hst k hk`.
+* remark_timeShift_necessity_uniform follows from remark_timeShift_tv alone. The compactness argument excludes a positive limit for k/N using a nonidentity covariance on every positive interval. The wrappers for this and the dichotomy need the error and Gaussian definitions currently in TheoremMain and Covariance.
+
+C1–C2 Gaussian likelihood, C3 and C6 particle-law change of measure, C4 moving-time weak convergence, C5 spectral approximation. Coordinator combines these to reduce main contiguity to the process inputs.
