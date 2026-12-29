@@ -1421,3 +1421,7 @@ Part B, VarSup/GridFrame. C1 varSup_grid_frame hm c C r hc hr hlo hup hmass yiel
 ### 2026-12-29 15:11 UTC — Prove the supercritical gap on the local physical frame
 
 Part B, VarSup/LocalGap. Coordinator varSup_local_gap hα hκ L H E S hL hH hE hS proves a uniform positive g m^(2(α−2)) lower bound on the squared matrix error on each observation slab, using the real grid and centred operator. Requires the local physical estimates, the initial spectral upper bound and bounded time Gram error. No assumption about counts or entries remains. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:12 UTC — Reserve a positive mass outside all lattice bumps
+
+Part B, VarSup/GridReserve. C4 varSup_grid_reserve hm hc hlow hpos bounds the sum of squared means over the diagonals by 1−c ((1/2)³ W)². It requires the positive lower density on the radius-27 ball and positive bump second moments. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
