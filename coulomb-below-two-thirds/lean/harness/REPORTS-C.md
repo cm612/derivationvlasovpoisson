@@ -1377,3 +1377,7 @@ Part B, VarSup/EncounterEntry. C2 varSup_entry_lower hm hb hc hlow hx hy J hi hJ
 ### 2026-12-29 15:05 UTC — Establish the centred operator entries at the smallest scale
 
 Part B, VarSup/LocalEntry. Coordinator varSup_local_entries hα d B c F T hB hc hF hT proves ≥ a m¹⁰ actual centred J_t entries, each ≥ b m^(α−7). The hypotheses are local propagator and Schur control, VarSupWindow, the site net and an initial lower bound on radius 25. It uses the preceding integration and centring lemmas without any assumed entry bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:06 UTC — Obtain local pulled-back kernel measurability and row bounds before choosing the operator
+
+Part B, VarSup/LocalBounds. C5 varSup_pulled_meas hbase hframe ht and varSup_pulled_bounds hbase hα hframe ht use local decay, field and score control, and the Vlasov frame. No operator existence input. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
