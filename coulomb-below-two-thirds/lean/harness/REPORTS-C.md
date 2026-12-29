@@ -2250,3 +2250,7 @@ Part B, VarSup/ProjectionParticle. The estimate uses arbitrary measurable vector
 ### 2026-12-29 19:36 UTC — Specify the constant-test part of joint convergence
 
 Part B, VarSup/CylinderData. The auxiliary experiment records only given data. Joint is the explicit process-convergence predicate used below. No limit is assumed in the data themselves. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:37 UTC — Compute the vector test moments and covariance
+
+Part B, VarSup/CylinderMoments. The smooth centred test family has finite second moments and covariance given by the Gram matrix of its L² classes. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
