@@ -2342,3 +2342,7 @@ Part B, VarSup/GaussianVector. The measurable reconstruction agrees almost surel
 ### 2026-12-29 19:50 UTC — Approximate the two-endpoint density ratio at the terminal time
 
 Part B, VarSup/CylinderRatio. Every quadratic log-likelihood is approximable by continuous functions of smooth terminal observations. The exponentiated log-ratio is integrable under the terminal Gaussian tilt. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:50 UTC — Approximate exponential likelihoods in first moment by bounded cylinders
+
+Part B, VarSup/CylinderDensity. A positive cutoff and dominated convergence give an arbitrarily accurate bounded nonnegative continuous cylinder with no extra moment assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
