@@ -2916,3 +2916,7 @@ Part B, VarSup/ProcessDysonProjection. Under the stated spatial differentiabilit
 ### 2026-12-29 21:19 UTC — Allow an independent singularity exponent in the row estimate
 
 Part B, VarSup/ProcessAuxRow. The profile density decay bounds every auxiliary Riesz exponent strictly between one and three, including the exponent for one derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:20 UTC — Bound the derivative of the regularized force uniformly in the radius
+
+Part B, VarSup/ProcessScaleDeriv. Rescale to unit radius on the transition region and use the original force outside. The diagonal is included by local vanishing. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
