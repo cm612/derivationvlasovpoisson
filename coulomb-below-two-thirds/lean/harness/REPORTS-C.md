@@ -1581,3 +1581,7 @@ Part B, VarSup/SmoothSeries. The dyadic bound is named varSup_smooth_series_boun
 ### 2026-12-29 15:37 UTC — Obtain posterior information on a fixed infinite parameter space
 
 Part B, VarSup/ActiveInformation. varSup_active_information hα hκ L H E S c F D d hL hH hE hS hc hF hD hf W hW hmW δ hδ gives VarSupInformation for both choices. Remaining hf is VarSupSlices for the true nonlinear solution of the infinite initial tilt, with uniform physical estimates, velocity-score continuity and parameter jets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:40 UTC — Use the actual short-time characteristic flow as a Vlasov frame
+
+Part B, VarSup/PicardFrame. C4 varSup_picard_frame hκ hφ hm hc htr hf hh hforward hbackward from measure preservation, characteristic transport, field Lipschitz control and joint C¹ in both directions. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
