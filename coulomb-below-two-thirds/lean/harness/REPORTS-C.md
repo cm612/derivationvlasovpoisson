@@ -1505,3 +1505,7 @@ Part B, VarSup/ScoreTransport. Coordinator varSup_score_pointwise hα hκ h hΦ 
 ### 2026-12-29 15:28 UTC — Prove joint continuity of the directional parameter score
 
 Part B, VarSup/ScoreDirection. C1 varSup_directional_score_continuous ha hD g η v hr hη hp hc hJ uses uniform differences from log jets on an enlarged box and continuous positive profiles. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:28 UTC — Restrict logarithmic derivatives to the posterior box
+
+Part B, VarSup/ScoreRestrict. C2 varSup_jet_restrict and varSup_fisher_score_ordinary from jets on a larger box. varSup_parameter_line ha hlt hη v supplies a centred line in its interior. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
