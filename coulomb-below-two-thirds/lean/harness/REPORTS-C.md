@@ -2274,3 +2274,7 @@ Part B, VarSup/CylinderOverlap. Assuming the explicit Joint predicate, the clipp
 ### 2026-12-29 19:39 UTC — Bound clipped particle weights by the reference product expectation
 
 Part B, VarSup/CylinderParticle. The exact density and transport identities give an upper bound for every bounded test and every cutoff. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:40 UTC — Pass isonormal coordinates to limits in probability
+
+Part B, VarSup/CylinderContinuity. Continuity in the Hilbert norm gives convergence in measure and a strictly increasing subsequence converging almost everywhere. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
