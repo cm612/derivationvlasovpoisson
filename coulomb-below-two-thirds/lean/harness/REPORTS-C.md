@@ -2338,3 +2338,7 @@ Part B, VarSup/CylinderEigen. Conservation of the average forces each nonzero ei
 ### 2026-12-29 19:50 UTC — Recover a finite scaled Gaussian vector from observed coordinates
 
 Part B, VarSup/GaussianVector. The measurable reconstruction agrees almost surely, and its target law is the exact scaled multivariate Gaussian associated with the Gram matrix. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:50 UTC — Approximate the two-endpoint density ratio at the terminal time
+
+Part B, VarSup/CylinderRatio. Every quadratic log-likelihood is approximable by continuous functions of smooth terminal observations. The exponentiated log-ratio is integrable under the terminal Gaussian tilt. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
