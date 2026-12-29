@@ -2490,3 +2490,7 @@ Part B, VarSup/ECEnvelope. The integrand is extended by zero off the integration
 ### 2026-12-29 20:15 UTC — Derive the exact stopped identity from the four quantitative estimates
 
 Part B, VarSup/ECIdentity. The only inputs beyond the frozen data are the truncated increment, discarded non-pairing and two quadratic supremum bounds. The path and localized measurability hypotheses are discharged here. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:18 UTC — Separate the Coulomb overlap quantities from the microscopic node
+
+Part B, VarSup/OverlapData. The correction and weight are measurable at all profile times. The transport assumptions spell out definitions in Estimates/Micro without importing it. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
