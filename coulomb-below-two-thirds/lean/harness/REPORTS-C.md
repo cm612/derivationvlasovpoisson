@@ -2894,3 +2894,7 @@ Part B, VarSup/ProcessFieldSingle. The exact missing-field term is bounded by a 
 ### 2026-12-29 21:17 UTC — Prove uniform initial and increment moments of the projected pair statistic
 
 Part B, VarSup/ProcessFieldFamily. The Riesz weight and both cancellation identities apply also to differences of terminal tests, giving the common Lipschitz moment bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:18 UTC — Reduce stopped field control to deterministic adjoint transport
+
+Part B, VarSup/ProcessFieldReduction. The moment and projection arguments give the stopped field estimate for any physical test family satisfying the transport and derivative bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
