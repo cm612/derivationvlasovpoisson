@@ -3044,3 +3044,7 @@ Part B, VarSup/ProcessPairError. Use the integrable three-dimensional comparison
 ### 2026-12-29 21:44 UTC — Derive the backward kernel bound by Grönwall
 
 Part B, VarSup/ProcessPBound. Takes the integrated column bound as an explicit premise. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:45 UTC — Control Gram increments by Hilbert–Schmidt propagator differences
+
+Part B, VarSup/ProcessGramBound. Use adjoint isometry and the two ideal inequalities with an explicit constant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
