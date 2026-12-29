@@ -1840,3 +1840,7 @@ The team-b/main snapshot at fbe299a6 yielded the exact strong and flat existence
 
 The original 75 nodes, marker clauses, both outer laws and the supercritical variant have closing terms as reported previously. With the queue complete, we are extending the VarSup encounter estimates to help with the strict loss estimate in Part B (TeX 734–825) in new Team C files only. We leave the node and all other teams’ files to their owners. We will test an absolute integrated kernel estimate in L² on each row and column for 1 < α < 2, then bound the second and higher Duhamel terms on rectangle tests. This is a plan, with no new closure or axiom check in this entry.
 C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
+
+### 2026-12-29 18:26 UTC — Choose separated velocities at each encounter time
+
+Part B, VarSup/LossVelocity. varSup_loss_velocities hbase hσ M gives strict separation and a positive transverse score from boundedness and Schwartz decay. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
