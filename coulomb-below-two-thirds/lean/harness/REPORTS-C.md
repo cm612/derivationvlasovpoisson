@@ -3170,3 +3170,7 @@ The frozen consumer compiled in staging. Its single admitted dependency is lemma
 For 1 < α < 3/2 use `ProofsB.varSup_micro_finite hα1 hv hbase hχ S` (c1ef9158, hv : α < 3 / 2). The correction is zero. The centred kernel has uniformly small second moment. All eight conclusions in this range were replayed with the model proof, omitting the redundant maximum exponent and strong profile assumptions. Nanoda checked 74,851 declarations. All explicit-premise and restricted results use only propext, Classical.choice and Quot.sound. The full frozen range remains open. No frozen consumer changed on this branch.
 
 For the outer force C1 treats product moments, C2 velocity integration, C3 the radial estimate, C4 the projection, C5 the centred force and C6 the triple bound.
+
+### 2026-12-29 22:04 UTC — Bound the projected outer interaction in second moment
+
+Part B, VarSup/ProcessOuterProjection. Convert the velocity derivative by integration by parts and apply the uniform Schur estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
