@@ -1705,3 +1705,7 @@ Part B, VarSup/PicardScore. VarSupPicard.uncut_score_bound from the first two in
 ### 2026-12-29 15:50 UTC — Compare actual short-time nonlinear solutions through their initial log-distance
 
 Part B, VarSup/PicardStability. C4 VarSupPicard.uncut_nonlinear_stability hα and uncut_common_stability hα M C R K A … under field, decay, regularity and positivity estimates. Includes uniqueness for equal initial laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:50 UTC — Choose a uniform time and nonlinear solution for every active parameter
+
+Part B, VarSup/PicardFamily. VarSupPicard.uncut_param_picard_family hα M C supplies actual global clamped fields and flows, probability transport and uniform convergence of the inverse Picard iterates for PerturbInput. Constants chosen before the active dimension. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
