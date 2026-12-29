@@ -3182,3 +3182,7 @@ Part B, VarSup/ProcessOuterData. The crude bound may depend on the fixed cutoffs
 ### 2026-12-29 22:05 UTC — Check the two outer-force powers and their common constant
 
 Part B, VarSup/ProcessOuterScaling. Keep the exact exponents from the short proof. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:05 UTC — Discharge IndOuter from the shell and gradient estimates
+
+Part B, VarSup/ProcessOuter. The proof uses IndM1 and the square gradient row of IndM3. No independent outer-force hypothesis remains. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
