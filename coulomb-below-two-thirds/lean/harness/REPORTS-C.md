@@ -3068,3 +3068,7 @@ Part B, VarSup/ProcessULip. Integrate the evolution in Hilbert–Schmidt norm on
 ### 2026-12-29 21:47 UTC — Bound maximal pair statistics uniformly in particle count
 
 Part B, VarSup/ProcessPairEnvelope. Use second moments of separately centred increments and total variation to construct a measurable envelope. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:47 UTC — Prove inverse-radius terminal Lipschitz constant for the backward operator
+
+Part B, VarSup/ProcessPLip. Combine the uniform generator Schur bound and Hilbert–Schmidt estimate with Gram increment control. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
