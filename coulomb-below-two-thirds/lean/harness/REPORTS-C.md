@@ -1629,3 +1629,7 @@ Part B, VarSup/PicardRecursion. VarSupPicard.picard_uniform_gronwall and backwar
 ### 2026-12-29 15:44 UTC — Control timed compositions and inverse characteristic weights
 
 Part B, VarSup/PicardLinear. VarSupPicard.timed_linear_jets and uniform_inverse_bracket under the bounded force hypothesis. Constants are uniform on both time directions. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:44 UTC — Differentiate the normalising partition function in all parameter orders
+
+Part B, VarSup/PicardAffine. VarSupPicard.partition_taylor_all and relative logarithmic estimates for a resampled exponential tilt. The active bumps have bounded total derivative norms. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
