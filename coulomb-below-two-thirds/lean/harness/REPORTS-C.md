@@ -2866,3 +2866,7 @@ Part B, VarSup/ProcessFieldCost. The pair and single-particle costs vanish toget
 ### 2026-12-29 21:13 UTC — Establish the Riesz kernel moment at exponent seven fifths
 
 Part B, VarSup/ProcessForcePower. The power of the singular kernel is controlled by the row bound with exponent seven fifths times alpha, strictly below three throughout the required range. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:13 UTC — Formulate the single-test adjoint equation and its terminal continuity
+
+Part B, VarSup/ProcessAdjointCurve. The physical-coordinate formulation uses the first projection with the negative sign and controls differences of velocity derivatives and source terms in terminal time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
