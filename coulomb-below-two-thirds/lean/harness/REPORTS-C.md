@@ -1441,3 +1441,7 @@ Part B, VarSup/MixtureEntry. C2 varSup_mixture_fisher_entry bounds each entry di
 ### 2026-12-29 15:16 UTC — Absorb entrywise mixture errors uniformly over all admissible meshes
 
 Part B, VarSup/MixtureScale. C4 varSup_mixture_scale K C hK hC ε hε makes the squared matrix error at most ε when each entry costs C m¹⁸/N and the dimension is at most K m⁶. The eventual threshold precedes m. varSup_spectral_hs_stable gives the resulting spectral bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:17 UTC — Obtain both spectral bounds and the growing gap after a uniform entry error
+
+Part B, VarSup/GridGap. Coordinator varSup_grid_gap hα hκ L H E S hL hH hE hS absorbs any Q m¹⁸/N entry error for all admissible meshes. The two-sided bounds and positive gap constants precede N and m. The time matrix still needs identification, with the indicated accuracy, in an actual parameter family. Independent audit passed for the local operator, reindexing and gap chain. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
