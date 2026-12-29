@@ -1981,3 +1981,7 @@ Part B, VarSup/ShiftRows. varSup_shift_rows hf ha D hs translates the full-inter
 ### 2026-12-29 18:53 UTC — Expose the signed integral argument for shifted encounters
 
 Part B, VarSup/LossEncounter. The previously private varSup_loss_negative now has a public name for use on an elapsed-time interval. The proof and the already public encounter theorem are unchanged. No frozen file changed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:54 UTC — Preserve the shifted integral inequality on an open product
+
+Part B, VarSup/ShiftOpen. varSup_shift_open hf hα hΦ hs ht hst x z hsep b hb uses compactness and varSup_shift_integral_open to move the strict bound to an open rectangle. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
