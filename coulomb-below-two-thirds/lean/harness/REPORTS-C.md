@@ -1765,3 +1765,7 @@ Part B, VarSup/PicardPhysicalBounds. C3 VarSupPicard.Estimates.physical h ht hK 
 ### 2026-12-29 15:59 UTC — Prove joint measurability under stability on enlarged boxes
 
 Part B, VarSup/PicardWideMeas. C4 varSup_wide_meas from positive continuous phase slices, zero extension and logarithmic comparison. varSup_update_wide allows every posterior coordinate on the larger box. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:59 UTC — Select one short-time profile for each infinite sequence of parameters
+
+Part B, VarSup/PicardSelection. VarSupPicard.uncut_select hα D fixes all physical constants, frequency and comparison time, with common stability for any second admissible description. Profiles extend by zero off the enlarged box at positive times. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
