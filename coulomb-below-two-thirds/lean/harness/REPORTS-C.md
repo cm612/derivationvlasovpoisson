@@ -2498,3 +2498,11 @@ Part B, VarSup/OverlapData. The correction and weight are measurable at all prof
 ### 2026-12-29 20:18 UTC — Control endpoint differences by integrating the first moment of the derivative
 
 Part B, VarSup/OverlapFTC. Tonelli and the interval fundamental theorem apply on the open time interval with continuous endpoints. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:19 UTC — Record verification of the exact Coulomb identity with four quantitative estimates
+
+The frozen statement of `exactCoulomb_identity` is verified without extra hypotheses in the combined tree. No frozen sources were edited on this branch. Team C support ends at `bb087ac9`. Relative to the Team B snapshot `fbe299a6`, import `RieszChaos.ProofsB.VarSup.ECIdentity`, `RieszChaos.ProofsB.M2FourthPair.Closing` and `RieszChaos.ProofsB.E4DiscSup.E4DiscSupMain`. The exact closing term is `ProofsB.varSup_ec_identity D hTpos hT (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT) (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT) (exactCoulombTruncatedQuadraticSupBound_proved D hTpos hT) (ProofsB.exactCoulombDiscardedQuadraticSupBound_proved D hTpos hT)`.
+
+An independent whole-module replay and audit checked the six signatures against both frozen snapshots. The only axioms were propext, Classical.choice and Quot.sound. Nanoda passed the six together on 61,101 declarations. Team C's reduction takes Team B’s four estimates explicitly. We eliminated the pathwise integrability and localized measurability inputs without imposing regularity outside the integration interval. The combined build also includes Team B’s two soft error proofs.
+
+C1–C6 and the coordinator are now working on the overlap estimate from the microscopic Coulomb input, which is still open.
