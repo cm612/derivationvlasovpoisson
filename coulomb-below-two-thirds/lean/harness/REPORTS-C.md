@@ -2718,3 +2718,7 @@ Part B, VarSup/ProcessRegular. The kernel is minus P at time zero and the scalar
 ### 2026-12-29 20:52 UTC — Differentiate the regularized backward pair along exact trajectories
 
 Part B, VarSup/ProcessBackDeriv. The proof establishes differentiability itself and zero terminal value from the integral representation. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:52 UTC — Transfer a measurable quantity against an arbitrary product-law majorant
+
+Part B, VarSup/ProcessLevel. Composition with the inverse particle flow allows a nonmeasurable upper envelope. The exceptional configurations are null under both laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
