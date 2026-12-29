@@ -1557,3 +1557,7 @@ Part B, VarSup/SmoothSeries. C5 varSup_series_smooth hp, varSup_series_bound D r
 ### 2026-12-29 15:34 UTC — Derive the full posterior gap from a family of nonlinear profiles
 
 Part B, VarSup/ActiveGap. varSup_active_gap hα hκ L H E S c F D d hL hH hE hS hc hF hD gives one T, both spectra, derivative/density bounds and b*m^(2*(α-2)) for each actual posterior matrix pair. Assumes VarSupActiveFamily, no extra Gram or information hypothesis. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:34 UTC — Cancel the normaliser in the initial log score
+
+Part B, VarSup/TiltScore. C2 varSup_tilt_score ha hD hj hp hz b k he η hη i z for a tilted law with log jets and zero score mean, by comparing two phase points. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 250000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
