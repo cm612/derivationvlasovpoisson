@@ -1625,3 +1625,7 @@ Part B, VarSup/PicardFrameSmooth. C4 varSup_picard_frame_smooth hκ hφ hm hc ht
 ### 2026-12-29 15:44 UTC — Control Volterra recurrences for successive derivative bounds
 
 Part B, VarSup/PicardRecursion. VarSupPicard.picard_uniform_gronwall and backward_integral_gronwall for nonnegative scalar bounds over the common finite interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:44 UTC — Control timed compositions and inverse characteristic weights
+
+Part B, VarSup/PicardLinear. VarSupPicard.timed_linear_jets and uniform_inverse_bracket under the bounded force hypothesis. Constants are uniform on both time directions. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
