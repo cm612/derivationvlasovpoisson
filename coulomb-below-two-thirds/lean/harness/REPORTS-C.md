@@ -2085,3 +2085,7 @@ Part B, VarSup/BlockNecessary. The explicit premise is convergence of the Gaussi
 ### 2026-12-29 19:12 UTC — Prove joint independence for orthonormal isonormal coordinates
 
 Part B, VarSup/LaplaceIndep. The finite laws are jointly Gaussian. Pairwise zero covariances then give joint independence on the full index set. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:12 UTC — Evaluate the one-dimensional centred Gaussian Laplace transform
+
+Part B, VarSup/LaplaceScalar. For every a > -1 the exponential of -a(X²-1)/2 is integrable with mean exp((a-log(1+a))/2). Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
