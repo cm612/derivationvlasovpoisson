@@ -2478,3 +2478,7 @@ Part B, VarSup/ECDiscarded. Shows joint measurability on all configurations with
 ### 2026-12-29 20:14 UTC — Control the truncated backward error on fixed-terminal paths
 
 Part B, VarSup/ECTruncated. Combines continuity in starting time and configuration with interval integrability for each collision-free initial state. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:15 UTC — Prove interval integrability of all four backward error terms
+
+Part B, VarSup/ECPath. Holds for every positive terminal time and collision-free starting configuration under the modified flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
