@@ -2670,3 +2670,7 @@ Part B, VarSup/ProcessKernel. The difference from the joint polynomial is a cent
 ### 2026-12-29 20:44 UTC — Control the stopped time modulus by a fixed quadratic regularization
 
 Part B, VarSup/ProcessQuadLog. Only the fixed-index second moment estimate and the uniform approximation up to the stop are used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:44 UTC — Verify integrability and centring of finite spectral kernels
+
+Part B, VarSup/ProcessKernelL2. No boundedness of eigenvectors is assumed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
