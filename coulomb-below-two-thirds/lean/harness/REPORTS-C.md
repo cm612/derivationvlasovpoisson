@@ -1265,3 +1265,7 @@ Part B, VarSup/EncounterTimes. C4 varSup_encounter_times ht hr constructs at lea
 ### 2026-12-29 14:51 UTC — Control the characteristic drift on the local observation interval
 
 Part B, VarSup/EncounterFlow. C3 varSup_encounter_flow hX hE hb hs hσ z controls velocity error by E*t and position error by E*t*|s−σ|. Requires only the characteristic derivative and uniform field bound on [0,t]. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 handle the pointwise and integrated bounds, C3–C4 the flow and time packing, C5–C6 the volume and velocity balls. Coordinator assembles the estimates.
+
+### 2026-12-29 14:52 UTC — Compute the volume of a transverse crossing box
+
+Part B, VarSup/EncounterVolume. C5 varSup_box_volume v v' e hδ hr gives the exact volume δ⁹ W⁴ r³. varSup_pair_lower hg hm hA hgA transfers a pointwise lower bound on the density to its product measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 handle the pointwise and integrated bounds, C3–C4 the flow and time packing, C5–C6 the volume and velocity balls. Coordinator assembles the estimates.
