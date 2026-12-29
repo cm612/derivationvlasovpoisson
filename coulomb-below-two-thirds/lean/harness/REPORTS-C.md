@@ -2790,3 +2790,7 @@ Part B, VarSup/ProcessKernelCross. The pointwise comparison reduces to the opera
 ### 2026-12-29 20:59 UTC — Evaluate the squared norm of the spectral kernel
 
 Part B, VarSup/ProcessKernelParseval. The diagonal sum of squared eigenvalues is exact. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 21:00 UTC — Expand the kernel distance in a finite spectral basis
+
+Part B, VarSup/ProcessKernelDistance. The identity uses only boundedness, measurability and the operator representation. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
