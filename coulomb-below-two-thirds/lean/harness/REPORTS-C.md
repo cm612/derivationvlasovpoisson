@@ -3004,3 +3004,7 @@ Part B, VarSup/ProcessPowerSchur. Push the one-particle measure along the frame 
 ### 2026-12-29 21:37 UTC — Disambiguate four helper names across the combined Part B imports
 
 The new process assembly exposed a duplicate helper name. A cross-module scan revealed three more. Renamed the newer helpers varSupProcessTimeMesh, varSupOverlapWeight, varSupTestGram and varSup_process_envelope and their callers in one atomic change. Rebuilt all 92 affected modules. All 497 compiled VarSup modules now import together and the 47 declarations checked in the 19 edited files use only the permitted axioms. No public manuscript statement or definition changed.
+
+### 2026-12-29 21:37 UTC — Compare regularized and singular generators by a power of the radius
+
+Part B, VarSup/ProcessFieldDifference. Both the force and its centring field admit the bound at any larger admissible singularity exponent. The regularized linear kernel also has a uniform full-force majorant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
