@@ -1769,3 +1769,7 @@ Part B, VarSup/PicardWideMeas. C4 varSup_wide_meas from positive continuous phas
 ### 2026-12-29 15:59 UTC — Select one short-time profile for each infinite sequence of parameters
 
 Part B, VarSup/PicardSelection. VarSupPicard.uncut_select hα D fixes all physical constants, frequency and comparison time, with common stability for any second admissible description. Profiles extend by zero off the enlarged box at positive times. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 16:00 UTC — Obtain a smooth probability profile for every parameter in the prior
+
+Part B, VarSup/PicardCertificate. VarSupPicard.Selection.certificate s hS ht hp and Selection.meas s ht yield, on each shorter interval, the full uncut datum conditions and joint measurability. Includes uniform rapid decay in time and Lipschitz score. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
