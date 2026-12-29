@@ -1888,3 +1888,7 @@ Part B, VarSup/LossMinkowski. varSup_loss_minkowski F hm b hb gives the square b
 ### 2026-12-29 18:33 UTC — Represent a uniformly summable tail by a bounded kernel
 
 Part B, VarSup/LossTail. varSup_loss_tail A K ha hr hm b hb hb0 hk applies the counting-measure representation with a constant envelope. The operator and pointwise tails are identified. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:34 UTC — Identify the blow-up limit of a separated encounter
+
+Part B, VarSup/LossLimit. varSup_loss_limit hbase hframe hσ x v v’ e u gives the scaled position and score limits at interior σ. The estimate varSup_loss_quadratic_error bounds the free-transport error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
