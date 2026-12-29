@@ -1517,3 +1517,7 @@ Part B, VarSup/ScoreErrors. C4 varSup_reference_error ha hD P t g W hW hmW δ h�
 ### 2026-12-29 15:29 UTC — Separate uniform physical control from posterior measurability
 
 Part B, VarSup/ActiveFamily. VarSupPhysical.propagator h hα and varSup_joint_of_jets hj hp hm derive the propagator and joint measurability for each resampled family. VarSupActiveFamily still needs physical estimates, velocity continuity in parameters, log jets and initial score identity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:30 UTC — Obtain regular score lines from enlarged parameter boxes
+
+Part B, VarSup/ActiveLine. C3 varSup_active_line h ha hD hH hS hη i proves the line hypotheses, including joint score continuity, for each coordinate of a VarSupActiveFamily. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
