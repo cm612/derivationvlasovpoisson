@@ -1904,3 +1904,7 @@ Part B, VarSup/LossCovRep. varSup_loss_covariance_rep hk ha gives the sum of a d
 ### 2026-12-29 18:35 UTC — Bound the error after symmetrising the first term
 
 Part B, VarSup/LossError. varSup_loss_error hk hl ha hb hC hrow hL bounds the full covariance kernel correction by a finite constant using a row square moment and a bounded remainder. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:36 UTC — Pass from a scaled interval integral to its full-line limit
+
+Part B, VarSup/LossDilation. varSup_loss_dilation ha hσ F g hm hb hl uses the power envelope for 0 < r ≤ 1. Pointwise convergence and domination for the actual encounter kernel are the remaining inputs. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
