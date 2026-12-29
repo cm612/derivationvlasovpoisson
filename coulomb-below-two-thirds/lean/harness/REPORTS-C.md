@@ -2222,3 +2222,7 @@ Part B, VarSup/ProjectionBridge. Two positive densities on a common space give a
 ### 2026-12-29 19:31 UTC — Give the common projected TV estimate for two endpoint densities
 
 Part B, VarSup/ProjectionTwo. Under the target reference law the retained observation and the discarded term are independent. The same overlap inequality treats varying initial and final times. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:32 UTC — Pass bounded two-time process tests to the limit
+
+Part B, VarSup/ProjectionMoving. Both likelihood evaluations and the final empirical vector can be tested jointly at varying deterministic endpoints, with heterogeneous sample spaces. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
