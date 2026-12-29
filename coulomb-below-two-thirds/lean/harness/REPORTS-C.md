@@ -2366,3 +2366,7 @@ Part B, VarSup/CylinderChoose. The error can be made arbitrarily small under the
 ### 2026-12-29 19:54 UTC — Pass clipped Gaussian overlaps to the limit at moving endpoints
 
 Part B, VarSup/CylinderMovingLimit. Uses the path representation from P.Joint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 19:54 UTC — Reduce the uniform projection limit to convergent sequences
+
+Part B, VarSup/ProjectionComparison. Includes a numerical comparison with a common limiting error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
