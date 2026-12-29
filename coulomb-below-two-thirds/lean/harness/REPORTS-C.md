@@ -1417,3 +1417,7 @@ Part B, VarSup/GridSquare. C2 varSup_grid_square hm hc hF hlow hu i gives lower 
 ### 2026-12-29 15:11 UTC — Bound the centred grid Gram matrix by diagonal moments and a mass reserve
 
 Part B, VarSup/GridFrame. C1 varSup_grid_frame hm c C r hc hr hlo hup hmass yields spectral bounds (1−r)c and C by disjointness of the supports and weighted Cauchy–Schwarz. Requires the stated reserve bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:11 UTC — Prove the supercritical gap on the local physical frame
+
+Part B, VarSup/LocalGap. Coordinator varSup_local_gap hα hκ L H E S hL hH hE hS proves a uniform positive g m^(2(α−2)) lower bound on the squared matrix error on each observation slab, using the real grid and centred operator. Requires the local physical estimates, the initial spectral upper bound and bounded time Gram error. No assumption about counts or entries remains. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
