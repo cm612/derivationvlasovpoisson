@@ -1745,3 +1745,7 @@ Part B, VarSup/PicardProfile. VarSupPicard.uncut_profile_smooth hα hT hR hK fin
 ### 2026-12-29 15:55 UTC — Control the log-distance of normalised initial tilts by the potential difference
 
 Part B, VarSup/PicardLogDistance. C2 varSup_log_distance L u v z and varSup_joint_family_continuity for a continuous bounded-function parameterisation with uniform logarithmic comparison. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:55 UTC — Lift the infinite perturbation continuously in the uniform norm
+
+Part B, VarSup/PicardProductContinuity. C4 varSup_series_uniform D via a uniformly summable series of bounded-continuous-function valued maps on the prior box. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
