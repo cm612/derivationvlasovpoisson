@@ -1860,3 +1860,7 @@ Part B, VarSup/LossSeparation. varSup_loss_separation hbase hframe bounds separa
 ### 2026-12-29 18:28 UTC — Sum the higher Dyson terms by factorial decay
 
 Part B, VarSup/LossIteration. varSup_loss_iteration hC hR hrow hfirst takes a uniform bound on the second signed term and a Schur bound. The second term remains to be bounded. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
+
+### 2026-12-29 18:29 UTC — Control the second Dyson term by integrated sections
+
+Part B, VarSup/LossSecond. varSup_loss_second hm hC hr hc uses uniform square bounds for the time integrals of the absolute kernel in both orientations. These bounds remain to be supplied for the generator. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
