@@ -1872,3 +1872,7 @@ Part B, VarSup/LossVisits. varSup_loss_visits hbase hframe obtains the full-inte
 ### 2026-12-29 18:31 UTC — Exclude a negative rectangle in a kernel representing zero
 
 Part B, VarSup/LossTest. varSup_loss_test hu hr hA hB ha hb hK tests the zero operator against an indicator. varSup_loss_open_pos hf ho hne supplies positive mass on nonempty open sets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:31 UTC — Pass the positive encounter model bound to the real line
+
+Part B, VarSup/LossModelLimit. varSup_loss_model_pos α e W A he heW hA hi uses integrability and the expanding symmetric windows. varSup_loss_majorant hα C gives the integrable power envelope for α > 1. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
