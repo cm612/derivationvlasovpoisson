@@ -1513,3 +1513,7 @@ Part B, VarSup/ScoreRestrict. C2 varSup_jet_restrict and varSup_fisher_score_ord
 ### 2026-12-29 15:29 UTC — Bound both reference errors with uniform posterior constants
 
 Part B, VarSup/ScoreErrors. C4 varSup_reference_error ha hD P t g W hW hmW δ hδ hN hδN he h0 hp hm0 hm hj0 hj gives the posterior assumptions and Fisher error ≤ 2*((6*D)^3)^2*m^18/N for δ≤1/N. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:29 UTC — Separate uniform physical control from posterior measurability
+
+Part B, VarSup/ActiveFamily. VarSupPhysical.propagator h hα and varSup_joint_of_jets hj hp hm derive the propagator and joint measurability for each resampled family. VarSupActiveFamily still needs physical estimates, velocity continuity in parameters, log jets and initial score identity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
