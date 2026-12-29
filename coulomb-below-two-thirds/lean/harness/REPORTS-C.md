@@ -1944,3 +1944,7 @@ Part B, VarSup/LossEncounter. varSup_loss_encounter hf ha hΦ ht b chooses a fas
 ### 2026-12-29 18:45 UTC — Deduce strict loss from the unsigned row square estimate
 
 Part B, VarSup/LossCovariance. varSup_loss_covariance hf ha D ht hC hbound identifies the covariance kernel. varSup_loss_of_rows hf ha D ht hC hbound excludes identity of the full covariance from the explicit row estimate. Its specialization remains to be assembled. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 supplied the dyadic and generator bounds, C2 the dilation argument, C3 stability and tests, C4 the Dyson and row bounds, C5 the shell summation and C6 the encounter limit. The coordinator is checking their assembly. No frozen nodes changed.
+
+### 2026-12-29 18:45 UTC — Sum the occupation estimates for the full spatial singularity
+
+Part B, VarSup/LossShells. varSup_loss_shells hf hΦ ha bounds the square moment of the absolute integrated majorant uniformly for every fixed mark, for 1 < α < 2. This supplies the remaining row estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000,maxHeartbeats 350000,maxHeartbeats 500000. C1 supplied the dyadic and generator bounds, C2 the dilation argument, C3 stability and tests, C4 the Dyson and row bounds, C5 the shell summation and C6 the encounter limit. The coordinator is checking their assembly. No frozen nodes changed.
