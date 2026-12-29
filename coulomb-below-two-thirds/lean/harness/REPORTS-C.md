@@ -2017,3 +2017,7 @@ Part B, VarSup/ShiftCompact. varSup_shift_compact s t hs ht hgap k hk hbad prese
 ### 2026-12-29 18:58 UTC — Pass shifted covariance convergence and strict loss to the centred space
 
 Part B, VarSup/ShiftRestrict. varSup_shift_restrict U V A C hU hA hC controls convergence in operator norm. varSup_shift_restrict_ne_one V C hC hconst hV uses constant preservation. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 19:00 UTC — Prove permutation equivariance away from the collision set
+
+Part B, VarSup/BlockFlow. varSup_block_flow hα hN hS π t hZ uses the Riesz trajectory uniqueness theorem and reindexes the force sum for N ≥ 2. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
