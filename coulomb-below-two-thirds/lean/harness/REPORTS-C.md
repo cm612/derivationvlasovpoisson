@@ -1609,3 +1609,7 @@ Part B, VarSup/PicardDensity. VarSupPicard.timed_density_jet from joint derivati
 ### 2026-12-29 15:43 UTC — Obtain polynomially weighted bounds on initial derivatives
 
 Part B, VarSup/PicardInitial. VarSupPicard.perturb_initial_rapid_decay for arbitrary weights under PerturbInput. Includes comparison of the Euclidean phase bracket with the product norm. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:43 UTC — Supply the perturbation hypotheses on every sufficiently fine mesh
+
+Part B, VarSup/PicardMesh. C5 varSup_mesh_input D M hM and varSup_mesh_datum L hp j η supply uniform perturbation data on the enlarged box, with arbitrary regularity M≥6. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
