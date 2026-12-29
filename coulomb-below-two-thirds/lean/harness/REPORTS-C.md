@@ -2242,3 +2242,7 @@ Part B, VarSup/ProjectionTest. Nonnegative bounded continuous tests give continu
 ### 2026-12-29 19:34 UTC — Approximate every centred coordinate by bounded smooth tests
 
 Part B, VarSup/CylinderDense. Subtracting the mean from a compactly supported approximation preserves bounded first derivatives. The probability-space L² estimate controls the cost of centring. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:35 UTC — Estimate shifted marginal TV by two independent initial-law blocks
+
+Part B, VarSup/ProjectionParticle. The estimate uses arbitrary measurable vector observations, all k from zero to N, and any two process endpoints. Flow transport and splitting remove all time dependence from the three reference expectations. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
