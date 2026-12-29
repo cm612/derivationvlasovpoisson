@@ -3230,3 +3230,7 @@ Part B, VarSup/ProcessGradNumeric. Collect the four terms from the derivative of
 ### 2026-12-29 22:13 UTC — Bound the shell centring-field derivative
 
 Part B, VarSup/ProcessGradField. Integrate the localized force derivative against the bounded spatial density. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:14 UTC — Check differentiability on a fixed velocity slice
+
+Part B, VarSup/ProcessGradSlice. Restrict the joint phase derivative to the first velocity using the continuous linear inclusion. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 verified the short-time derivative of the flow, C2 transferred the integrand estimate, C3 bounded the shell kernel, C4 handles the derivative formula, C5 bounded the field and C6 assembles the pointwise bound.
