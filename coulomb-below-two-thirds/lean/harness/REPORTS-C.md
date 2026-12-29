@@ -2988,3 +2988,7 @@ Part B, VarSup/LossShells. The velocity visits pertain to the original character
 ### 2026-12-29 21:33 UTC — Integrate Hilbert–Schmidt bounds under operator norm continuity
 
 Part B, VarSup/ProcessHSIntegral. Finite basis sums and the integral square inequality suffice, without continuity in the stronger norm. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
+
+### 2026-12-29 21:34 UTC — Integrate by parts in the two propagators
+
+Part B, VarSup/ProcessPerturb. Differentiating the product with the primitive inserted leaves two terms, each containing that small primitive. This identity requires only operator norm continuity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
