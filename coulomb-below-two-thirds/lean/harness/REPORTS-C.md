@@ -1789,3 +1789,19 @@ Part B, VarSup/Uncut. VarSupPicard.Selection.outcome s hα W hw hm S hS proves t
 ### 2026-12-29 16:03 UTC — Prove simultaneous likelihood decay at every fixed supercritical exponent
 
 Part B, VarSup/Supercritical. varSup_supercritical hα W hw hm for 2<α<3 and any positive measurable probability density W. The smooth datum, flows, window, constants and threshold are chosen before N and the two references. No nonlinear solution, information, or other open lemma is assumed. Frozen-file integration and independent audit follow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The fixed-exponent supercritical theorem remains in assembly. C1 has supplied the time modulus, C2 and C4 the continuous product law, C3 and C6 the physical bounds, C5 the common active family. Coordinator verifies the two reference choices and the frozen conclusion.
+
+### 2026-12-29 16:05 UTC — Report the independently verified supercritical closing term
+
+Part B. The proof of `theorem_variant_supercritical` is complete and independently checked in a full-file integration test. Per the new-files-only order at 14:22, `Information/VariantPower.lean` is unchanged on this branch. All analytical work is in `ProofsB/VarSup` through efd18a27. The proof uses the exact uncut force and one smooth datum for both references and every sufficiently large N. It has no open hypotheses beyond the frozen statement.
+
+Chief integration requires the following public import and replacement for the last admission, keeping the existing `:= by`.
+
+```lean
+public import RieszChaos.ProofsB.VarSup.Supercritical
+```
+
+```lean
+  exact ProofsB.varSup_supercritical_elim hα fixedW ⟨fixedW_pos, fixedW_integrable, fixedW_integral_one⟩ fixedW_measurable (fun κ c C f S N₀ h hc hC hn hp hq => ⟨κ+1,c,C,(f 0,fun _ => f,S),N₀,h.hT,hc,hC,hn,⟨⟨h.hT,fun _ _ => rfl,fun _ _ => h.positive,fun _ _ => isVariantClassicalVlasovOn_zero_iff.mpr ⟨h.classical.contDiffOn,h.classical.integrable,h.classical.spatialDensity_integrable,h.classical.field_integrable,h.classical.equation⟩,fun _ _ => h.mass,fun _ _ => by simpa only [variantDatumProfile, variantRieszField_zero_cutoff] using (show FixedBoundedLipschitzOn (κ+1) _ from ⟨h.field.bounded,h.field.lipschitz⟩),fun _ _ => ⟨h.score.bounded,h.score.lipschitz⟩,fun N hN => isVariantRieszParticleFlow_zero_iff.mpr (h.flow N hN)⟩,h.smooth 0 ⟨le_rfl,h.hT.le⟩,fun _ _ => h.smooth,fun j k => by obtain ⟨D,hD,hd⟩ := h.rapid j k; exact ⟨D,hD,fun _ _ => hd⟩⟩,fun N hN => fun | .pure => hp N hN | .mixture => hq N hN⟩)
+```
+
+The coordinator and independent auditor each built the complete module with this term in the pinned slot. The frozen declaration matches byte for byte. Lean reports only `[propext, Classical.choice, Quot.sound]` for the headline. The cutoff assumption is unused because the cutoff radius is zero. No proof module imports Fixed, VariantPower or InfoData. Maximum local cap in the analytical closure is 750000 heartbeats. The other two headlines in VariantPower are left for the teams responsible for them. C1–C6 finished the regularity, information and posterior steps. Next comes a fresh build from source and checks of compatibility with the remaining branch deliveries.
