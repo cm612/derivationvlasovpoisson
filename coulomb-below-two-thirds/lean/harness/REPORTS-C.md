@@ -1273,3 +1273,7 @@ Part B, VarSup/EncounterVolume. C5 varSup_box_volume v v' e hδ hr gives the exa
 ### 2026-12-29 14:52 UTC — Derive the signed encounter bound for the integrated physical kernel
 
 Part B, VarSup/EncounterKernel. Coordinator varSup_encounter_kernel hα hr ha hb hθ ht hL hE hsmall e w he hw hor z z' hF hS hc hA hY gives J_kernel ≥ L r^(1−α)/8192. Requires the normalized score and trajectory tolerances, continuity of the integrand, uniform field and score bounds, and t(2SE) ≤ L r^(1−α)/8192. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 handle the pointwise and integrated bounds, C3–C4 the flow and time packing, C5–C6 the volume and velocity balls. Coordinator assembles the estimates.
+
+### 2026-12-29 14:53 UTC — Choose velocity balls with opposite oscillatory score signs
+
+Part B, VarSup/EncounterVelocity. C6 varSup_encounter_velocity hθ hθ' L₀ chooses a frequency above any threshold, a common positive velocity radius, and unit transverse and speed-two longitudinal directions with the stated cosine windows. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
