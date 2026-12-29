@@ -2053,3 +2053,7 @@ Part B, VarSup/BlockAverage. varSup_block_average P Q hm A hA p q hp hq hind has
 ### 2026-12-29 19:04 UTC — Compare the block tests under particle and product laws
 
 Part B, VarSup/BlockEvents. varSup_block_events μ e he B hB supplies the common reference mass and independence. varSup_block_particle_events hf ha hN hS t hk e B hB identifies the interacting marginal mass. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:05 UTC — Transfer uniform errors along nonempty sample subsequences
+
+Part B, VarSup/ShiftError. varSup_shift_error_sup p q E k hp hE hbounded hb extracts each positive-sample error from its supremum, then applies varSup_shift_error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
