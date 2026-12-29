@@ -2526,3 +2526,7 @@ Part B, VarSup/OverlapTV. Uses the full-law version of the tilted particle-flow 
 ### 2026-12-29 20:21 UTC — Estimate the endpoint error and corrected derivative
 
 Part B, VarSup/OverlapError. Uses the uniform bound on the correction and leaves the two product-law norms explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:21 UTC — Construct a measurable representative of the path derivative
+
+Part B, VarSup/OverlapVersion. Uses measurable sections, continuous paths on the good set and a limit of measurable difference quotients on the interior. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
