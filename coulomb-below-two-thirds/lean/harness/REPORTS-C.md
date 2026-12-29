@@ -2442,3 +2442,7 @@ The supplemental external checker now accepts the combined Section 7 and 9 expor
 ### 2026-12-29 20:08 UTC — Reduce the exact identity to estimates on the profile interval
 
 Part B, VarSup/ECReduction. Uses the existing quadratic path integration and flow modification. Remaining hypotheses are the four E4 estimates, pathwise integrability and localized measurability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:08 UTC — Obtain measurable discarded and continuous truncated quadratic averages
+
+Part B, VarSup/ECQuad. Joint in clamped starting time and configuration at each fixed terminal. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
