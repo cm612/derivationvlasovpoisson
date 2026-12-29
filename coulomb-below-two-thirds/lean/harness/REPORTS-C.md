@@ -2132,3 +2132,7 @@ Part B, VarSup/LaplaceSequence. A single sequence approximates the trace-log sum
 ### 2026-12-29 19:17 UTC — Bound product and interacting probabilities through bounded tests
 
 Part B, VarSup/LikelihoodParticle. Pullback of the event under the flow and normalization of the weighted law give both probability inequalities at every profile time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:18 UTC — Deduce event convergence from moving-time bounded tests
+
+Part B, VarSup/LikelihoodCompact. Compactness allows the choice of a single cutoff at any subsequential limiting time, with no uniform rate of path convergence required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
