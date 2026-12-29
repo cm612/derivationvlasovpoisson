@@ -3156,3 +3156,7 @@ Part B, VarSup/ProcessOuterCenter. Differentiate the zero row integral using the
 ### 2026-12-29 22:01 UTC — Obtain a uniform Schur estimate for the sharp outer interaction
 
 Part B, VarSup/ProcessOuterSchur. Absorb the score by the profile bound and control the centred sharp kernel by an integrable power. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:03 UTC — Bound the triple second moment by two row bounds
+
+Part B, VarSup/ProcessOuterTriple. Separate the gradient and outer force conditional on the common mark and use the three-coordinate product law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
