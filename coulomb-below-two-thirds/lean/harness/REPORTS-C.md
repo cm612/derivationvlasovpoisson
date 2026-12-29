@@ -2386,3 +2386,7 @@ Part B, VarSup/ProjectionParticleCut. This finite-sample estimate applies withou
 ### 2026-12-29 19:56 UTC — Pass the empirical cylinder excess and mass to their Gaussian limits
 
 Part B, VarSup/FractionCylinder. Applies to all varying fractions including both endpoints. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 19:56 UTC — Recover the terminal cylinder from the rotated Gaussian coordinates
+
+Part B, VarSup/GaussianEndpoint. The product construction and P.Joint give the joint law at every fraction. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
