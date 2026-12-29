@@ -1813,3 +1813,25 @@ A cold build from RieszChaos sources passed all 296 modules in the integration t
 Twelve VarSup proof files now use the current Mathlib names, simpler local proof bindings and shorter simplifications. No theorem signatures, definitions or quantified hypotheses changed. The 118 affected modules rebuilt and the 569 axiom results matched the cold replay. Maximum VarSup heartbeat setting remains 750000, local only. Some unused arguments remain to preserve the public signatures.
 
 C1–C6 completed the requested proof work and reviewed the remaining inputs for profiles, mid, strict loss, main TV, the exact identity and micro estimates. The coordinator is testing the fit with the other teams’ proof files in separate copies. No other branch was merged except main.
+
+### 2026-12-29 17:38 UTC — Record signed and Part B integration checks and remaining dependencies
+
+**Verified on Team C at 6fd12225.** The integrated Part B headline in the earlier entry and all 568 public VarSup results passed the standard-axiom checks again. The module-wide audit covered 1,681 declaration entries including 550 private names. The pinned Lean kernel replayed the 225 VarSup modules and the full integrated VariantPower module. An independent Nanoda replay accepted the 70,366 declarations needed for the integrated headline and 70,516 for the full public audit. A second cold replay of the final sources matched all 296 source hashes and repeated the 569 public and 1,681 module-entry checks. Both exports used only propext, Classical.choice and Quot.sound. The bundled lean4lean executable could not read this toolchain’s object headers, so the independent checks used leanexport and Nanoda.
+
+**Part F handoff.** Verified the complete SignedNodes file in isolation with the 94 missing support modules from dot/w2 at f3f9b354. Keep Team C’s out_tests and its OutOFinal import. W2’s standalone SignedNodes still has the earlier admissions. Add the following import and replace only the remaining hat_tests admission, keeping the existing proof introducer.
+
+```lean
+public import ChaosF.Section7.Proofs.HatTestsFinal
+```
+
+```lean
+  exact ChaosF.Proofs.w2_hat_tests_proof P Bs T pad Cf cf χ hP hχ κ a hκ ha Cl ml Ct mt
+```
+
+The 75 original targets, out_tests, hat_tests and the downstream path_data_outer all have only the three standard axioms in this check. The six node files and the two signed closing modules passed both leanchecker and leanchecker-paranoid against their imports. A separate Nanoda run on the full Section 7 and 9 export hit an internal assertion in src/tc.rs at line 985 while checking definitional equality. The checker did not identify a failing declaration. The cause is unresolved, so external certification of this group is not claimed. The ordinary and translated proofs use no extra input. The independent audit confirmed the unchanged signatures. The chief retains the node integration.
+
+**Part B compatibility.** All eight frozen statements of Fixed, ShortDense and VariantPower were proved together in a 1,190-module scratch build using imports from dot/w1 at e7a9b3f4 and dot/w2 at f3f9b354, plus Team C’s supercritical proof. The eight admissions were removed first. Their definitions were kept under the same Lean names in separate modules and 35 imports redirected. Local heartbeat limits above 750000 were lowered to 750000 in the scratch copy. All eight headers match byte for byte, the axiom audit passed and the combined declarations passed kernel replay. Nanoda checked the joint export of 75,541 declarations without errors. Integration must separate those definitions to avoid cycles through the W1 and W2 proof imports.
+
+The team-b/main snapshot at fbe299a6 yielded the exact strong and flat existence statements via I1.AlphaTwo.exists_strongProfile_closed and I1.exists_flatProfile_of_exists_strongProfile, the actual exists_continuousLimitModel and both exactCoulomb_softerror_bound declarations. All five and the derived base profile passed the axiom audit and the independent 70,792-declaration Nanoda check. Retain Team B’s reduction of the auxiliary truncated measurability predicate to terminal times in [s,T]. The snapshot test reduced 20 heartbeat settings from 800000 to 790000 in support modules.
+
+**Inventory.** At be115988 main contains 41 production admissions. Team C contains 40. For 14 of those 40, the isolated builds above establish exact proofs. The remaining 26 include four main-team Part F statements and 22 Part B statements. In particular, dot/p at 44ff59dc still needs all six M3 data components to apply lemma_mid_frozen_of_M3. The stricter kernel replay also passed Supercritical, the integrated VariantPower module, the eight-statement rehearsal, both Team B owner modules, and the profile and downstream tests. This is a source and integration inventory. No other team branch or scratch projection has been merged here. C1–C6 have finished the assigned nodes and reviewed the remaining dependencies. No further Team C node is assigned in the current orders.
