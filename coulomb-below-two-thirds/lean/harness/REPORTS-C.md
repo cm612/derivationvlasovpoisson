@@ -2077,3 +2077,7 @@ Part B, VarSup/ShiftProfile. The translated PDE uses the identity derivative. Vl
 ### 2026-12-29 19:10 UTC — Deduce fixed shifted necessity from the unshifted dichotomy
 
 Part B, VarSup/ShiftFixed. The explicit premise is theorem_main_dichotomy. The reduction at t-s uses the translated base and strong profiles. Neither the premise nor the shifted statement is claimed unconditionally. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:11 UTC — Exclude positive limiting fractions at fixed time
+
+Part B, VarSup/BlockNecessary. The explicit premise is convergence of the Gaussian comparison distances on nonempty subsequences. The proof uses constant endpoints and the unconditional strict-loss estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
