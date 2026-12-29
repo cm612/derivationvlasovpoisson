@@ -2270,3 +2270,7 @@ Part B, VarSup/CylinderProcess. Time derivatives vanish, the field evaluation is
 ### 2026-12-29 19:39 UTC — Pass clipped endpoint overlaps through the weak path limit
 
 Part B, VarSup/CylinderOverlap. Assuming the explicit Joint predicate, the clipped overlaps for any fixed smooth vector converge along simultaneous time and sample-size sequences. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:39 UTC — Bound clipped particle weights by the reference product expectation
+
+Part B, VarSup/CylinderParticle. The exact density and transport identities give an upper bound for every bounded test and every cutoff. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
