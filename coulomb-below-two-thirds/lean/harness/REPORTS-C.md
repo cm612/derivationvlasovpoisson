@@ -2976,3 +2976,7 @@ Part B, VarSup/ProcessDysonSpace. The fixed-time integral equation, uniform deri
 ### 2026-12-29 21:30 UTC — Transport the Dyson derivative estimates into physical coordinates
 
 Part B, VarSup/ProcessPhysicalSpace. The uniform inverse frame bound carries both the spatial estimate and the terminal Lipschitz estimate to physical phase space. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
+
+### 2026-12-29 21:30 UTC — Prove stopped empirical comparison for the actual adjoint representatives
+
+Part B, VarSup/ProcessAdjointReal. Realize the physical transport family with the uncut Dyson tests and extend terminal estimates by clamping below the running time. No microscopic or likelihood approximation is used for varSup_process_field. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
