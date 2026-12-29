@@ -2402,3 +2402,7 @@ Part B, VarSup/GaussianShiftLaw. The coordinate covariance is the identity plus 
 ### 2026-12-29 19:59 UTC — Bound Gaussian TV by the same clipped overlap as for particles
 
 Part B, VarSup/ProjectionGaussianCut. For any sampling fraction and both endpoints, assuming P.Joint and the given coordinate laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 19:59 UTC — Pass to the TV limit for varying sample sizes and both endpoints
+
+Part B, VarSup/ProjectionSequence. A common clipped cylinder bounds both distances. The limiting error is arbitrary. Assumes P.Joint, the compressed covariance maps and their Gaussian laws. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
