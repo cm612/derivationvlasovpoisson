@@ -2506,3 +2506,7 @@ The frozen statement of `exactCoulomb_identity` is verified without extra hypoth
 An independent whole-module replay and audit checked the six signatures against both frozen snapshots. The only axioms were propext, Classical.choice and Quot.sound. Nanoda passed the six together on 61,101 declarations. Team C's reduction takes Team B’s four estimates explicitly. We eliminated the pathwise integrability and localized measurability inputs without imposing regularity outside the integration interval. The combined build also includes Team B’s two soft error proofs.
 
 C1–C6 and the coordinator are now working on the overlap estimate from the microscopic Coulomb input, which is still open.
+
+### 2026-12-29 20:19 UTC — Differentiate the exact Coulomb likelihood for base profiles
+
+Part B, VarSup/OverlapSource. Includes the signed one-particle term and requires only collision-free paths. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
