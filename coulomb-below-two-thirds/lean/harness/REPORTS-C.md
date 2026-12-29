@@ -1868,3 +1868,7 @@ Part B, VarSup/LossSecond. varSup_loss_second hm hC hr hc uses uniform square bo
 ### 2026-12-29 18:30 UTC — Estimate the squared occupation time of a ball around one trajectory
 
 Part B, VarSup/LossVisits. varSup_loss_visits hbase hframe obtains the full-interval bound C a⁴ uniformly in the fixed mark, using a dummy probability variable in the existing short-visit theorem. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 650000. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:31 UTC — Exclude a negative rectangle in a kernel representing zero
+
+Part B, VarSup/LossTest. varSup_loss_test hu hr hA hB ha hb hK tests the zero operator against an indicator. varSup_loss_open_pos hf ho hne supplies positive mass on nonempty open sets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
