@@ -3104,3 +3104,7 @@ Part B, VarSup/ProcessPhysData. Use full support at the initial time and transpo
 ### 2026-12-29 21:51 UTC — Prove the centred quadratic increment inequality
 
 Part B, VarSup/ProcessQuadInc. The squared bound under the physical law is four times the squared product of the generator Schur and Gram increment bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:51 UTC — Check continuity and measurability of the quadratic error kernel
+
+Part B, VarSup/ProcessCompCont. Use dominated convergence for the physical compositions at fixed lower time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
