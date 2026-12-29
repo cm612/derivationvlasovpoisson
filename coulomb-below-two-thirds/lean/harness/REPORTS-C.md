@@ -1597,3 +1597,7 @@ Part B, VarSup/PicardInput. VarSupPicard.perturb_log_bounds, perturb_log_deriv a
 ### 2026-12-29 15:41 UTC — Control weighted jets of linear maps and pointwise products
 
 Part B, VarSup/PicardJet. VarSupPicard.jet_prod and jet_drop with weighted Hölder control for the later augmented characteristic system. Kernel-independent estimates adapted from InfoData. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:42 UTC — Derive higher characteristic derivatives via the augmented system
+
+Part B, VarSup/PicardFlowJet. VarSupPicard.flow_jet provides higher derivative bounds for the global time-dependent Lipschitz flow on bounded time windows, assuming field regularity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
