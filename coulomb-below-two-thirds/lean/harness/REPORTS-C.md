@@ -1593,3 +1593,7 @@ Part B, VarSup/PicardKernel. C1 varSup_picard_weighted_kernel_integral hα and v
 ### 2026-12-29 15:41 UTC — Bound the log gradient and initial density on enlarged block boxes
 
 Part B, VarSup/PicardInput. VarSupPicard.perturb_log_bounds, perturb_log_deriv and perturb_contDiff for PerturbInput, adapted from the InfoData initial estimates without the locked datum types. No cutoff or Vlasov assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:41 UTC — Control weighted jets of linear maps and pointwise products
+
+Part B, VarSup/PicardJet. VarSupPicard.jet_prod and jet_drop with weighted Hölder control for the later augmented characteristic system. Kernel-independent estimates adapted from InfoData. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
