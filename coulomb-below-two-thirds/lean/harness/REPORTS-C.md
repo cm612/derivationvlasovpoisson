@@ -2822,3 +2822,7 @@ Part B, VarSup/ProcessKlein. At a fixed endpoint the Hilbert–Schmidt sandwich 
 ### 2026-12-29 21:06 UTC — Control operator norm and spectral mass by Hilbert–Schmidt convergence
 
 Part B, VarSup/ProcessHSLimit. Extend a normalized vector to a basis for the pointwise operator bound and use the Hilbert space of square summable families for norm continuity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
+
+### 2026-12-29 21:06 UTC — Recover all endpoint limits from a single covariance estimate
+
+Part B, VarSup/ProcessDefectLimit. Combines inverse stability, spectral resolution, Hilbert–Schmidt norm convergence and the Klein inequality. The remaining operator input is fixed-time convergence of the covariance defect. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
