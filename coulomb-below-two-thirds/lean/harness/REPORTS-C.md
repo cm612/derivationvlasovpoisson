@@ -2294,3 +2294,7 @@ Part B, VarSup/CylinderExtend. On the common probability space, almost-sure subs
 ### 2026-12-29 19:43 UTC — Recover the countable Gaussian law from isonormal covariances
 
 Part B, VarSup/GaussianSequence. Finite restrictions are identified by reindexing and characteristic functions. Projective uniqueness gives the whole sequence law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:44 UTC — Combine independent isonormal fields on the Hilbert direct sum
+
+Part B, VarSup/GaussianProduct. Independence factors the characteristic function and the two Gram matrices add under the product inner product. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
