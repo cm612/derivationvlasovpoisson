@@ -3214,3 +3214,7 @@ Part B, VarSup/ProcessMicroShort. Apply the existing shell estimates, the new In
 ### 2026-12-29 22:11 UTC — Transfer the differentiated integrand bound to the shell velocity gradient
 
 Part B, VarSup/ProcessGradDeriv. The pointwise majorant on mshDv is the explicit input. Integrability, differentiation and the operator norm step are supplied. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:12 UTC — Bound the shell-force derivative including support
+
+Part B, VarSup/ProcessGradKernel. Rescale to the unit shell. The derivative vanishes outside twice the radius. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
