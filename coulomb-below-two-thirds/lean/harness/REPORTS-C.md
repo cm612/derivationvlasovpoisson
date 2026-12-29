@@ -1393,3 +1393,7 @@ Part B, VarSup/LocalSpatial. C2 varSup_phase_spatial hbase hmeas, varSup_spatial
 ### 2026-12-29 15:06 UTC — Prove norm continuity of the actual pulled-back operator on the local interval
 
 Part B, VarSup/LocalContinuity. C6 varSup_pulled_continuous hbase hmeas hα hframe Tfam hrep derives continuity from local profile control, measurable slices, a Vlasov frame and the kernel representation. The small-core estimate tends to zero for α < 3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:07 UTC — Integrate out the local velocity score
+
+Part B, VarSup/LocalVelocityMean. C1 varSup_velocity_mean h ht hC hC0 hD hGm hG gives the vanishing mean for a position-dependent coefficient from C² slices, decay of the first derivative and the weighted integrability bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
