@@ -2862,3 +2862,7 @@ Part B, VarSup/ProcessFieldAlgebra. Generalize the ordered-pair decomposition to
 ### 2026-12-29 21:12 UTC — Remove the stopped field assumption under a differentiated test estimate
 
 Part B, VarSup/ProcessFieldCost. The pair and single-particle costs vanish together, giving uniform empirical comparison on every stopped prefix. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:13 UTC — Establish the Riesz kernel moment at exponent seven fifths
+
+Part B, VarSup/ProcessForcePower. The power of the singular kernel is controlled by the row bound with exponent seven fifths times alpha, strictly below three throughout the required range. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
