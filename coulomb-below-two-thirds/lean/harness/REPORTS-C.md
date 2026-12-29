@@ -1864,3 +1864,7 @@ Part B, VarSup/LossIteration. varSup_loss_iteration hC hR hrow hfirst takes a un
 ### 2026-12-29 18:29 UTC — Control the second Dyson term by integrated sections
 
 Part B, VarSup/LossSecond. varSup_loss_second hm hC hr hc uses uniform square bounds for the time integrals of the absolute kernel in both orientations. These bounds remain to be supplied for the generator. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:30 UTC — Estimate the squared occupation time of a ball around one trajectory
+
+Part B, VarSup/LossVisits. varSup_loss_visits hbase hframe obtains the full-interval bound C a⁴ uniformly in the fixed mark, using a dummy probability variable in the existing short-visit theorem. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 650000. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
