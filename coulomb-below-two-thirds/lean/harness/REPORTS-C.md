@@ -1669,3 +1669,7 @@ Part B, VarSup/PicardLimit. VarSupPicard.actual_picard_limit and rescaled_jet_ex
 ### 2026-12-29 15:47 UTC — Estimate the first projected derivatives at signed times
 
 Part B, VarSup/PicardODEFirst. VarSupPicard.signed_actual_first_jet from backward differential estimates applied in either time direction. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:48 UTC — Bound the highest transported derivatives by the signed flow recurrence
+
+Part B, VarSup/PicardODEHigher. VarSupPicard.signed_actual_top_jet and joint_transport_top under lower order and joint phase derivative bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
