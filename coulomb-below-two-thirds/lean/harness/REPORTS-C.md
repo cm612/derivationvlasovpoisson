@@ -1253,3 +1253,7 @@ Remaining division for C1/C2 is the profile and score family, C3/C4 the encounte
 ### 2026-12-29 14:50 UTC — Bound the perturbed transverse Riesz encounter from below
 
 Part B, VarSup/EncounterPoint. C1 varSup_encounter_point hα hr hθ ht e w A Y he hw hor ha hy gives separation and an explicit signed bound for 2 < α < 3. Requires perpendicular unit direction and speed-two velocity, and the stated score and trajectory tolerances. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 handle the pointwise and integrated bounds, C3–C4 the flow and time packing, C5–C6 the volume and velocity balls. Coordinator assembles the estimates.
+
+### 2026-12-29 14:50 UTC — Integrate the signed encounter bound on asymmetric time intervals
+
+Part B, VarSup/EncounterIntegral. C2 varSup_encounter_integral hα hr ha hb hθ ht F hf hl gives r^(1−α)/4096 when both sides contain a length r, θ ≤ 10⁻⁸ and the continuous integrand satisfies the pointwise bound. The two tails are integrated separately. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000. The supercritical node is open. C1–C2 handle the pointwise and integrated bounds, C3–C4 the flow and time packing, C5–C6 the volume and velocity balls. Coordinator assembles the estimates.
