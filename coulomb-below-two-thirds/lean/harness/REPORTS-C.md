@@ -1425,3 +1425,7 @@ Part B, VarSup/LocalGap. Coordinator varSup_local_gap hα hκ L H E S hL hH hE h
 ### 2026-12-29 15:12 UTC — Reserve a positive mass outside all lattice bumps
 
 Part B, VarSup/GridReserve. C4 varSup_grid_reserve hm hc hlow hpos bounds the sum of squared means over the diagonals by 1−c ((1/2)³ W)². It requires the positive lower density on the radius-27 ball and positive bump second moments. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:14 UTC — Bound both actual grid Gram spectra by density and propagator control
+
+Part B, VarSup/GridSpectral. C4 varSup_grid_spectral hm hc hF hlow hu U hU supplies the initial and evolved spectra from a uniform lower bound to radius 27, an upper bound and ‖U−1‖ ≤ 1/2. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
