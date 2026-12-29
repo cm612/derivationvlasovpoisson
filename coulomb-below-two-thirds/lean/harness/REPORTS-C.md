@@ -1313,3 +1313,7 @@ Part B, VarSup/EncounterWindow. Coordinator varSup_directions L₀ chooses direc
 ### 2026-12-29 14:57 UTC — Control perturbations of both initial marks in a crossing
 
 Part B, VarSup/EncounterPerturb. C3 varSup_crossing_perturb H hr hσ hε hp hz hz' gives the full trajectory and velocity tolerances throughout [0,t] for marks within ε of the witness, provided 2Bε ≤ δr. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 14:57 UTC — Count the separated crossing pairs on a covering net
+
+Part B, VarSup/EncounterMany. C4 varSup_crossing_many H hr hm hC hcov combines the pullback, disjointness and packing proofs for a VarSupWindow. The net covers the fixed initial ball of radius 10. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
