@@ -17,7 +17,7 @@ variable {α T t σ : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Pha
 
 /-- If the scaled negative sum has a positive transverse limit, the two
 time integrals have arbitrarily negative sum at some positive radius. -/
-private theorem varSup_loss_negative {C : ℝ} (ha : 1 < α) (hσ : σ ∈ Ioo 0 t)
+theorem varSup_loss_negative {C : ℝ} (ha : 1 < α) (hσ : σ ∈ Ioo 0 t)
     (P Q : ℝ → ℝ → ℝ) (e W A : Pos) (he : ‖e‖ = 1)
     (heW : ⟪e,W⟫_ℝ = 0) (hA : 0 < ⟪A,e⟫_ℝ)
     (hm : ∀ r, Measurable (P r) ∧ Measurable (Q r))

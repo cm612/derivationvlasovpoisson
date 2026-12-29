@@ -1977,3 +1977,7 @@ Part B, VarSup/ShiftContiguity. After importing VarSup.ShiftContiguity the propo
 ### 2026-12-29 18:53 UTC — Translate square and Schur bounds to any starting time
 
 Part B, VarSup/ShiftRows. varSup_shift_rows hf ha D hs translates the full-interval row and column bounds to elapsed time in [0,T−s]. varSup_shift_lintegral supplies the measure translation. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:53 UTC — Expose the signed integral argument for shifted encounters
+
+Part B, VarSup/LossEncounter. The previously private varSup_loss_negative now has a public name for use on an elapsed-time interval. The proof and the already public encounter theorem are unchanged. No frozen file changed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
