@@ -1401,3 +1401,7 @@ Part B, VarSup/LocalVelocityMean. C1 varSup_velocity_mean h ht hC hC0 hD hGm hG 
 ### 2026-12-29 15:08 UTC — Index the fixed lattice by the finite parameter coordinates
 
 Part B, VarSup/EncounterIndex. C4 varSup_sites_spec hm and varSup_reindex s hs identify ordered site pairs with distinct pairs of finite indices without losing cardinality. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:08 UTC — Establish the two local Riesz force identities for centring
+
+Part B, VarSup/LocalForceMean. C3 varSup_force_mean h hα hmeas ht x gives integrability and zero mean after subtracting the field. varSup_force_weight h hα ht x supplies the weighted integrability for the velocity argument. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
