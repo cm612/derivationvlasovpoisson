@@ -1908,3 +1908,7 @@ Part B, VarSup/LossError. varSup_loss_error hk hl ha hb hC hrow hL bounds the fu
 ### 2026-12-29 18:36 UTC — Pass from a scaled interval integral to its full-line limit
 
 Part B, VarSup/LossDilation. varSup_loss_dilation ha hσ F g hm hb hl uses the power envelope for 0 < r ≤ 1. Pointwise convergence and domination for the actual encounter kernel are the remaining inputs. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:37 UTC — Preserve a strict signed bound on an open rectangle
+
+Part B, VarSup/LossOpen. varSup_loss_open hf hα hΦ ht x z hsep b hb uses the compact time tube away from collision and continuity of the two integrated terms. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
