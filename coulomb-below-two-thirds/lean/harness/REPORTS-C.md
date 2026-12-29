@@ -3048,3 +3048,7 @@ Part B, VarSup/ProcessPBound. Takes the integrated column bound as an explicit p
 ### 2026-12-29 21:45 UTC — Control Gram increments by Hilbert–Schmidt propagator differences
 
 Part B, VarSup/ProcessGramBound. Use adjoint isometry and the two ideal inequalities with an explicit constant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:45 UTC — Control the cutoff force along two characteristics
+
+Part B, VarSup/ProcessH1Aux. The auxiliary estimates use the physical field and the distance times the truncated inverse-square profile. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
