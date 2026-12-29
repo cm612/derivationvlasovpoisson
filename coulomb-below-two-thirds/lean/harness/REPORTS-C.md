@@ -1445,3 +1445,7 @@ Part B, VarSup/MixtureScale. C4 varSup_mixture_scale K C hK hC ε hε makes the 
 ### 2026-12-29 15:17 UTC — Obtain both spectral bounds and the growing gap after a uniform entry error
 
 Part B, VarSup/GridGap. Coordinator varSup_grid_gap hα hκ L H E S hL hH hE hS absorbs any Q m¹⁸/N entry error for all admissible meshes. The two-sided bounds and positive gap constants precede N and m. The time matrix still needs identification, with the indicated accuracy, in an actual parameter family. Independent audit passed for the local operator, reindexing and gap chain. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:18 UTC — Bound the first three logarithmic derivatives of a positive mixture
+
+Part B, VarSup/MixtureJets. C2 varSup_mix_jet_bound ha hD g hp hJ δ hδ W hW gives the uniform operator norm bound (6D)^j on all the doubled parameter box for j=1,2,3 from the pure density bound D^j. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
