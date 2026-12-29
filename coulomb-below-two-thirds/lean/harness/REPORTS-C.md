@@ -2682,3 +2682,7 @@ Part B, VarSup/ProcessQuadMoment. Includes a uniform finite-sample comparison to
 ### 2026-12-29 20:46 UTC — Pass from kernel distance to a uniform probability comparison
 
 Part B, VarSup/ProcessQuadCompare. The tolerance depends only on the requested accuracy and probability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:46 UTC — Remove the missing spectral diagonal at fixed cutoff
+
+Part B, VarSup/ProcessDiagLimit. Uses the integrable diagonal law of large numbers under the product law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
