@@ -2061,3 +2061,7 @@ Part B, VarSup/ShiftError. varSup_shift_error_sup p q E k hp hE hbounded hb extr
 ### 2026-12-29 19:06 UTC — Realize marginal TV as an expectation of a bounded block test
 
 Part B, VarSup/BlockWitness. varSup_block_witness hf ha hN hS t hprob hk hm hle gives a measurable test bounded by one with product second moment at most 1/m and absolute particle expectation equal to the marginal TV distance. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:06 UTC — Conclude convergence from eventually available marginal witnesses
+
+Part B, VarSup/BlockConclude. varSup_block_conclude P Q hcont m hm d h uses arbitrary test values at finitely many missing indices. Its only distributional assumption is one-sided contiguity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
