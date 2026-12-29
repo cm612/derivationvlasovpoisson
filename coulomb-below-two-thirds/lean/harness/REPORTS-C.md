@@ -1733,3 +1733,7 @@ Part B, VarSup/PicardRapid. C6 varSup_initial_rapid L D hp for every sequence of
 ### 2026-12-29 15:53 UTC — Control the velocity oscillation and the compact density of the transported tilt
 
 Part B, VarSup/PicardOscillation. C2 VarSupPicard.uncut_perturb_score_on_flow hα, uncut_score_continuous, uncut_compact_density under uniform field, transport and amplitude hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 250000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:53 UTC — Recover parameter continuity of the velocity score from slice estimates
+
+Part B, VarSup/PicardContinuity. C5 varSup_velocity_param_continuous hp hc h2 hj z via uniform phase difference quotients, with bounded phase Hessian and continuous log values. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
