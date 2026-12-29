@@ -1932,3 +1932,7 @@ Part B, VarSup/LossRows. varSup_loss_rows hf hC hbound uses symmetry of the spat
 ### 2026-12-29 18:40 UTC — Produce encounter radii exceeding an arbitrary threshold
 
 Part B, VarSup/LossDiverges. varSup_loss_diverges ha hσ F e W A he heW hA hm hb hl M compares the positive limit with M r^(α − 1). The envelope and scaled limit are explicit hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:41 UTC — Pull encounter estimates back to the initial marks
+
+Part B, VarSup/LossPair. varSup_loss_physical hf hΦ hσ hs p q fixes the sign and time convention. varSup_loss_pair_bound hf ha hΦ hσ and varSup_loss_pair_limit hf ha hΦ hσ x v v’ e he hor u transport the envelope and limit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 supplied the dyadic and generator bounds, C2 the dilation argument, C3 stability and tests, C4 the Dyson and row bounds, C5 the shell summation and C6 the encounter limit. The coordinator is checking their assembly. No frozen nodes changed.
