@@ -47,7 +47,7 @@ theorem varSup_crossing_union {f : ℝ → Phase → ℝ} {X : ℝ → Phase →
   have hvol : ∀ σ ∈ S, ENNReal.ofReal m ≤ μ (A σ) := by
     intro σ hσ
     have hσ' := htime σ hσ
-    letI := hprob σ hσ'
+    let := hprob σ hσ'
     exact varSup_crossing_volume (hX σ hσ') (hf σ hσ') hc (hlow σ hσ')
       hv hv' he hd ⟨hr.1.le, hr.2⟩
   refine ⟨⋃ σ ∈ S, A σ, Finset.measurableSet_biUnion S hmeas, ?_, ?_⟩
@@ -59,7 +59,6 @@ theorem varSup_crossing_union {f : ℝ → Phase → ℝ} {X : ℝ → Phase →
         congr 1
         dsimp [m]
         field_simp [hr.1.ne']
-        <;> ring
       _ ≤ ENNReal.ofReal ((S.card : ℝ) * m) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hcard hm)
       _ = ∑ σ ∈ S, ENNReal.ofReal m := by

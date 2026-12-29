@@ -26,7 +26,7 @@ theorem varSup_tensor_dist (N : ℕ) {f g : Phase → ℝ}
   induction N with
   | zero => simp [productDensity]
   | succ n ih =>
-    letI : SigmaFinite (volume : Measure (Config n)) := sigmaFinite_volume_config n
+    let : SigmaFinite (volume : Measure (Config n)) := sigmaFinite_volume_config n
     let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n+1) => Phase) 0
     have he : MeasurePreserving e.symm
         ((volume : Measure Phase).prod (volume : Measure (Config n))) (volume : Measure (Config (n+1))) :=

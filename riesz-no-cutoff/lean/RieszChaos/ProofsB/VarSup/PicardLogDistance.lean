@@ -22,7 +22,7 @@ theorem varSup_log_distance (L : ℝ) (u v : BoundedContinuousFunction Phase ℝ
     exact ⟨hi, hp⟩
   have hpoint (w₁ w₂ : BoundedContinuousFunction Phase ℝ) (x : Phase) :
       |w₁ x - w₂ x| ≤ ‖w₁ - w₂‖ := by
-    simpa only [BoundedContinuousFunction.sub_apply, Real.norm_eq_abs] using
+    simpa only [sub_apply, Real.norm_eq_abs] using
       (w₁ - w₂).norm_coe_le_norm x
   have hZ (w₁ w₂ : BoundedContinuousFunction Phase ℝ) :
       Real.log (Z w₁) ≤ ‖w₁ - w₂‖ + Real.log (Z w₂) := by

@@ -53,7 +53,7 @@ theorem varSup_rate_integral {α : ℝ} (_hα : 2 < α ∧ α < 3) {f : Phase �
     (∫⁻ Z : Config N, ‖varSupRate α f Z‖ₑ) ≤
       (N : ℝ≥0∞) * ((∫⁻ x, ‖fderiv ℝ f x‖ₑ * ‖x.2‖ₑ) + (∫⁻ x, ‖fderiv ℝ f x‖ₑ) * C) := by
   let μ := oneParticleMeasure f
-  letI : IsProbabilityMeasure μ := isProbabilityMeasure_oneParticleMeasure_of_density hf
+  let : IsProbabilityMeasure μ := isProbabilityMeasure_oneParticleMeasure_of_density hf
   let W (x : Phase) := ENNReal.ofReal (‖fderiv ℝ f x‖ / f x)
   let K (x y : Phase) := varSupSing α x.1 y.1
   let H (Z : Config N) := ∑ i, W (Z i) *

@@ -23,7 +23,7 @@ theorem varSup_transport (hS : IsRieszParticleFlow α S) (F : Config N → ℝ)
     simpa using volume_collisionSet_eq_zero N
   have hc (Z : Config N) : Continuous (fun r => V r Z) := by
     by_cases hz : Z ∈ collisionSet N
-    · simpa only [V, collisionFreeFlowModification, if_pos hz] using (continuous_const : Continuous (fun _ : ℝ => Z))
+    · simpa only [V, collisionFreeFlowModification, ite_eq_left hz] using (continuous_const : Continuous (fun _ : ℝ => Z))
     · simp_rw [V, collisionFreeFlowModification_agree S _ hz]
       exact ect_traj_continuous hS ((isCollisionFree_iff_not_mem_collisionSet Z).mpr hz)
   have hvm : Measurable (uncurry V) := measurable_uncurry_of_continuous_of_measurable hc

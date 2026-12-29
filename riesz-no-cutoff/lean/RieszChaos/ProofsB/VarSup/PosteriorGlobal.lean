@@ -29,8 +29,8 @@ theorem varSup_posteriorFullDensity_mass {ell N : ℕ} {S : ℝ→Config N→Con
     (∫⁻ Z, posteriorFullDensity S D t η Z)=1 := by
   have hprob : IsProbabilityMeasure (oneParticleMeasure (D.f0 η)) :=
     isProbabilityMeasure_oneParticleMeasure_of_density hD
-  haveI : IsProbabilityMeasure (initialProductLaw (D.f0 η) N) := isProbabilityMeasure_initialProductLaw hprob
-  haveI : IsProbabilityMeasure (particleLaw S (D.f0 η) t) := isProbabilityMeasure_particleLaw inferInstance S t
+  have : IsProbabilityMeasure (initialProductLaw (D.f0 η) N) := isProbabilityMeasure_initialProductLaw hprob
+  have : IsProbabilityMeasure (particleLaw S (D.f0 η) t) := isProbabilityMeasure_particleLaw inferInstance S t
   have he : particleLaw S (D.f0 η) t = volume.withDensity (posteriorFullDensity S D t η) :=
     posterior_particleLaw_eq_withDensity_jointDensity_of_flow hS hm (fun z => (hD.positive z).le) t
   rw [←setLIntegral_univ,←withDensity_apply _ MeasurableSet.univ,←he,measure_univ]

@@ -68,7 +68,7 @@ theorem varSup_posterior :
   · intro N m ell k a t D S hk hm hmN hell ha ht hp hspec hder hD hS
     by_cases hlarge : N₀≤N
     · have hρ : F N≤1+ρ N := by
-        dsimp [ρ]; rw [if_pos hlarge]; linarith [le_max_right 0 (F N-1)]
+        dsimp [ρ]; rw [ite_eq_left hlarge]; linarith [le_max_right 0 (F N-1)]
       constructor
       · have hh := H N m ell k a t D S hk hlarge hm hmN hell ha ht hp hspec hder hD hS true (by simp)
         refine hh.trans (ENNReal.ofReal_le_ofReal ?_)
@@ -93,7 +93,7 @@ theorem varSup_posterior :
         rw [←ENNReal.ofReal_one]
         apply ENNReal.ofReal_le_ofReal
         have hh : Real.exp (cp*e)≤1+ρ N := by
-          dsimp [ρ]; rw [if_neg hlarge]
+          dsimp [ρ]; rw [ite_eq_right hlarge]
           have h : Real.exp (cp*e)≤Real.exp (cp*4*C^3*(N:ℝ)^((1:ℝ)/1000)) := by
             apply Real.exp_le_exp.mpr
             nlinarith [mul_le_mul_of_nonneg_left he hcp.le]

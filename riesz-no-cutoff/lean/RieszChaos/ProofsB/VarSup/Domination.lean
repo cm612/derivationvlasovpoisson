@@ -46,7 +46,7 @@ theorem varSup_product_affinity {α : ℝ} {N : ℕ} {S : ℝ → Config N → C
     ae_of_all _ (fun _ => ENNReal.ofReal_ne_top)
   have htopQ : ∀ᵐ Z ∂(volume : Measure (Config N)), Q Z ≠ ⊤ :=
     ae_of_all _ (fun _ => ENNReal.prod_ne_top fun _ _ => ENNReal.ofReal_ne_top)
-  haveI : SigmaFinite (volume : Measure (Config N)) := sigmaFinite_volume_config N
+  have : SigmaFinite (volume : Measure (Config N)) := sigmaFinite_volume_config N
   rw [hF, hQ, measureAffinity_withDensity volume hmeasF hmeasQ htopF htopQ]
   apply lintegral_congr_ae
   filter_upwards [Measure.rnDeriv_withDensity volume hmeasF,

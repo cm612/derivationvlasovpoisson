@@ -80,9 +80,9 @@ lemma varSup_posteriorFDensity_ae_ne_top {ell N k : ℕ} {hk : k ≤ N}
   have hFdens : posteriorF hk S D t η =
       (volume : Measure (Config k)).withDensity (posteriorFDensity hk S D t η) :=
     varSup_posteriorF_eq_withDensity (hk := hk) hS (fun z => (hf0dens.positive z).le) hmeas
-  haveI : IsProbabilityMeasure (oneParticleMeasure (D.f0 η)) :=
+  have : IsProbabilityMeasure (oneParticleMeasure (D.f0 η)) :=
     isProbabilityMeasure_oneParticleMeasure_of_density hf0dens
-  haveI : IsProbabilityMeasure (posteriorF hk S D t η) :=
+  have : IsProbabilityMeasure (posteriorF hk S D t η) :=
     isProbabilityMeasure_posteriorF (by infer_instance)
   have hInt_ne_top : ∫⁻ Y : Config k, posteriorFDensity hk S D t η Y ∂volume ≠ ⊤ := by
     have hwd := withDensity_apply (μ := (volume : Measure (Config k)))
@@ -115,7 +115,7 @@ lemma varSup_posteriorPointwiseAffinity_eq_densityIntegral {ell N k : ℕ} {hk :
   have hQtop : ∀ᵐ Y : Config k ∂(volume : Measure (Config k)),
       posteriorQDensity D N k t η Y ≠ ⊤ :=
     Eventually.of_forall fun Y => posteriorQDensity_ne_top Y
-  haveI : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
+  have : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
   unfold posteriorPointwiseAffinity
   rw [hF_eq, hQ_eq]
   exact measureAffinity_withDensity (volume : Measure (Config k)) hFmeas hQmeas hFtop hQtop

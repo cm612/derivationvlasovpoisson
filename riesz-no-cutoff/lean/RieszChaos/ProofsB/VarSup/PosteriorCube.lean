@@ -153,8 +153,8 @@ theorem varSup_posteriorCubeBound {ell N k : ℕ}
     unfold posteriorQDensity productDensity
     symm
     exact ENNReal.ofReal_prod_of_nonneg (fun i _ => (hD.2.1 η (hsub hη)).positive (y i) |>.le)
-  haveI : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
-  haveI : SigmaFinite (volume : Measure (Config (N-k))) := sigmaFinite_volume_config (N-k)
+  have : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
+  have : SigmaFinite (volume : Measure (Config (N-k))) := sigmaFinite_volume_config (N-k)
   let T : ℝ≥0∞ := ENNReal.ofReal (Real.exp ε)*ENNReal.ofReal (Real.exp ε)*(ENNReal.ofReal δ)⁻¹*
       ENNReal.ofReal (Real.exp (-(1/(4*(1+C/c)^2*(C^2*(C/c)^2)))*
         matrixHSSq (if oneSided then matrixPositivePart (B₁ o-B₀ o) else B₁ o-B₀ o)))

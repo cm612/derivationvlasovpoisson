@@ -1805,3 +1805,11 @@ public import RieszChaos.ProofsB.VarSup.Supercritical
 ```
 
 The coordinator and independent auditor each built the complete module with this term in the pinned slot. The frozen declaration matches byte for byte. Lean reports only `[propext, Classical.choice, Quot.sound]` for the headline. The cutoff assumption is unused because the cutoff radius is zero. No proof module imports Fixed, VariantPower or InfoData. Maximum local cap in the analytical closure is 750000 heartbeats. The other two headlines in VariantPower are left for the teams responsible for them. C1–C6 finished the regularity, information and posterior steps. Next comes a fresh build from source and checks of compatibility with the remaining branch deliveries.
+
+### 2026-12-29 16:47 UTC — Cold replay, public axiom audit and proof cleanup
+
+A cold build from RieszChaos sources passed all 296 modules in the integration test for the preceding entry. This includes 225 VarSup modules, of which 220 lie in the import graph of Supercritical. The full VariantPower module used the exact term above. Independent review confirmed the hashes, dependency order and outputs for all 568 public VarSup lemmas and theorems plus the frozen headline. Every one of those 569 results uses only propext, Classical.choice and Quot.sound. There are no open mathematical inputs. The original node remains for chief integration.
+
+Twelve VarSup proof files now use the current Mathlib names, simpler local proof bindings and shorter simplifications. No theorem signatures, definitions or quantified hypotheses changed. The 118 affected modules rebuilt and the 569 axiom results matched the cold replay. Maximum VarSup heartbeat setting remains 750000, local only. Some unused arguments remain to preserve the public signatures.
+
+C1–C6 completed the requested proof work and reviewed the remaining inputs for profiles, mid, strict loss, main TV, the exact identity and micro estimates. The coordinator is testing the fit with the other teams’ proof files in separate copies. No other branch was merged except main.

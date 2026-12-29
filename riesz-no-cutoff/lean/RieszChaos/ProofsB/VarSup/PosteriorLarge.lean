@@ -79,8 +79,8 @@ theorem varSup_posterior_largeN (c C Cstar : ℝ) (hc : 0<c) (hC : 0<C) (hCs : 0
   have hB₁c : ContinuousOn B₁ (doubledParameterBox a ell) := by
     have hh := (fisher_continuousOn (D.qt N t) a Cstar m ha' hCs hD.2.1 hder.2 hD.2.2.2.2.2).const_smul (posteriorP N k)
     exact hh
-  haveI : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
-  haveI : SigmaFinite (volume : Measure (Config (N-k))) := sigmaFinite_volume_config (N-k)
+  have : SigmaFinite (volume : Measure (Config k)) := sigmaFinite_volume_config k
+  have : SigmaFinite (volume : Measure (Config (N-k))) := sigmaFinite_volume_config (N-k)
   have hf := varSup_posteriorFGlobal_measurable hk S D a t ha'.le hS hD.2.2.1
   have hg := posteriorQGlobal_measurable D N k a t ha'.le hD.2.2.2.1
   have hH' : Measurable H' := by

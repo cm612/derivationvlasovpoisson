@@ -25,7 +25,7 @@ theorem varSup_count_rep {μ : Measure Phase} [IsProbabilityMeasure μ]
   have hA : Integrable A ν := integrable_count_iff.mpr ha
   have hAeq : (∫ n, A n ∂ν) = ∑' n, A n := by
     rw [integral_countable hA]
-    simp [ν, count_real_singleton]
+    simp [ν]
   have hGfin : ∀ᵐ p : Phase × Phase ∂μ.prod μ, G p.1 p.2 < ⊤ :=
     (ae_lt_top (hg.pow_const 2) hfin.ne).mono fun _ h =>
       (ENNReal.pow_lt_top_iff.mp h).resolve_right (by decide)
@@ -40,7 +40,7 @@ theorem varSup_count_rep {μ : Measure Phase} [IsProbabilityMeasure μ]
       integrable_count_iff.mpr ((tsum_eNorm_ne_top_iff_summable_norm).mp
         ((hle p.1 p.2).trans_lt hp).ne)
     rw [integral_countable hf]
-    simp [ν, count_real_singleton]
+    simp [ν]
   have hKHS : IsHilbertSchmidtKernel μ (fun x z => ∫ n, K n x z ∂ν) :=
     (memLp_congr_ae he).mpr (varSup_sum_HS μ K hm G hg hfin hle).2
   have hjm : Measurable (fun p : ℕ × Phase × Phase => K p.1 p.2.1 p.2.2) :=
