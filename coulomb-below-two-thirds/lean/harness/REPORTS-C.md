@@ -2662,3 +2662,7 @@ Part B, VarSup/ProcessPairL2. Requires square integrability and separate centrin
 ### 2026-12-29 20:43 UTC — Define uniform stopped approximation by a regularized pair statistic
 
 Part B, VarSup/ProcessQuadratic. The regularization index precedes the modulus choice. At each fixed index the trajectory is continuous. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:43 UTC — Identify the finite spectral pair statistic and its missing diagonal
+
+Part B, VarSup/ProcessKernel. The difference from the joint polynomial is a centred empirical mean of integrable squared eigenfunctions. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
