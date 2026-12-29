@@ -1481,3 +1481,7 @@ Part B, VarSup/ScoreLine. Coordinator VarSupScoreLine.density_deriv h ha hs z gi
 ### 2026-12-29 15:22 UTC — Differentiate a second profile along the fixed reference characteristic
 
 Part B, VarSup/ScoreCharacteristic. C6 varSup_log_characteristic hT hΦ hg hpos ht z hi derives the exact log increment from the classical Vlasov equation. The force difference is evaluated on the reference trajectory throughout the interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:24 UTC — Differentiate the normalization along a parameter line
+
+Part B, VarSup/ScoreDensity. C1 varSup_density_dom h ha hs z gives the common weighted derivative envelope. varSup_density_zero h ha hs hI uses it to obtain integrability and zero mass of the density derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
