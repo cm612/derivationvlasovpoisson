@@ -2830,3 +2830,7 @@ Part B, VarSup/ProcessDefectLimit. Combines inverse stability, spectral resoluti
 ### 2026-12-29 21:07 UTC — Transfer Hilbert–Schmidt convergence to the Gram matrices
 
 Part B, VarSup/ProcessGramLimit. Decompose the Gram increment into left and right compositions with the propagator increment. No commutativity or finite-rank hypothesis is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
+
+### 2026-12-29 21:08 UTC — Pass from the propagator difference to the covariance difference
+
+Part B, VarSup/ProcessPropLimit. The input now concerns just the regularized minus unregularized evolution. It requires neither individual propagator to be Hilbert–Schmidt. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
