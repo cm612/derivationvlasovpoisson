@@ -2148,3 +2148,7 @@ Part B, VarSup/LaplaceMean. Increasing bounded cuts yield integrability by monot
 ### 2026-12-29 19:19 UTC — Normalize the full Gaussian quadratic likelihood
 
 Part B, VarSup/LaplaceLimit. Theorem varSup_laplace_normalized proves integrability and exact mean one of exp(-(I₂/2 + m(A))) for every spectral resolution and isonormal field. No particle limit or open process theorem is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:20 UTC — Transfer null events in both directions along moving times
+
+Part B, VarSup/LikelihoodConclude. The two bounded tests and compact subsequences give mutual contiguity from weak path convergence and a one-time lower bound on the truncated means. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
