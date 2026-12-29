@@ -1856,3 +1856,7 @@ Part B, VarSup/LossFull. varSup_sigma_eq_one_of_centredSigma_eq_one hbase D ht h
 ### 2026-12-29 18:27 UTC — Separate the encounter trajectories on the full interval
 
 Part B, VarSup/LossSeparation. varSup_loss_separation hbase hframe bounds separation below by (r + |s − σ|)/2 for sufficiently separated initial velocities at σ. No short-window assumption is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
+
+### 2026-12-29 18:28 UTC — Sum the higher Dyson terms by factorial decay
+
+Part B, VarSup/LossIteration. varSup_loss_iteration hC hR hrow hfirst takes a uniform bound on the second signed term and a Schur bound. The second term remains to be bounded. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
