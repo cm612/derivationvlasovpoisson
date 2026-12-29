@@ -76,7 +76,7 @@ lemma varSup_h1_kernel_near {α R : ℝ} {χ : ℝ → ℝ} (hα : IsRieszExpone
         Real.rpow_le_rpow_of_exponent_ge hp hy (by linarith)
       _ = _ := by rw [Real.rpow_neg hp.le, Real.rpow_two, inv_pow]
 
-lemma varSup_h1_dist_min {R d : ℝ} (hR : 0 < R) (_hd : 0 ≤ d) :
+lemma varSup_h1_dist_min {R d : ℝ} (hR : 0 < R) :
     d * min (R⁻¹ ^ 2) (d⁻¹ ^ 2) ≤ R⁻¹ := by
   by_cases h : d ≤ R
   · calc

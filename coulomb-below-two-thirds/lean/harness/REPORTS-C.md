@@ -3088,3 +3088,7 @@ Part B, VarSup/ProcessQSmall. The error is separately centred and the comparison
 ### 2026-12-29 21:49 UTC — Commute backward differences with kernel compositions
 
 Part B, VarSup/ProcessCompSub. Justify both integral subtractions by the physical column estimate and bounded kernels. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:49 UTC — Synchronize the distance estimate with its final application
+
+Part B, VarSup/ProcessH1Aux. Remove the redundant distance sign premise as in the verified integrated force argument. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
