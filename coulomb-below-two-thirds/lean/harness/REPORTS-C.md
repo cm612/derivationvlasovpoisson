@@ -1633,3 +1633,7 @@ Part B, VarSup/PicardLinear. VarSupPicard.timed_linear_jets and uniform_inverse_
 ### 2026-12-29 15:44 UTC — Differentiate the normalising partition function in all parameter orders
 
 Part B, VarSup/PicardAffine. VarSupPicard.partition_taylor_all and relative logarithmic estimates for a resampled exponential tilt. The active bumps have bounded total derivative norms. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
+
+### 2026-12-29 15:45 UTC — Transfer joint density estimates to the uncut self-field
+
+Part B, VarSup/PicardField. C1 VarSupPicard.uncut_phase_field hα r, uncut_timed_selfField_jets and uncut_selfField_each_time at 2<α<3, with common constants over the parameter domain. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 500000. The supercritical node stays open. C1 and C4 handle field and frame estimates, C2 and C5 smooth inputs, C3 and C6 jet bounds. Coordinator adapts the Picard iteration to fixed uncut α.
