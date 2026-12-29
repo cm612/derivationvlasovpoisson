@@ -2334,3 +2334,7 @@ Part B, VarSup/GaussianRotation. The two isometries have mutually orthogonal ran
 ### 2026-12-29 19:49 UTC — Centre all contributing directions of the spectral expansion
 
 Part B, VarSup/CylinderEigen. Conservation of the average forces each nonzero eigenvalue direction to have zero average. Hence its coordinate is approximable by smooth tests at any other endpoint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:50 UTC — Recover a finite scaled Gaussian vector from observed coordinates
+
+Part B, VarSup/GaussianVector. The measurable reconstruction agrees almost surely, and its target law is the exact scaled multivariate Gaussian associated with the Gram matrix. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
