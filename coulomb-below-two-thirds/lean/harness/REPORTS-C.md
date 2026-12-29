@@ -2924,3 +2924,7 @@ Part B, VarSup/ProcessScaleDeriv. Rescale to unit radius on the transition regio
 ### 2026-12-29 21:20 UTC — Differentiate the smooth weighted force convolution
 
 Part B, VarSup/ProcessSmoothConv. An integrable dominating bound for the derivatives permits differentiation under the integral and gives a continuous derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:21 UTC — Control terminal increments of the backward Dyson tests
+
+Part B, VarSup/ProcessDysonLip. Use an exponentially weighted supremum and the backward equation to bound the terminal increments uniformly over earlier times and all marks. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
