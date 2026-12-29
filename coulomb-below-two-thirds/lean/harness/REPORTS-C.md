@@ -1433,3 +1433,7 @@ Part B, VarSup/GridSpectral. C4 varSup_grid_spectral hm hc hF hlow hu U hU suppl
 ### 2026-12-29 15:14 UTC — Keep the actual propagator within one half of the identity uniformly
 
 Part B, VarSup/LocalSmall. C5 varSup_local_small hα hT L H E S hL hH hE hS fixes a common short interval before the profile and D. The Schur bound controls the generator and summing the local Dyson series bounds ‖U−1‖. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:16 UTC — Control the Fisher entry error under the reference mixture
+
+Part B, VarSup/MixtureEntry. C2 varSup_mixture_fisher_entry bounds each entry difference by 2δB² for a positive normalized fixed reference and a positive varying probability density with differentiability, entry integrability and scores bounded by B. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
