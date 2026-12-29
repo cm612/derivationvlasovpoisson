@@ -2798,3 +2798,7 @@ Part B, VarSup/ProcessKernelDistance. The identity uses only boundedness, measur
 ### 2026-12-29 21:01 UTC — Identify the pair kernel norm with the true regularized Hilbert–Schmidt norm
 
 Part B, VarSup/ProcessRegNorm. The representative and Hilbert–Schmidt witness are constructed from the actual propagator. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 21:01 UTC — Prove stopped likelihood approximation from the microscopic statement and regularization bounds
+
+Part B, VarSup/ProcessApprox. Uses lemma_micro_subcritical only through its explicit conclusion. Remaining analytic estimates are the pairing and the terminal-uniform quadratic errors for the discarded kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
