@@ -1549,3 +1549,7 @@ Part B, VarSup/ActiveLine. varSup_regular_line phys vel jets ha hD hH hS hη i b
 ### 2026-12-29 15:34 UTC — Normalise the oscillatory datum with two-sided exponential bounds
 
 Part B, VarSup/TiltMass. C1 varSup_tilt_mass L hc hb and varSup_datum_sandwich C uniform in the velocity frequency given a continuous perturbation bounded by C. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:34 UTC — Prove uniform smoothness of the infinite dyadic perturbation
+
+Part B, VarSup/SmoothSeries. C5 varSup_series_smooth hp, varSup_series_bound D r and varSup_layer_summable hp z via summation of each derivative order with constants uniform over the full box. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
