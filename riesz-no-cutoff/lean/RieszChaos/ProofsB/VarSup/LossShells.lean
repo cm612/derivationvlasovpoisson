@@ -100,9 +100,9 @@ private theorem varSup_loss_occ_section {G : ℝ → Phase → ℝ≥0∞}
 set_option maxHeartbeats 350000 in
 /-- The time-integrated singular majorant has uniformly bounded squared
 `L²` sections for subcritical exponents. -/
-theorem varSup_loss_shells
-    {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hf : BaseProfile α T f) (hΦ : IsVlasovFrame α T f Φ) (ha : 1 < α ∧ α < 2) :
+theorem varSup_loss_shells_aux
+    {α β T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseProfile β T f) (hΦ : IsVlasovFrame β T f Φ) (ha : 1 < α ∧ α < 2) :
     ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ x : Phase,
       (∫⁻ y, (∫⁻ s in Icc 0 T, varSupFrameKernel α T Φ s y x) ^ 2 ∂vlasovMeasure f 0) ≤ C := by
   classical
@@ -172,5 +172,13 @@ theorem varSup_loss_shells
       (fun n => hGsec n y) (fun _ _ => rfl)
   exact varSup_loss_combine (μ := μ) (fun y => ∫⁻ s, varSupFrameKernel α T Φ s y x ∂ν)
     (fun y => ∑' n, F n y) (Measurable.tsum hF) c _ htime hsum
+
+/-- The absolute primitive estimate at the dynamical exponent. -/
+theorem varSup_loss_shells
+    {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseProfile α T f) (hΦ : IsVlasovFrame α T f Φ) (ha : 1 < α ∧ α < 2) :
+    ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ x : Phase,
+      (∫⁻ y, (∫⁻ s in Icc 0 T, varSupFrameKernel α T Φ s y x) ^ 2 ∂vlasovMeasure f 0) ≤ C :=
+  varSup_loss_shells_aux hf hΦ ha
 
 end RieszChaos.ProofsB

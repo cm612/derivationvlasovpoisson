@@ -2980,3 +2980,7 @@ Part B, VarSup/ProcessPhysicalSpace. The uniform inverse frame bound carries bot
 ### 2026-12-29 21:30 UTC — Prove stopped empirical comparison for the actual adjoint representatives
 
 Part B, VarSup/ProcessAdjointReal. Realize the physical transport family with the uncut Dyson tests and extend terminal estimates by clamping below the running time. No microscopic or likelihood approximation is used for varSup_process_field. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
+
+### 2026-12-29 21:33 UTC — Allow the absolute primitive estimate at an auxiliary exponent
+
+Part B, VarSup/LossShells. The velocity visits pertain to the original characteristic flow. The singularity in the shell sum can independently have any exponent strictly between one and two. The previous public statement is preserved. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000,maxHeartbeats 350000,maxHeartbeats 500000. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
