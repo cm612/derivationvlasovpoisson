@@ -1844,3 +1844,7 @@ C1 handles velocity separation, C2 the affine integral, C3 the covariance reduct
 ### 2026-12-29 18:26 UTC — Choose separated velocities at each encounter time
 
 Part B, VarSup/LossVelocity. varSup_loss_velocities hbase hσ M gives strict separation and a positive transverse score from boundedness and Schwartz decay. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
+
+### 2026-12-29 18:26 UTC — Bound the transverse model integral on symmetric windows
+
+Part B, VarSup/LossModel. varSup_loss_model_integral_lower α e W A he heW hA cancels the odd longitudinal term, leaving a positive uniform lower bound for R ≥ 1. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles velocity separation, C2 the affine integral, C3 the covariance reduction, C4 iteration, C5 shell estimates and C6 flow separation. The coordinator handles the Duhamel estimate and assembly. No change to the frozen nodes.
