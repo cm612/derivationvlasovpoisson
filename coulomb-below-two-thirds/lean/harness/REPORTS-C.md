@@ -3226,3 +3226,7 @@ Part B, VarSup/ProcessGradFlow. Use two trajectories with common initial positio
 ### 2026-12-29 22:12 UTC — Verify the shell derivative constants and powers
 
 Part B, VarSup/ProcessGradNumeric. Collect the four terms from the derivative of the centred symmetrized kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:13 UTC — Bound the shell centring-field derivative
+
+Part B, VarSup/ProcessGradField. Integrate the localized force derivative against the bounded spatial density. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
