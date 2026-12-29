@@ -3000,3 +3000,7 @@ Part B, VarSup/ProcessPropDeriv. Clamping the generator and using uniqueness ide
 ### 2026-12-29 21:35 UTC — Obtain common Schur bounds for shifted kernel exponents
 
 Part B, VarSup/ProcessPowerSchur. Push the one-particle measure along the frame and apply the uniform auxiliary Riesz moment. The exponent in the majorant is independent of that of the flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
+
+### 2026-12-29 21:37 UTC — Disambiguate four helper names across the combined Part B imports
+
+The new process assembly exposed a duplicate helper name. A cross-module scan revealed three more. Renamed the newer helpers varSupProcessTimeMesh, varSupOverlapWeight, varSupTestGram and varSup_process_envelope and their callers in one atomic change. Rebuilt all 92 affected modules. All 497 compiled VarSup modules now import together and the 47 declarations checked in the 19 edited files use only the permitted axioms. No public manuscript statement or definition changed.

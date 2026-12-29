@@ -49,8 +49,8 @@ theorem varSup_overlap_weighted {T : ℝ} {f : ℝ → Phase → ℝ} (hf : Base
     {r : ℝ} (hr : r ∈ profileTimeInterval T) [IsProbabilityMeasure (productLaw f r N)]
     {g : Config N → ℝ} (hg : Integrable g (productLaw f r N)) :
     let μ := initialProductLaw (f 0) N
-    Integrable (fun z => varSupWeight f S r z * g (S r z)) μ ∧
-      (∫ z, varSupWeight f S r z * g (S r z) ∂μ) = ∫ y, g y ∂productLaw f r N := by
+    Integrable (fun z => varSupOverlapWeight f S r z * g (S r z)) μ ∧
+      (∫ z, varSupOverlapWeight f S r z * g (S r z) ∂μ) = ∫ y, g y ∂productLaw f r N := by
   let _ : IsProbabilityMeasure (initialProductLaw (f 0) N) :=
     isProbabilityMeasure_initialProductLaw (isProbabilityMeasure_vlasovMeasure_zero hf)
   exact varSup_overlap_density (varSup_weight_measurable hf hS hr) (fun _ => Real.exp_pos _)

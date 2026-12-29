@@ -19,12 +19,12 @@ theorem varSup_fraction_cylinder {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hk : ∀ n, k n ≤ N n) (H : BoundedContinuousFunction (EuclideanSpace ℝ (Fin d)) ℝ) :
     let M (n l : ℕ) := (initialProductLaw (f 0) l).map
       (fun z => (Real.sqrt (N n))⁻¹ • ∑ i, varSupVec a (z i))
-    let G (r : ℝ) := (multivariateGaussian 0 (varSupGram a)).map (fun x => Real.sqrt r • x)
+    let G (r : ℝ) := (multivariateGaussian 0 (varSupTestGram a)).map (fun x => Real.sqrt r • x)
     let J (ρ η : Measure (EuclideanSpace ℝ (Fin d))) :=
       ∫ u, max ((∫ v, H (u+v) ∂η) - 1) 0 ∂ρ
     Tendsto (fun n => J (M n (k n)) (M n (N n-k n))) atTop (𝓝 (J (G p) (G (1-p)))) ∧
       Tendsto (fun n => ∫ z, H z ∂M n (N n)) atTop
-        (𝓝 (∫ z, H z ∂multivariateGaussian 0 (varSupGram a))) := by
+        (𝓝 (∫ z, H z ∂multivariateGaussian 0 (varSupTestGram a))) := by
   intro M G J
   let _ : IsProbabilityMeasure (vlasovMeasure f 0) := isProbabilityMeasure_vlasovMeasure_zero hf
   have ha := varSup_vec_measurable a

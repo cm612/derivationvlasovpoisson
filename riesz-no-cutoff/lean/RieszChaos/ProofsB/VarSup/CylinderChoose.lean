@@ -19,7 +19,7 @@ theorem varSup_cylinder_choose {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : Ba
     ∃ (d : ℕ) (a : Fin d → VarSupTest (vlasovMeasure f 0))
       (H : BoundedContinuousFunction (EuclideanSpace ℝ (Fin d)) ℝ),
       (∀ x, 0 ≤ H x) ∧ ∃ K : ℝ, 0 < K ∧
-        1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+        1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
           2 * (∫ z, min (min (Real.exp (-P.logL u z))
             (Real.exp (-P.logL v z) * H (P.field a v z))) K ∂P.W.μ) < ε := by
   let _ := P.W.mΩ
@@ -42,10 +42,10 @@ theorem varSup_cylinder_choose {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : Ba
   change (∫ z, |Real.exp (P.logL v z - P.logL u z) - H (P.field a v z)| ∂P.tilt v) <
     ε / 2 at hnear
   rw [varSup_cylinder_error P h u v a H] at hnear
-  change 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+  change 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
     2 * (∫ z, X z ∂P.W.μ) < ε / 2 at hnear
   refine ⟨d, a, H, hH, K, hK, ?_⟩
-  change 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+  change 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
     2 * (∫ z, min (X z) K ∂P.W.μ) < ε
   linarith
 

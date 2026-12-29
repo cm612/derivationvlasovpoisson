@@ -26,12 +26,12 @@ theorem varSup_process_variation {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableS
         (∫ z, b z ∂μ) ≤ L * dist s t)
     {ε : ℝ} (he : 0 < ε) :
     μ {z | ∃ t, good z t ∧ ε < |x z t|} ≤ ENNReal.ofReal (L * T / ε) := by
-  have hmono (n : ℕ) : Monotone (varSupMesh hT n) := by
+  have hmono (n : ℕ) : Monotone (varSupProcessTimeMesh hT n) := by
     intro i j hij
     change min T ((i : ℝ) * T / (n : ℝ)) ≤ min T ((j : ℝ) * T / (n : ℝ))
     gcongr
   choose b hbi hb₀ hba hbe using fun n i =>
-    hi (varSupMesh hT n i) (varSupMesh hT n (i + 1)) (hmono n (Nat.le_succ i))
+    hi (varSupProcessTimeMesh hT n i) (varSupProcessTimeMesh hT n (i + 1)) (hmono n (Nat.le_succ i))
   let C (n : ℕ) (z : Ω) : ℝ := ∑ i ∈ Finset.range n, b n i z
   have hCi (n : ℕ) : Integrable (C n) μ := integrable_finsetSum _ fun i _ => hbi n i
   have hC₀ (n : ℕ) (z : Ω) : 0 ≤ C n z := Finset.sum_nonneg fun i _ => hb₀ n i z
@@ -72,7 +72,7 @@ theorem varSup_process_variation {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableS
       Nat.floor_le (by exact div_nonneg (mul_nonneg (by positivity) t.property.1) hT.le)
     exact (div_le_iff₀ (Nat.cast_pos.mpr hn)).mpr
       (by rw [mul_comm (t : ℝ)]; exact (le_div_iff₀ hT).mp hl)
-  have hmesh (t : Icc (0 : ℝ) T) : Tendsto (fun n => varSupMesh hT n (idx t n)) atTop (𝓝 t) := by
+  have hmesh (t : Icc (0 : ℝ) T) : Tendsto (fun n => varSupProcessTimeMesh hT n (idx t n)) atTop (𝓝 t) := by
     apply tendsto_iff_dist_tendsto_zero.mpr
     refine squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg) ?_
       (tendsto_const_div_atTop_nhds_zero_nat T)
@@ -93,22 +93,22 @@ theorem varSup_process_variation {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableS
     refine mem_iUnion.mpr ⟨m, mem_iInter₂.mpr fun n hn => ?_⟩
     have hn' := (hm n hn).2
     have hgood (i : ℕ) (hi : i ∈ Finset.range (idx t n)) :
-        good z (varSupMesh hT n (i + 1)) := by
+        good z (varSupProcessTimeMesh hT n (i + 1)) := by
       refine hd z t ht _ ((hmono n (Finset.mem_range.mp hi)).trans ?_)
       exact (min_le_right _ _).trans (hleft t n hn')
-    have hzero : x z (varSupMesh hT n 0) = 0 := by
-      rw [show varSupMesh hT n 0 = ⟨0, le_rfl, hT.le⟩ by
+    have hzero : x z (varSupProcessTimeMesh hT n 0) = 0 := by
+      rw [show varSupProcessTimeMesh hT n 0 = ⟨0, le_rfl, hT.le⟩ by
         apply Subtype.ext
-        simp [varSupMesh, hT.le]]
+        simp [varSupProcessTimeMesh, hT.le]]
       exact hzc.2
     change ε ≤ C n z
     calc
-      ε ≤ |x z (varSupMesh hT n (idx t n))| := (hm n hn).1.le
+      ε ≤ |x z (varSupProcessTimeMesh hT n (idx t n))| := (hm n hn).1.le
       _ = |∑ i ∈ Finset.range (idx t n),
-          (x z (varSupMesh hT n (i + 1)) - x z (varSupMesh hT n i))| := by
-        rw [Finset.sum_range_sub (fun i => x z (varSupMesh hT n i)), hzero, sub_zero]
+          (x z (varSupProcessTimeMesh hT n (i + 1)) - x z (varSupProcessTimeMesh hT n i))| := by
+        rw [Finset.sum_range_sub (fun i => x z (varSupProcessTimeMesh hT n i)), hzero, sub_zero]
       _ ≤ ∑ i ∈ Finset.range (idx t n),
-          |x z (varSupMesh hT n (i + 1)) - x z (varSupMesh hT n i)| :=
+          |x z (varSupProcessTimeMesh hT n (i + 1)) - x z (varSupProcessTimeMesh hT n i)| :=
         Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ i ∈ Finset.range (idx t n), b n i z :=
         Finset.sum_le_sum fun i hi => hba' n i (hgood i hi)

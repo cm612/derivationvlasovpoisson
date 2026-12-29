@@ -45,7 +45,7 @@ theorem varSup_projection_sequence (P : VarSupExperiment hf) (h : P.Joint)
   intro ε hε
   obtain ⟨d,a,H,hH,K,hK,he⟩ := varSup_cylinder_choose P h u v (half_pos hε)
   obtain ⟨hj,hg⟩ := varSup_fraction_cylinder hf a hN hp hk H
-  have hl := varSup_fraction_gaussian_limit (varSupGram a) hp H
+  have hl := varSup_fraction_gaussian_limit (varSupTestGram a) hp H
   have ha := varSup_cylinder_overlap P h a hN s t u v hs ht H hH hK
   have hb := varSup_cylinder_moving_limit P h a s t u v hs ht H hH hK
   have hcmp := varSup_projection_comparison hj hl hg ha hb

@@ -29,9 +29,9 @@ product-law mean absolute correction. -/
 theorem varSup_overlap_error (hf : BaseProfile 2 T f) (hS : IsRieszParticleFlow 2 S)
     (hr : r ∈ profileTimeInterval T) [IsProbabilityMeasure (productLaw f r N)]
     (hb : ∀ Z, |P r Z| ≤ C) (hi : Integrable (P r) (productLaw f r N)) :
-    Integrable (fun z => varSupCorrected f S P r z - varSupWeight f S r z)
+    Integrable (fun z => varSupCorrected f S P r z - varSupOverlapWeight f S r z)
       (initialProductLaw (f 0) N) ∧
-    (∫ z, |varSupCorrected f S P r z - varSupWeight f S r z| ∂initialProductLaw (f 0) N) ≤
+    (∫ z, |varSupCorrected f S P r z - varSupOverlapWeight f S r z| ∂initialProductLaw (f 0) N) ≤
       Real.exp C * ∫ y, |P r y| ∂productLaw f r N := by
   let g (y : Config N) := Real.exp (P r y) - 1
   have hbound (y : Config N) : |g y| ≤ Real.exp C * |P r y| := varSup_overlap_exp_bound (hb y)
@@ -40,14 +40,14 @@ theorem varSup_overlap_error (hf : BaseProfile 2 T f) (hS : IsRieszParticleFlow 
       ((Real.continuous_exp.measurable.comp_aemeasurable hi.aemeasurable).sub
         aemeasurable_const).aestronglyMeasurable
       (Eventually.of_forall fun y => by simpa only [Real.norm_eq_abs] using hbound y)
-  have he (z : Config N) : varSupWeight f S r z * g (S r z) =
-      varSupCorrected f S P r z - varSupWeight f S r z := by
-    dsimp only [g, varSupCorrected, varSupWeight]
+  have he (z : Config N) : varSupOverlapWeight f S r z * g (S r z) =
+      varSupCorrected f S P r z - varSupOverlapWeight f S r z := by
+    dsimp only [g, varSupCorrected, varSupOverlapWeight]
     rw [mul_sub, mul_one, ← Real.exp_add, add_comm, ← sub_eq_add_neg]
-  have habs (z : Config N) : varSupWeight f S r z * |g (S r z)| =
-      |varSupCorrected f S P r z - varSupWeight f S r z| := by
-    have hL : 0 < varSupWeight f S r z := Real.exp_pos _
-    rw [← he z, abs_mul (varSupWeight f S r z) (g (S r z)), abs_of_pos hL]
+  have habs (z : Config N) : varSupOverlapWeight f S r z * |g (S r z)| =
+      |varSupCorrected f S P r z - varSupOverlapWeight f S r z| := by
+    have hL : 0 < varSupOverlapWeight f S r z := Real.exp_pos _
+    rw [← he z, abs_mul (varSupOverlapWeight f S r z) (g (S r z)), abs_of_pos hL]
   refine ⟨(varSup_overlap_weighted hf hS hr hgi).1.congr (Eventually.of_forall he), ?_⟩
   calc
     _ = ∫ y, |g y| ∂productLaw f r N :=
@@ -82,13 +82,13 @@ theorem varSup_overlap_residual (hf : BaseProfile 2 T f) (hS : IsRieszParticleFl
       ((Real.continuous_exp.measurable.comp hm).aemeasurable.mul
         (hi.aemeasurable.sub hv.aemeasurable)).aestronglyMeasurable
       (Eventually.of_forall fun y => by simpa only [Real.norm_eq_abs, Pi.add_apply] using hbound y)
-  have he (z : Config N) : varSupWeight f S r z * g (S r z) = varSupCorrectedDeriv T f S P r z := by
-    dsimp only [g, varSupWeight, varSupCorrectedDeriv, varSupCorrected, R, V]
+  have he (z : Config N) : varSupOverlapWeight f S r z * g (S r z) = varSupCorrectedDeriv T f S P r z := by
+    dsimp only [g, varSupOverlapWeight, varSupCorrectedDeriv, varSupCorrected, R, V]
     rw [← mul_assoc, ← Real.exp_add, add_comm, ← sub_eq_add_neg]
-  have habs (z : Config N) : varSupWeight f S r z * |g (S r z)| =
+  have habs (z : Config N) : varSupOverlapWeight f S r z * |g (S r z)| =
       |varSupCorrectedDeriv T f S P r z| := by
-    have hL : 0 < varSupWeight f S r z := Real.exp_pos _
-    rw [← he z, abs_mul (varSupWeight f S r z) (g (S r z)), abs_of_pos hL]
+    have hL : 0 < varSupOverlapWeight f S r z := Real.exp_pos _
+    rw [← he z, abs_mul (varSupOverlapWeight f S r z) (g (S r z)), abs_of_pos hL]
   refine ⟨(varSup_overlap_weighted hf hS hr hgi).1.congr (Eventually.of_forall he), ?_⟩
   calc
     _ = ∫ y, |g y| ∂productLaw f r N :=

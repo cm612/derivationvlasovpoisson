@@ -28,7 +28,7 @@ noncomputable def varSupSelfField (f : ℝ → Phase → ℝ) (s : ℝ) (Z : Con
     inner ℝ (velocityScore f s (Z i)) (rieszField 2 f s (position (Z i)))
 
 /-- Reference likelihood and correction, pulled back along the exact flow. -/
-noncomputable def varSupWeight (f : ℝ → Phase → ℝ) (S : ℝ → Config N → Config N)
+noncomputable def varSupOverlapWeight (f : ℝ → Phase → ℝ) (S : ℝ → Config N → Config N)
     (r : ℝ) (Z : Config N) : ℝ := Real.exp (-pathLogRatio S f (f 0) r Z)
 
 noncomputable def varSupCorrected (f : ℝ → Phase → ℝ) (S : ℝ → Config N → Config N)
@@ -49,7 +49,7 @@ noncomputable def varSupOverlapRate (n : ℕ) (τ : ℝ) : ℝ :=
 
 theorem varSup_weight_measurable {T : ℝ} {f : ℝ → Phase → ℝ}
     (hf : BaseProfile 2 T f) {S : ℝ → Config N → Config N} (hS : IsRieszParticleFlow 2 S)
-    {r : ℝ} (hr : r ∈ profileTimeInterval T) : Measurable (varSupWeight f S r) :=
+    {r : ℝ} (hr : r ∈ profileTimeInterval T) : Measurable (varSupOverlapWeight f S r) :=
   Real.measurable_exp.comp (varSup_projection_log hf hS hr).neg
 
 theorem varSup_corrected_measurable {T : ℝ} {f : ℝ → Phase → ℝ}

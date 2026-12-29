@@ -12,7 +12,7 @@ namespace RieszChaos.ProofsB
 
 /-- A continuous path with a first-moment increment bound has a measurable
 envelope controlled by the initial value and the total increment budget. -/
-theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
+theorem varSup_process_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     (μ : Measure Ω) (x : ℝ → Ω → ℝ)
     (hm : ∀ t ∈ Icc (0 : ℝ) T, Measurable (x t))
     (hc : ∀ z, ContinuousOn (fun t => x t z) (Icc 0 T))
@@ -23,7 +23,7 @@ theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     ∃ e : Ω → ℝ≥0∞, Measurable e ∧
       (∫⁻ z, e z ∂μ) ≤ ENNReal.ofReal K + ENNReal.ofReal (L * T) ∧
       ∀ z t, t ∈ Icc (0 : ℝ) T → ENNReal.ofReal |x t z| ≤ e z := by
-  let f (n i : ℕ) (z : Ω) := x (varSupMesh hT n i) z
+  let f (n i : ℕ) (z : Ω) := x (varSupProcessTimeMesh hT n i) z
   let a (z : Ω) := ENNReal.ofReal |x 0 z|
   let b (n i : ℕ) (z : Ω) := ENNReal.ofReal |f n (i + 1) z - f n i z|
   let C (n : ℕ) (z : Ω) := a z + ∑ i ∈ Finset.range n, b n i z
@@ -31,7 +31,7 @@ theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     (hm 0 ⟨le_rfl, hT.le⟩)
   have hmb (n i : ℕ) : Measurable (b n i) :=
     (ENNReal.continuous_ofReal.comp continuous_abs).measurable.comp
-      ((hm _ (varSupMesh hT n (i + 1)).property).sub (hm _ (varSupMesh hT n i).property))
+      ((hm _ (varSupProcessTimeMesh hT n (i + 1)).property).sub (hm _ (varSupProcessTimeMesh hT n i).property))
   have hmC (n : ℕ) : Measurable (C n) :=
     hma.add (Finset.measurable_sum _ fun i _ => hmb n i)
   have hC (n : ℕ) : (∫⁻ z, C n z ∂μ) ≤ ENNReal.ofReal K + ENNReal.ofReal (L * T) := by
@@ -42,9 +42,9 @@ theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     · calc
         _ ≤ ∑ _i ∈ Finset.range n, ENNReal.ofReal (L * (T / (n : ℝ))) := by
           refine Finset.sum_le_sum fun i hi' => ?_
-          have hb := hi _ (varSupMesh hT n (i + 1)).property _ (varSupMesh hT n i).property
+          have hb := hi _ (varSupProcessTimeMesh hT n (i + 1)).property _ (varSupProcessTimeMesh hT n i).property
           change (∫⁻ z, b n i z ∂μ) ≤
-            ENNReal.ofReal (L * dist (varSupMesh hT n (i + 1)) (varSupMesh hT n i)) at hb
+            ENNReal.ofReal (L * dist (varSupProcessTimeMesh hT n (i + 1)) (varSupProcessTimeMesh hT n i)) at hb
           rwa [varSup_mesh_step hT n i hn (Finset.mem_range.mp hi')] at hb
         _ = _ := by
           rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => by positivity)]
@@ -69,7 +69,7 @@ theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     exact (div_le_iff₀ (Nat.cast_pos.mpr hn)).mpr
       (by rw [mul_comm (t : ℝ)]; exact (le_div_iff₀ hT).mp hl)
   have hmesh (t : Icc (0 : ℝ) T) :
-      Tendsto (fun n => varSupMesh hT n (idx t n)) atTop (𝓝 t) := by
+      Tendsto (fun n => varSupProcessTimeMesh hT n (idx t n)) atTop (𝓝 t) := by
     apply tendsto_iff_dist_tendsto_zero.mpr
     refine squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg) ?_
       (tendsto_const_div_atTop_nhds_zero_nat T)
@@ -95,7 +95,7 @@ theorem varSup_envelope {T : ℝ} (hT : 0 < T) {Ω : Type} [MeasurableSpace Ω]
     (hv := ⟨0, Eventually.of_forall (fun _ => zero_le)⟩)
   apply Eventually.of_forall
   intro n
-  have hzero : f n 0 z = x 0 z := by simp [f, varSupMesh, hT.le]
+  have hzero : f n 0 z = x 0 z := by simp [f, varSupProcessTimeMesh, hT.le]
   have htelescope : (∑ i ∈ Finset.range (idx u n), (f n (i + 1) z - f n i z)) =
       f n (idx u n) z - x 0 z := by
     rw [Finset.sum_range_sub (fun i => f n i z), hzero]

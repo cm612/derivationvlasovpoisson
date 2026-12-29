@@ -20,7 +20,7 @@ theorem varSup_gaussian_endpoint {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : 
     ∀ (B : CountableCentredBasis (vlasovMeasure f 0)) {ν : Measure (ℕ → ℝ)},
       GaussianCoordinateLaw B.b 1 ν →
       let O := fun z i => P.prodField t (varSupObserved p (B.b i)) z
-      let G := fun r : ℝ => (multivariateGaussian 0 (varSupGram a)).map (fun x => Real.sqrt r • x)
+      let G := fun r : ℝ => (multivariateGaussian 0 (varSupTestGram a)).map (fun x => Real.sqrt r • x)
       ∃ (g : (ℕ → ℝ) → EuclideanSpace ℝ (Fin d))
         (V : P.W.Ω × P.W.Ω → EuclideanSpace ℝ (Fin d)),
         Measurable g ∧ Measurable V ∧ ν.map g = G p ∧

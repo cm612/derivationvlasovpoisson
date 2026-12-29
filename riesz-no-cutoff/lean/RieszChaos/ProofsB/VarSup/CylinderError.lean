@@ -18,7 +18,7 @@ theorem varSup_cylinder_error {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : Bas
     (H : BoundedContinuousFunction (EuclideanSpace ℝ (Fin d)) ℝ) :
     letI := P.W.mΩ
     (∫ z, |Real.exp (P.logL v z - P.logL u z) - H (P.field a v z)| ∂P.tilt v) =
-      1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+      1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
         2 * ∫ z, min (Real.exp (-P.logL u z))
           (Real.exp (-P.logL v z) * H (P.field a v z)) ∂P.W.μ := by
   let _ := P.W.mΩ
@@ -40,7 +40,7 @@ theorem varSup_cylinder_error {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : Bas
   have hL1 : (∫ z, L z ∂P.W.μ) = 1 := (varSup_cylinder_tilt P u).2.2.1
   have hfield := varSup_cylinder_field_meas P a v
   obtain ⟨hGi, hGint⟩ := varSup_cylinder_integral P v (P.field a v) hfield H
-  have hG : (∫ z, G z ∂P.W.μ) = ∫ x, H x ∂multivariateGaussian 0 (varSupGram a) := by
+  have hG : (∫ z, G z ∂P.W.μ) = ∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a) := by
     rw [show (∫ z, G z ∂P.W.μ) = ∫ z, H (P.field a v z) ∂P.tilt v from hGint,
       ← integral_map hfield.aemeasurable H.continuous.aestronglyMeasurable,
       varSup_cylinder_smooth P h a v]
@@ -58,7 +58,7 @@ theorem varSup_cylinder_error {α T : ℝ} {f : ℝ → Phase → ℝ} {hf : Bas
       ring
     · rw [min_eq_right hle, abs_of_nonneg (sub_nonneg.mpr hle)]
       ring
-  change (∫ z, J z ∂P.tilt v) = 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+  change (∫ z, J z ∂P.tilt v) = 1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
     2 * ∫ z, min (L z) (G z) ∂P.W.μ
   rw [hchange]
   simp_rw [hpoint]

@@ -30,7 +30,7 @@ theorem varSup_overlap_bound {T : ℝ} {f : ℝ → Phase → ℝ} (hf : BasePro
     tvDistPaper (particleLaw S (f s) (t-s)) (productLaw f t N) ≤
       2 * Real.exp C * A + (t-s)*(Real.exp C * (R+B)) := by
   let μ := initialProductLaw (f 0) N
-  let L := varSupWeight f S
+  let L := varSupOverlapWeight f S
   let F := varSupCorrected f S P
   have hprofile {r : ℝ} (hr : r ∈ Icc (0:ℝ) T) : r ∈ profileTimeInterval T :=
     ⟨hr.1, by linarith [hr.2]⟩

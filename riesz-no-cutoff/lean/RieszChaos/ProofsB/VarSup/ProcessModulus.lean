@@ -39,17 +39,17 @@ theorem varSup_process_modulus {T : ℝ} (hT : 0 < T)
     exact mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => sq_nonneg _)
   have hEi (m : ℕ) : Integrable (E m) (μ n) :=
     (integrable_finsetSum (Finset.range m) fun i _ =>
-      (hb n (varSupMesh hT m i) (varSupMesh hT m (i+1))).1).const_mul (m : ℝ)
+      (hb n (varSupProcessTimeMesh hT m i) (varSupProcessTimeMesh hT m (i+1))).1).const_mul (m : ℝ)
   have hEb (m : ℕ) : (∫ z, E m z ∂μ n) ≤ L * T ^ 2 := by
     by_cases hm : 0 < m
     · unfold E varSupMeshEnergy
       rw [integral_const_mul, integral_finsetSum _
-        (fun i _ => (hb n (varSupMesh hT m i) (varSupMesh hT m (i+1))).1)]
+        (fun i _ => (hb n (varSupProcessTimeMesh hT m i) (varSupProcessTimeMesh hT m (i+1))).1)]
       calc
         _ ≤ (m : ℝ) * ∑ _i ∈ Finset.range m, L * (T / (m : ℝ)) ^ 2 := by
           refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i hi => ?_) (by positivity)
           rw [← varSup_mesh_step hT m i hm (Finset.mem_range.mp hi), dist_comm]
-          exact (hb n (varSupMesh hT m i) (varSupMesh hT m (i+1))).2
+          exact (hb n (varSupProcessTimeMesh hT m i) (varSupProcessTimeMesh hT m (i+1))).2
         _ = L * T ^ 2 := by
           simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
           field_simp

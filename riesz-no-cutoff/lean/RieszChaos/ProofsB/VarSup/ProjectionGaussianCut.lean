@@ -32,9 +32,9 @@ theorem varSup_projection_gaussian_cut (P : VarSupExperiment hf) (h : P.Joint)
       (A x : Lp ℝ 2 (vlasovMeasure f 0)) = (P.D.Ufam t s * (P.D.Ufam t s)†) x) →
     ∀ {ρ ν : Measure (ℕ → ℝ)}, GaussianCoordinateLaw B.b (1 + p • (A - 1)) ρ →
       GaussianCoordinateLaw B.b 1 ν →
-    let G (r : ℝ) := (multivariateGaussian 0 (varSupGram a)).map (fun x => Real.sqrt r • x)
+    let G (r : ℝ) := (multivariateGaussian 0 (varSupTestGram a)).map (fun x => Real.sqrt r • x)
     |tvDistPaper ρ ν - ∫ u, max ((∫ v, H (u+v) ∂G (1-p)) - 1) 0 ∂G p| ≤
-      1 + (∫ x, H x ∂multivariateGaussian 0 (varSupGram a)) -
+      1 + (∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a)) -
         2 * ∫ z, min (min (Real.exp (-P.logL s z))
           (Real.exp (-P.logL t z) * H (P.field a t z))) K ∂P.W.μ := by
   let _ := P.W.mΩ
@@ -67,7 +67,7 @@ theorem varSup_projection_gaussian_cut (P : VarSupExperiment hf) (h : P.Joint)
     (ν := ν) (η := G (1-p)) O hO V hV g hg (fun z => P.field a t z.1)
     (ht.comp measurable_fst) hX hpair H
   have hsum : (∫ z, H (P.field a t z.1) ∂(P.tilt t).prod P.W.μ) =
-      ∫ x, H x ∂multivariateGaussian 0 (varSupGram a) := by
+      ∫ x, H x ∂multivariateGaussian 0 (varSupTestGram a) := by
     rw [varSup_projection_fst_integral (ν := P.W.μ)
       (g := fun z => H (P.field a t z)) (H.continuous.measurable.comp ht).aemeasurable,
       ← integral_map ht.aemeasurable H.continuous.aestronglyMeasurable,

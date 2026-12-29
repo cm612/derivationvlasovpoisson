@@ -15,7 +15,7 @@ to the Gram matrix of its L² representatives. -/
 theorem varSup_cylinder_moments {μ : Measure Phase} [IsProbabilityMeasure μ] {d : ℕ}
     (a : Fin d → VarSupTest μ) :
     MemLp (varSupVec a) 2 μ ∧ (∫ z, varSupVec a z ∂μ) = 0 ∧
-      ∀ i j, cov[(varSupVec a · i), (varSupVec a · j); μ] = varSupGram a i j := by
+      ∀ i j, cov[(varSupVec a · i), (varSupVec a · j); μ] = varSupTestGram a i j := by
   have hmem : MemLp (varSupVec a) 2 μ := MemLp.of_eval_piLp fun i => (a i).mem
   refine ⟨hmem, ?_, ?_⟩
   · apply PiLp.ext

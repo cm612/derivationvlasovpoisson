@@ -14,23 +14,23 @@ open Filter Set
 open scoped BigOperators Topology
 
 /-- The equally spaced mesh, clamped to the time interval. -/
-noncomputable def varSupMesh {T : ℝ} (hT : 0 < T) (n i : ℕ) : Icc (0 : ℝ) T :=
+noncomputable def varSupProcessTimeMesh {T : ℝ} (hT : 0 < T) (n i : ℕ) : Icc (0 : ℝ) T :=
   ⟨min T ((i : ℝ) * T / (n : ℝ)), le_min hT.le (by positivity), min_le_left _ _⟩
 
 /-- The sum of squared increments on the uniform mesh, multiplied by its size. -/
 noncomputable def varSupMeshEnergy {T : ℝ} (hT : 0 < T) (n : ℕ)
     (x : Icc (0 : ℝ) T → ℝ) : ℝ :=
-  (n : ℝ) * ∑ i ∈ Finset.range n, (x (varSupMesh hT n (i + 1)) - x (varSupMesh hT n i)) ^ 2
+  (n : ℝ) * ∑ i ∈ Finset.range n, (x (varSupProcessTimeMesh hT n (i + 1)) - x (varSupProcessTimeMesh hT n i)) ^ 2
 
 private theorem varSup_mesh_coe {T : ℝ} (hT : 0 < T) {n i : ℕ} (hn : 0 < n) (hi : i ≤ n) :
-    (varSupMesh hT n i : ℝ) = (i : ℝ) * T / (n : ℝ) := by
+    (varSupProcessTimeMesh hT n i : ℝ) = (i : ℝ) * T / (n : ℝ) := by
   refine min_eq_right ((div_le_iff₀ (Nat.cast_pos.mpr hn)).mpr ?_)
   simpa only [mul_comm] using mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hi) hT.le
 
 /-- Consecutive mesh points are exactly one mesh step apart. -/
 theorem varSup_mesh_step {T : ℝ} (hT : 0 < T) (n i : ℕ) (hn : 0 < n) (hi : i < n) :
-    dist (varSupMesh hT n (i + 1)) (varSupMesh hT n i) = T / (n : ℝ) := by
-  change dist (varSupMesh hT n (i + 1) : ℝ) _ = _
+    dist (varSupProcessTimeMesh hT n (i + 1)) (varSupProcessTimeMesh hT n i) = T / (n : ℝ) := by
+  change dist (varSupProcessTimeMesh hT n (i + 1) : ℝ) _ = _
   rw [Real.dist_eq, varSup_mesh_coe hT hn hi, varSup_mesh_coe hT hn hi.le,
     ← sub_div, Nat.cast_succ]
   rw [show ((i : ℝ) + 1) * T - (i : ℝ) * T = T by ring, abs_of_nonneg (by positivity)]
@@ -49,7 +49,7 @@ theorem varSup_mesh_energy {T : ℝ} (hT : 0 < T) {x : Icc (0 : ℝ) T → ℝ}
   have hidx (n : ℕ) : index s n ≤ index t n := by
     exact Nat.floor_mono (div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left hst (by positivity)) hT.le)
-  have hmesh (u : Icc (0 : ℝ) T) : Tendsto (fun n => varSupMesh hT n (index u n)) atTop (𝓝 u) := by
+  have hmesh (u : Icc (0 : ℝ) T) : Tendsto (fun n => varSupProcessTimeMesh hT n (index u n)) atTop (𝓝 u) := by
     apply tendsto_iff_dist_tendsto_zero.mpr
     refine squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg) ?_
       (tendsto_const_div_atTop_nhds_zero_nat T)
@@ -60,7 +60,7 @@ theorem varSup_mesh_energy {T : ℝ} (hT : 0 < T) {x : Icc (0 : ℝ) T → ℝ}
     have hlt := Nat.lt_floor_add_one ((n : ℝ) * (u : ℝ) / T)
     change (index u n : ℝ) ≤ (n : ℝ) * (u : ℝ) / T at hle
     change (n : ℝ) * (u : ℝ) / T < (index u n : ℝ) + 1 at hlt
-    change dist (varSupMesh hT n (index u n) : ℝ) (u : ℝ) ≤ _
+    change dist (varSupProcessTimeMesh hT n (index u n) : ℝ) (u : ℝ) ≤ _
     rw [varSup_mesh_coe hT hn (hindex u n), Real.dist_eq]
     have hleft : (index u n : ℝ) * T / (n : ℝ) ≤ (u : ℝ) := by
       exact (div_le_iff₀ hn').mpr (by rw [mul_comm (u : ℝ)]; exact (le_div_iff₀ hT).mp hle)
@@ -71,20 +71,20 @@ theorem varSup_mesh_energy {T : ℝ} (hT : 0 < T) {x : Icc (0 : ℝ) T → ℝ}
     linarith [hright]
   have hdist := (hmesh t).dist (hmesh s)
   have hclose : ∀ᶠ n : ℕ in atTop,
-      dist (varSupMesh hT n (index t n)) (varSupMesh hT n (index s n)) < r * T :=
+      dist (varSupProcessTimeMesh hT n (index t n)) (varSupProcessTimeMesh hT n (index s n)) < r * T :=
     hdist.eventually_lt_const (by simpa only [dist_comm] using hd)
   have hamp := ((hx.continuousAt.tendsto.comp (hmesh t)).sub
     (hx.continuousAt.tendsto.comp (hmesh s))).abs.eventually_const_lt h
   filter_upwards [eventually_ge_atTop (1 : ℕ), hclose, hamp] with n hn hnclose hnamp
   let a := index s n
   let b := index t n
-  let f (i : ℕ) := x (varSupMesh hT n i)
+  let f (i : ℕ) := x (varSupProcessTimeMesh hT n i)
   let Δ (i : ℕ) := f (i + 1) - f i
   have hab : a ≤ b := hidx n
   have hbn : b ≤ n := hindex t n
   have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
   have hlen : ((b - a : ℕ) : ℝ) ≤ r * (n : ℝ) := by
-    change dist (varSupMesh hT n b : ℝ) (varSupMesh hT n a : ℝ) < r * T at hnclose
+    change dist (varSupProcessTimeMesh hT n b : ℝ) (varSupProcessTimeMesh hT n a : ℝ) < r * T at hnclose
     rw [varSup_mesh_coe hT hn hbn, varSup_mesh_coe hT hn (hab.trans hbn), Real.dist_eq,
       ← sub_div, ← sub_mul] at hnclose
     rw [← Nat.cast_sub hab, abs_of_nonneg (by positivity)] at hnclose

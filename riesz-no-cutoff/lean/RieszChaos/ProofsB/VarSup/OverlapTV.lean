@@ -17,9 +17,9 @@ theorem varSup_overlap_tv {T : ℝ} {f : ℝ → Phase → ℝ}
     (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T)
     [IsProbabilityMeasure (productLaw f s N)] [IsProbabilityMeasure (productLaw f t N)] :
     tvDistPaper (particleLaw S (f s) (t - s)) (productLaw f t N) ≤
-      ∫ z, |varSupWeight f S t z - varSupWeight f S s z| ∂initialProductLaw (f 0) N := by
+      ∫ z, |varSupOverlapWeight f S t z - varSupOverlapWeight f S s z| ∂initialProductLaw (f 0) N := by
   let μ := initialProductLaw (f 0) N
-  let L := varSupWeight f S
+  let L := varSupOverlapWeight f S
   let F (r : ℝ) := μ.withDensity (fun z => ENNReal.ofReal (L r z))
   have hL (r : ℝ) (hr : r ∈ profileTimeInterval T) : Measurable (L r) :=
     varSup_weight_measurable hf hS hr
@@ -45,7 +45,7 @@ theorem varSup_overlap_tv {T : ℝ} {f : ℝ → Phase → ℝ}
         S t := by
       funext z i
       simp
-    simpa only [marginalLaw, firstKMarginal, he, hproj, Measure.map_id, F, L, μ, varSupWeight] using h
+    simpa only [marginalLaw, firstKMarginal, he, hproj, Measure.map_id, F, L, μ, varSupOverlapWeight] using h
   let _ : IsProbabilityMeasure (particleLaw S (f s) (t-s)) := by
     constructor
     change ((productLaw f s N).map (S (t-s))) univ = 1

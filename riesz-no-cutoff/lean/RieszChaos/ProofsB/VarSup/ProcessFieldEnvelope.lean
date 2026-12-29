@@ -43,7 +43,7 @@ theorem varSup_field_envelope {μ : Measure Phase} [IsProbabilityMeasure μ]
       funext fun p => sub_add_cancel (H t p.1 p.2) (H 0 p.1 p.2)
     rw [← he]
     exact hm.add hb
-  refine varSup_envelope hT (productMeasure μ n) x ?_ ?_ (K := c) (L := c)
+  refine varSup_process_envelope hT (productMeasure μ n) x ?_ ?_ (K := c) (L := c)
     (by dsimp [c]; positivity) (varSup_field_pair hL h.base hn) ?_
   · intro t ht
     unfold x pairSumFin

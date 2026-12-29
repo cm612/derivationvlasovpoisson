@@ -36,7 +36,7 @@ noncomputable def VarSupTest.x {μ : Measure Phase} (a : VarSupTest μ) : Lp ℝ
 noncomputable def varSupVec {μ : Measure Phase} {d : ℕ} (a : Fin d → VarSupTest μ) (z : Phase) :
     EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun i => (a i).g z)
 
-noncomputable def varSupGram {μ : Measure Phase} {d : ℕ} (a : Fin d → VarSupTest μ) :
+noncomputable def varSupTestGram {μ : Measure Phase} {d : ℕ} (a : Fin d → VarSupTest μ) :
     Matrix (Fin d) (Fin d) ℝ := Matrix.of (fun i j => ⟪(a i).x,(a j).x⟫_ℝ)
 
 namespace VarSupExperiment

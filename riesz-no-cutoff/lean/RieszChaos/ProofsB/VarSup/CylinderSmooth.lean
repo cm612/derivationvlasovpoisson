@@ -29,7 +29,7 @@ one on both sides turns the bound into equality. -/
 theorem varSup_cylinder_smooth (h : P.Joint) (a : Fin d → VarSupTest (vlasovMeasure f 0))
     (t : processTimeInterval T) :
     letI := P.W.mΩ
-    (P.tilt t).map (P.field a t) = multivariateGaussian 0 (varSupGram a) := by
+    (P.tilt t).map (P.field a t) = multivariateGaussian 0 (varSupTestGram a) := by
   let _ := P.W.mΩ
   let _ := P.W.prob
   let _ := (varSup_cylinder_tilt P t).2.2.2
