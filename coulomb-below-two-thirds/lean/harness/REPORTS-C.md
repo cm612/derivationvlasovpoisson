@@ -1697,3 +1697,7 @@ Part B, VarSup/PicardWeights. VarSupPicard.uncut_initial_weight_constants M C an
 ### 2026-12-29 15:49 UTC — Recover joint time continuity of limiting phase derivatives
 
 Part B, VarSup/PicardTimedLimit. VarSupPicard.timed_finite_jet_limit and uncut_transport_jets pass finite derivative bounds through the limit, and restore arbitrary decay weights by characteristic transport. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:50 UTC — Prove bounded Lipschitz control of the transported velocity score
+
+Part B, VarSup/PicardScore. VarSupPicard.uncut_score_bound from the first two inverse derivatives, the initial log gradient and its Lipschitz bound, independent of the density lower bound at infinity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
