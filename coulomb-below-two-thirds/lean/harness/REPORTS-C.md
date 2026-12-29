@@ -1465,3 +1465,7 @@ Part B, VarSup/ScoreSlope. Coordinator varSup_log_parameter_slope uses dominated
 ### 2026-12-29 15:20 UTC — Choose one encounter window uniformly over the local profiles
 
 Part B, VarSup/LocalWindow. C6 varSup_local_window hκ d L H E S c F hL hE hS hc hF derives the flow Lipschitz bound 2 and the crossing budgets using local control and the given frame, density and normalized score bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:21 UTC — Lift continuous pulled-back scalar score rows to the local propagator
+
+Part B, VarSup/ScoreRow. C3 varSup_score_row hf D u v hv hc hb heq identifies a bounded jointly continuous scalar row solution with the evolution of its initial L² representative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
