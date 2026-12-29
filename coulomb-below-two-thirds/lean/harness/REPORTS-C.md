@@ -1777,3 +1777,7 @@ Part B, VarSup/PicardCertificate. VarSupPicard.Selection.certificate s hS ht hp 
 ### 2026-12-29 16:01 UTC — Identify every resampled active law of the same solution map
 
 Part B, VarSup/PicardSlices. C5 VarSupPicard.Selection.slices s is unconditional on any additional nonlinear estimates. Uses uniqueness on the common strip, including all enlarged-box endpoints. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 16:02 UTC — Establish the time modulus for the selected profiles and both references
+
+Part B, VarSup/PicardModulus. C1 VarSupPicard.Certificate.modulus h hα hw hm gives a finite constant independent of N and all mixing weights between zero and one. Certificate.density and Certificate.mixed give the actual marginal hypotheses. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The fixed-exponent supercritical theorem remains in assembly. C1 has supplied the time modulus, C2 and C4 the continuous product law, C3 and C6 the physical bounds, C5 the common active family. Coordinator verifies the two reference choices and the frozen conclusion.
