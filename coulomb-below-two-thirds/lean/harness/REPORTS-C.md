@@ -1485,3 +1485,7 @@ Part B, VarSup/ScoreCharacteristic. C6 varSup_log_characteristic hT hΦ hg hpos 
 ### 2026-12-29 15:24 UTC — Differentiate the normalization along a parameter line
 
 Part B, VarSup/ScoreDensity. C1 varSup_density_dom h ha hs z gives the common weighted derivative envelope. varSup_density_zero h ha hs hI uses it to obtain integrability and zero mass of the density derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:24 UTC — Control the singular parameter derivative envelope uniformly in position
+
+Part B, VarSup/ScoreMajorant. C5 varSup_kernel_envelope hα gives integrability and a uniform bound for ⟨z⟩⁻⁸ times the Riesz kernel norm. varSup_envelope_integrable also covers the scalar mass derivative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
