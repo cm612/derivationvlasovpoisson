@@ -2968,3 +2968,7 @@ Part B, VarSup/ProcessParamLip. Split at the earlier terminal time and different
 ### 2026-12-29 21:29 UTC — Differentiate the transported Dyson solution along forced trajectories
 
 Part B, VarSup/ProcessDysonChain. A shrinking-interval integral isolates the running-time derivative. The backward frame chain rule gives the spatial term. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
+
+### 2026-12-29 21:30 UTC — Control spatial derivatives and their terminal increments along the Dyson family
+
+Part B, VarSup/ProcessDysonSpace. The fixed-time integral equation, uniform derivative estimates and endpoint split give the required phase derivative regularity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
