@@ -3190,3 +3190,7 @@ Part B, VarSup/ProcessOuter. The proof uses IndM1 and the square gradient row of
 ### 2026-12-29 22:06 UTC — State the pointwise shell-gradient majorant and prove its nonnegativity
 
 Part B, VarSup/ProcessGrad. This records the scale-sensitive pointwise estimate still required for the gradient argument. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:08 UTC — Use Tonelli for the weighted velocity gradient
+
+Part B, VarSup/ProcessGradTon. Dominate by the time integral of the majorant and use the clamped flow for joint measurability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
