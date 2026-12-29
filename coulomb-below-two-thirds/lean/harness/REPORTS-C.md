@@ -2944,3 +2944,7 @@ Part B, VarSup/ProcessFlowDeriv. The unforced characteristic gives a constant co
 ### 2026-12-29 21:23 UTC — Bound the integrated phase derivative
 
 Part B, VarSup/ProcessParamDeriv. Differentiation under the integral only needs the section derivatives and a common bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:25 UTC — Prove spatial differentiability of the uncut subcritical convolution
+
+Part B, VarSup/ProcessSingularConv. For alpha below two the differentiated singularity has exponent below three. The regularized convolutions and their derivatives converge uniformly, giving a continuous derivative with a bound linear in the weight. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
