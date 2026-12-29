@@ -1469,3 +1469,7 @@ Part B, VarSup/LocalWindow. C6 varSup_local_window hκ d L H E S c F hL hE hS hc
 ### 2026-12-29 15:21 UTC — Lift continuous pulled-back scalar score rows to the local propagator
 
 Part B, VarSup/ScoreRow. C3 varSup_score_row hf D u v hv hc hb heq identifies a bounded jointly continuous scalar row solution with the evolution of its initial L² representative. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:21 UTC — Deduce posterior regularity and density assumptions for either reference
+
+Part B, VarSup/MixturePosterior. C2 varSup_mix_posterior ha hD P t g W hW hmW δ hδ he h0 hp hm0 hm hj0 hj gives the common derivative bound (6D)³ and all density assumptions from positive normalized, jointly measurable input laws and parameter log jets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000,maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
