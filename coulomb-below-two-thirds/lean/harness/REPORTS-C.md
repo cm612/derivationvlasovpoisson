@@ -2758,3 +2758,11 @@ Part B, VarSup/ProcessPeak. The supremum uses only countably many jointly measur
 ### 2026-12-29 20:57 UTC — Extract uniform endpoint and residual estimates from the subcritical correction
 
 Part B, VarSup/ProcessMicroLimit. Uses the three conclusions of lemma_micro_subcritical as explicit inputs and preserves the order of its limits. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:57 UTC — Record the independent joint process and main theorem audit
+
+Theorem_process, TeX 605–676. Exact conditional proof for both joint continuous-path convergence and uniform residual via ProofsB.varSup_process P hx hy L.measurable (ψ := ψ) he hl hp, where P packages the given flow, propagator, isonormal and resolution. The sample and limit identifications hx and hy are the defining collision-free evaluation, zero collision default and L.ae_eq. Remaining analytic inputs are he : VarSupStoppedField P ψ X, hl : VarSupStoppedLog f X and hp : VarSupStoppedPoint P X. See ProcessCriteria and ProcessConclusion. The CLT uses one finite vector for all empirical and spectral coordinates. A compact family of paths and a fixed grid of earlier times suffice to exclude the first crossing. No assumption of an unstopped approximation or independent Gaussian coordinates.
+
+Independent replay of the conditional consumer on the frozen theorem and all seven Main consequences passed. The latter also take exists_continuousLimitModel, proved separately on Team B. The combined eight-conclusion theorem uses propext, Classical.choice and Quot.sound. Nanoda checked 72,213 declarations. No change to any frozen file. This is a reduction, not closure. Subsequent work on the analytic inputs is outside that audit.
+
+C1 handles the cost of the corrected derivative, C2 the variation estimate, C3 the level comparison, C4 the self field, C5 the microscopic supremum and C6 the FTC. The coordinator is combining the estimates for the stopped likelihood.
