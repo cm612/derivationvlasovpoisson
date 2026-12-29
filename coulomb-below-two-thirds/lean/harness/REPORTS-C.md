@@ -2081,3 +2081,7 @@ Part B, VarSup/ShiftFixed. The explicit premise is theorem_main_dichotomy. The r
 ### 2026-12-29 19:11 UTC — Exclude positive limiting fractions at fixed time
 
 Part B, VarSup/BlockNecessary. The explicit premise is convergence of the Gaussian comparison distances on nonempty subsequences. The proof uses constant endpoints and the unconditional strict-loss estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:12 UTC — Prove joint independence for orthonormal isonormal coordinates
+
+Part B, VarSup/LaplaceIndep. The finite laws are jointly Gaussian. Pairwise zero covariances then give joint independence on the full index set. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
