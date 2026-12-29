@@ -3222,3 +3222,7 @@ Part B, VarSup/ProcessGradKernel. Rescale to the unit shell. The derivative vani
 ### 2026-12-29 22:12 UTC — Control the position variation by elapsed time
 
 Part B, VarSup/ProcessGradFlow. Use two trajectories with common initial position to bound the velocity derivative of the characteristic. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:12 UTC — Verify the shell derivative constants and powers
+
+Part B, VarSup/ProcessGradNumeric. Collect the four terms from the derivative of the centred symmetrized kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
