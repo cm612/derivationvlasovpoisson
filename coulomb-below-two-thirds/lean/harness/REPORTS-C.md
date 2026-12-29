@@ -2346,3 +2346,7 @@ Part B, VarSup/CylinderRatio. Every quadratic log-likelihood is approximable by 
 ### 2026-12-29 19:50 UTC — Approximate exponential likelihoods in first moment by bounded cylinders
 
 Part B, VarSup/CylinderDensity. A positive cutoff and dominated convergence give an arbitrarily accurate bounded nonnegative continuous cylinder with no extra moment assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:53 UTC — Identify the joint law of observed and residual Gaussian coordinates
+
+Part B, VarSup/GaussianRotationPair. The second component uses the complementary fraction and is independent of the observed countable sequence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
