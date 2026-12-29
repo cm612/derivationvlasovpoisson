@@ -3116,3 +3116,7 @@ Part B, VarSup/ProcessRegErrors. Combine the integrated force estimate with the 
 ### 2026-12-29 21:52 UTC — Derive the process limit and residual convergence from microscopic control
 
 Part B, VarSup/ProcessFinal. The only remaining estimate is the explicit conclusion of lemma_micro_subcritical for the chosen cutoff and flows. The sequence, common base, propagator convergence, field and both regularization errors are constructed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:55 UTC — Prove measurability and separate centring for the microscopic difference
+
+Part B, VarSup/ProcessMicroB. Symmetrize the finite Schur bound for the physical generator error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C3 and C6 cover the symmetrized kernel and its square, the coordinator the microscopic limit. C1, C2, C4 and C5 completed the regularization argument. Independent audit on the eight consumers.
