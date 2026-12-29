@@ -1545,3 +1545,7 @@ Part B, VarSup/ActiveGram. C3 varSup_active_gram hα hκ h ha hD hH hS hη U ht 
 ### 2026-12-29 15:33 UTC — Construct regular lines independently of the initial score formula
 
 Part B, VarSup/ActiveLine. varSup_regular_line phys vel jets ha hD hH hS hη i before identifying the initial tilt. This lets mass differentiation supply zero mean independently. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:34 UTC — Normalise the oscillatory datum with two-sided exponential bounds
+
+Part B, VarSup/TiltMass. C1 varSup_tilt_mass L hc hb and varSup_datum_sandwich C uniform in the velocity frequency given a continuous perturbation bounded by C. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
