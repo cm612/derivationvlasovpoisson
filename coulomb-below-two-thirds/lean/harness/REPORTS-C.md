@@ -1449,3 +1449,7 @@ Part B, VarSup/GridGap. Coordinator varSup_grid_gap hα hκ L H E S hL hH hE hS 
 ### 2026-12-29 15:18 UTC — Bound the first three logarithmic derivatives of a positive mixture
 
 Part B, VarSup/MixtureJets. C2 varSup_mix_jet_bound ha hD g hp hJ δ hδ W hW gives the uniform operator norm bound (6D)^j on all the doubled parameter box for j=1,2,3 from the pure density bound D^j. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
+
+### 2026-12-29 15:18 UTC — Identify the score evolution with the represented propagator from scalar rows
+
+Part B, VarSup/ScoreEvolution. C3 varSup_score_evolution_ae D u hu J hJ hRep hPoint lifts the scalar row equation to the L² integral equation and identifies D.Ufam. Requires L² continuity, joint measurability and actual row agreement. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1/C3 connect score evolution, C2/C4 work on reference mixtures and C5/C6 on parameter jets and physical bounds. Coordinator assembles both reference laws.
