@@ -1900,3 +1900,7 @@ Part B, VarSup/LossDyadic. varSup_loss_dyadic ha x y majorises the spatial weigh
 ### 2026-12-29 18:34 UTC — Represent the deviation of the full covariance by a kernel
 
 Part B, VarSup/LossCovRep. varSup_loss_covariance_rep hk ha gives the sum of a deviation kernel, its transpose and their row product. varSup_loss_rep_add handles Schur integrability. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
+
+### 2026-12-29 18:35 UTC — Bound the error after symmetrising the first term
+
+Part B, VarSup/LossError. varSup_loss_error hk hl ha hb hC hrow hL bounds the full covariance kernel correction by a finite constant using a row square moment and a bounded remainder. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the encounter limit, C2 its positive integral, C3 kernel tests, C4 the Dyson remainder, C5 visit estimates and C6 separation. The coordinator assembles the full-time operator bounds. No frozen nodes changed.
