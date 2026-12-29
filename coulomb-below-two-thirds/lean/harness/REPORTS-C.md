@@ -1533,3 +1533,7 @@ Part B, VarSup/SmoothBumps. C6 varSup_bumps_sum r bounds the sum by C_r*m^(3+r),
 ### 2026-12-29 15:31 UTC — Deduce reference regularity and error from the enlarged family
 
 Part B, VarSup/ActiveReference. varSup_active_reference h ha hD P h0 hN ht W hW hmW δ hδ hδN he obtains posterior assumptions and uniform entry estimates. No additional density regularity hypothesis on the resampled profiles. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:32 UTC — Define the common dyadic series and its normalised tilted datum
+
+Part B, VarSup/SmoothData. varSup_mesh_smooth j i on the actual indexed meshes. Defines varSupLayer, varSupSeries and the frozen varSupBackground by updating one coordinate to zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
