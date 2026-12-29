@@ -2069,3 +2069,7 @@ Part B, VarSup/BlockConclude. varSup_block_conclude P Q hcont m hm d h uses arbi
 ### 2026-12-29 19:09 UTC — Derive sublinear marginal convergence from one-sided contiguity
 
 Part B, VarSup/BlockSuffices. Under the explicit full-law event hypothesis, disjoint-block averages yield the sufficiency implication for arbitrary time sequences in [0,T], including empty marginals. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:09 UTC — Transport base and strong profiles to shifted time intervals
+
+Part B, VarSup/ShiftProfile. The translated PDE uses the identity derivative. Vlasov mass preservation at s gives the required normalization at the shifted origin. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
