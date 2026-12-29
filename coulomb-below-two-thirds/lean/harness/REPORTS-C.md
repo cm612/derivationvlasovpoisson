@@ -2194,3 +2194,7 @@ Part B, VarSup/FractionTransport. Every partial sum of a measurable vector obser
 ### 2026-12-29 19:29 UTC — Prove the partial-sample central limit theorem at the full scale
 
 Part B, VarSup/FractionPartial. The scaled empirical sum converges to the square-root-fraction multiple of the target Gaussian for all limiting fractions, including zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:29 UTC — Split product configurations into two independent blocks
+
+Part B, VarSup/FractionSplit. The split preserves the product probability and decomposes every additive observable, including at the endpoints k=0 and k=N. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
