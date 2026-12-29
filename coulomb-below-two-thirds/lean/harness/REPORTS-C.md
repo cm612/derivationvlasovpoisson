@@ -2810,3 +2810,7 @@ Part B, VarSup/ProcessMassLimit. Uses the given spectral resolution and supplies
 ### 2026-12-29 21:05 UTC — Control inverse covariances near each limiting endpoint
 
 Part B, VarSup/ProcessUnit. Two-sided invertibility at the limit and norm convergence give an eventual bound without a new uniform gap assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
+
+### 2026-12-29 21:05 UTC — Deduce spectral kernel convergence from three endpoint limits
+
+Part B, VarSup/ProcessOpLimit. At each threshold the actual finite matrix coefficients converge. The tail is then removed using the spectral mass identity, in the required order of limits. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
