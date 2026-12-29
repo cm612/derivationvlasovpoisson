@@ -2206,3 +2206,7 @@ Part B, VarSup/ProjectionBound. The measured data can live in any measurable spa
 ### 2026-12-29 19:30 UTC — Identify the retained configuration and independent discarded observation
 
 Part B, VarSup/FractionPair. The product identity is stable under measure-preserving precomposition, including transport under the reweighted particle law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:31 UTC — Pass bounded tests through the full empirical Gaussian limit
+
+Part B, VarSup/FractionFull. Backward characteristic transport handles varying evaluation times under the reference product laws, with all moment hypotheses at time zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
