@@ -1693,3 +1693,7 @@ Part B, VarSup/PicardFixedPoint. C3 VarSupPicard.uncut_first_picard_scaled hα A
 ### 2026-12-29 15:49 UTC — Choose weighted initial bounds before the frequency and active scale
 
 Part B, VarSup/PicardWeights. VarSupPicard.uncut_initial_weight_constants M C and uncut_initial_ladder M C L k give the uniform first-derivative and higher phase bounds on the open reserve. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:49 UTC — Recover joint time continuity of limiting phase derivatives
+
+Part B, VarSup/PicardTimedLimit. VarSupPicard.timed_finite_jet_limit and uncut_transport_jets pass finite derivative bounds through the limit, and restore arbitrary decay weights by characteristic transport. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
