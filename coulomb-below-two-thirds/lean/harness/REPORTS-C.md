@@ -2462,3 +2462,7 @@ Part B, VarSup/ECLevel. Uses the modified flow on the collision set and a clampe
 ### 2026-12-29 20:12 UTC — Prove joint measurability of the modified transport derivative
 
 Part B, VarSup/ECTransport. Covers both collision-free and frozen collision configurations. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:12 UTC — Prove measurability and integrability of the discarded pairing
+
+Part B, VarSup/ECDiscPair. Composes the physical kernel difference with the forward frame and integrates successively in both phase variables. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
