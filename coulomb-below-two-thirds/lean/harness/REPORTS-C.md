@@ -1737,3 +1737,7 @@ Part B, VarSup/PicardOscillation. C2 VarSupPicard.uncut_perturb_score_on_flow h�
 ### 2026-12-29 15:53 UTC — Recover parameter continuity of the velocity score from slice estimates
 
 Part B, VarSup/PicardContinuity. C5 varSup_velocity_param_continuous hp hc h2 hj z via uniform phase difference quotients, with bounded phase Hessian and continuous log values. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:54 UTC — Upgrade a single solution on its original existence interval to smooth rapid decay
+
+Part B, VarSup/PicardProfile. VarSupPicard.uncut_profile_smooth hα hT hR hK fin hf F φn φ f … for rapidly decaying smooth initial data. Uses uncut_profile_jets at every order on the same approximating sequence, with no change of time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 720000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
