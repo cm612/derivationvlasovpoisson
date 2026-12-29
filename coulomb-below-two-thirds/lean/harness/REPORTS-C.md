@@ -2302,3 +2302,7 @@ Part B, VarSup/GaussianProduct. Independence factors the characteristic function
 ### 2026-12-29 19:44 UTC — Recover white noise under the Gaussian endpoint density
 
 Part B, VarSup/CylinderWhite. The conditional law identity now holds on the entire centred Hilbert space. The smooth approximants converge simultaneously in each finite family and absolute continuity preserves the almost-sure limits. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:44 UTC — Derive independence of orthogonal Gaussian coordinate families
+
+Part B, VarSup/GaussianOrthogonal. The result applies in particular to the entire countable observed basis and a finite unobserved vector. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
