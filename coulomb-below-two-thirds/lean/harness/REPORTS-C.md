@@ -3108,3 +3108,7 @@ Part B, VarSup/ProcessQuadInc. The squared bound under the physical law is four 
 ### 2026-12-29 21:51 UTC — Check continuity and measurability of the quadratic error kernel
 
 Part B, VarSup/ProcessCompCont. Use dominated convergence for the physical compositions at fixed lower time. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:51 UTC — Discharge both regularization errors for any common-frame sequence
+
+Part B, VarSup/ProcessRegErrors. Combine the integrated force estimate with the quadratic maximal bound using alpha plus one strictly below the comparison power and that power below three. No microscopic premise needed here. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
