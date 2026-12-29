@@ -2234,3 +2234,7 @@ Part B, VarSup/ProjectionFlow. Flow composition away from collisions gives the e
 ### 2026-12-29 19:33 UTC — Control the likelihood overlap by bounded cuts
 
 Part B, VarSup/ProjectionCut. Positive cuts approach any integrable nonnegative variable in first moment. A measurable second argument suffices for the overlap lower bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
+
+### 2026-12-29 19:34 UTC — Pass bounded one- and two-time likelihood overlaps to the limit
+
+Part B, VarSup/ProjectionTest. Nonnegative bounded continuous tests give continuous bounded cuts for the one-time tilted law and for the two-time density overlap. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–C2 handle multivariate product limits and scaling, C3 the retained and discarded blocks, C4 continuity of the projected tests, C5 the density comparison and C6 the variational TV estimates. The coordinator handles likelihood approximation and the passage to the Gaussian model. The main, shifted TV and process inputs remain open.
