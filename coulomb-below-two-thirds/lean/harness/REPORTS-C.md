@@ -1389,3 +1389,7 @@ Part B, VarSup/LocalFar. C6 varSup_farT_tendsto and the underlying bounded far-k
 ### 2026-12-29 15:06 UTC — Control the spatial marginal and its velocity slices from local decay
 
 Part B, VarSup/LocalSpatial. C2 varSup_phase_spatial hbase hmeas, varSup_spatialDensity_bound hbase hmeas and varSup_spatialDensity_integrable establish marginal domination and pointwise bounds from decay on the local interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:06 UTC — Prove norm continuity of the actual pulled-back operator on the local interval
+
+Part B, VarSup/LocalContinuity. C6 varSup_pulled_continuous hbase hmeas hα hframe Tfam hrep derives continuity from local profile control, measurable slices, a Vlasov frame and the kernel representation. The small-core estimate tends to zero for α < 3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
