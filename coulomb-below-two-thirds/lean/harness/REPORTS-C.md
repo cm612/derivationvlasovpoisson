@@ -2742,3 +2742,7 @@ Part B, VarSup/ProcessCorrected. The corrected derivative splits into the self f
 ### 2026-12-29 20:55 UTC — Bound the integral over all terminal times using the stopped density
 
 Part B, VarSup/ProcessPeakMass. Level comparison and Tonelli give the full probability bound with an exp M factor. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:55 UTC — Differentiate the full subcritical correction along the particle path
+
+Part B, VarSup/ProcessCorrectedPath. The derivative includes the negative regularized pairing by differentiating the backward trace. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
