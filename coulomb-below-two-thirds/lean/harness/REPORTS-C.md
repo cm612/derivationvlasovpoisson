@@ -1369,3 +1369,7 @@ Part B, VarSup/LocalCentring. C4 varSup_local_centring D ht x y a b uses the sep
 ### 2026-12-29 15:04 UTC — Prove joint and integrated kernel integrability under local Schur bounds
 
 Part B, VarSup/LocalIntegrability. C5 varSup_local_integrable hf D ht hR controls the symmetrized kernel on time and both phase points. varSup_local_J_integrable hf D ht hR controls its time integral. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:04 UTC — Integrate the crossing gain against the two bump functions
+
+Part B, VarSup/EncounterEntry. C2 varSup_entry_lower hm hb hc hlow hx hy J hi hJ converts the 1/m neighbourhood bound to b(c W²/4⁶)² m^(α−7), using an integrable kernel and a positive initial density floor on the radius-25 ball. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
