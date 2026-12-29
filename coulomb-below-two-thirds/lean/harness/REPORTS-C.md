@@ -1985,3 +1985,7 @@ Part B, VarSup/LossEncounter. The previously private varSup_loss_negative now ha
 ### 2026-12-29 18:54 UTC — Preserve the shifted integral inequality on an open product
 
 Part B, VarSup/ShiftOpen. varSup_shift_open hf hα hΦ hs ht hst x z hsep b hb uses compactness and varSup_shift_integral_open to move the strict bound to an open rectangle. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:55 UTC — Find a negative rectangle between arbitrary starting and terminal times
+
+Part B, VarSup/ShiftEncounter. varSup_shift_encounter hf ha hΦ hu ht hut b chooses an encounter at the midpoint and controls both terms of the signed kernel on the translated interval, with only 1 < α < 3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
