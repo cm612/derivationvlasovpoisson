@@ -1713,3 +1713,7 @@ Part B, VarSup/PicardFamily. VarSupPicard.uncut_param_picard_family hα M C supp
 ### 2026-12-29 15:51 UTC — Prove the classical uncut Vlasov equation for the Picard transport
 
 Part B, VarSup/PicardClassical. C3 VarSupPicard.uncut_classical_from_flow hα hT hTδ … on [0,T] with κ=T−1 and uncut_weighted_integrability hα from the integrable phase envelope. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:51 UTC — Close the uniform derivative recurrence at every finite order
+
+Part B, VarSup/PicardRanks. C6 VarSupPicard.JointPicard.uniform_order_rank hα hJ hT hR hK hA gives rank bounds uniform over all iterates with the same lifespan and no smallness condition depending on the derivative order. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 350000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
