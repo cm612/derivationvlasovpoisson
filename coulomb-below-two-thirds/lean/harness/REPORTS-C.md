@@ -2410,3 +2410,7 @@ Part B, VarSup/ProjectionSequence. A common clipped cylinder bounds both distanc
 ### 2026-12-29 19:59 UTC — Prove the uniform Gaussian approximation from joint convergence
 
 Part B, VarSup/UniformTV. varSup_uniform_tv P h s t k hk B A hA ρ ν hρ hν applies to arbitrary size-dependent index sets and both time parameters. The joint convergence hypothesis and Gaussian coordinate laws are explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 20:04 UTC — Prove measurability of the moving terminal supremum
+
+Part B, VarSup/ECWindow. Uses continuous terminal paths and measurable representatives at fixed terminals inside the window. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
