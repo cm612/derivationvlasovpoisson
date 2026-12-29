@@ -2378,3 +2378,7 @@ Part B, VarSup/ProjectionProd. The auxiliary component has probability mass one.
 ### 2026-12-29 19:55 UTC — Construct the two-copy isonormal field at each endpoint
 
 Part B, VarSup/GaussianField. The whitened tilted field and independent original noise use P.Joint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
+
+### 2026-12-29 19:55 UTC — Bound the shifted particle projection using a clipped overlap
+
+Part B, VarSup/ProjectionParticleCut. This finite-sample estimate applies without a process limit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Gaussian decomposition, C2 numerical bounds, C3 particle projection, C4 moving endpoints, C5 product densities and C6 the common approximation. The coordinator works on the Gaussian projection. Process convergence remains an explicit input.
