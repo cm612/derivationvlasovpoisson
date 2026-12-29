@@ -2806,3 +2806,7 @@ Part B, VarSup/ProcessApprox. Uses lemma_micro_subcritical only through its expl
 ### 2026-12-29 21:01 UTC — Recover the full spectral mass by positive threshold truncation
 
 Part B, VarSup/ProcessMassLimit. Uses the given spectral resolution and supplies the Hilbert–Schmidt witness. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 21:05 UTC — Control inverse covariances near each limiting endpoint
+
+Part B, VarSup/ProcessUnit. Two-sided invertibility at the limit and norm convergence give an eventual bound without a new uniform gap assumption. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C2 handles convergence in operator norm, C4 the trace limit and C5 the spectral truncations. The coordinator handles inverse stability and the combined reduction.
