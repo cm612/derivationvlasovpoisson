@@ -2041,3 +2041,7 @@ Part B, VarSup/BlockMarginal. varSup_block_marginal hf ha hN hS t hk e combines 
 ### 2026-12-29 19:04 UTC — Transfer bounded averaged observables by one-sided contiguity
 
 Part B, VarSup/BlockTransfer. varSup_block_transfer P Q hcont g hm hb hlim uses vanishing reference second moment to control expectations under the other law, assuming the stated contiguity implication. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:04 UTC — Prove uniform necessity for the shifted Gaussian comparison
+
+Part B, VarSup/ShiftNecessary. varSup_shift_necessary hf ha D B s t hs ht hδ hgap k hk C hC ν η hν hη htv rules out a positive limiting sample fraction. The remaining transfer requires the shifted TV estimate. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
