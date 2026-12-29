@@ -2482,3 +2482,7 @@ Part B, VarSup/ECTruncated. Combines continuity in starting time and configurati
 ### 2026-12-29 20:15 UTC — Prove interval integrability of all four backward error terms
 
 Part B, VarSup/ECPath. Holds for every positive terminal time and collision-free starting configuration under the modified flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:15 UTC — Prove joint measurability of the stopped five-term envelope
+
+Part B, VarSup/ECEnvelope. The integrand is extended by zero off the integration interval. No hypothesis on the profile outside the interval is used. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
