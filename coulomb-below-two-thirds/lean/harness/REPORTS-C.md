@@ -2310,3 +2310,7 @@ Part B, VarSup/GaussianOrthogonal. The result applies in particular to the entir
 ### 2026-12-29 19:45 UTC — Combine approximations by continuous functions of finite observations
 
 Part B, VarSup/CylinderApprox. Concatenating two finite lists of observations proves closure under any continuous binary operation, including addition and subtraction of the endpoint likelihoods. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:46 UTC — Close continuous cylinder approximation under almost-sure limits
+
+Part B, VarSup/CylinderDiagonal. Diagonal approximants with summable error probabilities converge almost surely by Borel–Cantelli. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
