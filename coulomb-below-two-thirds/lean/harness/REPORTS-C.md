@@ -1429,3 +1429,7 @@ Part B, VarSup/GridReserve. C4 varSup_grid_reserve hm hc hlow hpos bounds the su
 ### 2026-12-29 15:14 UTC — Bound both actual grid Gram spectra by density and propagator control
 
 Part B, VarSup/GridSpectral. C4 varSup_grid_spectral hm hc hF hlow hu U hU supplies the initial and evolved spectra from a uniform lower bound to radius 27, an upper bound and ‖U−1‖ ≤ 1/2. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:14 UTC — Keep the actual propagator within one half of the identity uniformly
+
+Part B, VarSup/LocalSmall. C5 varSup_local_small hα hT L H E S hL hH hE hS fixes a common short interval before the profile and D. The Schur bound controls the generator and summing the local Dyson series bounds ‖U−1‖. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
