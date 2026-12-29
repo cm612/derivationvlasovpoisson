@@ -2025,3 +2025,7 @@ Part B, VarSup/BlockFlow. varSup_block_flow hα hN hS π t hZ uses the Riesz tra
 ### 2026-12-29 19:01 UTC — Identify disjoint samples under the product law
 
 Part B, VarSup/BlockProduct. varSup_block_project μ e preserves the projected product law and varSup_block_indep μ e g h gives independence on disjoint coordinate sets, including empty blocks. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
+
+### 2026-12-29 19:01 UTC — Construct growing families of disjoint marginal blocks
+
+Part B, VarSup/BlockIndices. varSup_block_indices k h gives m → ∞ with m k ≤ N. varSup_block_embeddings h and varSup_block_extend hk e supply disjoint coordinate selections and permutations. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles permutation symmetry, C2 block variance, C3 product projections, C4 contiguity of bounded averages, C5 compactness and error bounds and C6 block indices. The coordinator assembles shifted necessity and the two marginal implications. The uniform TV and unshifted contiguity inputs remain open.
