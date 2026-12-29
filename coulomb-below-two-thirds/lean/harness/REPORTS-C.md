@@ -2646,3 +2646,7 @@ Part B, VarSup/ProcessGridSample. Uses only the pointwise stopped likelihood inp
 ### 2026-12-29 20:41 UTC — Combine the Gaussian grid comparison with empirical path control
 
 Part B, VarSup/ProcessStopped. The joint grid and modulus follow from three stopped estimates. No marginal convergence is substituted for the joint law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:42 UTC — Control integrable diagonal terms under finite product laws
+
+Part B, VarSup/ProcessLLN. Projects the strong law to the exact initial configuration space. No fourth moment is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
