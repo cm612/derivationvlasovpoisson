@@ -2952,3 +2952,7 @@ Part B, VarSup/ProcessSingularConv. For alpha below two the differentiated singu
 ### 2026-12-29 21:25 UTC — Bound the spatial derivative of the backward frame
 
 Part B, VarSup/ProcessInverseFrame. Use the reverse characteristic estimate uniformly over the process interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:27 UTC — Prove spatial regularity of the transported adjoint generator
+
+Part B, VarSup/ProcessGeneratorCD. The actual uncut generator is a differentiable weighted force convolution in the characteristic frame, up to a spatial constant. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
