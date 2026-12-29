@@ -1349,3 +1349,7 @@ Part B, VarSup/EncounterMass. C2 varSup_mass_ge and varSup_mass_le under a finit
 ### 2026-12-29 15:01 UTC — Represent the local characteristic operator by its Dyson series
 
 Part B, VarSup/LocalFlow. C6 varSup_local_flow hT D and varSup_local_flow_solution hT D identify the actual propagator on [0,T+1] with the bounded extension and its series, assuming the local represented propagator data. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:02 UTC — Identify centred grid directions and their exact covariance
+
+Part B, VarSup/EncounterLp. C1 varSup_raw_coe and varSup_bump_coe identify both representatives. Under a probability law varSup_bumpLp_centred and varSup_bump_gram_entry give the centred integral and covariance identities. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
