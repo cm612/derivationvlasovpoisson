@@ -2846,3 +2846,7 @@ Part B, VarSup/ProcessFieldMax. A separate sweep for each field and a finite uni
 ### 2026-12-29 21:09 UTC — Quantify the empirical pair error at exponent seven fifths
 
 Part B, VarSup/ProcessFieldMoment. Apply the independently checked ordered-pair moment estimate and the probability space norm inequality to obtain the explicit first-moment rate of N to the power −1/14. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
+
+### 2026-12-29 21:09 UTC — Obtain a measurable terminal supremum bound from first moments
+
+Part B, VarSup/ProcessEnvelope. Use uniform meshes and Fatou to control the path supremum by the base moment plus a time increment cost. No derivative in the terminal variable is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
