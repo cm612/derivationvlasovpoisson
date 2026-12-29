@@ -2874,3 +2874,7 @@ Part B, VarSup/ProcessAdjointCurve. The physical-coordinate formulation uses the
 ### 2026-12-29 21:14 UTC — Reduce field moments to a common spatial weight
 
 Part B, VarSup/ProcessFieldMajorant. Domination of the centred kernel by a weighted constant yields both section moments and the correctly scaled product moment. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
+
+### 2026-12-29 21:14 UTC — Differentiate the adjoint samples on collision-free trajectories
+
+Part B, VarSup/ProcessFieldPath. The actual Newtonian derivative and both endpoint identities follow directly from the physical test equations. The same velocity derivative applies for every particle count. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the terminal supremum, C2 the maximal estimate, C3 and C5 pair moments, C4 the force decomposition and C6 force integrability. The coordinator combines the field bounds.
