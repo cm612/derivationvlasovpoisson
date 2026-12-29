@@ -1309,3 +1309,7 @@ Part B, VarSup/EncounterScore. C6 varSup_encounter_score he hcos hcos' hp hq hA 
 ### 2026-12-29 14:56 UTC — Fix the common velocity geometry and recover initial compactness
 
 Part B, VarSup/EncounterWindow. Coordinator varSup_directions L₀ chooses directions before the profile and mesh. Under the local VarSupWindow assumptions, VarSupWindow.back H hσ z hz bounds both pulled-back marks by 10 using only the field and time estimates. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:57 UTC — Control perturbations of both initial marks in a crossing
+
+Part B, VarSup/EncounterPerturb. C3 varSup_crossing_perturb H hr hσ hε hp hz hz' gives the full trajectory and velocity tolerances throughout [0,t] for marks within ε of the witness, provided 2Bε ≤ δr. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
