@@ -2093,3 +2093,7 @@ Part B, VarSup/LaplaceScalar. For every a > -1 the exponential of -a(X²-1)/2 is
 ### 2026-12-29 19:12 UTC — Find a common exponent above one for spectral truncations
 
 Part B, VarSup/LaplaceExponent. The negative spectral edge stays strictly above -1 after a single rescaling by p > 1. The resulting logarithmic series remains summable by quadratic domination. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:14 UTC — Compute the Laplace transform of every finite spectral sum
+
+Part B, VarSup/LaplaceFinite. Independence and the scalar Gaussian transform give integrability and an exact product formula for every admissible exponent p. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
