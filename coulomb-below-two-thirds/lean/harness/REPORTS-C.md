@@ -2964,3 +2964,7 @@ Part B, VarSup/ProcessGenBounds. Bound values and derivatives by the generator e
 ### 2026-12-29 21:28 UTC — Prove a terminal increment bound for time-integrated derivatives
 
 Part B, VarSup/ProcessParamLip. Split at the earlier terminal time and differentiate the difference on the common interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
+
+### 2026-12-29 21:29 UTC — Differentiate the transported Dyson solution along forced trajectories
+
+Part B, VarSup/ProcessDysonChain. A shrinking-interval integral isolates the running-time derivative. The backward frame chain rule gives the spatial term. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C6 handle frame and Dyson derivatives, C2 the test increments, C3 the generator, C4 the chain rule, C5 differentiation under the time integral. The coordinator assembles the actual adjoint curve.
