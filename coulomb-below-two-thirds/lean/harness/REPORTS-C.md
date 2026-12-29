@@ -1541,3 +1541,7 @@ Part B, VarSup/SmoothData. varSup_mesh_smooth j i on the actual indexed meshes. 
 ### 2026-12-29 15:32 UTC — Identify both nonlinear Fisher matrices with the propagated grid
 
 Part B, VarSup/ActiveGram. C3 varSup_active_gram hα hκ h ha hD hH hS hη U ht uses regularity and the centred initial score only. No time-evolved Gram identity is assumed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000,maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:33 UTC — Construct regular lines independently of the initial score formula
+
+Part B, VarSup/ActiveLine. varSup_regular_line phys vel jets ha hD hH hS hη i before identifying the initial tilt. This lets mass differentiation supply zero mean independently. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
