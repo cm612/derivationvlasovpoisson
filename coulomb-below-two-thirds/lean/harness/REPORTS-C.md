@@ -1936,3 +1936,7 @@ Part B, VarSup/LossDiverges. varSup_loss_diverges ha hσ F e W A he heW hA hm hb
 ### 2026-12-29 18:41 UTC — Pull encounter estimates back to the initial marks
 
 Part B, VarSup/LossPair. varSup_loss_physical hf hΦ hσ hs p q fixes the sign and time convention. varSup_loss_pair_bound hf ha hΦ hσ and varSup_loss_pair_limit hf ha hΦ hσ x v v’ e he hor u transport the envelope and limit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 supplied the dyadic and generator bounds, C2 the dilation argument, C3 stability and tests, C4 the Dyson and row bounds, C5 the shell summation and C6 the encounter limit. The coordinator is checking their assembly. No frozen nodes changed.
+
+### 2026-12-29 18:44 UTC — Force an arbitrarily negative first term on a nonempty open rectangle
+
+Part B, VarSup/LossEncounter. varSup_loss_encounter hf ha hΦ ht b chooses a fast transverse encounter at t/2, pulls it back, and obtains the strict bound for every prescribed b. This step holds for all 1 < α < 3. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 supplied the dyadic and generator bounds, C2 the dilation argument, C3 stability and tests, C4 the Dyson and row bounds, C5 the shell summation and C6 the encounter limit. The coordinator is checking their assembly. No frozen nodes changed.
