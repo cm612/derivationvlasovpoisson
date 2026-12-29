@@ -2566,3 +2566,7 @@ Part B, VarSup/OverlapConclusion. For N positive apply varSup_overlap hf.toBaseP
 ### 2026-12-29 20:30 UTC — Define stopped grid approximations and the time modulus
 
 Part B, VarSup/ProcessData. The stopped prefix includes the first hitting time. Grid laws in this criterion are joint, with approximants evaluated without stopping. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:30 UTC — Choose a finite left grid for stopped comparisons
+
+Part B, VarSup/ProcessGrid. Compact sets of limit paths admit one common modulus. The grid always samples the observed prefix from the left. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
