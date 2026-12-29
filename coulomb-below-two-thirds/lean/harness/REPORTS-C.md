@@ -1317,3 +1317,7 @@ Part B, VarSup/EncounterPerturb. C3 varSup_crossing_perturb H hr hσ hε hp hz h
 ### 2026-12-29 14:57 UTC — Count the separated crossing pairs on a covering net
 
 Part B, VarSup/EncounterMany. C4 varSup_crossing_many H hr hm hC hcov combines the pullback, disjointness and packing proofs for a VarSupWindow. The net covers the fixed initial ball of radius 10. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 14:58 UTC — Obtain the signed integrated physical interaction from stable trajectories
+
+Part B, VarSup/EncounterSigned. Coordinator varSup_crossing_signed hα H hr hr' hσ h proves the bound L r^(1−α)/8192. The pointwise separation proves noncollision and continuity on the full interval. The independent audit of the first 15 encounter modules found no sign, import or axiom issue. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
