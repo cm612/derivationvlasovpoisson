@@ -2834,3 +2834,7 @@ Part B, VarSup/ProcessGramLimit. Decompose the Gram increment into left and righ
 ### 2026-12-29 21:08 UTC — Pass from the propagator difference to the covariance difference
 
 Part B, VarSup/ProcessPropLimit. The input now concerns just the regularized minus unregularized evolution. It requires neither individual propagator to be Hilbert–Schmidt. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
+
+### 2026-12-29 21:08 UTC — Assemble the joint process theorem from the microscopic estimate and analytic bounds
+
+Part B, VarSup/ProcessReduction. Replaces both stopped likelihood hypotheses with a stopped field estimate, the explicit microscopic conclusion, two regularization errors and a fixed-time evolution difference bound. The conclusion covers weak convergence and the uniform empirical residual. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
