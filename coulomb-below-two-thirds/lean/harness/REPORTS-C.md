@@ -3028,3 +3028,7 @@ Part B, VarSup/ProcessRegSchur. Apply the Schur test to the common physical Ries
 ### 2026-12-29 21:39 UTC — Bound the generator primitive in Hilbert–Schmidt norm
 
 Part B, VarSup/ProcessPrimitiveHS. An auxiliary subcritical power controls the absolute time integral in each column. Kernel representation identifies that integral with the operator primitive. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:41 UTC — Represent the generator difference by a common measurable kernel
+
+Part B, VarSup/ProcessDifference. Difference under the integral is justified by both Schur bounds. The time slices are controlled by a common auxiliary exponent. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
