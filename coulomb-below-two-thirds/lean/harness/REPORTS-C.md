@@ -1305,3 +1305,7 @@ Part B, VarSup/EncounterSeparated. C3 varSup_crossing_disjoint hX hE hb hθ ht h
 ### 2026-12-29 14:56 UTC — Keep the normalized score difference in the transverse cone
 
 Part B, VarSup/EncounterScore. C6 varSup_encounter_score he hcos hcos' hp hq hA combines the two cosine windows with a normalized score approximation. varSup_encounter_score_time transfers the initial approximation under the stated velocity and score drift bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:56 UTC — Fix the common velocity geometry and recover initial compactness
+
+Part B, VarSup/EncounterWindow. Coordinator varSup_directions L₀ chooses directions before the profile and mesh. Under the local VarSupWindow assumptions, VarSupWindow.back H hσ z hz bounds both pulled-back marks by 10 using only the field and time estimates. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
