@@ -2562,3 +2562,7 @@ Part B, VarSup/OverlapBound. The bound uses the product-law integrals of the mic
 ### 2026-12-29 20:27 UTC — Deduce the uniform overlap bound from the Coulomb correction
 
 Part B, VarSup/OverlapConclusion. For N positive apply varSup_overlap hf.toBaseProfile (lemma_micro_coulomb hf). The sole microscopic input remains explicit. The frozen module supplies the zero case. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the log-density derivative, C2 extraction of rates, C3 the TV bound, C4 time integration, C5 the one-particle term and C6 the change of density. The coordinator assembles the uniform-over-flows argument and measurable versions.
+
+### 2026-12-29 20:30 UTC — Define stopped grid approximations and the time modulus
+
+Part B, VarSup/ProcessData. The stopped prefix includes the first hitting time. Grid laws in this criterion are joint, with approximants evaluated without stopping. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
