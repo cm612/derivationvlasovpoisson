@@ -3124,3 +3124,7 @@ Part B, VarSup/ProcessMicroB. Symmetrize the finite Schur bound for the physical
 ### 2026-12-29 21:55 UTC — Bound the zero-correction error for square-integrable differences
 
 Part B, VarSup/ProcessMicroZero. The second moment yields integrability and a common first-moment bound for every particle count. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C3 and C6 cover the symmetrized kernel and its square, the coordinator the microscopic limit. C1, C2, C4 and C5 completed the regularization argument. Independent audit on the eight consumers.
+
+### 2026-12-29 21:56 UTC — Prove the uniform finite-variance microscopic error estimate
+
+Part B, VarSup/ProcessMicroL2. Bound the square of the symmetrized generator error by an auxiliary Riesz power strictly below three. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C3 and C6 cover the symmetrized kernel and its square, the coordinator the microscopic limit. C1, C2, C4 and C5 completed the regularization argument. Independent audit on the eight consumers.
