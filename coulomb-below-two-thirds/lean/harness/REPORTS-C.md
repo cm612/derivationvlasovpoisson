@@ -1281,3 +1281,7 @@ Part B, VarSup/EncounterVelocity. C6 varSup_encounter_velocity hθ hθ' L₀ cho
 ### 2026-12-29 14:53 UTC — Pull the crossing box back to the initial product law
 
 Part B, VarSup/EncounterPullback. C5 varSup_crossing_volume hX hf hc hlow hv hv' he hd hr gives mass ≥ c² δ⁹ W⁴ r³ by preservation of both factors and a density lower bound on the radius-four ball. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
+
+### 2026-12-29 14:53 UTC — Control two trajectories and both velocity errors through a crossing
+
+Part B, VarSup/EncounterStability. C3 varSup_encounter_stability hX hE hb hθ hδ hd hr hEt hσ z z' v v' e w hw hv hv' hy s hs gives the trajectory tolerance from the two crossing states and E*t ≤ δ. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node is open. C1–C2 cover lattice and packing, C3–C4 stability and counting, C5–C6 pullback and score geometry. Coordinator assembles the physical estimates.
