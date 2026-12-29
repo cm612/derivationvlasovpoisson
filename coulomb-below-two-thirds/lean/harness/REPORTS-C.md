@@ -1341,3 +1341,7 @@ Part B, VarSup/LocalRows. C6 varSup_local_rows hα hT L C hL hC allows any T+1 >
 ### 2026-12-29 15:01 UTC — Dominate the local signed generator by the frame kernel
 
 Part B, VarSup/LocalGenerator. C5 varSup_local_generator hα E S hE hS gives the uniform Schur estimate and the representation of the negative generator from local continuity, propagator data, row, field and score bounds. The exponent is retained for compatibility. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
+
+### 2026-12-29 15:01 UTC — Bound the masses of the normalized bump functions from both sides
+
+Part B, VarSup/EncounterMass. C2 varSup_mass_ge and varSup_mass_le under a finite initial measure and local lower and upper density bounds give both constants times m⁻³. The bounded bump integrability lemma works for every finite measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical theorem remains open. C1–C2 handle smooth bumps and weights, C3–C4 the buffered crossing and count, C5–C6 the local operator bounds. Coordinator assembles the entries and short-time reduction.
