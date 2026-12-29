@@ -1577,3 +1577,7 @@ Part B, VarSup/SmoothMeas. C4 varSup_series_meas, varSup_datum_meas L and varSup
 ### 2026-12-29 15:36 UTC — Disambiguate smooth series and operator series in the joint import
 
 Part B, VarSup/SmoothSeries. The dyadic bound is named varSup_smooth_series_bound D r to avoid a name collision with the propagator estimate. Statement unchanged. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
+
+### 2026-12-29 15:37 UTC — Obtain posterior information on a fixed infinite parameter space
+
+Part B, VarSup/ActiveInformation. varSup_active_information hα hκ L H E S c F D d hL hH hE hS hc hF hD hf W hW hmW δ hδ gives VarSupInformation for both choices. Remaining hf is VarSupSlices for the true nonlinear solution of the infinite initial tilt, with uniform physical estimates, velocity-score continuity and parameter jets. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node stays open. C1 and C2 work on initial data, C3 and C4 on the Fisher and posterior transfer, C5 and C6 on smooth perturbations. Coordinator assembles uniform estimates.
