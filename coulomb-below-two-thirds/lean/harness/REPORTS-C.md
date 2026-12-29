@@ -2936,3 +2936,7 @@ Part B, VarSup/ProcessAuxUniform. The gain between two admissible exponents abso
 ### 2026-12-29 21:23 UTC — Control spatial derivatives of test increments
 
 Part B, VarSup/ProcessTestLip. The time derivative is Lipschitz in phase. A scalar mean value estimate controls the difference of spatial derivatives without a mixed partial interchange. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
+
+### 2026-12-29 21:23 UTC — Differentiate the backward frame along an arbitrary forced curve
+
+Part B, VarSup/ProcessFlowDeriv. The unforced characteristic gives a constant composition. Subtract its derivative to isolate the acceleration mismatch. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles scaling, C2 the projection identity, C3 the smooth convolution and C6 the terminal increment. The coordinator handles the singular limit and the field assembly.
