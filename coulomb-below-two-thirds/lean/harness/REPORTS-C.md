@@ -3140,3 +3140,7 @@ Part B, VarSup/ProcessOuterIBP. Apply the base-profile velocity identity to a bo
 ### 2026-12-29 21:59 UTC — Prove the microscopic estimate below the variance threshold
 
 Part B, VarSup/ProcessMicroFinite. Range strictly between one and three halves. Zero correction, common estimate in N and time, full one-sided radius limit. No claim at or above the endpoint. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 21:59 UTC — Bound the centred outer force in second moment uniformly in time
+
+Part B, VarSup/ProcessOuterRad. Combine radial integration on the annulus with the uniform spatial and first-moment estimates. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
