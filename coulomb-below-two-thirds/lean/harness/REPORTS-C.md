@@ -2992,3 +2992,7 @@ Part B, VarSup/ProcessHSIntegral. Finite basis sums and the integral square ineq
 ### 2026-12-29 21:34 UTC — Integrate by parts in the two propagators
 
 Part B, VarSup/ProcessPerturb. Differentiating the product with the primitive inserted leaves two terms, each containing that small primitive. This identity requires only operator norm continuity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
+
+### 2026-12-29 21:35 UTC — Prove both propagator derivatives and a common exponential bound
+
+Part B, VarSup/ProcessPropDeriv. Clamping the generator and using uniqueness identifies the operator derivatives, including differentiation in the base point. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
