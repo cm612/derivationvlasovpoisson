@@ -2850,3 +2850,7 @@ Part B, VarSup/ProcessFieldMoment. Apply the independently checked ordered-pair 
 ### 2026-12-29 21:09 UTC — Obtain a measurable terminal supremum bound from first moments
 
 Part B, VarSup/ProcessEnvelope. Use uniform meshes and Fatou to control the path supremum by the base moment plus a time increment cost. No derivative in the terminal variable is required. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
+
+### 2026-12-29 21:11 UTC — Control the empirical kernel over the terminal parameter
+
+Part B, VarSup/ProcessFieldEnvelope. The section and increment estimates with exponent seven fifths imply a measurable majorant with vanishing first moment uniformly over the terminal times. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C6 handles Gram matrices, C1 terminal suprema, C2 stopped field control and C3 the centred pair moments. The coordinator assembles the process estimates.
