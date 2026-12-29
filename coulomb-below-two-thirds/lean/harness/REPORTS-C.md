@@ -1965,3 +1965,7 @@ Part B, VarSup/ShiftWeak. varSup_shift_weak ν η h f hf uses the TV bound on pr
 ### 2026-12-29 18:51 UTC — Prove continuity and injectivity of finite Gaussian covariance laws
 
 Part B, VarSup/ShiftGaussian. varSup_shift_gaussian and varSup_shift_gaussian_covariance_eq use the characteristic function and covariance of each finite Gaussian projection. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:51 UTC — Separate covariance operators using finite coordinate matrices
+
+Part B, VarSup/ShiftBasis. varSup_shift_basis B A C h identifies the operators on the dense span. varSup_shift_covMatrix_tendsto gives convergence of the finite matrices. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
