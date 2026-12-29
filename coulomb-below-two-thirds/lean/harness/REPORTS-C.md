@@ -1761,3 +1761,7 @@ Part B, VarSup/PicardUniform. VarSupPicard.uncut_information_profiles hα M hM C
 ### 2026-12-29 15:58 UTC — Derive all encounter and physical bounds from the uniform solution
 
 Part B, VarSup/PicardPhysicalBounds. C3 VarSupPicard.Estimates.physical h ht hK hA hW hosc on every shorter interval including its endpoints, using radius 27 for the lower bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
+
+### 2026-12-29 15:59 UTC — Prove joint measurability under stability on enlarged boxes
+
+Part B, VarSup/PicardWideMeas. C4 varSup_wide_meas from positive continuous phase slices, zero extension and logarithmic comparison. varSup_update_wide allows every posterior coordinate on the larger box. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 100000. The supercritical node stays open. C1 and C2 work on field and transport, C3 on the fixed point, C4 on stability, C5 on smooth inputs, C6 on the Picard step. Coordinator assembles the common existence time and order estimates.
