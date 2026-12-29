@@ -2470,3 +2470,7 @@ Part B, VarSup/ECDiscPair. Composes the physical kernel difference with the forw
 ### 2026-12-29 20:13 UTC — Obtain a measurable representative of both quadratic suprema
 
 Part B, VarSup/ECQuadSup. Holds jointly in starting time and configuration for the whole integration window. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
+
+### 2026-12-29 20:13 UTC — Combine the three parts of the discarded backward error
+
+Part B, VarSup/ECDiscarded. Shows joint measurability on all configurations with the modified particle flow. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles measurable suprema, C2 the discarded quadratic term, C3 free transport, C4 the kernel pairing, C5 the stopping event, C6 the force term. The coordinator works on a stopped bound requiring measurability only in the profile interval.
