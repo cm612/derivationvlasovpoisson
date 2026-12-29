@@ -2278,3 +2278,7 @@ Part B, VarSup/CylinderParticle. The exact density and transport identities give
 ### 2026-12-29 19:40 UTC — Pass isonormal coordinates to limits in probability
 
 Part B, VarSup/CylinderContinuity. Continuity in the Hilbert norm gives convergence in measure and a strictly increasing subsequence converging almost everywhere. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
+
+### 2026-12-29 19:41 UTC — Identify the tilted Gaussian field on smooth centred tests
+
+Part B, VarSup/CylinderSmooth. Under Joint, the exact clipped likelihood bound and product central limit theorem give one-sided domination of the tilted smooth field by the Gaussian law. Normalization yields equality of the measures. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the test-vector moments, C2 isonormal laws, C3 the process interface, C4 joint convergence of bounded tests, C5 normalization and C6 density of the observation family. The coordinator works on the Gaussian likelihood identification. Process convergence is still open.
