@@ -2638,3 +2638,7 @@ Part B, VarSup/ProcessGridLimit. Finite spectral polynomials approximate the sec
 ### 2026-12-29 20:39 UTC — Control the empirical modulus for all adjoint tests together
 
 Part B, VarSup/ProcessAdjointModulus. This bound is uniform over sample size and permits any continuous representative from the frozen statement. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:40 UTC — Control the particle approximation on a finite stopped grid
+
+Part B, VarSup/ProcessGridSample. Uses only the pointwise stopped likelihood input and the stopped field error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
