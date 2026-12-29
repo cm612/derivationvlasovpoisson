@@ -2778,3 +2778,7 @@ Part B, VarSup/ProcessErrorCost. The total product-law first moment is at most f
 ### 2026-12-29 20:58 UTC — Control the one-particle term for subcritical profiles
 
 Part B, VarSup/ProcessSelf. The product-law first moment tends to zero uniformly in time by velocity centring and independence. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:59 UTC — Control the uniform likelihood discrepancy including both endpoint corrections
+
+Part B, VarSup/ProcessFixedBound. For any fixed positive radius the probability estimate keeps all constants and the upper likelihood barrier explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
