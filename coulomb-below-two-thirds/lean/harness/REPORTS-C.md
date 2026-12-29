@@ -2654,3 +2654,7 @@ Part B, VarSup/ProcessLLN. Projects the strong law to the exact initial configur
 ### 2026-12-29 20:42 UTC — Deduce both process conclusions from three stopped estimates
 
 Part B, VarSup/ProcessConclusion. Use varSup_process P hx hy hym he hl hp with stopped field error, log-likelihood modulus and pointwise comparison. These three analytic inputs remain explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:42 UTC — Extend the pair statistic variance bound to unbounded kernels
+
+Part B, VarSup/ProcessPairL2. Requires square integrability and separate centring. The comparison holds without symmetry and includes the empty configuration. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
