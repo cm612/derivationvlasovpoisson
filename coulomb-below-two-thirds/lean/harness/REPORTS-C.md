@@ -2105,3 +2105,7 @@ Part B, VarSup/LikelihoodLaw. Positivity gives the exact reciprocal density rati
 ### 2026-12-29 19:14 UTC — Pass bounded likelihood tests through moving evaluation times
 
 Part B, VarSup/LikelihoodTests. Pairing path laws with the deterministic Dirac times proves weak convergence of the evaluations on arbitrary varying sample spaces. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
+
+### 2026-12-29 19:15 UTC — Derive two event bounds from a normalized likelihood
+
+Part B, VarSup/LikelihoodIneq. Truncating the density at K in one direction and K times the density at one in the other isolates the bounded continuous tests needed for contiguity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the scalar Gaussian integral, C2 independence of orthonormal coordinates, C3 shifted profiles, C4 bounded test convergence, C5 spectral summability and C6 likelihood estimates. The coordinator assembles the dichotomy in isolation and checks the probabilistic implications. Main TV, shifted TV and process convergence remain open.
