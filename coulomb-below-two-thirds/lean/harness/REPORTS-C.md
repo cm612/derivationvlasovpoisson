@@ -3210,3 +3210,7 @@ Part B, VarSup/ProcessGradW. Use the weighted visit estimate and integrate the r
 ### 2026-12-29 22:10 UTC — Reduce the short microscopic estimate to IndM3 alone
 
 Part B, VarSup/ProcessMicroShort. Apply the existing shell estimates, the new IndOuter proof and the independent dyadic summation below nine minus the square root of 51. IndM3 is explicit. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
+
+### 2026-12-29 22:11 UTC — Transfer the differentiated integrand bound to the shell velocity gradient
+
+Part B, VarSup/ProcessGradDeriv. The pointwise majorant on mshDv is the explicit input. Integrability, differentiation and the operator norm step are supplied. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 on the finite-variance limit, C2 on integration by parts, C3 on the outer radial integral. C4–C6 prepare kernel and triple bounds. Coordinator on downstream checks and outer assembly.
