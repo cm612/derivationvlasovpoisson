@@ -1413,3 +1413,7 @@ Part B, VarSup/LocalPropagator. C6 varSup_local_propagator h hα hframe hC hC0 h
 ### 2026-12-29 15:10 UTC — Bound each uncentred bump second moment uniformly in the mesh
 
 Part B, VarSup/GridSquare. C2 varSup_grid_square hm hc hF hlow hu i gives lower c W²/4096 and upper F W² from the local lower density and global upper density bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:11 UTC — Bound the centred grid Gram matrix by diagonal moments and a mass reserve
+
+Part B, VarSup/GridFrame. C1 varSup_grid_frame hm c C r hc hr hlo hup hmass yields spectral bounds (1−r)c and C by disjointness of the supports and weighted Cauchy–Schwarz. Requires the stated reserve bound. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
