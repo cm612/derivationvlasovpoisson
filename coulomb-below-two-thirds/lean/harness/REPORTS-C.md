@@ -1409,3 +1409,7 @@ Part B, VarSup/LocalForceMean. C3 varSup_force_mean h hα hmeas ht x gives integ
 ### 2026-12-29 15:10 UTC — Construct a centred represented propagator on the original short-time frame
 
 Part B, VarSup/LocalPropagator. C6 varSup_local_propagator h hα hframe hC hC0 hD proves existence on the specified frame from VarSupLocal, C² slices and weighted derivative control. It discharges the operator existence assumption without needing a continuation beyond the actual interval. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 200000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
+
+### 2026-12-29 15:10 UTC — Bound each uncentred bump second moment uniformly in the mesh
+
+Part B, VarSup/GridSquare. C2 varSup_grid_square hm hc hF hlow hu i gives lower c W²/4096 and upper F W² from the local lower density and global upper density bounds. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 150000. The supercritical node is open. C1/C3 work on the two kernel means, C2/C4 on weights and entry assembly, C5/C6 on the local linearised generator. Coordinator connects the local entries and spectral gap.
