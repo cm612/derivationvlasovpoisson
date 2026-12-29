@@ -2626,3 +2626,7 @@ Part B, VarSup/ProcessModulus. The square increment estimate gives a probability
 ### 2026-12-29 20:38 UTC — Specify the stopped scalar and empirical estimates for the joint limit
 
 Part B, VarSup/ProcessCriteria. The pointwise input uses first the sample limit and then the spectral cutoff limit. The empirical residual is transferred using a high barrier. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:39 UTC — Identify the measured particle paths and their adjoint initial values
+
+Part B, VarSup/ProcessSample. Uses the stated zero default on collisions and the identity of the backward characteristics at time zero. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
