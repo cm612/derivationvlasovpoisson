@@ -3012,3 +3012,7 @@ Part B, VarSup/ProcessFieldDifference. Both the force and its centring field adm
 ### 2026-12-29 21:37 UTC — Construct the regularized evolution over the prescribed frame
 
 Part B, VarSup/ProcessCommonBase. The operator, propagator and backward solution use the same base family as the chosen linearized data. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:37 UTC — Estimate the evolution difference by the generator primitive
+
+Part B, VarSup/ProcessPerturbHS. Hilbert–Schmidt ideal bounds and the perturbation identity give the explicit coefficient M plus two times t times M cubed. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
