@@ -2001,3 +2001,7 @@ Part B, VarSup/ShiftContinuity. varSup_shift_continuous hf D uses propagator uni
 ### 2026-12-29 18:56 UTC — Represent the shifted propagator by a signed expansion
 
 Part B, VarSup/ShiftExpansion. varSup_shift_expansion hf ha D hs ht hst identifies every time-ordered coefficient after translating time by s. The generator is clamped only outside the profile. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 480000. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
+
+### 2026-12-29 18:57 UTC — Prove that every shifted covariance fixes constants
+
+Part B, VarSup/ShiftFixes. varSup_shift_fixes D hs ht uses composition and preservation of the average at time zero, covering both time orders. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles weak convergence from TV, C2 Gaussian projections, C3 basis separation, C4 shifted operators, C5 time translation and C6 shifted encounters. The coordinator handles the interval and compactness arguments.
