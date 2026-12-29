@@ -3080,3 +3080,7 @@ Part B, VarSup/ProcessCompL2. Apply the Schur test to each row and use invarianc
 ### 2026-12-29 21:49 UTC — Transport the operator estimate to the physical kernel
 
 Part B, VarSup/ProcessPhysL2. Use the product of backward characteristics and the exact Hilbert–Schmidt kernel identity. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
+
+### 2026-12-29 21:49 UTC — Make the physical generator error small in Schur norm
+
+Part B, VarSup/ProcessQSmall. The error is separately centred and the comparison exponent may be any larger Riesz exponent below three. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 cover the time-integrated and pointwise kernel bounds, C3 the scalar pairing, C4 and C5 Hilbert–Schmidt increments, C6 the kernel composition estimate. The coordinator combines the estimates.
