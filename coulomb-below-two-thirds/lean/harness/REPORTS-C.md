@@ -2984,3 +2984,7 @@ Part B, VarSup/ProcessAdjointReal. Realize the physical transport family with th
 ### 2026-12-29 21:33 UTC — Allow the absolute primitive estimate at an auxiliary exponent
 
 Part B, VarSup/LossShells. The velocity visits pertain to the original characteristic flow. The singularity in the shell sum can independently have any exponent strictly between one and two. The previous public statement is preserved. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). maxHeartbeats 300000,maxHeartbeats 350000,maxHeartbeats 500000. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
+
+### 2026-12-29 21:33 UTC — Integrate Hilbert–Schmidt bounds under operator norm continuity
+
+Part B, VarSup/ProcessHSIntegral. Finite basis sums and the integral square inequality suffice, without continuity in the stronger norm. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the Hilbert–Schmidt integral, C2 the propagator derivatives, C3 the perturbation identity. The coordinator develops the primitive kernel estimates.
