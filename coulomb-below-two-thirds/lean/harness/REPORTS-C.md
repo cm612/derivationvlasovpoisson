@@ -2606,3 +2606,7 @@ Part B, VarSup/ProcessLocalize. Transfers mass from a compact set of limit paths
 ### 2026-12-29 20:35 UTC — Obtain one Gaussian limit for the empirical and quadratic coordinates
 
 Part B, VarSup/ProcessJoint. The proof uses a single finite vector for the entire grid and all retained spectral directions. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:35 UTC — Control path increments by normalized partition energies
+
+Part B, VarSup/ProcessMesh. The proof uses arbitrary continuous paths, a left mesh and Cauchy–Schwarz. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
