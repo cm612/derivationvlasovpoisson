@@ -3020,3 +3020,7 @@ Part B, VarSup/ProcessPerturbHS. Hilbert–Schmidt ideal bounds and the perturba
 ### 2026-12-29 21:38 UTC — Transfer uniform primitive estimates to propagator differences
 
 Part B, VarSup/ProcessPropHS. The constant depends only on the time horizon and a common operator bound for the generators. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
+
+### 2026-12-29 21:38 UTC — Bound regularized generators uniformly in operator norm
+
+Part B, VarSup/ProcessRegSchur. Apply the Schur test to the common physical Riesz majorant along the transported measure. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles Hilbert–Schmidt integration, C2 propagator estimates, C3 integration by parts, C4 common base data, C5 the primitive and C6 the generator difference. The coordinator combines the estimates.
