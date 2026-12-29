@@ -2642,3 +2642,7 @@ Part B, VarSup/ProcessAdjointModulus. This bound is uniform over sample size and
 ### 2026-12-29 20:40 UTC — Control the particle approximation on a finite stopped grid
 
 Part B, VarSup/ProcessGridSample. Uses only the pointwise stopped likelihood input and the stopped field error. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 20:41 UTC — Combine the Gaussian grid comparison with empirical path control
+
+Part B, VarSup/ProcessStopped. The joint grid and modulus follow from three stopped estimates. No marginal convergence is substituted for the joint law. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 handles the grid estimates, C2 the empirical modulus, C3 square-integrable pair kernels, C4 the adjoint coordinates, C5 the finite spectral identity and C6 the missing diagonal. The coordinator assembles the process reductions.
