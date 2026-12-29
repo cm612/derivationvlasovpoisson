@@ -2802,3 +2802,7 @@ Part B, VarSup/ProcessRegNorm. The representative and Hilbert–Schmidt witness 
 ### 2026-12-29 21:01 UTC — Prove stopped likelihood approximation from the microscopic statement and regularization bounds
 
 Part B, VarSup/ProcessApprox. Uses lemma_micro_subcritical only through its explicit conclusion. Remaining analytic estimates are the pairing and the terminal-uniform quadratic errors for the discarded kernel. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
+
+### 2026-12-29 21:01 UTC — Recover the full spectral mass by positive threshold truncation
+
+Part B, VarSup/ProcessMassLimit. Uses the given spectral resolution and supplies the Hilbert–Schmidt witness. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 and C2 handle the probability estimates, C3 the kernel time bound, C4 the trace term, C5 spectral convergence and C6 removal of the diagonal. The coordinator assembles the process reductions.
