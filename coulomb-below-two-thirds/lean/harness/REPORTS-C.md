@@ -2574,3 +2574,11 @@ Part B, VarSup/ProcessGrid. Compact sets of limit paths admit one common modulus
 ### 2026-12-29 20:31 UTC — Prove the joint CLT for centred square-integrable observations
 
 Part B, VarSup/ProcessCLT. No boundedness or smoothness of the finite vector of coordinates is assumed. The limit uses the supplied isonormal process. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 works on the joint CLT, C2 on the finite left grid, C3 on the upper barrier, C4 on empirical moduli, C5 on the spectral approximation and C6 on the path law. The coordinator handles compact localization and removal of the stop.
+
+### 2026-12-29 20:31 UTC — Record the independently audited overlap reduction
+
+Part B, theorem_overlap (TeX 225–233 and 368–429). Conditional reduction only. Use the 16 VarSup/Overlap modules through 94065bc1. In the consumer import RieszChaos.Estimates.Micro and RieszChaos.ProofsB.VarSup.OverlapConclusion. After intro ε hε take ⟨C,hC,h⟩ from ProofsB.varSup_overlap hf.toBaseProfile (lemma_micro_coulomb hf) ε hε. At positive N the proof term is h N (Nat.pos_of_ne_zero hN) S hS s t hs hst ht with hN : N ≠ 0. At zero rewrite by tvDistPaper_particleLaw_productLaw_zero S hS f s t and overlapError_zero.
+
+The full frozen file compiled in isolation. Independent audit confirmed the exact statement and sole open dependency lemma_micro_coulomb. All 22 support results and the explicit-premise version use only propext, Classical.choice and Quot.sound. Nanoda checked 52,426 declarations for the latter. The actual consumer inherits sorryAx from the open microscopic estimate. No frozen files changed.
+
+Next, for theorem_process C1 handles the joint CLT, C2 the left grid, C3 the barrier argument, C4 empirical moduli, C5 the spectral truncation and C6 weak convergence. The coordinator handles localization and removal of the stop.
