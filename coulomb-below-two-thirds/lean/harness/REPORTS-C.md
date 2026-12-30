@@ -3630,3 +3630,7 @@ Part B, Cut.CutSymmetry. cut_P_symmetric_conditional uses exchange symmetry and 
 ### 2026-12-30 15:49 UTC — Bound the conditional cost of deleting intersecting blocks
 
 Part B, Cut.PackDelete. cut_pack_delete uses a uniform bound on the signed remaining packings after one further selection. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Prove the differential form of the two-visit product estimate
+
+Part B, Cut.TwoVisitDerivative. cut_twoVisit_fderiv uses the ordered distinct-pair sum to control a directional derivative. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
