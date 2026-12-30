@@ -3506,3 +3506,7 @@ Part B, M3.MarkUniform. The estimates apply to the base mark and the opposite ma
 ### 2026-12-30 15:37 UTC — Integrate conditional velocity jets for the primitive and drift
 
 Part B, M3.VelocityIntegrals. mthree_velocity_integrals hf hα hΦ hχ hC hvel hr hrh hh1 hs x y retains all three orders, including the drift endpoint. The preceding MarkUniform result is conditional on the primitive jets. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 250000.
+
+### 2026-12-30 15:37 UTC — Transfer conditional spatial and mixed jets to a triangular average
+
+Part B, M3.SpatialIntegral. mthree_spatial_integral obtains C¹ velocity regularity of the spatial derivative with the integrated envelope and its mixed multiple. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
