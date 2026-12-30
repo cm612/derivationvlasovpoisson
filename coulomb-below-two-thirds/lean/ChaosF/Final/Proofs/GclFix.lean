@@ -75,7 +75,7 @@ theorem gcl_lint_map {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : 
     have hfun : (fun Z : Config N => flx_gap ζ β f t Z) = (fun Z : Config N => flx_gap ζ β (fi_f T f) t Z) :=
       funext fun Z => (fi_gap_eq ht Z).symm
     rw [hfun]
-    exact fi_gapZ_meas hζ hf hN0 t
+    exact fi_gapZ_meas_base hζ hf hN0 t
   unfold particleLaw
   rw [lintegral_map hgm hflow]
 
@@ -89,7 +89,7 @@ theorem gcl_crude {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ
   have hC0 : 0 ≤ C₀ := hf.C_pos.le
   calc ∫⁻ Z, flx_gap ζ β f t (particleFlow ζ β t Z) ∂(productLaw f 0 N)
       ≤ ∫⁻ _Z, ENNReal.ofReal ((8 + |C₀|) * (N : ℝ) ^ (5 / 2 : ℝ)) ∂(productLaw f 0 N) :=
-        lintegral_mono fun Z => (fi_gap_le hζ hf (by omega) ht (particleFlow ζ β t Z)).trans
+        lintegral_mono fun Z => (fi_gap_le_base hζ hf (by omega) ht (particleFlow ζ β t Z)).trans
           (ENNReal.ofReal_le_ofReal (gcl_cap hβ hC0 (show 1 ≤ N by omega)))
     _ = ENNReal.ofReal ((8 + |C₀|) * (N : ℝ) ^ (5 / 2 : ℝ)) := by
         rw [lintegral_const, measure_univ, mul_one]
@@ -112,7 +112,7 @@ theorem gcl_split {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ
     by_cases hZ : ENNReal.ofReal B < flx_gap ζ β f t (particleFlow ζ β t Z)
     · rw [Set.indicator_of_mem (show Z ∈ {Z : Config N | ENNReal.ofReal B <
           flx_gap ζ β f t (particleFlow ζ β t Z)} from hZ)]
-      exact (fi_gap_le hζ hf hN0 ht _).trans le_add_self
+      exact (fi_gap_le_base hζ hf hN0 ht _).trans le_add_self
     · rw [Set.indicator_of_notMem (fun h => hZ h), add_zero]
       exact not_lt.mp hZ
   calc ∫⁻ Z, flx_gap ζ β f t (particleFlow ζ β t Z) ∂(productLaw f 0 N)

@@ -1,7 +1,6 @@
 module
 
 public import ChaosF.Section3.WorkDefs
-public import ChaosF.Gen.DensBasicC
 public import ChaosF.Setting.CutoffBound
 
 /-! # Part F: the statements of the uniform work estimates as propositions
@@ -43,7 +42,7 @@ def ScoreBumpsUnif : Prop :=
     (ψ : Pos → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψ1 : ∀ x, ‖x‖ ≤ 5 → ψ x = 1) (hψ0 : ∀ x, 10 ≤ ‖x‖ → ψ x = 0) (hψr : ∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1),
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ ζ : ℝ → ℝ, Cutoff ζ → CutoffBound Cz ζ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (P : Pars) (A : Finset (Fin N)) (entry : Fin N → ℝ) (γ : ℝ → Config N) (tf : ℝ),
       Data ζ P Δ C₀ D A entry γ tf → P.U ≤ 1 → P.Th * (P.ε / P.U) ≤ 1 →
-        (∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, t₀ + tf < T + pad →
+        (∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, t₀ + tf < T + pad →
           |ZB ζ P A entry γ tf (fun u z => score f (t₀ + u) z)| ≤ C * (N : ℝ) ^ δ' * gain P N) ∧
         ∀ (n : ℕ) (c : Fin n → Phase) (t : Fin n → ℝ), (n : ℝ) ≤ P.k → (∀ α, t α ∈ Icc 0 tf) →
           ((∀ α α', α ≠ α' → 100 ≤ max (‖(c α).1 - (c α').1‖ / (P.Th * P.ε)) (‖(c α).2 - (c α').2‖ / P.U)) →

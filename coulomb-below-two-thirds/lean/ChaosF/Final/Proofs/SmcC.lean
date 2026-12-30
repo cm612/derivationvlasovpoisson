@@ -21,7 +21,7 @@ theorem smc_lik_eq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β C₁ T pad C₀ c₀
     ∀ t ∈ Icc 0 T, General.likelihood K f t Z = likelihood ζ β f t Z := by
   intro t ht
   have hε : 0 < coreRadius β N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
-  have h0 : fin_Dens f 0 := fin_dens_chaos hf (t := 0) ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
+  have h0 : fin_Dens f 0 := fin_dens_chaos hf.toBaseData (t := 0) ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
   have hK' : General.FlowKernel K := smc_flowKernel ζ hζ β C₁ N hN K hK
   have hflow := smc_flow_eq ζ hζ β C₁ T N hN K hK Z hZ t ht
   have hZK : Z ∈ General.goodInitial K := hZ.2

@@ -21,7 +21,7 @@ open MeasureTheory Set Filter
 theorem thg_workpot_thermal {ζ χ : ℝ → ℝ} {β T pad C₀ c₀ Cs γ : ℝ} (hγ : 0 < γ) (hC : 0 < C₀) (hc : 0 < c₀)
     (hW0 : ThcWork ζ γ T pad C₀ c₀)
     (hN : gwk_Near ζ χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
-    (hO : gwk_Outer χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
+    (hO : gwk_Outer ζ χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
     (hζ : Cutoff ζ) (hχ : RadialCutoff χ) (hβ : BetaRange β) (hT : 0 < T) (hpad : 0 < pad) :
     WorkPotG ζ β T pad (fun f => ThermalData γ T pad C₀ c₀ f) Cs := by
   have hstop := thf_stop ζ hζ γ T pad C₀ c₀ hγ hT hpad hC hc hW0
@@ -153,7 +153,7 @@ thermal velocity field `thc_A γ f`, which is supplied by `hPot`; `pts_pot_of_th
 theorem thg_ThcWork_of_pot {ζ χ : ℝ → ℝ} {T pad C₀ c₀ Cs γ : ℝ}
     (hPot : ∀ f : ℝ → Phase → ℝ, ThermalData γ T pad C₀ c₀ f → ∃ h, PotData T pad Cs h (thc_A γ f))
     (hN : gwk_Near ζ χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
-    (hO : gwk_Outer χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
+    (hO : gwk_Outer ζ χ T pad (fun f s => ThermalData γ T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
     (hζ : Cutoff ζ) (hχ : RadialCutoff χ) (hT : 0 < T) (hpad : 0 < pad) :
     ThcWork ζ γ T pad C₀ c₀ := by
   obtain ⟨C₂, hC₂, hW⟩ := gwk_work (C := C₀ + |γ|) (c := c₀) (Cs := Cs) hN hO

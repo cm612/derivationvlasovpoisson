@@ -17,7 +17,7 @@ open MeasureTheory Set
 
 theorem gwk_thermal {ζ χ : ℝ → ℝ} {γ T pad C c : ℝ}
     (hN : gwk_Near ζ χ T pad (fun f s => ThermalData γ T pad C c f ∧ s = thc_A γ f))
-    (hO : gwk_Outer χ T pad (fun f s => ThermalData γ T pad C c f ∧ s = thc_A γ f))
+    (hO : gwk_Outer ζ χ T pad (fun f s => ThermalData γ T pad C c f ∧ s = thc_A γ f))
     (hζ : Cutoff ζ) (hχ : RadialCutoff χ) (hT : 0 < T) (hpad : 0 < pad) : ThcWork ζ γ T pad C c := by
   obtain ⟨C₂, hC₂, hW⟩ := gwk_work (C := C + |γ|) (c := c) (Cs := C) hN hO
     (fun f s h => ⟨h.1.toBaseData, by rw [h.2]; exact VelData.of_thermal h.1⟩) hζ hχ hT hpad

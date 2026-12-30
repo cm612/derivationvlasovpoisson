@@ -23,7 +23,7 @@ def vlc_BumpsStmt : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (P : Work.Pars) (A : Finset (Fin N)) (entry : Fin N → ℝ)
       (γ : ℝ → Config N) (tf : ℝ),
       Work.Data ζ P Δ C₀ D A entry γ tf → P.U ≤ 1 → P.Th * (P.ε / P.U) ≤ 1 →
-        (∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, t₀ + tf < T + pad →
+        (∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, t₀ + tf < T + pad →
           |Work.ZB ζ P A entry γ tf (fun u z => score f (t₀ + u) z)| ≤ C * (N : ℝ) ^ δ' * Work.gain P N) ∧
         ∀ (n : ℕ) (c : Fin n → Phase) (t : Fin n → ℝ), (n : ℝ) ≤ P.k → (∀ α, t α ∈ Icc 0 tf) →
           ((∀ α α', α ≠ α' → 100 ≤ max (‖(c α).1 - (c α').1‖ / (P.Th * P.ε)) (‖(c α).2 - (c α').2‖ / P.U)) →

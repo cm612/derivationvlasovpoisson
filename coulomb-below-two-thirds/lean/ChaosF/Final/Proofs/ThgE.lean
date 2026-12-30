@@ -26,7 +26,7 @@ theorem thg_all_inputs (ζ χ : ℝ → ℝ) (hζ : Cutoff ζ) (hχ : RadialCuto
     (hN : ∀ p : ℝ, 0 < p → p ≤ pad → ∀ Cs : ℝ, 0 < Cs →
       gwk_Near ζ χ T p (fun f s => ThermalData γ T p C₀ c₀ f ∧ ∃ h, PotData T p Cs h s))
     (hO : ∀ p : ℝ, 0 < p → p ≤ pad → ∀ Cs : ℝ, 0 < Cs →
-      gwk_Outer χ T p (fun f s => ThermalData γ T p C₀ c₀ f ∧ ∃ h, PotData T p Cs h s))
+      gwk_Outer ζ χ T p (fun f s => ThermalData γ T p C₀ c₀ f ∧ ∃ h, PotData T p Cs h s))
     (hnear : ∀ a : ℝ, 0 < a → gcl_NearStmt ζ β T (fun f => ThermalData γ T pad C₀ c₀ f) a)
     (hsmall : ∀ a : ℝ, 0 < a → gcl_SmallStmt ζ β T (fun f => ThermalData γ T pad C₀ c₀ f) a) :
     ThcWork ζ γ T pad C₀ c₀ ∧

@@ -8,6 +8,10 @@ public import ChaosF.Final.Proofs.FluxTop
 public import ChaosF.Final.Proofs.FluxFix
 public import ChaosF.Final.Proofs.FluxIntg
 public import ChaosF.Final.Proofs.CrwTop
+public import ChaosF.Final.Proofs.GwkE
+public import ChaosF.Final.Proofs.GwkF
+public import ChaosF.Final.Proofs.WpoM
+public import ChaosF.Final.Proofs.WeaMain
 
 /-! # Part F: three further statements of Section 1
 
@@ -74,6 +78,12 @@ theorem main_weak (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRan
       ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ → ∀ N : ℕ, 2 ≤ N →
         (productLaw f 0 N) {Z₀ : Config N | ¬ WeakGood ζ β T C f φ Z₀} ≤
           ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
-  sorry
+  obtain ⟨χ, hχ⟩ := RepulsiveChaos.radialCutoff_exists
+  exact wea_main ζ hζ β hβ T pad C₀ c₀ K hT hpad hC hc hK
+    (ChaosF.Proofs.wpo_weak_of_pot ζ hζ β hβ T pad C₀ c₀ K hT hpad hC hc hK fun _ _ =>
+      gwk_workpot
+        (gwk_near_of_frame hζ fun Cf cf a ha => near_work ζ hζ χ hχ T pad Cf cf a ha)
+        (gwk_outer_of_frame hζ fun Cf cf => outer_work χ hχ T pad Cf cf)
+        stop_removed hζ hχ hβ hT hpad)
 
 end ChaosF

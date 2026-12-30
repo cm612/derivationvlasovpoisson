@@ -57,7 +57,7 @@ theorem smx_marg_kl (β : ℝ) {K : Pos → Pos} {CK ε : ℝ} (hK : smx_Force �
   have hkN : 1 ≤ N := hN1
   haveI := smx_prob β hK hf hN1 ht
   haveI : IsProbabilityMeasure (volume.withDensity (fun z => ENNReal.ofReal (f t z))) :=
-    fin_base_prob (fin_dens_chaos hf (smx_htp hf ht))
+    fin_base_prob (fin_dens_chaos hf.toBaseData (smx_htp hf ht))
   have hs := CoulombCutoff.klDiv_marginal_mul_le (volume.withDensity (fun z => ENNReal.ofReal (f t z)))
     (n := N) (k := 1) (by omega) (General.particleLaw (N := N) K f t) (smx_exch β hK hf hN1 t) hkN
   have hPN : klDiv (General.particleLaw (N := N) K f t) (productLaw f t N) ≤

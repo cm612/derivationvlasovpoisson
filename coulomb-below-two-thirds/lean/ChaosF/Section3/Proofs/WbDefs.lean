@@ -1,7 +1,6 @@
 module
 
 public import ChaosF.Section3.WorkUnif
-public import ChaosF.Gen.DensBasicC
 
 /-! # Part F, the score and the transported bumps: the intermediate statements (prefix `wb_`)
 
@@ -89,7 +88,7 @@ def wb_massStmt : Prop :=
 
 /-- The calculus of the score: `g = -log f(t₀+u, ·)`. -/
 def wb_scoreStmt : Prop :=
-  ∀ T pad Cf cf : ℝ, ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, ∀ tf U : ℝ, 0 ≤ tf → t₀ + tf < T + pad →
+  ∀ T pad Cf cf : ℝ, ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ t₀ ∈ Icc 0 T, ∀ tf U : ℝ, 0 ≤ tf → t₀ + tf < T + pad →
     0 ≤ U → U ≤ 1 → ∃ g : ℝ → Phase → ℝ, Work.Test tf g ∅ ∧
       (∀ u ∈ Icc 0 tf, ∀ x v, ‖Hg g u x v‖ + U * ‖iteratedFDeriv ℝ 3 (fun v => g u (x, v)) v‖ ≤ C) ∧
       (∀ u ∈ Icc 0 tf, ∀ v x x', ‖Ag g u x v - Ag g u x' v‖ ≤ C * ‖x - x'‖) ∧
