@@ -3638,3 +3638,7 @@ Part B, Cut.TwoVisitDerivative. cut_twoVisit_fderiv uses the ordered distinct-pa
 ### 2026-12-30 15:49 UTC — Apply the two-visit bound to the actual pair switch
 
 Part B, Cut.TwoVisitSwitch. cut_twoVisit_switch and cut_twoVisit_switch_fderiv give the product and differential estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Separate repeated and distinct labels in the visit sum
+
+Part B, Cut.TwoVisitGrouping. cut_twoVisit_group separates the competing marks in any additive commutative monoid. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
