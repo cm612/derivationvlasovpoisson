@@ -205,6 +205,9 @@ public import RieszChaos.Estimates.Sign
 public import RieszChaos.ProofsB.Sign.SignZeroCorollary
 public import RieszChaos.ProofsB.Sign.G3Cofactor
 public import RieszChaos.ProofsB.Sign.G4Counting
+public import RieszChaos.ProofsB.Sign.G1AnalyticStep
+public import RieszChaos.ProofsB.Sign.G1ScaleLinks
+public import RieszChaos.ProofsB.Sign.G2RegularizedAdjoint
 public import RieszChaos.ProofsB.Sign.SignVisitCurve
 public import RieszChaos.Estimates.LimitsRemark
 public import RieszChaos.Variants.ZeroDensity
