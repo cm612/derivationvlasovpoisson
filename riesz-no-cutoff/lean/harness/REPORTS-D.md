@@ -97,3 +97,26 @@ the following eight hypotheses in addition to the frozen data.
 `zsb_cut_mixture` and `zsb_cut_score` supply the required Team D inputs
 to these two conclusions. No additional heartbeat overrides or
 counterexamples. The frozen files are unchanged.
+
+## 22:04 orders applied, 2026-12-30 22:06 UTC
+
+D-3 cancelled. D-4 transferred to the chief. No unpublished D-4 files or
+Zsp edits. ZsbSource, ZsbCentre, ZsbRemove, ZsbLog and ZsbTransport are
+available. In particular `zsb_push` transports an arbitrary row between
+any two times in the profile interval.
+
+The seven remaining named inputs of `zsb_corollary` are now
+`ZsbKernelLimit` (D-1), `ZsbBackward` (D-2), `ZsbPairs` (chief),
+`ZsbCLT` (D-5), `ZsbProjection` (D-6), `ZsbCutCoulomb` and
+`ZsbCutSubcritical` (Team C). The latter reproduces the pending signature
+of cut_upper_family without the lower bound. `ZsbRegular` is unchanged.
+`ZsbPairs` takes only the backward data and the microscopic estimate.
+
+D-1 has proved the fixed-radius generator estimates on the support, a
+common majorant, absorption and measurability. The covariance modulus
+of the limiting flat profile is needed to construct the scalar continuous
+modification in D-5. Fixed-radius Lipschitz constants alone give no
+uniform rate as R tends to zero. D-2 has priority. D-5 has proved the
+finite-list CLT and measurable likelihood path. D-6 has proved the
+particle projection and joint cylinder reductions and the retained
+fraction limit. All four jobs remain open. No new heartbeat overrides.

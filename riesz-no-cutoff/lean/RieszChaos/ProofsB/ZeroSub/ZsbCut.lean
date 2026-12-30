@@ -8,6 +8,9 @@ public import RieszChaos.ProofsB.ZeroSub.ZsbLayers
 /-! # The two score-family interfaces of cut_micro_mixture -/
 @[expose] public section
 
+open Filter
+open scoped Topology
+
 namespace RieszChaos.ProofsB
 
 variable {α T : ℝ} {f : ℝ → Phase → ℝ} {g0 : Phase → ℝ}
@@ -35,13 +38,31 @@ theorem zsb_overlap (hc : ZsbCutCoulomb) (hf : FlatProfile 2 T f) :
   obtain ⟨g, hg⟩ := zsb_envelope hf
   exact zov_corollary hf g hg (hc (zsb_cut_score zov_riesz_two hf hg))
 
-theorem zsb_upper (hu : cut_upper_family) (h1 : 1 < α) (hm : α ≤ maxSubcriticalAlpha)
+/-- The pending all-range version of Team C's cut_upper_family. -/
+def ZsbCutSubcritical : Prop :=
+  ∀ {α T : ℝ} {F : ℕ → ℝ → Phase → ℝ}
+    (_hα1 : 1 < α) (_hαmax : α ≤ maxSubcriticalAlpha)
+    (_hF : cut_score_family α T F)
+    (χ : ℝ → ℝ) (_hχ : SmoothCutoff χ)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N)),
+    ∃ P : (N : ℕ) → ℝ → ConfigObservable N,
+      (∀ N R, 0 < R → SmoothSymmetricCorrection T (S N) (P N R)) ∧
+      (∀ N R s, 0 < R → s ∈ Set.Icc (0 : ℝ) T →
+        MicroIntegrable T (F N) (S N) (P N R)
+          (fun r z z' => bKernel (linearisedKernel α (F N)) r z z' -
+            bKernel (regularisedLinearisedKernel α χ R (F N)) r z z') s) ∧
+      Tendsto (fun R : ℝ => limsup
+        (fun N : ℕ => microSubcriticalSupremum α T (F N) χ S P N R) atTop)
+        (𝓝[>] 0) (𝓝 0)
+
+theorem zsb_upper (hu : ZsbCutSubcritical) (h1 : 1 < α) (hm : α ≤ maxSubcriticalAlpha)
     (hf : FlatProfile α T f) (hE : ZlgEnvelope f g0)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (hS : ∀ N, IsRieszParticleFlow α (S N)) (ha : shortProofThreshold ≤ α) :
+    (hS : ∀ N, IsRieszParticleFlow α (S N)) :
     ZsbMicro α T (zsbF (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf g0) S :=
   fun χ hχ => hu h1 hm (zsb_cut_score
-    (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf hE) χ hχ S hS ha
+    (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf hE) χ hχ S hS
 
 #print axioms zsb_cut_mixture
 #print axioms zsb_cut_score

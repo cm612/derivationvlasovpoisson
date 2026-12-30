@@ -76,11 +76,10 @@ theorem zsb_joint_empirical (hf : FlatProfile α T f) (H : ZsbFamily α T f F (r
     exact Eventually.of_forall fun z => ContinuousMap.ext (hx n z)
   · exact hy.mono fun ω hω => ContinuousMap.ext hω
 
-/-- D-4 also owns the short proof below the threshold. -/
+/-- Pair approximation supplied by the chief’s D-4 writers. -/
 def ZsbPairs (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ)
     (S : (N : ℕ) → ℝ → Config N → Config N) : Prop :=
-  ZsbBackward D F → ZsbShells D F →
-    (α < shortProofThreshold → ZsbMicro α T F S) ∧ (ZsbMicro α T F S → ZsbApprox D F S)
+  ZsbBackward D F → ZsbMicro α T F S → ZsbApprox D F S
 
 /-- D-6 estimates the fields before the likelihood barrier is removed. -/
 def ZsbStoppedField (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ)
@@ -164,8 +163,6 @@ theorem zsb_corollary (h1 : 1 < α) (hrange : α ≤ maxSubcriticalAlpha ∨ α 
       ZsbKernelLimit D (zsbF (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf g))
     (hB : ∀ (hm : α ≤ maxSubcriticalAlpha) (g : Phase → ℝ), ZlgEnvelope f g →
       ZsbBackward D (zsbF (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf g))
-    (hI : ∀ (hm : α ≤ maxSubcriticalAlpha) (g : Phase → ℝ), ZlgEnvelope f g →
-      ZsbShells D (zsbF (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf g))
     (hP : ∀ (hm : α ≤ maxSubcriticalAlpha) (g : Phase → ℝ), ZlgEnvelope f g →
       ZsbPairs D (zsbF (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf g) S)
     (hJ : ∀ (hm : α ≤ maxSubcriticalAlpha) (g : Phase → ℝ) (hg : ZlgEnvelope f g),
@@ -173,7 +170,7 @@ theorem zsb_corollary (h1 : 1 < α) (hrange : α ≤ maxSubcriticalAlpha ∨ α 
     (hQ : ∀ (hm : α ≤ maxSubcriticalAlpha) (g : Phase → ℝ) (hg : ZlgEnvelope f g),
       ZsbProjection hf (zsb_family (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf hg)
         S hS D B W)
-    (hc : ZsbCutCoulomb) (hu : cut_upper_family) :
+    (hc : ZsbCutCoulomb) (hu : ZsbCutSubcritical) :
     ((hmax : α ≤ maxSubcriticalAlpha) → ZeroSubcriticalConclusion hf S hS φ D B W L ψ) ∧
       (α = 2 → ZeroOverlapEstimate T f) := by
   constructor
@@ -181,9 +178,8 @@ theorem zsb_corollary (h1 : 1 < α) (hrange : α ≤ maxSubcriticalAlpha ∨ α 
     obtain ⟨g,hg⟩ := zsb_envelope hf
     have H := zsb_family (isRieszExponent_of_le_maxSubcriticalAlpha h1 hm) hf hg
     have hb := hB hm g hg
-    obtain ⟨below,approx⟩ := hP hm g hg hb (hI hm g hg)
-    have micro := (lt_or_ge α shortProofThreshold).elim below
-      (zsb_upper hu h1 hm hf hg S hS)
+    have approx := hP hm g hg hb
+    have micro := zsb_upper hu h1 hm hf hg S hS
     obtain ⟨stopped, project⟩ := hQ hm g hg
     have joint := hJ hm g hg (hK hm g hg) hb (approx micro) stopped
     have contig := zsb_joint_contiguity hf H S hS D W joint
