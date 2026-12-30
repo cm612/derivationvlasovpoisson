@@ -3582,3 +3582,7 @@ Part B, Cut.TruncPower. cut_trunc_power hN A B η hA gives exponent 32η−31/10
 ### 2026-12-30 15:45 UTC — Prove conditional E8a truncation from the two moment bounds
 
 Part B, Cut.Truncation. cut_truncation_conditional uses the 64th norm and initial second norm. It keeps transport differentiability, measurability, the uniform bound and MicroIntegrable. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Bound the force on the near switch ball
+
+Part B, Cut.SwitchNear. cut_switch_near_ball uses α<3 to integrate the singular radial kernel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
