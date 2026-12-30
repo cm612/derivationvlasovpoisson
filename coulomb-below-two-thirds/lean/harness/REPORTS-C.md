@@ -3394,3 +3394,7 @@ Part B, M3.PointSym. mthree_point_shell_jets hf hχ hC applies to any pair of ph
 ### 2026-12-30 15:22 UTC — Integrate the unweighted spatial envelope in time
 
 Part B, M3.SpatialTon. mthree_spatial_ton permits a nonnegative measurable mark weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:22 UTC — Bound the spatial row mass uniformly in the deficit
+
+Part B, M3.SpatialMass. mthree_spatial_l1 hf hα hχ hΦ hC gives scale h r^d down to d=0. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
