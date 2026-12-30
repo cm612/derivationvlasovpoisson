@@ -43,7 +43,7 @@ theorem cut_triple_five_marked {D : CutTrial} {n N : ℕ} {s η δ : ℝ} {A : �
   have hL (Z : Config N) : (∏ k, cut_forest_actual D n N s (i k) (j k) (W k) Z) =
       L a u Z * L b v Z * S a Z * S b Z := by
     simp [Fin.prod_univ_four, i,j,W,L,S]
-    ac_rfl
+    <;> ac_rfl
   simp_rw [hL] at H'
   refine H'.trans_eq ?_
   simp [cut_triple_marked_coeff,Fin.prod_univ_four,W,cut_forest_rate]
@@ -78,7 +78,7 @@ private theorem cut_triple_four_marked_side {D : CutTrial} {n N : ℕ} {s η δ 
       cut_forest_actual D n N s a.i a.j (some u) Z * cut_forest_actual D n N s b.i b.j (some v) Z *
         cut_forest_actual D n N s a.i a.k none Z := by
     simp [Fin.prod_univ_three,i,j,W]
-    ac_rfl
+    <;> ac_rfl
   simp_rw [hL] at H'
   refine H'.trans_eq ?_
   simp [cut_triple_marked_coeff,Fin.prod_univ_three,W,cut_forest_rate]
