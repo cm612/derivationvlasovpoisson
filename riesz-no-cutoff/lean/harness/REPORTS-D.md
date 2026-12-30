@@ -28,3 +28,27 @@ or the frozen statements has been found.
 
 No new heartbeat overrides. The definitive list of skeleton inputs will follow
 after the first gate compiles.
+
+## Second cycle, 2026-12-30 21:34 UTC
+
+The D-4 to D-6 dependency audit is in PLAN-ZERO-2.md. The branch includes
+the new Team C interface from main 168271cfa. We will use the two conclusions
+of `cut_micro_mixture` directly. Its signed, transport and assembly estimates
+remain with Teams E, B and C respectively.
+
+| Job | Compiled results and outstanding work |
+|---|---|
+| D-1 | Open. `ZsbLayers` specifies the common Lebesgue space and fixed-radius comparison. |
+| D-2 | Open. The new spatial and field regularity lemmas use only uniform Schwartz bounds. |
+| D-3 | Open. The shell estimate averages both endpoints. |
+| D-4 | Open. The source defect needs the product first-moment estimate and the lower-range microscopic construction. |
+| D-5 | `zsb_likelihood_contiguity` is proved conditional on the empty-test joint limit, including the zero-particle case. The limit remains open. |
+| D-6 | Path measurability, TV comparison, transfer of weak limits and outer probabilities are proved. Projection and the adjoint residual remain open. |
+| Coulomb | Conditional on Team C's `cut_zov` conclusion for the score family. |
+
+The first build is still running. The drafted skeleton uses `ZsbKernels`,
+`ZsbBackward`, `ZsbShells`, `ZsbPairs`, `ZsbCLT`, `ZsbProjection`,
+`ZsbCutCoulomb`, and `cut_upper_family`. These names are provisional
+until the gate compiles. The twenty new theorems already pushed were
+checked individually with `#print axioms` and use only the allowed three.
+No new heartbeat overrides or counterexamples.
