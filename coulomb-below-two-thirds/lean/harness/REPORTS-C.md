@@ -3662,3 +3662,7 @@ Part B, Cut.SwitchSpeed. cut_switch_speed_weight uses the scale row and the geom
 ### 2026-12-30 15:52 UTC — Prove joint measurability of the predicted symbol
 
 Part B, Cut.CutSymbolMeas. cut_meas_predictedSymbol uses the measurable predicted paths for a general symbol. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Bound the conditional recurrence error by the incident square sum
+
+Part B, Cut.PackRecurrence. cut_pack_recur uses only the lower-order signed packing bound and the size of a block. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
