@@ -3350,3 +3350,7 @@ Part B, M3.ComposeJets. mthree_norm_comp_jets hf hg q hr hL hfB hgB works at eve
 ### 2026-12-30 15:16 UTC — Control bilinear combinations of jets at a common scale
 
 Part B, M3.ComposeBilinear. mthree_norm_bilinear_jets retains the exact power L^k for arbitrary bounded bilinear maps. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Derive measurability for time slices of iterated phase derivatives
+
+Part B, M3.IntegralMeasurable. mthree_interval_integral_measurable_jets gives the exact hypotheses for differentiating triangular and drift primitives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
