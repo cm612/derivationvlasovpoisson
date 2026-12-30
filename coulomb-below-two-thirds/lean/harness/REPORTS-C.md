@@ -3574,3 +3574,7 @@ Part B, Cut.SwitchGeom. cut_switchMinimizer_mul_norm_le and cut_switch_shell_vol
 ### 2026-12-30 15:45 UTC — Bound the far part of the switch shell
 
 Part B, Cut.SwitchShell. cut_switch_outer_shell bounds the kernel contribution outside the near region. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Compute the exact power loss in E8a
+
+Part B, Cut.TruncPower. cut_trunc_power hN A B η hA gives exponent 32η−31/100 at threshold N^(-1/200). Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
