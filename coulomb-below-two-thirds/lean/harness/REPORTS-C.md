@@ -3346,3 +3346,7 @@ Part B, M3.WeightedAbsorb. mthree_weighted_absorb chooses θ after η using the 
 ### 2026-12-30 15:15 UTC — Cancel the two radius factors in the jet composition bound
 
 Part B, M3.ComposeJets. mthree_norm_comp_jets hf hg q hr hL hfB hgB works at every order, retaining L^k when the inner and outer radius scales cancel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Control bilinear combinations of jets at a common scale
+
+Part B, M3.ComposeBilinear. mthree_norm_bilinear_jets retains the exact power L^k for arbitrary bounded bilinear maps. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
