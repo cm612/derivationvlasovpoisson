@@ -93,3 +93,7 @@ Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. T
 - First lemmas for `corollary_zero` (`ProofsB/Zero`): smooth envelope, propagation of flatness with flow derivatives of every order, total-variation coupling, conditional reduction.
 - Team B: three S11 regularity fields (`ProofsB/S11/Fields`) merged.
 - Checks: full build (25773 jobs) exit 0; axiom audit of all 3608 modules in 24 parts: no declared or non-standard axiom; direct sorry in lemma_sign, lemma_micro_symbol, lemma_micro_subcritical, lemma_micro_coulomb, theorem_soft and the four corollary_zero nodes; 23 declarations depend on them. All 3718 declarations outside `ProofsB` have their text unchanged against 8c02c360.
+
+## 2026-12-30 — the two conclusion definitions of theorem_soft moved (orchestrator)
+
+`SoftProcessLimitConclusion` and `SoftTheoremConclusion` moved, with the same text, from `Soft/TheoremSoft.lean` to the new `Soft/Conclusion.lean`, which `TheoremSoft` imports. Reason: the proof (`ProofsB/SoftReverse/SfcFinal.lean`, `sfc_theorem_soft_of_dynamics`) needs them, and `TheoremSoft` will import that proof. The frozen statement of `theorem_soft` is unchanged (comparison script: 3718 declarations outside `ProofsB` unchanged). theorem_soft now depends on one open statement, `SfcDynamics`; plan in `harness/PLAN-SOFT-DYN.md`.

@@ -252,6 +252,7 @@ public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Information.ShortDense
 public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.Information.VariantPower
+public import RieszChaos.Soft.Conclusion
 public import RieszChaos.Soft.TheoremSoft
 public import RieszChaos.Soft.ExactCoulomb
 public import RieszChaos.Infra.Asymptotics
