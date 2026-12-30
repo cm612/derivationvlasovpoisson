@@ -3342,3 +3342,7 @@ Part B, M3.Weighted. mthree_weighted hf hα hα2 hθ hθ1 hχ hΦ permits any 0<
 ### 2026-12-30 15:14 UTC — Absorb the fractional loss uniformly on the scale family
 
 Part B, M3.WeightedAbsorb. mthree_weighted_absorb chooses θ after η using the uniform power lower bound, giving r^(−θ) ≤ N^η. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:15 UTC — Cancel the two radius factors in the jet composition bound
+
+Part B, M3.ComposeJets. mthree_norm_comp_jets hf hg q hr hL hfB hgB works at every order, retaining L^k when the inner and outer radius scales cancel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
