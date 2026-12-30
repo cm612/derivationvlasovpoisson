@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
+public import RieszChaos.ProofsB.E4Inc.E4IncPhysDefs
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -35,12 +36,6 @@ lemma exactTruncationScale_eq_rpow (N : ℕ) :
 lemma softCutoffScale_eq_rpow (σ : ℝ) (N : ℕ) :
     softCutoffScale σ N = (N : ℝ) ^ (-σ) := rfl
 
-lemma exactTruncationScale_le_one {N : ℕ} (hN : 1 ≤ N) :
-    exactTruncationScale N ≤ 1 := by
-  unfold exactTruncationScale
-  have h := Real.rpow_le_rpow_of_exponent_le (natCast_one_le hN)
-    (show -(2 / 3 : ℝ) ≤ 0 by norm_num)
-  simpa [Real.rpow_zero] using h
 
 lemma softCutoffScale_le_one_of_pos {σ : ℝ} (hσ : 0 < σ) {N : ℕ} (hN : 1 ≤ N) :
     softCutoffScale σ N ≤ 1 := by

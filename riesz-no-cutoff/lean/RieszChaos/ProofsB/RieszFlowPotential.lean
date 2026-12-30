@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Setting.ProfileDefs
+public import RieszChaos.ProofsB.RieszFlowAux
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
@@ -610,104 +611,6 @@ lemma hasFDerivAt_rieszKernel_of_ne_zero {α : ℝ} (hα : 1 < α) {z : Pos} (hz
     DifferentiableAt ℝ (rieszKernel α) z :=
   ((contDiffAt_rieszKernel_one hα hz).differentiableAt (by norm_num))
 
-lemma norm_fderiv_rieszKernel_le {α : ℝ} (hα : 1 < α) {z : Pos} (hz : z ≠ 0) :
-    ‖fderiv ℝ (rieszKernel α) z‖ ≤ (2 + α) * ‖z‖ ^ (-(1 + α)) := by
-  set p : ℝ := 1 + α with hp_def
-  have hp : 1 < p := by rw [hp_def]; linarith
-  have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  have hnorm : ContDiff ℝ 1 (fun y : Pos => ‖y‖ ^ p) := contDiff_norm_rpow hp
-  have hu : HasFDerivAt (fun y : Pos => ‖y‖ ^ p) (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z) z :=
-    (hnorm.differentiable (by simp) z).hasFDerivAt
-  have hu_norm : ‖fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z‖ = p * ‖z‖ ^ (p - 1) :=
-    norm_fderiv_norm_id_rpow z hp
-  have huz : ‖z‖ ^ p ≠ 0 := (Real.rpow_pos_of_pos hzpos p).ne'
-  have hinv0 : HasFDerivAt (fun t : ℝ => t⁻¹)
-      (-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹)
-      (‖z‖ ^ p) := hasFDerivAt_inv' (𝕜 := ℝ) huz
-  have hinv : HasFDerivAt (fun y : Pos => (‖y‖ ^ p)⁻¹)
-      ((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹).comp
-        (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)) z :=
-    hinv0.comp z hu
-  have hinv_eq : (fun y : Pos => (‖y‖ ^ p)⁻¹) =ᶠ[nhds z]
-      fun y : Pos => ((‖y‖ ^ p)⁻¹) := Filter.Eventually.of_forall fun _ => rfl
-  have hprod : HasFDerivAt (fun y : Pos => ((‖y‖ ^ p)⁻¹) • y)
-      ((‖z‖ ^ p)⁻¹ • ContinuousLinearMap.id ℝ Pos +
-        ((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹).comp
-          (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)).smulRight z) z := by
-    have hsm := hinv.smul (hasFDerivAt_id z)
-    rw [show ((fun y : Pos => (‖y‖ ^ p)⁻¹) • id) = (fun y : Pos => (‖y‖ ^ p)⁻¹ • y) from by
-      funext y; simp] at hsm
-    exact hsm
-  have hK_eq : rieszKernel α =ᶠ[nhds z] fun y : Pos => ((‖y‖ ^ p)⁻¹) • y := by
-    filter_upwards [isOpen_ne.mem_nhds (show z ∈ {y : Pos | y ≠ 0} from hz)] with y hy
-    rw [rieszKernel_eq_inv_norm_rpow α y, hp_def]
-  have hKderiv : fderiv ℝ (rieszKernel α) z =
-      (‖z‖ ^ p)⁻¹ • ContinuousLinearMap.id ℝ Pos +
-        ((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹).comp
-          (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)).smulRight z := by
-    rw [hK_eq.fderiv_eq]
-    exact hprod.fderiv
-  rw [hKderiv]
-  have ha_norm : ‖(‖z‖ ^ p)⁻¹‖ = ‖z‖ ^ (-p) := by
-    rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (Real.rpow_nonneg hzpos.le p))]
-    rw [← Real.rpow_neg hzpos.le p]
-  have hc_norm : ‖(-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹)
-      (‖z‖ ^ p)⁻¹)‖ ≤ ‖z‖ ^ (-2 * p) := by
-    have h1 : ‖((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹)
-        (‖z‖ ^ p)⁻¹‖ ≤ ‖(‖z‖ ^ p)⁻¹‖ * ‖(‖z‖ ^ p)⁻¹‖ :=
-      ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_le ℝ ℝ _ _
-    rw [norm_neg]
-    refine h1.trans ?_
-    rw [ha_norm]
-    have hsum : ‖z‖ ^ (-p) * ‖z‖ ^ (-p) = ‖z‖ ^ (-2 * p) := by
-      rw [← Real.rpow_add hzpos]
-      congr 1
-      ring
-    exact le_of_eq hsum
-  have hcomp_norm : ‖((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹)
-      (‖z‖ ^ p)⁻¹).comp (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z))‖ ≤
-      p * ‖z‖ ^ (-p - 1) := by
-    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-    calc ‖(-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹)‖ *
-          ‖fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z‖
-        ≤ ‖z‖ ^ (-2 * p) * (p * ‖z‖ ^ (p - 1)) :=
-          mul_le_mul hc_norm (le_of_eq hu_norm) (norm_nonneg _)
-            (Real.rpow_nonneg hzpos.le _)
-      _ = p * (‖z‖ ^ (-2 * p) * ‖z‖ ^ (p - 1)) := by ring
-      _ = p * ‖z‖ ^ (-p - 1) := by
-          congr 1
-          rw [← Real.rpow_add hzpos]
-          congr 1
-          ring
-  have hsum_norm : ‖(‖z‖ ^ p)⁻¹ • ContinuousLinearMap.id ℝ Pos +
-      ((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹) (‖z‖ ^ p)⁻¹).comp
-        (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)).smulRight z‖ ≤
-      (2 + α) * ‖z‖ ^ (-p) := by
-    refine (norm_add_le _ _).trans ?_
-    have h1 : ‖(‖z‖ ^ p)⁻¹ • ContinuousLinearMap.id ℝ Pos‖ = ‖z‖ ^ (-p) := by
-      rw [norm_smul, ha_norm, ContinuousLinearMap.norm_id]
-      ring
-    have h2 : ‖(((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹)
-        (‖z‖ ^ p)⁻¹).comp (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)).smulRight z)‖ ≤
-        p * ‖z‖ ^ (-p) := by
-      rw [ContinuousLinearMap.norm_smulRight_apply]
-      calc _ ≤ p * ‖z‖ ^ (-p - 1) * ‖z‖ := by
-            gcongr
-        _ = p * (‖z‖ ^ (-p - 1) * ‖z‖) := by ring
-        _ = p * ‖z‖ ^ (-p) := by
-            congr 1
-            calc ‖z‖ ^ (-p - 1) * ‖z‖ = ‖z‖ ^ (-p - 1) * ‖z‖ ^ (1 : ℝ) := by
-                  rw [Real.rpow_one]
-              _ = ‖z‖ ^ (-p - 1 + 1) := (Real.rpow_add hzpos _ _).symm
-              _ = ‖z‖ ^ (-p) := by ring_nf
-    have hsum : (∫ _ : Unit, (0 : ℝ)) = 0 := by simp
-    calc ‖(‖z‖ ^ p)⁻¹ • ContinuousLinearMap.id ℝ Pos‖ +
-          ‖(((-((ContinuousLinearMap.mulLeftRight ℝ ℝ) (‖z‖ ^ p)⁻¹)
-            (‖z‖ ^ p)⁻¹).comp (fderiv ℝ (fun y : Pos => ‖y‖ ^ p) z)).smulRight z)‖
-        ≤ ‖z‖ ^ (-p) + p * ‖z‖ ^ (-p) := by rw [h1]; linarith
-      _ = (1 + p) * ‖z‖ ^ (-p) := by ring
-      _ = (2 + α) * ‖z‖ ^ (-p) := by rw [hp_def]; ring
-  simpa [hp_def] using hsum_norm
 
 lemma exists_bound_fderiv_rkFar {α : ℝ} (hα : 1 < α) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ z : Pos, ‖fderiv ℝ (rkFar α) z‖ ≤ M := by
