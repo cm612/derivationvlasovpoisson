@@ -8,6 +8,7 @@ public import RieszChaos.ProofsB.Cut.TreeCases
 public import RieszChaos.ProofsB.Cut.VisitCases
 public import RieszChaos.ProofsB.Cut.RepCases
 public import RieszChaos.ProofsB.Cut.TriAll
+public import RieszChaos.ProofsB.Cut.ForestCases
 public import RieszChaos.ProofsB.Cut.TrpE5
 
 @[expose] public section
@@ -152,7 +153,7 @@ theorem cut_micro_mixture
     (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
-    (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
+    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_triple_repeated_forest)
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
@@ -170,6 +171,7 @@ theorem cut_micro_mixture
   have h1 := cut_repeat_cases.mpr h1
   have h4 := cut_visit_cases h4
   have h6a := cut_tree_cases.mpr h6a
+  have h5d := cut_forest_distinct_cases h5d
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
@@ -187,7 +189,7 @@ theorem cut_micro_of_sign
     (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
-    (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
+    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_triple_repeated_forest)
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
@@ -205,6 +207,7 @@ theorem cut_micro_of_sign
   have h1 := cut_repeat_cases.mpr h1
   have h4 := cut_visit_cases h4
   have h6a := cut_tree_cases.mpr h6a
+  have h5d := cut_forest_distinct_cases h5d
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
