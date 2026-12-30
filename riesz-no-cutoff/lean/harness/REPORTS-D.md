@@ -208,3 +208,14 @@ uses exactly the joint-limit premise in the interface. No new heartbeat
 overrides. The skeleton arguments for D-2 and D-6 can both be filled.
 D-5 is working on finite tensor approximation. D-1 is working on fixed-R
 propagator comparison and the limiting flat profile's HS time modulus.
+
+## 22:44 UTC
+
+D-1. `zskDensityEmbedding`, its adjoint and the lifted operator and
+propagator identities handle the zero set without division by a
+positive lower bound. `zst_loss_shells` controls the time-integrated
+force on arbitrary intervals for the limiting flat f. The local
+heartbeat limits are 650000 in ZstLossVisits, and 300000, 500000,
+350000, 350000 in ZstLossShells. `zsb_primitive_bound` lifts such a
+bound to a weighted Hilbert–Schmidt estimate. D-5 spectral approximation
+is compiled. D-2 and D-6 stay closed.
