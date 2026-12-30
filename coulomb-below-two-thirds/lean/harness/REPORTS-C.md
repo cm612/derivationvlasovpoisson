@@ -3530,3 +3530,7 @@ Part B, Cut.CutDefs. cutPredictedSymbol accepts a general symbol. cutL, cutP and
 ### 2026-12-30 15:40 UTC — Prove joint regularity of the guarded midpoint correction
 
 Part B, M3.Correction. mthree_correction_smooth δ hα hf hΦ hχ hsc applies to the guarded pair and triple terms with the exact N9 truncation. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:41 UTC — Establish conditional E9 locality through the time derivative
+
+Part B, Cut.SymbolHistory. cut_history_local hL data P S hs hf ha r hr takes any local formula with a strict time margin. The comparison inputs need no regularity and the conclusion holds on every configuration. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
