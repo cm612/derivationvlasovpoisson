@@ -1,0 +1,9 @@
+module
+
+public import SoftLead.ZlgScore
+
+#print axioms RieszChaos.zlg_abs_first
+#print axioms RieszChaos.zlg_abs_second
+#print axioms RieszChaos.zlg_abs_power
+#print axioms RieszChaos.zlg_abs_lip
+#print axioms RieszChaos.zlg_score
