@@ -1,7 +1,14 @@
 module
 
+public import RieszChaos.ProofsB.E4DiscSup.E4DiscSupMain
+public import RieszChaos.ProofsB.M2FourthPair.Closing
+public import RieszChaos.ProofsB.VarSup.ECIdentity
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
+public import RieszChaos.ProofsB.E4Disc.TransportBound
+public import RieszChaos.ProofsB.E4Free.E4FreeQuadIncrement
+public import RieszChaos.ProofsB.EcSCont
+public import RieszChaos.ProofsB.EcRTruncMeas
 public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.Setup
@@ -87,7 +94,7 @@ theorem exists_exactCoulombOperators {σ T0 : ℝ} {χ : ℝ → ℝ}
     Nonempty (ExactCoulombOperators T0 f χ σ Φ) :=
   RieszChaos.exists_exactCoulombOperators_proof hb hΦ
 
-/-- **OPEN analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
+/-- **Analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
 every fixed horizon `T ∈ (0,T0]` (in particular the `T` of `theorem_soft`),
 there is `γ > 0` such that, uniformly up to the first passage of the exact
 likelihood `Λ_{N,s}` at `γ log N`,
@@ -99,7 +106,11 @@ theorem exactCoulomb_identity {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
     {T : ℝ} (hTpos : 0 < T) (hT : T ≤ T0) :
     ∃ γ : ℝ, 0 < γ ∧ ExactCoulombStoppedRemainderSmall D T γ := by
-  sorry
+  exact ProofsB.varSup_ec_identity D hTpos hT
+    (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT)
+    (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT)
+    (exactCoulombTruncatedQuadraticSupBound_proved D hTpos hT)
+    (ProofsB.exactCoulombDiscardedQuadraticSupBound_proved D hTpos hT)
 
 /-- **OPEN analytic node (first integral bound, TeX 3369–3371).**  The first
 integral in the exact-Coulomb identity is bounded by `C t`, uniformly in
@@ -140,7 +151,11 @@ theorem exactCoulomb_softerror_bound_truncated {σ T0 : ℝ} {χ : ℝ → ℝ}
       ∀ s ∈ Set.Icc (0 : ℝ) T,
         exactCoulombBackwardErrorTruncatedL2 D T N s ≤
           ENNReal.ofReal (C * exactCoulombErrorFactorLog σ N k) := by
-  sorry
+  exact ProofsB.exactCoulomb_softerror_bound_truncated_of_inputs D hTpos hT
+    (ProofsB.exactCoulombTruncatedSelfZero_proof D hTpos hT)
+    (ProofsB.EcS.ecs_hCont D hTpos hT)
+    (ProofsB.ecr_truncatedMeasurable_proof D hTpos hT)
+    (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT)
 
 /-- **OPEN analytic node (discarded-force bound, TeX 3385–3392).** For
 fixed `T ∈ (0,T0]`, the `L¹(G_s)` norms (`G_s = productLaw f s N`) of the
@@ -155,6 +170,7 @@ theorem exactCoulomb_softerror_bound_discarded {σ T0 : ℝ} {χ : ℝ → ℝ}
       ∀ s ∈ Set.Icc (0 : ℝ) T,
         exactCoulombBackwardErrorDiscL1 D T N s ≤
           ENNReal.ofReal (C * exactCoulombDiscardFactorLog σ N k) := by
-  sorry
+  exact ProofsB.exactCoulomb_softerror_bound_discarded_of_nonpairing D hTpos hT
+    (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT)
 
 end RieszChaos

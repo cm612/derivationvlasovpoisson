@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Variants.ZeroDensityDefs
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.Calculus.ParametricIntegral

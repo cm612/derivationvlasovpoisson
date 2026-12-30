@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.ProofsB.MicTruncLambda
 public import RieszChaos.ProofsB.MicLag
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 public import RieszChaos.ProofsB.TailLocalization
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic

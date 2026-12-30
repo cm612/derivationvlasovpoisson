@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Comp

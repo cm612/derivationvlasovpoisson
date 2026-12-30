@@ -37,7 +37,7 @@ def ExactCoulombTruncatedContinuity {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ �
 /-- Measurability of the truncated exact-Coulomb error in the configuration. -/
 def ExactCoulombTruncatedMeasurable {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (D : ExactCoulombSetup σ T0 χ f) (T : ℝ) : Prop :=
-  ∀ᶠ N : ℕ in atTop, ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t : ℝ,
+  ∀ᶠ N : ℕ in atTop, ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
     AEMeasurable (fun Z : Config N => exactCoulombBackwardErrorTruncated D T N s t Z)
       (productLaw f s N)
 
@@ -181,6 +181,74 @@ lemma sqrtL_log_ratio_bound {T σ : ℝ} (hT : 0 < T) (hσ : 0 < σ) :
           linarith
       _ = (C0 + Real.sqrt T * σ) * (1 + Real.log (N : ℝ)) := by ring
 
+/-- The restricted measurability predicate follows from the soft-terminal
+measurability statement of `ECTruncMeas.lean`. -/
+theorem exactCoulombTruncatedMeasurable_of_soft
+    {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    (D : ExactCoulombSetup σ T0 χ f) {T : ℝ} (hT : T ≤ T0)
+    (hsoft : ∀ᶠ N : ℕ in atTop, ∀ s ∈ Set.Icc (0 : ℝ) T,
+      ∀ t ∈ softTimeInterval T0,
+        AEMeasurable (fun Z : Config N =>
+          exactCoulombBackwardErrorTruncated D T N s t Z) (productLaw f s N)) :
+    ExactCoulombTruncatedMeasurable D T := by
+  filter_upwards [hsoft] with N hN
+  intro s hs t ht
+  exact hN s hs t ⟨hs.1.trans ht.1, ht.2.trans hT⟩
+
+lemma dyadic_terminalSup_l2_le_clamped {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    (E : X → ℝ → ℝ) {s T d A D : ℝ} (hsT : s ≤ T) (hd : 0 < d) (hA : 0 ≤ A)
+    (hzero : ∀ x, E x s = 0)
+    (hcont : ∀ x, ContinuousOn (fun t => E x t) (Set.Icc s T))
+    (hmeas : ∀ t ∈ Set.Icc s T, AEMeasurable (fun x => E x t) μ)
+    (hinc : ∀ t t', s ≤ t → t ≤ t' → t' ≤ T →
+      ∫⁻ x, ENNReal.ofReal ((E x t' - E x t) ^ 2) ∂μ ≤
+        ENNReal.ofReal ((A * min (Real.sqrt (t' - t)) ((t' - t) / Real.sqrt d)) ^ 2))
+    (hD : ∀ K : ℕ,
+      (∑ k ∈ Finset.range K, Real.sqrt (2 * (2 : ℝ) ^ k) *
+        min (Real.sqrt (dyadLen (T - s) k)) (dyadLen (T - s) k / Real.sqrt d)) ≤ D) :
+    (∫⁻ x, (sSup (Set.range fun t : Set.Icc s T => ENNReal.ofReal |E x t.1|)) ^ 2 ∂μ) ≤
+      ENNReal.ofReal ((A * D) ^ 2) := by
+  let E' : X → ℝ → ℝ := fun x t => E x (Set.projIcc s T hsT t)
+  have hproj_coe : ∀ t : Set.Icc s T,
+      (Set.projIcc s T hsT t.1 : ℝ) = t.1 := by
+    intro t
+    rw [Set.coe_projIcc, min_eq_right t.2.2, max_eq_right t.2.1]
+  have hzero' : ∀ x, E' x s = 0 := by
+    intro x
+    simp [E', hzero x]
+  have hcont' : ∀ x, ContinuousOn (fun t => E' x t) (Set.Icc s T) := by
+    intro x
+    have hcproj : Continuous (fun t : ℝ => (Set.projIcc s T hsT t : ℝ)) :=
+      continuous_subtypeVal.comp continuous_projIcc
+    exact (hcont x).comp hcproj.continuousOn (fun t _ => (Set.projIcc s T hsT t).2)
+  have hmeas' : ∀ t : ℝ, AEMeasurable (fun x => E' x t) μ := by
+    intro t
+    exact hmeas _ (Set.projIcc s T hsT t).2
+  have hinc' : ∀ t t', s ≤ t → t ≤ t' → t' ≤ T →
+      ∫⁻ x, ENNReal.ofReal ((E' x t' - E' x t) ^ 2) ∂μ ≤
+        ENNReal.ofReal ((A * min (Real.sqrt (t' - t)) ((t' - t) / Real.sqrt d)) ^ 2) := by
+    intro t t' ht1 ht2 ht3
+    have hpt : (Set.projIcc s T hsT t : ℝ) = t := by
+      rw [Set.coe_projIcc, min_eq_right (ht2.trans ht3), max_eq_right ht1]
+    have hpt' : (Set.projIcc s T hsT t' : ℝ) = t' := by
+      rw [Set.coe_projIcc, min_eq_right ht3, max_eq_right (ht1.trans ht2)]
+    have hfun : ∀ x, E' x t' - E' x t = E x t' - E x t := by
+      intro x; simp [E', hpt, hpt']
+    simp only [hfun]
+    exact hinc t t' ht1 ht2 ht3
+  have hmain := dyadic_terminalSup_l2_le E' hsT hd hA hzero' hcont' hmeas' hinc' hD
+  have hrange : ∀ x,
+      sSup (Set.range fun t : Set.Icc s T => ENNReal.ofReal |E' x t.1|) =
+        sSup (Set.range fun t : Set.Icc s T => ENNReal.ofReal |E x t.1|) := by
+    intro x
+    have hfun : (fun t : Set.Icc s T => ENNReal.ofReal |E' x t.1|) =
+        fun t : Set.Icc s T => ENNReal.ofReal |E x t.1| := by
+      funext t
+      simp only [E']
+      rw [hproj_coe t]
+    rw [hfun]
+  simpa only [hrange] using hmain
+
 theorem exactCoulomb_softerror_bound_truncated_of_inputs
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (D : ExactCoulombSetup σ T0 χ f)
@@ -232,12 +300,12 @@ theorem exactCoulomb_softerror_bound_truncated_of_inputs
       intro K
       have := dyadic_weighted_sum_le_nonneg hL0 hdpos K
       simpa [L, d] using this
-    have hmain := dyadic_terminalSup_l2_le
+    have hmain := dyadic_terminalSup_l2_le_clamped
       (fun Z : Config N => fun t : ℝ => exactCoulombBackwardErrorTruncated D T N s t Z)
       hs.2 hdpos hA0
       (fun Z => hzeroN s hs Z)
       (fun Z => hcontN s hs Z)
-      (fun t => hmeasN s hs t)
+      (fun t ht => hmeasN s hs t ht)
       hinc_s hD
     -- translate to the `L²` norm and the frozen error factor
     have hF_L2 : exactCoulombBackwardErrorTruncatedL2 D T N s ≤

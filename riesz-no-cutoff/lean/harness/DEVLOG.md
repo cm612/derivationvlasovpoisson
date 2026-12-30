@@ -44,3 +44,27 @@ Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the c
 
 ## 2026-12-24: correction of `fixedEventProbability_le_exp_mul_affinity`
 Added the hypothesis `hq_meas` (measurability of the reference product density). Without it the statement is false in general: `withDensity` of a non-measurable positive function is the measure of a measurable minorant and can vanish. All intended uses (finite regularity and smooth data) satisfy it by `contDiff_time`. The theorem moved from `Information/Fixed.lean` to `ProofsB/FixedAffinity.lean`, same name and namespace.
+
+## 2026-12-25: S10 r=1 single-proof module-size exception
+`ProofsB/S10/R1/R1Moment02.lean` is 489 lines because it contains the single declaration `R1MomentInput_proved`. Its proof and statement were not shortened or changed during integration; the other new S10 r=1 modules are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-25: S11 single-declaration module-size exceptions
+`ProofsB/S11Inputs.lean` is 500 lines for the single `S11Input` structure, and `ProofsB/S11PairCore01.lean` is 710 lines for `transcost_pair_eventually`. Their statements and proofs were preserved; other deterministic S11 modules were split at checked declaration boundaries where practical. The auxiliary `m1_weighted` field was corrected to require `Measurable ζ`, with the two deterministic bare-centre calls updated accordingly. There are no heartbeat overrides.
+
+## 2026-12-25: S5 explicit transition single-proof module-size exception
+`ProofsB/S5/ForceDeriv/S5ForceDerivTransitionExplicit.lean` is 721 lines. Its substantive declaration `predictionQLineDeriv_norm_le_transition_explicit` preserves the long production transition estimate with the cutoff constants fixed explicitly; splitting its internal estimates would require restructuring the proof rather than a declaration-boundary split. The other explicit-C1 modules are below 450 lines. The only heartbeat override is declaration-local 790000.
+
+## 2026-12-25: E4 gradient-modulus single-proof module-size exception
+`ProofsB/E4Free/E4FreeTimeGrad.lean` is 703 lines and contains the single theorem `qKernel_gradNorm_time_le`. It preserves the reviewed proof verbatim because there is no internal declaration boundary at which to split it without restructuring. The other thirteen salvaged E4 support modules are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
+
+## 2026-12-26: L4 dyadic-chaining single-proof module-size exception
+`ProofsB/E4TruncSup/L4Sup.lean` is 486 lines and contains the single theorem `dyadic_terminal_sup_lintegral_sq_le`. It preserves the reviewed L4 chaining proof verbatim; shortening below 450 lines would require restructuring internal estimates rather than a declaration-boundary split. `L4Core.lean`, `L4Chain.lean`, `Defs.lean` and `Assembly.lean` are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-26: discarded-transport chaining single-proof module-size exception
+`ProofsB/E4Disc/ChainingOscSq.lean` is 583 lines and contains `weighted_dyadOsc_sq_le` together with its small `min_sqrt_div_mono` helper. The long proof was preserved verbatim rather than restructured during integration. The other eighteen discarded-transport dependency/final modules are below 450 lines, split at checked declaration and namespace boundaries. `TransportBound.lean` has declaration-local `maxHeartbeats 750000`; there are no file-wide heartbeat overrides.
+
+## 2026-12-26: sharp free-reference single-proof module-size exception
+`ProofsB/S5/Sharp/SharpFreeReference.lean` is 475 lines and contains `norm_fderiv_independentPath_sub_freeFlow_le_sharp` with two small phase-norm helpers. Its long proof was preserved verbatim rather than restructured during integration; the other six sharp-initial modules are below 450 lines. The only heartbeat override is declaration-local `maxHeartbeats 600000`.
+
+## 2026-12-26: physical fourth-moment single-proof module-size exception
+`ProofsB/M2FourthPair/PhysIncrement.lean` is 561 lines and contains `truncatedQuadraticFourthMomentIncrement_proved`. The long physical increment proof was preserved verbatim; its compatibility predicate was moved to `PhysIncrementPredicate.lean`. All other fourth-moment modules, including the declaration-boundary splits `PairMomentsCore/Fourth` and `RowBoundsCore/Aux`, are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.

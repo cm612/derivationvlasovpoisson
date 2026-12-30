@@ -1,0 +1,48 @@
+module
+
+public import RieszChaos.ProofsB.Dense.GridRawOrthonormal
+
+/-! # Dimension-free Hilbert--Schmidt compression in the actual raw grid -/
+
+@[expose] public section
+namespace RieszChaos.ProofsB
+open MeasureTheory Set
+open scoped RealInnerProductSpace
+
+/-- The raw grid pays only two bounded bump denominators when
+compressing a Hilbert--Schmidt remainder, even on a short strip. -/
+theorem dense_raw_hilbert_schmidt_compression (μ : Measure Phase) [IsFiniteMeasure μ]
+    {m : ℕ} (hm : 0 < m) (R : ℝ) {D : ℝ} (hD : 0≤D)
+    (hpos : ∀ a ∈ tbCentres R m, 0 < tbDen μ m a)
+    (hD' : ∀ a ∈ tbCentres R m, tbDen μ m a≤D)
+    (S : Lp ℝ 2 μ→L[ℝ]Lp ℝ 2 μ) (hS : IsHilbertSchmidt S) :
+    matrixHSSq (fun i j => inner ℝ (denseRawBumpLp μ m (tbCen R m i))
+        (S (denseRawBumpLp μ m (tbCen R m j)))) ≤
+      D^2*hsNormSq S hS := by
+  let n := Fintype.card {z // z∈tbCentres R m}
+  let g (i : Fin n) := denseUnitBumpLp μ m (tbCen R m i)
+  let F (i : Fin n) := denseRawBumpLp μ m (tbCen R m i)
+  let d (i : Fin n) := tbDen μ m (tbCen R m i)
+  have hd (i) : 0<d i := hpos _ (tbCen_mem R m i)
+  have hDu (i) : d i≤D := hD' _ (tbCen_mem R m i)
+  have hF (i) : F i = Real.sqrt (d i) • g i := by
+    dsimp only [g,denseUnitBumpLp,d]
+    rw [smul_smul,mul_inv_cancel₀ (Real.sqrt_ne_zero'.mpr (hd i)),one_smul]
+  have hg : Orthonormal ℝ g := dense_raw_grid_orthonormal μ hm R hpos
+  have hHS : matrixHSSq (fun i j=>inner ℝ (g i) (S (g j))) ≤ hsNormSq S hS := by
+    simpa only [matrixHSSq,matrixSqSum,Real.norm_eq_abs,sq_abs] using
+      hsMatrixSqSum_le_hsNormSq S hS g hg
+  calc
+    _ ≤ D^2*matrixHSSq (fun i j=>inner ℝ (g i) (S (g j))) := by
+      unfold matrixHSSq
+      simp only [Finset.mul_sum]
+      refine Finset.sum_le_sum fun i _=>Finset.sum_le_sum fun j _=>?_
+      change (inner ℝ (F i) (S (F j)))^2 ≤ D^2*(inner ℝ (g i) (S (g j)))^2
+      rw [hF i,hF j,S.map_smul,real_inner_smul_left,real_inner_smul_right]
+      simp only [mul_pow, Real.sq_sqrt (hd i).le, Real.sq_sqrt (hd j).le]
+      have h := mul_le_mul (hDu i) (hDu j) (hd j).le hD
+      rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (by simpa only [pow_two] using h) (sq_nonneg _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left hHS (sq_nonneg _)
+
+end RieszChaos.ProofsB

@@ -5,7 +5,7 @@ public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.Empirical
 public import RieszChaos.Infra.TraceLog
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 

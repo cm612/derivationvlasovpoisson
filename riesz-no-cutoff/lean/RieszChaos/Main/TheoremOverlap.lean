@@ -1,6 +1,8 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.ProofsB.VarSup.OverlapConclusion
+public import RieszChaos.Estimates.Micro
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Infra.TV
@@ -132,6 +134,13 @@ theorem theorem_overlap {T : ℝ} {f : ℝ → Phase → ℝ} (hf : StrongProfil
         ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
           tvDistPaper (particleLaw S (f s) (t - s)) (productLaw f t N)
             ≤ C * (N : ℝ) ^ ε * overlapError N (t - s) := by
-  sorry
+  intro ε hε
+  obtain ⟨C, hC, h⟩ := ProofsB.varSup_overlap hf.toBaseProfile (lemma_micro_coulomb hf) ε hε
+  refine ⟨C, hC, fun N S hS s t hs hst ht => ?_⟩
+  by_cases hN : N = 0
+  · subst hN
+    rw [tvDistPaper_particleLaw_productLaw_zero S hS f s t, overlapError_zero]
+    simp
+  · exact h N (Nat.pos_of_ne_zero hN) S hS s t hs hst ht
 
 end RieszChaos
