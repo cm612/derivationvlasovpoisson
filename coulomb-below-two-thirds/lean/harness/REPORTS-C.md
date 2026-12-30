@@ -3494,3 +3494,7 @@ Part B, M3.SpatialDerivative. mthree_spatial_derivative applies the first Taylor
 ### 2026-12-30 15:36 UTC — Specify the conditional drift input for moment transfer
 
 Part B, M3.DriftHyp. mthree_drift_pointwise retains the initial kernel term in addition to the averaged velocity jets. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:37 UTC — Bound the time integral of the spatial majorant
+
+Part B, M3.SpatialTime. mthree_spatial_time gives a uniform cap, interval integrability and the h times cap estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
