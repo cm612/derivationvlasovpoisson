@@ -49,7 +49,7 @@ theorem cut_symbol_continuous (D : CutTrial) : ∀ N, 1 ≤ N →
   suffices ha : ContinuousOn (Function.uncurry (D.a N)) I by
     exact continuousOn_univ.mp (ha.comp hC.continuousOn (fun p _ =>
       ⟨flowClamp_mem D.hT p.1, mem_univ p.2⟩))
-  rcases D.regime with ⟨_, hbase, hscore | hpoly⟩ | ⟨_, hmix, hscore⟩
+  rcases D.regime with ⟨_, hbase, hscore | hpoly⟩ | ⟨hmix, hscore⟩
   · rw [hscore.2 N]
     exact mthree_score_joint_continuous D.hT hbase.classical.contDiffOn
       (fun t ht z => (hbase.positive t ht z).ne')

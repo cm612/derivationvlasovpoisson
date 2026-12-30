@@ -4,12 +4,24 @@ public import RieszChaos.ProofsB.Cut.SignedUniform
 public import RieszChaos.ProofsB.Cut.SwitchAssembly
 public import RieszChaos.ProofsB.Cut.VisitAssembly
 public import RieszChaos.ProofsB.Cut.PairAssembly
+public import RieszChaos.ProofsB.Cut.TreeCases
+public import RieszChaos.ProofsB.Cut.VisitCases
+public import RieszChaos.ProofsB.Cut.RepCases
+public import RieszChaos.ProofsB.Cut.TriAll
+public import RieszChaos.ProofsB.Cut.ForestCases
+public import RieszChaos.ProofsB.Cut.TreeRepOrdinary
+public import RieszChaos.ProofsB.Cut.SourceRaw
+public import RieszChaos.ProofsB.Cut.DiscardAssembly
 public import RieszChaos.ProofsB.Cut.TrpE5
 
 @[expose] public section
 namespace RieszChaos.ProofsB
 open Filter MeasureTheory Set
 open scoped Topology InnerProduct InnerProductSpace ENNReal
+
+def cut_E2_mixture : Prop :=
+  ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
+    (∀ N, D.a N = velocityScore (D.F N)) → cut_tri_restriction_input D
 
 def cut_coulomb : Prop :=
   ∀ {T : ℝ} {f : ℝ → Phase → ℝ}
@@ -141,15 +153,15 @@ theorem cut_micro_mixture
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
-    (h0 : cut_E0) (h1 : cut_E1) (h2 : cut_E2)
+    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
-    (h4 : cut_visit_tree)
-    (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
-    (h6a : cut_pair_tree)
+    (h4 : cut_visit_mixture)
+    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
+    (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_E8source)
-    (h8b : cut_E8b)
+    (hsource : cut_source_raw_inputs)
+    (h8b : cut_discard_inputs)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
@@ -158,9 +170,17 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
+  have h2 := cut_tri_E2_of_mixture_conditional h2
+  have h1 := cut_repeat_cases.mpr h1
+  have h4 := cut_visit_cases h4
+  have h6a := cut_tree_cases.mpr h6a
+  have h5d := cut_forest_distinct_cases h5d
+  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
+  have hsource := cut_source_of_raw_inputs hsource
+  have h8b := cut_discard_of_inputs h8b
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
@@ -172,15 +192,15 @@ theorem cut_micro_of_sign
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid)
-    (h0 : cut_E0) (h1 : cut_E1) (h2 : cut_E2)
+    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
-    (h4 : cut_visit_tree)
-    (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
-    (h6a : cut_pair_tree)
+    (h4 : cut_visit_mixture)
+    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
+    (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_E8source)
-    (h8b : cut_E8b)
+    (hsource : cut_source_raw_inputs)
+    (h8b : cut_discard_inputs)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     (h9 : cut_symbol_mid → cut_E0 → cut_E8a → cut_E8b → cut_symbol_pointwise) :
@@ -189,9 +209,17 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
+  have h2 := cut_tri_E2_of_mixture_conditional h2
+  have h1 := cut_repeat_cases.mpr h1
+  have h4 := cut_visit_cases h4
+  have h6a := cut_tree_cases.mpr h6a
+  have h5d := cut_forest_distinct_cases h5d
+  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
+  have hsource := cut_source_of_raw_inputs hsource
+  have h8b := cut_discard_of_inputs h8b
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
@@ -205,6 +233,6 @@ theorem cut_micro_of_sign
     rintro _ ⟨t,rfl⟩
     exact ENNReal.ofReal_le_ofReal (hN t t.property)
   · intro α T f hα hmax _ hf χ hχ S hS hge
-    exact hd (F := fun _ => f) hα hmax (Or.inl ⟨f,hf hge,fun _ => rfl⟩) χ hχ S hS hge
+    exact hd (F := fun _ => f) hα hmax (Or.inl ⟨f,hf hge,fun _ => rfl⟩) χ hχ S hS
 
 end RieszChaos.ProofsB
