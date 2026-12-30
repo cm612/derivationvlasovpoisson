@@ -3434,3 +3434,7 @@ Part B, M3.Advected. mthree_advected_continuous hf hα hΦ hχ hr hs proves cont
 ### 2026-12-30 15:25 UTC — Estimate the anisotropic launch map and its velocity restriction
 
 Part B, M3.SpatialScaleMap. SpatialScaleMap bounds the operator norms controlling the spatial increment r+u. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — State the primitive regularity and three velocity bounds jointly
+
+Part B, M3.MarkHyp. mthree_primitive_jets packages measurability, boundedness and the three mixed velocity estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
