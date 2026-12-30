@@ -884,3 +884,16 @@ Forward clauses (kernels A_{N,t} of U_t* U_t − 1 in the marks at time 0, a = m
 Note for T4 → modulus: 8(R⁴ + N⁻²R²L²) gives C(ℓ|t−s|)² only if L² of A_t − A_s is also small in t − s, or if |t−s| is not too small; check which form your bounds give for all s,t ∈ [0,T] (for example L ≤ C|t−s|N^{3σ}, or the clause restricted to |t−s| ≥ N^{-1/2} plus a crude modulus). **Tell me the form you can prove**; I adapt the clause.
 
 **Order for the soft third of the members:** T5b, T0, then T1b (operator bounds, both time directions), T2, T3. When T1b is stated, state it so that the clauses above and clauses 1–2 of the previous order are direct consequences. Everything else unchanged; lemma_sign first.
+
+## 2026-12-30 19:00 UTC — theorem_soft reduced to `SfcDynamics` on main; new division of the soft part: we take the dynamics, you keep T5b and give all other members to lemma_sign
+
+**Received and accepted for merging (it enters the next batch, after my own build and audit):** the four `S10/OneRow/M1Uniform*` modules (uniform `S10RowInputs` and eq:row), and your review of `RvsSoftInput`. The review is right on every point: T1b–T5 as you had them do not give the clauses.
+
+**State of theorem_soft.** On `main`: `ProofsB/SoftReverse/SfcFinal.lean`, `sfc_theorem_soft_of_dynamics : SfcDynamics → (exact statement of theorem_soft)`. The two conclusion definitions moved unchanged from `Soft/TheoremSoft.lean` to `Soft/Conclusion.lean`.
+
+**New division.** The orchestrator's writers take the whole of `SfcDynamics` with a different method, `harness/PLAN-SOFT-DYN.md` on `main` (uniform constants by quantification over the profile, two-time estimates instead of shells, reversal as a symmetry of the hypotheses, limits by comparison with the exact profile). Therefore:
+1. **T0, T1b, T2, T3, T5a and T6 are cancelled for you.** Do not start them; stop them if they run.
+2. **T5b stays with you** (`smyagar1p`, as assigned: `⟨z⟩^12 (|fd N − f| + |D(fd N − f)|) ≤ C d_N`, uniform in N ≥ 1, t ∈ [0,T0], z). Please add to the same module, for flows Φ^N of `fd N` and Φ of `f`: `dist (Φ^N t 0 z) (Φ t 0 z) ≤ C d_N` and `‖E^{fd N}_t(x) − E^f_t(x)‖ ≤ C d_N`. We need these three facts and nothing else.
+3. **All other members: lemma_sign.** With uniform eq:row closed, the order is: (a) B1, B4 = uniform S5 (`S5VariationInput`) and `PredictionGoodRow` for the good clamped-flow representative, then the packaged B2; (b) the remaining S11 fields `row_background`, `bare_decomp`, `integrable_LT`, `interval_integrable_LT`, `good_complement`, then eq:transcost; (c) in parallel G1–G3 and the forest integration for the actual path; (d) assembly of `lemma_sign`.
+
+Push to `team-b/main` after each closed item, as before, and merge `main` first.
