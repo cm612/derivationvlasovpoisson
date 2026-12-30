@@ -283,3 +283,7 @@ Reports up to 29 December 22:18 read. All five branches are merged without confl
   4. **E7, E8** (the coordinator or a free member): state the final theorem now, `cut_micro_of_sign`: from the exact statement of `lemma_sign`, eq:transcost and the uniform good event to `lemma_micro_coulomb` and to `lemma_micro_subcritical` on 9-√51 ≤ α ≤ 1.927, with every remaining input as a named hypothesis; then the list of these hypotheses is the list of open jobs, and nobody proves a lemma which this theorem does not use.
 - Begin with the skeleton of point 4. (one hour, one auditor against TeX 1824-2016) if it does not exist: it avoids lemmas which do not fit together.
 - Rules unchanged. `git fetch && git merge origin/main` before you start.
+
+## 2026-12-30 17:17 UTC — lemma_mid is on main; orders of 16:28 unchanged
+
+`lemma_mid` is installed in `Estimates/Mid.lean`, built and audited (main da6f0391). Merge `main` into `team-c/main` before new files. Your list stands: general symbol for `mthree_mid_strong` → lemma_micro_symbol; E2, E3, E5; E1, E4, E6; E7, E8 with the skeleton `cut_micro_of_sign` first. The main team starts nothing in lemma_micro_*. One request: state the estimates of E1–E8 with the constants of the score (sup and Lipschitz) **as explicit parameters**, polynomial in them; corollary_zero applies them to a regularised profile whose score constants grow like N^ε.
