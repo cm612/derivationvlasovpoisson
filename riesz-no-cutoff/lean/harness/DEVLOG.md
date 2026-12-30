@@ -68,3 +68,9 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-26: physical fourth-moment single-proof module-size exception
 `ProofsB/M2FourthPair/PhysIncrement.lean` is 561 lines and contains `truncatedQuadraticFourthMomentIncrement_proved`. The long physical increment proof was preserved verbatim; its compatibility predicate was moved to `PhysIncrementPredicate.lean`. All other fourth-moment modules, including the declaration-boundary splits `PairMomentsCore/Fourth` and `RowBoundsCore/Aux`, are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
+
+## 2026-12-30: definitions and headline statements in separate files (orchestrator)
+To insert proofs which themselves use the definitions, six files were split without any change of a statement: `Setting/Profile`, `Estimates/Mid`, `Estimates/Micro`, `Information/Fixed`, `Information/ShortDense`, `Information/VariantPower`. The definitions and elementary lemmas are now in the file with suffix `Defs`, the headline theorems in the old file, which imports the proof. Proof files import only the `Defs` files. Check: all declarations outside `ProofsB` have the same text as at `be115988`, except for the proofs inserted.
+
+## 2026-12-30: conventions not respected in files of the dots (cleanup list, no effect on correctness)
+69 files of dot W2, 48 of dot P and 23 of dot W1 use `maxHeartbeats` above 800000 (at most 1600000); nearly all files of dot P set `maxHeartbeats` and `backward.isDefEq.respectTransparency` for the whole file.
