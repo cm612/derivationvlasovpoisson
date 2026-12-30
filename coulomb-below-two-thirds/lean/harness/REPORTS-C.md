@@ -3458,3 +3458,7 @@ Part B, M3.FlowUniform. mthree_flow_uniform hα hf hΦ hm gives arbitrary finite
 ### 2026-12-30 15:29 UTC — Restrict phase jets to velocity slices
 
 Part B, M3.FlowSlice. mthree_flow_slice controls the velocity jets of any fixed linear projection. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:30 UTC — Gain elapsed time in the position jets
+
+Part B, M3.FlowPosition. mthree_flow_position hα hf hΦ hm obtains the u factor in all positive velocity orders through m. This is sufficient for the master bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
