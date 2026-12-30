@@ -3546,3 +3546,7 @@ Part B, M3.ExplicitGate. mthree_explicit_gate records the common threshold, vali
 ### 2026-12-30 15:41 UTC — Prove locality of the correction on admissible histories
 
 Part B, M3.CorrectionLocal. mthree_correction_local δ hf hΦ hΨ hsc hs he needs equality only on [s,s+max(h,L)], with fixed guard and scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Extend the correction to arbitrary profile histories
+
+Part B, M3.Observed. mthree_observed_eq recovers the explicit formula on the profile interval. mthree_observed_local gives equality of the value and transport derivative with strict margin, without any comparison regularity. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
