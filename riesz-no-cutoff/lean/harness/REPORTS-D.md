@@ -187,3 +187,62 @@ D-1. `zsb_generator_kernels` proves all the regularised-generator
 clauses including the common-space convergence at zeros. The spectrum
 of the limiting covariance still needs its Hilbert–Schmidt estimate.
 The propagator bounds and gap now require only 0 < T and linearised data.
+
+## 22:38 UTC — D-2 closed
+
+`ZsbBackward.lean` provides `zsb_backward hα hf hg D` with result
+`ZsbBackward D (zsbF hα hf g)`. All four clauses of `ZsbRegular` hold for
+the same P. No change to the D-4 interface. Local limits 650000
+(`zsr_array_duration_core`) and 500000 (`zsr_array_duration`).
+The build and axiom checks passed. The named argument in the generic
+skeleton can now be discharged. D-1 `zsb_spectral` gives the spectra from
+HS membership, and `zsb_covariance` gives both D-5 moduli from the
+two-endpoint HS estimate. D-1, D-5 and D-6 continue. D-3 cancelled,
+D-4 reassigned. All four frozen statements are still conditional.
+
+## 22:39 UTC — D-6 closed
+
+`ZstClose.lean` supplies `zst_projection_mixture`, including the stopped
+field and uniform TV projection, for the genuine family. The latter
+uses exactly the joint-limit premise in the interface. No new heartbeat
+overrides. The skeleton arguments for D-2 and D-6 can both be filled.
+D-5 is working on finite tensor approximation. D-1 is working on fixed-R
+propagator comparison and the limiting flat profile's HS time modulus.
+
+## 22:44 UTC
+
+D-1. `zskDensityEmbedding`, its adjoint and the lifted operator and
+propagator identities handle the zero set without division by a
+positive lower bound. `zst_loss_shells` controls the time-integrated
+force on arbitrary intervals for the limiting flat f. The local
+heartbeat limits are 650000 in ZstLossVisits, and 300000, 500000,
+350000, 350000 in ZstLossShells. `zsb_primitive_bound` lifts such a
+bound to a weighted Hilbert–Schmidt estimate. D-5 spectral approximation
+is compiled. D-2 and D-6 stay closed.
+
+## 22:46 UTC
+
+D-5 conditional on D-1. `zsc_canonical_clt` compiles with two analytic
+inputs, the flat covariance modulus and a witness of `ZscReferenceLimit`
+for the same array (including measurable HS reference representatives).
+There is no further stochastic grid hypothesis. Local limit 600000 in
+`ZscCanonicalPairs`. D-1 `zsb_defect_ordered` derives the full two-time
+covariance bound from an HS estimate on the integrated generator.
+
+## 22:47 UTC — limiting covariance proved
+
+`zsb_flat_hs`, `zsb_flat_covariance` and `zsb_kernels` now compile for
+1 < α < 2. This discharges the covariance and spectral hypotheses for
+the original f, including at zeros. D-5 needs only the reference kernel
+comparison from D-1. Remaining D-1 work is regularised propagation,
+its scalar traces and removing the cutoff.
+
+## 22:56 UTC — convergence estimates
+
+D-1 `zsk_fixedR_backward_converges` gives the lifted L² limit uniformly
+in both times. `zsb_cutoff_trace` gives the full last clause of
+`ZsbKernelLimit` for any reference family with bounded continuous generators,
+via the HS rate C(2R)^(β−α) for α < β < 2. D-5 `zsc_trace_row_bounds`,
+`zsc_trace_fixedR` and `zsc_trace_fixedR_modulus` give the needed fixed-R
+estimates. We are constructing a measurable centred reference evolution
+for f to instantiate these results. No changes to `ZsbRegular`.
