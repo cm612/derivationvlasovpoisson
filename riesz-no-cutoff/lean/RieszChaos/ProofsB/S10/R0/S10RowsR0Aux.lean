@@ -1,6 +1,8 @@
 module
 
 public import RieszChaos.ProofsB.S10.S10Rows
+public import RieszChaos.ProofsB.S10.AllR.S10AllRMeas
+public import RieszChaos.ProofsB.S10.AllR.S10AllRCore
 public import RieszChaos.ProofsB.S9.MicJExpect
 public import RieszChaos.ProofsB.S2.S2StatementsProved
 public import RieszChaos.ProofsB.S1.Results
@@ -72,14 +74,6 @@ lemma predictionJKernel_eq_s9 (row : ScalesRow) (N : ℕ) (lval : ℝ)
     predictionJKernel row N lval Φ s z z' =
       ∫ u in (0 : ℝ)..(signH row N), predictionJBracket row N lval Φ s z z' u := rfl
 
-lemma predictionJ_eq_s9 (row : ScalesRow) (N : ℕ) (lval : ℝ)
-    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) (i k : Fin N) (Z : Config N) :
-    predictionJ row N lval Φ s i k Z =
-      RieszChaos.predictionJ 1 row N lval Φ s i k Z := by
-  unfold predictionJ RieszChaos.predictionJ RieszChaos.predictionJAt
-  by_cases hik : i = k
-  · simp [hik]
-  · simp only [hik, ite_false, predictionJKernel_eq_s9]
 
 /-- Pointwise deterministic comparison `J^l_{ik} ≤ 65 H^l_{ik}` in the
 `predictionJ` normalisation of `S10Defs`. -/
@@ -143,73 +137,6 @@ lemma predictionJMatrix_nonneg {α T : ℝ} {f : ℝ → Phase → ℝ}
     0 ≤ predictionJMatrix row N lval flow.Φ s Z k p := by
   exact predictionJ_nonneg hrow hN hlval flow.Φ s k p Z
 
-lemma measurable_predictionWNoJ {α : ℝ} {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
-    (row : ScalesRow) (N : ℕ) (lval : ℝ) (i j k : Fin N) :
-    Measurable (fun Z : Config N =>
-      predictionWNoJ α χ row N lval i j k Z) := by
-  have hQmeas : Measurable (fun q : Phase × Phase =>
-      predictionQ α χ row N lval
-        (position q.1 - position q.2) (velocity q.1 - velocity q.2)) := by
-    have hcont : Continuous (fun q : Phase × Phase =>
-        (position q.1 - position q.2, velocity q.1 - velocity q.2)) :=
-      continuous_position_prod.prodMk continuous_velocity_prod
-    have hcomp : Continuous (fun q : Phase × Phase =>
-        predictionQ α χ row N lval
-          (position q.1 - position q.2) (velocity q.1 - velocity q.2)) :=
-      (continuous_predictionQ hχ row N lval).comp hcont
-    exact hcomp.measurable
-  have hKmeas : Measurable (fun q : Phase × Phase =>
-      ‖rieszKernel α (position q.1 - position q.2)‖) := by
-    exact ((RieszChaos.Proofs.pr_rieszKernel_measurable α).comp continuous_position_prod.measurable).norm
-  have hterm : ∀ p : Fin N, Measurable (fun Z : Config N =>
-      ‖rieszKernel α (position (Z k) - position (Z p)) -
-        predictionQ α χ row N lval
-          (position (Z k) - position (Z p))
-          (velocity (Z k) - velocity (Z p))‖) := by
-    intro p
-    have hpair : Measurable (fun Z : Config N => (Z k, Z p)) :=
-      (measurable_pi_apply k).prodMk (measurable_pi_apply p)
-    have hdiff : Measurable (fun Z : Config N =>
-        ‖rieszKernel α (position (Z k) - position (Z p)) -
-          predictionQ α χ row N lval
-            (position (Z k) - position (Z p))
-            (velocity (Z k) - velocity (Z p))‖) := by
-      have hker : Measurable (fun Z : Config N =>
-          rieszKernel α (position (Z k) - position (Z p))) :=
-        (RieszChaos.Proofs.pr_rieszKernel_measurable α).comp
-          ((continuous_position_phase.comp (continuous_apply k)).sub
-            (continuous_position_phase.comp (continuous_apply p))).measurable
-      have hq : Measurable (fun Z : Config N =>
-          predictionQ α χ row N lval
-            (position (Z k) - position (Z p))
-            (velocity (Z k) - velocity (Z p))) := by
-        have hcontZ : Continuous (fun Z : Config N =>
-            (position (Z k) - position (Z p),
-              velocity (Z k) - velocity (Z p))) :=
-          ((continuous_position_phase.comp (continuous_apply k)).sub
-            (continuous_position_phase.comp (continuous_apply p))).prodMk
-          ((continuous_velocity_phase.comp (continuous_apply k)).sub
-            (continuous_velocity_phase.comp (continuous_apply p)))
-        exact ((continuous_predictionQ hχ row N lval).comp hcontZ).measurable
-      exact (hker.sub hq).norm
-    exact hdiff
-  have hsum : Measurable (fun Z : Config N =>
-      ∑ p ∈ (predictionIndexSet i j).erase k,
-        ‖rieszKernel α (position (Z k) - position (Z p)) -
-          predictionQ α χ row N lval
-            (position (Z k) - position (Z p))
-            (velocity (Z k) - velocity (Z p))‖) :=
-    Finset.measurable_sum _ (fun p _ => hterm p)
-  have hbare : Measurable (fun Z : Config N =>
-      ‖rieszKernel α (position (Z k) - position (Z i))‖) := by
-    have h : Measurable (fun Z : Config N =>
-        rieszKernel α (position (Z k) - position (Z i))) :=
-      (RieszChaos.Proofs.pr_rieszKernel_measurable α).comp
-        ((continuous_position_phase.comp (continuous_apply k)).sub
-          (continuous_position_phase.comp (continuous_apply i))).measurable
-    exact h.norm
-  unfold predictionWNoJ
-  exact (hsum.add hbare).const_mul (1 / (N : ℝ))
 
 /-! ## Measurability of the kernel and the `J` matrix entries -/
 

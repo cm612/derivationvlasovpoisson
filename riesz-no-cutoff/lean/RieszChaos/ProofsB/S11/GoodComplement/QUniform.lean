@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.S1.TransitionBound
+public import RieszChaos.ProofsB.S1.FinalDeriv
 public import RieszChaos.ProofsB.S5.ForceDeriv.S5ForceDerivTransitionExplicit
 public import RieszChaos.ProofsB.S1.DerivativeBounds
 public import RieszChaos.ProofsB.RieszFlowAux
@@ -16,25 +17,6 @@ open scoped Topology InnerProductSpace Matrix BigOperators ContDiff
 
 namespace RieszChaos
 
-lemma rpow_neg_le_of_le_mul {α x y c : ℝ} (hα : 0 < α) (hx : 0 < x) (hc : 0 < c)
-    (hy : 0 < y) (hxy : y ≤ c * x) :
-    x ^ (-(1 + α)) ≤ c ^ (1 + α) * y ^ (-(1 + α)) := by
-  have he : 0 < 1 + α := by linarith
-  have hpow : c ^ (1 + α) * (c * x) ^ (-(1 + α)) = x ^ (-(1 + α)) := by
-    rw [Real.mul_rpow hc.le hx.le]
-    have hcc : c ^ (1 + α) * c ^ (-(1 + α)) = 1 := by
-      rw [← Real.rpow_add hc]
-      have : 1 + α + -(1 + α) = 0 := by ring
-      rw [this, Real.rpow_zero]
-    calc c ^ (1 + α) * (c ^ (-(1 + α)) * x ^ (-(1 + α)))
-        = (c ^ (1 + α) * c ^ (-(1 + α))) * x ^ (-(1 + α)) := by ring
-      _ = x ^ (-(1 + α)) := by rw [hcc, one_mul]
-  have hcx_pos : 0 < c * x := mul_pos hc hx
-  have hyx : (c * x) ^ (-(1 + α)) ≤ y ^ (-(1 + α)) :=
-    Real.rpow_le_rpow_of_nonpos hy hxy (by linarith)
-  calc x ^ (-(1 + α)) = c ^ (1 + α) * (c * x) ^ (-(1 + α)) := hpow.symm
-    _ ≤ c ^ (1 + α) * y ^ (-(1 + α)) :=
-        mul_le_mul_of_nonneg_left hyx (Real.rpow_nonneg hc.le _)
 
 set_option maxHeartbeats 400000 in
 /-- Master derivative bound for `Q_l`, valid in all regions. -/
