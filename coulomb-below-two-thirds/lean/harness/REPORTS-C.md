@@ -3306,3 +3306,7 @@ Part B, M3.LocalPrimitive. mthree_primitive_local hf hΦ hΨ hs hh he uses only 
 ### 2026-12-30 15:11 UTC — Extend a causal formula to arbitrary histories with a time margin
 
 Part B, M3.History. mthree_history_recovers hloc i proves exact recovery. mthree_history_transport hLH hrs hr he S Z gives equality of values and derivatives for arbitrary continuations when the observation horizon strictly exceeds the lag. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Separate the weighted visit and integrate a fractional time power
+
+Part B, M3.WeightedAux. mthree_weighted_inv_le bounds the singular factor by r^(−θ) u^(−1+θ) for any 0<θ<1. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
