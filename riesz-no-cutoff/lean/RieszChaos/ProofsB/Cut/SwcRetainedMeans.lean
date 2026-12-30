@@ -15,7 +15,7 @@ set_option maxHeartbeats 650000 in
 /-- The two switch row bounds under the retained pair marginal. The force
 weight is restricted to the velocity cutoff used in the shell estimate. -/
 theorem cut_swc_retained_row_means {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : StrongProfile α T f) (hα1 : 1 ≤ α) (hα2 : α ≤ 2)
+    (hf : BaseProfile α T f) (hα1 : 1 ≤ α) (hα2 : α ≤ 2)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) (r : ScalesRow) (hr : IsSignScaleRow r)
     {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 T, ∀ l k : Fin N, l ≠ k →
@@ -27,13 +27,13 @@ theorem cut_swc_retained_row_means {α T : ℝ} {f : ℝ → Phase → ℝ}
       (∫⁻ Z, G Z ∂ρ) ≤ ENNReal.ofReal (C*(signm r N / signB r N)*signM r N) ∧
       (∫⁻ Z in U, G Z * K Z ∂ρ) ≤ ENNReal.ofReal (C*signB r N*(N : ℝ)^η) := by
   obtain ⟨A,hA,H⟩ := cut_swc_velocity_rows hf hα1 hα2 hχ r hr hη
-  obtain ⟨M,hM,HM⟩ := exists_oneParticle_one_add_velocity_sq_integral_le hf.toBaseProfile
+  obtain ⟨M,hM,HM⟩ := exists_oneParticle_one_add_velocity_sq_integral_le hf
   refine ⟨A*M, by positivity, ?_⟩
   filter_upwards [eventually_ge_atTop (1:ℕ),H] with N hN HN
   intro s hs l k hlk ρ G K U
   let μ := vlasovMeasure f s
   have hs' : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
-  let : IsProbabilityMeasure (vlasovMeasure f s) := S10.isProbabilityMeasure_vlasovMeasure_of_base hf.toBaseProfile hs'
+  let : IsProbabilityMeasure (vlasovMeasure f s) := S10.isProbabilityMeasure_vlasovMeasure_of_base hf hs'
   let W (i j : Phase) := ‖fderiv ℝ (fun v : Pos => switchC χ r N (i.1,v) j) i.2‖
   let V (i j : Phase) := ‖rieszKernel α (i.1-j.1)‖
   let b := signB r N
@@ -52,7 +52,7 @@ theorem cut_swc_retained_row_means {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hW.mul hV).ennreal_ofReal.indicator hU'
   have hM' : (∫⁻ z, ENNReal.ofReal ((1+‖velocity z‖)^2) ∂μ) ≤ ENNReal.ofReal M := by
     rw [← ofReal_integral_eq_lintegral_ofReal
-      (oneParticle_one_add_velocity_sq_integrable hf.toBaseProfile hs') (ae_of_all _ fun z => sq_nonneg _)]
+      (oneParticle_one_add_velocity_sq_integrable hf hs') (ae_of_all _ fun z => sq_nonneg _)]
     exact ENNReal.ofReal_le_ofReal (HM s hs')
   have hlinear (z : Phase) : 1+‖velocity z‖ ≤ (1+‖velocity z‖)^2 := by
     nlinarith [norm_nonneg (velocity z),sq_nonneg ‖velocity z‖]
