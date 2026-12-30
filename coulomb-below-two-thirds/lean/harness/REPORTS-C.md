@@ -3570,3 +3570,7 @@ Part B, Cut.CutRepeatStar. cut_repeat_star_conditional transfers the finite-shel
 ### 2026-12-30 15:44 UTC — Control the switch minimizer and spatial shell volume
 
 Part B, Cut.SwitchGeom. cut_switchMinimizer_mul_norm_le and cut_switch_shell_volume give geometric bounds with the actual scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Bound the far part of the switch shell
+
+Part B, Cut.SwitchShell. cut_switch_outer_shell bounds the kernel contribution outside the near region. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
