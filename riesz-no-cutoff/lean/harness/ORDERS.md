@@ -897,3 +897,11 @@ Note for T4 → modulus: 8(R⁴ + N⁻²R²L²) gives C(ℓ|t−s|)² only if L�
 3. **All other members: lemma_sign.** With uniform eq:row closed, the order is: (a) B1, B4 = uniform S5 (`S5VariationInput`) and `PredictionGoodRow` for the good clamped-flow representative, then the packaged B2; (b) the remaining S11 fields `row_background`, `bare_decomp`, `integrable_LT`, `interval_integrable_LT`, `good_complement`, then eq:transcost; (c) in parallel G1–G3 and the forest integration for the actual path; (d) assembly of `lemma_sign`.
 
 Push to `team-b/main` after each closed item, as before, and merge `main` first.
+
+## 2026-12-30 19:07 UTC — T5b: one more output, the scores (rate √d_N is enough)
+
+Addition to point 2 of the previous order. Besides the weighted C¹ comparison, the flows and the fields we need, for t ∈ [0,T0], all z, N ≥ 1, with a constant which may depend on f, σ, T0, χ, B but not on N, t, z:
+`‖velocityScore (fd N) t z − velocityScore f t z‖ ≤ C √d_N`.
+Do **not** divide the weighted C¹ comparison by the densities (there is no lower bound on them). Route: log fd N t = log f 0 ∘ Φ^N 0 t and log f t = log f 0 ∘ Φ 0 t (same initial datum), so |log fd N t − log f t| ≤ Lip(log f 0) · C d_N everywhere; both velocity scores are Lipschitz in z with the constant of B, and a function which is bounded by A with an L-Lipschitz v-gradient has |v-gradient| ≤ 2√(A L) (when A ≤ L; two points at distance √(A/L)). This gives √d_N.
+Lip(log f 0): the velocity gradient is bounded by hypothesis at every time; for the x-gradient differentiate log f 0 = log f t ∘ Φ t 0 in v: ∇_v log f 0 = (∇_x log f t)(Φ t 0 z) ∂_v X + (∇_v log f t)(Φ t 0 z) ∂_v V, where for a fixed small t > 0 the matrix ∂_v X = t (I + O(t²)) is invertible; this bounds ∇_x log f t on the whole phase space, and then ∇_x log f 0 by the same identity differentiated in x. Search first: a bound of the full gradient of log f may already be in the S10 or Lead files.
+The clauses of `SofForwardInput` and `RvsSoftInput` with error C t(1+|log t|) were stronger than necessary; they are now o(1 + t ℓ_N) for covariances and HS norms and o(1 + t √ℓ_N) for the mean (next push to `main`).
