@@ -22,12 +22,12 @@ variable {Ω : Type*} [MeasurableSpace Ω] {X : Type} [Fintype X]
 /-- The `m`-dimensional feature map `e(z)_i = ⟪b_i, cv(z)⟫`. -/
 noncomputable def rvsEV (μ : Measure Ω) (c : Ω → X) (z : Ω) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ (rvsW μ c))) :=
-  WithLp.toLp 2 (fun i => inner ℝ (rvsB μ c i : EuclideanSpace ℝ X) (rvsCvK μ c z))
+  WithLp.toLp 2 (fun i => inner ℝ (rvsFinB μ c i : EuclideanSpace ℝ X) (rvsCvK μ c z))
 
 /-- Coefficient matrix `h_ij = ⟪b_i, Op b_j⟫` of the kernel `F`. -/
 noncomputable def rvsHmat (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ)
     (i j : Fin (Module.finrank ℝ (rvsW μ c))) : ℝ :=
-  inner ℝ (rvsB μ c i : EuclideanSpace ℝ X) (rvsOp μ c F (rvsB μ c j : EuclideanSpace ℝ X))
+  inner ℝ (rvsFinB μ c i : EuclideanSpace ℝ X) (rvsOp μ c F (rvsFinB μ c j : EuclideanSpace ℝ X))
 
 /-- The coefficient map `h` on the feature space. -/
 noncomputable def rvsHL (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) :
@@ -50,23 +50,23 @@ lemma inner_sum_smul_sum {ι : Type*} [Fintype ι] (f g : ι → EuclideanSpace 
 
 lemma rvsPr_rep (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) (F : Ω × Ω → ℝ)
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x)
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x)
     (hF : Integrable F (μ.prod μ)) (hcent : ∀ z, ∫ w, F (z, w) ∂μ = 0) (z w : Ω) :
-    rvsPr μ c F z w = ∑ i, ∑ j, inner ℝ (rvsB μ c i : EuclideanSpace ℝ X) (rvsCvK μ c z) *
-      rvsHmat μ c F i j * inner ℝ (rvsB μ c j : EuclideanSpace ℝ X) (rvsCvK μ c w) := by
+    rvsPr μ c F z w = ∑ i, ∑ j, inner ℝ (rvsFinB μ c i : EuclideanSpace ℝ X) (rvsCvK μ c z) *
+      rvsHmat μ c F i j * inner ℝ (rvsFinB μ c j : EuclideanSpace ℝ X) (rvsCvK μ c w) := by
   rw [rvsPr_eq_inner, inner_eq_proj μ c hc F hsym hF hcent]
   unfold rvsProj
   rw [map_sum]
   simp only [map_smul]
-  rw [inner_sum_smul_sum (fun i => (rvsB μ c i : EuclideanSpace ℝ X))
-    (fun j => rvsOp μ c F (rvsB μ c j : EuclideanSpace ℝ X))]
+  rw [inner_sum_smul_sum (fun i => (rvsFinB μ c i : EuclideanSpace ℝ X))
+    (fun j => rvsOp μ c F (rvsFinB μ c j : EuclideanSpace ℝ X))]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp only [rvsHmat]
   ring
 
 lemma rvsPr_eq_EV (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) (F : Ω × Ω → ℝ)
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x)
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x)
     (hF : Integrable F (μ.prod μ)) (hcent : ∀ z, ∫ w, F (z, w) ∂μ = 0) (z w : Ω) :
     rvsPr μ c F z w = inner ℝ (rvsEV μ c z) (rvsHL μ c F (rvsEV μ c w)) := by
   rw [rvsPr_rep μ c hc F hsym hF hcent z w]
@@ -78,13 +78,13 @@ lemma rvsPr_eq_EV (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
   exact Finset.sum_congr rfl fun j _ => by ring
 
 lemma rvsHmat_symm (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X) (F : Ω × Ω → ℝ)
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x) (i j : Fin (Module.finrank ℝ (rvsW μ c))) :
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x) (i j : Fin (Module.finrank ℝ (rvsW μ c))) :
     rvsHmat μ c F i j = rvsHmat μ c F j i := by
   unfold rvsHmat
   rw [← rvsOp_symm μ c F hsym, real_inner_comm]
 
 lemma rvsHL_symm (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X) (F : Ω × Ω → ℝ)
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x) :
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x) :
     (rvsHL μ c F).IsSymmetric := by
   intro v u
   simp only [rvsHL, LinearMap.coe_mk, AddHom.coe_mk, PiLp.inner_apply, RCLike.inner_apply,
@@ -99,7 +99,7 @@ lemma rvsEV_bdd (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X) :
     ∃ C : ℝ, ∀ z, ‖rvsEV μ c z‖ ≤ C := by
   classical
   let G : X → EuclideanSpace ℝ (Fin (Module.finrank ℝ (rvsW μ c))) := fun y =>
-    WithLp.toLp 2 (fun i => ∑ x, (rvsB μ c i : EuclideanSpace ℝ X) x *
+    WithLp.toLp 2 (fun i => ∑ x, (rvsFinB μ c i : EuclideanSpace ℝ X) x *
       (if y = x then (rvsSq μ c x)⁻¹ else 0))
   have hrange : Set.range (rvsEV μ c) ⊆ Set.range (fun z => G (c z)) := by
     rintro _ ⟨z, rfl⟩

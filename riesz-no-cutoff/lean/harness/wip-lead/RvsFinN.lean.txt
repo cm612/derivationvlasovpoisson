@@ -30,7 +30,7 @@ lemma rvs_single {Y : Type} [Fintype Y] (μ : Measure Ω) [IsProbabilityMeasure 
       (∀ z w, rvsPr μ c F z w = inner ℝ (rvsEV μ c z) (rvsHL μ c F (rvsEV μ c w))) := by
   have hF : Integrable F (μ.prod μ) := rvsInt_of_bdd hFm hFB
   have hF2 : Integrable (fun q => F q ^ 2) (μ.prod μ) := rvsInt_sq_of_bdd hFm hFB
-  have hsymM : ∀ x y, rvsM μ c F x y = rvsM μ c F y x := fun x y => rvsM_symm μ c hc hsym x y
+  have hsymM : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x := fun x y => rvsM_symm μ c hc hsym x y
   refine ⟨rvsHL_symm μ c F hsymM, fun z => rvsHL_norm_le μ c hc F hsymM hF hF2 hcent hR0 hrow z,
     fun z w => ?_, fun z w => rvsPr_eq_EV μ c hc F hsymM hF hcent z w⟩
   rw [← rvsPr_eq_EV μ c hc F hsymM hF hcent z w, rvsPr_eq]

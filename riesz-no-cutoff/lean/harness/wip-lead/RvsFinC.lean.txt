@@ -22,8 +22,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {X : Type} [Fintype X]
 
 For a finite measurable partition `c : Ω → X` of `(Ω, μ)` (cells `c⁻¹{x}`) we use the
 normalised cell indicators `rvsCv x z = 1_{c z = x} / √(μ(cell x))`, the cell-pair
-coefficients `rvsM F x y = (∫_{cell x × cell y} F) / (√μ(cell x) √μ(cell y))`, and the
-averaged kernel `rvsPr F z w = Σ_{x,y} rvsCv x z · rvsM F x y · rvsCv y w`. -/
+coefficients `rvsFinM F x y = (∫_{cell x × cell y} F) / (√μ(cell x) √μ(cell y))`, and the
+averaged kernel `rvsPr F z w = Σ_{x,y} rvsCv x z · rvsFinM F x y · rvsCv y w`. -/
 
 /-- `√μ(cell x)`. -/
 noncomputable def rvsSq (μ : Measure Ω) (c : Ω → X) (x : X) : ℝ :=
@@ -37,12 +37,12 @@ noncomputable def rvsCv (μ : Measure Ω) (c : Ω → X) (x : X) (z : Ω) : ℝ 
 def rvsA (c : Ω → X) (x y : X) : Set (Ω × Ω) := (c ⁻¹' {x}) ×ˢ (c ⁻¹' {y})
 
 /-- Cell-pair coefficient of a kernel. -/
-noncomputable def rvsM (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X) : ℝ :=
+noncomputable def rvsFinM (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X) : ℝ :=
   (∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ)) * ((rvsSq μ c x)⁻¹ * (rvsSq μ c y)⁻¹)
 
 /-- Averaged kernel. -/
 noncomputable def rvsPr (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (z w : Ω) : ℝ :=
-  ∑ x, ∑ y, rvsCv μ c x z * rvsM μ c F x y * rvsCv μ c y w
+  ∑ x, ∑ y, rvsCv μ c x z * rvsFinM μ c F x y * rvsCv μ c y w
 
 lemma rvsCell_meas (c : Ω → X) (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) (x : X) :
     MeasurableSet (c ⁻¹' {x}) := hc x

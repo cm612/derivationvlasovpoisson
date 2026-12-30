@@ -858,3 +858,19 @@ Your part stays: T4, T1a, T5b, T0, then T1b, T2, T3. **T2 and T3 must also be st
 
 **Order of work.** (1) `signProduct_congr_flow`, one member, short. (2) B1–B4 for Ψ, then the three remaining S10 mean bounds and the remaining S11 fields, `eq:transcost`. (3) In parallel G1–G3 for the actual path and the forest integration. (4) One third of the members on theorem_soft: T4, T5b, T0, then T1b, T2, T3 (also for the reversed propagator).
 Report any step of 1–4 which does not compile as described, with the exact goal.
+
+## 2026-12-30 18:10 UTC — one-row S10 mean bounds merged; the exact input which theorem_soft needs from you for the reversed propagator
+
+**Received.** Your eleven S10/OneRow modules are merged, built and audited (402 modules in the closure, no sorry, standard axioms, frozen statements unchanged, no import cycle). Merge `main` into `team-b/main`.
+
+**S10, next.** As you say yourselves, the fixed-s one-row assembly is not the statement which S11 and Team C consume. Finish the common form `∀ᶠ N, ∀ s ∈ [0,T]` of allR/tail and of `S10RowMomentInputs` right after the running members end; keep the constants of the profile and frame outside the `∀ᶠ N`.
+
+**theorem_soft, second half (eq:softTV): the analytic part is nearly finished on our side.** Proved: the Lindeberg replacement with fourth moments, the finite-rank approximation, the two-copies estimate for the conditional density, the limits 2Φ(a/√2)−1 and 1, and the reduction from the uniform formula to sequences. Texts: `harness/wip-lead/Rvs*.lean.txt`. The only thing which this half still needs from the dynamics is the Prop
+`RvsSoftInput c₀ σ β T fin fd S` in `harness/wip-lead/RvsSoftInput.lean.txt` (β = `softBeta f`, c₀ > 0 an absolute constant which we fix; it is met by choosing T small). For N ≥ N₀ and t ∈ [0,T] it asks, with ONE constant C independent of N and t:
+1. a kernel H of 𝒞 = (I+D)⁻¹ − I, D = U_t U_t* − I on L²(f^d_t): measurable, symmetric, centred **at every z** (not a.e.), |H| ≤ C N^σ, ∫ H(z,w)² dμ(w) ≤ C ℓ_N for every z, ‖𝒞‖ ≤ C t, D Hilbert–Schmidt, a spectral resolution of 𝒞;
+2. | ‖D‖²_HS − 4 ℓ_N β(t) | ≤ min(C, C t (1+|log t|)) and ‖D‖²_HS ≤ C t ℓ_N;
+3. a density ρ of `particleLaw (S N) fin t` with respect to `productLaw (fd N) t N`, with, uniformly in t, in probability under the particle law: |log ρ − (−m(𝒞) − B_N(H))| → 0 (eq:softreverse) and P{log ρ > (1/40) log N} → 0.
+(1) and (2) are T1b, T2, T3 for the reversed propagator; (3) is T4 + T5 along the reversed paths (TeX 3262–3282), with the forward stopping estimate for the time integral; the tail bound in (3) follows from the expansion and from m(A) + ‖B_N(A)‖_{L²} ≤ C T ℓ_N + C √(Tℓ_N) with T small.
+**Please have one member read this definition now** (one hour at most) and report in REPORTS.md whether your T1b–T5 outputs give it as written, or which clause should be stated differently. It is a draft, not frozen: I change it on a justified request. Do not start its proof before T4, T5b, T0 are in.
+
+**Priorities unchanged:** lemma_sign first (uniform S10, S11 fields, eq:transcost, `signProduct_congr_flow`, B1–B4 for the clamped flow, G1–G3, forest integration), two thirds of the members; theorem_soft one third.

@@ -23,7 +23,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {X : Type} [Fintype X]
 lemma rvsEV_meas (μ : Measure Ω) (c : Ω → X) (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) :
     Measurable (rvsEV μ c) := by
   have : rvsEV μ c = fun z => WithLp.toLp 2 (fun i =>
-      ∑ x, (rvsB μ c i : EuclideanSpace ℝ X) x * rvsCv μ c x z) := by
+      ∑ x, (rvsFinB μ c i : EuclideanSpace ℝ X) x * rvsCv μ c x z) := by
     funext z
     unfold rvsEV
     simp only [inner_cvK]
@@ -40,18 +40,18 @@ lemma rvsEV_int (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
 /-- Linear combinations of the basis. -/
 noncomputable def rvsAsum (μ : Measure Ω) (c : Ω → X)
     (a : Fin (Module.finrank ℝ (rvsW μ c)) → ℝ) : EuclideanSpace ℝ X :=
-  ∑ i, a i • (rvsB μ c i : EuclideanSpace ℝ X)
+  ∑ i, a i • (rvsFinB μ c i : EuclideanSpace ℝ X)
 
 lemma rvsAsum_mem (μ : Measure Ω) (c : Ω → X)
     (a : Fin (Module.finrank ℝ (rvsW μ c)) → ℝ) : rvsAsum μ c a ∈ rvsW μ c :=
-  (rvsW μ c).sum_mem fun i _ => (rvsW μ c).smul_mem _ (rvsB μ c i).2
+  (rvsW μ c).sum_mem fun i _ => (rvsW μ c).smul_mem _ (rvsFinB μ c i).2
 
 lemma inner_asum (μ : Measure Ω) (c : Ω → X)
     (a a' : Fin (Module.finrank ℝ (rvsW μ c)) → ℝ) :
     inner ℝ (rvsAsum μ c a) (rvsAsum μ c a') = ∑ i, a i * a' i := by
   unfold rvsAsum
-  rw [inner_sum_smul_sum (fun i => (rvsB μ c i : EuclideanSpace ℝ X))
-    (fun i => (rvsB μ c i : EuclideanSpace ℝ X))]
+  rw [inner_sum_smul_sum (fun i => (rvsFinB μ c i : EuclideanSpace ℝ X))
+    (fun i => (rvsFinB μ c i : EuclideanSpace ℝ X))]
   simp only [rvsB_orth, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 lemma inner_EV_eq (μ : Measure Ω) (c : Ω → X)
