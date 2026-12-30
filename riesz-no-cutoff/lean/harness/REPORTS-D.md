@@ -187,3 +187,15 @@ D-1. `zsb_generator_kernels` proves all the regularised-generator
 clauses including the common-space convergence at zeros. The spectrum
 of the limiting covariance still needs its Hilbert–Schmidt estimate.
 The propagator bounds and gap now require only 0 < T and linearised data.
+
+## 22:38 UTC — D-2 closed
+
+`ZsbBackward.lean` provides `zsb_backward hα hf hg D` with result
+`ZsbBackward D (zsbF hα hf g)`. All four clauses of `ZsbRegular` hold for
+the same P. No change to the D-4 interface. Local limits 650000
+(`zsr_array_duration_core`) and 500000 (`zsr_array_duration`).
+The build and axiom checks passed. The named argument in the generic
+skeleton can now be discharged. D-1 `zsb_spectral` gives the spectra from
+HS membership, and `zsb_covariance` gives both D-5 moduli from the
+two-endpoint HS estimate. D-1, D-5 and D-6 continue. D-3 cancelled,
+D-4 reassigned. All four frozen statements are still conditional.
