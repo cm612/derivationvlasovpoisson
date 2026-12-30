@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Estimates.MidDefs
+public import RieszChaos.ProofsB.M3.Frozen
 
 /-! # Headline statements of `Estimates/Mid`
 
@@ -47,6 +48,6 @@ theorem lemma_mid {α T : ℝ} {f : ℝ → Phase → ℝ}
           (shellSymmetrisedKernel α χ ((sc z).r N) f) s)
         (fun z N => (sc z).h N ^ (-(1 : ℝ) / 2) * (sc z).r N ^ (sc z).d +
           (N : ℝ) ^ (-σ) * (sc z).H N) := by
-  sorry
+  exact ProofsB.mthree_lemma_mid hα1 hα2 hf K sc scData hd χ hχ S hS
 
 end RieszChaos
