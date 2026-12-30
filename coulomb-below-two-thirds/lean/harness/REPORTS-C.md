@@ -3542,3 +3542,7 @@ Part B, M3.SpatialActual. mthree_spatial_actual hα hf hΦ hχ gives differentia
 ### 2026-12-30 15:41 UTC — Retain the uniform threshold in the conditional physical certificate
 
 Part B, M3.ExplicitGate. mthree_explicit_gate records the common threshold, valid scales and both guarded raw observables in the N9 certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:41 UTC — Prove locality of the correction on admissible histories
+
+Part B, M3.CorrectionLocal. mthree_correction_local δ hf hΦ hΨ hsc hs he needs equality only on [s,s+max(h,L)], with fixed guard and scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
