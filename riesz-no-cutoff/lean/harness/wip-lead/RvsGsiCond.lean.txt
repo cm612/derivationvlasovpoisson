@@ -149,16 +149,16 @@ theorem rvs_gsi_cond {m : ℕ} (h hp : RvsV m →L[ℝ] RvsV m)
     rw [Real.sq_sqrt (by linarith)]; linarith
   have hfi1 : ∀ w : RvsV m, Integrable (fun y : RvsV m => rexp (-rvsM h - rvsQuad h (rvsU p w y)))
       (stdGaussian (RvsV m)) := fun w => by
-    have := rvs_integrable_pow h hh b lam hb hlam5 1 le_rfl (by norm_num) (√p) (√(1 - p)) hsq1 w
+    have := rvs_gsi_integrable_pow h hh b lam hb hlam5 1 le_rfl (by norm_num) (√p) (√(1 - p)) hsq1 w
     simp only [pow_one] at this
     exact this
   have hfi2 : ∀ w : RvsV m, Integrable
       (fun y : RvsV m => rexp (-rvsM h - rvsQuad h (rvsU p w y)) ^ 2) (stdGaussian (RvsV m)) :=
-    fun w => rvs_integrable_pow h hh b lam hb hlam5 2 (by norm_num) (by norm_num) (√p) (√(1 - p))
+    fun w => rvs_gsi_integrable_pow h hh b lam hb hlam5 2 (by norm_num) (by norm_num) (√p) (√(1 - p))
       hsq1 w
   have hfi4 : ∀ w : RvsV m, Integrable
       (fun y : RvsV m => rexp (-rvsM h - rvsQuad h (rvsU p w y)) ^ 4) (stdGaussian (RvsV m)) :=
-    fun w => rvs_integrable_pow h hh b lam hb hlam5 4 (by norm_num) le_rfl (√p) (√(1 - p))
+    fun w => rvs_gsi_integrable_pow h hh b lam hb hlam5 4 (by norm_num) le_rfl (√p) (√(1 - p))
       hsq1 w
   have hcontf : ∀ w : RvsV m, Continuous (fun y : RvsV m => rvsVh h A (rvsU p w y)) :=
     fun w => (rvsVh_continuous h hA).comp

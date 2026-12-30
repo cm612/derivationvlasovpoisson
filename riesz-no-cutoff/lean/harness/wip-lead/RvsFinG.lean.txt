@@ -37,16 +37,16 @@ lemma rvsRow_term (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F : Ω × Ω → ℝ}
     (hF : Integrable F (μ.prod μ)) (hF2 : Integrable (fun q => F q ^ 2) (μ.prod μ))
     (x0 y : X) :
-    ((rvsSq μ c x0)⁻¹ * rvsM μ c F x0 y) ^ 2 ≤
+    ((rvsSq μ c x0)⁻¹ * rvsFinM μ c F x0 y) ^ 2 ≤
       (μ.real (c ⁻¹' {x0}))⁻¹ * ∫ q, (rvsA c x0 y).indicator (fun q => F q ^ 2) q ∂(μ.prod μ) := by
   have hCS := rvsCS_ind (ν := μ.prod μ) (rvsA_meas c hc x0 y) hF hF2
   rw [rvsA_real c] at hCS
   have hJ : 0 ≤ ∫ q, (rvsA c x0 y).indicator (fun q => F q ^ 2) q ∂(μ.prod μ) :=
     integral_nonneg fun q => Set.indicator_nonneg (fun q _ => sq_nonneg _) q
-  have e : ((rvsSq μ c x0)⁻¹ * rvsM μ c F x0 y) ^ 2 =
+  have e : ((rvsSq μ c x0)⁻¹ * rvsFinM μ c F x0 y) ^ 2 =
       (∫ q, (rvsA c x0 y).indicator F q ∂(μ.prod μ)) ^ 2 *
         ((μ.real (c ⁻¹' {x0}))⁻¹) ^ 2 * (μ.real (c ⁻¹' {y}))⁻¹ := by
-    unfold rvsM
+    unfold rvsFinM
     calc ((rvsSq μ c x0)⁻¹ * ((∫ q, (rvsA c x0 y).indicator F q ∂(μ.prod μ)) *
             ((rvsSq μ c x0)⁻¹ * (rvsSq μ c y)⁻¹))) ^ 2
         = (∫ q, (rvsA c x0 y).indicator F q ∂(μ.prod μ)) ^ 2 *
@@ -60,9 +60,9 @@ lemma rvsRow_le (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F : Ω × Ω → ℝ}
     (hF : Integrable F (μ.prod μ)) (hF2 : Integrable (fun q => F q ^ 2) (μ.prod μ))
     {R : ℝ} (hR : ∀ z, ∫ w, F (z, w) ^ 2 ∂μ ≤ R ^ 2) (z : Ω) :
-    ∑ y, (∑ x, rvsCv μ c x z * rvsM μ c F x y) ^ 2 ≤ R ^ 2 := by
-  have hcol : ∀ y, ∑ x, rvsCv μ c x z * rvsM μ c F x y =
-      (rvsSq μ c (c z))⁻¹ * rvsM μ c F (c z) y := by
+    ∑ y, (∑ x, rvsCv μ c x z * rvsFinM μ c F x y) ^ 2 ≤ R ^ 2 := by
+  have hcol : ∀ y, ∑ x, rvsCv μ c x z * rvsFinM μ c F x y =
+      (rvsSq μ c (c z))⁻¹ * rvsFinM μ c F (c z) y := by
     intro y
     rw [Finset.sum_eq_single (c z)]
     · simp [rvsCv]
@@ -87,7 +87,7 @@ lemma rvsRow_le (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
       rw [integral_indicator_const _ (hc _), smul_eq_mul, mul_comm]
     rw [← hconst]
     exact integral_mono (hg.indicator (hc _)) ((integrable_const _).indicator (hc _)) hpt
-  calc ∑ y, ((rvsSq μ c (c z))⁻¹ * rvsM μ c F (c z) y) ^ 2
+  calc ∑ y, ((rvsSq μ c (c z))⁻¹ * rvsFinM μ c F (c z) y) ^ 2
       ≤ ∑ y, (μ.real (c ⁻¹' {c z}))⁻¹ *
           ∫ q, (rvsA c (c z) y).indicator (fun q => F q ^ 2) q ∂(μ.prod μ) :=
         Finset.sum_le_sum fun y _ => rvsRow_term μ c hc hF hF2 (c z) y

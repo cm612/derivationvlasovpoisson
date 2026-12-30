@@ -16,7 +16,7 @@ namespace RieszChaos.ProofsB
 
 /-- Integrability of `y ↦ H(a w + b y)^k` (with `H = exp(−rvsM h − rvsQuad h ·)`) for `1 ≤ k ≤ 4`,
 `b² ≤ 1`, and an eigenbasis with `|λᵢ| ≤ 1/4`. -/
-theorem rvs_integrable_pow {m : ℕ} (h : RvsV m →L[ℝ] RvsV m) (hh : h.toLinearMap.IsSymmetric)
+theorem rvs_gsi_integrable_pow {m : ℕ} (h : RvsV m →L[ℝ] RvsV m) (hh : h.toLinearMap.IsSymmetric)
     (b : OrthonormalBasis (Fin m) ℝ (RvsV m)) (lam : Fin m → ℝ)
     (hb : ∀ i, h (b i) = lam i • b i) (hlam : ∀ i, |lam i| ≤ 1 / 5)
     (k : ℕ) (hk1 : 1 ≤ k) (hk4 : k ≤ 4) (a bb : ℝ) (hbb : bb ^ 2 ≤ 1) (w : RvsV m) :
@@ -72,7 +72,7 @@ theorem rvs_integrable_H {m : ℕ} (h : RvsV m →L[ℝ] RvsV m) (hh : h.toLinea
     (hb : ∀ i, h (b i) = lam i • b i) (hlam : ∀ i, |lam i| ≤ 1 / 5)
     (k : ℕ) (hk1 : 1 ≤ k) (hk4 : k ≤ 4) :
     Integrable (fun y : RvsV m => (rexp (-rvsM h - rvsQuad h y)) ^ k) (stdGaussian (RvsV m)) := by
-  have := rvs_integrable_pow h hh b lam hb hlam k hk1 hk4 0 1 (by norm_num) 0
+  have := rvs_gsi_integrable_pow h hh b lam hb hlam k hk1 hk4 0 1 (by norm_num) 0
   simpa only [zero_smul, zero_add, one_smul] using this
 
 /-- Jensen for the second moment on a probability space: `(∫ g)² ≤ ∫ g²`. -/

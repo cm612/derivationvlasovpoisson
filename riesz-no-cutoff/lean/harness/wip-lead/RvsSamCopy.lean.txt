@@ -36,7 +36,7 @@ lemma rvsFb_bound {k l : ℕ} (P : Measure X) [IsProbabilityMeasure P]
   simpa [rvsFb, Real.norm_eq_abs] using h
 
 /-- Pointwise bound on the quadratic integrand `u v − 2 u g + g²`. -/
-lemma rvs_quad_bound {u v g C D : ℝ} (hu : |u| ≤ C) (hv : |v| ≤ C) (hg : |g| ≤ D) :
+lemma rvs_copy_quad_bound {u v g C D : ℝ} (hu : |u| ≤ C) (hv : |v| ≤ C) (hg : |g| ≤ D) :
     |u * v - 2 * u * g + g ^ 2| ≤ C * C + 2 * C * D + D * D := by
   have hC : 0 ≤ C := (abs_nonneg u).trans hu
   have hD : 0 ≤ D := (abs_nonneg g).trans hg
@@ -178,7 +178,7 @@ theorem rvs_sam_copy (k l : ℕ) (P : Measure X) [IsProbabilityMeasure P]
         ((Measure.pi fun _ : Fin l => P).prod (Measure.pi fun _ : Fin l => P))) := by
     refine rvs_int_bdd _ (((mu1.mul mu2).sub ((measurable_const.mul mu1).mul mg)).add (mg.pow_const 2))
       (C := C * C + 2 * C * D + D * D) fun z => ?_
-    exact rvs_quad_bound (hC _) (hC _) (hD _)
+    exact rvs_copy_quad_bound (hC _) (hC _) (hD _)
   have hR : ∫ z : (Fin k → X) × ((Fin l → X) × (Fin l → X)),
       (F (Fin.append z.1 z.2.1) * F (Fin.append z.1 z.2.2)
         - 2 * F (Fin.append z.1 z.2.1) * G z.1 + G z.1 ^ 2)

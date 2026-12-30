@@ -22,7 +22,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {X : Type} [Fintype X]
 /-- Cell-pair value `K x y = (√μ(x))⁻¹ (√μ(y))⁻¹ M x y`; the averaged kernel equals `K x y`
 on the product cell `cell x × cell y`. -/
 noncomputable def rvsK (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X) : ℝ :=
-  (rvsSq μ c x)⁻¹ * (rvsSq μ c y)⁻¹ * rvsM μ c F x y
+  (rvsSq μ c x)⁻¹ * (rvsSq μ c y)⁻¹ * rvsFinM μ c F x y
 
 lemma rvsPr_eq (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (z w : Ω) :
     rvsPr μ c F z w = rvsK μ c F (c z) (c w) := by
@@ -79,7 +79,7 @@ lemma rvsK_bound {μ : Measure Ω} [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F : Ω × Ω → ℝ}
     {B : ℝ} (hB0 : 0 ≤ B) (hFB : ∀ q, |F q| ≤ B) (x y : X) :
     |rvsK μ c F x y| ≤ B := by
-  unfold rvsK rvsM
+  unfold rvsK rvsFinM
   have hI : |∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ)| ≤
       B * ((μ.prod μ).real (rvsA c x y)) := by
     have hint : Integrable ((rvsA c x y).indicator (fun _ => B)) (μ.prod μ) :=

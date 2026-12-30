@@ -128,7 +128,7 @@ lemma rvs_lip_integral2 {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsP
         rw [integral_const_mul, integral_add hI0 hI1]
 
 /-- Continuity of the form over a label set. -/
-lemma rvsForm_cont {m M : ℕ} (h : RvsV m →L[ℝ] RvsV m) (S : Finset (Fin M)) :
+lemma rvs_samg_form_cont {m M : ℕ} (h : RvsV m →L[ℝ] RvsV m) (S : Finset (Fin M)) :
     Continuous (fun x : Fin M → RvsV m => rvsForm h S x) := by
   unfold rvsForm
   fun_prop
@@ -228,15 +228,15 @@ theorem rvs_samg_replace (hL : RvsLindStmt) (hD : RvsDiagStmt) :
     calc rvsHS h₁ / (S₁.card : ℝ) ≤ R ^ 2 / (S₁.card : ℝ) := by gcongr
       _ ≤ R ^ 2 / n := by gcongr
   have hl1_0 := rvs_l1_bound γM
-    ((rvsForm_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0 hR hnR hL2_0
+    ((rvs_samg_form_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0 hR hnR hL2_0
   have hl1_1 := rvs_l1_bound γM
-    ((rvsForm_cont h₁ S₁).sub (rvsQuadY_cont h₁ S₁)).aestronglyMeasurable hI1 hR hnR hL2_1
+    ((rvs_samg_form_cont h₁ S₁).sub (rvsQuadY_cont h₁ S₁)).aestronglyMeasurable hI1 hR hnR hL2_1
   have hI1' : Integrable (fun x => |rvsForm h₀ S₀ x - rvsQuad h₀ ((Real.sqrt (S₀.card : ℝ))⁻¹ • ∑ i ∈ S₀, x i)|) γM :=
-    rvs_abs_integrable γM ((rvsForm_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0
+    rvs_abs_integrable γM ((rvs_samg_form_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0
   have hI1'' : Integrable (fun x => |rvsForm h₁ S₁ x - rvsQuad h₁ ((Real.sqrt (S₁.card : ℝ))⁻¹ • ∑ i ∈ S₁, x i)|) γM :=
-    rvs_abs_integrable γM ((rvsForm_cont h₁ S₁).sub (rvsQuadY_cont h₁ S₁)).aestronglyMeasurable hI1
-  have hlip := rvs_lip_integral2 γM hA hCL0 (rvsForm_cont h₀ S₀).measurable
-    (rvsForm_cont h₁ S₁).measurable (rvsQuadY_cont h₀ S₀).measurable
+    rvs_abs_integrable γM ((rvs_samg_form_cont h₁ S₁).sub (rvsQuadY_cont h₁ S₁)).aestronglyMeasurable hI1
+  have hlip := rvs_lip_integral2 γM hA hCL0 (rvs_samg_form_cont h₀ S₀).measurable
+    (rvs_samg_form_cont h₁ S₁).measurable (rvsQuadY_cont h₀ S₀).measurable
     (rvsQuadY_cont h₁ S₁).measurable hbd hI1' hI1''
   have hgauss : |∫ x, rvsTruncGA A (c₀ - rvsForm h₀ S₀ x) * rvsTruncGA A (c₁ - rvsForm h₁ S₁ x) ∂γM
         - ∫ x, rvsTruncGA A (c₀ - rvsQuad h₀ ((Real.sqrt (S₀.card : ℝ))⁻¹ • ∑ i ∈ S₀, x i))
@@ -336,10 +336,10 @@ theorem rvs_samg_replace1 (hL : RvsLindStmt) (hD : RvsDiagStmt) :
     calc rvsHS h₀ / (S₀.card : ℝ) ≤ R ^ 2 / (S₀.card : ℝ) := by gcongr
       _ ≤ R ^ 2 / n := by gcongr
   have hl1 := rvs_l1_bound γM
-    ((rvsForm_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0 hR hnR hL2
+    ((rvs_samg_form_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0 hR hnR hL2
   have hI1' : Integrable (fun x => |rvsForm h₀ S₀ x
       - rvsQuad h₀ ((Real.sqrt (S₀.card : ℝ))⁻¹ • ∑ i ∈ S₀, x i)|) γM :=
-    rvs_abs_integrable γM ((rvsForm_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0
+    rvs_abs_integrable γM ((rvs_samg_form_cont h₀ S₀).sub (rvsQuadY_cont h₀ S₀)).aestronglyMeasurable hI0
   have hbd : ∀ x : Fin M → RvsV m,
       |rvsTruncGA A (c₀ - rvsForm h₀ S₀ x)
         - rvsTruncGA A (c₀ - rvsQuad h₀ ((Real.sqrt (S₀.card : ℝ))⁻¹ • ∑ i ∈ S₀, x i))|
@@ -352,7 +352,7 @@ theorem rvs_samg_replace1 (hL : RvsLindStmt) (hD : RvsDiagStmt) :
       ring
     rw [e, abs_neg] at this
     exact this
-  have hlip := rvs_lip_integral1 γM hA (abs_nonneg C₁) (rvsForm_cont h₀ S₀).measurable
+  have hlip := rvs_lip_integral1 γM hA (abs_nonneg C₁) (rvs_samg_form_cont h₀ S₀).measurable
     (rvsQuadY_cont h₀ S₀).measurable hbd hI1'
   have hgauss : |∫ x, rvsTruncGA A (c₀ - rvsForm h₀ S₀ x) ∂γM
         - ∫ x, rvsTruncGA A (c₀ - rvsQuad h₀ ((Real.sqrt (S₀.card : ℝ))⁻¹ • ∑ i ∈ S₀, x i)) ∂γM|

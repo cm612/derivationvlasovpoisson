@@ -49,7 +49,7 @@ lemma rvsCellIneq (I J p r : ℝ) (hp : 0 ≤ p) (hr : 0 ≤ r) (hJ : 0 ≤ J)
 lemma rvsK_eq_I (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X) :
     rvsK μ c F x y = (∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ)) *
       ((μ.real (c ⁻¹' {x}))⁻¹ * (μ.real (c ⁻¹' {y}))⁻¹) := by
-  unfold rvsK rvsM
+  unfold rvsK rvsFinM
   have h1 := rvsSq_sq μ c x
   have h2 := rvsSq_sq μ c y
   calc (rvsSq μ c x)⁻¹ * (rvsSq μ c y)⁻¹ *
@@ -61,7 +61,7 @@ lemma rvsK_eq_I (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X
 /-- `(√μ(x))⁻¹ · M(x,y)` times `√μ(y)` returns the integral (the centring identity). -/
 lemma rvsM_mul_sq (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) (F : Ω × Ω → ℝ) (x y : X) :
-    rvsM μ c F x y * rvsSq μ c y =
+    rvsFinM μ c F x y * rvsSq μ c y =
       (rvsSq μ c x)⁻¹ * ∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ) := by
   by_cases hy : μ.real (c ⁻¹' {y}) = 0
   · have hI : ∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ) = 0 :=
@@ -71,7 +71,7 @@ lemma rvsM_mul_sq (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     rw [hs, hI]; simp
   · have hsy : (rvsSq μ c y)⁻¹ * rvsSq μ c y = 1 := by
       rw [rvsSq_mul_inv, if_neg hy]
-    unfold rvsM
+    unfold rvsFinM
     calc (∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ)) * ((rvsSq μ c x)⁻¹ * (rvsSq μ c y)⁻¹) *
           rvsSq μ c y
         = (rvsSq μ c x)⁻¹ * (∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ)) *
@@ -83,7 +83,7 @@ second variable. -/
 lemma rvsM_centre (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F : Ω × Ω → ℝ} (hF : Integrable F (μ.prod μ))
     (hcent : ∀ z, ∫ w, F (z, w) ∂μ = 0) (x : X) :
-    ∑ y, rvsM μ c F x y * rvsSq μ c y = 0 := by
+    ∑ y, rvsFinM μ c F x y * rvsSq μ c y = 0 := by
   rw [Finset.sum_congr rfl (fun y _ => rvsM_mul_sq μ c hc F x y)]
   rw [← Finset.mul_sum, rvsSum_y c hc hF x, rvsIntB_eq F hF x (hc x)]
   simp [hcent]
@@ -92,8 +92,8 @@ lemma rvsM_centre (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
 lemma rvsM_symm (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F : Ω × Ω → ℝ}
     (hsym : ∀ p : Ω × Ω, F p.swap = F p) (x y : X) :
-    rvsM μ c F x y = rvsM μ c F y x := by
-  unfold rvsM
+    rvsFinM μ c F x y = rvsFinM μ c F y x := by
+  unfold rvsFinM
   have key : ∫ q, (rvsA c x y).indicator F q ∂(μ.prod μ) =
       ∫ q, (rvsA c y x).indicator F q ∂(μ.prod μ) := by
     have h := integral_prod_swap ((rvsA c x y).indicator F) (μ := μ) (ν := μ)
@@ -111,8 +111,8 @@ lemma rvsM_symm (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
 lemma rvsM_add (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) {F G : Ω × Ω → ℝ}
     (hF : Integrable F (μ.prod μ)) (hG : Integrable G (μ.prod μ)) (x y : X) :
-    rvsM μ c (fun p => F p + G p) x y = rvsM μ c F x y + rvsM μ c G x y := by
-  unfold rvsM
+    rvsFinM μ c (fun p => F p + G p) x y = rvsFinM μ c F x y + rvsFinM μ c G x y := by
+  unfold rvsFinM
   have hA := rvsA_meas c hc x y
   have hfun : (rvsA c x y).indicator (fun p => F p + G p) =
       fun p => (rvsA c x y).indicator F p + (rvsA c x y).indicator G p := by
@@ -124,8 +124,8 @@ lemma rvsM_add (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
   ring
 
 lemma rvsM_smul (μ : Measure Ω) (c : Ω → X) (a : ℝ) (F : Ω × Ω → ℝ) (x y : X) :
-    rvsM μ c (fun p => a * F p) x y = a * rvsM μ c F x y := by
-  unfold rvsM
+    rvsFinM μ c (fun p => a * F p) x y = a * rvsFinM μ c F x y := by
+  unfold rvsFinM
   have hfun : (rvsA c x y).indicator (fun p => a * F p) =
       fun p => a * (rvsA c x y).indicator F p := by
     funext p

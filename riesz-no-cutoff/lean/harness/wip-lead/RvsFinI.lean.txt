@@ -43,13 +43,13 @@ def rvsW (μ : Measure Ω) (c : Ω → X) : Submodule ℝ (EuclideanSpace ℝ X)
     · simp [inner_smul_right, ha2]
 
 /-- An orthonormal basis of `rvsW`. -/
-noncomputable def rvsB (μ : Measure Ω) (c : Ω → X) :
+noncomputable def rvsFinB (μ : Measure Ω) (c : Ω → X) :
     OrthonormalBasis (Fin (Module.finrank ℝ (rvsW μ c))) ℝ (rvsW μ c) :=
   stdOrthonormalBasis ℝ (rvsW μ c)
 
 lemma rvsB_orth (μ : Measure Ω) (c : Ω → X) (i j : Fin (Module.finrank ℝ (rvsW μ c))) :
-    inner ℝ ((rvsB μ c i : EuclideanSpace ℝ X)) (rvsB μ c j) = if i = j then 1 else 0 := by
-  have h := (orthonormal_iff_ite.1 (rvsB μ c).orthonormal) i j
+    inner ℝ ((rvsFinB μ c i : EuclideanSpace ℝ X)) (rvsFinB μ c j) = if i = j then 1 else 0 := by
+  have h := (orthonormal_iff_ite.1 (rvsFinB μ c).orthonormal) i j
   simpa using h
 
 lemma inner_cvK (μ : Measure Ω) (c : Ω → X) (A : EuclideanSpace ℝ X) (z : Ω) :
@@ -144,15 +144,15 @@ lemma integral_inner_cv_mul (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω 
   rw [integral_const_mul, integral_cv_cv μ c hc x y]
 
 lemma rvsM_null_row (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (x y : X)
-    (hx : μ.real (c ⁻¹' {x}) = 0) : rvsM μ c F x y = 0 := by
-  unfold rvsM
+    (hx : μ.real (c ⁻¹' {x}) = 0) : rvsFinM μ c F x y = 0 := by
+  unfold rvsFinM
   have : rvsSq μ c x = 0 := by unfold rvsSq; rw [hx, Real.sqrt_zero]
   rw [this]; simp
 
 /-- The coefficient operator on `EuclideanSpace ℝ X`. -/
 noncomputable def rvsOp (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) :
     EuclideanSpace ℝ X →ₗ[ℝ] EuclideanSpace ℝ X where
-  toFun v := WithLp.toLp 2 (fun x => ∑ y, rvsM μ c F x y * v y)
+  toFun v := WithLp.toLp 2 (fun x => ∑ y, rvsFinM μ c F x y * v y)
   map_add' v w := by
     ext x
     simp [mul_add, Finset.sum_add_distrib]
@@ -161,10 +161,10 @@ noncomputable def rvsOp (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) 
     simp [Finset.mul_sum, mul_left_comm]
 
 lemma rvsOp_apply (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ) (v : EuclideanSpace ℝ X) (x : X) :
-    rvsOp μ c F v x = ∑ y, rvsM μ c F x y * v y := rfl
+    rvsOp μ c F v x = ∑ y, rvsFinM μ c F x y * v y := rfl
 
 lemma rvsOp_symm (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ)
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x) (u v : EuclideanSpace ℝ X) :
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x) (u v : EuclideanSpace ℝ X) :
     inner ℝ (rvsOp μ c F u) v = inner ℝ u (rvsOp μ c F v) := by
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, rvsOp_apply, Finset.sum_mul,
     Finset.mul_sum]
@@ -175,7 +175,7 @@ lemma rvsOp_symm (μ : Measure Ω) (c : Ω → X) (F : Ω × Ω → ℝ)
 
 lemma rvsOp_mem (μ : Measure Ω) [IsProbabilityMeasure μ] (c : Ω → X)
     (hc : ∀ x, MeasurableSet (c ⁻¹' {x})) (F : Ω × Ω → ℝ) (hF : Integrable F (μ.prod μ))
-    (hsym : ∀ x y, rvsM μ c F x y = rvsM μ c F y x)
+    (hsym : ∀ x y, rvsFinM μ c F x y = rvsFinM μ c F y x)
     (hcent : ∀ z, ∫ w, F (z, w) ∂μ = 0) (v : EuclideanSpace ℝ X) :
     rvsOp μ c F v ∈ rvsW μ c := by
   refine ⟨fun x hx => ?_, ?_⟩
