@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.Cut.SignedUniform
 public import RieszChaos.ProofsB.Cut.SwitchAssembly
+public import RieszChaos.ProofsB.Cut.SwcOrdinaryE3
 public import RieszChaos.ProofsB.Cut.VisitAssembly
 public import RieszChaos.ProofsB.Cut.PairAssembly
 public import RieszChaos.ProofsB.Cut.TreeCases
@@ -156,7 +157,7 @@ theorem cut_micro_mixture
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
-    (h3 : cut_transcost_input → cut_switch_edge_input)
+    (h3 : cut_transcost_input → cut_forest_mixture cut_swc_at)
     (h4 : cut_visit_mixture)
     (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
     (h6a : cut_pair_tree_mixture)
@@ -182,7 +183,7 @@ theorem cut_micro_mixture
   have hsource := cut_source_mixture_cases.mpr hsource
   have h7 := h7 signed h1 h2
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
+  have raw := h6b transport h0 (cut_swc_cases (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
@@ -198,7 +199,7 @@ theorem cut_micro_of_sign
     (hmid : cut_symbol_mid)
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
-    (h3 : cut_transcost_input → cut_switch_edge_input)
+    (h3 : cut_transcost_input → cut_forest_mixture cut_swc_at)
     (h4 : cut_visit_mixture)
     (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
     (h6a : cut_pair_tree_mixture)
@@ -224,7 +225,7 @@ theorem cut_micro_of_sign
   have hsource := cut_source_mixture_cases.mpr hsource
   have h7 := h7 signed h1 h2
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
+  have raw := h6b transport h0 (cut_swc_cases (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
