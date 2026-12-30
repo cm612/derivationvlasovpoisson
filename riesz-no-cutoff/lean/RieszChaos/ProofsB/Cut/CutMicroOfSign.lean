@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SignedUniform
+public import RieszChaos.ProofsB.Cut.RowCases
 public import RieszChaos.ProofsB.Cut.SwitchAssembly
 public import RieszChaos.ProofsB.Cut.SwcOrdinaryE3
 public import RieszChaos.ProofsB.Cut.VisitAssembly
@@ -156,13 +157,19 @@ theorem cut_micro_mixture
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
-    (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
-    (h3 : cut_transcost_input → cut_forest_mixture cut_swc_at)
-    (h4 : cut_visit_mixture)
-    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
-    (h6a : cut_pair_tree_mixture)
+    (hgood : cut_forest_mixture cut_mix_good_at)
+    (h1 : (∀ D, cut_mix_good_at D) → cut_E1_mixture)
+    (h2 : (∀ D, cut_mix_good_at D) → cut_E2_mixture)
+    (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
+    (h4 : (∀ D, cut_mix_good_at D) → cut_visit_mixture)
+    (h5d : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_forest_distinct_at)
+    (h5r : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_repeated_at)
+    (h6a : (∀ D, cut_mix_good_at D) → cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
-    (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
+    (h7s : cut_forest_mixture cut_row_single_at)
+    (h7a : ∀ D, cut_forest_ordinary D → cut_tree_assignment_bound D)
+    (h7m : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_incident_row_at)
+    (h7p : (∀ D, cut_mix_good_at D) → ∀ D, cut_row_positive_at D)
     (hsource : cut_source_mixture)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
@@ -173,17 +180,18 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have h2 := cut_tri_E2_of_mixture_conditional h2
-  have h1 := cut_repeat_cases.mpr h1
-  have h4 := cut_visit_cases h4
-  have h6a := cut_tree_cases.mpr h6a
-  have h5d := cut_forest_distinct_cases h5d
-  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
+  have hgood := cut_mix_good_cases hgood
+  have h2 := cut_tri_E2_of_mixture_conditional (h2 hgood)
+  have h1 := cut_repeat_cases.mpr (h1 hgood)
+  have h4 := cut_visit_cases (h4 hgood)
+  have h6a := cut_tree_cases.mpr (h6a hgood)
+  have h5d := cut_forest_distinct_cases (h5d hgood)
+  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary (h5r hgood)
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have hsource := cut_source_mixture_cases.mpr hsource
-  have h7 := h7 signed h1 h2
+  have h7 := cut_row_cases signed h0m h7s h7a (h7m hgood) (h7p hgood)
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_swc_cases (h3 htrans)) (cut_visit_assembly h4 h2) triple
+  have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
@@ -198,13 +206,19 @@ theorem cut_micro_of_sign
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid)
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
-    (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
-    (h3 : cut_transcost_input → cut_forest_mixture cut_swc_at)
-    (h4 : cut_visit_mixture)
-    (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
-    (h6a : cut_pair_tree_mixture)
+    (hgood : cut_forest_mixture cut_mix_good_at)
+    (h1 : (∀ D, cut_mix_good_at D) → cut_E1_mixture)
+    (h2 : (∀ D, cut_mix_good_at D) → cut_E2_mixture)
+    (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
+    (h4 : (∀ D, cut_mix_good_at D) → cut_visit_mixture)
+    (h5d : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_forest_distinct_at)
+    (h5r : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_repeated_at)
+    (h6a : (∀ D, cut_mix_good_at D) → cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
-    (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
+    (h7s : cut_forest_mixture cut_row_single_at)
+    (h7a : ∀ D, cut_forest_ordinary D → cut_tree_assignment_bound D)
+    (h7m : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_incident_row_at)
+    (h7p : (∀ D, cut_mix_good_at D) → ∀ D, cut_row_positive_at D)
     (hsource : cut_source_mixture)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
@@ -215,17 +229,18 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have h2 := cut_tri_E2_of_mixture_conditional h2
-  have h1 := cut_repeat_cases.mpr h1
-  have h4 := cut_visit_cases h4
-  have h6a := cut_tree_cases.mpr h6a
-  have h5d := cut_forest_distinct_cases h5d
-  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
+  have hgood := cut_mix_good_cases hgood
+  have h2 := cut_tri_E2_of_mixture_conditional (h2 hgood)
+  have h1 := cut_repeat_cases.mpr (h1 hgood)
+  have h4 := cut_visit_cases (h4 hgood)
+  have h6a := cut_tree_cases.mpr (h6a hgood)
+  have h5d := cut_forest_distinct_cases (h5d hgood)
+  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary (h5r hgood)
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have hsource := cut_source_mixture_cases.mpr hsource
-  have h7 := h7 signed h1 h2
+  have h7 := cut_row_cases signed h0m h7s h7a (h7m hgood) (h7p hgood)
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_swc_cases (h3 htrans)) (cut_visit_assembly h4 h2) triple
+  have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
