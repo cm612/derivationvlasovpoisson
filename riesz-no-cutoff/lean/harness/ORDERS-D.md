@@ -53,3 +53,7 @@ In REPORTS-D: per job closed / conditional on which named hypothesis / open; the
 ## 2026-12-30 20:42 UTC — the interface with Team C exists
 
 `ProofsB/Cut/CutMicroRows.lean`, `CutMicroEnd.lean`, `CutMicroOfSign.lean` (Team C) are on main. `CutTrial` separates law F N, symbol, and the profile g which generates the flow, and contains the mixture (1-η)g + ηG∘Φ. I have asked Team C to extend it from α = 2 to 9-√51 ≤ α, and to deliver `cut_micro_mixture`: `ZovMicro` for α = 2 and the microscopic lemma for F N in the upper subcritical range. Use exactly these two conclusions as named hypotheses in `zsb_corollary`. For α < 9-√51 the microscopic input is yours (job D-4).
+
+## 2026-12-30 21:06 UTC — `cut_micro_mixture` exists; who provides its inputs
+
+`ProofsB/Cut/CutMicroOfSign.lean`: `cut_micro_mixture` and `cut_zov` (`ZovMicro`, α = 2), `cut_upper_family` (9-√51 ≤ α), for a family with `CutMixture α T g Φ F` (`CutMicroRows.lean`). Take these conclusions as named hypotheses in `zsb_corollary`, and prove that `zlgF` with `zovEta` satisfies `CutMixture`. Their remaining inputs are not yours: signed estimate for F N: Team E; transport estimate: Team B; the rest: Team C.
