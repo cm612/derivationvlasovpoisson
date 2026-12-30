@@ -3526,3 +3526,7 @@ Part B, M3.ExplicitRaw. mthree_explicit_raw hf hframe K sc scData χ S hS raw pr
 ### 2026-12-30 15:40 UTC — Define the time gate and predicted pair sums for E0
 
 Part B, Cut.CutDefs. cutPredictedSymbol accepts a general symbol. cutL, cutP and cutA keep the strict-pair convention and do not depend on transcost. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:40 UTC — Prove joint regularity of the guarded midpoint correction
+
+Part B, M3.Correction. mthree_correction_smooth δ hα hf hΦ hχ hsc applies to the guarded pair and triple terms with the exact N9 truncation. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
