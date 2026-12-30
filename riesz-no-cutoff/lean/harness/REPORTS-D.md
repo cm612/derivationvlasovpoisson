@@ -199,3 +199,12 @@ skeleton can now be discharged. D-1 `zsb_spectral` gives the spectra from
 HS membership, and `zsb_covariance` gives both D-5 moduli from the
 two-endpoint HS estimate. D-1, D-5 and D-6 continue. D-3 cancelled,
 D-4 reassigned. All four frozen statements are still conditional.
+
+## 22:39 UTC — D-6 closed
+
+`ZstClose.lean` supplies `zst_projection_mixture`, including the stopped
+field and uniform TV projection, for the genuine family. The latter
+uses exactly the joint-limit premise in the interface. No new heartbeat
+overrides. The skeleton arguments for D-2 and D-6 can both be filled.
+D-5 is working on finite tensor approximation. D-1 is working on fixed-R
+propagator comparison and the limiting flat profile's HS time modulus.
