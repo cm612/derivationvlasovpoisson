@@ -3606,3 +3606,7 @@ Part B, Cut.TwoVisitProduct. cut_twoVisit_product bounds the nonlinear remainder
 ### 2026-12-30 15:47 UTC — Bound the conditional E1 exceptional-set contribution
 
 Part B, Cut.CutRepeatTail. cut_repeat_tail_conditional uses an arbitrary-power deletion bound and a polynomial envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Prove joint measurability of the actual predicted paths
+
+Part B, Cut.CutPathMeas. cut_meas_predictedPath propagates joint measurability through the finite prediction recursion. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
