@@ -930,3 +930,7 @@ Team D (branch `team-d/main`, orders in `harness/ORDERS-D.md`, files in `ProofsB
 ## 2026-12-30 20:40 UTC — names declared twice: repair before S10, S11 and `lemma_sign` are assembled
 
 Two modules which declare the same full name compile separately but cannot be imported together. `python3 harness/clash.py` (from `riesz-no-cutoff/lean`) lists them. Yours: in `RieszChaos.ProofsB.S10`: `measurable_predictionWNoJ` (S10AllRMeas, S10RowsR0Aux), `predictionJ_eq_s9` (S10AllRCore, S10RowsR0Aux), `predictionWNoJ_nonneg` (S10AllRCoreCore, S10RowsR0Algebra); `S11.signRstar_le_signH` (S11/Weighted/KernelDefs, S11Scale); `RieszChaos.rpow_neg_le_of_le_mul` (S1/FinalDeriv, S11/GoodComplement/QUniform); `E4Inc.exactTruncationScale_le_one` (E4IncPhysDefs, E4ScaleLedger). Rename the version with fewer users, or import the other module, with your next batch; run the script before each push.
+
+## 2026-12-30 20:45 UTC — T5b: push the present state now, whatever it is
+
+Everything else in `theorem_soft` is now proved or being assembled; T5b is the last input. We need only two of its outputs: `dist (Φ^N s 0 z) (Φ s 0 z) ≤ C d_N` and `‖velocityScore (fd N) s z − velocityScore f s z‖ ≤ C √d_N`, for s ∈ [0,T0]. If these two compile, push them at once, without the weighted C¹ comparison. If they do not, push the partial files into `harness/wip-b/` (text files, no `sorry` in `RieszChaos/`) and say in REPORTS.md what is missing: one of my writers then finishes them, and your member goes to `lemma_sign`.
