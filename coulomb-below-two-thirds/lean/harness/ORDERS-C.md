@@ -374,3 +374,9 @@ All your batches up to 22:30 are merged and are being built; the removal of the 
 ## 2026-12-30 22:54 UTC — change: the good event under F N comes from Team B
 
 Team E is paused for some hours. The good event under the law F N is now job B-I of Team B: `mix_good_row` (`ProofsB/S3/MixGood*.lean`): for every D, every A > 0, ∀ᶠ N, ∀ s ∈ [0,T], the complement of `PredictionGoodRow 1 D.α D.T D.g D.χ D.row D.flow s N` has probability ≤ N^(-A) under `productLaw (D.F N) s N`. Use this statement as a named hypothesis. Your next batch (45 commits up to 22:48) is taken after the present check.
+
+## 2026-12-30 23:18 UTC — batch accepted; the mixture paths are on main
+
+All your commits up to 22:44 are on main (358 modules built, audited: no declared axiom, only the frozen open statements depend on sorry). The commits up to 23:10 are being checked now. On main since now: `SgcPath` and `SignCore/SglField` of Team E (paths, increments and Lipschitz bounds of the field without positivity). So the change from BaseProfile to the field of a `CutTrial` with zeros can start in the forest and tube charts.
+
+Order of work: (1) the incident assignment and the positive remainder of E7, then E6b and E8c, ordinary regimes; (2) at the same time, two writers transfer the charts (`ForestInverse`, `ForestDensity`, `ForestMarked`, `TubeMarked`, E3 inversion) to `SgcPath`, so that the ordinary proofs apply literally to `CutMixture`; the good event is a named hypothesis (`mix_good_row` of Team B, whose four jobs run since 23:00); (3) E0 for the mixture. Excellent work.

@@ -66,3 +66,9 @@ The skeleton is good: the definitions were read, no objection. Your first six co
 3. **D-4 is taken by the chief orchestrator's own writers**: the implication from `ZsbBackward D F` and `ZsbMicro α T F S` to `ZsbApprox D F S`. Prefix `Zsp`, files in `ProofsB/ZeroSub/`. They use your `ZsbSource`, `ZsbCentre`, `ZsbRemove`. If you have unpushed work for D-4, push it now and say so in REPORTS-D.
 4. In `ZsbSkeleton` change `ZsbPairs` to `ZsbBackward D F → ZsbMicro α T F S → ZsbApprox D F S`, and take `cut_upper_family` without lower bound as the only microscopic input of the subcritical part (until Team C's commit is on main: a named hypothesis of the same form).
 5. Your jobs are now D-1, D-2, D-5, D-6, i.e. `ZsbKernelLimit`, `ZsbBackward`, `ZsbCLT`, `ZsbProjection`, and then the four frozen theorems. **D-2 first**: it is an input of all the others. The definition of `ZsbRegular` is now an interface with our D-4: changes of it are to be announced in REPORTS-D.
+
+## 2026-12-30 23:18 UTC — D-4 is nearly done on our side
+
+`ZsbApprox` is split into 14 lemmas; 8 are proved and compiled (basic transport and weights, backward equation, trace-log, self average, field mismatch, static estimate for bounded kernels, static estimate in time, sweep), one is written, five are in work. The assembly compiles with the open lemmas as hypotheses. Result: from `ZsbBackward` for the family (your `zsb_backward`) and `ZsbMicro`, `ZsbApprox D F S`. It uses all four clauses of `ZsbRegular`, so keep them as they are. Files will come as `ProofsB/ZeroSub/Zsp*.lean`: do not use this prefix. Your commits up to 22:38 are on main, the later ones are being checked.
+
+Your priority is D-1 (`ZsbKernelLimit`: the measurable centred reference evolution for the flat f and the fixed-R comparison), then the instantiation of D-5, then the assembly of the four frozen `corollary_zero_*` with `ZsbApprox` and `ZsbMicro` as the only named hypotheses.
