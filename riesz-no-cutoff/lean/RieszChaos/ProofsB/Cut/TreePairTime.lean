@@ -16,7 +16,7 @@ theorem cut_tree_pair_time (D : CutTrial) (n N : ℕ) (s : ℝ)
     (i j k l : Fin N) (μ : Measure (Config N)) [SFinite μ] (hN : 1 ≤ N)
     (hR : 2 * signRstar D.row N ≤ 1) {C V Q : ℝ}
     (hC : 0 ≤ C) (hQ : 0 ≤ Q) (hV : 2 * signRstar D.row N ≤ V)
-    (hvel : ∀ (a b : Fin N) (t : ℝ), ∀ᵐ Z ∂μ,
+    (hvel : ∀ (a b : Fin N) (t : ℝ), t ∈ Icc 0 (signH D.row N) → ∀ᵐ Z ∂μ,
       ‖velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N a b a t Z) -
         velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N a b b t Z)‖ ≤ V) :
     let h := signH D.row N
@@ -49,7 +49,8 @@ theorem cut_tree_pair_time (D : CutTrial) (n N : ℕ) (s : ℝ)
     · exact hw₁ t ht
   have hfixed (u v : ℝ) (hu : u ∈ Icc 0 h) (hv : v ∈ Icc 0 h) :
       |∫ Z, L i j u Z * L k l v Z ∂μ| ≤ B := by
-    have hm := cut_tree_raw_pair_chart D n N s i j k l u v μ hN hR hC hQ hV hvel
+    have hm := cut_tree_raw_pair_chart D n N s i j k l u v μ hN hR hC hQ hV
+      (hvel i j u hu) (hvel k l v hv)
       (by intro t ht; simp only [mem_insert_iff, mem_singleton_iff] at ht
           rcases ht with ht | ht
           · exact ht.symm ▸ hsym u hu

@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.CutMicroOfSign
+public import RieszChaos.ProofsB.Cut.TrialTransfer
 
 @[expose] public section
 
