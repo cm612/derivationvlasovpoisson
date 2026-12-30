@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.S10.R0.S10RowsR0Pair
+public import RieszChaos.ProofsB.S10.AllR.S10AllRCoreCore
 
 @[expose] public section
 
@@ -134,19 +135,6 @@ lemma sum_triple_split {N : ℕ} (I : Finset (Fin N)) (J D : Fin N → Fin N →
 
 /-! ## Measurability and non-negativity of the mean row -/
 
-lemma predictionWNoJ_nonneg {α : ℝ} {χ : ℝ → ℝ} (row : ScalesRow) (N : ℕ)
-    (lval : ℝ) (i j k : Fin N) (Z : Config N) :
-    0 ≤ predictionWNoJ α χ row N lval i j k Z := by
-  unfold predictionWNoJ
-  have hsum : 0 ≤ ∑ p ∈ (predictionIndexSet i j).erase k,
-      ‖rieszKernel α (position (Z k) - position (Z p)) -
-        predictionQ α χ row N lval
-          (position (Z k) - position (Z p))
-          (velocity (Z k) - velocity (Z p))‖ :=
-    Finset.sum_nonneg fun p hp => norm_nonneg _
-  have hbare : 0 ≤ ‖rieszKernel α (position (Z k) - position (Z i))‖ := norm_nonneg _
-  have hcoef : 0 ≤ (1 / (N : ℝ)) := by positivity
-  positivity
 
 lemma measurable_predictionRowMean_BStar {α : ℝ} {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
     {T : ℝ} {f : ℝ → Phase → ℝ} (flow : IndependentVlasovFlow α T f) (s : ℝ)
@@ -195,7 +183,7 @@ lemma predictionRowMean_BStar_nonneg {α : ℝ} {χ : ℝ → ℝ} (row : Scales
     · intro k' p hk' hp
       exact predictionJMatrix_nonneg s row hrow hN hlval Z k' p
     · intro p hp
-      exact predictionWNoJ_nonneg row N (signB row N) i j p Z
+      exact predictionWNoJ_nonneg χ row (N := N) (lval := signB row N) i j p Z
   exact mul_nonneg (by positivity) (Finset.sum_nonneg hB)
 
 end RieszChaos.ProofsB.S10

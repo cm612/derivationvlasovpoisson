@@ -96,8 +96,8 @@ lemma diagPart_nonneg
       (Jker_nonneg hrow hN (Or.inr rfl) flow.Φ s _ _)
       (Jker_nonneg hrow hN (Or.inl rfl) flow.Φ s _ _))
       (add_nonneg
-        (predictionWNoJ_nonneg row N (signB row N) i j v Z)
-        (predictionWNoJ_nonneg row N (signB row N) i j k Z))
+        (predictionWNoJ_nonneg χ row (N := N) (lval := signB row N) i j v Z)
+        (predictionWNoJ_nonneg χ row (N := N) (lval := signB row N) i j k Z))
 
 lemma r1RowMean_nonneg
     {α : ℝ} {χ : ℝ → ℝ} (row : ScalesRow) {N : ℕ} (hN : 1 ≤ N)
@@ -116,7 +116,7 @@ lemma r1RowMean_nonneg
     · intro a b ha hb
       exact predictionJMatrix_nonneg s row hrow hN (Or.inl rfl) Z a b
     · intro q hq
-      exact predictionWNoJ_nonneg row N (signB row N) i j q Z
+      exact predictionWNoJ_nonneg χ row (N := N) (lval := signB row N) i j q Z
 
 lemma r1RowMeanK_nonneg
     {α : ℝ} {χ : ℝ → ℝ} (row : ScalesRow) {N : ℕ} (hN : 1 ≤ N)
@@ -135,7 +135,7 @@ lemma r1RowMeanK_nonneg
     · intro a b ha hb
       exact Jker_nonneg hrow hN (Or.inl rfl) flow.Φ s _ _
     · intro q hq
-      exact predictionWNoJ_nonneg row N (signB row N) i j q Z
+      exact predictionWNoJ_nonneg χ row (N := N) (lval := signB row N) i j q Z
 
 /-- Bochner-integral form of the `nA1` lintegral bound. -/
 lemma integral_nA1_le
