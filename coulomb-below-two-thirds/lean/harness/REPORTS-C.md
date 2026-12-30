@@ -3538,3 +3538,7 @@ Part B, Cut.SymbolHistory. cut_history_local hL data P S hs hf ha r hr takes any
 ### 2026-12-30 15:41 UTC — Prove the spatial and mixed derivative estimates for the actual primitive
 
 Part B, M3.SpatialActual. mthree_spatial_actual hα hf hΦ hχ gives differentiability, measurability, all uniform caps and integrated spatial envelopes without further hypotheses. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 500000.
+
+### 2026-12-30 15:41 UTC — Retain the uniform threshold in the conditional physical certificate
+
+Part B, M3.ExplicitGate. mthree_explicit_gate records the common threshold, valid scales and both guarded raw observables in the N9 certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
