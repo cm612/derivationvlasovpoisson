@@ -12,6 +12,7 @@ public import RieszChaos.ProofsB.Cut.ForestCases
 public import RieszChaos.ProofsB.Cut.TreeRepOrdinary
 public import RieszChaos.ProofsB.Cut.SourceRaw
 public import RieszChaos.ProofsB.Cut.DiscardAssembly
+public import RieszChaos.ProofsB.Cut.MovingTransport
 public import RieszChaos.ProofsB.Cut.TrpE5
 
 @[expose] public section
@@ -153,7 +154,8 @@ theorem cut_micro_mixture
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
-    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
+    (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
+    (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
     (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
@@ -177,11 +179,13 @@ theorem cut_micro_mixture
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
+  have hsource := cut_source_of_raw_inputs hsource
+  have h7 := h7 signed h1 h2
+  have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
-  have hsource := cut_source_of_raw_inputs hsource
   have h8b := cut_discard_of_inputs h8b
-  have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
+  have clipped := cut_clip_assembly h0 raw h7 hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
@@ -192,7 +196,8 @@ theorem cut_micro_of_sign
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid)
-    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
+    (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
+    (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
     (h5d : cut_forest_mixture cut_forest_distinct_at) (h5r : cut_forest_mixture cut_tree_repeated_at)
@@ -216,11 +221,13 @@ theorem cut_micro_of_sign
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
+  have hsource := cut_source_of_raw_inputs hsource
+  have h7 := h7 signed h1 h2
+  have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
-  have hsource := cut_source_of_raw_inputs hsource
   have h8b := cut_discard_of_inputs h8b
-  have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
+  have clipped := cut_clip_assembly h0 raw h7 hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
