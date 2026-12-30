@@ -7,7 +7,7 @@ public import ChaosF.Setting.Law
 public import ChaosF.Final.Proofs.ChaosOf
 public import ChaosF.Final.Proofs.ThhA
 
-/-! # Part F: the headline statements (all `sorry`: the proofs are the Part F programme)
+/-! # Part F: the headline statements
 
 * `main_result`: Theorem `I:result` (L124-139), all three claims, `N >= 2`, constants `c, C` chosen after
   `beta, zeta, T, pad, C_0, c_0` and before `f, N, m` (the quantifier order of the paper: "depend only on");
@@ -17,8 +17,8 @@ public import ChaosF.Final.Proofs.ThhA
 * `main_thermal`: Corollary `I:thermal` (L11717), which contains Remark `rem:tail`: the conclusions of `main_result` and
   `main_trajectories` under the bounded `A^b = -grad_v log f - gamma v`.
 
-Not stated (objects outside the setting): the flux `J_N` and `int ||J_N|| <= C N^{-1/3}` (L183-191), `corework:bound`, the weak
-and CLT corollaries (`weak:result`, `weak:clt`), the smooth-core remark (L208-231), the obstruction theorem (Section 13).
+The other statements: the flux, `corework:bound` and `weak:result` are in `Final/Extras.lean`; the examples, the tagged particle,
+the smooth cores, the signed flux and `weak:clt` in `Final/Further.lean`; the obstruction (Section 13) in `Final/Barrier.lean`.
 -/
 
 @[expose] public section

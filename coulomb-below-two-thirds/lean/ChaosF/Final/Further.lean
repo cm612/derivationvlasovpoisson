@@ -13,7 +13,7 @@ public import ChaosF.Final.Proofs.ExaFinal
 public import ChaosF.Setting.General
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
-/-! # Part F: the remaining statements of Sections 1 and 11-12 (all `sorry`)
+/-! # Part F: the remaining statements of Sections 1 and 11-12
 
 * `main_example` (L154-161): the initial density proportional to `exp(-√(1+|x|²+|v|²))` generates a datum of `eq:data`, not stationary;
 * `main_tagged_core` (L186-189): a given particle enters the core of another one with probability `≤ C N ε²`;
