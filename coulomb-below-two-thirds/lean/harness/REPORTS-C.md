@@ -3358,3 +3358,7 @@ Part B, M3.IntegralMeasurable. mthree_interval_integral_measurable_jets gives th
 ### 2026-12-30 15:16 UTC — Dominate the two terms of the primitive drift
 
 Part B, M3.DriftEnvelope. mthree_drift_second_le absorbs the instantaneous term in the common second derivative bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Control all three drift row integrals with a common constant
+
+Part B, M3.DriftRows. mthree_drift_rows hf hα hχ hΦ hC bounds the first two squared rows and the second derivative column. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
