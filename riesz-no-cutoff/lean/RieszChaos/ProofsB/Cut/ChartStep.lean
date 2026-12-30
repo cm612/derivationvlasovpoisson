@@ -80,6 +80,6 @@ theorem cut_chart_step {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → �
   rw [show ∀ F : ℝ → Pos, integralUpdate F (W j) u + (Z j - W j) =
       integralUpdate F (Z j) u from fun F => by
       rw [← cut_chart_initial F (Z j) (W j) u hv, add_sub_cancel]]
-    <;> first | exact h | skip
+  exact h
 
 end RieszChaos.ProofsB
