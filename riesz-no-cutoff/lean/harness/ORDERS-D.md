@@ -86,3 +86,7 @@ Your priority is D-1 (`ZsbKernelLimit`: the measurable centred reference evoluti
 5. **S-5, cut-off**: a function of the marks j_e, equal to 1 near every good point, supported in the δ-neighbourhood, compact support (|z| ≤ N), all scaled derivatives bounded independently of N, jointly measurable in the frozen marks (mollified indicator).
 
 Two writers on S-2, one on each of the others; S-1 first. E-5 (integral of the weights over the good set) and the final assembly stay with Team E after its pause; if you finish earlier, take E-5. Same rules as before; report in REPORTS-D.
+
+## 2026-12-30 23:47 UTC — S-1 is reduced
+
+The combinatorics of the weights is taken by the chief's writers: see the last section of `PLAN-SIGN-CORE.md` (`sgwAn`, `sgwBlock`, G1–G6). Of **S-1** you keep only: the definition of ω on Sym2 (ι ⊕ L), its bounds 0 ≤ ω ≤ 1 and row sums ≤ N^-c for large N on the good neighbourhood, and comparability within the radius δ. **S-2** has the target ‖∂_A Ẑ_p‖ ≤ C · `sgwAn ω m (insert p A)` (scaled coordinates), by induction on the updates with G3 and G4. Copy the definitions literally into `ProofsB/SignCore/SgwDefs.lean`; use G1–G4 as named hypotheses until they are on main. If you already have equivalent lemmas of your own, keep them and report.
