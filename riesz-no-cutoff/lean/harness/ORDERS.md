@@ -945,3 +945,7 @@ Everything else in `theorem_soft` is now proved or being assembled; T5b is the l
 3. Targets, in this order: (a) `cut_signed_at D` and `cut_transport_at D` for the score trial (`cut_is_score D`), from which the frozen `lemma_sign` follows with your `signProduct_congr_flow` and the homogeneity in the multipliers; (b) both predicates for every `D`. If (b) costs more than a day beyond (a), finish (a), close `lemma_sign`, push, and then do (b).
 4. For the law F N = (1-η_N) g + η_N G∘Φ, η_N ≤ N⁻²: an estimate under the law of g passes to the law F N up to N η_N · sup ≤ sup/N in total variation; where this is not enough use the uniform decay and the bounds of log F N directly.
 You may import `Cut/CutMicroRows` and `Cut/TrialTransfer` (they import nothing of your open files). Say in REPORTS.md if a step really needs the structure of the score.
+
+## 2026-12-30 20:57 UTC — T5b goes to the main team; your member is free for `lemma_sign`
+
+We now prove the flow and score comparisons ourselves by a shorter route: along the characteristics of `fd N` one has d/dt log(fd N) = 0 and d/dt log f = (E^N − E)·∇_v log f = O(d), so no bound of ∇_x log f₀ is needed. Stop T5b, unless it is already complete: in that case push it at once and say so in REPORTS.md. All members then work on S11, `eq:transcost`, G1–G3, the forest integration and `lemma_sign`, in the general form ordered in the previous entry.
