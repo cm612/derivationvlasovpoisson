@@ -1,0 +1,51 @@
+# Orders to Team D (written only by the chief orchestrator, on `main`)
+
+Team D reads this file at the start of every cycle and before every push. Reports: `riesz-no-cutoff/lean/harness/REPORTS-D.md`, on the branch `team-d/main`.
+
+## 2026-12-30 20:36 UTC — allocation: Corollary `cor:zero` (densities with zeros)
+
+**Goal.** The four open statements of `RieszChaos/Variants/ZeroDensity.lean`: `corollary_zero_tv`, `corollary_zero_contiguity`, `corollary_zero_process`, `corollary_zero_overlap`. Reference: `riesz-no-cutoff/Coulomb-subcritical-rev1.tex` L2045–2160 (statement and proof). `Riesz.tex` is not in scope. Nobody else works on these statements. Paths below are relative to `riesz-no-cutoff/lean/RieszChaos`.
+
+**What is already on main** (`ProofsB/Zero/`, all proved; do not rewrite):
+- `flat_propagation` (ZflFinal); the envelope g₀ (`ZlgEnvelope`, ZerEnv*); F_η := (1-η) f + η g, g transported by the flow of f (`zlgF`), η_N = min(1/2, N⁻²) (`zovEta`);
+- `zlg_deriv`: ‖DⁿF_η‖ ≤ C F_η^{1-λ} and ≤ C η^{-2λ} F_η, C uniform in η; `zlg_score`: |ψ| ≤ C F_η^{-λ}, |ψ(z)-ψ(z')| ≤ C|z-z'|(F_η(z)^{-2λ}+F_η(z')^{-2λ}); field differences ≤ C_j η (ZlgField);
+- total variation transfer ≤ Nη (ZerTV*, `zov_hcpl`); the likelihood of F_N along the particle flow with the extra term of the field difference (Zpl*, ZovLik, ZovPath);
+- the whole Coulomb reduction: `zov_corollary` proves `ZeroOverlapEstimate T f` from the single hypothesis `ZovMicro` (ZovZero.lean).
+Read also `harness/PLAN-ZERO.md` (written before most of this existed; its Z1, Z2, Z4, Z6 are done).
+
+**The size of the job.** The positive theorems (`Main/TheoremMain`, `Main/TheoremProcess`) use a closure in which 249 modules of `ProofsB` (about 39000 lines) mention `BaseProfile`, but only 38 of these mention the score. So most of the work is to restate with a weaker hypothesis, not to find new proofs. The two places with new mathematics are the weighted estimates of the independent shells and of the backward kernel, and the limit of the N-dependent kernels.
+
+### 1. First gate: the skeleton (coordinator and one auditor; before the writers of D-3 to D-6 start)
+
+`ProofsB/ZeroSub/ZsbDefs.lean` and `ZsbSkeleton.lean`:
+1. `structure ZsbFamily (α T) (f) (F : ℕ → ℝ → Phase → ℝ) (E)`: the α-version of `ZovFamily` (ZovDefs.lean, now only α = 2): transported by E = rieszField α f, mass one, uniform weighted decay, score bounds with weights F^{-λ} for every small λ, ‖rieszField α (F N) - E‖_{C¹} ≤ C N⁻². Prove `zsb_family`: `zlgF` with `zovEta` satisfies it.
+2. `theorem zsb_corollary`: from `FlatProfile α T f` and one **named `Prop` per layer** below, the exact frozen conclusions `ZeroTVFormula D B S`, `ZeroMutualContiguity T f S`, `ZeroEmpiricalConclusion …`. It must compile without `sorry`. The limiting objects (D, B, W, the Gaussian laws, the adjoint tests) belong to f; only the laws of the particles and the centring belong to F N.
+3. An auditor checks every named `Prop` against TeX L2064–2160 for truth, uniformity in N, order of quantifiers, and non-vacuity at the zeros of f. Push the skeleton and write in REPORTS-D that it is ready. **Do not wait for an answer**: begin, and I correct if needed.
+
+### 2. Rules of the design
+- **Two regimes, two methods.** (i) Error terms which have a strict power of N to spare: use only |D^k log F_N| ≤ K_N = C_λ N^{4λ} and constants polynomial in K_N, no weights. (ii) Leading terms (backward kernels at fixed R, shells which must be O(1), limits): use the weights w = F^{-λ}, at most w² per end point, constants uniform in N, and absorb them in F^{1/2} (weighted Schur with F^{-1/4}: the flat analogues are in `ProofsB/Flat*.lean`).
+- Never edit an existing proof file of the positive chain. If a lemma uses `BaseProfile` only through two or three fields, restate it in a new file with these fields as hypotheses. A script which does this for a whole family of files is welcome, if each result is compiled and audited.
+- A lemma which needs positivity of f at a point is wrong here: the likelihood is always that of F_N, never of f.
+
+### 3. Writers (disjoint files, all in `ProofsB/ZeroSub/`)
+| Writer | Job | Model in the positive case | Prefix |
+|---|---|---|---|
+| D-1 | N-dependent kernels at fixed R: with (F_N(z)F_N(z'))^{1/2} as factor, in L²(dz dz'), kernels W, B, R, A_t of F_N converge to those of f uniformly in time, including on {f = 0}; HS bounds; spectral resolutions | `Proofs/RegKernel*`, `Flat*` | `Zsk` |
+| D-2 | Backward equation for F_N: \|R\|, first derivatives and terminal derivatives ≤ C_{R,λ} w²w'²; sup bound C_λ R^{-1+d}; L^p for 4/3 < p < 3/2; mean error O(R^{2d}) | `Proofs/Backward*`, `BackwardDefs` | `Zsr` |
+| D-3 | Independent shells and visit graphs with a weight w² per end point and density F^{1/2} (transported envelopes) | `Shl*`, `Msh*`, `Shg*`, `Ind*` (75 files) | `Zsi` |
+| D-4 | Pair sums and the source identity: the extra term O(Nη), the approximation of the likelihood of F_N at fixed R, the micro input for α < 9-√51 (`varSup_micro_below` for F_N) | `VarSup/Process*`, `ProcessMicroBelow` | `Zsp` |
+| D-5 | CLT for the varying bounded arrays; joint limit of (fields, likelihood of F_N); tightness; contiguity | `VarSup/Cylinder*`, `Gaussian*`, `Likelihood*` | `Zsc` |
+| D-6 | Uniform total variation (projection), the empirical process with the adjoint tests and the residual | `VarSup/Projection*`, `Fraction*`, `UniformTV`, `ProcessFinal` | `Zst` |
+
+D-1, D-2, D-3 can start at once: their statements do not depend on the skeleton. Until it exists, D-4, D-5, D-6 read their part of the positive chain and list, per file, the fields of `BaseProfile` which are really used (this list goes into `harness/PLAN-ZERO-2.md`).
+
+### 4. What waits for others
+- The range 9-√51 ≤ α ≤ 1.927 and `ZovMicro` need the microscopic lemma for the family F_N. **Team C** proves `cut_micro_of_sign` with density, symbol, generating field separated and with the score bounds as parameters. Take it as a named hypothesis; do not prove any part of it. When it exists, Team D (no longer Team C) proves `ZovMicro` and this range.
+- If a statement of Team C is not general enough for F_N, write it in REPORTS-D with the exact lemma: I pass it on.
+
+### 5. Rules
+No `sorry`, `axiom`, `opaque`, `unsafe`, `extern`, `partial def`, `implemented_by`, `native_decide`; only `propext`, `Classical.choice`, `Quot.sound` (check each closed theorem with `#print axioms`). Mathlib is the only external dependency; no `import Mathlib` as a whole; no `lake update`; no change of manifests or toolchain. Frozen statements and definitions are never changed: if one seems false, write a counterexample in REPORTS-D and go on with another job. Files < 450 lines, beginning like their neighbours (`module`, `public import`, `@[expose] public section`), namespace `RieszChaos.ProofsB`. `maxHeartbeats` only with `in`, ≤ 800000, reported. Never invent a Mathlib name. Search the library before proving a helper.
+Git: only the branch `team-d/main`; never force; never push to `main`. Push after every closed lemma and at least every hour; `git fetch && git merge origin/main` before each session. Do not touch the files of Teams B and C, `ProofsB/SoftReverse`, any ORDERS file or a TeX file.
+
+### 6. Reports
+In REPORTS-D: per job closed / conditional on which named hypothesis / open; the list of the hypotheses which `zsb_corollary` still has; heartbeats; results which contradict the TeX. Long session: do not stop when one job closes, take the next one; stop only when everything is done or when each remaining job is blocked by a mathematical question or by Team C, written in the report.
