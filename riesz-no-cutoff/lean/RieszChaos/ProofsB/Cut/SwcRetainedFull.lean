@@ -12,7 +12,7 @@ open scoped ENNReal
 
 set_option maxHeartbeats 700000 in
 /-- Retained soft discrepancy and support budgets, with all velocities included. -/
-theorem cut_swc_retained_full (D : CutTrial) (hf : StrongProfile D.α D.T D.g)
+theorem cut_swc_retained_full (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
     (hF : ∀ N, D.F N = D.g) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
       ∀ l k q : Fin N, l ≠ k → l ≠ q → k ≠ q →
@@ -27,8 +27,8 @@ theorem cut_swc_retained_full (D : CutTrial) (hf : StrongProfile D.α D.T D.g)
         (S * (N : ℝ)^(-(1+(D.row.d:ℝ))/3) + signB D.row N / (N : ℝ))) := by
   have hα2 : D.α ≤ 2 := by linarith [D.hd,predictionRow_d_nonneg D.hrow]
   obtain ⟨A,hA,HA⟩ := cut_swc_retained_row_means hf D.hα.1.le hα2 D.hχ D.row D.hrow hη
-  obtain ⟨B,hB,HB⟩ := cut_swc_retained_tail D hf.toBaseProfile hF (δ := min η (1/20)) (lt_min hη (by norm_num)) 6
-  obtain ⟨J,hJ,HJ⟩ := cut_swc_retained_soft D hf.toBaseProfile hF
+  obtain ⟨B,hB,HB⟩ := cut_swc_retained_tail D hf hF (δ := min η (1/20)) (lt_min hη (by norm_num)) 6
+  obtain ⟨J,hJ,HJ⟩ := cut_swc_retained_soft D hf hF
   let C := A + 2*(J*A + (A+B))
   refine ⟨C,by dsimp [C]; positivity,?_⟩
   filter_upwards [eventually_ge_atTop (1:ℕ),HA,HB] with N hN HA HB
