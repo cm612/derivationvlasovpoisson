@@ -918,3 +918,7 @@ The clauses of `SofForwardInput` and `RvsSoftInput` with error C t(1+|log t|) we
 **Then:** the unconditional LT fields, the full uniform `S11Input`, `eq:transcost`; in parallel B1/B4 (uniform S5 and `PredictionGoodRow` for the clamped flow), the packaged B2, and G1–G3 with the forest integration. T5b (profile comparison: weighted C¹, flows, fields ≤ C d_N, velocity scores ≤ C√d_N) is needed by the main team; tell me in REPORTS.md when it is expected.
 
 **News.** Part F is complete on main (no open statement). In theorem_soft the uniform data, the time reversal, the operator family, the generator bounds, the two-time pair estimate and the likelihood formula are on main (`ProofsB/SoftReverse/Sd*`); do not duplicate them.
+
+## 2026-12-30 20:02 UTC — new manuscript `riesz-no-cutoff/Riesz.tex`: not in the current job
+
+The author has added `Riesz.tex` (new main paper of Part B). It is **not** part of the current formalisation, by the author's instruction: do not formalise it and do not change statements because of it. The reference for Part B remains `Coulomb-subcritical-rev1.tex`, unchanged. All orders in force stay as they are.
