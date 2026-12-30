@@ -55,3 +55,7 @@ The good event under the mixture law (`sgl_good` in the entry of 22:44) has gone
 ## 2026-12-30 23:24 UTC — new design of the core: read `PLAN-SIGN-CORE.md` first
 
 E-3 and E-4 are **replaced** by an abstract accounting without graph enumeration and without a regularised inverse; my own writers prove it now (prefix `Sgq`, do not use it). Drop your drafts of `SgcIBPInput` and `SgcAccountingInput`. When you restart: two writers each on E-1 (`SgqData`), E-2 (`SgqFactor` and the derivative bound of the predicted paths) and E-5 (integral of the weights over the good set), with the targets of that file; the coordinator writes the concrete weight `W`, checks the three properties of `SgqWeight`, and assembles. Prove first the weights and E-2: E-1 uses them.
+
+## 2026-12-30 23:39 UTC — division with Team D
+
+Team D has finished its jobs and takes E-1 and E-2 (its items S-1 … S-5 in `ORDERS-D.md`, prefix `Sge`). When you restart: **E-5** (integral over the good set of potentials, visits and weights `sgqHull w₀`, for each partition of the blocks, with Team C's forest charts and `signG4_counting`; for every `CutTrial`), then the passage from the product law to Lebesgue measure in the marks j_e and the final assembly `cut_signed_at D` and `lemma_sign` from `sgq_ibp`, `sgq_account`, `sgq_crude`, S-1 … S-5 and E-5. Push first a skeleton of this assembly with named hypotheses.

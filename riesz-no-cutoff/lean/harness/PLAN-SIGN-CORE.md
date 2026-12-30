@@ -10,10 +10,12 @@ Written by the chief orchestrator. It replaces the enumeration of graphs and the
 ## What Team E supplies for `cut_raw D` (every `CutTrial`), uniformly in N, s, the frozen marks and the offsets
 - (E-1) `SgqData`: the differential A of the endpoint map in the marks j_e: entries attached to {row block, column block}, all derivatives; invertible diagonal blocks with bounded inverse; ∂ log det of a diagonal block attached to {e} with the scale β (volume preservation, N^-1000); log-density: ∂_c log F attached with the scale β.
 - (E-2) `SgqFactor`: the symbol difference Δ_e at the endpoint, divided by its N^η-bound: attached to {e}, and derivatives in its own mark have the scale β. Both follow from: ‖∂_A Ẑ_p‖ ≤ C · (weight of the graphs joining p to the blocks of A) for the predicted paths, by induction on the updates (`G1GraphMajorant`, `G1StepBound`). Multiply every edge weight by a small power N^κ', so that the off-diagonal entries are ≤ N^-κ' W; the margin in `signG4_counting` pays for it.
-- (E-5) With W E := ∑ over trees on the blocks E and at most m intermediate labels (sum over the labels, product of the edge weights H + H'/D + D H; an edge at a block is summed over its marks), summed over the supersets of E, and W{e} := 1: the integral over 𝒢 of ∏ |V(Y_e)| · ∏ |Θ_e| · ∏_{E ∈ Q} W E is ≤ C N^η M^{r'} R_*^{(2+d) r} ∏_{E ∈ Q, |E| ≥ 2} β^{|E|}, for each partition Q of the blocks: Team C's `Cut/ForestMarked` and `signG4_counting`; coincidences of intermediate labels with each other and with marks of blocks by a spanning tree.
+- (E-5) With W = sgqHull w₀, w₀(F) := ∑ over trees on the blocks F and at most m intermediate labels (sum over the labels, product of the edge weights H + H'/D + D H; an edge at a block is summed over its marks): the integral over 𝒢 of ∏ |V(Y_e)| · ∏ |Θ_e| · ∏_{E ∈ Q} W E is ≤ C N^η M^{r'} R_*^{(2+d) r} ∏_{E ∈ Q, |E| ≥ 2} β^{|E|}, for each partition Q of the blocks: Team C's `Cut/ForestMarked` and `signG4_counting`; coincidences of intermediate labels with each other and with marks of blocks by a spanning tree.
 - the cut-off ψ and the passage from product law to Lebesgue measure in the marks j_e.
 
 ## Definitions and statements of the abstract part
+Only M derivatives are controlled (first argument of `SgqData`, `SgqFactor`): the number of intermediate labels depends on the order. The concrete weight is `sgqHull w₀`, where the elementary weight w₀(F) (≤ 1; F a set of at least two blocks; 1 otherwise) is the sum over trees on the blocks F with at most m intermediate labels, m fixed from M and n. `sgq_hull` (Q8) then gives the three properties of the weight for **every** w₀ with values in [0,1]: nothing about unions of trees is to be proved.
+
 ```lean
 variable {ι κ P : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
@@ -57,13 +59,13 @@ def sgqDiag (A : Matrix (ι × κ) (ι × κ) ℝ) (e : ι) : Matrix κ κ ℝ :
   A.submatrix (fun a => (e, a)) (fun a => (e, a))
 
 /-- Bounds on the differential `A` of the endpoint map and on the logarithm `l`
-of the density. `β` is the gain `b'/h`. -/
-structure SgqData (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
+of the density. `β` is the gain `b'/h`. Only `M` derivatives are controlled. -/
+structure SgqData (M : ℕ) (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
     (β : P → ℝ) (A : P → (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ)
     (l : P → (ι × κ → ℝ) → ℝ) : Prop where
   beta : ∀ p, 0 ≤ β p ∧ β p ≤ 1
   smooth_l : ∀ p, ContDiffOn ℝ (⊤ : ℕ∞) (l p) (U p)
-  entry : ∀ m i j, SgqCl U W (fun _ => 1) m {i.1, j.1} (fun p x => A p x i j)
+  entry : ∀ m ≤ M, ∀ i j, SgqCl U W (fun _ => 1) m {i.1, j.1} (fun p x => A p x i j)
   symm : ∀ p, ∀ x ∈ U p, ∀ i j c,
     sgqPd c (fun y => A p y i j) x = sgqPd j (fun y => A p y i c) x
   det : ∀ p, ∀ x ∈ U p, IsUnit (A p x).det
@@ -72,25 +74,36 @@ structure SgqData (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (�
   det_diag : ∀ p, ∀ x ∈ U p, ∀ e, IsUnit (sgqDiag (A p x) e).det
   inv_diag : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, ∀ e a a',
     |(sgqDiag (A p x) e)⁻¹ a a'| ≤ C
-  volume : ∀ m e a, SgqCl U W β m {e} (fun p x =>
+  volume : ∀ m ≤ M, ∀ e a, SgqCl U W β m {e} (fun p x =>
     ∑ b, ∑ b', (sgqDiag (A p x) e)⁻¹ b b' * sgqPd (e, a) (fun y => A p y (e, b') (e, b)) x)
-  density : ∀ m c, SgqCl U W β m {c.1} (fun p => sgqPd c (l p))
+  density : ∀ m ≤ M, ∀ c, SgqCl U W β m {c.1} (fun p => sgqPd c (l p))
 
 /-- The factors of the blocks (score differences): a derivative in the mark of the
 same block gains `β`. -/
-structure SgqFactor (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
+structure SgqFactor (M : ℕ) (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
     (β : P → ℝ) (Δ : ι → P → (ι × κ → ℝ) → ℝ) : Prop where
-  cls : ∀ m e, SgqCl U W (fun _ => 1) m {e} (Δ e)
-  gain : ∀ m e a, SgqCl U W β m {e} (fun p => sgqPd (e, a) (Δ e p))
+  cls : ∀ m ≤ M, ∀ e, SgqCl U W (fun _ => 1) m {e} (Δ e)
+  gain : ∀ m ≤ M, ∀ e a, SgqCl U W β m {e} (fun p => sgqPd (e, a) (Δ e p))
 
 /-- Sum over the partitions of the blocks: an isolated block pays `β`, the others
 are joined by graphs. -/
 noncomputable def sgqPrice (W : Finset ι → ℝ) (β : ℝ) : ℝ :=
   ∑ Q : Finpartition (Finset.univ : Finset ι), ∏ E ∈ Q.parts, if E.card = 1 then β else W E
 
+/-- A family of sets of blocks is connected. -/
+def SgqConn (𝓕 : Finset (Finset ι)) : Prop :=
+  ∀ 𝓖 ⊆ 𝓕, 𝓖.Nonempty → 𝓖 ≠ 𝓕 → ((𝓖.sup id) ∩ ((𝓕 \ 𝓖).sup id)).Nonempty
+
+open scoped Classical in
+/-- The weight generated by elementary weights `w₀ ≤ 1`: sum over the connected
+families of sets which cover `E`. -/
+noncomputable def sgqHull (w₀ : Finset ι → ℝ) (E : Finset ι) : ℝ :=
+  if E.card ≤ 1 then 1 else
+    ∑ 𝓕 : Finset (Finset ι), if SgqConn 𝓕 ∧ E ⊆ 𝓕.sup id then ∏ F ∈ 𝓕, w₀ F else 0
+
 end RieszChaos.ProofsB
 
-variable {U : P → Set (ι × κ → ℝ)} {W : P → Finset ι → (ι × κ → ℝ) → ℝ} {β : P → ℝ}
+variable {M : ℕ} {U : P → Set (ι × κ → ℝ)} {W : P → Finset ι → (ι × κ → ℝ) → ℝ} {β : P → ℝ}
   {A : P → (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ} {l : P → (ι × κ → ℝ) → ℝ}
 
 /-- Q1. Products of attached functions. -/
@@ -101,13 +114,13 @@ theorem sgq_mul (w : SgqWeight U W) {b₁ b₂ : P → ℝ} (h₁ : ∀ p, 0 ≤
   sorry
 
 /-- Q2. Entries of the inverse, with all derivatives. -/
-theorem sgq_inv (w : SgqWeight U W) (d : SgqData U W β A l) (m : ℕ) (i j : ι × κ) :
+theorem sgq_inv (w : SgqWeight U W) (d : SgqData M U W β A l) (m : ℕ) (hm : m ≤ M) (i j : ι × κ) :
     SgqCl U W (fun _ => 1) m {i.1, j.1} (fun p x => (A p x)⁻¹ i j) := by
   sorry
 
 /-- Q3. The zero-order term of the adjoint: the own block pays `β`, the rest is joined
 to another block. -/
-theorem sgq_coeff (w : SgqWeight U W) (d : SgqData U W β A l) (m : ℕ) (e : ι × κ) :
+theorem sgq_coeff (w : SgqWeight U W) (d : SgqData M U W β A l) (m : ℕ) (hm : m + 1 ≤ M) (e : ι × κ) :
     ∃ (c₀ : P → (ι × κ → ℝ) → ℝ) (c₁ : ι → P → (ι × κ → ℝ) → ℝ),
       SgqCl U W β m {e.1} c₀ ∧ (∀ k, k ≠ e.1 → SgqCl U W (fun _ => 1) m {e.1, k} (c₁ k)) ∧
       ∀ p, ∀ x ∈ U p, (∑ c, sgqPd c (fun y => (A p y)⁻¹ c e) x)
@@ -116,17 +129,18 @@ theorem sgq_coeff (w : SgqWeight U W) (d : SgqData U W β A l) (m : ℕ) (e : ι
   sorry
 
 /-- Q4. The accounting. -/
-theorem sgq_account (w : SgqWeight U W) (d : SgqData U W β A l)
-    {Δ : ι → P → (ι × κ → ℝ) → ℝ} (hΔ : SgqFactor U W β Δ)
-    (es : List (ι × κ)) (hnd : (es.map Prod.fst).Nodup) (hall : ∀ e, e ∈ es.map Prod.fst) :
+theorem sgq_account (w : SgqWeight U W) (d : SgqData M U W β A l)
+    {Δ : ι → P → (ι × κ → ℝ) → ℝ} (hΔ : SgqFactor M U W β Δ)
+    (es : List (ι × κ)) (hnd : (es.map Prod.fst).Nodup) (hall : ∀ e, e ∈ es.map Prod.fst)
+    (hM : es.length + 2 ≤ M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p,
       |sgqAdjs (A p) (l p) es (fun y => ∏ e, Δ e p y) x|
         ≤ C * sgqPrice (fun E => W p E x) (β p) := by
   sorry
 
 /-- Q5. Crude bound for any bounded smooth amplitude, e.g. with a cut-off. -/
-theorem sgq_crude (w : SgqWeight U W) (d : SgqData U W β A l) (es : List (ι × κ))
-    {φ : P → (ι × κ → ℝ) → ℝ}
+theorem sgq_crude (w : SgqWeight U W) (d : SgqData M U W β A l) (es : List (ι × κ))
+    (hM : es.length + 2 ≤ M) {φ : P → (ι × κ → ℝ) → ℝ}
     (hφ : SgqCl U (fun _ _ _ => 1) (fun _ => 1) es.length Finset.univ φ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, |sgqAdjs (A p) (l p) es (φ p) x| ≤ C := by
   sorry
@@ -152,6 +166,13 @@ theorem sgq_ibp {U : Set (ι × κ → ℝ)} (hU : IsOpen U) {Y : (ι × κ → 
     (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ U) :
     (∫ x, (es.foldr sgqPd g) (Y x) * φ x * Real.exp (l x)) =
       ∫ x, g (Y x) * sgqAdjs A l es φ x * Real.exp (l x) := by
+  sorry
+
+/-- Q8. The generated weights have the three properties. -/
+theorem sgq_hull {U : P → Set (ι × κ → ℝ)} (hU : ∀ p, IsOpen (U p))
+    {w₀ : P → Finset ι → (ι × κ → ℝ) → ℝ}
+    (h₀ : ∀ p E x, 0 ≤ w₀ p E x) (h₁ : ∀ p, ∀ x ∈ U p, ∀ E, w₀ p E x ≤ 1) :
+    SgqWeight U (fun p E x => sgqHull (fun F => w₀ p F x) E) := by
   sorry
 
 end RieszChaos.ProofsB
