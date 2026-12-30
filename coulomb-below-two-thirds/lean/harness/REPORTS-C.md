@@ -3258,3 +3258,7 @@ Part B. At ccf1dad59, VarSup/ProcessMicroBelow proves the exact lemma_micro_subc
 ### 2026-12-30 15:02 UTC — Report conditional process handoff and M3 audit
 
 At d06125046 the two wip-c texts match the staged proofs byte for byte. Keep the integrated Team B model proof in place of the old placeholder. The process uses the microscopic estimate, and the seven consequences use the model and process. All six score rows passed the mathematical audit at d = 0 and .073. The unweighted master fails for a general polynomial symbol (a = v at u = 0), and derivative locality for arbitrary continuations needs a strict time margin or an explicit local construction. C1 flow, C2 kernel, C3 marked/base, C4 spatial/drift, C5 higher derivatives, C6 weighted rows.
+
+### 2026-12-30 15:06 UTC — Prove joint regularity of the translated midpoint correction
+
+Part B, M3.JointShift. mthree_joint_shift hp hA works for any jointly C¹ primitive and vector shift on the profile strip. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
