@@ -3490,3 +3490,7 @@ Part B, M3.SpatialScaleFlow. mthree_spatial_flow_shell hα hf hχ hΦ supplies t
 ### 2026-12-30 15:36 UTC — Differentiate the triangular time integral in position
 
 Part B, M3.SpatialDerivative. mthree_spatial_derivative applies the first Taylor coefficient isometry to exchange differentiation and averaging. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:36 UTC — Specify the conditional drift input for moment transfer
+
+Part B, M3.DriftHyp. mthree_drift_pointwise retains the initial kernel term in addition to the averaged velocity jets. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
