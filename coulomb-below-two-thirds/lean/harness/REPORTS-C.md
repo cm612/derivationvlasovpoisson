@@ -3682,3 +3682,7 @@ Part B, Cut.CutSwitchMeas. Cutoff measurability suffices for the joint switch co
 ### 2026-12-30 15:53 UTC — Sum the conditional two-visit means
 
 Part B, Cut.TwoVisitMean. cut_twoVisit_mean uses explicit separate hypotheses for the three-label and four-label terms. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:53 UTC — Normalize the E4 two-visit estimate
+
+Part B, Cut.TwoVisitScale. cut_twoVisit_normalization records the scale arithmetic for the competing pairs. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
