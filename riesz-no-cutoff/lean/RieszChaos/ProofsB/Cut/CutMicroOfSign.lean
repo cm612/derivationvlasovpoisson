@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.ScoreFamily
+public import RieszChaos.ProofsB.Cut.TrialTransfer
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -130,30 +130,6 @@ def cut_upper : Prop :=
         (fun N : ℕ => microSubcriticalSupremum α T f χ S P N R) atTop)
         (𝓝[>] 0) (𝓝 0)
 
-
-/-- Signed disjoint blocks evaluated on the actual symbol, including the
-regularized family. Unit multiplier normalization suffices by multilinearity. -/
-noncomputable def cut_block_value (D : CutTrial) (n : ℕ) {N : ℕ}
-    (b : SignBlock N) (s u : ℝ) (Z : Config N) : ℝ :=
-  match b with
-  | .pair i j _ => cut_raw D n N s i j u Z
-  | .triple i j k _ _ _ Θ => Θ (Z i) (Z k) * cut_raw D n N s i j u Z
-
-def cut_signed_rows : Prop :=
-  ∀ D : CutTrial, ∀ r : ℕ, r ≤ 64 →
-  cut_uniform D (fun N => (signRstar D.row N ^ (2 + (D.row.d : ℝ)) / signH D.row N) ^ r)
-    fun n N s B => ∀ blocks : Fin r → SignBlock N,
-      SignBlocksDisjoint blocks → (∀ e, (blocks e).valid) →
-      (∀ e, ∀ z w, |(blocks e).multiplier z w| ≤
-        if (blocks e).isTriple then switchS D.row N z w else 1) →
-      ∀ u : Fin r → ℝ, (∀ e, u e ∈ Icc 0 (signH D.row N)) →
-      let X := fun Z => ∏ e, cut_block_value D n (blocks e) s (u e) Z
-      Integrable X (productLaw (D.F N) s N) ∧
-        |∫ Z, X Z ∂productLaw (D.F N) s N| ≤ B * signM D.row N ^ signTripleCount blocks
-
-def cut_transport_rows : Prop := ∀ D : CutTrial,
-  cut_uniform D (S11.transcostBound D.row) fun n N s B =>
-    cut_transcost D.flow (D.F N) (D.a N) D.χ D.row n N s ≤ B
 
 /-- Both regularized-family conclusions. No symbol-midpoint or general
 symbol assembly hypothesis is needed for these two score conclusions. -/
