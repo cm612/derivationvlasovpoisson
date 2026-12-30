@@ -1,0 +1,158 @@
+# Lemma `lem:sign`: abstract accounting (jobs E-3 and E-4 replaced)
+
+Written by the chief orchestrator. It replaces the enumeration of graphs and the regularised inverse. The abstract part (Q1–Q7) is being written by the chief's own writers with the prefix `Sgq`; Team E supplies the analytic inputs.
+
+## Idea
+1. Truncate first: multiply the integrand by a smooth cut-off ψ of the varied marks, equal to 1 on the good set 𝒢 ∩ {|z_l| ≤ N} and supported in the neighbourhood of radius δ (scaled coordinates (X, hV)/b') on which the bounds (ii) hold, with compact support and derivatives bounded independently of N (mollify the indicator of the δ/2-neighbourhood at the scaled radius). The part with 1-ψ is negligible: probability O(N^-D), polynomial bounds. Then every calculation is inside the open set U where A₀ is invertible: no regularised inverse.
+2. In the marks j_e, D_e = ∑_c (A₀⁻¹)_{ce} ∂_c satisfies D_e(g∘Y) = (∂_e g)∘Y, so r integrations by parts give E ∏ q(Y_e)·Δ_e = ± E ∏ V(Y_e) φ, φ = D_r* … D_1*(ψ ∏ Δ_e) (Q7). On 𝒢, ψ = 1 near the point, so φ is computed without ψ; elsewhere φ is bounded (Q5) and the probability is negligible.
+3. No graphs in the accounting: `W E` is the weight of the connected graphs joining the blocks E; the only properties used are W{e} = 1, W(E₁)W(E₂) ≤ C W(E₁∪E₂) if E₁ ∩ E₂ ≠ ∅, and monotonicity. A function is *attached to E* if each derivative in a mark of block k attaches k (`SgqCl`). Products of functions attached to intersecting sets are attached to the union. The successive adjoints are sums over partitions of the blocks: an isolated block has paid β = b'/h, the others carry W(E), |E| ≥ 2 (Q4, `sgqPrice`).
+
+## What Team E supplies for `cut_raw D` (every `CutTrial`), uniformly in N, s, the frozen marks and the offsets
+- (E-1) `SgqData`: the differential A of the endpoint map in the marks j_e: entries attached to {row block, column block}, all derivatives; invertible diagonal blocks with bounded inverse; ∂ log det of a diagonal block attached to {e} with the scale β (volume preservation, N^-1000); log-density: ∂_c log F attached with the scale β.
+- (E-2) `SgqFactor`: the symbol difference Δ_e at the endpoint, divided by its N^η-bound: attached to {e}, and derivatives in its own mark have the scale β. Both follow from: ‖∂_A Ẑ_p‖ ≤ C · (weight of the graphs joining p to the blocks of A) for the predicted paths, by induction on the updates (`G1GraphMajorant`, `G1StepBound`). Multiply every edge weight by a small power N^κ', so that the off-diagonal entries are ≤ N^-κ' W; the margin in `signG4_counting` pays for it.
+- (E-5) With W E := ∑ over trees on the blocks E and at most m intermediate labels (sum over the labels, product of the edge weights H + H'/D + D H; an edge at a block is summed over its marks), summed over the supersets of E, and W{e} := 1: the integral over 𝒢 of ∏ |V(Y_e)| · ∏ |Θ_e| · ∏_{E ∈ Q} W E is ≤ C N^η M^{r'} R_*^{(2+d) r} ∏_{E ∈ Q, |E| ≥ 2} β^{|E|}, for each partition Q of the blocks: Team C's `Cut/ForestMarked` and `signG4_counting`; coincidences of intermediate labels with each other and with marks of blocks by a spanning tree.
+- the cut-off ψ and the passage from product law to Lebesgue measure in the marks j_e.
+
+## Definitions and statements of the abstract part
+```lean
+variable {ι κ P : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- Partial derivative in the coordinate `c = (block, component)`. -/
+noncomputable def sgqPd (c : ι × κ) (g : (ι × κ → ℝ) → ℝ) : (ι × κ → ℝ) → ℝ :=
+  fun x => fderiv ℝ g x (Pi.single c 1)
+
+/-- The abstract properties of the graph weights. -/
+structure SgqWeight (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ) : Prop where
+  isOpen : ∀ p, IsOpen (U p)
+  nonneg : ∀ p E x, 0 ≤ W p E x
+  one : ∀ p e x, x ∈ U p → W p {e} x = 1
+  mul : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, ∀ E₁ E₂ : Finset ι, (E₁ ∩ E₂).Nonempty →
+    W p E₁ x * W p E₂ x ≤ C * W p (E₁ ∪ E₂) x
+  mono : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, ∀ E₁ E₂ : Finset ι, E₁.Nonempty → E₁ ⊆ E₂ →
+    W p E₂ x ≤ C * W p E₁ x
+
+/-- Smooth functions attached to the blocks `E`, with a scale `b` and `m` derivatives. -/
+def SgqCl (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ) (b : P → ℝ) :
+    ℕ → Finset ι → (P → (ι × κ → ℝ) → ℝ) → Prop
+  | 0, E, g => (∀ p, ContDiffOn ℝ (⊤ : ℕ∞) (g p) (U p)) ∧
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, |g p x| ≤ C * b p * W p E x
+  | m + 1, E, g => ((∀ p, ContDiffOn ℝ (⊤ : ℕ∞) (g p) (U p)) ∧
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, |g p x| ≤ C * b p * W p E x) ∧
+      ∀ c : ι × κ, SgqCl U W b m (insert c.1 E) (fun p => sgqPd c (g p))
+
+/-- The adjoint, for the density `exp ℓ`, of the field `∑ c, (A⁻¹) c e ∂_c`. -/
+noncomputable def sgqAdj (A : (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ)
+    (l : (ι × κ → ℝ) → ℝ) (e : ι × κ) (φ : (ι × κ → ℝ) → ℝ) : (ι × κ → ℝ) → ℝ :=
+  fun x => -(∑ c, sgqPd c (fun y => (A y)⁻¹ c e * φ y) x)
+    - φ x * ∑ c, (A x)⁻¹ c e * sgqPd c l x
+
+/-- Successive adjoints, the head of the list first. -/
+noncomputable def sgqAdjs (A : (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ)
+    (l : (ι × κ → ℝ) → ℝ) : List (ι × κ) → ((ι × κ → ℝ) → ℝ) → (ι × κ → ℝ) → ℝ
+  | [], φ => φ
+  | e :: es, φ => sgqAdjs A l es (sgqAdj A l e φ)
+
+/-- The diagonal block of a matrix. -/
+def sgqDiag (A : Matrix (ι × κ) (ι × κ) ℝ) (e : ι) : Matrix κ κ ℝ :=
+  A.submatrix (fun a => (e, a)) (fun a => (e, a))
+
+/-- Bounds on the differential `A` of the endpoint map and on the logarithm `l`
+of the density. `β` is the gain `b'/h`. -/
+structure SgqData (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
+    (β : P → ℝ) (A : P → (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ)
+    (l : P → (ι × κ → ℝ) → ℝ) : Prop where
+  beta : ∀ p, 0 ≤ β p ∧ β p ≤ 1
+  smooth_l : ∀ p, ContDiffOn ℝ (⊤ : ℕ∞) (l p) (U p)
+  entry : ∀ m i j, SgqCl U W (fun _ => 1) m {i.1, j.1} (fun p x => A p x i j)
+  symm : ∀ p, ∀ x ∈ U p, ∀ i j c,
+    sgqPd c (fun y => A p y i j) x = sgqPd j (fun y => A p y i c) x
+  det : ∀ p, ∀ x ∈ U p, IsUnit (A p x).det
+  inv : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, ∀ i j,
+    |(A p x)⁻¹ i j| ≤ C * W p {i.1, j.1} x
+  det_diag : ∀ p, ∀ x ∈ U p, ∀ e, IsUnit (sgqDiag (A p x) e).det
+  inv_diag : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, ∀ e a a',
+    |(sgqDiag (A p x) e)⁻¹ a a'| ≤ C
+  volume : ∀ m e a, SgqCl U W β m {e} (fun p x =>
+    ∑ b, ∑ b', (sgqDiag (A p x) e)⁻¹ b b' * sgqPd (e, a) (fun y => A p y (e, b') (e, b)) x)
+  density : ∀ m c, SgqCl U W β m {c.1} (fun p => sgqPd c (l p))
+
+/-- The factors of the blocks (score differences): a derivative in the mark of the
+same block gains `β`. -/
+structure SgqFactor (U : P → Set (ι × κ → ℝ)) (W : P → Finset ι → (ι × κ → ℝ) → ℝ)
+    (β : P → ℝ) (Δ : ι → P → (ι × κ → ℝ) → ℝ) : Prop where
+  cls : ∀ m e, SgqCl U W (fun _ => 1) m {e} (Δ e)
+  gain : ∀ m e a, SgqCl U W β m {e} (fun p => sgqPd (e, a) (Δ e p))
+
+/-- Sum over the partitions of the blocks: an isolated block pays `β`, the others
+are joined by graphs. -/
+noncomputable def sgqPrice (W : Finset ι → ℝ) (β : ℝ) : ℝ :=
+  ∑ Q : Finpartition (Finset.univ : Finset ι), ∏ E ∈ Q.parts, if E.card = 1 then β else W E
+
+end RieszChaos.ProofsB
+
+variable {U : P → Set (ι × κ → ℝ)} {W : P → Finset ι → (ι × κ → ℝ) → ℝ} {β : P → ℝ}
+  {A : P → (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ} {l : P → (ι × κ → ℝ) → ℝ}
+
+/-- Q1. Products of attached functions. -/
+theorem sgq_mul (w : SgqWeight U W) {b₁ b₂ : P → ℝ} (h₁ : ∀ p, 0 ≤ b₁ p) (h₂ : ∀ p, 0 ≤ b₂ p)
+    {m : ℕ} {E₁ E₂ : Finset ι} (hE : (E₁ ∩ E₂).Nonempty) {g₁ g₂ : P → (ι × κ → ℝ) → ℝ}
+    (hg₁ : SgqCl U W b₁ m E₁ g₁) (hg₂ : SgqCl U W b₂ m E₂ g₂) :
+    SgqCl U W (fun p => b₁ p * b₂ p) m (E₁ ∪ E₂) (fun p x => g₁ p x * g₂ p x) := by
+  sorry
+
+/-- Q2. Entries of the inverse, with all derivatives. -/
+theorem sgq_inv (w : SgqWeight U W) (d : SgqData U W β A l) (m : ℕ) (i j : ι × κ) :
+    SgqCl U W (fun _ => 1) m {i.1, j.1} (fun p x => (A p x)⁻¹ i j) := by
+  sorry
+
+/-- Q3. The zero-order term of the adjoint: the own block pays `β`, the rest is joined
+to another block. -/
+theorem sgq_coeff (w : SgqWeight U W) (d : SgqData U W β A l) (m : ℕ) (e : ι × κ) :
+    ∃ (c₀ : P → (ι × κ → ℝ) → ℝ) (c₁ : ι → P → (ι × κ → ℝ) → ℝ),
+      SgqCl U W β m {e.1} c₀ ∧ (∀ k, k ≠ e.1 → SgqCl U W (fun _ => 1) m {e.1, k} (c₁ k)) ∧
+      ∀ p, ∀ x ∈ U p, (∑ c, sgqPd c (fun y => (A p y)⁻¹ c e) x)
+          + ∑ c, (A p x)⁻¹ c e * sgqPd c (l p) x
+        = c₀ p x + ∑ k ∈ Finset.univ.erase e.1, c₁ k p x := by
+  sorry
+
+/-- Q4. The accounting. -/
+theorem sgq_account (w : SgqWeight U W) (d : SgqData U W β A l)
+    {Δ : ι → P → (ι × κ → ℝ) → ℝ} (hΔ : SgqFactor U W β Δ)
+    (es : List (ι × κ)) (hnd : (es.map Prod.fst).Nodup) (hall : ∀ e, e ∈ es.map Prod.fst) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p,
+      |sgqAdjs (A p) (l p) es (fun y => ∏ e, Δ e p y) x|
+        ≤ C * sgqPrice (fun E => W p E x) (β p) := by
+  sorry
+
+/-- Q5. Crude bound for any bounded smooth amplitude, e.g. with a cut-off. -/
+theorem sgq_crude (w : SgqWeight U W) (d : SgqData U W β A l) (es : List (ι × κ))
+    {φ : P → (ι × κ → ℝ) → ℝ}
+    (hφ : SgqCl U (fun _ _ _ => 1) (fun _ => 1) es.length Finset.univ φ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ∀ x ∈ U p, |sgqAdjs (A p) (l p) es (φ p) x| ≤ C := by
+  sorry
+
+/-- Q6. The inverse of a perturbation of a block diagonal matrix. -/
+theorem sgq_inverse_bound (K : ℝ) (hK : 0 ≤ K) :
+    ∃ ε C : ℝ, 0 < ε ∧ 0 ≤ C ∧ ∀ (v : Finset ι → ℝ) (A : Matrix (ι × κ) (ι × κ) ℝ),
+      (∀ E, 0 ≤ v E) → (∀ e, v {e} = 1) → (∀ k k', 0 < v {k, k'}) →
+      (∀ k m k', v {k, m} * v {m, k'} ≤ K * v {k, k'}) →
+      (∀ e, IsUnit (sgqDiag A e).det) → (∀ e a a', |(sgqDiag A e)⁻¹ a a'| ≤ K) →
+      (∀ i j : ι × κ, i.1 ≠ j.1 → |A i j| ≤ ε * v {i.1, j.1}) →
+      IsUnit A.det ∧ ∀ i j, |A⁻¹ i j| ≤ C * v {i.1, j.1} := by
+  sorry
+
+/-- Q7. Successive integrations by parts on the support of the amplitude. -/
+theorem sgq_ibp {U : Set (ι × κ → ℝ)} (hU : IsOpen U) {Y : (ι × κ → ℝ) → (ι × κ → ℝ)}
+    (hY : ContDiffOn ℝ (⊤ : ℕ∞) Y U) {A : (ι × κ → ℝ) → Matrix (ι × κ) (ι × κ) ℝ}
+    (hA : ∀ x ∈ U, ∀ i j, A x i j = sgqPd j (fun y => Y y i) x)
+    (hdet : ∀ x ∈ U, IsUnit (A x).det) {l : (ι × κ → ℝ) → ℝ}
+    (hl : ContDiffOn ℝ (⊤ : ℕ∞) l U) (es : List (ι × κ))
+    {g : (ι × κ → ℝ) → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
+    {φ : (ι × κ → ℝ) → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ U)
+    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ U) :
+    (∫ x, (es.foldr sgqPd g) (Y x) * φ x * Real.exp (l x)) =
+      ∫ x, g (Y x) * sgqAdjs A l es φ x * Real.exp (l x) := by
+  sorry
+
+end RieszChaos.ProofsB
+```

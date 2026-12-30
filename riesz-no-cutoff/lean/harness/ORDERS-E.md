@@ -51,3 +51,7 @@ Then `cut_star_good_inverse`-type charts for `SgcPath` belong to Team C, and you
 ## 2026-12-30 22:54 UTC — for the restart after your pause
 
 The good event under the mixture law (`sgl_good` in the entry of 22:44) has gone to Team B, because you are paused: **do not do it**. Its name will be `mix_good_row` (`ProofsB/S3/MixGood*.lean`); take it as a named hypothesis until it is on main. When you restart: merge main, then E-1 … E-5 in your own order, and first the four inputs which do not depend on the mixture. Team C now has a finite forest chart with common good marks (`Cut/ForestMarked`, `ForestInverse`, `ForestDensity`): use it for E-5 instead of a new one.
+
+## 2026-12-30 23:24 UTC — new design of the core: read `PLAN-SIGN-CORE.md` first
+
+E-3 and E-4 are **replaced** by an abstract accounting without graph enumeration and without a regularised inverse; my own writers prove it now (prefix `Sgq`, do not use it). Drop your drafts of `SgcIBPInput` and `SgcAccountingInput`. When you restart: two writers each on E-1 (`SgqData`), E-2 (`SgqFactor` and the derivative bound of the predicted paths) and E-5 (integral of the weights over the good set), with the targets of that file; the coordinator writes the concrete weight `W`, checks the three properties of `SgqWeight`, and assembles. Prove first the weights and E-2: E-1 uses them.
