@@ -29,7 +29,7 @@ noncomputable def sdx_G (hK : WKernel μ Kx) (T : ℝ → (Lp ℝ 2 μ →L[ℝ]
 lemma sdx_vol_uIoc (s t : ℝ) : volume.real (uIoc s t) = |t - s| := by
   rw [Set.uIoc, Real.volume_real_Ioc_of_le inf_le_sup, max_sub_min_eq_abs, abs_sub_comm]
 
-lemma sdx_int_uIoc {s t : ℝ} {f : ℝ → ℝ} (hf : Measurable f) {C : ℝ}
+lemma sdx_int_uIoc_const {s t : ℝ} {f : ℝ → ℝ} (hf : Measurable f) {C : ℝ}
     (h : ∀ r ∈ uIoc s t, |f r| ≤ C) : IntegrableOn f (uIoc s t) := by
   refine Integrable.mono' (g := fun _ => |C|)
     (intervalIntegrable_iff.1 (intervalIntegrable_const (c := |C|) (a := s) (b := t)))
@@ -227,7 +227,7 @@ lemma sdx_pt_bound [μ.IsOpenPosMeasure] (hK : WKernel μ Kx) {T : ℝ → (Lp �
   rw [norm_neg]
   refine intervalIntegral.norm_integral_le_integral_norm_uIoc.trans ?_
   have hint : IntegrableOn (fun r => sdx_G hK T t r z z') (uIoc s t) :=
-    sdx_int_uIoc (sdx_meas_G_r hK hTc hM t z z') (C := DK + B * DK) (fun r hr => by
+    sdx_int_uIoc_const (sdx_meas_G_r hK hTc hM t z z') (C := DK + B * DK) (fun r hr => by
       rw [abs_of_nonneg (sdx_G_nonneg hK T t r z z')]
       exact sdx_G_le hK T hB0 hDK (hB r hr) z z')
   refine integral_mono_of_nonneg (ae_of_all _ fun r => norm_nonneg _) hint
