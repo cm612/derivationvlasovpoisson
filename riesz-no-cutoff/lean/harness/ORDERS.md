@@ -926,3 +926,7 @@ The author has added `Riesz.tex` (new main paper of Part B). It is **not** part 
 ## 2026-12-30 20:36 UTC — a new Team D works on `corollary_zero`
 
 Team D (branch `team-d/main`, orders in `harness/ORDERS-D.md`, files in `ProofsB/ZeroSub/`) takes the four statements of `Variants/ZeroDensity.lean`. Nothing changes for you: `lemma_sign`, `eq:transcost` and T5b as ordered at 19:37. Push T5b as soon as it compiles, also before the rest: the main team needs it for the last step of `theorem_soft`.
+
+## 2026-12-30 20:40 UTC — names declared twice: repair before S10, S11 and `lemma_sign` are assembled
+
+Two modules which declare the same full name compile separately but cannot be imported together. `python3 harness/clash.py` (from `riesz-no-cutoff/lean`) lists them. Yours: in `RieszChaos.ProofsB.S10`: `measurable_predictionWNoJ` (S10AllRMeas, S10RowsR0Aux), `predictionJ_eq_s9` (S10AllRCore, S10RowsR0Aux), `predictionWNoJ_nonneg` (S10AllRCoreCore, S10RowsR0Algebra); `S11.signRstar_le_signH` (S11/Weighted/KernelDefs, S11Scale); `RieszChaos.rpow_neg_le_of_le_mul` (S1/FinalDeriv, S11/GoodComplement/QUniform); `E4Inc.exactTruncationScale_le_one` (E4IncPhysDefs, E4ScaleLedger). Rename the version with fewer users, or import the other module, with your next batch; run the script before each push.
