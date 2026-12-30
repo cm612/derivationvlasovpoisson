@@ -57,7 +57,8 @@ theorem cut_triple_switch_symm (r : ScalesRow) (N : ℕ) (z w : Phase) :
     simp [predictionRadius, predictionRho]
   have hm (Y V : Pos) : switchMinimizer r N (-Y) (-V) = switchMinimizer r N Y V := by
     simp [switchMinimizer, hr]
-  simp only [switchMinimum, hm, switchQuadratic, hr, smul_neg, ← neg_add, norm_neg] <;> rfl
+  simp only [switchMinimum, hm, switchQuadratic, hr, smul_neg, ← neg_add, norm_neg]
+  rfl
 
 theorem cut_triple_raw_symm (D : CutTrial) (n N : ℕ) (s : ℝ) (i j : Fin N)
     (u : ℝ) (Z : Config N) :
