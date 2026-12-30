@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.ClipFinal
+public import RieszChaos.ProofsB.Cut.ScoreFamily
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -155,6 +155,30 @@ def cut_transport_rows : Prop := ∀ D : CutTrial,
   cut_uniform D (S11.transcostBound D.row) fun n N s B =>
     cut_transcost D.flow (D.F N) (D.a N) D.χ D.row n N s ≤ B
 
+/-- Both regularized-family conclusions. No symbol-midpoint or general
+symbol assembly hypothesis is needed for these two score conclusions. -/
+theorem cut_micro_mixture
+    (hsign : cut_sign_input) (htrans : cut_transcost_input)
+    (hsigned : cut_sign_input → cut_signed_rows)
+    (htransport : cut_transcost_input → cut_transport_rows)
+    (h0 : cut_E0) (h1 : cut_E1) (h2 : cut_E2)
+    (h3 : cut_transcost_input → cut_E3)
+    (h4 : cut_E2 → cut_E4)
+    (h5 : cut_signed_rows → cut_E1 → cut_E2 → cut_E5)
+    (h6a : cut_signed_rows → cut_E1 → cut_E6a)
+    (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
+    (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
+    (hsource : cut_E8source)
+    (h8b : cut_E8b)
+    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
+    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
+    : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
+      cut_upper_family := by
+  have signed := hsigned hsign
+  have raw := h6b (htransport htrans) h0 (h3 htrans) (h4 h2) (h5 signed h1 h2) (h6a signed h1)
+  have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
+  exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
+
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
 are the remaining shell assemblies, not consequences of the score estimate
 alone. Symbol and mixture transfers are explicit obligations. -/
@@ -172,21 +196,17 @@ theorem cut_micro_of_sign
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
     (h8b : cut_E8b)
-    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_coulomb_pointwise)
-    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_upper)
+    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
+    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     (h9 : cut_symbol_mid → cut_E0 → cut_E8a → cut_E8b → cut_symbol_pointwise) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed := hsigned hsign
   have raw := h6b (htransport htrans) h0 (h3 htrans) (h4 h2) (h5 signed h1 h2) (h6a signed h1)
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
-  refine ⟨?_, ?_, h8d h0 clipped h8b⟩
+  obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
+  refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
-    obtain ⟨P,hm,ht,hb,hi,he⟩ := h8c h0 clipped h8b hf S hS
-    refine ⟨P,hm,ht,hb,hi,fun ε hε => ?_⟩
-    obtain ⟨C,hC,H⟩ := he ε hε
-    refine ⟨C,hC,H.mono fun N hN => sSup_le ?_⟩
-    rintro _ ⟨t,rfl⟩
-    exact ENNReal.ofReal_le_ofReal (hN t t.property)
+    exact hc (F := fun _ => f) (Or.inl ⟨f,hf,fun _ => rfl⟩) S hS
   · intro T f hf hp a ha S hS
     obtain ⟨P,hm,ht,hb,hq,hi,he,hl⟩ := h9 hmid h0 clipped h8b hf hp a ha S hS
     refine ⟨P,hm,ht,hb,hq,hi,fun ε hε => ?_,hl⟩
@@ -194,5 +214,7 @@ theorem cut_micro_of_sign
     refine ⟨C,hC,H.mono fun N hN => sSup_le ?_⟩
     rintro _ ⟨t,rfl⟩
     exact ENNReal.ofReal_le_ofReal (hN t t.property)
+  · intro α T f hα hmax _ hf χ hχ S hS hge
+    exact hd (F := fun _ => f) hα hmax (Or.inl ⟨f,hf hge,fun _ => rfl⟩) χ hχ S hS hge
 
 end RieszChaos.ProofsB
