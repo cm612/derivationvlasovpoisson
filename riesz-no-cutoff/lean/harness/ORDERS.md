@@ -845,3 +845,16 @@ Reason: the main team is finishing `exactCoulomb_leading_limits` with **abstract
 Your part stays: T4, T1a, T5b, T0, then T1b, T2, T3. **T2 and T3 must also be stated for the reversed propagator** (from t to 0, kernel of (I+D)⁻¹−I): TeX 3277–3279 says that the product error bounds are unchanged under time and velocity reversal. Prefer statements for a general pair of times (s,t) in either order.
 
 **Priorities unchanged:** (1) `prediction_good_probability_row_uniform`; (2) lemma_sign, remaining S11 fields first (`row_background`, `bare_decomp`, integrability fields, `good_complement`), then G1–G3; (3) theorem_soft with one third of the members.
+
+## 2026-12-30 17:33 UTC — uniform S3, T1a and the counterexamples merged; the endpoint blocker of B4 is removed by a reduction
+
+**State of main (fbac8a16).** Your 14 modules (GoodRowUniform, the uniform S9/S10 adapters, T1a, Counterexample) are built, audited (394 modules in the closure, no sorry, standard axioms) and merged. No frozen statement changed.
+
+**Endpoints.** Your counterexamples are correct, and they are not an obstruction to `lemma_sign`. Do not try to prove a corner estimate for an arbitrary `IsVlasovCharacteristicFamily`, and do not change the frozen structure. Use this reduction instead.
+1. `signProduct` sees the flow only through `independentPath Φ s r z = Φ (s+r) s z` with s ∈ [0,T] and 0 ≤ r ≤ u ≤ signH N ≤ 1 (the integrals in `backgroundPath` and `testedPath` run over [0,u]). So s and s+r are in `profileTimeInterval T`.
+2. Two characteristic families agree on the strip: `characteristic_forward_eq` and `characteristic_backward_eq` (S9/A4VlasovFrame) with `composition` through time 0.
+3. The good representative exists: `FlatM4.pr_vlasov_characteristics` (ProofsB/FlatVlasovFrame.lean:105) gives Ψ with `IsVlasovCharacteristicFamily` **and** `CoulombCutoff.IsTimeDepFlow (vlasovField (pr_G α T f)) Ψ`, where the field is clamped in time. This Ψ solves its equation at every real time with the ambient two-sided derivative, and is C¹ jointly in time and mark for all real times, in the final and in the initial time. The hypotheses h0, hTu, hTs hold for it.
+4. Therefore: prove `signProduct_congr_flow` (two `IndependentVlasovFlow` of the same f give the same `signProduct` for s ∈ [0,T], u e ∈ [0, signH N], N ≥ 1; induction on the iteration number for `backgroundPath`, `testedPath`), then prove `lemma_sign` for Ψ only and transfer it. State B1–B4 and S11 for a flow with the extra hypothesis `IsTimeDepFlow` of the clamped field. For s+u > T+1 (right neighbourhoods at the corner) the clamped flow is still differentiable, so no one-sided interface is necessary.
+
+**Order of work.** (1) `signProduct_congr_flow`, one member, short. (2) B1–B4 for Ψ, then the three remaining S10 mean bounds and the remaining S11 fields, `eq:transcost`. (3) In parallel G1–G3 for the actual path and the forest integration. (4) One third of the members on theorem_soft: T4, T5b, T0, then T1b, T2, T3 (also for the reversed propagator).
+Report any step of 1–4 which does not compile as described, with the exact goal.

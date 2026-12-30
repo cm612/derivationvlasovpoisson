@@ -59,6 +59,28 @@ h symmetric on V, ‖h‖ ≤ 1/8; p ∈ [0,1]; hp := p h (1 + (1−p) h)⁻¹; 
  rvs_normal_limit : Y_N ≥ 0, Y_N → exp(−a² − ξ), ξ ~ N(0,2a²), in law ⇒ ∫ (1−Y_N)₊ → 2Φ(a/√2) − 1; if Y_N → 0 in probability the limit is 1.
  rvs_subseq : a real sequence indexed by (N, t, k) tends uniformly to 0 if along every choice of sequences some subsequence tends to 0.
 
-## G7 assembly (RvsMain), after G1–G6
- For kernels H = 𝒞_N on (Phase, μ_N) with ‖h‖_op ≤ 1/8, R² ≤ C(1+log N)^C, L ≤ N^{1/2}(1+log N)^C, k ≥ N/log N:
- E V₁ → 1 and E|E(V₁|𝓕_k) − V|² → 0 (two copies with common first k marks: N+(N−k) marks, three forms), then G5, G6.
+## G7 assembly, in finite rank (G1–G6 give the tools; g A := rvsTruncGA A)
+All on V = RvsV m with marks x_i = e(Z_i), P := law of e under μ. The kernel version follows at the end: for each FIXED N choose the
+finite rank approximation of G2 so close that the form error is small in L²(G_N), hence (F_N ≪ G_N, N fixed) in F_N-probability.
+
+Data (structure `RvsData`): m N k, 1 ≤ k ≤ N, p := k/N; P probability on V, centred, identity covariance, a.s. bounded; h, hp symmetric,
+‖h x‖ ≤ (1/8)‖x‖, hp ∘ (1 + (1−p) h) = p • h; numbers R, L, B ≥ 0 with rvsHS h ≤ B, rvsHS h ≤ R², rvsHS hp ≤ R², and for both kernels h, hp:
+P-a.e. row bound ‖h x‖ ≤ R and P⊗P-a.e. |⟪x, h y⟫| ≤ L.
+ err(A) := A² N (k⁻² R⁴ + k⁻³ R² L²)^(3/4) + A² R k^(-1/2) + A⁻¹ exp(C B).
+
+### G7a Gaussian side (RvsGsi*)
+ W, W₁, W₂ independent of law γ, U_j := √p W + √(1−p) W_j, V̂_j := g A (−rvsM h − rvsQuad h U_j), V̂ := g A (−rvsM hp − rvsQuad hp W):
+ rvs_gsi_mean : |E V̂₁ − 1| ≤ A⁻¹ exp(C B);  rvs_gsi_cond : 0 ≤ E(V̂₁V̂₂ − 2 V̂₁V̂ + V̂²) ≤ C A⁻² exp(C B).
+ (V̂₁ = H₁ − r₁ with 0 ≤ r₁ ≤ A⁻¹ H₁², V̂ = H₀ − r₀; E(H₁|W) = H₀ by rvs_gauss_cond; so the L² norm of E(V̂₁|W) − V̂ is
+ ≤ ‖r₁‖₂ + ‖r₀‖₂ ≤ A⁻¹((E H₁⁴)^½ + (E H₀⁴)^½); rvs_gauss_four, rvs_gauss_four_cond.)
+
+### G7b sampled side (RvsSam*)
+ V₁(x) := g A (−rvsM h − rvsForm h univ x), V(x) := g A (−rvsM hp − rvsForm hp S₀ x), S₀ := first k labels.
+ rvs_sam_mean : |∫ V₁ dP^N − 1| ≤ C err(A);  rvs_sam_cond : ∫ (E[V₁ | first k marks] − V)² dP^N ≤ C err(A)  (A ≥ 1).
+ (Two copies: N + (N−k) marks, S₁ = S₀ ∪ block₁, S₂ = S₀ ∪ block₂; E(E[V₁|F]−V)² = E(V₁V₂ − 2V₁V + V²) by Fubini; rvs_lindeberg with
+ rvsTruncProd_spec; rvs_diag and the Lipschitz bound; the normalised block sums of Gaussian marks are (W, W₁, W₂); then G7a. k = N apart.)
+
+### G7c limit (RvsMain)
+ Sequences N → ∞ with k_N ≥ N/log N, R_N² ≤ C log N, L_N ≤ C N^σ (σ < 1/3), B_N ≤ c₀ log N, c₀ small, A = N^(1/20); densities ρ_N of F_N with
+ respect to G_N; F_N{|log ρ_N + rvsM h_N + rvsForm h_N univ| > ε} → 0; F_N{log ρ_N > (1/40) log N} → 0. Then
+ |tv(first k marks) − ∫ (1 − V)₊ dG_N| → 0 (G5); and with ‖hp_N‖ → 0, rvsHS hp_N → 4a² the limit is 2Φ(a/√2) − 1, with rvsHS hp_N → ∞ it is 1 (G3, G6).

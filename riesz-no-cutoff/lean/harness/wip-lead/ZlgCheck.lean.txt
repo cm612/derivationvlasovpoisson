@@ -1,0 +1,8 @@
+module
+
+public import SoftLead.ZlgField
+
+#print axioms RieszChaos.zlg_deriv
+#print axioms RieszChaos.zlg_field
+#print axioms RieszChaos.zlgG_iter
+#print axioms RieszChaos.zlgG_dom
