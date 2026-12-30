@@ -105,52 +105,45 @@ theorem inc_first_measurable {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase
     rw [he]
     exact measurable_const
 
-/-- **Measurability of the second leading path**, for all `N` large enough that the
-time rescaling `u / ℓ_N` maps `[0,M]` into `[0,T0]` (the predicate is then
-`Z`-independent). -/
+/-- **Measurability of the second leading path** as a map into `C([0,M], ℝ)`, for every `N`.
+When `0 < ℓ_N` and `M / ℓ_N ≤ T0` fail the path is `0`. -/
 theorem inc_second_measurable {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (D : ExactCoulombSetup σ T0 χ f) {M : ℝ} :
-    ∀ᶠ N : ℕ in atTop,
-      Measurable (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z) := by
-  have hT0 : 0 < T0 := D.base.hT0
-  have h1 : ∀ᶠ N : ℕ in atTop, max 1 (M / T0) ≤ softLogScale σ N :=
-    (tendsto_softLogScale_atTop D.base.hσ0).eventually (eventually_ge_atTop _)
-  filter_upwards [h1, eventually_ge_atTop 1] with N hℓge hN
-  have hℓ1 : 1 ≤ softLogScale σ N := le_trans (le_max_left _ _) hℓge
-  have hℓpos : 0 < softLogScale σ N := by linarith
-  have hMle : M / softLogScale σ N ≤ T0 := by
-    have h2 : M / T0 ≤ softLogScale σ N := le_trans (le_max_right _ _) hℓge
-    have h3 : M ≤ softLogScale σ N * T0 := (div_le_iff₀ hT0).mp h2
-    rw [div_le_iff₀ hℓpos, mul_comm]
-    exact h3
-  have hmem : ∀ x : softTimeInterval M, x.1 / softLogScale σ N ∈ softTimeInterval T0 := by
-    intro x
-    exact ⟨div_nonneg x.2.1 hℓpos.le,
-      (div_le_div_of_nonneg_right x.2.2 hℓpos.le).trans hMle⟩
-  by_cases hP : ∀ Z : Config N, Continuous
-      (fun u : softTimeInterval M => exactCoulombLeadingInitialLayerAt D N u.1 Z)
+    ∀ N : ℕ, Measurable (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z) := by
+  intro N
+  by_cases hgood : 0 < softLogScale σ N ∧ M / softLogScale σ N ≤ T0
+  · obtain ⟨hℓpos, hMle⟩ := hgood
+    have hmem : ∀ x : softTimeInterval M, x.1 / softLogScale σ N ∈ softTimeInterval T0 := by
+      intro x
+      exact ⟨div_nonneg x.2.1 hℓpos.le, (div_le_div_of_nonneg_right x.2.2 hℓpos.le).trans hMle⟩
+    by_cases hP : ∀ Z : Config N, Continuous
+        (fun u : softTimeInterval M => exactCoulombLeadingInitialLayerAt D N u.1 Z)
+    · refine ContinuousMap.measurable_iff_eval.mpr fun x => ?_
+      have hx : (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z x)
+          = fun Z => exactCoulombLeadingInitialLayerAt D N x.1 Z := by
+        funext Z
+        rw [exactCoulombLeadingSecondPath_eq_of_continuous D ⟨hℓpos, hMle⟩ (hP Z)]
+        rfl
+      rw [hx]
+      unfold exactCoulombLeadingInitialLayerAt exactCoulombLeadingTerm
+      exact ((incBN_measurable D N (hmem x)).add_const _)
+    · push_neg at hP
+      obtain ⟨Z1, hZ1⟩ := hP
+      have hzero : ∀ Z : Config N, exactCoulombLeadingSecondPath D (M := M) (N := N) Z = 0 := by
+        intro Z
+        apply exactCoulombLeadingSecondPath_eq_zero_of_not_continuous D
+        intro hZ
+        exact hZ1 ((exactCoulombLeadingInitialLayer_continuous_iff D N Z Z1 hℓpos hMle).mp hZ)
+      have he : (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z)
+          = fun _ => 0 := by
+        funext Z
+        rw [hzero Z]
+      rw [he]
+      exact measurable_const
   · have he : (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z)
-        = fun Z => exactCoulombLeadingSecondPath D (M := M) (N := N) Z := rfl
-    refine ContinuousMap.measurable_iff_eval.mpr fun x => ?_
-    have hx : (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z x)
-        = fun Z => exactCoulombLeadingInitialLayerAt D N x.1 Z := by
-      funext Z
-      rw [exactCoulombLeadingSecondPath_eq_of_continuous D (hP Z)]
-      rfl
-    rw [hx]
-    unfold exactCoulombLeadingInitialLayerAt exactCoulombLeadingTerm
-    exact ((incBN_measurable D N (hmem x)).add_const _)
-  · push_neg at hP
-    obtain ⟨Z1, hZ1⟩ := hP
-    have hzero : ∀ Z : Config N, exactCoulombLeadingSecondPath D (M := M) (N := N) Z = 0 := by
-      intro Z
-      apply exactCoulombLeadingSecondPath_eq_zero_of_not_continuous D
-      intro hZ
-      exact hZ1 ((exactCoulombLeadingInitialLayer_continuous_iff D N Z Z1 hℓpos hMle).mp hZ)
-    have he : (fun Z : Config N => exactCoulombLeadingSecondPath D (M := M) (N := N) Z)
         = fun _ => 0 := by
       funext Z
-      rw [hzero Z]
+      rw [exactCoulombLeadingSecondPath_eq_zero_of_not_good D hgood Z]
     rw [he]
     exact measurable_const
 
