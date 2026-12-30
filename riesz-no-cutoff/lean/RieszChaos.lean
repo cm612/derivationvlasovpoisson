@@ -127,6 +127,7 @@ public import RieszChaos.ProofsB.S11.Fields.M3LTUniform
 public import RieszChaos.ProofsB.S11.OneRow.OneRowBadBound
 public import RieszChaos.ProofsB.S11.OneRow.OneRowTranscostSplit
 public import RieszChaos.ProofsB.CutAssembly.CutTransportInput
+public import RieszChaos.ProofsB.S11Migrate.M7.M7Main
 public import RieszChaos.ProofsB.S11.M2.M2BareDecomp
 public import RieszChaos.ProofsB.S11.M2.M2RowBackgroundClosed
 public import RieszChaos.ProofsB.S11.GoodComplement.AlphaBound
