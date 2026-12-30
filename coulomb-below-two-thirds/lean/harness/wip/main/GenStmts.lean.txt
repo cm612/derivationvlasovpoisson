@@ -1,0 +1,31 @@
+module
+
+public import ChaosF.Section3.Proofs.GenPot
+public import ChaosF.Section4.FrameDefs
+
+/-! # AUDIT EXPERIMENT: statements of the general work bound (no proofs) -/
+
+@[expose] public section
+
+namespace ChaosF.Gen
+
+open ChaosF MeasureTheory Set
+open scoped ENNReal
+
+/-- `near_work` for a velocity field with a potential. -/
+def NearWorkPot : Prop :=
+  ∀ (ζ : ℝ → ℝ), Cutoff ζ → ∀ (χ : ℝ → ℝ), RadialCutoff χ → ∀ (T pad Cf cf Cs a : ℝ), 0 < a →
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T →
+      ∀ (h : ℝ → Phase → ℝ) (s : ℝ → Phase → Pos), PotData T pad Cs h s → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+        Tested (N := N) E a mt fun Z te =>
+          |∫ u in (0 : ℝ)..te, scoreSumS s E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N
+
+/-- The main work bound of a potential on the reference datum of the theorem (the input of `WeakWorkStmt`). -/
+def WorkPot (ζ : ℝ → ℝ) (β T pad C₀ c₀ Cs : ℝ) : Prop :=
+  ∃ Cw C c : ℝ, 0 < Cw ∧ 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    ∀ (h : ℝ → Phase → ℝ) (s : ℝ → Phase → Pos), PotData T pad Cs h s → ∀ N : ℕ, 2 ≤ N →
+      (productLaw f 0 N) {Z₀ : Config N | ¬ ∀ t ∈ Icc 0 T,
+          |∫ u in (0 : ℝ)..t, scoreSumS s f (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z₀)| ≤
+            Cw * likelihoodScale N} ≤ ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N))
+
+end ChaosF.Gen

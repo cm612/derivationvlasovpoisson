@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.AvgShellGLZ
 public import ChaosF.Section5.Proofs.AvgScaleArithmetic
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -19,7 +21,7 @@ theorem avg_shell_event (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
       ∀ K : Pos → Pos,Continuous K → (∀ x,K (-x)= -K x) →
       (∀ x,‖K x‖≤B/r^2) → (∀ x,8*r<‖x‖ → K x=0) →
       ∀ w : ℝ → ℝ,Continuous w → (∀ u∈Icc 0 (scTau N),|w u|≤1) →
-      let H := pcI E.f E.φ K t (scTau N) w
+      let H := gen_pcI E.s E.f E.φ K t (scTau N) w
       let X := fun Z : Config N=>charge N*pairSum Finset.univ H Z
       Measurable X ∧ productLaw E.f t N {Z | avgShellThreshold N≤|X Z|}≤
         ENNReal.ofReal (Real.exp (-(a+2)*likelihoodScale N)) := by
@@ -31,7 +33,7 @@ theorem avg_shell_event (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
   let ρ := scRho N
   let p := likelihoodScale N
   let q := (a+2)*p
-  let H := pcI E.f E.φ K t τ w
+  let H := gen_pcI E.s E.f E.φ K t τ w
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hp1 : 1≤p := by
     unfold p likelihoodScale

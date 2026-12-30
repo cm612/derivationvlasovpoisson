@@ -2,6 +2,8 @@ module
 
 public import ChaosF.Section9.LongDefs
 public import RepulsiveChaos.Likelihood.TransportProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.EnvVel
 
 /-! # Comparison of pair work on nested label sets -/
 
@@ -13,21 +15,18 @@ open S9 Set Classical
 
 theorem lngB_compare_pair {N : ℕ} (_hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
     (hE : E.Good pad Cf cf) {t : ℝ} (ht : t ∈ Icc 0 E.T) (Z : Config N) (i j : Fin N) :
-    |charge N * pairScore E.f (E.K N) t (Z i) (Z j)| ≤ 2 * Cf * Fω E Z i j := by
+    |charge N * pairS E.s (E.K N) t (Z i) (Z j)| ≤ 2 * Cf * Fω E Z i j := by
   have hpad : t ∈ paddedWindow E.T pad :=
     ⟨by linarith [ht.1, hE.data.pad_pos], by linarith [ht.2, hE.data.pad_pos]⟩
-  have hscore (z : Phase) : ‖score E.f t z‖ ≤ Cf := by
-    have hb := hE.data.field_score_derivatives t hpad z 0 (by norm_num)
-    simp only [norm_iteratedFDeriv_zero] at hb
-    exact (le_add_of_nonneg_left (norm_nonneg _)).trans hb
+  have hscore (z : Phase) : ‖E.s t z‖ ≤ Cf := hE.vel.norm_le hpad z
   let R := ‖(Z i).1 - (Z j).1‖ + ‖(Z i).2 - (Z j).2‖
   have hCf : 0 ≤ Cf := hE.data.C_pos.le
-  have hdiff : ‖score E.f t (Z i) - score E.f t (Z j)‖ ≤ 2 * Cf * min 1 R := by
+  have hdiff : ‖E.s t (Z i) - E.s t (Z j)‖ ≤ 2 * Cf * min 1 R := by
     rw [mul_min_of_nonneg _ _ (by positivity : 0 ≤ 2 * Cf), min_def]
     split
     · rw [mul_one]
       exact (norm_sub_le _ _).trans (by linarith [hscore (Z i), hscore (Z j)])
-    · have hlip := RepulsiveChaos.shell_score_lip hE.data.toRepulsive hpad (Z i) (Z j)
+    · have hlip := hE.vel.lip hpad (Z i) (Z j)
       have hsum : ‖Z i - Z j‖ ≤ R := by
         rw [Prod.norm_def, Prod.fst_sub, Prod.snd_sub]
         exact max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
@@ -35,7 +34,7 @@ theorem lngB_compare_pair {N : ℕ} (_hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
       nlinarith [mul_nonneg hCf (show 0 ≤ R by unfold R; positivity)]
   have hq : 0 ≤ charge N := by unfold charge; positivity
   rw [abs_mul, abs_of_nonneg hq]
-  unfold pairScore Fω
+  unfold pairS Fω
   exact (mul_le_mul_of_nonneg_left
     ((abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right hdiff (norm_nonneg _))) hq).trans_eq
       (by unfold R; ring)
@@ -43,10 +42,10 @@ theorem lngB_compare_pair {N : ℕ} (_hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
 theorem lngB_compare_subset {N : ℕ} (hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
     (hE : E.Good pad Cf cf) {t : ℝ} (ht : t ∈ Icc 0 E.T) (Z : Config N)
     (A B : Finset (Fin N)) (hAB : A ⊆ B) :
-    |charge N * pairSum B (pairScore E.f (E.K N) t) Z -
-      charge N * pairSum A (pairScore E.f (E.K N) t) Z| ≤
+    |charge N * pairSum B (pairS E.s (E.K N) t) Z -
+      charge N * pairSum A (pairS E.s (E.K N) t) Z| ≤
       2 * Cf * ∑ i ∈ B, ∑ j ∈ B.filter (fun j => i < j ∧ ¬ (i ∈ A ∧ j ∈ A)), Fω E Z i j := by
-  let w := fun i j => charge N * pairScore E.f (E.K N) t (Z i) (Z j)
+  let w := fun i j => charge N * pairS E.s (E.K N) t (Z i) (Z j)
   let old := fun i : Fin N => ∑ j ∈ (B.filter (fun j => i < j)).filter (fun j => i ∈ A ∧ j ∈ A), w i j
   let new := fun i : Fin N => ∑ j ∈ B.filter (fun j => i < j ∧ ¬ (i ∈ A ∧ j ∈ A)), w i j
   have hA : (∑ i ∈ A, ∑ j ∈ A.filter (fun j => i < j), w i j) = ∑ i ∈ B, old i := by

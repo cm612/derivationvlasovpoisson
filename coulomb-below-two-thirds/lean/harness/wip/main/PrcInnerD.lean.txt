@@ -1,0 +1,89 @@
+module
+
+public import ChaosF.Section4.Proofs.PrcInnerC
+public import ChaosF.Section4.Proofs.PrcInnerA
+
+/-! # Part F, Section 4: dyadic cells for `prc_inn_core` (skeleton)
+
+Cells of a pair `(pr, pu)` of near slow labels: `α = prcIdx ε pr` (base `ε`) and
+`β = prcIdx (ε/h) pu` (base `ε/h`).  Lower corners `prcRlo = ε 2^α/2 < pr` and
+`prcUlo = (ε/h) 2^β/2 < pu`.  Cover parameters: `prcUp β = min(2(ε/h)2^β, 2L²)` and
+`prcRr α β = min(ε 2^α, h · prcUp β)`, which satisfy the hypotheses of `PrcPairAt`/`PrcTripleAt`
+whenever the pair is realized.  The number of cells is `prcA N · prcB N ≤ 27 L²`. -/
+
+@[expose] public section
+
+namespace ChaosF.Proofs
+
+open ChaosF
+
+/-- Number of `r`-cell indices: `α < prcA N` for `ε ≤ r ≤ h`. -/
+noncomputable def prcA (N : ℕ) : ℕ := ⌈2 * logScale N⌉₊
+
+/-- Number of `u`-cell indices: `β < prcB N` for `ε/h ≤ u ≤ 2L²`. -/
+noncomputable def prcB (N : ℕ) : ℕ := ⌈8 * logScale N⌉₊
+
+/-- Cover parameter for the speed: `min(2(ε/h)2^β, 2L²)`. -/
+noncomputable def prcUp (ε h L : ℝ) (β : ℕ) : ℝ := min (2 * (ε / h) * 2 ^ β) (2 * L ^ 2)
+
+/-- Cover parameter for the relative distance: `min(ε 2^α, h · prcUp β)`. -/
+noncomputable def prcRr (ε h L : ℝ) (α β : ℕ) : ℝ := min (ε * 2 ^ α) (h * prcUp ε h L β)
+
+/-- Lower corner of the `r`-cell `α`. -/
+noncomputable def prcRlo (ε : ℝ) (α : ℕ) : ℝ := ε * 2 ^ α / 2
+
+/-- Lower corner of the `u`-cell `β`. -/
+noncomputable def prcUlo (ε h : ℝ) (β : ℕ) : ℝ := ε / h * 2 ^ β / 2
+
+/-- The cell count is at most `27 L²`. -/
+lemma prc_cell_count {N : ℕ} (hL : 1 ≤ logScale N) :
+    ((prcA N : ℝ)) * (prcB N : ℝ) ≤ 27 * logScale N ^ 2 := by
+  have hA : (prcA N : ℝ) ≤ 2 * logScale N + 1 := by
+    unfold prcA
+    have h0 : (0 : ℝ) ≤ 2 * logScale N := by linarith
+    exact (Nat.ceil_lt_add_one h0).le
+  have hB : (prcB N : ℝ) ≤ 8 * logScale N + 1 := by
+    unfold prcB
+    have h0 : (0 : ℝ) ≤ 8 * logScale N := by linarith
+    exact (Nat.ceil_lt_add_one h0).le
+  have hA0 : (0 : ℝ) ≤ prcA N := Nat.cast_nonneg _
+  have hB0 : (0 : ℝ) ≤ prcB N := Nat.cast_nonneg _
+  calc (prcA N : ℝ) * prcB N ≤ (2 * logScale N + 1) * (8 * logScale N + 1) :=
+        mul_le_mul hA hB hB0 (by linarith)
+    _ ≤ 27 * logScale N ^ 2 := by nlinarith
+
+/-- An index of an `r`-cell is below `prcA N` once `2h ≤ ε 2^{prcA N}` (sorry: `N`-estimate). -/
+lemma prc_cellA_lt {N : ℕ} {ε h r : ℝ} (hε : 0 < ε) (hεr : ε ≤ r) (hrh : r ≤ h)
+    (hbig : 2 * h ≤ ε * 2 ^ prcA N) : prcIdx ε r < prcA N :=
+  prc_idx_lt hε hεr hrh hbig
+
+/-- An index of a `u`-cell is below `prcB N` once `4L² ≤ (ε/h) 2^{prcB N}`. -/
+lemma prc_cellB_lt {N : ℕ} {ε h L u : ℝ} (hεh : 0 < ε / h) (hεu : ε / h ≤ u)
+    (huL : u ≤ 2 * L ^ 2) (hbig : 2 * (2 * L ^ 2) ≤ ε / h * 2 ^ prcB N) :
+    prcIdx (ε / h) u < prcB N :=
+  prc_idx_lt hεh hεu huL hbig
+
+/-- The exponent bounds for the cell grid (sorry: `N`-estimate using `β ∈ [7/10, 739/1000]`,
+`ε/h = N^{0.26088-β} ≥ N^{-0.478}`). -/
+lemma prc_cell_big {N : ℕ} (hN : 2 ≤ N) {β : ℝ} (h7 : 7 / 10 ≤ β) (h739 : β ≤ 739 / 1000) :
+    2 * scH N ≤ coreRadius β N * 2 ^ prcA N ∧
+      2 * (2 * logScale N ^ 2) ≤ coreRadius β N / scH N * 2 ^ prcB N := by
+  sorry
+
+/-- **Cell specification.**  For a realized pair `(r,u)` (`ε ≤ r ≤ h`, `r/h ≤ u ≤ 2L²`) with cell
+`(α,β)`: the cover parameters are admissible for `PrcPairAt`/`PrcTripleAt`, they dominate `(r,u)`,
+and the lower corners are below `(r,u)`.  (sorry: arithmetic with `prcIdx_spec`.) -/
+lemma prc_cell_spec {ε h L r u : ℝ} (hε : 0 < ε) (hh : 0 < h) (hεh : ε ≤ h) (hh4 : h ≤ 1 / 4)
+    (hr : ε ≤ r) (hrh : r ≤ h) (hu : r / h ≤ u) (huL : u ≤ 2 * L ^ 2) :
+    ε ≤ prcRr ε h L (prcIdx ε r) (prcIdx (ε / h) u) ∧
+      prcRr ε h L (prcIdx ε r) (prcIdx (ε / h) u) ≤ 1 / 2 ∧
+      prcRr ε h L (prcIdx ε r) (prcIdx (ε / h) u) / h ≤ prcUp ε h L (prcIdx (ε / h) u) ∧
+      prcUp ε h L (prcIdx (ε / h) u) ≤ 2 * L ^ 2 ∧
+      r ≤ prcRr ε h L (prcIdx ε r) (prcIdx (ε / h) u) ∧
+      u ≤ prcUp ε h L (prcIdx (ε / h) u) ∧
+      prcRr ε h L (prcIdx ε r) (prcIdx (ε / h) u) ≤ 2 * prcRlo ε (prcIdx ε r) ∧
+      prcUp ε h L (prcIdx (ε / h) u) ≤ 4 * prcUlo ε h (prcIdx (ε / h) u) ∧
+      prcRlo ε (prcIdx ε r) < r ∧ prcUlo ε h (prcIdx (ε / h) u) < u := by
+  sorry
+
+end ChaosF.Proofs

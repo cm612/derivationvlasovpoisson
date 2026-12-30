@@ -137,9 +137,9 @@ theorem out_ref_position_modulus {E : Env} {pad Cf cf s : ℝ}
       exact ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t h).hasDerivWithinAt
     have hb (t : ℝ) (ht : t ∈ Icc 0 E.T) :
         ‖ChaosF.E E.f t (E.φ t s z).1‖ ≤ Cf := by
-      have h := hE.data.field_score_derivatives t (out_padded hE.data.pad_pos ht) (E.φ t s z) 0 (by norm_num)
+      have h := hE.data.toBaseData.field_derivatives t (out_padded hE.data.pad_pos ht) (E.φ t s z) 0 (by norm_num)
       rw [norm_iteratedFDeriv_zero] at h
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans h
+      exact h
     simpa only [Real.norm_eq_abs] using
       (Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hd hb (convex_Icc _ _) hs hw)
   have hbound (w : ℝ) (hw : w ∈ Icc 0 E.T) : ‖(E.φ w s z).2‖ ≤ ‖z.2‖ + Cf * E.T := by

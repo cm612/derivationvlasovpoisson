@@ -3,6 +3,7 @@ module
 public import ChaosF.Final.Proofs.TrjFarG
 public import ChaosF.Section4.Proofs.TrpMean
 public import ChaosF.Section2.Proofs.ExtNorms
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trf_abs` (prefix `trh_`): absolute pair sums of a cutoff kernel at one fixed time
 
@@ -73,20 +74,20 @@ lemma trhA_dom {D c : ℝ} {κ : ChaosF.Pos → ℝ} (hκ : ∀ x, κ x ≤ 8 / 
     exact trhA_nonneg D c x
 
 /-- Row integrals of a nonnegative bounded kernel against the one-mark law. -/
-lemma trh_row {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma trh_row {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {g : ChaosF.Pos → ℝ} (hgm : Measurable g) (hg0 : ∀ v, 0 ≤ g v)
     {B : ℝ} (hgB : ∀ v, g v ≤ B) (hgi : Integrable g) (z : ChaosF.Pos) :
     ∫ w : ChaosF.Phase, g (z - w.1) ∂(RepulsiveChaos.markLaw f t) ≤
       RepulsiveChaos.rhoBound Cf cf * ∫ v, g v := by
-  have hR : RepulsiveData T pad Cf cf f := hf.toRepulsive
-  rw [xt_marg hf ht z hgm (B := B) (fun v => by rw [Real.norm_of_nonneg (hg0 v)]; exact hgB v)]
+  have hR : DensData T pad Cf cf f := hf.toDensData
+  rw [ChaosF.Tba.tba_xt_marg hf.toDensData ht z hgm (B := B) (fun v => by rw [Real.norm_of_nonneg (hg0 v)]; exact hgB v)]
   have he : ∫ x : ChaosF.Pos, g (z - x) = ∫ v, g v :=
     integral_sub_left_eq_self (μ := (volume : Measure ChaosF.Pos)) g z
   rw [← he, ← integral_const_mul]
   apply integral_mono_of_nonneg
-  · exact Filter.Eventually.of_forall fun x => mul_nonneg (RepulsiveChaos.spatial_nonneg hR ht x) (hg0 _)
+  · exact Filter.Eventually.of_forall fun x => mul_nonneg (ChaosF.Tba.tba_spatial_nonneg hR ht x) (hg0 _)
   · exact (hgi.comp_sub_left z).const_mul _
-  · exact Filter.Eventually.of_forall fun x => mul_le_mul_of_nonneg_right (RepulsiveChaos.spatial_le hR ht x) (hg0 _)
+  · exact Filter.Eventually.of_forall fun x => mul_le_mul_of_nonneg_right (ChaosF.Tba.tba_spatial_le hR ht x) (hg0 _)
 
 /-- The numerics of `trp_mean` for the kernel `q κ`: the error terms are `≤ C (N D + p² q / c²)`. -/
 lemma trh_num {n q D M B c p Ct Cm : ℝ} (hn : 2 ≤ n) (hCt : 0 ≤ Ct) (hCm : 0 ≤ Cm) (hc : 0 < c)
@@ -201,7 +202,7 @@ lemma trh_num {n q D M B c p Ct Cm : ℝ} (hn : 2 ≤ n) (hCt : 0 ≤ Ct) (hCm :
 supported in `‖x‖ ≤ 2D`, with `N^{-739/1000} ≤ c ≤ N^{-1/3}`, the pair sums
 `∑_i ∑_{j≠i} q κ(x_i - x_j)` are at most `C (N D + p² q / c²)` on a good set of confidence `a`. -/
 theorem trf_abs (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ c : ℝ,
+    BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ c : ℝ,
     (N : ℝ) ^ (-(739 / 1000 : ℝ)) ≤ c → c ≤ (N : ℝ) ^ (-(1 / 3 : ℝ)) →
     ∀ κ : ChaosF.Pos → ℝ, Measurable κ → (∀ x, 0 ≤ κ x) → (∀ x, κ (-x) = κ x) →
     (∀ x, κ x ≤ 8 / max c ‖x‖ ^ 2) → (∀ x, 2 * (N : ℝ) ^ (-(1 / 3 : ℝ)) < ‖x‖ → κ x = 0) →
@@ -229,9 +230,9 @@ theorem trf_abs (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ C : ℝ, 0 < C ∧ ∃ 
   have htW : t ∈ paddedWindow T pad :=
     ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t htW).1
+    (ChaosF.Tba.tba_markLaw_facts hf.toDensData t htW).1
   have hprod : ChaosF.productLaw f t N = Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t htW).2 N
+    (ChaosF.Tba.tba_markLaw_facts hf.toDensData t htW).2 N
   have hq : ChaosF.charge N = (N : ℝ)⁻¹ := rfl
   have hq0 : 0 ≤ ChaosF.charge N := by rw [hq]; positivity
   have hqpos : 0 < ChaosF.charge N := by rw [hq]; positivity

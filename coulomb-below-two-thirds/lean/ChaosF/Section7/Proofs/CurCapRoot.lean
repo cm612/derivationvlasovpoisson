@@ -1,6 +1,8 @@
 module
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.Proofs.CurCapProjection
 public import ChaosF.Section6.Proofs.PairCapScales
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -60,11 +62,12 @@ theorem cur_cap_proof (P : Prof) (hP : P.Ok) (χ : ℝ→ℝ) (hχ : RadialCutof
   have hpath (i : Fin N) := pi_path_cont L.I.a Z pad Cf cf hF.env ha ha.1 hb' i
   have hwin (t : ℝ) (ht : t∈Icc L.I.a L.I.b) : t∈paddedWindow F.E.T pad :=
     ⟨by linarith [ha.1,ht.1,hF.env.data.pad_pos],by linarith [ht.2,hb',hF.env.data.pad_pos]⟩
-  have hscore (i : Fin N) : ContinuousOn (fun t=>score F.E.f t (F.path L.I.a Z i t)) (Icc L.I.a L.I.b) :=
-    (RepulsiveChaos.tp_score_continuousOn hF.env.data.toRepulsive).comp (continuousOn_id.prodMk (hpath i))
+  have hscore (i : Fin N) : ContinuousOn (fun t=>F.E.s t (F.path L.I.a Z i t)) (Icc L.I.a L.I.b) :=
+    (hF.env.vel.cont).comp (continuousOn_id.prodMk (hpath i))
       (fun t ht=>⟨hwin t ht,mem_univ _⟩)
-  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) (Icc L.I.a L.I.b) :=
-    (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) (Icc L.I.a L.I.b) from continuousOn_const).smul ((hscore i).sub (hscore j))
+  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) (Icc L.I.a L.I.b) := by
+    rw [F.coef_fun_eq_vel]
+    exact (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) (Icc L.I.a L.I.b) from continuousOn_const).smul ((hscore i).sub (hscore j))
   have hKc : Continuous (fineK F.E F.Kt N) := (pi_core_continuous hF.env.cut hε).sub hF.ok.smoothed.smooth.continuous
   have hYc : ContinuousOn Y (Icc L.I.a L.I.b) := ((hpath i).sub (hpath j)).fst.add hy.continuous.continuousOn
   have hint : IntegrableOn (fun t=>inner ℝ (fineK F.E F.Kt N (Y t)) (F.coef L.I.a Z i j t)) (Icc L.I.a L.I.b) :=

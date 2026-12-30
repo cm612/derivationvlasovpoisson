@@ -47,7 +47,7 @@ theorem sga_three_sq (a b c : ℝ) : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c 
   nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c)]
 
 /-- The fluctuation pairing of `phi_t` is bounded by `2K` (for `N >= 1`). -/
-theorem sga_fl_phi {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem sga_fl_phi {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (Z : Config N) : |fluctuationPairing f t (φ t) Z| ≤ 2 * K := by
   have hw := sga_win_mem hT hpad t ht
@@ -77,7 +77,7 @@ theorem sga_fl_phi {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chao
 
 /-- Pathwise bound on the remainder. -/
 theorem sga_rem_bd {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β : ℝ} (hβ : BetaRange β) {T pad C₀ c₀ K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (hT : 0 < T)
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (hT : 0 < T)
     (hpad : 0 < pad) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) (Z : Config N) :
     |sgaRem ζ β f φ t Z| ≤ sga_A1 K T C₀ c₀ + sga_B1 T K * ((N : ℝ)⁻¹ * ∑ i, ‖(Z i).2‖) +
       sga_E1 K T * (N : ℝ) ^ 2 := by
@@ -118,8 +118,8 @@ theorem sga_rem_bd {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β : ℝ} (hβ : BetaRa
   linarith [e1, e2, hI, hmul, hexp, hFs, hF0]
 
 theorem sga_R2 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ)
-    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK : 0 < K) (hM : sgaFlxMain ζ β T pad C₀ c₀) :
-    ∃ CR : ℝ, 0 < CR ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
+    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK : 0 < K) :
+    ∃ CR : ℝ, 0 < CR ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad C₀ c₀ f → ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ →
       ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
         Integrable (fun Z₀ : Config N => sgaRem ζ β f φ t Z₀) (productLaw f 0 N) ∧
         Integrable (fun Z₀ : Config N => (sgaRem ζ β f φ t Z₀) ^ 2) (productLaw f 0 N) ∧

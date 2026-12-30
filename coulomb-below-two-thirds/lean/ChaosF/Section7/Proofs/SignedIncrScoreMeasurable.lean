@@ -1,6 +1,8 @@
 module
 
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section6.Proofs.XvalMeas
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.S7
@@ -15,8 +17,8 @@ theorem signed_incr_coef_measurable_at {F : Pred} {N : ℕ} (s : ℝ)
   have ht' : t∈Icc 0 F.E.T := ⟨h.ok.start.trans (h.mem.1.trans ht.1),ht.2.trans h.ok.stop⟩
   have hp := h.env.data.pad_pos
   have hwin : t∈paddedWindow F.E.T pad := ⟨by linarith [ht'.1],by linarith [ht'.2]⟩
-  have hS : Continuous (score F.E.f t) :=
-    (RepulsiveChaos.tp_score_continuousOn h.env.data.toRepulsive).comp_continuous
+  have hS : Continuous (F.E.s t) :=
+    (h.env.vel.cont).comp_continuous
       (continuous_const.prodMk continuous_id) (fun z => ⟨hwin,mem_univ z⟩)
   have hpath (k : Fin N) : Measurable (fun Z : Config N => F.path s Z k t) := by
     have hh := (xv_path_meas s k P Bs T pad Cf cf h).comp
@@ -27,7 +29,7 @@ theorem signed_incr_coef_measurable_at {F : Pred} {N : ℕ} (s : ℝ)
       exact (xv_path_eq s k (Z,t) ht').symm
     rw [he]
     exact hh
-  unfold Pred.coef
+  simp only [F.coef_eq_vel]
   exact (hP.ω.1.continuous.measurable.comp ((xv_speed_meas s i j P Bs T pad Cf cf h).norm.div_const _)).smul
     ((hS.measurable.comp (hpath i)).sub (hS.measurable.comp (hpath j)))
 

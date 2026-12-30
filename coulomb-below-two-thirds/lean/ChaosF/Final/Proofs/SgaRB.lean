@@ -83,7 +83,7 @@ theorem sga_I_nonneg (c : ℝ) : 0 ≤ sga_I c :=
   integral_nonneg fun v => (Real.exp_pos _).le
 
 /-- The moment bound: `|int g f_t| <= C W_c` for a measurable `g` with `|g| <= (1+|v|)^2`. -/
-theorem sga_mom {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem sga_mom {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (g : Phase → ℝ) (hg : Measurable g) (hgb : ∀ z : Phase, |g z| ≤ (1 + ‖z.2‖) ^ 2) :
     Integrable (fun z => g z * f t z) ∧ ‖∫ z, g z * f t z‖ ≤ C * sga_W c := by
   have hc : 0 < c := hf.c_pos
@@ -106,7 +106,7 @@ theorem sga_mom {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
     exact this.trans_eq (by rw [sga_W])
 
 /-- `L_f phi_u` on `[0,T]` is bounded by `a + K |v|`. -/
-theorem sga_L_bd {ζ : ℝ → ℝ} {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem sga_L_bd {ζ : ℝ → ℝ} {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {u : ℝ} (hu : u ∈ Icc 0 T) (z : Phase) :
     |linearisedGenerator f φ u z| ≤ sga_aL K C c + K * ‖z.2‖ := by
   have hw : u ∈ paddedWindow T pad := sga_win_mem hT hpad u hu
@@ -207,7 +207,7 @@ theorem sga_vel {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β : ℝ} (hβ : BetaRange
 
 /-- The fluctuation pairing along the flow on `[0,T]`: `|<nu_u, L phi_u>(Z(u))| <= 2a + K C W + K S(Z) + 3K N^2 T`. -/
 theorem sga_fl_bd {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β : ℝ} (hβ : BetaRange β) {T pad C₀ c₀ K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad)
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad)
     {N : ℕ} (hN : 2 ≤ N) (Z : Config N) {u : ℝ} (hu : u ∈ Icc 0 T) :
     |fluctuationPairing f u (linearisedGenerator f φ u) (particleFlow ζ β u Z)| ≤
       2 * sga_aL K C₀ c₀ + K * (C₀ * sga_W c₀) + K * ((N : ℝ)⁻¹ * ∑ i, ‖(Z i).2‖) + 3 * K * (N : ℝ) ^ 2 * T := by

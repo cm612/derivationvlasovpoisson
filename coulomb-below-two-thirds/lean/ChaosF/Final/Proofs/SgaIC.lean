@@ -34,7 +34,7 @@ noncomputable def sgiX (ζ : ℝ → ℝ) (β : ℝ) (f φ : ℝ → Phase → �
     - ∫ z : Phase, kernelConvolution (testCurrent f φ u) z.1 * f u z
 
 /-- Uniform bound of `K * J_u` at a fixed time `u ∈ [0,T]`. -/
-lemma sgi_KJ_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+lemma sgi_KJ_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) {u : ℝ} (hu : u ∈ Icc 0 T) :
     ∃ BK : ℝ, ∀ x : Pos, ‖kernelConvolution (testCurrent f φ u) x‖ ≤ BK :=
   ⟨_, fun x => by
@@ -44,7 +44,7 @@ lemma sgi_KJ_bd {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosDa
     exact h⟩
 
 /-- Integrability of `z ↦ (K * J_u)(z.1) f_u(z)` at a fixed time `u ∈ [0,T]`. -/
-lemma sgi_KJf_int {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ)
+lemma sgi_KJf_int {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ)
     (hT : 0 < T) (hpad : 0 < pad) {u : ℝ} (hu : u ∈ Icc 0 T) :
     Integrable (fun z : Phase => kernelConvolution (testCurrent f φ u) z.1 * f u z) := by
   have hwin : u ∈ paddedWindow T pad := sgi_Icc_pad hpad hu
@@ -57,7 +57,7 @@ lemma sgi_KJf_int {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chaos
 /-- Pointwise form of the integrand: `X_u(Z)` is the time-derivative part minus the mean-field part minus the
 generator term at `Z(u)`. -/
 theorem sgi_pt (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ K : ℝ) (hT : 0 < T) (hpad : 0 < pad)
-    (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
+    (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
     (Z : Config N) (u : ℝ) (hu : u ∈ Icc 0 T) :
     sgiX ζ β f φ u Z =
       (N : ℝ)⁻¹ * ∑ i : Fin N, (timeTransport φ u (particleFlow ζ β u Z i) +
@@ -82,7 +82,7 @@ theorem sgi_pt (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ 
 
 /-- The pathwise identity: for `Z ∈ goodInitial` and `t ∈ [0,T]`, `sgaRem t Z = int_0^t X_u(Z) du`. -/
 theorem sgi_path (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
     {N : ℕ} (hN : 2 ≤ N) (Z : Config N) (hZ : Z ∈ goodInitial ζ β) (t : ℝ) (ht : t ∈ Icc 0 T) :
     sgaRem ζ β f φ t Z = ∫ u in (0 : ℝ)..t, sgiX ζ β f φ u Z := by
   have hsub : uIcc (0 : ℝ) t ⊆ Icc 0 T := by
@@ -118,7 +118,7 @@ theorem sgi_path (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRang
 
 /-- Joint measurability of `(u,Z) ↦ X_{win u}(Z)`. -/
 theorem sgi_X_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ K : ℝ) (hT : 0 < T) (hpad : 0 < pad)
-    (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) :
+    (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) :
     Measurable (fun p : ℝ × Config N => sgiX ζ β f φ (win_cl T p.1) p.2) := by
   have hN1 : 1 ≤ N := by omega
   have hN0 : 0 < N := by omega
@@ -172,7 +172,7 @@ theorem sgi_X_meas (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c
 
 /-- Uniform bound of the pathwise integrand on `[0,T]`. -/
 theorem sgi_X_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
     {N : ℕ} (hN : 2 ≤ N) :
     ∃ M : ℝ, ∀ u ∈ Icc 0 T, ∀ Z : Config N, |sgiX ζ β f φ u Z| ≤ M := by
   obtain ⟨B0, hB0⟩ : ∃ B0 : ℝ, ∀ t : ℝ, ∀ x : Pos, |kernelConvolution (testCurrent f φ (win_cl T t)) x| ≤ B0 :=

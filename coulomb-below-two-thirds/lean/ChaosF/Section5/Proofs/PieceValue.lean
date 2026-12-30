@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.PiecePointwise
 public import ChaosF.Section5.Proofs.PieceShift
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -23,13 +25,13 @@ theorem piece_value_bound {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
     (z z' e e' : Phase) (he : ‖e‖ ≤ 2*ell) (he' : ‖e'‖ ≤ 2*ell) :
     let w := fun u => if ‖(ref E.φ t u z).1-(ref E.φ t u z').1‖ ≤ 12*r then
         ell+min 1 (r+‖(ref E.φ t u z).2-(ref E.φ t u z').2‖) else 0
-    let p := q*∫ u in v₀..v,(1-u/τ)*centredScore E.f K (t+u)
+    let p := q*∫ u in v₀..v,(1-u/τ)*centredS E.s E.f K (t+u)
         (ref E.φ t u (z+(h • e.1,e.2))) (ref E.φ t u (z'+(h • e'.1,e'.2)))
-    ‖p‖ ≤ (6*C+16*C^2*M*sp_C0)*(q*r*B)*(τ*r^2+r⁻¹*∫ u in v₀..v,w u) := by
+    ‖p‖ ≤ (6*C+48*C^2*M*sp_C0)*(q*r*B)*(τ*r^2+r⁻¹*∫ u in v₀..v,w u) := by
   let J := Icc v₀ v
   let ν := volume.restrict J
   let G := visitG E t τ r v ell 12 z z'
-  let D := 16*C^2*M*sp_C0
+  let D := 48*C^2*M*sp_C0
   have hC := hE.data.C_pos.le
   have hsp := sp_C0_nonneg
   have hD : 0 ≤ D := by dsimp [D]; positivity
@@ -50,7 +52,7 @@ theorem piece_value_bound {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
     exact Measurable.ite (measurableSet_le (h1.fst.sub h2.fst).norm.measurable measurable_const)
       (measurable_const.add (measurable_const.min (measurable_const.add (h1.snd.sub h2.snd).norm.measurable))) measurable_const
   have hGI : Integrable G ν := visit_integrable_bounded ν G hgM 2 hgD
-  let F := fun u => (1-u/τ)*centredScore E.f K (t+u)
+  let F := fun u => (1-u/τ)*centredS E.s E.f K (t+u)
         (ref E.φ t u (z+(h • e.1,e.2))) (ref E.φ t u (z'+(h • e'.1,e'.2)))
   have hpoint (u : ℝ) (hu : u∈J) : ‖F u‖ ≤ 6*C*B*G u+D*B*r^3 := by
     have hu' := hJ hu
@@ -58,7 +60,7 @@ theorem piece_value_bound {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
     have hw1 : 1-u/τ ≤ 1 := by linarith [div_nonneg hu'.1 hτ.le]
     obtain ⟨hx,hvx⟩ := piece_shift_bound hE ht hwin hτ.le hsm hh hhv hvτ he0 hvr z e he u ⟨hu'.1,hu.2⟩
     obtain ⟨hy,hvy⟩ := piece_shift_bound hE ht hwin hτ.le hsm hh hhv hvτ he0 hvr z' e' he' u ⟨hu'.1,hu.2⟩
-    have hp := piece_centred_pointwise hE.data (hwin u hu') K hKm hKodd r ell B M hr.le he0 hB hM0 hK hSupp hM
+    have hp := piece_centred_pointwise hE.data hE.vel (hwin u hu') K hKm hKodd r ell B M hr.le he0 hB hM0 hK hSupp hM
       (ref E.φ t u z) (ref E.φ t u z') (ref E.φ t u (z+(h • e.1,e.2))) (ref E.φ t u (z'+(h • e'.1,e'.2))) hx hy hvx hvy
     have hg : G u = if ‖(ref E.φ t u z).1-(ref E.φ t u z').1‖ ≤ 12*r then
         ell+min 1 (r+‖(ref E.φ t u z).2-(ref E.φ t u z').2‖) else 0 := by
@@ -68,7 +70,9 @@ theorem piece_value_bound {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
     rw [norm_mul,Real.norm_of_nonneg hw0]
     apply (mul_le_of_le_one_left (norm_nonneg _) hw1).trans
     rw [hg]
-    exact hp
+    refine hp.trans (le_of_eq ?_)
+    dsimp only [D]
+    ring
   have hmaj : Integrable (fun u=>6*C*B*G u+D*B*r^3) ν :=
     (hGI.const_mul _).add (integrable_const _)
   have hI : ‖∫ u,F u ∂ν‖ ≤ ∫ u,6*C*B*G u+D*B*r^3 ∂ν :=
@@ -122,13 +126,13 @@ theorem piece_value_parameters (B₀ T pad C c : ℝ) :
         let I := scTau N*r^2+r⁻¹*∫ u in v₀..v,
           if ‖(ref E.φ t u z).1-(ref E.φ t u z').1‖ ≤ 12*r then
             ell+min 1 (r+‖(ref E.φ t u z).2-(ref E.φ t u z').2‖) else 0
-        let P := charge N*∫ u in v₀..v,(1-u/scTau N)*centredScore E.f K (t+u)
+        let P := charge N*∫ u in v₀..v,(1-u/scTau N)*centredS E.s E.f K (t+u)
           (ref E.φ t u (z+(scH N • e.1,e.2))) (ref E.φ t u (z'+(scH N • e'.1,e'.2)))
         ‖P‖ ≤ C'*(charge N*r/(max r (scRho N))^2)*I := by
   by_cases hgood : 0 < pad ∧ 0 < c
   · obtain ⟨hpad,hc⟩ := hgood
     obtain ⟨M,hM0,hM⟩ := vp_vel_lint c hc
-    let D := (6*|C|+16*C^2*M*sp_C0)*max 0 B₀
+    let D := (6*|C|+48*C^2*M*sp_C0)*max 0 B₀
     have hD : 0 ≤ D := by have := sp_C0_nonneg; dsimp [D]; positivity
     let ε := min (pad/2) (1/(21*max 1 |C|))
     obtain ⟨N₀,hN₀⟩ := visit_tau_small ε (lt_min (by positivity) (div_pos one_pos (by positivity)))
@@ -179,7 +183,7 @@ theorem piece_value_parameters (B₀ T pad C c : ℝ) :
       intro u
       dsimp only
       split <;> positivity
-    have hcoeff : (6*C+16*C^2*M*sp_C0)*(charge N*r*B) =
+    have hcoeff : (6*C+48*C^2*M*sp_C0)*(charge N*r*B) =
         D*(charge N*r/a^2) := by
       dsimp [D,B]
       rw [abs_of_nonneg hC]

@@ -3,6 +3,8 @@ public import ChaosF.Section6.PredDefs
 public import RepulsiveChaos.Infra.Flow.Reference
 public import RepulsiveChaos.Likelihood.TransportProof
 public import RepulsiveChaos.Likelihood.PrimitiveProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -139,10 +141,13 @@ theorem pi_work_integrand_cont {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P 
   have hpred (i j : Fin N) : ContinuousOn (F.pred s Z i j) (Icc s F.θ) :=
     (hpath i).add ((show ContinuousOn (fun _ : ℝ => (F.den s Z i j)⁻¹) (Icc s F.θ) from continuousOn_const).smul (hcorr i j))
   have hdz : ContinuousOn (F.dz s Z i j) (Icc s F.θ) := (hpred i j).sub (hpred j i)
-  have hscore (i : Fin N) : ContinuousOn (fun t => score F.E.f t (F.path s Z i t)) (Icc s F.θ) :=
-    (RepulsiveChaos.tp_score_continuousOn hd.toRepulsive).comp (continuousOn_id.prodMk (hpath i))
+  have hscore (i : Fin N) : ContinuousOn (fun t => F.E.s t (F.path s Z i t)) (Icc s F.θ) :=
+    (hsetup.env.vel.cont).comp (continuousOn_id.prodMk (hpath i))
       (fun t ht => ⟨hwin _ ⟨hs.1.trans ht.1,ht.2.trans hsetup.ok.stop⟩,mem_univ _⟩)
-  have hcoef : ContinuousOn (F.coef s Z i j) (Icc s F.θ) := (show ContinuousOn (fun _ : ℝ => F.P.ω (‖(F.rel s Z i j F.α).2‖ / scBf N)) (Icc s F.θ) from continuousOn_const).smul ((hscore i).sub (hscore j))
+  have hcoef : ContinuousOn (F.coef s Z i j) (Icc s F.θ) := by
+    rw [show F.coef s Z i j = fun t => F.P.ω (‖(F.rel s Z i j F.α).2‖ / scBf N) •
+      (F.E.s t (F.path s Z i t) - F.E.s t (F.path s Z j t)) from funext fun t => ChaosF.S6.Pred.coef_eq_vel F s Z i j t]
+    exact (show ContinuousOn (fun _ : ℝ => F.P.ω (‖(F.rel s Z i j F.α).2‖ / scBf N)) (Icc s F.θ) from continuousOn_const).smul ((hscore i).sub (hscore j))
   have hε : 0 < F.E.ε N := by
     unfold Env.ε coreRadius
     exact Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N from lt_of_lt_of_le (by decide : 0 < 2) hsetup.two)) _

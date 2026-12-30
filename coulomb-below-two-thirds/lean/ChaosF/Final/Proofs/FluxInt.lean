@@ -31,7 +31,7 @@ lemma fi_clamp_cont (T : ℝ) : Continuous (fi_clamp T) :=
 /-- The datum with its time slices clamped into `[0,T]` (jointly measurable, and equal to `f` on `[0,T]`). -/
 noncomputable def fi_f (T : ℝ) (f : ℝ → Phase → ℝ) : ℝ → Phase → ℝ := fun s => f (fi_clamp T s)
 
-lemma fi_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) :
+lemma fi_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) :
     Continuous (fun q : ℝ × Phase => f (fi_clamp T q.1) q.2) := by
   have hc : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -39,16 +39,16 @@ lemma fi_cont {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
     fun q => ⟨flx_htp hf (fi_clamp_mem hf.T_pos q.1), mem_univ _⟩
   exact hc.comp_continuous (((fi_clamp_cont T).comp continuous_fst).prodMk continuous_snd) hmaps
 
-lemma fi_cont2 {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) :
+lemma fi_cont2 {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) :
     Continuous (fun q : (ℝ × Pos) × Pos => f (fi_clamp T q.1.1) (q.1.2, q.2)) :=
   (fi_cont hf).comp ((continuous_fst.comp continuous_fst).prodMk
     ((continuous_snd.comp continuous_fst).prodMk continuous_snd))
 
-lemma fi_rho_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) :
+lemma fi_rho_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) :
     Measurable (fun p : ℝ × Pos => ∫ v : Pos, f (fi_clamp T p.1) (p.2, v)) :=
   (fi_cont2 hf).stronglyMeasurable.integral_prod_right'.measurable
 
-lemma fi_E_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) :
+lemma fi_E_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) :
     Measurable (fun p : ℝ × Pos => E (fi_f T f) p.1 p.2) := by
   have hρ : Measurable (fun q : (ℝ × Pos) × Pos => ∫ v : Pos, f (fi_clamp T q.1.1) (q.2, v)) :=
     (fi_rho_meas hf).comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)
@@ -63,15 +63,14 @@ lemma fi_E_eq {T t : ℝ} {f : ℝ → Phase → ℝ} (ht : t ∈ Icc 0 T) (x : 
     E (fi_f T f) t x = E f t x := by
   simp only [E, CoulombCutoff.selfField, CoulombCutoff.spatialDensity, fi_f, fi_clamp_eq ht]
 
-lemma fi_E_bound {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma fi_E_bound_base {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (x : Pos) : ‖E f t x‖ ≤ C₀ := by
-  have h := hf.field_score_derivatives t (flx_htp hf ht) (x, 0) 0 (Nat.zero_le _)
+  have h := hf.field_derivatives t (flx_htp hf ht) (x, 0) 0 (Nat.zero_le _)
   simp only [norm_iteratedFDeriv_zero] at h
-  have h' : ‖E f t x‖ + ‖score f t (x, 0)‖ ≤ C₀ := h
-  linarith [norm_nonneg (score f t (x, 0))]
+  exact h
 
 lemma fi_gap_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN1 : 1 ≤ N) (hN0 : 0 < N) :
     Measurable (fun q : ℝ × Config N => flx_gap ζ β (fi_f T f) q.1 (particleFlow ζ β q.1 q.2)) := by
   unfold flx_gap
   refine Finset.measurable_sum _ (fun i _ => ?_)
@@ -89,8 +88,8 @@ lemma fi_gap_eq {ζ : ℝ → ℝ} {β T : ℝ} {f : ℝ → Phase → ℝ} {N :
   unfold flx_gap
   simp only [fi_E_eq ht]
 
-lemma fi_gap_le {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) {t : ℝ} (ht : t ∈ Icc 0 T) (Z : Config N) :
+lemma fi_gap_le_base {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) {t : ℝ} (ht : t ∈ Icc 0 T) (Z : Config N) :
     flx_gap ζ β f t Z ≤ ENNReal.ofReal ((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) := by
   unfold flx_gap
   have hC0 : 0 ≤ C₀ := hf.C_pos.le
@@ -102,7 +101,7 @@ lemma fi_gap_le {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} 
     rw [coe_nnNorm]
     calc ‖newtonForce ζ β Z i - E f t (Z i).1‖
         ≤ ‖newtonForce ζ β Z i‖ + ‖E f t (Z i).1‖ := norm_sub_le _ _
-      _ ≤ 8 / (coreRadius β N) ^ 2 + C₀ := add_le_add (fld_newton_bound hζ hN0 i Z) (fi_E_bound hf ht _)
+      _ ≤ 8 / (coreRadius β N) ^ 2 + C₀ := add_le_add (fld_newton_bound hζ hN0 i Z) (fi_E_bound_base hf ht _)
   calc ∑ i, ((‖newtonForce ζ β Z i - E f t (Z i).1‖₊ : NNReal) : ENNReal)
       ≤ ∑ _i : Fin N, ENNReal.ofReal (8 / (coreRadius β N) ^ 2 + C₀) :=
         Finset.sum_le_sum fun i _ => hterm i
@@ -172,8 +171,8 @@ lemma fi_exp_bound (c : ℝ) (hc : 0 < c) :
     _ ≤ ((Nat.factorial 20 : ℝ) / c ^ 20) * 1 := mul_le_mul_of_nonneg_left hle hK0
     _ = ((Nat.factorial 20 : ℕ) : ℝ) / c ^ 20 := mul_one _
 
-lemma fi_gapZ_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) (t : ℝ) :
+lemma fi_gapZ_meas_base {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) (t : ℝ) :
     Measurable (fun Z : Config N => flx_gap ζ β (fi_f T f) t Z) := by
   unfold flx_gap
   refine Finset.measurable_sum _ (fun i _ => ?_)
@@ -186,10 +185,12 @@ lemma fi_gapZ_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : �
 lemma fi_eps_le_one {β : ℝ} {N : ℕ} (hN : 1 ≤ N) : (1 : ℝ) ≤ (N : ℝ) ^ (3 / 2 : ℝ) :=
   Real.one_le_rpow (by exact_mod_cast hN) (by norm_num)
 
-theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ) (hI : flx_Int ζ β T pad C₀ c₀) (CB : ℝ)
-    (hB : ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
+theorem flx_F4_proofG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hI : flx_IntG ζ β T Cls) (CB : ℝ)
+    (hB : ∀ f : ℝ → Phase → ℝ, Cls f → ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
       flx_B ζ β f N hN t ≤ ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))) :
-    ∃ C4 : ℝ, 0 < C4 ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    ∃ C4 : ℝ, 0 < C4 ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
       ∀ (N : ℕ) (hN : 2 ≤ N),
         ∫⁻ t in Icc 0 T, (ENNReal.ofReal ((N : ℝ)⁻¹) * flx_A ζ β f N t +
             ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))) ≤
@@ -201,14 +202,15 @@ theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
       mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (abs_nonneg T)) hC.le) hK0
     have h2 : 0 ≤ |CB| * |T| := mul_nonneg (abs_nonneg _) (abs_nonneg _)
     linarith
-  intro f hf N hN
+  intro f hfC N hN
+  have hf := hCls f hfC
   have hN0 : 0 < N := by omega
   have hN1 : 1 ≤ N := by omega
   have hT : 0 < T := hf.T_pos
   have hC0 : 0 ≤ C₀ := hf.C_pos.le
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   have hNr1 : (1 : ℝ) ≤ N := by exact_mod_cast hN1
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   -- the time-slice representation of the gap
   have hgE : ∀ t ∈ Icc 0 T, flx_A ζ β f N t =
       ∫⁻ Z, flx_gap ζ β (fi_f T f) t (particleFlow ζ β t Z) ∂(productLaw f 0 N) := by
@@ -219,7 +221,7 @@ theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
       lintegral_congr fun Z => (fi_gap_eq ht Z).symm
     have hflow : Measurable (particleFlow ζ β t) :=
       (tag_flow_meas ζ hζ β hN1).comp (measurable_const.prodMk measurable_id)
-    rw [h1, lintegral_map (fi_gapZ_meas hζ hf hN0 t) hflow]
+    rw [h1, lintegral_map (fi_gapZ_meas_base hζ hf hN0 t) hflow]
   -- joint measurability of the gap in (t, Z)
   have hjoint := fi_gap_meas (β := β) hζ hf hN1 hN0
   have hGt : Measurable (fun t : ℝ =>
@@ -257,14 +259,14 @@ theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
           ∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)} from hZ)]
       have hle : ∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z) ≤
           ∫⁻ _t in Icc 0 T, ENNReal.ofReal ((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) :=
-        setLIntegral_mono' measurableSet_Icc (fun t ht => fi_gap_le hζ hf hN0 ht (particleFlow ζ β t Z))
+        setLIntegral_mono' measurableSet_Icc (fun t ht => fi_gap_le_base hζ hf hN0 ht (particleFlow ζ β t Z))
       rw [setLIntegral_const, Real.volume_Icc, sub_zero, ← ENNReal.ofReal_mul hMb0] at hle
       exact hle.trans le_add_self
     · push_neg at hZ
       rw [Set.indicator_of_notMem (fun h => (not_lt.mpr hZ) h), add_zero]
       exact hZ
   -- integrate over the particle law: the bad event has probability <= C e^{-c p}
-  have hbadN := hbad f hf N hN
+  have hbadN := hbad f hfC N hN
   have hint : ∫⁻ Z, (∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)) ∂(productLaw f 0 N) ≤
       ENNReal.ofReal (C * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) +
         ENNReal.ofReal (((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) * T) *
@@ -337,7 +339,7 @@ theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   have hMT : 0 ≤ ((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) * T := mul_nonneg hMb0 hT.le
   have hCe : 0 ≤ C * e := mul_nonneg hC.le he0
   have hbadE : (productLaw f 0 N) {Z : Config N | ENNReal.ofReal (C * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) <
-      ∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)} ≤ ENNReal.ofReal (C * e) := hbad f hf N hN
+      ∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)} ≤ ENNReal.ofReal (C * e) := hbad f hfC N hN
   have hint2 : ∫⁻ Z, (∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)) ∂(productLaw f 0 N) ≤
       ENNReal.ofReal (C * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) +
         ENNReal.ofReal (((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) * T) * ENNReal.ofReal (C * e) :=
@@ -408,5 +410,35 @@ theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
             ENNReal.ofReal (|CB| * (N : ℝ) ^ (-(1 / 3 : ℝ)) * T) := by
         gcongr
     _ ≤ ENNReal.ofReal ((C + (8 + |C₀|) * |T| * C * K + |CB| * |T| + 1) * (N : ℝ) ^ (-(1 / 3 : ℝ))) := hfin
+
+/-- F4 for `ChaosData` (corollary of `flx_F4_proofG`). -/
+theorem flx_F4_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (hI : flx_Int ζ β T pad C₀ c₀) (CB : ℝ)
+    (hB : ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
+      flx_B ζ β f N hN t ≤ ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))) :
+    ∃ C4 : ℝ, 0 < C4 ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+      ∀ (N : ℕ) (hN : 2 ≤ N),
+        ∫⁻ t in Icc 0 T, (ENNReal.ofReal ((N : ℝ)⁻¹) * flx_A ζ β f N t +
+            ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))) ≤
+          ENNReal.ofReal (C4 * (N : ℝ) ^ (-(1 / 3 : ℝ))) :=
+  flx_F4_proofG ζ hζ β hβ T pad C₀ c₀ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+    ((flx_Int_iff ζ β T pad C₀ c₀).1 hI) CB hB
+
+/-- Corollary of `fi_E_bound_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fi_E_bound {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+    (ht : t ∈ Icc 0 T) (x : Pos) : ‖E f t x‖ ≤ C₀ :=
+  fi_E_bound_base (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (t := t) (ht := ht) (x := x)
+
+/-- Corollary of `fi_gapZ_meas_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fi_gapZ_meas {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) (t : ℝ) :
+    Measurable (fun Z : Config N => flx_gap ζ β (fi_f T f) t Z) :=
+  fi_gapZ_meas_base (ζ := ζ) (hζ := hζ) (β := β) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN0 := hN0) (t := t)
+
+/-- Corollary of `fi_gap_le_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fi_gap_le {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {β T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN0 : 0 < N) {t : ℝ} (ht : t ∈ Icc 0 T) (Z : Config N) :
+    flx_gap ζ β f t Z ≤ ENNReal.ofReal ((N : ℝ) * (8 / (coreRadius β N) ^ 2 + C₀)) :=
+  fi_gap_le_base (ζ := ζ) (hζ := hζ) (β := β) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN0 := hN0) (t := t) (ht := ht) (Z := Z)
 
 end ChaosF.Proofs

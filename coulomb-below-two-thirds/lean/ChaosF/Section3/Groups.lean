@@ -30,7 +30,8 @@ theorem meet_probability (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ r V : ℝ, 0 < r → V ≤ 1 → r ≤ V * sc eH N → ∀ z' : Phase,
         markLaw f t₀ {z | Meet φ N t₀ r V z z'} ≤ ENNReal.ofReal (C * sc eH N * r ^ 2 * V ^ 4) :=
-  ChaosF.Proofs.meet_probability_proof T pad Cf cf
+  let ⟨C, hC, N₀, h⟩ := ChaosF.Proofs.meet_probability_proof T pad Cf cf
+  ⟨C, hC, N₀, fun f hf => h f hf.toBaseData⟩
 
 /-- **The three classes of groups**: outside an exceptional event of the prescribed confidence there is a union `O` of groups with `O_a(p)` labels such that every test holds for the
 labels outside `O`, and also outside any larger union of groups `O'` (with the classes recomputed).  Later omissions of whole groups therefore keep all tests.  The bound `m₀`

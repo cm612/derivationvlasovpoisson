@@ -51,8 +51,8 @@ theorem fin_main_general (T pad Cd cd C₁ C₀ c₀ : ℝ) (N₀ : ℕ) (hT : 0
     rw [hPb]
     unfold likelihoodScale
     exact Real.rpow_le_rpow (Nat.cast_nonneg N) (by exact_mod_cast hNb) hexp0
-  have hfin0 : fin_Dens f 0 := fin_dens_chaos hf ⟨by linarith, by linarith⟩
-  have hdens : ∀ t ∈ Icc 0 T, fin_Dens f t := fun t ht => fin_dens_chaos hf ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hfin0 : fin_Dens f 0 := fin_dens_chaos hf.toBaseData ⟨by linarith, by linarith⟩
+  have hdens : ∀ t ∈ Icc 0 T, fin_Dens f t := fun t ht => fin_dens_chaos hf.toBaseData ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hLbd : ∀ t ∈ Icc 0 T, ∀ Z : Config N, |General.likelihood K f t Z| ≤ KA * (N : ℝ) ^ 3 := by
     intro t ht Z
     by_cases hZ : Z ∈ General.goodInitial K

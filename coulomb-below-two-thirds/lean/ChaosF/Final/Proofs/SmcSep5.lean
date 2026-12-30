@@ -25,7 +25,7 @@ theorem smc_transfer {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : C
       ENNReal.ofReal (Real.exp ℓ) * productLaw f s N E := by
   have h0 : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos], by linarith [hf.T_pos, hf.pad_pos]⟩
   have hsw : s ∈ paddedWindow T pad := ⟨by linarith [hs.1, hf.pad_pos], by linarith [hs.2, hf.pad_pos]⟩
-  have hmeasf : Measurable (f s) := (fin_dens_chaos hf hsw).meas
+  have hmeasf : Measurable (f s) := (fin_dens_chaos hf.toBaseData hsw).meas
   have hflowM : Measurable (particleFlow ζ β s) :=
     (ChaosF.Proofs.tag_flow_meas ζ hζ β hN).comp (measurable_const.prodMk measurable_id)
   have hflowAE : AEMeasurable (particleFlow ζ β s) (productLaw f 0 N) := hflowM.aemeasurable

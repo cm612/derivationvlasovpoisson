@@ -12,7 +12,7 @@ namespace ChaosF
 open MeasureTheory Set Metric
 open scoped ENNReal ContDiff
 
-theorem wc3_cont_f {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wc3_cont_f {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Continuous (f t) := by
   have h1 : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -39,7 +39,7 @@ theorem wc3_cont_vg {T pad K : ℝ} {φ : ℝ → Phase → ℝ} (hφ : WeakTest
   exact (InnerProductSpace.toDual ℝ Pos).symm.continuous.comp
     ((h1.continuous_fderiv (by norm_num)).clm_comp continuous_const)
 
-theorem wc3_J_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wc3_J_meas {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
     Measurable (testCurrent f φ t) := by
   have hF : Continuous (fun z : Phase => f t z • velocityGrad φ t z) :=
@@ -64,7 +64,7 @@ theorem wc3_ind_int {c : ℝ} (hc : 0 < c) (x : Pos) :
 
 /-- The pointwise bound of the integrand `K_eps(z.1 - y) . J(y) f(z)`. -/
 theorem wc3_H_bound {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) (y : Pos) :
     ‖inner ℝ (coreForce ζ ε (z.1 - y)) (testCurrent f φ t y) * f t z‖ ≤
       (K * C * ∫ v : Pos, Real.exp (-(c * ‖v‖))) * ‖f t z‖ *
@@ -96,7 +96,7 @@ noncomputable def wc3_H (ζ : ℝ → ℝ) (ε : ℝ) (f φ : ℝ → Phase → 
   inner ℝ (coreForce ζ ε (p.1.1 - p.2)) (testCurrent f φ t p.2) * f t p.1
 
 theorem wc3_H_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) : Measurable (wc3_H ζ ε f φ t) := by
   have hcf : Measurable (fun p : Phase × Pos => coreForce ζ ε (p.1.1 - p.2)) :=
     (ChaosF.Proofs.cp_core_continuous hζ hε).measurable.comp ((measurable_fst.comp measurable_fst).sub measurable_snd)
@@ -107,7 +107,7 @@ theorem wc3_H_meas {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε
   exact (hcf.inner hJ).mul hg
 
 theorem wc3_H_slice_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) :
     Integrable (fun y : Pos => wc3_H ζ ε f φ t (z, y)) := by
   have hc : 0 < c := hf.c_pos
@@ -125,7 +125,7 @@ theorem wc3_H_slice_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0
   exact wc3_H_bound hζ hε hf hφ ht z y
 
 theorem wc3_wcf_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
     Integrable (fun z : Phase => f t z • coreForce ζ ε (y - z.1)) := by
   have hc : 0 < c := hf.c_pos
   have hC : 0 < C := hf.C_pos
@@ -154,7 +154,7 @@ theorem wc3_wcf_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < �
             Real.exp (-(c * ‖z.2‖))) := by ring
 
 theorem wc3_H_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c K : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) :
     Integrable (wc3_H ζ ε f φ t) ((volume : Measure Phase).prod (volume : Measure Pos)) := by
   have hc : 0 < c := hf.c_pos
@@ -180,7 +180,7 @@ theorem wc3_H_int {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε)
   exact hle.trans (le_of_eq (by ring))
 
 theorem wc3_slice_eq {ζ : ℝ → ℝ} {ε : ℝ} (hζ : Cutoff ζ) (hε : 0 < ε) {T pad C c : ℝ}
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) :
     ∫ z : Phase, wc3_H ζ ε f φ t (z, y) = -inner ℝ (testCurrent f φ t y) (weaCutField ζ ε f t y) := by
   unfold weaCutField
@@ -201,7 +201,7 @@ theorem wc3_conv_eq {ζ : ℝ → ℝ} {ε : ℝ}
 
 /-- **`wea_c3`** (step (c3)): `int (K_eps * J) rho = - int J . E_eps` (Fubini on `Phase x Pos` and oddness). -/
 theorem wea_c3 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad C₀ c₀ K : ℝ) (ε : ℝ) (hε : 0 < ε)
-    (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (t : ℝ) (ht : t ∈ Icc 0 T) :
+    (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) (t : ℝ) (ht : t ∈ Icc 0 T) :
     ∫ z : Phase, weaCutConv ζ ε (testCurrent f φ t) z.1 * f t z =
       - ∫ y : Pos, inner ℝ (testCurrent f φ t y) (weaCutField ζ ε f t y) := by
   have htw : t ∈ paddedWindow T pad :=

@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section4.Proofs.FrameOmitIntegrable
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -10,10 +12,10 @@ theorem frame_omit_step_integral {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→�
     (hZ : E.Solution Z) (ht : I.InTime E.T) {Λ : ℝ} {m : ℕ} (hList : I.IsList Z Λ m S)
     (hdm : S9.dm N≤I.d) (hdτ : I.d≤2*scTau N) (hdmτ : S9.dm N≤scTau N)
     (Cp Cs : ℝ) (hCp : 0≤Cp) (hCs : 0≤Cs)
-    (hProj : ∀ u∈Icc I.a I.b,∀ z z' : Phase,|centredScore E.f (nearK E χ N) u z z'-pairScore E.f (nearK E χ N) u z z'|≤
+    (hProj : ∀ u∈Icc I.a I.b,∀ z z' : Phase,|centredS E.s E.f (nearK E χ N) u z z'-pairS E.s (nearK E χ N) u z z'|≤
       Cp*scTau N*(1+‖z.2‖+‖z'.2‖))
-    (hScore : ∀ u∈Icc I.a I.b,∀ z z' : Phase,‖score E.f u z-score E.f u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖)) :
-    |(∫ u in I.a..I.b,scoreSum E.f (nearK E χ N) u (Z u))-I.work E (nearK E χ N) S Z-
+    (hScore : ∀ u∈Icc I.a I.b,∀ z z' : Phase,‖E.s u z-E.s u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖)) :
+    |(∫ u in I.a..I.b,scoreSumS E.s E.f (nearK E χ N) u (Z u))-I.work E (nearK E χ N) S Z-
       (∫ u in I.a..I.b,frameOmitInner E (Z u) I.J u)|≤
       Cp*scTau N*(∫ u in I.a..I.b,frameOmitProjRow (Z u) S)+
       Cs*((∫ u in I.a..I.b,frameOmitFarRow E (Z u) S)+
@@ -22,7 +24,7 @@ theorem frame_omit_step_integral {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→�
       (∫ u in I.a..I.b,frameOmitFarRow E (Z u) S)+
       (∫ u in I.a..I.b,frameOmitMixedRow E (Z u) I.J)+(∫ u in I.a..I.b,frameOmitRegular E (Z u) S I.J) := by
   obtain ⟨hfull,hret,hinner,hproj,hfar,hmixed,hreg,habs⟩ := frame_omit_int_data I E χ Z S hE hN hχ hZ ht
-  let f := fun u=>scoreSum E.f (nearK E χ N) u (Z u)-charge N*pairSum S (centredScore E.f (nearK E χ N) u) (Z u)-
+  let f := fun u=>scoreSumS E.s E.f (nearK E χ N) u (Z u)-charge N*pairSum S (centredS E.s E.f (nearK E χ N) u) (Z u)-
       frameOmitInner E (Z u) I.J u
   have hf : IntervalIntegrable f volume I.a I.b := (hfull.sub hret).sub hinner
   have hτ : 0 < scTau N := by unfold scTau powScale; positivity
@@ -30,7 +32,7 @@ theorem frame_omit_step_integral {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→�
       Cs*(frameOmitFarRow E (Z u) S+frameOmitMixedRow E (Z u) I.J+frameOmitRegular E (Z u) S I.J)) volume I.a I.b :=
     (hproj.const_mul (Cp*scTau N)).add (((hfar.add hmixed).add hreg).const_mul Cs)
   refine ⟨?_,?_⟩
-  · unfold Step.work
+  · rw [Step.work_eq_vel]
     rw [←intervalIntegral.integral_sub hfull hret,←intervalIntegral.integral_sub (hfull.sub hret) hinner]
     refine (intervalIntegral.abs_integral_le_integral_abs ht.order).trans ?_
     have hm := intervalIntegral.integral_mono_on ht.order hf.abs hMaj

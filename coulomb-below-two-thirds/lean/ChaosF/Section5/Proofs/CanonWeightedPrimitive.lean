@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonLargeRows
 public import ChaosF.Section5.Proofs.CanonSmallMoments
 public import ChaosF.Section5.Proofs.CanonOmit
@@ -9,15 +10,15 @@ open Set MeasureTheory CoulombCutoff RepulsiveChaos
 open scoped ENNReal
 
 /-- The two test kernels are exactly the charged weighted time
-integrals; this equality retains the original statements' primitiveB. -/
+integrals; this equality retains the original statements' primitiveBS. -/
 lemma canon_prim_weight (E : Env) (N : ℕ) (t : ℝ) (hτ : 0<scTau N)
     (b : Bool) (K : Pos → Pos) (z z' : Phase) :
-    (if b then scTau N*primitiveB E.f E.φ K N (scTau N) t z z' else
-      primitiveP E.f E.φ K N (scTau N) t z z')=
-      charge N*pcI E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z' := by
+    (if b then scTau N*primitiveBS E.s E.f E.φ K N (scTau N) t z z' else
+      primitivePS E.s E.f E.φ K N (scTau N) t z z')=
+      charge N*gen_pcI E.s E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z' := by
   cases b
   · rfl
-  · simp only [ite_true,primitiveB,pcI,canonWeight,one_mul,integral_const_mul]
+  · simp only [ite_true,primitiveBS,gen_pcI,canonWeight,one_mul,integral_const_mul]
     field_simp
 
 set_option maxHeartbeats 700000 in
@@ -31,7 +32,7 @@ theorem canon_small_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
       ∀ t∈Icc 0 T,∃ G : Set (Config N),SampleGood a 1 (productLaw E.f t N) G ∧
       ∀ Z∈G,∃ D : Finset (Fin N),(D.card:ℝ)≤C₀*logScale N^m*likelihoodScale N ∧
         ∀ b : Bool,
-          let H := fun z z'=>charge N*pcI E.f E.φ (radialForce χ (radialForce χ K (scTau N)) (canonR N))
+          let H := fun z z'=>charge N*gen_pcI E.s E.f E.φ (radialForce χ (radialForce χ K (scTau N)) (canonR N))
             t (scTau N) (canonWeight (scTau N) b) z z'
           (∀ i,∑ j ∈ Dᶜ.erase i,|H (Z i) (Z j)|≤(N:ℝ)^(-1000*eta)*(scH N/muPlus (scH N) N)) ∧
           ∀ i j,|H (Z i) (Z j)|≤C₀*(charge N/scRho N) := by
@@ -55,7 +56,7 @@ theorem canon_small_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
   have hL : 0≤logScale N := zero_le_one.trans (mid_logScale_one_le N h2)
   obtain ⟨hρR,hRτ⟩ := hWin N (by omega) h2
   have he := canon_nested_radial χ hχ K R τ hR hτ hRτ
-  let F := fun b z z'=>pcI E.f E.φ (radialForce χ K R) t τ (canonWeight τ b) z z'
+  let F := fun b z z'=>gen_pcI E.s E.f E.φ (radialForce χ K R) t τ (canonWeight τ b) z z'
   let U := fun z z'=>q*(|F false z z'|+|F true z z'|)
   have hF (b : Bool) : Measurable (Function.uncurry (F b)) ∧
       (∀ z z',|F b z z'|≤M/ρ) ∧
@@ -83,7 +84,7 @@ theorem canon_small_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
   refine ⟨D Z,hD.trans ?_,?_⟩
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)) hp.le
   intro b
-  change (∀ i,∑ j ∈ (D Z)ᶜ.erase i,|q*pcI E.f E.φ (radialForce χ (radialForce χ K τ) R) t τ (canonWeight τ b) (Z i) (Z j)|≤_) ∧ _
+  change (∀ i,∑ j ∈ (D Z)ᶜ.erase i,|q*gen_pcI E.s E.f E.φ (radialForce χ (radialForce χ K τ) R) t τ (canonWeight τ b) (Z i) (Z j)|≤_) ∧ _
   rw [he]
   have hdom (z z' : Phase) : |q*F b z z'|≤U z z' := by
     rw [abs_mul,abs_of_pos hq]

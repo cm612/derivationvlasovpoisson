@@ -1,6 +1,7 @@
 module
 public import ChaosF.Section4.StepDefs
 public import ChaosF.Section4.Proofs.PriceExteriorUniformFinal
+public import ChaosF.Gen.EnvVel
 
 /-! # `triple_sum_test`: definitions (helper prefix `trp_`) -/
 
@@ -25,7 +26,16 @@ noncomputable def trpM {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (K : 
   let x := I.path E back τ z
   let y := I.path E back τ z'
   (g z z' * (charge N * (1 - χ (‖x.1 - y.1‖ / trpRs E N)))) •
-    (innerSL ℝ (score E.f τ x - score E.f τ y)).comp (fderiv ℝ K (x.1 - y.1))
+    (innerSL ℝ (E.s τ x - E.s τ y)).comp (fderiv ℝ K (x.1 - y.1))
+
+/-- `trpM` with `E.s` (bridge for the general velocity field). -/
+theorem trpM_eq_vel {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (K : Pos → Pos) (back : Bool) (g : Phase → Phase → ℝ)
+    (t : ℝ) (z z' : Phase) : trpM I E χ K back g t z z' =
+    (let τ := ro_cl (I.from' back) (I.to' back) t
+     let x := I.path E back τ z
+     let y := I.path E back τ z'
+     (g z z' * (charge N * (1 - χ (‖x.1 - y.1‖ / trpRs E N)))) •
+       (innerSL ℝ (E.s τ x - E.s τ y)).comp (fderiv ℝ K (x.1 - y.1))) := rfl
 
 /-- The position component of the exterior impulse, cut at `d^♭`. -/
 noncomputable def trpP {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (back : Bool) (S : Finset (Fin N)) (Z : Config N)

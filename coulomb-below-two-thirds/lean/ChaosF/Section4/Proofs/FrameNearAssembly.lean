@@ -2,6 +2,7 @@ module
 public import ChaosF.Section4.Proofs.FrameNearLists
 public import ChaosF.Section4.Proofs.FrameNearWorkSplit
 public import ChaosF.Section4.Proofs.FrameNearSum
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -35,11 +36,11 @@ theorem frame_near_assemble {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
           (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)|≤ef)
     (hO : ∃ S : ℕ→Finset (Fin N), (∀ j<nSteps (innerLen E.T N) te,(R.inner E Z te j).IsList Z Λo mo (S j)) ∧
       ∀ S' : ℕ→Finset (Fin N), (∀ j<nSteps (innerLen E.T N) te,S' j⊆S j ∧ (R.inner E Z te j).IsList Z Λ mo (S' j)) →
-        |(∫ u in (0:ℝ)..te,scoreSum E.f (nearK E χ N) u (Z u))-
+        |(∫ u in (0:ℝ)..te,scoreSumS E.s E.f (nearK E χ N) u (Z u))-
           ∑ j∈Finset.range (nSteps (innerLen E.T N) te),(R.inner E Z te j).work E (nearK E χ N) (S' j) Z|≤eo) :
     let m := nSteps (innerLen E.T N) te
     let g := m/(nAvg E.T N*nInner E.T N)+1
-    |∫ u in (0:ℝ)..te,scoreSum E.f (nearK E χ N) u (Z u)|≤
+    |∫ u in (0:ℝ)..te,scoreSumS E.s E.f (nearK E χ N) u (Z u)|≤
       eo+(m:ℝ)*(es+em)+|P 0|+|P te|+(g:ℝ)*ef := by
   intro m g
   let l := innerLen E.T N

@@ -54,7 +54,7 @@ theorem wts_work_to_signed (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf 
     linarith
   set M := wts_M Cf cf with hMd
   have hM0 : 0 ≤ M := wts_M_nonneg _ _
-  set K2 := 64 + 4 + (48 * Real.pi * M + C₄ + 2) + 12 * M * ballVol with hK2
+  set K2 := 64 + 4 + (48 * Real.pi * M + C₄ + 2) + 108 * M * ballVol with hK2
   have hK20 : 0 < K2 := by
     have : 0 ≤ ballVol := measureReal_nonneg
     positivity

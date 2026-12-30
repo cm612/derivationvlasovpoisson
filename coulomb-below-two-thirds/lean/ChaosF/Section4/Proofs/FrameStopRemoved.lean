@@ -1,5 +1,6 @@
 module
 public import ChaosF.Section4.Proofs.FrameStopDeterministic
+public import ChaosF.Gen.EnvGood
 public import RepulsiveChaos.Infra.Flow.Reference
 
 @[expose] public section
@@ -12,14 +13,14 @@ the assembly boundary (no import of the frozen Frame file). -/
 def FrameNearWorkStatement : Prop :=
   ∀ (ζ : ℝ → ℝ) (_hζ : Cutoff ζ) (χ : ℝ → ℝ) (_hχ : RadialCutoff χ) (T pad Cf cf a : ℝ), 0 < a →
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N
 
 def FrameOuterWorkStatement : Prop :=
   ∀ (χ : ℝ → ℝ) (_hχ : RadialCutoff χ) (T pad Cf cf : ℝ),
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
           (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
-            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N))
+            |∫ u in (0 : ℝ)..t, scoreSumS E.s E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N))
 
 set_option maxHeartbeats 650000 in
 /-- Removal of the stop, conditional on exactly the two frozen work
@@ -30,7 +31,7 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
       productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
   obtain ⟨χ,hχ⟩ := RepulsiveChaos.radialCutoff_exists
   obtain ⟨Cz,hCz,hZb⟩ := hζ.exists_bound
-  let Cdata := max Cf Cz
+  let Cdata := max (envPotC Cf) Cz
   obtain ⟨R,hR,hRate⟩ := rate_eq_scoreSum_proof ζ hζ T pad Cdata cf
   obtain ⟨C,hC,hOut⟩ := houter χ hχ T pad Cdata cf
   let A := 3+R*T
@@ -48,10 +49,10 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
   let N₀ := No+Nn+Np+Ne+⌈64*Cdata⌉₊
   refine ⟨B,d/2,hB,by positivity, N₀,?_⟩
   intro f hf N hNN hN
-  have hf' := frame_stop_data_mono hf (show Cf≤Cdata from le_max_left _ _)
+  have hf' := frame_stop_data_mono hf (show Cf≤Cdata from (le_envPotC _).trans (le_max_left _ _))
   obtain ⟨φ,hφ,_⟩ := RepulsiveChaos.referenceFlow_exists_proof hf'.toRepulsive
-  let E : Env := ⟨f,φ,ζ,β,T⟩
-  have hE : E.Good pad Cdata cf := ⟨hf',hφ,hζ,hβ,hZb.mono (le_max_right _ _)⟩
+  let E : Env := { f := f, φ := φ, ζ := ζ, β := β, T := T }
+  have hE : E.Good pad Cdata cf := env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ (hZb.mono (le_max_right _ _))
   have hCN : 64*Cdata≤(N:ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast (show ⌈64*Cdata⌉₊≤N by dsimp [N₀] at hNN; omega))
   let p := likelihoodScale N
   have hp : 0<p := Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _
@@ -61,11 +62,16 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
   let BadO : Set (Config N) := {Z | ∃ t∈Icc 0 (σ Z),
     (N:ℝ)^(-co)*p+C*(∫ u in (0:ℝ)..t,p+max 0 (likelihood ζ β f u Z))<
       |∫ u in (0:ℝ)..t,scoreSum E.f (fun x=>E.K N x-nearK E χ N x) u (particleFlow ζ β u Z)| }
+  have hEs : ∀ (K : Pos → Pos) (t : ℝ) (W : Config N), scoreSumS E.s E.f K t W = scoreSum E.f K t W := fun _ _ _ => rfl
   have hQ := hNn E hE rfl rfl N (show Nn≤N by dsimp [N₀] at hNN; omega) hN
+  simp only [hEs] at hQ
   have hbn : productLaw f 0 N BadN≤ENNReal.ofReal (Real.exp (-(a-B-1/2)*p)) :=
     hNp E hE N (show Np≤N by dsimp [N₀] at hNN; omega) hN _ hQ
   have hbo : productLaw f 0 N BadO≤ENNReal.ofReal (Real.exp (-co*p)) :=
-    hNo E hE rfl N (show No≤N by dsimp [N₀] at hNN; omega) hN
+    by
+      have h := hNo E hE rfl N (show No≤N by dsimp [N₀] at hNN; omega) hN
+      simp only [hEs] at h
+      exact h
   have hsub : likelihoodBad (N:=N) ζ β T B f⊆BadN∪BadO := by
     intro Z hZ
     by_contra! hnot

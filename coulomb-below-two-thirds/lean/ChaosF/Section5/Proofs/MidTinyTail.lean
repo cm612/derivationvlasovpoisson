@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.MidTelescoping
 public import ChaosF.Section5.Proofs.PieceCentring
 public import Mathlib.Analysis.Calculus.MeanValue
@@ -55,13 +56,13 @@ theorem mid_tiny_primitive (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (B T pad C
       ∀ K : Pos → Pos, ContDiff ℝ 1 K → (∀ x,K (-x)= -K x) →
       (∀ x,‖fderiv ℝ K x‖≤B*(scRho N+‖x‖)^(-3:ℝ)) →
       ∀ r : ℝ,0<r → r≤(N:ℝ)^(-5:ℝ) → ∀ t∈Icc 0 T,∀ z z' : Phase,
-        |primitiveP E.f E.φ (radialForce χ K r) N (scTau N) t z z'|≤(N:ℝ)^(-3:ℝ) := by
+        |primitivePS E.s E.f E.φ (radialForce χ K r) N (scTau N) t z z'|≤(N:ℝ)^(-3:ℝ) := by
   by_cases hg : 0<pad ∧ 0<C
   · obtain ⟨hp,hC⟩ := hg
     let B₀ := max 0 B
     have hB₀ : 0≤B₀ := le_max_left _ _
     obtain ⟨N₁,hN₁⟩ := visit_tau_small (pad/2) (by positivity)
-    let N₀ := max N₁ ⌈8*C*B₀⌉₊
+    let N₀ := max N₁ ⌈16*C*B₀⌉₊
     refine ⟨N₀,?_⟩
     intro E hE hT N hN h2 K hK hKodd hb r hr hrN t ht z z'
     let τ := scTau N
@@ -87,8 +88,8 @@ theorem mid_tiny_primitive (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (B T pad C
       mid_tiny_force_bound χ hχ K hK hK0 ρ r B₀ hρ hr hB₀
         (fun x=>(hb x).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))) x
     have hPodd := mid_radialForce_odd χ K hKodd r
-    let F := fun u=> (1-u/τ)*centredScore E.f P (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
-    have hFb (u : ℝ) (hu : u∈Icc 0 τ) : ‖F u‖≤4*C*M := by
+    let F := fun u=> (1-u/τ)*centredS E.s E.f P (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')
+    have hFb (u : ℝ) (hu : u∈Icc 0 τ) : ‖F u‖≤8*C*M := by
       have hwin : t+u∈paddedWindow E.T pad := by
         rw [hT]
         exact ⟨by linarith [ht.1,hu.1],by linarith [ht.2,hu.2]⟩
@@ -97,9 +98,9 @@ theorem mid_tiny_primitive (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (B T pad C
       unfold F
       rw [norm_mul,Real.norm_of_nonneg hw]
       exact (mul_le_of_le_one_left (norm_nonneg _) hw').trans
-        (piece_centred_bounded hE.data.toRepulsive hwin P (mid_radialForce_cont χ hχ K hK.continuous r).measurable hPodd M hM hPb _ _)
-    have hInt : ‖∫ u in Icc 0 τ,F u‖≤4*C*M*τ := by
-      have h := norm_integral_le_of_norm_le (integrable_const (μ:=volume.restrict (Icc 0 τ)) (c:=4*C*M))
+        (piece_centred_bounded hE.data.toDensData hE.vel hwin P hPodd M hPb _ _)
+    have hInt : ‖∫ u in Icc 0 τ,F u‖≤8*C*M*τ := by
+      have h := norm_integral_le_of_norm_le (integrable_const (μ:=volume.restrict (Icc 0 τ)) (c:=8*C*M))
         ((ae_restrict_iff' measurableSet_Icc).mpr (Filter.Eventually.of_forall hFb))
       rwa [integral_const,smul_eq_mul,Measure.real_def,Measure.restrict_apply_univ,Real.volume_Icc,sub_zero,
         ENNReal.toReal_ofReal hτ.le,mul_comm τ] at h
@@ -112,13 +113,13 @@ theorem mid_tiny_primitive (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (B T pad C
       rw [heq,← Real.rpow_natCast]
       exact Real.rpow_le_rpow_of_exponent_le hNreal (by norm_num [eta])
     have hq : 0≤charge N := by unfold charge; positivity
-    have hCbound : 8*C*B₀≤(N:ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast le_trans (le_max_right N₁ _) hN)
-    unfold primitiveP
+    have hCbound : 16*C*B₀≤(N:ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast le_trans (le_max_right N₁ _) hN)
+    unfold primitivePS
     rw [abs_mul,abs_of_nonneg (by unfold charge; positivity)]
     change charge N*‖∫ u in Icc 0 τ,F u‖≤_
     apply (mul_le_mul_of_nonneg_left hInt (by unfold charge; positivity)).trans
     calc
-      _ = (8*C*B₀)*charge N*r*(ρ^3)⁻¹*τ := by unfold M; ring
+      _ = (16*C*B₀)*charge N*r*(ρ^3)⁻¹*τ := by unfold M; ring
       _ ≤ (N:ℝ)*charge N*((N:ℝ)^(-5:ℝ))*((N:ℝ)^2)*1 := by gcongr <;> positivity
       _ = _ := by
         unfold charge

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonRowUnion
 
 @[expose] public section
@@ -31,7 +32,7 @@ theorem canon_large_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
       (∀ j : ℕ,∀ x,‖iteratedFDeriv ℝ j K x‖≤Bs j*(scRho N+‖x‖)^(-(2+(j:ℝ)))) →
       ∀ t∈Icc 0 T,∃ G : Set (Config N),SampleGood a 1 (productLaw E.f t N) G ∧
         ∀ Z∈G,∀ b : Bool,∀ S : Finset (Fin N),(Sᶜ.card:ℝ)≤C'*logScale N^m'*pPlus (scH N) N →
-        ∀ i,|∑ j ∈ S.erase i,charge N*pcI E.f E.φ
+        ∀ i,|∑ j ∈ S.erase i,charge N*gen_pcI E.s E.f E.φ
           (fun x=>radialForce χ K (scTau N) x-radialForce χ (radialForce χ K (scTau N)) (canonR N) x)
           t (scTau N) (canonWeight (scTau N) b) (Z i) (Z j)|≤
         (N:ℝ)^(-1000*eta)*(scH N/muPlus (scH N) N) := by
@@ -57,8 +58,8 @@ theorem canon_large_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     have hR : 0<R := Real.rpow_pos_of_pos hn _
     obtain ⟨_,hRτ⟩ := hWin N (by omega) h2
     obtain ⟨J,hJ,P,r,hEq,hProp⟩ := hFam N h2 K hK hKr hKb R hR (by linarith)
-    let F := fun j b z z'=>q*pcI E.f E.φ (P j) t τ (canonWeight τ b) z z'
-    let X := fun b z z'=>q*pcI E.f E.φ KL t τ (canonWeight τ b) z z'
+    let F := fun j b z z'=>q*gen_pcI E.s E.f E.φ (P j) t τ (canonWeight τ b) z z'
+    let X := fun b z z'=>q*gen_pcI E.s E.f E.φ KL t τ (canonWeight τ b) z z'
     let Y := Real.sqrt (p*q*τ)
     let V := p*q/R
     let M := D*(Y+V)
@@ -87,8 +88,8 @@ theorem canon_large_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     have hPrim (b : Bool) (z z' : Phase) : X b z z'=∑ j ∈ Finset.range (J+1),F j b z z' := by
       have hb (j : ℕ) (hj : j∈Finset.range (J+1)) : ∃ M : ℝ,∀ x,‖P j x‖≤M :=
         ⟨B/(r j)^2,(hProp j (Finset.mem_range.mp hj)).2.2.2.2.2.1⟩
-      unfold X F pcI
-      rw [pc_time_integral_sum hE.data.toRepulsive hE.flow htW hcov hEq
+      unfold X F gen_pcI
+      rw [gen_pc_time_integral_sum hE.data.toDensData hE.vel hE.flow htW hcov hEq
         (fun j hj=>(hProp j (Finset.mem_range.mp hj)).2.2.2.1)
         (fun j hj=>(hProp j (Finset.mem_range.mp hj)).2.2.2.2.1) hb (canonWeight_cont τ b) z z',Finset.mul_sum]
     have hpPlusN : p≤pPlusN := by

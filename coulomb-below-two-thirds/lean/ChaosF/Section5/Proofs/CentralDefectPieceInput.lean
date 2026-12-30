@@ -3,6 +3,9 @@ public import ChaosF.Section5.MidDefs
 public import ChaosF.Section5.Proofs.PieceCentring
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
 public import ChaosF.Section5.Proofs.VisitWeightMain
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
+public import ChaosF.Section5.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -32,8 +35,8 @@ theorem central_defect_piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) 
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
   have hp := hc E hE hT N (by omega) h2 Q.K hKc hKodd hM t ht Q.v₀ Q.v hv₀ hv₀v hvτ
   have hP : (fun z z' : Phase => charge N*∫ u in Q.v₀..Q.v,
-    (1-u/scTau N)*centredScore E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
-    funext z z'; rfl
+    (1-u/scTau N)*centredS E.s E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
+    funext z z'; exact (Piece.P_eq_vel Q E N t z z').symm
   rw [hP] at hp
   refine ⟨hp.1,hp.2.1,hp.2.2,?_⟩
   intro z z'
@@ -42,7 +45,7 @@ theorem central_defect_piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) 
   have hm : Q.m N/N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
   unfold Piece.F Piece.U Piece.ar Piece.I Piece.ell
   rw [hm]
-  simpa only [Piece.P,ChaosF.S3.ref,bracket,mul_assoc] using hval
+  simpa only [Piece.P_eq_vel,ChaosF.S3.ref,bracket,mul_assoc] using hval
 
 theorem central_defect_visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,

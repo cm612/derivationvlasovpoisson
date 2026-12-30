@@ -93,7 +93,7 @@ lemma fld_pair_integral (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ
     hφ.aestronglyMeasurable
 
 lemma fld_exch_lintegral (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N))
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N))
     (g : Config N → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ Z, g Z ∂(particleLaw (N := N) ζ β f t) =
       ∫⁻ Z, g (fun j => Z (σ j)) ∂(particleLaw (N := N) ζ β f t) := by
@@ -106,7 +106,7 @@ lemma fld_exch_lintegral (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad 
     _ = ∫⁻ Z, g (fun j => Z (σ j)) ∂(particleLaw (N := N) ζ β f t) := lintegral_map hg hm
 
 lemma fld_exch_integral (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N))
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (σ : Equiv.Perm (Fin N))
     (g : Config N → ℝ) (hg : Measurable g) :
     ∫ Z, g Z ∂(particleLaw (N := N) ζ β f t) =
       ∫ Z, g (fun j => Z (σ j)) ∂(particleLaw (N := N) ζ β f t) := by
@@ -122,7 +122,7 @@ lemma fld_exch_integral (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C
 
 /-- Duality identity at the particle level: `(1 - N^-1) E <psi(Z_1), K_eps(Z_1 - Z_2)> = E <psi(Z_1), F_1>`. -/
 theorem fld_pair_particle (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (ψ : Phase → Pos) (hψ : Measurable ψ) {B : ℝ} (hB : ∀ z, ‖ψ z‖ ≤ B) :
     (1 - (N : ℝ)⁻¹) * ∫ w, inner ℝ (ψ w.1) (coreForce ζ (coreRadius β N) (w.1.1 - w.2.1))
         ∂(pairMarginal (N := N) ζ β f t (by omega)) =
@@ -132,7 +132,7 @@ theorem fld_pair_particle (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad
   have hN1 : 1 ≤ N := by omega
   have hN1' : 1 < N := by omega
   have hε : 0 < coreRadius β N := flx_hr β hN0
-  haveI := flx_prob ζ hζ β hf hN1 ht
+  haveI := flx_prob_base ζ hζ β hf hN1 ht
   set i0 : Fin N := ⟨0, hN0⟩ with hi0
   set i1 : Fin N := ⟨1, hN1'⟩ with hi1
   have h01 : i0 ≠ i1 := by
@@ -200,7 +200,7 @@ theorem fld_pair_particle (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad
 
 /-- The particle gap: `flx_A = N * E|F_1 - E_t(X_1)|`, by exchangeability. -/
 lemma fld_gap_eq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (hfm : Measurable (f t)) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) (hfm : Measurable (f t)) :
     flx_A ζ β f N t = (N : ℝ≥0∞) *
       ∫⁻ Z, ((‖fld_dev ζ β f t (⟨0, by omega⟩ : Fin N) Z‖₊ : NNReal) : ℝ≥0∞)
         ∂(particleLaw (N := N) ζ β f t) := by
@@ -235,7 +235,7 @@ lemma fld_gap_eq (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
 
-lemma fld_ft_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) {t : ℝ}
+lemma fld_ft_meas {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) {t : ℝ}
     (ht : t ∈ Icc 0 T) : Measurable (f t) := by
   have hc : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -268,7 +268,7 @@ lemma fld_pt (p a b : Pos) (hp : ‖p‖ ≤ 1) : inner ℝ p (a - b) ≤ ‖a�
 /-- Duality bound for the flux, assuming `fluxField` is bounded (the density bound F5/F6 is not
 available from the hypotheses of `flx_F3`). -/
 theorem flx_F3_of_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ)
-    (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (t : ℝ) (ht : t ∈ Icc 0 T) (J : Phase → Pos)
+    (hf : BaseData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) (t : ℝ) (ht : t ∈ Icc 0 T) (J : Phase → Pos)
     (hJ : flx_Rep ζ β f N hN t J)
     (hFB : ∃ Cf : ℝ, ∀ x : Pos, ‖fluxField (N := N) ζ β f t (by omega) x‖ ≤ Cf) :
     ∫⁻ z, ((‖J z‖₊ : NNReal) : ENNReal) ≤
@@ -285,7 +285,7 @@ theorem flx_F3_of_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (T pad C
   by_cases hB : flx_B ζ β f N hN t = ⊤
   · rw [hB, add_top]; exact le_top
   haveI := flr_fin1 ζ hζ β hf hN ht
-  haveI := flx_prob ζ hζ β hf hN1 ht
+  haveI := flx_prob_base ζ hζ β hf hN1 ht
   have hfm : Measurable (f t) := fld_ft_meas hf ht
   have hfluxm : Measurable (fun x : Pos => fluxField (N := N) ζ β f t (by omega) x) :=
     (flr_field_meas _).measurable

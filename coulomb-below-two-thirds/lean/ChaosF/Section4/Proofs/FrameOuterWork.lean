@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section4.Proofs.FrameOuterExceptional
 public import RepulsiveChaos.Likelihood.Outer.ExteriorIntegralTools
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -15,7 +17,7 @@ theorem frame_outer_integral {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env}
     let p := likelihoodScale N
     let σ := General.stopTime (E.K N) E.f E.T (B*p) Z
     let L := fun t=>General.likelihood (E.K N) E.f t Z
-    let Q := fun t=>scoreSum E.f (fun x=>E.K N x-nearK E χ N x) t (General.flow (E.K N) t Z)
+    let Q := fun t=>scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) t (General.flow (E.K N) t Z)
     let A := {t | t∈Icc 0 σ ∧ 4*C*(p+max 0 (L t))< |Q t| }
     MeasurableSet A → volume A≤ENNReal.ofReal (Real.exp (-p)) →
     ∀ t∈Icc 0 σ, |∫ u in (0:ℝ)..t,Q u|≤
@@ -77,7 +79,7 @@ theorem frame_outer_work_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
           (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
-            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
+            |∫ u in (0 : ℝ)..t, scoreSumS E.s E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
   obtain ⟨C,hC,hOuter⟩ := frame_outer_test_proof χ hχ T pad Cf cf
   refine ⟨4*C,by positivity,fun B hB=>⟨1/2,by norm_num,?_⟩⟩
   let I := Fin (⌈B⌉₊+1)
@@ -112,7 +114,7 @@ theorem frame_outer_work_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad
     obtain ⟨t,ht,hbad⟩ := hZ
     obtain ⟨hA,hvol⟩ := hGlen Z hZG
     have hgood := frame_outer_integral hχ hE hN hB hC Z hA hvol t ht
-    change |∫ u in (0:ℝ)..t, scoreSum E.f (fun x=>E.K N x-nearK E χ N x) u (particleFlow E.ζ E.β u Z)| ≤
+    change |∫ u in (0:ℝ)..t, scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) u (particleFlow E.ζ E.β u Z)| ≤
       4*C*(∫ u in (0:ℝ)..t,likelihoodScale N+max 0 (likelihood E.ζ E.β E.f u Z))+
         8*Cf*(N:ℝ)^4*Real.exp (-likelihoodScale N) at hgood
     exact (not_lt_of_ge (hgood.trans (by linarith only [hsmall]))) hbad

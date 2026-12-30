@@ -2,6 +2,8 @@ module
 public import ChaosF.Section6.Proofs.RestoreJointWeight
 public import ChaosF.Section6.Proofs.FrozenMeanCoarseGate
 public import ChaosF.Section6.Proofs.FrozenMeanFubini
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.S6
@@ -10,16 +12,16 @@ open scoped RealInnerProductSpace
 
 noncomputable def frozenScoreExt {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N) (p : Config N × ℝ) : Pos :=
   F.P.ω (‖(F.rel s p.1 i j F.α).2‖/scBf N) •
-    (score F.E.f (RepulsiveChaos.tpClamp F.E.T p.2) (xvPath (F:=F) s i p) -
-      score F.E.f (RepulsiveChaos.tpClamp F.E.T p.2) (xvPath (F:=F) s j p))
+    (F.E.s (RepulsiveChaos.tpClamp F.E.T p.2) (xvPath (F:=F) s i p) -
+      F.E.s (RepulsiveChaos.tpClamp F.E.T p.2) (xvPath (F:=F) s j p))
 
 set_option maxHeartbeats 600000 in
 theorem frozen_score_ext_meas {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N)
     (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (h : F.Setup s P Bs T pad Cf cf N)
     (hP : F.P.Ok) : Measurable (frozenScoreExt (F:=F) s i j) := by
-  let scorec : ℝ×Phase → Pos := fun p => score F.E.f (RepulsiveChaos.tpClamp F.E.T p.1) p.2
+  let scorec : ℝ×Phase → Pos := fun p => F.E.s (RepulsiveChaos.tpClamp F.E.T p.1) p.2
   have hp := h.env.data.pad_pos
-  have hsc : Continuous scorec := (RepulsiveChaos.tp_score_continuousOn h.env.data.toRepulsive).comp_continuous
+  have hsc : Continuous scorec := (h.env.vel.cont).comp_continuous
     (((RepulsiveChaos.tpClamp_continuous _).comp continuous_fst).prodMk continuous_snd)
     (fun p => by
       change (RepulsiveChaos.tpClamp F.E.T p.1,p.2) ∈ paddedWindow F.E.T pad ×ˢ univ
@@ -33,8 +35,8 @@ theorem frozen_score_ext_meas {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N)
 theorem frozen_score_ext_eq {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N) (p : Config N × ℝ)
     (ht : p.2∈Icc 0 F.E.T) :
     frozenScoreExt (F:=F) s i j p = F.coef s p.1 i j p.2 := by
-  unfold frozenScoreExt Pred.coef
-  rw [xv_path_eq s i p ht,xv_path_eq s j p ht,RepulsiveChaos.tpClamp_of_mem ht]
+  unfold frozenScoreExt
+  rw [ChaosF.S6.Pred.coef_eq_vel,xv_path_eq s i p ht,xv_path_eq s j p ht,RepulsiveChaos.tpClamp_of_mem ht]
 
 noncomputable def frozenMeanIntegrand {F : Pred} {N n : ℕ} (s : ℝ) (Zh : Config N)
     (M : Fin n → Fin N × Fin N) (ξ : Fin N → Pos) (Q : Finset (Fin n))

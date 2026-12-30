@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.TrjTransfer
+public import ChaosF.Gen.EnvGood
 public import ChaosF.Final.Proofs.TrjTopA
 public import ChaosF.Final.Proofs.TrjTopB1
 public import ChaosF.Final.Proofs.TrjLarge
@@ -68,7 +69,7 @@ theorem trt_good_of_Q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Bet
           charge N • coreForce ζ (coreRadius β N) ((particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1)
         - ChaosF.E f u (particleFlow ζ β u Z i).1‖) 0 T volume ≤ Cfr * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) :
     TrajectoryGood ζ β T C φ Z := by
-  obtain ⟨s, hsb, hsum⟩ := trt_gron_det_cut ζ hζ.smooth.continuousOn β T pad Cf cf hT f φ hf hφ N hN Z hZ Cfr Cnr hFq hNq
+  obtain ⟨s, hsb, hsum⟩ := trt_gron_det_cut ζ hζ.smooth.continuousOn β T pad Cf cf hT f φ hf.toBaseData hφ N hN Z hZ Cfr Cnr hFq hNq
   refine ⟨⟨s, hsb, ?_⟩, ?_⟩
   · exact hsum.trans (mul_le_mul_of_nonneg_right hC1 (Real.rpow_nonneg (Nat.cast_nonneg N) _))
   · intro r hr
@@ -92,22 +93,22 @@ theorem main_trajectories_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
       ∀ N : ℕ, 2 ≤ N → TrajectoryConclusion ζ β T pad C c f N := by
   obtain ⟨Kz, hKz, hKzb⟩ := Cutoff.exists_bound hζ
-  have hCb : CutoffBound (max C₀ Kz) ζ := hKzb.mono (le_max_right _ _)
-  have hCf0 : C₀ ≤ max C₀ Kz := le_max_left _ _
+  have hCb : CutoffBound (max (envPotC C₀) Kz) ζ := hKzb.mono (le_max_right _ _)
+  have hCf0 : C₀ ≤ max (envPotC C₀) Kz := (le_envPotC _).trans (le_max_left _ _)
   obtain ⟨A, Ct, ct, hA, hCt, hct, htr⟩ :=
-    trt_transfer hstop ζ hζ β hβ T pad (max C₀ Kz) c₀ hT hpad hCb
+    trt_transfer hstop ζ hζ β hβ T pad (max (envPotC C₀) Kz) c₀ hT hpad hCb
   have hA2 : 0 < A + 2 := by linarith
-  obtain ⟨Cs, hCs, mtS, N0S, hS⟩ := hsmall T pad (max C₀ Kz) c₀ (A + 2) hA2
-  obtain ⟨Cnr, hCnr, mtN, N0N, hN'⟩ := hnear T pad (max C₀ Kz) c₀ (A + 2) hA2
-  obtain ⟨Cl, hCl, mtL, N0L, hL⟩ := trj_large T pad (max C₀ Kz) c₀ (A + 2) hA2 hT
-  obtain ⟨Cfr, hCfr, mtF, N0F, hF⟩ := hfar T pad (max C₀ Kz) c₀ (A + 2) hA2
+  obtain ⟨Cs, hCs, mtS, N0S, hS⟩ := hsmall T pad (max (envPotC C₀) Kz) c₀ (A + 2) hA2
+  obtain ⟨Cnr, hCnr, mtN, N0N, hN'⟩ := hnear T pad (max (envPotC C₀) Kz) c₀ (A + 2) hA2
+  obtain ⟨Cl, hCl, mtL, N0L, hL⟩ := trj_large T pad (max (envPotC C₀) Kz) c₀ (A + 2) hA2 hT
+  obtain ⟨Cfr, hCfr, mtF, N0F, hF⟩ := hfar T pad (max (envPotC C₀) Kz) c₀ (A + 2) hA2
   obtain ⟨N₀p, hpart⟩ := partition_lengths_proof T hT
   obtain ⟨N₀t, hT0⟩ := htr (max (max mtS mtN + 1) (max mtL mtF + 1) + 1)
   obtain ⟨NN, hNNdef⟩ : ∃ NN : ℕ, NN = max (max N0S N0N) (max (max N0L N0F) (max N₀p N₀t)) := ⟨_, rfl⟩
-  obtain ⟨CC, hCCdef⟩ : ∃ CC : ℝ, CC = max (Real.exp ((1 + max C₀ Kz) * T) * (Cfr + Cnr)) (max Cs (max Cl 1)) :=
+  obtain ⟨CC, hCCdef⟩ : ∃ CC : ℝ, CC = max (Real.exp ((1 + max (envPotC C₀) Kz) * T) * (Cfr + Cnr)) (max Cs (max Cl 1)) :=
     ⟨_, rfl⟩
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = max CC (max Ct (Real.exp (ct * likelihoodScale NN))) := ⟨_, rfl⟩
-  have hC1 : Real.exp ((1 + max C₀ Kz) * T) * (Cfr + Cnr) ≤ C := by
+  have hC1 : Real.exp ((1 + max (envPotC C₀) Kz) * T) * (Cfr + Cnr) ≤ C := by
     rw [hCdef, hCCdef]
     exact (le_max_left _ _).trans (le_max_left _ _)
   have hC2 : max Cs (max Cl 1) ≤ C := by
@@ -123,9 +124,9 @@ theorem main_trajectories_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
   refine ⟨C, ct, hCpos, hct, fun f hf N hN2 => ?_⟩
   unfold ChaosF.TrajectoryConclusion
   intro φ hφ
-  have hfC : ChaosData T pad (max C₀ Kz) c₀ f := trt_chaosData_mono hf hCf0
-  have hE : ({ f := f, φ := φ, ζ := ζ, β := β, T := T } : Env).Good pad (max C₀ Kz) c₀ :=
-    ⟨hfC, hφ, hζ, hβ, hCb⟩
+  have hfC : ChaosData T pad (max (envPotC C₀) Kz) c₀ f := trt_chaosData_mono hf hCf0
+  have hE : ({ f := f, φ := φ, ζ := ζ, β := β, T := T } : Env).Good pad (max (envPotC C₀) Kz) c₀ :=
+    env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ hCb
   by_cases hNN : NN ≤ N
   · have hN1 : 1 ≤ N := by omega
     have hpar := hNN
@@ -151,7 +152,7 @@ theorem main_trajectories_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
       (hbound.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hCt' (Real.exp_nonneg _))))
     intro Z hg hB
     have hQ := not_not.1 hB
-    exact trt_good_of_Q ζ hζ β hβ T pad (max C₀ Kz) c₀ hT f φ hfC hφ N hN1 Z hg hl C Cs Cl Cfr Cnr hC1 hC2
+    exact trt_good_of_Q ζ hζ β hβ T pad (max (envPotC C₀) Kz) c₀ hT f φ hfC hφ N hN1 Z hg hl C Cs Cl Cfr Cnr hC1 hC2
       hQ.1.1 hQ.2.1 hQ.1.2 hQ.2.2
   · have hNlt : N < NN := not_le.1 hNN
     have hpm : likelihoodScale N ≤ likelihoodScale NN := by
@@ -167,7 +168,7 @@ theorem main_trajectories_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
       nlinarith [mul_le_mul_of_nonneg_right h1 hpos2.le]
     have : IsProbabilityMeasure (productLaw f 0 N) := by
       have hmem0 : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
-      exact fin_prod_prob (fin_dens_chaos hf hmem0) N
+      exact fin_prod_prob (fin_dens_chaos hf.toBaseData hmem0) N
     calc productLaw f 0 N {Z : Config N | ¬ TrajectoryGood ζ β T C φ Z}
         ≤ 1 := prob_le_one
       _ ≤ ENNReal.ofReal (C * Real.exp (-ct * likelihoodScale N)) := by

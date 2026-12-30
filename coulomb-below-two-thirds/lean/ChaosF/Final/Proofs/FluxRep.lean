@@ -43,21 +43,21 @@ lemma flr_pi_pair_null {n : ℕ} (S : Set (Phase × Phase)) (hS : MeasurableSet 
   exact Measure.pi_eval_preimage_null (fun _ : Fin (n + 1) => (volume : Measure Phase)) ha'
 
 lemma flr_fin1 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega)) := by
-  haveI := flx_prob ζ hζ β hf (by omega : 1 ≤ N) ht
+  haveI := flx_prob_base ζ hζ β hf (by omega : 1 ≤ N) ht
   unfold firstMarginal
   infer_instance
 
 lemma flr_fin2 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsFiniteMeasure (pairMarginal (N := N) ζ β f t (by omega)) := by
-  haveI := flx_prob ζ hζ β hf (by omega : 1 ≤ N) ht
+  haveI := flx_prob_base ζ hζ β hf (by omega : 1 ≤ N) ht
   unfold pairMarginal
   infer_instance
 
 lemma flr_pair_ac (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) :
     pairMarginal (N := N) ζ β f t (by omega) ≪ volume := by
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 2 := ⟨N - 2, by omega⟩
   intro s hs
@@ -70,7 +70,7 @@ lemma flr_pair_ac (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
   exact withDensity_absolutelyContinuous _ _ (flr_pi_pair_null _ (measurableSet_toMeasurable _ _) hT)
 
 lemma flr_first_ac (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) :
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (t : ℝ) :
     firstMarginal (N := N) ζ β f t (by omega) ≪ volume := by
   intro s hs
   have hT : (volume : Measure Phase) (toMeasurable (volume : Measure Phase) s) = 0 := by
@@ -222,7 +222,7 @@ noncomputable def flr_J (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ
 
 /-- Duality step: `∫ <psi, A> = ∫ <psi(w.1), K_eps(w.1.1 - w.2.1)> d F^(2)`. -/
 theorem flr_step2 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     (ψ : Phase → Pos) (hψ : Measurable ψ) {B : ℝ} (hB : ∀ z, ‖ψ z‖ ≤ B) :
     ∫ z, inner ℝ (ψ z) (flr_A ζ β f t hN z) =
       ∫ w, inner ℝ (ψ w.1) (coreForce ζ (coreRadius β N) (w.1.1 - w.2.1))
@@ -282,7 +282,7 @@ theorem flr_step2 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c�
 
 /-- The representation `flx_Rep` at one time `t` for the flux `flr_J`. -/
 theorem flr_rep (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     {M : ℝ} (hM : 0 ≤ M)
     (hρ : ∀ᵐ y ∂(volume : Measure Pos), flx_rhoN ζ β f N hN t y ≤ ENNReal.ofReal M) :
     flx_Rep ζ β f N hN t (flr_J ζ β f t hN) := by
@@ -368,16 +368,26 @@ theorem flr_rep (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀
 
 
 /-- F1 + F2: the flux `J_N(t)` exists with the representation (`fluxField` is finite since the spatial density is bounded, by F5/F6). -/
-theorem flx_F12_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ) (hF6 : flx_F6Stmt ζ β T pad C₀ c₀)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) :
+theorem flx_F12_proofG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hF6 : flx_F6StmtG ζ β T Cls)
+    (f : ℝ → Phase → ℝ) (hfC : Cls f) (N : ℕ) (hN : 2 ≤ N) :
     ∃ J : ℝ → Phase → Pos, ∀ t ∈ Icc 0 T, flx_Rep ζ β f N hN t (J t) := by
   obtain ⟨C, hC, hbound⟩ := hF6
+  have hf := hCls f hfC
   refine ⟨fun t => flr_J ζ β f t hN, fun t ht => ?_⟩
   have hp : 0 ≤ likelihoodScale N := by
     unfold likelihoodScale
     positivity
   have hM : 0 ≤ C * (1 + (N : ℝ) ^ (1 / 2 : ℝ) * likelihoodScale N) :=
     mul_nonneg hC.le (add_nonneg zero_le_one (mul_nonneg (by positivity) hp))
-  exact flr_rep ζ hζ β hf hN ht hM (hbound f hf N hN t ht).2
+  exact flr_rep ζ hζ β hf hN ht hM (hbound f hfC N hN t ht).2
+
+/-- F1 + F2 for `ChaosData` (corollary of `flx_F12_proofG`). -/
+theorem flx_F12_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (hF6 : flx_F6Stmt ζ β T pad C₀ c₀) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) (hN : 2 ≤ N) :
+    ∃ J : ℝ → Phase → Pos, ∀ t ∈ Icc 0 T, flx_Rep ζ β f N hN t (J t) :=
+  flx_F12_proofG ζ hζ β hβ T pad C₀ c₀ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+    ((flx_F6Stmt_iff ζ β T pad C₀ c₀).1 hF6) f hf N hN
 
 end ChaosF.Proofs

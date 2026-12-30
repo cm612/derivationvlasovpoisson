@@ -18,7 +18,7 @@ lemma flx_norm_comm (x y : Pos) :
   rw [flx_kernel_norm, flx_kernel_norm, norm_sub_rev]
 
 /-- Sup bound of the kernel against the first-marginal density: `sup_y int rho_N(x) |K(y-x)| dx <= C (1+p)`. -/
-lemma flx_sup_pt (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f)
+lemma flx_sup_pt (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f)
     {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) {C6 Cr : ℝ} (hC6 : 0 ≤ C6) (hCr : 0 ≤ Cr)
     [IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega))]
     (hex : ∫⁻ x in {x : Pos | 2 * flx_rhot f t x < flx_rhoN ζ β f N hN t x}, flx_rhoN ζ β f N hN t x ≤
@@ -189,7 +189,7 @@ lemma flx_toReal_le_of {g : Pos → ENNReal} {K : ℝ} (hK : 0 ≤ K)
 
 /-- Bound of `flx_B` by the sup bound and the L1 distance of the densities. -/
 lemma flx_B_le_sup (ζ : ℝ → ℝ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T)
     [IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega))]
     (hPac : (firstMarginal (N := N) ζ β f t (by omega)).map Prod.fst ≪ volume)
     {Mρ Cr Sb : ℝ} (hSb : 0 ≤ Sb)
@@ -335,9 +335,10 @@ lemma flx_exp_bound_gen {a CS CM : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 1 / 9) (hCS 
         mul_le_mul_of_nonneg_right (by linarith) hWn
 
 /-- Statement F7: `int rho_N |E_N - E_t| <= C N^(-1/3)`, with the constants of F5, F6 and `hM`. -/
-theorem flx_F7_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
-    (hM : flx_Main ζ β T pad C₀ c₀) (hF5 : flx_F5Stmt ζ β T pad C₀ c₀)
-    (hF6 : flx_F6Stmt ζ β T pad C₀ c₀) : flx_F7Stmt ζ β T pad C₀ c₀ := by
+theorem flx_F7_proofG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hM : flx_MainG ζ β T Cls) (hF5 : flx_F5StmtG ζ β T Cls)
+    (hF6 : flx_F6StmtG ζ β T Cls) : flx_F7StmtG ζ β T Cls := by
   obtain ⟨C6, hC6, hF6f⟩ := hF6
   obtain ⟨CM, cM, hCM, -, hMf⟩ := hM
   have hI0 : 0 ≤ ∫ v : Pos, Real.exp (-c₀ * ‖v‖) := integral_nonneg fun v => (Real.exp_pos _).le
@@ -356,12 +357,13 @@ theorem flx_F7_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     have := mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hCS0) (Real.sqrt_nonneg (2 * CM))
     linarith
   refine ⟨2 * CS * Real.sqrt (2 * CM) + 1, hCB0, ?_⟩
-  intro f hf N hN t ht
+  intro f hfC N hN t ht
+  have hf := hCls f hfC
   haveI : IsFiniteMeasure (firstMarginal (N := N) ζ β f t (by omega)) := by
-    haveI := flx_prob ζ hζ β hf (by omega : 1 ≤ N) ht
+    haveI := flx_prob_base ζ hζ β hf (by omega : 1 ≤ N) ht
     unfold firstMarginal; infer_instance
-  have hMN := hMf f hf N hN
-  have hK := flx_marg_kl ζ hζ β hf hN ht hMN
+  have hMN := hMf f hfC N hN
+  have hK := flx_marg_kl_base ζ hζ β hf hN ht hMN
   have hfin : klDiv (firstMarginal (N := N) ζ β f t (by omega))
       (volume.withDensity (fun z => ENNReal.ofReal (f t z))) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hK
@@ -379,7 +381,7 @@ theorem flx_F7_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     rw [Measure.volume_eq_prod, integral_prod _ hint] at h1
     exact h1
   have hL1 := flx_L1 ζ hζ β hf hN ht hD0 hrt1 hKL hPac
-  obtain ⟨hex, hb6⟩ := hF6f f hf N hN t ht
+  obtain ⟨hex, hb6⟩ := hF6f f hfC N hN t ht
   have hCrt : ∀ y : Pos, ∫ v, f t (y, v) ≤ Cr := fun y => by
     have h := flx_rhot_le hf ht y
     unfold flx_rhot at h
@@ -406,5 +408,14 @@ theorem flx_F7_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
     flx_exp_bound_gen (a := 100315 * eta) (CS := CS) (CM := CM)
       (by unfold eta; norm_num) (by unfold eta; norm_num) hCS0 hCM.le hN
   exact hfin2.trans (ENNReal.ofReal_le_ofReal hexp)
+
+/-- Statement F7 for `ChaosData` (corollary of `flx_F7_proofG`). -/
+theorem flx_F7_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (hM : flx_Main ζ β T pad C₀ c₀) (hF5 : flx_F5Stmt ζ β T pad C₀ c₀)
+    (hF6 : flx_F6Stmt ζ β T pad C₀ c₀) : flx_F7Stmt ζ β T pad C₀ c₀ :=
+  (flx_F7Stmt_iff ζ β T pad C₀ c₀).2
+    (flx_F7_proofG ζ hζ β hβ T pad C₀ c₀ (ChaosData T pad C₀ c₀) (fun _ h => h.toBaseData)
+      ((flx_Main_iff ζ β T pad C₀ c₀).1 hM) ((flx_F5Stmt_iff ζ β T pad C₀ c₀).1 hF5)
+      ((flx_F6Stmt_iff ζ β T pad C₀ c₀).1 hF6))
 
 end ChaosF.Proofs

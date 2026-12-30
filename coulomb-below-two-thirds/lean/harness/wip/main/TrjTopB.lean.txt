@@ -1,0 +1,37 @@
+module
+
+public import ChaosF.Final.Proofs.TrjDefs
+
+/-! # Part F, `main_trajectories`: the deterministic Gronwall estimate (prefix `trt_`, file TrjTopB).
+
+For a good initial datum `Z` (an entire collision-free solution `γ(t) = particleFlow t Z`), the deviation
+`Δ_i(t) = γ_i(t) - φ t 0 (Z_i)` of a reference flow `φ` (`ReferenceFlow.deriv`) satisfies
+`‖Δ'‖ ≤ (1 + Lip) ‖Δ‖ + g_i`, `g_i = ‖F_i - E_u(X_i)‖`, with `Lip = Cf` the field bound of `ChaosData`.
+Gronwall then bounds `sup_t ‖Δ_i(t)‖` by `e^{(1+Cf)T} ∫_0^T g_i`, and summing over `i` the two integrals of the
+far and the near force give the bound `e^{(1+Cf)T}(Cfr + Cnr) N D`. -/
+
+@[expose] public section
+
+namespace ChaosF.Proofs
+
+open MeasureTheory Set Filter Classical Finset
+
+/-- **Gronwall (ii), deterministic.**  OPEN (not yet proved): the Gronwall inequality for the deviation `Δ_i`,
+using `ReferenceFlow.deriv`, the Lipschitz bound of `E f t` from `ChaosData.field_score_derivatives`, the
+interval integrability of the integrands of the far and near estimates, and the splitting of the force at `r_c`. -/
+theorem trt_gron_det (ζ : ℝ → ℝ) (β : ℝ) (T pad Cf cf : ℝ) (hT : 0 < T) (f : ℝ → Phase → ℝ)
+    (φ : ℝ → ℝ → Phase → Phase) (hf : ChaosData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
+    (N : ℕ) (hN : 1 ≤ N) (Z : Config N) (hZ : Z ∈ goodInitial ζ β) (Cfr Cnr : ℝ)
+    (hFar : intervalIntegral (fun u : ℝ => ∑ i : Fin N,
+      ‖∑ j ∈ (Finset.univ.erase i).filter (fun j => (N : ℝ) ^ (-(31 / 50 : ℝ)) ≤ ‖(particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1‖),
+          charge N • coreForce ζ (coreRadius β N) ((particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1)
+        - ChaosF.E f u (particleFlow ζ β u Z i).1‖) 0 T volume ≤ Cfr * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ)))
+    (hNear : intervalIntegral (fun u : ℝ => ∑ i : Fin N,
+      ∑ j ∈ (Finset.univ.erase i).filter (fun j => ‖(particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1‖ < (N : ℝ) ^ (-(31 / 50 : ℝ))),
+        charge N * ‖coreForce ζ (coreRadius β N) ((particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1)‖) 0 T volume
+      ≤ Cnr * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) :
+    ∃ s : Fin N → ℝ, (∀ i, ∀ t ∈ Icc 0 T, ‖particleFlow ζ β t Z i - φ t 0 (Z i)‖ ≤ s i) ∧
+      (N : ℝ)⁻¹ * ∑ i, s i ≤ Real.exp ((1 + Cf) * T) * (Cfr + Cnr) * (N : ℝ) ^ (-(1 / 3 : ℝ)) := by
+  sorry
+
+end ChaosF.Proofs

@@ -30,7 +30,7 @@ theorem wts_step {pad Cf cf : ℝ} (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (E
     (hdw : ∀ i ∈ S₀, ∀ j ∈ S₀, (∫ u in Icc I.a I.b, charge N / (max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖) ^ 2) ≤
       16 * I.pb E back (Z (I.from' back) i) (Z (I.from' back) j)) :
     |(I.work E (nearK E χ N) S Z - I.work E (nearK E χ N) S (I.ref E Z back)) - I.signedWork E Z (nearK E χ N) back S| ≤
-      Cf * (Q * Real.sqrt (scH N) * Fd + Q ^ 3 * (64 + 4 + (48 * Real.pi * wts_M Cf cf + C₄ + 2) + 12 * wts_M Cf cf * ballVol) *
+      Cf * (Q * Real.sqrt (scH N) * Fd + Q ^ 3 * (64 + 4 + (48 * Real.pi * wts_M Cf cf + C₄ + 2) + 108 * wts_M Cf cf * ballVol) *
         scH N * (1 + wts_y N * Real.sqrt (N * scH N))) := by
   have hN : 1 ≤ N := by omega
   have hn : (0:ℝ) < N := by exact_mod_cast (show 0 < N by omega)
@@ -236,25 +236,25 @@ theorem wts_step {pad Cf cf : ℝ} (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (E
     have t4 : 0 ≤ Q ^ 3 * h := mul_nonneg (pow_nonneg hQ0 _) h0.le
     have t5 : 0 ≤ Q ^ 3 * h * (64 * Y + 4 + K1) := mul_nonneg t4 (by positivity)
     nlinarith only [t1, t2, t3, t5]
-  have hG : M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum ≤
-      Q ^ 3 * (12 * M * ballVol) * h * (1 + y * Real.sqrt (N * h)) := by
+  have hG : 9 * M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum ≤
+      Q ^ 3 * (108 * M * ballVol) * h * (1 + y * Real.sqrt (N * h)) := by
     have hb : 0 ≤ ballVol := measureReal_nonneg
     have hty : scTau N * h ≤ y := hτh.trans hDy
-    have a1 : M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum = (12 * M * ballVol) * h * (scTau N * h) * Ssum := by ring
+    have a1 : 9 * M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum = (108 * M * ballVol) * h * (scTau N * h) * Ssum := by ring
     rw [a1]
-    have a2 : (12 * M * ballVol) * h * (scTau N * h) * Ssum ≤ (12 * M * ballVol) * h * y * (Q * Real.sqrt (N * h)) :=
+    have a2 : (108 * M * ballVol) * h * (scTau N * h) * Ssum ≤ (108 * M * ballVol) * h * y * (Q * Real.sqrt (N * h)) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hty (by positivity)) hSsum hSs0 (mul_nonneg (mul_nonneg (by positivity) h0.le) hy0.le)
     refine a2.trans ?_
-    have a3 : (12 * M * ballVol) * h * y * (Q * Real.sqrt (N * h)) = Q * ((12 * M * ballVol) * h * (y * Real.sqrt (N * h))) := by ring
-    have a4 : Q ^ 3 * (12 * M * ballVol) * h * (1 + y * Real.sqrt (N * h)) =
-        Q ^ 3 * ((12 * M * ballVol) * h * (1 + y * Real.sqrt (N * h))) := by ring
+    have a3 : (108 * M * ballVol) * h * y * (Q * Real.sqrt (N * h)) = Q * ((108 * M * ballVol) * h * (y * Real.sqrt (N * h))) := by ring
+    have a4 : Q ^ 3 * (108 * M * ballVol) * h * (1 + y * Real.sqrt (N * h)) =
+        Q ^ 3 * ((108 * M * ballVol) * h * (1 + y * Real.sqrt (N * h))) := by ring
     rw [a3, a4]
     have a5 : 0 ≤ y * Real.sqrt (N * h) := mul_nonneg hy0.le (Real.sqrt_nonneg _)
     refine mul_le_mul hQQ3 (mul_le_mul_of_nonneg_left (by linarith only) (by positivity)) ?_ (pow_nonneg hQ0 _)
     exact mul_nonneg (mul_nonneg (by positivity) h0.le) a5
   have hCf : 0 ≤ Cf := hE.data.C_pos.le
   have e1 : Cf * sm * Fd = Cf * (Q * Real.sqrt h * Fd) := by rw [hsm]; ring
-  have e2 : Cf * (M * (2 * (3 * ballVol * (2 * scTau N)))) * h * h * Ssum = Cf * (M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum) := by ring
+  have e2 : 9 * Cf * (M * (2 * (3 * ballVol * (2 * scTau N)))) * h * h * Ssum = Cf * (9 * M * (2 * (3 * ballVol * (2 * scTau N))) * h * h * Ssum) := by ring
   rw [e1, e2, ← mul_add, ← mul_add]
   refine mul_le_mul_of_nonneg_left ?_ hCf
   refine (add_le_add (add_le_add hsum le_rfl) hG).trans (le_of_eq ?_)
