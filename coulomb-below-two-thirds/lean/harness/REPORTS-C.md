@@ -3522,3 +3522,7 @@ Part B, M3.IntegralDrift. mthree_drift_pointwise_of_velocity hb hα hΦ hχ hC h
 ### 2026-12-30 15:39 UTC — Keep the explicit correction in the conditional N9 theorem
 
 Part B, M3.ExplicitRaw. mthree_explicit_raw hf hframe K sc scData χ S hS raw proves all seven estimates for the same truncated observable as a function of the raw certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:40 UTC — Define the time gate and predicted pair sums for E0
+
+Part B, Cut.CutDefs. cutPredictedSymbol accepts a general symbol. cutL, cutP and cutA keep the strict-pair convention and do not depend on transcost. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
