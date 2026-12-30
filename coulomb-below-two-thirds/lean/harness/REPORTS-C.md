@@ -3310,3 +3310,7 @@ Part B, M3.History. mthree_history_recovers hloc i proves exact recovery. mthree
 ### 2026-12-30 15:11 UTC — Separate the weighted visit and integrate a fractional time power
 
 Part B, M3.WeightedAux. mthree_weighted_inv_le bounds the singular factor by r^(−θ) u^(−1+θ) for any 0<θ<1. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Prove joint measurability of both marked derivatives
+
+Part B, M3.MarkMeasurable. mthree_measurable_fderiv uses finite-dimensional difference quotients. The two velocity specializations apply also to higher derivatives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
