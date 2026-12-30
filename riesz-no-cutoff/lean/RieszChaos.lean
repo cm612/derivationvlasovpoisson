@@ -105,6 +105,8 @@ public import RieszChaos.ProofsB.S10.S10Rows
 public import RieszChaos.ProofsB.S10.RowControl
 public import RieszChaos.ProofsB.S10.Corrected.Transport
 public import RieszChaos.ProofsB.S10.Corrected.Commutation
+public import RieszChaos.ProofsB.S10.Counterexample.BoundaryCounterexample
+public import RieszChaos.ProofsB.S10.Counterexample.CornerTs
 public import RieszChaos.ProofsB.S10.S10RowWbpMain
 public import RieszChaos.ProofsB.S10.AllR.S10Tail
 public import RieszChaos.ProofsB.S10.R0.S10RowsR0Fields
