@@ -3418,3 +3418,7 @@ Part B, M3.MomentRows. mthree_moment_rows scData hf hα hα2 hd hχ hΦ hC hη c
 ### 2026-12-30 15:25 UTC — Transfer the common envelope estimates to dominated functions
 
 Part B, M3.MomentLift. mthree_moment_lift gives the scaled mass, column, square and weighted inequalities. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Prove time integrability of the shell derivative majorant
+
+Part B, M3.MajorIntegral. mthree_major_integrable hf hΦ hC hr hh hh1 hs x y k handles every mark pair and finite derivative order. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
