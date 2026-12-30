@@ -42,7 +42,7 @@ theorem smc_pair_prob {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : 
 theorem smc_prod_ac {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) :
     productLaw f 0 N ≪ (volume : Measure (Config N)) := by
   have hmeas : Measurable (f 0) :=
-    (fin_dens_chaos hf (t := 0) ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩).meas
+    (fin_dens_chaos hf.toBaseData (t := 0) ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩).meas
   have e : productLaw f 0 N = (volume : Measure (Config N)).withDensity
       (fun Z => ∏ i, ENNReal.ofReal (f 0 (Z i))) :=
     CoulombCutoff.initialLaw_eq_withDensity (N := N) hmeas

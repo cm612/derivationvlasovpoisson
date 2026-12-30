@@ -3,6 +3,8 @@ module
 public import ChaosF.Section4.FrameDefs
 public import ChaosF.Section2.Proofs.ExtKernel
 public import RepulsiveChaos.Likelihood.Identity
+public import ChaosF.Gen.KernelVel
+public import ChaosF.Gen.EnvVel
 
 /-! # Part F, Section 9: near-field score projections (L11196) -/
 
@@ -124,12 +126,46 @@ lemma omi_forceMean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   rw [norm_smul]
   exact mul_le_mul_of_nonneg_right (rho_bound' hf ht (x - y)) (norm_nonneg _)
 
-/-- The centering terms are each bounded by the near-force mean times the score bound. -/
+/-- The mean over the marks of a nonnegative kernel, shifted by `x`, is at most `D` times its integral. -/
+lemma omi_shift_mean_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (g : Pos → ℝ) (hg0 : ∀ y, 0 ≤ g y) (hgi : Integrable g) (hgm : Measurable g) {M : ℝ}
+    (hgb : ∀ y, g y ≤ M) (x : Pos) :
+    ∫ a : Phase, g (x - a.1) ∂(markLaw f t) ≤ (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * ∫ y, g y := by
+  have hd := DensData.of_repulsive hf
+  have hk : Measurable (fun a : Phase => g (x - a.1)) := hgm.comp (measurable_const.sub measurable_fst)
+  have hint : Integrable (fun a : Phase => f t a * g (x - a.1)) (volume : Measure Phase) := by
+    refine Integrable.mono' ((phase_probability_integrable hf ht).norm.mul_const M)
+      ((dens_contDiff hf ht).continuous.aestronglyMeasurable.mul hk.aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun a => ?_)
+    rw [norm_mul, Real.norm_of_nonneg (hg0 _)]
+    exact mul_le_mul_of_nonneg_left (hgb _) (norm_nonneg _)
+  rw [gen_markLaw_integral_eq hd ht]
+  rw [Measure.volume_eq_prod] at hint ⊢
+  rw [integral_prod _ hint]
+  have hρ (y : Pos) : CoulombCutoff.spatialDensity f t y ≤ |Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖)) :=
+    (le_abs_self _).trans (by rw [← Real.norm_eq_abs]; exact rho_bound' hf ht y)
+  have hρ0 (y : Pos) : 0 ≤ CoulombCutoff.spatialDensity f t y :=
+    integral_nonneg fun v => (hd.positive t ht (y, v)).le
+  have hgi' : Integrable (fun y : Pos => (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * g (x - y)) :=
+    (hgi.comp_sub_left x).const_mul _
+  calc ∫ y : Pos, ∫ v : Pos, f t (y, v) * g (x - (y, v).1)
+      = ∫ y : Pos, CoulombCutoff.spatialDensity f t y * g (x - y) := by
+        congr 1; funext y
+        show ∫ v : Pos, f t (y, v) * g (x - y) = _
+        rw [integral_mul_const]; rfl
+    _ ≤ ∫ y : Pos, (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * g (x - y) :=
+        integral_mono_of_nonneg (Filter.Eventually.of_forall fun y => mul_nonneg (hρ0 y) (hg0 _)) hgi'
+          (Filter.Eventually.of_forall fun y => mul_le_mul_of_nonneg_right (hρ y) (hg0 _))
+    _ = (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * ∫ y, g y := by
+        rw [integral_const_mul, integral_sub_left_eq_self]
+
+/-- The centering terms are each bounded by the near-force mean and the velocity term times the scale. -/
 theorem omi_near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ u ∈ Icc 0 T, ∀ z z' : Phase,
-      |centredScore E.f (nearK E χ N) u z z' - pairScore E.f (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖) := by
+      |centredS E.s E.f (nearK E χ N) u z z' - pairS E.s (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖) := by
   let D := |Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))
-  let C := 2 * |Cf| * (12 * Real.pi * D) + 1
+  let C := 6 * |Cf| * (12 * Real.pi * D) + 1
   have hD : 0 ≤ D := mul_nonneg (abs_nonneg _) (integral_nonneg fun _ => (Real.exp_pos _).le)
   have hC : 0 < C := by dsimp [C]; positivity
   refine ⟨C, hC, 2, ?_⟩
@@ -137,6 +173,10 @@ theorem omi_near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
   have hf : RepulsiveData T pad Cf cf E.f := by
     rw [← hT]
     exact hE.data.toRepulsive
+  have hd : DensData T pad Cf cf E.f := DensData.of_repulsive hf
+  have hs : VelData T pad |Cf| E.s := by
+    rw [← hT]
+    exact hE.vel.mono (le_abs_self Cf)
   have hpad : t ∈ paddedWindow T pad := by
     change -pad < t ∧ t < T + pad
     constructor <;> linarith [ht.1, ht.2, hf.pad_pos]
@@ -157,39 +197,41 @@ theorem omi_near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
   obtain ⟨hKi, hKr⟩ := omi_near_l1 hχ hE.cut hε hR hKm
   have hmean (x : Pos) : ‖forceMean K E.f t x‖ ≤ D * (12 * Real.pi * R) :=
     (omi_forceMean hf hpad K hKm hKi hKb x).trans (mul_le_mul_of_nonneg_left hKr hD)
-  have hscore (w : Phase) : ‖score E.f t w‖ ≤ Cf := by
-    have hw := hf.field_score_derivatives t hpad w 0 (by norm_num)
-    simp only [norm_iteratedFDeriv_zero] at hw
-    exact (le_add_of_nonneg_left (norm_nonneg _)).trans hw
-  have hinner (w : Phase) : ‖inner ℝ (score E.f t w) (forceMean K E.f t w.1)‖
-      ≤ |Cf| * (D * (12 * Real.pi * R)) := by
-    rw [Real.norm_eq_abs]
-    exact (abs_real_inner_le_norm _ _).trans
-      (mul_le_mul ((hscore w).trans (le_abs_self _)) (hmean w.1) (norm_nonneg _) (abs_nonneg _))
-  have hfacts := RepulsiveChaos.centredScore_facts hf K hKm hKo
-    ⟨4 / (E.ε N) ^ 2, by positivity, hKb⟩ t hpad
-  have hcol : (∫ w, pairScore E.f K t w z' ∂markLaw E.f t) =
-      inner ℝ (score E.f t z') (forceMean K E.f t z'.1) := by
-    calc
-      _ = ∫ w, pairScore E.f K t z' w ∂markLaw E.f t := by
-        apply integral_congr_ae
-        exact Filter.Eventually.of_forall (fun w =>
-          RepulsiveChaos.pairScore_symm E.f K hKo t w z')
-      _ = _ := (hfacts.2.1 z').2
-  change |centredScore E.f K t z z' - pairScore E.f K t z z'| ≤ C * R * (1 + ‖z.2‖ + ‖z'.2‖)
-  rw [← Real.norm_eq_abs]
-  unfold centredScore centreKernel
-  rw [hfacts.2.2.1, add_zero, (hfacts.2.1 z).2, hcol]
-  let A := inner ℝ (score E.f t z) (forceMean K E.f t z.1)
-  let B := inner ℝ (score E.f t z') (forceMean K E.f t z'.1)
-  change ‖pairScore E.f K t z z' - A - B - pairScore E.f K t z z'‖ ≤ _
-  rw [show pairScore E.f K t z z' - A - B - pairScore E.f K t z z' = -A - B by ring]
-  calc
-    ‖-A - B‖ ≤ ‖A‖ + ‖B‖ := by simpa only [norm_neg] using (norm_sub_le (-A) B)
-    _ ≤ |Cf| * (D * (12 * Real.pi * R)) + |Cf| * (D * (12 * Real.pi * R)) :=
-      add_le_add (hinner z) (hinner z')
-    _ = (2 * |Cf| * (12 * Real.pi * D)) * R := by ring
-    _ ≤ C * R := mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) hR.le
+  have hvel (x : Pos) : ‖velMean E.s E.f K t x‖ ≤ |Cf| * (D * (12 * Real.pi * R)) := by
+    refine (gen_velMean_norm_le hd hs hpad K hKm _ hKb x).trans (mul_le_mul_of_nonneg_left ?_ (abs_nonneg _))
+    exact (omi_shift_mean_le hf hpad (fun y => ‖K y‖) (fun y => norm_nonneg _) hKi.norm hKm.norm hKb x).trans
+      (mul_le_mul_of_nonneg_left hKr hD)
+  have hproj (z : Phase) : ‖projS E.s E.f K t z‖ ≤ 2 * (|Cf| * (D * (12 * Real.pi * R))) := by
+    rw [gen_projS_eq hd hs hpad K hKm _ hKb z]
+    have hin : ‖inner ℝ (E.s t z) (forceMean K E.f t z.1)‖ ≤ |Cf| * (D * (12 * Real.pi * R)) := by
+      rw [Real.norm_eq_abs]
+      exact (abs_real_inner_le_norm _ _).trans
+        (mul_le_mul (hs.norm_le hpad z) (hmean z.1) (norm_nonneg _) (abs_nonneg _))
+    refine (norm_sub_le _ _).trans ?_
+    linarith [hvel z.1]
+  have hmeanS : ‖projMeanS E.s E.f K t‖ ≤ 2 * (|Cf| * (D * (12 * Real.pi * R))) := by
+    have := gen_markLaw_prob hd hpad
+    unfold projMeanS
+    have h := norm_integral_le_of_norm_le_const (μ := markLaw E.f t)
+      (C := 2 * (|Cf| * (D * (12 * Real.pi * R)))) (Filter.Eventually.of_forall fun z => hproj z)
+    simpa using h
+  have hKo' := hKo
+  change |centredS E.s E.f K t z z' - pairS E.s K t z z'| ≤ C * R * (1 + ‖z.2‖ + ‖z'.2‖)
+  have hcs : centredS E.s E.f K t z z' - pairS E.s K t z z' =
+      -projS E.s E.f K t z - projS E.s E.f K t z' + projMeanS E.s E.f K t := by
+    rw [gen_centred_eq_pieces E.s E.f K hKo' t z z']
+    ring
+  rw [hcs, ← Real.norm_eq_abs]
+  have hsum : 6 * (|Cf| * (D * (12 * Real.pi * R))) ≤ C * R := by
+    dsimp [C]
+    have hq : 0 ≤ |Cf| * (D * (12 * Real.pi * R)) := by positivity
+    nlinarith
+  calc ‖-projS E.s E.f K t z - projS E.s E.f K t z' + projMeanS E.s E.f K t‖
+      ≤ ‖-projS E.s E.f K t z - projS E.s E.f K t z'‖ + ‖projMeanS E.s E.f K t‖ := norm_add_le _ _
+    _ ≤ (‖projS E.s E.f K t z‖ + ‖projS E.s E.f K t z'‖) + ‖projMeanS E.s E.f K t‖ :=
+        add_le_add ((norm_sub_le _ _).trans (by rw [norm_neg])) le_rfl
+    _ ≤ 6 * (|Cf| * (D * (12 * Real.pi * R))) := by linarith [hproj z, hproj z', hmeanS]
+    _ ≤ C * R := hsum
     _ ≤ C * R * (1 + ‖z.2‖ + ‖z'.2‖) :=
       le_mul_of_one_le_right (mul_nonneg hC.le hR.le) (by linarith [norm_nonneg z.2, norm_nonneg z'.2])
 

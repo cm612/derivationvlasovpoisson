@@ -183,8 +183,8 @@ theorem flf_good (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRang
   have hNa : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hNb : N₃ ≤ N := le_trans (le_max_right _ _) hN
   have hN1 : 1 ≤ N := by omega
-  obtain ⟨G₁, hG₁, hsum₁⟩ := h1 f hf N hNa hN2 t ht
-  obtain ⟨G₂, hG₂, hsum₂⟩ := h3 f hf N hNb hN2 t ht (coreRadius β N) (flf_eps_ge hβ hN1)
+  obtain ⟨G₁, hG₁, hsum₁⟩ := h1 f hf.toBaseData N hNa hN2 t ht
+  obtain ⟨G₂, hG₂, hsum₂⟩ := h3 f hf.toBaseData N hNb hN2 t ht (coreRadius β N) (flf_eps_ge hβ hN1)
     (flf_eps_le_D hβ hN1) (flf_kap N (coreRadius β N)) (flf_kap_meas _ _) (flf_kap_nonneg _ _)
     (flf_kap_symm _ _) (flf_kap_le _ _) (flf_kap_zero _ _)
   refine ⟨G₁ ∩ G₂, flf_union ha hN1 hG₁ hG₂, ?_⟩

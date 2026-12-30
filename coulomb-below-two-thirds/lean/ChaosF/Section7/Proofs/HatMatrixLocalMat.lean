@@ -8,8 +8,6 @@ public import ChaosF.Section7.Proofs.MatrixConstants
 namespace ChaosF.Proofs
 open Set Finset MeasureTheory S6 S7 Classical
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-
 /-- The three exact PropSums fields needed for the deterministic
 coincidence cases. W1 supplies these; the exterior clause is irrelevant
 to the matrix estimate. -/
@@ -26,6 +24,7 @@ structure HatMatrixPrior {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N)
     Ww F L false Z Y κ z (Icc L.I.b L.T') i j*∑ k∈(S.erase i).erase j,Tw F L false Z (Icc F.α F.θ) i k*
       (bn F L false Z S₀ i k+bn F L false Z S₀ j k)≤A*(N*scTau N*(charge N*scTau N+charge N*scTau N*L.I.h/scRf N))
 
+set_option maxHeartbeats 800000 in
 theorem hat_matrix_prior_mono {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N)
     (Y : Fin N→Fin N→ℝ→Pos) (κ A B : ℝ) (S₀ S : Finset (Fin N)) (hAB : A≤B) (hh : 0≤L.I.h)
     (h : HatMatrixPrior F L Z Y κ A S₀ S) : HatMatrixPrior F L Z Y κ B S₀ S :=
@@ -33,6 +32,7 @@ theorem hat_matrix_prior_mono {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N
     fun z hz=>(h.partner z hz).trans (mul_le_mul_of_nonneg_right hAB (sq_nonneg _)),
     fun z hz=>(h.repeated z hz).trans (mul_le_mul_of_nonneg_right hAB (by unfold charge scTau scRf powScale; positivity))⟩
 
+set_option maxHeartbeats 800000 in
 theorem hat_matrix_prepare_bounds {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N)
     (Y : Fin N→Fin N→ℝ→Pos) (κ z χK ProbeK SmallK A : ℝ)
     (S₀ S : Finset (Fin N)) (hN : 2≤N) (hh : 0<L.I.h)
@@ -70,6 +70,7 @@ theorem hat_matrix_prepare_bounds {N : ℕ} (F : Pred) (L : Restart N) (Z : Conf
     have H2 := hSmall.trans (mul_le_mul_of_nonneg_right hSmallK (by positivity))
     exact H.trans ((add_le_add H1 H2).trans_eq (by ring))
 
+set_option maxHeartbeats 800000 in
 /-- Exact frozen mat field, given the common normalized inputs. -/
 theorem hat_matrix_local_final {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N)
     (Y : Fin N→Fin N→ℝ→Pos) (κ Λ Λ₀ Λ₁ A : ℝ)

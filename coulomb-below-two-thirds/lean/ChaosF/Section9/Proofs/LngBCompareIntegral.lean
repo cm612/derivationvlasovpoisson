@@ -2,6 +2,8 @@ module
 
 public import ChaosF.Section9.Proofs.LngBComparePoint
 public import ChaosF.Section9.Proofs.LngBCompareAlign
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section9.Proofs.LongVelBridge
 
 /-! # Integral of the difference of the two score sums -/
 
@@ -18,11 +20,11 @@ variable {N : ℕ} {pad Cf cf : ℝ} {r : RunConst} {E : Env}
 lemma lngB_compare_score_int (hN : 2 ≤ N) (ho : Over pad Cf cf r E R Z te g D)
     (S : ℕ → Finset (Fin N)) :
     IntervalIntegrable (fun u => charge N * pairSum (S ⌊(D.t₀ + u) / blockLen E.T N⌋₊)
-      (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u)) volume 0 D.tf := by
+      (pairS E.s (E.K N) (D.t₀ + u)) (D.γ u)) volume 0 D.tf := by
   let d := blockLen E.T N
   let a := startOf (longLen E.T N) g
   let b := endOf (longLen E.T N) te g
-  let F := fun (l : ℕ) t => charge N * pairSum (S l) (pairScore E.f (E.K N) t) (Z t)
+  let F := fun (l : ℕ) t => charge N * pairSum (S l) (pairS E.s (E.K N) t) (Z t)
   let W := fun t => F ⌊t / d⌋₊ t
   have hd : 0 < d := (lngA_ready_len ho.good.data.T_pos hN).1
   obtain ⟨ha, hab, hbte, _⟩ := lngA_ready_times ho.good.data.T_pos hN ho.te_mem ho.idx
@@ -66,7 +68,7 @@ theorem lngB_compare_integral (hN : 2 ≤ N) (ho : Over pad Cf cf r E R Z te g D
       ring
     exact ⟨add_nonneg hD.start.1 hu.1, (add_le_add_right hu.2 D.t₀).trans
       (he.le.trans (hend.trans ho.te_mem.2))⟩
-  rw [lngB_compare_align hN ho, setWork]
+  rw [lngB_compare_align hN ho, setWork_eq_vel]
   unfold oldU
   rw [← intervalIntegral.integral_sub ha hb, ← Real.norm_eq_abs]
   refine (intervalIntegral.norm_integral_le_integral_norm hD.range.1).trans ?_

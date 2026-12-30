@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.Proofs.WpoJ
+public import ChaosF.Final.Proofs.WeaMain
 public import ChaosF.Final.Proofs.ThcCont
 public import ChaosF.Final.Proofs.WpoC
 public import ChaosF.Section2.Proofs.LikStopTimeFacts
@@ -165,7 +166,7 @@ theorem wpo_double_sum_bound {N : ℕ} (t : Fin N → Fin N → ℝ) {c : ℝ} (
 
 /-- `wpo_Q_close`: the centred pair sum of the mollified test is `C_N δ`-close to that of the test. -/
 theorem wpo_Q_close (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 1 ≤ N)
+    (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 1 ≤ N)
     {η : Phase → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η) (hη0 : ∀ y, 0 ≤ η y)
     (hint : ∫ y : Phase, η y = 1) {δ : ℝ} (hδ : 0 ≤ δ) (hsupp : ∀ y : Phase, δ < ‖y‖ → η y = 0)
     {t : ℝ} (ht : t ∈ Icc 0 T) (Z : Config N) :
@@ -183,7 +184,7 @@ theorem wpo_Q_close (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ 
     rwa [norm_iteratedFDeriv_one] at h
   -- the density at time t
   have hf0 : ∀ w, 0 ≤ f t w := fun w => (hf.positive t hmem w).le
-  have hfc : Continuous (f t) := lk_sp_slice_cont hf hmem
+  have hfc : Continuous (f t) := wea_slice_cont hf hmem
   have hfi : Integrable (f t) := (hf.probability t hmem).1
   have hf1 : ∫ w, f t w = 1 := (hf.probability t hmem).2
   -- the mollified velocity gradient and the velocity gradient

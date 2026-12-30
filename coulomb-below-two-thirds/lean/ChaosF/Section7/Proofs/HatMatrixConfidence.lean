@@ -7,13 +7,13 @@ namespace ChaosF.Proofs
 open Set Metric MeasureTheory S6 S7 Classical
 open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-
+set_option maxHeartbeats 800000 in
 theorem hat_matrix_coarse_weight_symm {N : ℕ} (F : Pred) (s Cf : ℝ) (z w : Phase) :
     matrixCoarseWeight F N s Cf z w=matrixCoarseWeight F N s Cf w z := by
   unfold matrixCoarseWeight
   rw [coarseEncounter_symm F N s _ _ Cf z w]
 
+set_option maxHeartbeats 800000 in
 /-- The uniform weighted confidence test now takes only a local
 majorant for the physical weight. The multiplier gate, all time and
 radius restrictions, and the hatted density factor are discharged. -/

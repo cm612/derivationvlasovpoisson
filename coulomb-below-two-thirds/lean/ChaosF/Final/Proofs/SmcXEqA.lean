@@ -89,7 +89,7 @@ lemma smx_e_good_ae (β : ℝ) {K : Pos → Pos} {CK ε : ℝ} (hK : smx_Force �
     unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
   have hnull : volume (General.goodInitial (N := N) (K))ᶜ = 0 :=
     (ChaosF.BarrierProofs.bf_flow_general _ (hK.flow) N hN).2.1
-  have h0 : fin_Dens f 0 := fin_dens_chaos hf (smx_h0 hf)
+  have h0 : fin_Dens f 0 := fin_dens_chaos hf.toBaseData (smx_h0 hf)
   have hlaw : productLaw f 0 N =
       (volume : Measure (Config N)).withDensity (fun Z => ∏ i, ENNReal.ofReal (f 0 (Z i))) :=
     CoulombCutoff.initialLaw_eq_withDensity h0.meas

@@ -5,6 +5,8 @@ public import ChaosF.Section4.Proofs.PointwiseContinuity
 public import ChaosF.Section4.Proofs.MissContinuous
 public import ChaosF.Section6.Proofs.RestoreCoreRegular
 public import RepulsiveChaos.Likelihood.TransportProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `signed_to_triple`, P1: the exact identity (Taylor's formula with integral remainder for `X_i - \bar X_i`) -/
 
@@ -70,13 +72,14 @@ theorem stt_H_cont {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : ℝ
     unfold stt_r powScale
     exact mul_pos hε (Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _)
   have hz (k : Fin N) : ContinuousOn (fun t => I.path E back t (Z (I.from' back) k)) (Icc I.a I.b) := stt_ref_cont hE Z I ht back k
-  have hs (k : Fin N) : ContinuousOn (fun t => score E.f t (I.path E back t (Z (I.from' back) k))) (Icc I.a I.b) := by
-    have h := RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive
+  have hs (k : Fin N) : ContinuousOn (fun t => E.s t (I.path E back t (Z (I.from' back) k))) (Icc I.a I.b) := by
+    have h := hE.vel.cont
     exact h.comp (continuousOn_id.prodMk (hz k)) fun t ht' => ⟨stt_sub_window hE I ht ht', mem_univ _⟩
   have hy : ContinuousOn (fun t => (I.path E back t (Z (I.from' back) i)).1 - (I.path E back t (Z (I.from' back) j)).1) (Icc I.a I.b) :=
     (hz i).fst.sub (hz j).fst
   have hD := (stt_sharp_cont hE hχ hε hr).comp_continuousOn hy
   have h := ((hs i).sub (hs j)).inner (𝕜 := ℝ) (hD.clm_apply hw)
+  simp only [Step.Hform_eq_vel]
   refine (continuousOn_const (c := charge N)).mul (h.congr fun t _ => ?_)
   simp only [Function.comp_apply, Pi.sub_apply]
   rw [show ((1 - χ (‖(I.path E back t (Z (I.from' back) i)).1 - (I.path E back t (Z (I.from' back) j)).1‖ / stt_r E N)) •
@@ -250,7 +253,7 @@ theorem stt_identity (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : ℝ
       rw [smul_smul, mul_div_cancel₀ _ hh.ne']
     change I.h * _ = Step.Hform N E χ (nearK E χ N) (stt_r E N) t _ _ (stt_duh I back (stt_Fout E χ Z I back i j) t)
     rw [← he]
-    unfold Step.Hform
+    simp only [Step.Hform_eq_vel]
     rw [map_smul, real_inner_smul_right]
     unfold stt_r
     ring
@@ -275,7 +278,7 @@ theorem stt_identity (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : ℝ
     refine intervalIntegral.integral_congr fun t htm => ?_
     rw [uIcc_of_le ht.order] at htm
     rw [hdev i j hji t htm]
-    unfold Step.Hform
+    simp only [Step.Hform_eq_vel]
     simp only [map_add, map_sub, inner_add_right, inner_sub_right]
     ring
   unfold stt_tAll stt_tLin

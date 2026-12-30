@@ -48,7 +48,7 @@ theorem smx_flow_joint {K : Pos → Pos} {CK ε : ℝ} (hK : smx_Force ε CK K) 
 /-- The density version of `F_N(t)` for a force with the flow kernel (`fin_density`, the datum at time `0`). -/
 theorem smx_dens_of {ε CK : ℝ} {K : Pos → Pos} (hK : smx_Force ε CK K) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
     (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) : General.DensityVersion K f N :=
-  fin_density hK.flow (fin_dens_chaos hf (⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩ :
+  fin_density hK.flow (fin_dens_chaos hf.toBaseData (⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩ :
     (0 : ℝ) ∈ paddedWindow T pad)) hN
 
 /-- `∑_i |F^K_i - E_t(X_i)|`, the particle gap for the force `K`. -/

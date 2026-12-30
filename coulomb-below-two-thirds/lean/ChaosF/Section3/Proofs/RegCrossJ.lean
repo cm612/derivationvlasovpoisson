@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section3.Proofs.RegCrossInt
+public import ChaosF.Gen.Defs
 
 /-! # Part F, Section 3: dyadic bounds for the absolute score work crossJ (prefix `rx_`) -/
 
@@ -18,18 +19,18 @@ lemma rx_F_nonneg {n : ℕ} (D : Block n) (u : ℝ) (i j : Fin n) : 0 ≤ D.F u 
   exact mul_nonneg (by unfold charge; positivity) (norm_nonneg _)
 
 /-- On a regular partner pair the score difference is at most `Cf (101/100) w_j`. -/
-lemma rx_score_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_score_pair {Cf cf Cs : ℝ} {s : ℝ → Phase → Pos} (hC : ChaosData T pad Cf cf f) (hs : VelData T pad Cs s) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin n) (hi : u ≤ H.entry D i) (hj : j ∈ H.partners D u i)
     (hw : sc eUm n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖) :
-    ‖score f (D.t₀ + u) (D.γ u i) - score f (D.t₀ + u) (D.γ u j)‖ ≤
-      Cf * (101 / 100 * ‖(D.γ 0 i).2 - (D.γ 0 j).2‖) := by
+    ‖s (D.t₀ + u) (D.γ u i) - s (D.t₀ + u) (D.γ u j)‖ ≤
+      Cs * (101 / 100 * ‖(D.γ 0 i).2 - (D.γ 0 j).2‖) := by
   have hmem := (rx_mem_partners D H).1 hj
   have hjent : u ≤ H.entry D j := ((rg_notmem_cur_iff D H j hu.2).1 hmem.1).2.le
   have htp : D.t₀ + u ∈ paddedWindow T pad :=
     ⟨by linarith [hD.start.1, hu.1, hC.pad_pos], by linarith [hD.start.2, hu.2, hpad]⟩
-  have hsl := RepulsiveChaos.shell_score_lip hC.toRepulsive htp (D.γ u i) (D.γ u j)
+  have hsl := hs.lip htp (D.γ u i) (D.γ u j)
   have hr : ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n := hmem.2.2.2
   have hrw : sc eb n ≤ sc eUm n := rg_sc_le (by simp only [eb, eUm, eU, lStar, eP, eta]; norm_num) n (by omega)
   have hv := rp_pair hC (by omega) hsm D H hH hD hpad hu i j hi hjent
@@ -47,7 +48,7 @@ lemma rx_score_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn :
       linarith [hr, hrw, hw]
     · rw [Prod.snd_sub]
       exact hvel
-  exact (hsl.trans (mul_le_mul_of_nonneg_left hdiff hC.C_pos.le))
+  exact (hsl.trans (mul_le_mul_of_nonneg_left hdiff (hs.C_nonneg htp)))
 
 /-- Bound for the absolute score work `crossJ` on `[t₁,t₂]`, with the lower speed bound on partners. -/
 lemma rx_J_gen {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
@@ -127,7 +128,7 @@ lemma rx_J_gen {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn :
     intro j hj
     have hPj : P j := ⟨u, hu, hj⟩
     apply mul_le_mul_of_nonneg_left _ (rx_F_nonneg D u i j)
-    refine (rx_score_pair hC hn hsm D H hH hD hpad huD i j hui hj (hlow j hPj)).trans (le_of_eq ?_)
+    refine (rx_score_pair hC (VelData.of_chaos hC) hn hsm D H hH hD hpad huD i j hui hj (hlow j hPj)).trans (le_of_eq ?_)
     simp only [hc, hKf]
     ring
   -- Comparison of the integrals.

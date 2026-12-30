@@ -6,8 +6,7 @@ public import ChaosF.Section7.Proofs.HatTestsVisitGeometry
 namespace ChaosF.Proofs
 open Set Finset MeasureTheory S6 S7 Classical
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 750000
-
+set_option maxHeartbeats 750000 in
 /-- Hatted coarse survivors give both the mask for every orientation
 and the translated fine degree without using physical-array
 independence or the ordinary fine event. -/

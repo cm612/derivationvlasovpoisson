@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section9.Proofs.OmiInnerCap
+public import ChaosF.Gen.EnvVel
 
 /-! # Restoring the full score on one old block -/
 
@@ -14,13 +15,13 @@ theorem omi_inner_integral {N : ℕ} (hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
     (hE : E.Good pad Cf cf) (Z : ℝ → Config N) (hz : E.Solution Z)
     (A : Finset (Fin N)) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ E.T) :
     |(∫ u in a..b, omi_inner_near E A u (Z u)) -
-      (∫ u in a..b, charge N * pairSum A (pairScore E.f (E.K N) u) (Z u))| ≤
+      (∫ u in a..b, charge N * pairSum A (pairS E.s (E.K N) u) (Z u))| ≤
       charge N * ((A.card:ℝ)^2 * (2 * Cf * (dm N ^ 2)⁻¹)) * (b - a) := by
   have hsub : Icc a b ⊆ Icc 0 E.T := Icc_subset_Icc ha hb
   have hZ : Continuous Z := continuous_iff_continuousAt.mpr fun t => (hz.2 t).continuousAt
   have hp (k : Fin N) : Continuous (fun t => (Z t k).1) := ((continuous_apply k).comp hZ).fst
   have hfull : IntervalIntegrable (fun u => charge N *
-      pairSum A (pairScore E.f (E.K N) u) (Z u)) volume a b := by
+      pairSum A (pairS E.s (E.K N) u) (Z u)) volume a b := by
     apply IntervalIntegrable.const_mul
     refine ContinuousOn.intervalIntegrable_of_Icc hab ?_
     unfold pairSum
@@ -43,7 +44,7 @@ theorem omi_inner_integral {N : ℕ} (hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
   rw [← intervalIntegral.integral_sub hnear hfull, ← Real.norm_eq_abs]
   have hcap := intervalIntegral.norm_integral_le_of_norm_le_const
     (a := a) (b := b) (f := fun u => omi_inner_near E A u (Z u) -
-      charge N * pairSum A (pairScore E.f (E.K N) u) (Z u))
+      charge N * pairSum A (pairS E.s (E.K N) u) (Z u))
     (C := charge N * ((A.card:ℝ)^2 * (2 * Cf * (dm N ^ 2)⁻¹)))
   rw [abs_of_nonneg (sub_nonneg.mpr hab)] at hcap
   apply hcap

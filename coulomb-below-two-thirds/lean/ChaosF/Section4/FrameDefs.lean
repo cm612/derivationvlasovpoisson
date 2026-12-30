@@ -3,6 +3,7 @@ module
 public import ChaosF.Section3.MixedDefs
 public import ChaosF.Section2.ExteriorDefs
 public import ChaosF.Setting.CutoffBound
+public import ChaosF.Gen.Defs
 
 /-! # Part F, Sections 4 to 9: the common frame (nodes F-H0), definitions
 
@@ -31,6 +32,10 @@ structure Env where
   ζ : ℝ → ℝ
   β : ℝ
   T : ℝ
+  /-- The velocity field of the pair weight. -/
+  s : ℝ → Phase → Pos := score f
+  /-- Its potential: `s = grad_v h`. -/
+  h : ℝ → Phase → ℝ := fun t z => -Real.log (f t z)
 
 namespace Env
 variable (E : Env) {N : ℕ}
@@ -42,6 +47,15 @@ structure Good (pad Cf cf : ℝ) : Prop where
   beta : BetaRange E.β
   /-- `ζ` is fixed in the text; the constants depend on it through this bound (`Cutoff.exists_bound`). -/
   core : CutoffBound Cf E.ζ
+  pot : PotData E.T pad Cf E.h E.s
+
+/-- The base data of a good environment (the bounds of the score are not needed; see `BaseData`). -/
+theorem Good.base {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : BaseData E.T pad Cf cf E.f :=
+  hE.data.toBaseData
+
+/-- The density data of a good environment. -/
+theorem Good.dens {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : DensData E.T pad Cf cf E.f :=
+  hE.data.toDensData
 
 noncomputable def ε (N : ℕ) : ℝ := coreRadius E.β N
 /-- The physical kernel `K_ε`. -/
@@ -182,7 +196,7 @@ noncomputable def err (back : Bool) (i : Fin N) : ℝ :=
 
 /-- The time integral over the step of `q ∑_{i<j ∈ S} H_u(K)°(z_i(u), z_j(u))`. -/
 noncomputable def work (K : Pos → Pos) (S : Finset (Fin N)) (z : ℝ → Config N) : ℝ :=
-  ∫ u in I.a..I.b, charge N * pairSum S (centredScore E.f K u) (z u)
+  ∫ u in I.a..I.b, charge N * pairSum S (centredS E.s E.f K u) (z u)
 
 end Step
 
@@ -236,6 +250,6 @@ noncomputable def fineK (E : Env) (Kt : Pos → Pos) (N : ℕ) : Pos → Pos := 
 
 /-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
 noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
-  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
+  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairS E.s (E.K N) u) (Z u)
 
 end ChaosF

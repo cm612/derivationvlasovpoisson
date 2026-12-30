@@ -1,7 +1,9 @@
 module
 
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.RestartDefs
 public import ChaosF.Section6.Proofs.PiAdd
+public import ChaosF.Gen.EnvVel
 
 /-! # The work integrand and the exact weights used in the dyadic sum -/
 
@@ -36,10 +38,12 @@ theorem pth_work_fn_int (back : Bool) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf
   have hwin (u : ℝ) (hu : u ∈ Icc 0 F.E.T) : u ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [hu.1,hd.pad_pos],by linarith [hu.2,hd.pad_pos]⟩
   have hpath (i : Fin N) := pi_path_cont s (Z s) pad Cf cf hsetup.env hs hs.1 hsetup.ok.stop i
-  have hscore (i : Fin N) : ContinuousOn (fun t => score F.E.f t (F.path s (Z s) i t)) (Icc s F.θ) :=
-    (RepulsiveChaos.tp_score_continuousOn hd.toRepulsive).comp (continuousOn_id.prodMk (hpath i))
+  have hscore (i : Fin N) : ContinuousOn (fun t => F.E.s t (F.path s (Z s) i t)) (Icc s F.θ) :=
+    (hsetup.env.vel.cont).comp (continuousOn_id.prodMk (hpath i))
       (fun t ht => ⟨hwin _ ⟨hs.1.trans ht.1,ht.2.trans hsetup.ok.stop⟩,mem_univ _⟩)
-  have hcoef : ContinuousOn (F.coef s (Z s) i j) (Icc s F.θ) := (show ContinuousOn (fun _ : ℝ => F.P.ω (‖(F.rel s (Z s) i j F.α).2‖ / scBf N)) (Icc s F.θ) from continuousOn_const).smul ((hscore i).sub (hscore j))
+  have hcoef : ContinuousOn (F.coef s (Z s) i j) (Icc s F.θ) := by
+    rw [F.coef_fun_eq_vel]
+    exact (show ContinuousOn (fun _ : ℝ => F.P.ω (‖(F.rel s (Z s) i j F.α).2‖ / scBf N)) (Icc s F.θ) from continuousOn_const).smul ((hscore i).sub (hscore j))
   have hK : Continuous (fineK F.E F.Kt N) := (pi_core_continuous hsetup.env.cut hε).sub hsetup.ok.smoothed.smooth.continuous
   have hs' : s ≤ L.I.b := by cases back <;> simp [s,Step.from',hok.order]
   exact ((show ContinuousOn (fun _ : ℝ => charge N) (Icc L.I.b L.T') from continuousOn_const).mul

@@ -12,8 +12,7 @@ namespace ChaosF.Proofs
 open Set Finset MeasureTheory S6 S7 Classical
 open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-
+set_option maxHeartbeats 800000 in
 /-- All translated mat-specific probability and deterministic work is
 closed. The previous three fields are invoked only on the final
 survivor, so their own deletions may be united by the caller without

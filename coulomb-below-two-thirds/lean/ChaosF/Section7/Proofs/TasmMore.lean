@@ -3,6 +3,7 @@ module
 public import ChaosF.Section7.Proofs.TasmBase
 public import ChaosF.Section7.Proofs.TutAux
 public import ChaosF.Section7.Proofs.ArrProbeWindow
+public import ChaosF.Gen.EnvVel
 
 /-! # Assembly lemmas, part 3 (prefix `tasm_`)
 
@@ -113,9 +114,9 @@ theorem tasm_vel_drift {N : ℕ} {F : Pred} (s : ℝ) (P : Prof) (Bs : ℕ → �
     (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt u
       (h.env.flow.deriv s (hwin s hs) u (hwin u hu) _)
   have he (u : ℝ) (hu : u ∈ Icc F.α (F.α + scTau N)) (x : Pos) : ‖E F.E.f u x‖ ≤ Cf := by
-    have hh := h.env.data.field_score_derivatives u (hwin u hu) (x, 0) 0 (by omega)
+    have hh := h.env.data.toBaseData.field_derivatives u (hwin u hu) (x, 0) 0 (by omega)
     simp only [norm_iteratedFDeriv_zero] at hh
-    linarith [norm_nonneg (score F.E.f u (x, 0))]
+    exact hh
   have hmv := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
     (f := fun u => (F.E.φ u s w).2) (s := Icc F.α (F.α + scTau N)) (fun u hu => (hd u hu).hasDerivWithinAt)
     (fun u hu => he u hu _) (convex_Icc _ _) ht₀ ht

@@ -8,13 +8,13 @@ public import ChaosF.Section7.Proofs.HatTestsPairWeights
 namespace ChaosF.Proofs
 open Set MeasureTheory S6 S7 Classical
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 750000
-
+set_option maxHeartbeats 750000 in
 noncomputable def hatMatrixY {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (i j : Fin N) (t : ℝ) : Pos :=
   ypos F L false (shift p.1 p.2) i j t+
     if F.mult L.I.a (shift p.1 p.2) i j=0 then 0 else Qhat F L χ p.1 (shift p.1 p.2) i j t
 
+set_option maxHeartbeats 750000 in
 theorem hat_matrix_fine_iff {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (κ z : ℝ) (i j : Fin N) :
     hatMatrixFine F L χ p.1 p.2 (κ*z) j i ↔
@@ -24,6 +24,7 @@ theorem hat_matrix_fine_iff {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ
   exact (show Fine F L false (shift p.1 p.2) (hatMatrixY F L χ p) 1 (κ*z) (Icc L.I.b L.T') j i ↔
       Fine F L false (shift p.1 p.2) (hatMatrixY F L χ p) κ z (Icc L.I.b L.T') j i by simp [Fine]).trans hs
 
+set_option maxHeartbeats 750000 in
 theorem hat_matrix_fine_weight_symm {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (κ z : ℝ) (i j : Fin N) :
     Ww F L false (shift p.1 p.2) (hatMatrixY F L χ p) κ z (Icc L.I.b L.T') i j =
@@ -32,6 +33,7 @@ theorem hat_matrix_fine_weight_symm {N : ℕ} (F : Pred) (L : Restart N) (χ : �
   have hs : Fine F L false (shift p.1 p.2) (hatMatrixY F L χ p) κ z (Icc L.I.b L.T') i j ↔ Fine F L false (shift p.1 p.2) (hatMatrixY F L χ p) κ z (Icc L.I.b L.T') j i := hat_tests_fine_symm (F:=F) L χ p.1 (shift p.1 p.2) κ z i j (Icc L.I.b L.T')
   rw [hs]
 
+set_option maxHeartbeats 750000 in
 /-- Mask hypothesis is needed only for pairs that actually visit. -/
 theorem hat_matrix_triple_actual_eq {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (κ z B : ℝ) (i j k : Fin N) (hinj : Function.Injective ![i,j,k])
@@ -50,6 +52,7 @@ theorem hat_matrix_triple_actual_eq {N : ℕ} (F : Pred) (L : Restart N) (χ : �
     simp [hf,hi,hj,matrix_theta_eq,hatMatrixPhysical,shift]
   · simp [hf,Ww]
 
+set_option maxHeartbeats 750000 in
 theorem hat_matrix_four_actual_eq {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (κ z B : ℝ) (S₀ : Finset (Fin N)) {Λ : ℝ}
     (hp : L.I.Prices F.E false Λ S₀ (shift p.1 p.2))
@@ -73,6 +76,7 @@ theorem hat_matrix_four_actual_eq {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ
     simp [hf,hi',hj',matrix_theta_eq,hatMatrixPhysical,shift,mul_assoc]
   · simp [hf,Ww]
 
+set_option maxHeartbeats 750000 in
 theorem hat_matrix_five_actual_eq {N : ℕ} (F : Pred) (L : Restart N) (third : Bool) (χ : ℝ→ℝ)
     (p : Config N×(Fin N→Pos)) (κ z B : ℝ) (S₀ : Finset (Fin N)) {Λ : ℝ}
     (hp : L.I.Prices F.E false Λ S₀ (shift p.1 p.2))

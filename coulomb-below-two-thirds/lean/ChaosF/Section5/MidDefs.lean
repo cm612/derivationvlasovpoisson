@@ -59,7 +59,7 @@ noncomputable def m : ℝ := N * scTau N * Q.r ^ 2
 
 /-- The part of the primitive `P_t`. -/
 noncomputable def P (t : ℝ) (z z' : Phase) : ℝ :=
-  charge N * ∫ u in Q.v₀..Q.v, (1 - u / scTau N) * centredScore E.f Q.K (t + u) (E.φ (t + u) t z) (E.φ (t + u) t z')
+  charge N * ∫ u in Q.v₀..Q.v, (1 - u / scTau N) * centredS E.s E.f Q.K (t + u) (E.φ (t + u) t z) (E.φ (t + u) t z')
 
 /-- The weight `I`, with the ball of radius `A r`. -/
 noncomputable def I (A t : ℝ) (z z' : Phase) : ℝ :=

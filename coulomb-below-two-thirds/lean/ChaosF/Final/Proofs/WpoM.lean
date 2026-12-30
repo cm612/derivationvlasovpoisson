@@ -21,14 +21,16 @@ namespace ChaosF.Proofs
 open MeasureTheory InformationTheory Set intervalIntegral
 open scoped ENNReal ContDiff
 
-/-- The work bound of a potential implies the weak work bound (`WeakWorkStmt`). -/
-theorem wpo_weak_of_pot (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
-    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK : 0 < K₀)
-    (h : ∀ Cs, 0 < Cs → WorkPot ζ β T pad C₀ c₀ Cs) : WeakWorkStmt ζ β T pad C₀ c₀ K₀ := by
+/-- The work bound of a potential implies the weak work bound (`WeakWorkStmtG`), for the data of a class `Cls`. -/
+theorem wpo_weak_of_potG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hT : 0 < T) (hpad : 0 < pad) (hK : 0 < K₀)
+    (h : ∀ Cs, 0 < Cs → WorkPotG ζ β T pad Cls Cs) : WeakWorkStmtG ζ β T pad K₀ Cls := by
   obtain ⟨Cs, hCs, hpot⟩ := wpo_pot T pad K₀ hK
   obtain ⟨Cw, C, c, hCw, hC1, hc1, hW⟩ := h Cs hCs
   refine ⟨Cw + 1, C, c, by linarith, hC1, hc1, ?_⟩
   intro f hf φ hφ N hN
+  have hb : BaseData T pad C₀ c₀ f := hCls f hf
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hN1 : 1 ≤ N := by omega
   have hε : 0 < coreRadius β N := by unfold coreRadius; exact Real.rpow_pos_of_pos hNpos _
@@ -79,12 +81,12 @@ theorem wpo_weak_of_pot (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
           (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z))
           (fun u => weaQ ζ β f (fun t => wpo_mol (φ t) η) u (particleFlow ζ β u Z)) (uIcc 0 t) := by
         intro u hu
-        exact wpo_scoreSumS_eq ζ β u (fun z => (hf.positive u (hmemU u (hsubI hu)) z).le)
-          (lk_sp_slice_cont hf (hmemU u (hsubI hu))).measurable (particleFlow ζ β u Z)
-      have hI1 := (wea_int ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hK f φ hf hφ hN Z hg t ht).1
+        exact wpo_scoreSumS_eq ζ β u (fun z => (hb.positive u (hmemU u (hsubI hu)) z).le)
+          (wea_slice_cont hb (hmemU u (hsubI hu))).measurable (particleFlow ζ β u Z)
+      have hI1 := (wea_int ζ hζ β hβ T pad C₀ c₀ K₀ hT hpad hK f φ hb hφ hN Z hg t ht).1
       have hI2 : IntervalIntegrable (fun u => weaQ ζ β f (fun t => wpo_mol (φ t) η) u (particleFlow ζ β u Z))
           volume 0 t := by
-        have hI := wpo_int hf hpd.toVelData ζ hζ β hN1 Z hg ht
+        have hI := wpo_int hb hpd.toVelData ζ hζ β hN1 Z hg ht
         exact hI.congr (hEq.mono uIoc_subset_uIcc)
       -- the integrals
       have hsplit : (∫ u in (0 : ℝ)..t, weaQ ζ β f φ u (particleFlow ζ β u Z)) =
@@ -103,7 +105,7 @@ theorem wpo_weak_of_pot (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
             weaQ ζ β f (fun t => wpo_mol (φ t) η) u (particleFlow ζ β u Z))‖ ≤ Cq * δ * |t - 0| := by
         refine intervalIntegral.norm_integral_le_of_norm_le_const fun u hu => ?_
         have huI := hsubU hu
-        have hq := wpo_Q_close ζ hζ β hf hφ hN1 hη hηc hη0 hint hδpos.le hsupp huI (particleFlow ζ β u Z)
+        have hq := wpo_Q_close ζ hζ β hb hφ hN1 hη hηc hη0 hint hδpos.le hsupp huI (particleFlow ζ β u Z)
         have hq' : ‖weaQ ζ β f φ u (particleFlow ζ β u Z) -
             weaQ ζ β f (fun t => wpo_mol (φ t) η) u (particleFlow ζ β u Z)‖ ≤ Cq * δ := by
           rw [Real.norm_eq_abs, abs_sub_comm, hCqdef]
@@ -142,7 +144,15 @@ theorem wpo_weak_of_pot (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : B
     _ = (productLaw f 0 N) {Z₀ : Config N | ¬ ∀ t ∈ Icc 0 T,
           |∫ u in (0 : ℝ)..t, scoreSumS (velocityGrad (fun t => wpo_mol (φ t) η)) f
             (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z₀)| ≤ Cw * likelihoodScale N} := by
-        rw [wea_null ζ hζ β T pad C₀ c₀ f hf N hN, add_zero]
+        rw [wea_null ζ hζ β T pad C₀ c₀ f hb N hN, add_zero]
     _ ≤ ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := hB
+
+
+/-- The work bound of a potential implies the weak work bound (`WeakWorkStmt`). -/
+theorem wpo_weak_of_pot (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K₀ : ℝ)
+    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) (hK : 0 < K₀)
+    (h : ∀ Cs, 0 < Cs → WorkPot ζ β T pad C₀ c₀ Cs) : WeakWorkStmt ζ β T pad C₀ c₀ K₀ :=
+  wpo_weak_of_potG ζ hζ β hβ T pad C₀ c₀ K₀ (fun f => ChaosData T pad C₀ c₀ f) (fun f h => h.toBaseData)
+    hT hpad hK h
 
 end ChaosF.Proofs

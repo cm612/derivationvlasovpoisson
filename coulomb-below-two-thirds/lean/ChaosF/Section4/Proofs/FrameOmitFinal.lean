@@ -8,6 +8,9 @@ public import ChaosF.Section4.Proofs.FrameStepInputs
 public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.Proofs.FrameFinePower
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
+public import ChaosF.Gen.KernelShell
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -24,7 +27,7 @@ theorem frame_omitted_work_proof
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
           ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
-            |(∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
+            |(∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
               (N : ℝ) ^ (-c) * likelihoodScale N ∧
             ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
               ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),
@@ -38,7 +41,7 @@ theorem frame_omitted_work_proof
   obtain ⟨cm,hcm,nm,hM⟩ := hMixed T pad Cf cf r hr
   obtain ⟨ci,hci,mtI,ni,hItest⟩ := hInner ζ hζ T pad Cf cf (a+2) (by linarith) r hr
   obtain ⟨mtR,hRtest⟩ := hReg T pad Cf cf (a+2) (by linarith) r hr m₁
-  obtain ⟨Cs₀,hCs₀,hScore⟩ := RepulsiveChaos.score_difference_bound T pad Cf cf
+  let Cs₀ := 2*|Cf|+1
   let Cs := max 1 Cs₀
   have hCs : 1≤Cs := le_max_left _ _
   obtain ⟨nl,hpart⟩ := partition_lengths_proof T hT
@@ -86,7 +89,7 @@ theorem frame_omitted_work_proof
   intro S' hsub
   let n := nSteps (innerLen T N) te
   let I := fun j=>R.inner E Z te j
-  let Full := fun j=>∫ u in (I j).a..(I j).b,scoreSum E.f (nearK E χ N) u (Z u)
+  let Full := fun j=>∫ u in (I j).a..(I j).b,scoreSumS E.s E.f (nearK E χ N) u (Z u)
   let Kept := fun j=>(I j).work E (nearK E χ N) (S' j) Z
   let Inside := fun j=>∫ u in (I j).a..(I j).b,frameOmitInner E (Z u) (I j).J u
   let Proj := fun j=>∫ u in (I j).a..(I j).b,frameOmitProjRow (Z u) (S' j)
@@ -131,8 +134,8 @@ theorem frame_omitted_work_proof
       (fun u hu z z'=>by
         have hwin : u∈paddedWindow T pad := by
           simpa only [hET] using (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
-        exact (hScore E.f (by rw [←hET]; exact hE.data.toRepulsive) u hwin z z').trans
-          (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)))
+        exact (gen_vel_difference_bound hE.vel (by rw [hET]; exact hwin) z z').trans
+          (mul_le_mul_of_nonneg_right ((show 2*Cf+1≤Cs₀ by dsimp [Cs₀]; linarith [le_abs_self Cf]).trans (le_max_right _ _)) (by positivity)))
   have hStepBud (j : ℕ) (hj : j < n) : Cp*scTau N*Proj j+Cs*Far j≤
       K*logScale N^M*scH N*(likelihoodScale N*powScale (-80000) N) := by
     have ht := htime j hj
@@ -184,9 +187,9 @@ theorem frame_omitted_work_proof
   let All := fun g : ℕ=>(⟨0,te,te+1,1,R.U E Z te g,0⟩:Step N)
   have hAllTime (g : ℕ) : (All g).InTime E.T := ⟨le_rfl,hte'.1,hte'.2.trans_eq hET.symm,by change te-0≤te+1; linarith⟩
   have hInt (g : ℕ) := frame_omit_int_data (All g) E χ Z ∅ hE h2 hχ hZ (hAllTime g)
-  have hFullEq : ∑ j∈range n,Full j=∫ u in (0:ℝ)..te,scoreSum E.f (nearK E χ N) u (Z u) := by
+  have hFullEq : ∑ j∈range n,Full j=∫ u in (0:ℝ)..te,scoreSumS E.s E.f (nearK E χ N) u (Z u) := by
     simpa only [n,Full,I,Run.inner,Run.bare,hET] using
-      frame_omit_full_partition hlen hte'.1 (fun u=>scoreSum E.f (nearK E χ N) u (Z u)) (hInt 0).full
+      frame_omit_full_partition hlen hte'.1 (fun u=>scoreSumS E.s E.f (nearK E χ N) u (Z u)) (hInt 0).full
   have hInnerEq : ∑ j∈range n,Inside j=
       ∑ g∈range (nSteps (blockLen T N) te),∫ u in (startOf (blockLen T N) g)..(endOf (blockLen T N) te g),frameOmitInner E (Z u) (R.U E Z te g) u := by
     calc

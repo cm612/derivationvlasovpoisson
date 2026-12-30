@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.MidTransportPair
 public import ChaosF.Section4.StepDefs
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.S5
@@ -11,9 +13,9 @@ set_option backward.isDefEq.respectTransparency false in
 theorem mid_transport_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ I : Step N, I.InTime T →
       ∀ (Z : ℝ → Config N) (S : Finset (Fin N)),
-        I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
-          pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (I.ref E Z false I.b) +
-          ∫ u in I.a..I.b, pairSum S (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) := by
+        I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
+          pairSum S (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (I.ref E Z false I.b) +
+          ∫ u in I.a..I.b, pairSum S (primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) := by
   by_cases hp : 0<pad
   · obtain ⟨N₀,hN₀⟩ := Proofs.visit_tau_small (pad/2) (by positivity)
     refine ⟨N₀,?_⟩
@@ -49,10 +51,10 @@ theorem mid_transport_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ
       rw [norm_smul,Real.norm_of_nonneg (hχ.range _).1]
       exact (mul_le_of_le_one_left (norm_nonneg _) (hχ.range _).2).trans hKtb
     have hIB : I.b≤E.T := by rw [hT]; exact hI.stop
-    let F := fun i j (t : ℝ)=>charge N*centredScore E.f K t (I.ref E Z false t i) (I.ref E Z false t j)
-    let B := fun i j (t : ℝ)=>primitiveB E.f E.φ K N τ t (I.ref E Z false t i) (I.ref E Z false t j)
-    let Pₐ := fun i j=>primitiveP E.f E.φ K N τ I.a (Z I.a i) (Z I.a j)
-    let Pᵦ := fun i j=>primitiveP E.f E.φ K N τ I.b (I.ref E Z false I.b i) (I.ref E Z false I.b j)
+    let F := fun i j (t : ℝ)=>charge N*centredS E.s E.f K t (I.ref E Z false t i) (I.ref E Z false t j)
+    let B := fun i j (t : ℝ)=>primitiveBS E.s E.f E.φ K N τ t (I.ref E Z false t i) (I.ref E Z false t j)
+    let Pₐ := fun i j=>primitivePS E.s E.f E.φ K N τ I.a (Z I.a i) (Z I.a j)
+    let Pᵦ := fun i j=>primitivePS E.s E.f E.φ K N τ I.b (I.ref E Z false I.b i) (I.ref E Z false I.b j)
     have hpair (i j : Fin N) : IntervalIntegrable (F i j) volume I.a I.b ∧
         IntervalIntegrable (B i j) volume I.a I.b ∧ (∫ t in I.a..I.b,F i j t)=Pₐ i j-Pᵦ i j+∫ t in I.a..I.b,B i j t := by
       exact Proofs.mid_transport_pair hE hI.start hI.order hIB hτ (hN₀ N hN) K hKc hKodd M hM hKb N (Z I.a i) (Z I.a j)
@@ -75,7 +77,8 @@ theorem mid_transport_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ
       rw [intervalIntegral.integral_finsetSum (fun i _=>hsB i)]
       exact Finset.sum_congr rfl fun i _=>intervalIntegral.integral_finsetSum (fun j _=>(hpair i j).2.1)
     have hwork : I.work E K S (I.ref E Z false)=∫ t in I.a..I.b,∑ i∈S,∑ j∈S.filter (fun j=>i<j), F i j t := by
-      unfold Step.work RepulsiveChaos.pairSum F
+      rw [Step.work_eq_vel]
+      unfold RepulsiveChaos.pairSum F
       simp only [Finset.mul_sum]
     change I.work E K S (I.ref E Z false)=_
     rw [hwork,hsumF]

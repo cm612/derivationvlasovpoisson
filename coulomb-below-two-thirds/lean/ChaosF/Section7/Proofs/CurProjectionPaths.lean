@@ -1,5 +1,8 @@
 module
 public import ChaosF.Section7.Proofs.CurProjectionSum
+public import ChaosF.Gen.KernelTime
+public import ChaosF.Section7.Proofs.CurForceDens
+public import ChaosF.Gen.VelMeanR2
 public import RepulsiveChaos.Likelihood.PrimitiveProof
 
 @[expose] public section
@@ -7,52 +10,82 @@ namespace ChaosF.Proofs
 open MeasureTheory Set Filter Classical RepulsiveChaos
 open scoped ENNReal
 
-/-- The full projection estimate for any reference paths, with a fine force
-specified by continuity, boundedness, oddness, support and Coulomb majorant. -/
-theorem cur_projection_paths {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) {φ : ℝ → ℝ → Phase → Phase}
+/-- The full projection estimate for any reference paths and any velocity field `s` with the bounds `VelData`.
+The centred kernel is `centredS s f K`; the projection of the pair kernel is
+`projS z = <s z, forceMean> - velMean` and its mean `projMeanS` does not vanish for a general `s`; both are bounded
+by `(|Cs| D0 + W0) R^2` (`fd_cur_forceMean_bound`, `vmr_velMean_norm_le`). -/
+theorem cur_projection_paths {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos}
+    (hf : DensData T pad C c f) (hs : VelData T pad Cs s) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b H : ℝ} (hab : a ≤ b) (hh : b-a ≤ H)
     (hwin : Icc a b ⊆ paddedWindow T pad) (N : ℕ) (Z : Config N) (S : Finset (Fin N))
     (q : ℝ) (hq : 0 ≤ q) (K : Pos → Pos) (hKc : Continuous K)
     (hKodd : ∀ x, K (-x) = -K x) (M : ℝ) (hM0 : 0 ≤ M) (hM : ∀ x, ‖K x‖ ≤ M)
     (R B : ℝ) (hR : 0 < R) (hB : 0 ≤ B) (hsupp : ∀ x, R ≤ ‖x‖ → K x=0)
     (hdec : ∀ x, x ≠ 0 → ‖K x‖ ≤ B/‖x‖^2) :
-    |(∫ t in a..b,q*pairSum S (centredScore f K t) (fun i=>φ t a (Z i))) -
+    |(∫ t in a..b,q*pairSum S (centredS s f K t) (fun i=>φ t a (Z i))) -
       ∑ i∈S,∑ j∈S.filter (fun j=>i<j),q*∫ t in a..b,
-        inner ℝ (K ((φ t a (Z i)).1-(φ t a (Z j)).1)) (score f t (φ t a (Z i))-score f t (φ t a (Z j)))| ≤
-      q*(N:ℝ)^2*((2 * |C| * (2*Real.pi*B*(|C| * (∫ v : Pos,Real.exp (-(c*‖v‖))))))*R^2)*H := by
-  let D₀ := 2*Real.pi*B*(|C| * (∫ v : Pos,Real.exp (-(c*‖v‖))))
-  let A₀ := 2 * |C| * D₀
-  have hD₀ : 0 ≤ D₀ := by dsimp [D₀]; positivity
-  have hA₀ : 0 ≤ A₀ := by positivity
+        inner ℝ (K ((φ t a (Z i)).1-(φ t a (Z j)).1)) (s t (φ t a (Z i))-s t (φ t a (Z j)))| ≤
+      q*(N:ℝ)^2*(3*(|Cs| *(2*Real.pi*B*(|C| *(∫ v : Pos,Real.exp (-(c*‖v‖))))) +
+        16*Real.pi*(C*Cs*(∫ v : Pos,Real.exp (-(c*‖v‖))))*B)*R^2)*H := by
+  obtain ⟨D₀, hD₀⟩ : ∃ D₀ : ℝ, D₀ = 2*Real.pi*B*(|C| *(∫ v : Pos,Real.exp (-(c*‖v‖)))) := ⟨_, rfl⟩
+  obtain ⟨W₀, hW₀⟩ : ∃ W₀ : ℝ, W₀ = 16*Real.pi*(C*Cs*(∫ v : Pos,Real.exp (-(c*‖v‖))))*B := ⟨_, rfl⟩
+  have hI0 : 0 ≤ ∫ v : Pos, Real.exp (-(c*‖v‖)) := integral_nonneg fun _ => (Real.exp_pos _).le
+  have hC : 0 ≤ C := hf.C_pos.le
   have hwa := hwin (show a ∈ Icc a b from ⟨le_rfl,hab⟩)
-  let U := fun i j t => centredScore f K t (φ t a (Z i)) (φ t a (Z j))
-  let V := fun i j t => inner ℝ (K ((φ t a (Z i)).1-(φ t a (Z j)).1))
-    (score f t (φ t a (Z i))-score f t (φ t a (Z j)))
+  have hCs : 0 ≤ Cs := hs.C_nonneg (hwin (show a ∈ Icc a b from ⟨le_rfl,hab⟩))
+  have hD0 : 0 ≤ D₀ := by rw [hD₀]; exact mul_nonneg (mul_nonneg (by positivity) hB) (mul_nonneg (abs_nonneg _) hI0)
+  have hW0 : 0 ≤ W₀ := by rw [hW₀]; exact mul_nonneg (mul_nonneg (by positivity) (mul_nonneg (mul_nonneg hC hCs) hI0)) hB
+  have hA : 0 ≤ 3*(|Cs| *D₀+W₀)*R^2 :=
+    mul_nonneg (mul_nonneg (by norm_num) (add_nonneg (mul_nonneg (abs_nonneg _) hD0) hW0)) (sq_nonneg R)
+  let U := fun i j t => centredS s f K t (φ t a (Z i)) (φ t a (Z j))
+  let V := fun i j t => inner ℝ (K ((φ t a (Z i)).1-(φ t a (Z j)).1)) (s t (φ t a (Z i))-s t (φ t a (Z j)))
   have hUc (i j : Fin N) : ContinuousOn (U i j) (Icc a b) :=
-    (tp_G_continuousOn hf hKc hKodd hM hM0 hφ hwa (Z i) (Z j)).mono hwin
-  have hpath (i : Fin N) : ContinuousOn (fun t => φ t a (Z i)) (Icc a b) := by
-    intro t ht
-    exact (hφ.deriv a hwa t (hwin ht) _).continuousAt.continuousWithinAt
-  have hscore (i : Fin N) : ContinuousOn (fun t => score f t (φ t a (Z i))) (Icc a b) :=
-    (tp_score_continuousOn hf).comp (continuousOn_id.prodMk (hpath i)) (fun t ht => ⟨hwin ht,Set.mem_univ _⟩)
+    (gen_G_continuousOn hf hs hKc hKodd hM hM0 hφ hwa (Z i) (Z j)).mono hwin
+  have hpath (i : Fin N) : ContinuousOn (fun t => φ t a (Z i)) (Icc a b) :=
+    ContinuousOn.comp (g := fun p : ℝ × ℝ × Phase => φ p.1 p.2.1 p.2.2)
+      (f := fun u : ℝ => (u, a, Z i)) hφ.joint_continuous (Continuous.continuousOn (by fun_prop))
+      (fun u hu => ⟨hwin hu, hwa, mem_univ _⟩)
+  have hscore (i : Fin N) : ContinuousOn (fun t => s t (φ t a (Z i))) (Icc a b) :=
+    (hs.cont).comp (continuousOn_id.prodMk (hpath i)) (fun t ht => ⟨hwin ht,Set.mem_univ _⟩)
   have hVc (i j : Fin N) : ContinuousOn (V i j) (Icc a b) := by
     unfold V
     exact (hKc.comp_continuousOn ((hpath i).fst.sub (hpath j).fst)).inner ((hscore i).sub (hscore j))
-  have hUV (i j : Fin N) (t : ℝ) (ht : t ∈ Icc a b) : |U i j t - V i j t| ≤ A₀*R^2 := by
-    have hforce (x : Pos) : ‖forceMean K f t x‖ ≤ D₀*R^2 :=
-      cur_forceMean_bound hf (hwin ht) K hKc hKodd M hM R B hR hB hsupp hdec x
-    have hs (z : Phase) : ‖score f t z‖ ≤ |C| :=
-      (score_E_bounds hf (hwin ht) z).1.trans (le_abs_self _)
-    have hp (z : Phase) : |inner ℝ (score f t z) (forceMean K f t z.1)| ≤ |C| *(D₀*R^2) :=
-      (abs_real_inner_le_norm _ _).trans (mul_le_mul (hs z) (hforce _) (norm_nonneg _) (abs_nonneg _))
-    unfold U V
-    rw [centred_eq hf (hwin ht) K hKc.measurable hKodd M hM]
-    rw [pairScore,real_inner_comm (K _) _]
-    have he : ∀ (d e g : ℝ), d-e-g-d= -(e+g) := by intros; ring
-    rw [he,abs_neg]
-    exact (abs_add_le _ _).trans (by dsimp [A₀]; linarith [hp (φ t a (Z i)),hp (φ t a (Z j))])
-  exact cur_projection_integral S a b q H (A₀*R^2) hab hh hq (by positivity) U V hUc hVc hUV
+  have hUV (i j : Fin N) (t : ℝ) (ht : t ∈ Icc a b) : |U i j t - V i j t| ≤ 3*(|Cs| *D₀+W₀)*R^2 := by
+    have hwt := hwin ht
+    have hforce (x : Pos) : ‖forceMean K f t x‖ ≤ D₀*R^2 := by
+      rw [hD₀]; exact fd_cur_forceMean_bound hf hwt K hKc hKodd M hM R B hR hB hsupp hdec x
+    have hvel (x : Pos) : ‖velMean s f K t x‖ ≤ W₀*R^2 := by
+      rw [hW₀]; exact vmr_velMean_norm_le hf hs hwt K hKc hKodd M hM B R hB hR hsupp hdec x
+    have hsz (z : Phase) : ‖s t z‖ ≤ |Cs| := (hs.norm_le hwt z).trans (le_abs_self _)
+    have hpz (z : Phase) : ‖projS s f K t z‖ ≤ (|Cs| *D₀+W₀)*R^2 := by
+      rw [gen_projS_eq hf hs hwt K hKc.measurable M hM z]
+      refine (norm_sub_le _ _).trans ?_
+      have h1 : ‖inner ℝ (s t z) (forceMean K f t z.1)‖ ≤ |Cs| * (D₀*R^2) :=
+        (norm_inner_le_norm _ _).trans (mul_le_mul (hsz z) (hforce z.1) (norm_nonneg _) (abs_nonneg _))
+      have h2 := hvel z.1
+      linarith [show (|Cs| *D₀+W₀)*R^2 = |Cs| *(D₀*R^2) + W₀*R^2 by ring]
+    have hpm : ‖projMeanS s f K t‖ ≤ (|Cs| *D₀+W₀)*R^2 := by
+      haveI := gen_markLaw_prob hf hwt
+      have h := norm_integral_le_of_norm_le_const (μ := markLaw f t) (C := (|Cs| *D₀+W₀)*R^2)
+        (Filter.Eventually.of_forall fun z => hpz z)
+      simpa [projMeanS] using h
+    have hVp : V i j t = pairS s K t (φ t a (Z i)) (φ t a (Z j)) := by
+      unfold V pairS
+      exact real_inner_comm _ _
+    have hid : U i j t - V i j t = -projS s f K t (φ t a (Z i)) - projS s f K t (φ t a (Z j))
+        + projMeanS s f K t := by
+      unfold U
+      rw [gen_centred_eq_pieces s f K hKodd, hVp]
+      ring
+    rw [hid]
+    have h1 := abs_le.1 (by simpa [Real.norm_eq_abs] using hpz (φ t a (Z i)))
+    have h2 := abs_le.1 (by simpa [Real.norm_eq_abs] using hpz (φ t a (Z j)))
+    have h3 := abs_le.1 (by simpa [Real.norm_eq_abs] using hpm)
+    rw [abs_le]
+    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
+  have key := cur_projection_integral S a b q H (3*(|Cs| *D₀+W₀)*R^2) hab hh hq hA U V hUc hVc hUV
+  rw [hD₀, hW₀] at key
+  exact key
 
 /-- The projection budget uses only the explicit exponent margin; no
 logarithmic velocity restrictions are necessary. -/

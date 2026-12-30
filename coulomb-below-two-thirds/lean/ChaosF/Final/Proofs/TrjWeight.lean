@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Section4.Proofs.PrcPairA
 public import ChaosF.Barrier.ProbBase
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trj_pair_weight`: the weighted pair mass of the reference law (prefix `tw_`)
 
@@ -213,7 +214,7 @@ lemma tw_core (C c r : ℝ) (hc : 0 < c) (hC : 0 ≤ C) (hr : 0 ≤ r) (g : Phas
 
 /-- The weighted pair mass of the reference law at a padded time: `≤ C r³` with a constant `M`
 depending only on `Cf, cf` (not on `f`, `τ`, `r`). -/
-theorem tw_weight (T pad Cf cf : ℝ) : ∃ M : ℝ≥0∞, M ≠ ⊤ ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+theorem tw_weight (T pad Cf cf : ℝ) : ∃ M : ℝ≥0∞, M ≠ ⊤ ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ τ ∈ paddedWindow T pad, ∀ r : ℝ, 0 ≤ r →
       ∫⁻ p, ENNReal.ofReal ((1 + ‖p.1.2‖ + ‖p.2.2‖) * (if ‖p.1.1 - p.2.1‖ ≤ 3 * r then 1 else 0))
         ∂((RepulsiveChaos.markLaw f τ).prod (RepulsiveChaos.markLaw f τ)) ≤ ENNReal.ofReal (r ^ 3) * M := by

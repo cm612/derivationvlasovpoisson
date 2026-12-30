@@ -4,6 +4,8 @@ public import ChaosF.Section4.Proofs.WtsKern
 public import ChaosF.Section4.Proofs.PrcMeas
 public import ChaosF.Section6.Proofs.CoarseLawTransport
 public import RepulsiveChaos.Likelihood.TransportProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! The centred score work as an ordered sum, and its continuity in time. -/
 
@@ -15,9 +17,10 @@ open scoped ENNReal
 
 variable {N : ℕ}
 
-/-- `A(z)·(K(x - x') - (K*ρ)(x))`. -/
-noncomputable def wts_h (f : ℝ → Phase → ℝ) (K : Pos → Pos) (u : ℝ) (z z' : Phase) : ℝ :=
-  inner ℝ (score f u z) (K (z.1 - z'.1) - forceMean K f u z.1)
+/-- `A(z)·(K(x - x') - (K*ρ)(x)) + ∫ K(x-y)·J_A(y) dy + M/2` (`A` the velocity field `s`, `M` the mean of the projection);
+the last two terms vanish for the score. -/
+noncomputable def wts_h (s : ℝ → Phase → Pos) (f : ℝ → Phase → ℝ) (K : Pos → Pos) (u : ℝ) (z z' : Phase) : ℝ :=
+  inner ℝ (s u z) (K (z.1 - z'.1) - forceMean K f u z.1) + velMean s f K u z.1 + projMeanS s f K u / 2
 
 lemma wts_sum_lt_add (S : Finset (Fin N)) (g : Fin N → Fin N → ℝ) :
     ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), (g i j + g j i) = ∑ i ∈ S, ∑ j ∈ S.erase i, g i j := by
@@ -43,30 +46,21 @@ lemma wts_sum_lt_add (S : Finset (Fin N)) (g : Fin N → Fin N → ℝ) :
   simp only [h1, sum_add_distrib]
   rw [h2]
 
-theorem wts_pairSum {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {K : Pos → Pos}
-    (hK : Measurable K) (hodd : ∀ x, K (-x) = -K x) {M : ℝ} (hM : 0 ≤ M) (hKb : ∀ x, ‖K x‖ ≤ M)
+theorem wts_pairSum {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+    (hs : VelData T pad Cs s) {K : Pos → Pos}
+    (hK : Measurable K) (hodd : ∀ x, K (-x) = -K x) {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M)
     {u : ℝ} (hu : u ∈ paddedWindow T pad) (S : Finset (Fin N)) (Z : Config N) :
-    pairSum S (centredScore f K u) Z = ∑ i ∈ S, ∑ j ∈ S.erase i, wts_h f K u (Z i) (Z j) := by
-  have h := RepulsiveChaos.centredScore_facts_proof hf.toRepulsive K hK hodd ⟨M, hM, hKb⟩ u hu
-  have he (z z' : Phase) : centredScore f K u z z' = wts_h f K u z z' + wts_h f K u z' z := by
-    have h1 (w : Phase) : ∫ a, pairScore f K u w a ∂markLaw f u = inner ℝ (score f u w) (forceMean K f u w.1) :=
-      (h.2.1 w).2
-    have h3 : (∫ a, pairScore f K u a z' ∂markLaw f u) = inner ℝ (score f u z') (forceMean K f u z'.1) := by
-      rw [← h1 z']
-      refine integral_congr_ae (Filter.Eventually.of_forall fun a => ?_)
-      change pairScore f K u a z' = pairScore f K u z' a
-      unfold pairScore
-      rw [show score f u a - score f u z' = -(score f u z' - score f u a) by abel,
-        show a.1 - z'.1 = -(z'.1 - a.1) by abel, hodd, inner_neg_neg]
-    unfold centredScore centreKernel
-    rw [h1 z, h3, h.2.2.1, add_zero]
-    unfold pairScore wts_h
+    pairSum S (centredS s f K u) Z = ∑ i ∈ S, ∑ j ∈ S.erase i, wts_h s f K u (Z i) (Z j) := by
+  have he (z z' : Phase) : centredS s f K u z z' = wts_h s f K u z z' + wts_h s f K u z' z := by
+    rw [gen_centred_eq_pieces s f K hodd u z z', gen_projS_eq hf.toDensData hs hu K hK M hKb z,
+      gen_projS_eq hf.toDensData hs hu K hK M hKb z']
+    unfold pairS wts_h
     rw [show z'.1 - z.1 = -(z.1 - z'.1) by abel, hodd]
     rw [inner_sub_left, inner_sub_right, inner_sub_right, inner_neg_right]
     ring
   unfold pairSum
   simp only [he]
-  exact wts_sum_lt_add S (fun i j => wts_h f K u (Z i) (Z j))
+  exact wts_sum_lt_add S (fun i j => wts_h s f K u (Z i) (Z j))
 
 /-- The mean field of a bounded continuous kernel is continuous along a continuous path. -/
 theorem wts_mean_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
@@ -97,15 +91,34 @@ theorem wts_mean_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chao
   refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
   simp only [φ', projIcc_of_mem hab hu]
 
+/-- The second term of the projection is continuous along a continuous path. -/
+theorem wts_velMean_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+    (hs : VelData T pad Cs s) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K)
+    {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {x : ℝ → Pos}
+    (hx : ContinuousOn x (Icc a b)) :
+    ContinuousOn (fun u => velMean s f K u (x u)) (Icc a b) := by
+  have hz : ContinuousOn (fun u => ((u, (x u, (0 : Pos))) : ℝ × Phase)) (Icc a b) :=
+    continuousOn_id.prodMk (hx.prodMk continuousOn_const)
+  have hm : MapsTo (fun u => ((u, (x u, (0 : Pos))) : ℝ × Phase)) (Icc a b) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
+    fun u hu => ⟨hsub hu, mem_univ _⟩
+  have h1 : ContinuousOn (fun u => s u (x u, (0 : Pos))) (Icc a b) := hs.cont.comp hz hm
+  have h2 : ContinuousOn (fun u => projS s f K u (x u, (0 : Pos))) (Icc a b) :=
+    (gen_projS_jointCont hf.toDensData hs hK hKb).comp hz hm
+  refine ((h1.inner (𝕜 := ℝ) (wts_mean_cont hf hφ hK hKb hab hsub hx)).sub h2).congr fun u hu => ?_
+  have h := gen_projS_eq hf.toDensData hs (hsub hu) K hK.measurable M hKb (x u, (0 : Pos))
+  simp only [Pi.sub_apply, h]
+  ring
+
 /-- Continuity of `wts_h` along two continuous paths. -/
-theorem wts_h_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
-    {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K) {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M)
-    {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {z z' : ℝ → Phase}
+theorem wts_h_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+    (hs : VelData T pad Cs s) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K)
+    {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {z z' : ℝ → Phase}
     (hz : ContinuousOn z (Icc a b)) (hz' : ContinuousOn z' (Icc a b)) :
-    ContinuousOn (fun u => wts_h f K u (z u) (z' u)) (Icc a b) := by
+    ContinuousOn (fun u => wts_h s f K u (z u) (z' u)) (Icc a b) := by
   unfold wts_h
-  refine ContinuousOn.inner ?_ (ContinuousOn.sub (hK.comp_continuousOn (hz.fst.sub hz'.fst))
-    (wts_mean_cont hf hφ hK hKb hab hsub hz.fst))
-  exact (tp_score_continuousOn hf.toRepulsive).comp (continuousOn_id.prodMk hz) (fun u hu => ⟨hsub hu, mem_univ _⟩)
+  refine ((ContinuousOn.inner ?_ (ContinuousOn.sub (hK.comp_continuousOn (hz.fst.sub hz'.fst))
+    (wts_mean_cont hf hφ hK hKb hab hsub hz.fst))).add (wts_velMean_cont hf hs hφ hK hKb hab hsub hz.fst)).add
+    (((gen_projMeanS_continuousOn hf.toDensData hs hK hKb).mono hsub).div_const 2)
+  exact hs.cont.comp (continuousOn_id.prodMk hz) (fun u hu => ⟨hsub hu, mem_univ _⟩)
 
 end ChaosF.Proofs

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonWeightedPrimitive
 
 @[expose] public section
@@ -10,7 +11,7 @@ theorem canon_rows_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
         ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
-          ∀ prim ∈ ({fun K => primitiveP E.f E.φ K N (scTau N) t, fun K z z' => scTau N * primitiveB E.f E.φ K N (scTau N) t z z'} : Set ((Pos → Pos) → Phase → Phase → ℝ)),
+          ∀ prim ∈ ({fun K => primitivePS E.s E.f E.φ K N (scTau N) t, fun K z z' => scTau N * primitiveBS E.s E.f E.φ K N (scTau N) t z z'} : Set ((Pos → Pos) → Phase → Phase → ℝ)),
             (∀ i, ∑ j ∈ Dᶜ.erase i, |prim (radialForce χ (midK χ Kt N) (canonR N)) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N)) ∧
             (∀ i j, |prim (radialForce χ (midK χ Kt N) (canonR N)) (Z i) (Z j)| ≤ C * (charge N / scRho N)) ∧
             ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → ∀ i,
@@ -40,10 +41,10 @@ theorem canon_rows_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
   obtain ⟨D,hD,hS⟩ := hSmall' Z hZ.1
   refine ⟨D,hD,?_⟩
   intro prim hprim
-  let P := fun K : Pos→Pos=>primitiveP E.f E.φ K N (scTau N) t
-  let Q := fun (K : Pos→Pos) z z'=>scTau N*primitiveB E.f E.φ K N (scTau N) t z z'
+  let P := fun K : Pos→Pos=>primitivePS E.s E.f E.φ K N (scTau N) t
+  let Q := fun (K : Pos→Pos) z z'=>scTau N*primitiveBS E.s E.f E.φ K N (scTau N) t z z'
   change prim∈({P,Q}:Set ((Pos→Pos)→Phase→Phase→ℝ)) at hprim
-  have heq : ∃ b : Bool, ∀ K z z',prim K z z'=charge N*pcI E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z' := by
+  have heq : ∃ b : Bool, ∀ K z z',prim K z z'=charge N*gen_pcI E.s E.f E.φ K t (scTau N) (canonWeight (scTau N) b) z z' := by
     rcases mem_insert_iff.mp hprim with he|he
     · subst prim
       exact ⟨false,fun K z z'=>canon_prim_weight E N t hτ false K z z'⟩

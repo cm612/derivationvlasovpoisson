@@ -27,7 +27,7 @@ theorem wbt_dir_fst_norm (v : Pos) : ‖((v, (0 : Pos)) : Phase)‖ = ‖v‖ :=
 
 theorem wbt_dir_snd_norm (v : Pos) : ‖(((0 : Pos), v) : Phase)‖ = ‖v‖ := by simp
 
-theorem wbt_ibp_x {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_ibp_x {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s : ℝ} (hs : s ∈ paddedWindow T pad) :
     ∫ z : Phase, φ s z * fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (s, z) (0, (z.2, 0)) =
       -∫ z : Phase, fderiv ℝ (fun p : ℝ × Phase => φ p.1 p.2) (s, z) (0, (z.2, 0)) * f s z := by
@@ -135,7 +135,7 @@ theorem wbt_ibp_x {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : Chaos
   funext v
   exact hfiber v
 
-theorem wbt_ibp_v {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+theorem wbt_ibp_v {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     (hφ : WeakTest T pad K φ) {s : ℝ} (hs : s ∈ paddedWindow T pad) :
     ∫ z : Phase, φ s z * fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (s, z) (0, (0, E f s z.1)) =
       -∫ z : Phase, fderiv ℝ (fun p : ℝ × Phase => φ p.1 p.2) (s, z) (0, (0, E f s z.1)) * f s z := by

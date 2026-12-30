@@ -13,7 +13,7 @@ open scoped ENNReal ContDiff
 
 theorem wea_c4 : ∀ (ζ : ℝ → ℝ), Cutoff ζ →
     ∀ (T pad C₀ c₀ K : ℝ), 0 < T → 0 < pad →
-      ∃ C, 0 ≤ C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad C₀ c₀ f →
+      ∃ C, 0 ≤ C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad C₀ c₀ f →
         ∀ (φ : ℝ → Phase → ℝ), WeakTest T pad K φ →
           ∀ (ε : ℝ), 0 < ε → ε ≤ 1 → ∀ t ∈ Set.Icc 0 T, ∀ (x : Pos),
             ‖weaCutField ζ ε f t x‖ ≤ C ∧ |weaCutConv ζ ε (testCurrent f φ t) x| ≤ C := by

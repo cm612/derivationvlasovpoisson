@@ -2,6 +2,8 @@ module
 public import ChaosF.Section6.Proofs.CurrentInputs
 public import ChaosF.Section6.Proofs.PairCap
 public import ChaosF.Section4.Proofs.FrameFineCanonicalCompare
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -13,7 +15,7 @@ theorem current_workAt_swap {N : ℕ} (F : Pred) (s : ℝ) (Z : Config N)
     (J : Set ℝ) (i j : Fin N) (x y : ℝ→Pos) (hy : ∀ t,y t = -x t) :
     F.workAt s Z x J i j=F.workAt s Z y J j i := by
   have hc (t : ℝ) : F.coef s Z j i t = -F.coef s Z i j t := by
-    unfold Pred.coef
+    simp only [Pred.coef_eq_vel]
     have hv : ‖(F.rel s Z j i F.α).2‖ = ‖(F.rel s Z i j F.α).2‖ := by
       simp only [Pred.rel,Prod.snd_sub]
       exact norm_sub_rev _ _
@@ -44,7 +46,7 @@ theorem current_signed_symm {N : ℕ} (F : Pred) (L : Restart N)
 
 noncomputable def currentRaw (F : Pred) {N : ℕ} (s : ℝ) (Z : Config N) (i j : Fin N) (t : ℝ) : ℝ :=
   inner ℝ (fineK F.E F.Kt N (F.rel s Z i j t).1)
-    (score F.E.f t (F.path s Z i t)-score F.E.f t (F.path s Z j t))
+    (F.E.s t (F.path s Z i t)-F.E.s t (F.path s Z j t))
 
 noncomputable def currentVlasovWeight {N : ℕ} (F : Pred) (L : Restart N) (Z : Config N) (i j : Fin N) : ℝ :=
   F.workAt L.I.a Z (fun t=>(F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j
@@ -68,7 +70,7 @@ theorem current_reference_split {N : ℕ} (F : Pred) (L : Restart N) (Z : Config
     rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hab]
     congr 1
     apply intervalIntegral.integral_congr (fun t _=>?_ )
-    simp only [Pred.coef,real_inner_smul_right,currentRaw,w]
+    simp only [Pred.coef_eq_vel,real_inner_smul_right,currentRaw,w]
   rw [hf]
   unfold currentFullWeight currentSlowWeight
   change charge N*(∫ t in L.I.a..L.I.b,currentRaw F L.I.a Z i j t)=

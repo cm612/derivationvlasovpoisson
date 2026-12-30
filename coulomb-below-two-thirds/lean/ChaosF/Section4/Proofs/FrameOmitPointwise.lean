@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section4.Proofs.FrameOmitWeights
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -66,20 +68,20 @@ theorem frame_omit_pointwise {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
     {Λ : ℝ} {m : ℕ} (hList : I.IsList Z Λ m S)
     (hτ : 0 < scTau N) (hdm : dm N≤I.d) (hdτ : I.d≤2*scTau N) (hdmτ : dm N≤scTau N)
     (Cp Cs : ℝ) (hCp : 0≤Cp) (hCs : 0≤Cs)
-    (hProj : ∀ z z' : Phase,|centredScore E.f (nearK E χ N) u z z'-pairScore E.f (nearK E χ N) u z z'|≤
+    (hProj : ∀ z z' : Phase,|centredS E.s E.f (nearK E χ N) u z z'-pairS E.s (nearK E χ N) u z z'|≤
       Cp*scTau N*(1+‖z.2‖+‖z'.2‖))
-    (hScore : ∀ z z' : Phase,‖score E.f u z-score E.f u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖)) :
-    |scoreSum E.f (nearK E χ N) u (Z u)-
-      charge N*pairSum S (centredScore E.f (nearK E χ N) u) (Z u)-frameOmitInner E (Z u) I.J u|≤
+    (hScore : ∀ z z' : Phase,‖E.s u z-E.s u z'‖≤Cs*min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖)) :
+    |scoreSumS E.s E.f (nearK E χ N) u (Z u)-
+      charge N*pairSum S (centredS E.s E.f (nearK E χ N) u) (Z u)-frameOmitInner E (Z u) I.J u|≤
       Cp*scTau N*frameOmitProjRow (Z u) S+
         Cs*(frameOmitFarRow E (Z u) S+frameOmitMixedRow E (Z u) I.J+frameOmitRegular E (Z u) S I.J) := by
   classical
   let X := Z u
   let J := I.J
   let O := frameOmittedTri S
-  let f := fun i j=>charge N*centredScore E.f (nearK E χ N) u (X i) (X j)
-  let g := fun i j=>charge N*pairScore E.f (nearK E χ N) u (X i) (X j)
-  let k := fun i j=>if i∈J ∧ j∈J ∧ frameOmitDist X i j < dm N then charge N*pairScore E.f (E.K N) u (X i) (X j) else 0
+  let f := fun i j=>charge N*centredS E.s E.f (nearK E χ N) u (X i) (X j)
+  let g := fun i j=>charge N*pairS E.s (nearK E χ N) u (X i) (X j)
+  let k := fun i j=>if i∈J ∧ j∈J ∧ frameOmitDist X i j < dm N then charge N*pairS E.s (E.K N) u (X i) (X j) else 0
   have hq : 0≤charge N := by unfold charge; positivity
   have hJ : frameOmitTri J⊆O := by
     intro p hp
@@ -89,14 +91,14 @@ theorem frame_omit_pointwise {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
     unfold O k frameOmitInner
     have h := frame_omit_gate_tri S J
       (fun i j=>frameOmitDist X i j < dm N)
-      (fun i j=>charge N*pairScore E.f (E.K N) u (X i) (X j)) hJ
+      (fun i j=>charge N*pairS E.s (E.K N) u (X i) (X j)) hJ
     refine h.trans ?_
     simp only [Finset.mul_sum]
-  have hf : scoreSum E.f (nearK E χ N) u X-charge N*pairSum S (centredScore E.f (nearK E χ N) u) X=
+  have hf : scoreSumS E.s E.f (nearK E χ N) u X-charge N*pairSum S (centredS E.s E.f (nearK E χ N) u) X=
       ∑ p∈O,f p.1 p.2 := by
     rw [←frame_omitted_sum]
-    simp only [scoreSum,pairSum,frameFinePairs,f,mul_sum]
-  have hsplit : scoreSum E.f (nearK E χ N) u X-charge N*pairSum S (centredScore E.f (nearK E χ N) u) X-
+    simp only [scoreSumS,pairSum,frameFinePairs,f,mul_sum]
+  have hsplit : scoreSumS E.s E.f (nearK E χ N) u X-charge N*pairSum S (centredS E.s E.f (nearK E χ N) u) X-
       frameOmitInner E X J u =
       (∑ p∈O,(f p.1 p.2-g p.1 p.2))+(∑ p∈O,(g p.1 p.2-k p.1 p.2)) := by
     rw [hf,←hinner,sum_sub_distrib,sum_sub_distrib]; ring
@@ -129,8 +131,8 @@ theorem frame_omit_pointwise {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
         (hc.le.trans hdm) hO.2
       have heK : nearK E χ N ((X p.1).1-(X p.2).1)=E.K N ((X p.1).1-(X p.2).1) :=
         frame_omit_near_eq E χ hχ hτ _ (hc.le.trans hdmτ)
-      have heRaw : g p.1 p.2=charge N*pairScore E.f (E.K N) u (X p.1) (X p.2) := by
-        unfold g pairScore
+      have heRaw : g p.1 p.2=charge N*pairS E.s (E.K N) u (X p.1) (X p.2) := by
+        unfold g pairS
         rw [heK]
       by_cases hi : p.1∈J <;> by_cases hj : p.2∈J
       · unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
@@ -154,7 +156,7 @@ theorem frame_omit_pointwise {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Config 
         simp only [hc,not_lt.mp hc,hfar,and_false,false_and,true_and,if_true,if_false,sub_zero,add_zero]
         exact hg _ _
       · have heK := frame_omit_near_zero E χ hχ hτ ((X p.1).1-(X p.2).1) (lt_of_not_ge hfar)
-        have hg0 : g p.1 p.2=0 := by unfold g pairScore; rw [heK,inner_zero_right,mul_zero]
+        have hg0 : g p.1 p.2=0 := by unfold g pairS; rw [heK,inner_zero_right,mul_zero]
         unfold k frameOmitFarW frameOmitMixedW frameOmitRegW
         simp only [hc,hfar,and_false,false_and,if_false,hg0,sub_zero,abs_zero,add_zero,mul_zero,le_refl]
   have hRawSum : |∑ p∈O,(g p.1 p.2-k p.1 p.2)|≤Cs*(frameOmitFarRow E X S+frameOmitMixedRow E X J+frameOmitRegular E X S J) := by

@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Section9.Proofs.LngBComparePair
 public import ChaosF.Section9.Proofs.OmiMixedPoint
+public import ChaosF.Gen.EnvVel
 
 /-! # Rows of the symmetric difference of two score sums -/
 
@@ -58,8 +59,8 @@ lemma lngB_compare_rows (A B : Finset (Fin N)) (f : Fin N → Fin N → ℝ)
 theorem lngB_compare_both (hN : 2 ≤ N) {pad Cf cf : ℝ} (E : Env)
     (hE : E.Good pad Cf cf) {t : ℝ} (ht : t ∈ Icc 0 E.T) (Z : Config N)
     (A B : Finset (Fin N)) :
-    |charge N * pairSum A (pairScore E.f (E.K N) t) Z -
-      charge N * pairSum B (pairScore E.f (E.K N) t) Z| ≤
+    |charge N * pairSum A (pairS E.s (E.K N) t) Z -
+      charge N * pairSum B (pairS E.s (E.K N) t) Z| ≤
       2 * Cf * ((∑ i ∈ A \ B, ∑ j ∈ A, Fω E Z i j) +
         ∑ i ∈ B \ A, ∑ j ∈ B, Fω E Z i j) := by
   have h (X Y : Finset (Fin N)) :=

@@ -7,8 +7,7 @@ namespace ChaosF.Proofs
 open Set MeasureTheory S6 S7
 open scoped ContDiff
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-
+set_option maxHeartbeats 800000 in
 /-- Uniform ordinary fine inclusion for the small direct partner,
 on a hatted coarse survivor. The two numerical margins in
 BoundaryScales are independent of the launch configuration. -/

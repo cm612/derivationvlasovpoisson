@@ -3,6 +3,8 @@ module
 public import ChaosF.Final.Proofs.TrjDefs
 public import ChaosF.Section6.Proofs.LogLip
 public import ChaosF.Section3.Proofs.HistoryCont
+public import ChaosF.Final.Proofs.TbaA
+public import ChaosF.Final.Proofs.ThdH2
 
 /-! # Part F, `main_trajectories`: helpers for the deterministic Gronwall estimate (prefix `trt_`, file TrjTopB1).
 
@@ -121,14 +123,14 @@ theorem trt_flow_spec {N : ℕ} (ζ : ℝ → ℝ) (β : ℝ) {Z : Config N} (hZ
     exact hspec.2.2 t
 
 /-- Continuity of the field `E` along a path which is continuous on `[0,T]`. -/
-theorem trt_E_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T)
+theorem trt_E_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T)
     {p : ℝ → Pos} (hp : ContinuousOn p (Icc 0 T)) :
     ContinuousOn (fun u => RepulsiveChaos.E f u (p u)) (Icc 0 T) := by
   have hk : ∀ t, max 0 (min t T) ∈ paddedWindow T pad := fun t => by
     refine ⟨lt_of_lt_of_le (by linarith [hf.pad_pos]) (le_max_left _ _), ?_⟩
     exact max_lt (by linarith [hf.pad_pos]) (lt_of_le_of_lt (min_le_right t T) (by linarith [hf.pad_pos]))
   have hkc : Continuous fun t : ℝ => max 0 (min t T) := by fun_prop
-  have hE := RepulsiveChaos.reference_clamped_field hf.toRepulsive (fun t => max 0 (min t T)) hkc hk
+  have hE := ChaosF.Thd.thd_fl_clamped_field (ChaosF.Thd.FlowData.of_base hf) (fun t => max 0 (min t T)) hkc hk
   have h := hE.comp_continuousOn ((continuousOn_id).prodMk hp)
   refine h.congr ?_
   intro u hu
@@ -210,7 +212,7 @@ theorem trt_force_cont {N : ℕ} {ζ : ℝ → ℝ} (hζ : ContinuousOn ζ (Ici 
 
 /-- The deviation of one coordinate: `‖γ_i(t) - φ t 0 (Z_i)‖ ≤ e^{(1+Cf)T} ∫_0^T g_i`. -/
 theorem trt_dev_one {T pad Cf cf : ℝ} (ζ : ℝ → ℝ) (hζ : ContinuousOn ζ (Ici 0)) (β : ℝ) (hT : 0 < T)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (hf : ChaosData T pad Cf cf f)
+    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : 1 ≤ N) (Z : Config N) (hZ : Z ∈ goodInitial ζ β) (i : Fin N) :
     ∀ t ∈ Icc 0 T, ‖particleFlow ζ β t Z i - φ t 0 (Z i)‖ ≤
       Real.exp ((1 + Cf) * T) * ∫ u in (0:ℝ)..T,
@@ -251,7 +253,7 @@ theorem trt_dev_one {T pad Cf cf : ℝ} (ζ : ℝ → ℝ) (hζ : ContinuousOn �
       (1 + Cf) * ‖particleFlow ζ β u Z i - φ u 0 (Z i)‖ + ‖CoulombCutoff.particleForce (coreForce ζ (coreRadius β N)) (particleFlow ζ β u Z) i - RepulsiveChaos.E f u (particleFlow ζ β u Z i).1‖ := by
     intro u hu
     exact trt_pair_norm hCf (particleFlow ζ β u Z i) (φ u 0 (Z i)) _ _ _
-      (ll_E_lip hf (hwin u hu) (particleFlow ζ β u Z i).1 (φ u 0 (Z i)).1)
+      (ChaosF.Tba.tba_field_lipschitz hf (hwin u hu) (particleFlow ζ β u Z i).1 (φ u 0 (Z i)).1)
   have hDc : ContinuousOn (fun u => ‖particleFlow ζ β u Z i - φ u 0 (Z i)‖) (Icc 0 T) :=
     ((hγi.continuousOn).sub hrc).norm
   have hGc : ContinuousOn (fun u => ‖CoulombCutoff.particleForce (coreForce ζ (coreRadius β N)) (particleFlow ζ β u Z) i - RepulsiveChaos.E f u (particleFlow ζ β u Z i).1‖) (Icc 0 T) :=
@@ -298,7 +300,7 @@ theorem trt_dev_one {T pad Cf cf : ℝ} (ζ : ℝ → ℝ) (hζ : ContinuousOn �
 /-- Deterministic Gronwall estimate for the trajectories of a good datum, with the continuity of `ζ` on `[0,∞)`
 (the regularity of `Cutoff ζ`, which `main_trajectories_of` has) instead of the open statement's silence on `ζ`. -/
 theorem trt_gron_det_cut (ζ : ℝ → ℝ) (hζ : ContinuousOn ζ (Ici 0)) (β : ℝ) (T pad Cf cf : ℝ) (hT : 0 < T)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (hf : ChaosData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
+    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (hf : BaseData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
     (N : ℕ) (hN : 1 ≤ N) (Z : Config N) (hZ : Z ∈ goodInitial ζ β) (Cfr Cnr : ℝ)
     (hFar : intervalIntegral (fun u : ℝ => ∑ i : Fin N,
       ‖∑ j ∈ (Finset.univ.erase i).filter (fun j => (N : ℝ) ^ (-(31 / 50 : ℝ)) ≤ ‖(particleFlow ζ β u Z i).1 - (particleFlow ζ β u Z j).1‖),

@@ -34,7 +34,7 @@ theorem gwk_prob {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : DensData T 
 /-- The work bound of a smooth potential, from the work bounds of the relation and the stop of the likelihood. -/
 theorem gwk_workpot {ζ χ : ℝ → ℝ} {β T pad C₀ c₀ Cs : ℝ}
     (hN : gwk_Near ζ χ T pad (fun f s => ChaosData T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
-    (hO : gwk_Outer χ T pad (fun f s => ChaosData T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
+    (hO : gwk_Outer ζ χ T pad (fun f s => ChaosData T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s))
     (hstop : fin_stop_prop) (hζ : Cutoff ζ) (hχ : RadialCutoff χ) (hβ : BetaRange β) (hT : 0 < T) (hpad : 0 < pad) :
     WorkPot ζ β T pad C₀ c₀ Cs := by
   have hP : ∀ f s, (fun f s => ChaosData T pad C₀ c₀ f ∧ ∃ h, PotData T pad Cs h s) f s →

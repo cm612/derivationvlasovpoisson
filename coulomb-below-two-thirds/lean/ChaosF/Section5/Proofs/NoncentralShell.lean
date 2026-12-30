@@ -5,6 +5,10 @@ public import ChaosF.Section5.Proofs.NoncentralPairTaylor
 public import ChaosF.Section5.Proofs.NoncentralPairScalar
 public import RepulsiveChaos.Restart.Rest.Step.PairSums
 public import RepulsiveChaos.Restart.Shell.Taylor.LagSymm
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
+public import ChaosF.Gen.KernelBasic
+public import ChaosF.Section5.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -17,12 +21,12 @@ theorem nc_piece_symm {E : Env} {N : ℕ} {Q : Piece} {Bs : ℕ→ℝ} (hQ : Q.O
   obtain ⟨g,hg⟩ := hQ.shell.radial
   have ho (x : Pos) : Q.K (-x)= -Q.K x := by rw [hg (-x),hg x,norm_neg,smul_neg]
   intro x y
-  unfold Piece.P
+  rw [Piece.P_eq_vel, Piece.P_eq_vel]
   congr 1
   apply intervalIntegral.integral_congr
   intro u hu
   dsimp only
-  rw [RepulsiveChaos.centredScore_symm_any (T:=0) (pad:=0) (C:=0) (c:=0) ho]
+  rw [gen_centred_symm E.s E.f Q.K ho]
 
 /-- Exchange the two coordinate derivatives through symmetry of P. -/
 theorem nc_second_deriv {E : Env} {N : ℕ} {Q : Piece} {t : ℝ}

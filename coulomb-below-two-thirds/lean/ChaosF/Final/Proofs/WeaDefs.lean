@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Final.ExtrasDefs
+public import ChaosF.Gen.Defs
 
 /-! # Job W: definitions for `main_weak` from the work bound (prefix `wea_`)
 
@@ -38,12 +39,16 @@ def WeakWorkGood {N : ℕ} (ζ : ℝ → ℝ) (β T C : ℝ) (f φ : ℝ → Pha
   ∀ t ∈ Icc 0 T,
     |∫ u in (0 : ℝ)..t, weaQ ζ β f φ u (particleFlow ζ β u Z₀)| ≤ C * likelihoodScale N
 
-/-- The open input: the work bound holds with probability `>= 1 - C e^{-c p}` for every datum and every test of the
-class `WeakTest` with bound `K`, for all `N >= 2`. -/
-def WeakWorkStmt (ζ : ℝ → ℝ) (β : ℝ) (T pad C₀ c₀ K : ℝ) : Prop :=
-  ∃ Cw C c : ℝ, 0 < Cw ∧ 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+/-- The open input for a class `Cls` of data: the work bound holds with probability `>= 1 - C e^{-c p}` for every datum
+of `Cls` and every test of the class `WeakTest` with bound `K`, for all `N >= 2`. -/
+def WeakWorkStmtG (ζ : ℝ → ℝ) (β : ℝ) (T pad K : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ Cw C c : ℝ, 0 < Cw ∧ 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
     ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K φ → ∀ N : ℕ, 2 ≤ N →
       (productLaw f 0 N) {Z₀ : Config N | ¬ WeakWorkGood ζ β T Cw f φ Z₀} ≤
         ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N))
+
+/-- The open input: the work bound for the class `ChaosData`. -/
+def WeakWorkStmt (ζ : ℝ → ℝ) (β : ℝ) (T pad C₀ c₀ K : ℝ) : Prop :=
+  WeakWorkStmtG ζ β T pad K (fun f => ChaosData T pad C₀ c₀ f)
 
 end ChaosF

@@ -30,6 +30,16 @@ def flx_HessStmt (T pad C₀ c₀ : ℝ) : Prop :=
     ∀ (z : Phase) (y : Pos),
       |Real.log (f 0 (z.1 + y, z.2)) + Real.log (f 0 (z.1 - y, z.2)) - 2 * Real.log (f 0 z)| ≤ C * ‖y‖ ^ 2
 
+/-- General form of `flx_HessStmt` for a class `Cls` of densities: the Hessian bound is an input of the general flux
+theorem (`flx_F5_ofG`), proved here only for `ChaosData`. -/
+def flx_HessG (T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (z : Phase) (y : Pos),
+      |Real.log (f 0 (z.1 + y, z.2)) + Real.log (f 0 (z.1 - y, z.2)) - 2 * Real.log (f 0 z)| ≤ C * ‖y‖ ^ 2
+
+theorem flx_HessStmt_iff (T pad C₀ c₀ : ℝ) :
+    flx_HessStmt T pad C₀ c₀ ↔ flx_HessG T (ChaosData T pad C₀ c₀) := Iff.rfl
+
 /-- The auxiliary function `H(u) = (T-u) g_z(u) - a_z(u) - ((T-u) g_{z'}(u) - a_{z'}(u))`. -/
 noncomputable def flhH (T : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (z z' : Phase) (e : Pos)
     (u : ℝ) : ℝ :=

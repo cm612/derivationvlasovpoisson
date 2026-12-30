@@ -1,7 +1,9 @@
 module
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section7.Proofs.CurShiftWorkShellCap
 public import ChaosF.Section7.Proofs.CurShiftFineEvent
 public import ChaosF.Section6.Proofs.PairCapFast
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -40,7 +42,7 @@ theorem cur_frozen_shell_cap {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs
   by_cases hw : scBf N<w
   swap
   · have hω : F.P.ω (w/scBf N)=0 := hP.ω.2.2.1 _ ((div_le_one hb0).mpr (le_of_not_gt hw))
-    have hcoef (t : ℝ) : F.coef L.I.a Z i j t=0 := by unfold Pred.coef; change F.P.ω (w/scBf N) • _=0; rw [hω,zero_smul]
+    have hcoef (t : ℝ) : F.coef L.I.a Z i j t=0 := by rw [F.coef_eq_vel]; change F.P.ω (w/scBf N) • _=0; rw [hω,zero_smul]
     have hfalse (r : ℝ) : ¬curShiftFine F L χ B r true p i j := fun H=>hw H.1
     simp [Pred.workAt,hcoef,hfalse]
   have hv : 0<‖v‖ := hb0.trans hw
@@ -65,11 +67,12 @@ theorem cur_frozen_shell_cap {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs
   have ha := hwin L.I.a ⟨le_rfl,hL.order⟩
   have hp (i : Fin N) : ContinuousOn (F.path L.I.a Z i) J :=
     fun t ht=>(hF.env.flow.deriv _ ha t (hwin t ht) _).continuousAt.continuousWithinAt
-  have hscore (i : Fin N) : ContinuousOn (fun t=>score F.E.f t (F.path L.I.a Z i t)) J :=
-    (RepulsiveChaos.tp_score_continuousOn hF.env.data.toRepulsive).comp (continuousOn_id.prodMk (hp i))
+  have hscore (i : Fin N) : ContinuousOn (fun t=>F.E.s t (F.path L.I.a Z i t)) J :=
+    (hF.env.vel.cont).comp (continuousOn_id.prodMk (hp i))
       (fun t ht=>⟨hwin t ht,mem_univ _⟩)
-  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) J :=
-    (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) J from continuousOn_const).smul ((hscore i).sub (hscore j))
+  have hcoefc : ContinuousOn (F.coef L.I.a Z i j) J := by
+    rw [F.coef_fun_eq_vel]
+    exact (show ContinuousOn (fun _ : ℝ=>F.P.ω (w/scBf N)) J from continuousOn_const).smul ((hscore i).sub (hscore j))
   let V := fun t=>(F.rel L.I.a Z i j t).2+(deriv (Tcur F L χ Zh i j) t-deriv (Tcur F L χ Zh j i) t)
   have hX (t : ℝ) (ht : t∈J) : HasDerivWithinAt X (V t) J t := by
     have H : HasDerivAt (fun u=>(F.rel L.I.a Z i j u).1) (F.rel L.I.a Z i j t).2 t :=
@@ -95,9 +98,9 @@ theorem cur_frozen_shell_cap {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs
       rw [sub_add_cancel] at H
       exact max_le (by linarith) (by change ‖(F.rel L.I.a Z i j t).2‖≤2*w; linarith [hrel t ht])
     have hω := hP.ω.2.1 (w/scBf N)
-    unfold Pred.coef
+    rw [F.coef_eq_vel]
     rw [norm_smul,Real.norm_of_nonneg hω.1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) hω.2).trans ((RepulsiveChaos.shell_score_lip hF.env.data.toRepulsive (hwin t ht) _ _).trans
+    exact (mul_le_of_le_one_left (norm_nonneg _) hω.2).trans ((hF.env.vel.lip (hwin t ht) _ _).trans
       ((mul_le_mul_of_nonneg_left hphase hF.env.data.C_pos.le).trans_eq (by ring)))
   let A := 2+max 0 (Bs 0)
   have H := cur_shift_work_shell_cap (F:=F) hF.two hF.env.beta L.I.a L.I.b hL.order (F.E.ε N) hε rfl

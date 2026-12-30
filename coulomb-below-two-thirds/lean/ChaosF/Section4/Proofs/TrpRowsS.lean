@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section4.Proofs.TrpBounds
 public import ChaosF.Section4.Proofs.TrpRowsA
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `triple_sum_test`: symmetry and measurability of the kernel `trpV` (helper prefix `trp_`) -/
 
@@ -46,13 +48,13 @@ theorem trp_fderiv_odd {K : Pos → Pos} (hodd : ∀ x, K (-x) = -K x) (x : Pos)
 theorem trp_M_neg {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (K : Pos → Pos) (back : Bool)
     (g : Phase → Phase → ℝ) (hodd : ∀ x, K (-x) = -K x) (hg : ∀ z z', g z z' = g z' z) (t : ℝ)
     (z z' : Phase) : trpM I E χ K back g t z' z = -trpM I E χ K back g t z z' := by
-  unfold trpM
+  rw [trpM_eq_vel, trpM_eq_vel]
   simp only []
   set τ := ro_cl (I.from' back) (I.to' back) t with hτ
   set x := I.path E back τ z with hx
   set y := I.path E back τ z' with hy
   have e1 : y.1 - x.1 = -(x.1 - y.1) := (neg_sub _ _).symm
-  have e3 : score E.f τ y - score E.f τ x = -(score E.f τ x - score E.f τ y) := (neg_sub _ _).symm
+  have e3 : E.s τ y - E.s τ x = -(E.s τ x - E.s τ y) := (neg_sub _ _).symm
   rw [hg z' z, norm_sub_rev y.1 x.1, e1, trp_fderiv_odd hodd, e3, map_neg, ContinuousLinearMap.neg_comp,
     smul_neg]
 

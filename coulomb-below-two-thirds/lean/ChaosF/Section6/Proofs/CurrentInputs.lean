@@ -1,6 +1,7 @@
 module
 public import ChaosF.Section7.SignedDefs
 public import ChaosF.Section7.OuterRestartDefs
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -33,13 +34,13 @@ def CurrentSlowInput : Prop :=
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw F.E.f L.I.a N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∑ i ∈ Finset.univ \ O, ∑ j ∈ (Finset.univ \ O).erase i, charge N * |∫ t in L.I.a..L.I.b, (1 - P.ω (‖(F.rel L.I.a Z i j F.α).2‖ / scBf N)) *
-          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c
+          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (F.E.s t (F.path L.I.a Z i t) - F.E.s t (F.path L.I.a Z j t))| ≤ tiny L c
 
 def CurrentProjectionInput : Prop :=
   ∀ (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf : ℝ) (hP : P.Ok),
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.InnerL → ∀ (Z : Config N) (S : Finset (Fin N)), (∀ i ∈ S, ‖(Z i).2‖ ≤ logScale N ^ 2) →
-    |(∫ u in L.I.a..L.I.b, charge N * pairSum S (centredScore F.E.f (fineK F.E F.Kt N) u) (fun i => F.path L.I.a Z i u)) -
-      ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), charge N * ∫ t in L.I.a..L.I.b, inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c
+    |(∫ u in L.I.a..L.I.b, charge N * pairSum S (centredS F.E.s F.E.f (fineK F.E F.Kt N) u) (fun i => F.path L.I.a Z i u)) -
+      ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), charge N * ∫ t in L.I.a..L.I.b, inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (F.E.s t (F.path L.I.a Z i t) - F.E.s t (F.path L.I.a Z j t))| ≤ tiny L c
 
 /-- The actual shifted-minus-reference pair weight whose signed sum
 is controlled at the current step. -/

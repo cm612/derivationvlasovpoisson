@@ -175,7 +175,7 @@ theorem tag_perm_mem (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β T ε : ℝ) {N : �
     exact hd
 
 /-- The product law is a probability measure (the density `f 0` has mass one). -/
-theorem tag_productLaw_prob {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) :
+theorem tag_productLaw_probB {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (N : ℕ) :
     IsProbabilityMeasure (productLaw f 0 N) := by
   have h0 : fin_Dens f 0 := fin_dens_chaos hf (show (0 : ℝ) ∈ paddedWindow T pad from
     ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩)
@@ -188,6 +188,11 @@ theorem tag_productLaw_prob {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} 
   change IsProbabilityMeasure (CoulombCutoff.initialLaw (f 0) N)
   unfold CoulombCutoff.initialLaw
   infer_instance
+
+/-- The product law is a probability measure, for `ChaosData` (corollary of `tag_productLaw_probB`). -/
+theorem tag_productLaw_prob {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (N : ℕ) :
+    IsProbabilityMeasure (productLaw f 0 N) :=
+  tag_productLaw_probB hf.toBaseData N
 
 /-- The product law is invariant under permutations of the labels (`CoulombCutoff.pi_map_perm`, as in `fin_exch`). -/
 theorem tag_productLaw_perm (f : ℝ → Phase → ℝ) (N : ℕ) (σ : Equiv.Perm (Fin N)) :

@@ -1,6 +1,7 @@
 module
 public import ChaosF.Section4.Proofs.FrameNearInputs
 public import ChaosF.Section4.Proofs.FrameNearFinish
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -14,7 +15,7 @@ theorem frame_near_work_proof (hRun : FrameRunExistsStatement) (hStep : FrameSte
     (hMid : FrameMidStepStatement) (hFine : FrameFineWorkStatement) (hOmit : FrameOmittedWorkStatement)
     (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
   by_cases hT : 0<T
   swap
   · exact ⟨1,one_pos,0,0,fun E hE _ he=>(hT (he ▸ hE.data.T_pos)).elim⟩
@@ -83,7 +84,7 @@ theorem frame_near_work_proof (hRun : FrameRunExistsStatement) (hStep : FrameSte
   have hte' : te∈Icc 0 E.T := by
     obtain ⟨n,rfl⟩ := hte
     exact ⟨le_min hE.data.T_pos.le (by positivity),min_le_left _ _⟩
-  let P := fun t=>pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
+  let P := fun t=>pairSum (canon t (Z t)) (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
   let l := innerLen E.T N
   let p := likelihoodScale N
   let Λs := Cs*logScale N^ms
@@ -118,7 +119,7 @@ theorem frame_near_work_proof (hRun : FrameRunExistsStatement) (hStep : FrameSte
   rw [←hET] at hSo hOout
   have hOmitOut : ∃ S : ℕ→Finset (Fin N), (∀ j<nSteps l te,(R.inner E Z te j).IsList Z Λo mOmit (S j)) ∧
       ∀ S' : ℕ→Finset (Fin N), (∀ j<nSteps l te,S' j⊆S j ∧ (R.inner E Z te j).IsList Z Λ mOmit (S' j)) →
-        |(∫ u in (0:ℝ)..te,scoreSum E.f (nearK E χ N) u (Z u))-∑ j∈Finset.range (nSteps l te),(R.inner E Z te j).work E (nearK E χ N) (S' j) Z|≤eo :=
+        |(∫ u in (0:ℝ)..te,scoreSumS E.s E.f (nearK E χ N) u (Z u))-∑ j∈Finset.range (nSteps l te),(R.inner E Z te j).work E (nearK E χ N) (S' j) Z|≤eo :=
     ⟨So,hSo,fun S' h=> (hOout S' h).1⟩
   have hAssembly := frame_near_assemble hE hχ hN hKt hε hρ hερ hρτ Z te hte' R hI' hAvg' hOlen' hni' hna'
     hΛ P es em ef eo hStepOut hMidOut' hFineOut hOmitOut

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.VelBridge
 public import ChaosF.Section6.PredDefs
 public import ChaosF.Level1.Proofs.MarkerProperties
 public import RepulsiveChaos.Infra.Flow.Reference
@@ -8,6 +9,8 @@ public import RepulsiveChaos.Likelihood.PrimitiveProof
 public import ChaosF.Section7.Proofs.WeightedPrimitive
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.DensBasic
 
 @[expose] public section
 
@@ -58,7 +61,7 @@ theorem predAccExt_continuous (F : Pred) {N : ℕ} {s pad Cf cf : ℝ} {Bs : ℕ
   have hwin (t : ℝ) : RepulsiveChaos.tpClamp F.E.T t ∈ paddedWindow F.E.T pad := by
     have ht := RepulsiveChaos.tpClamp_mem h.data.T_pos.le t
     exact ⟨by linarith [ht.1,h.data.pad_pos],by linarith [ht.2,h.data.pad_pos]⟩
-  have hfield := RepulsiveChaos.reference_clamped_field h.data.toRepulsive
+  have hfield := ChaosF.dns_reference_clamped_field h.data.toBaseData
     (RepulsiveChaos.tpClamp F.E.T) (RepulsiveChaos.tpClamp_continuous _) hwin
   have hrel (k : Fin N) : Continuous
       (fun p : Config N × ℝ => (predPathExt F s p.1 i p.2-predPathExt F s p.1 k p.2).1) :=
@@ -227,8 +230,8 @@ theorem predMult_continuous (F : Pred) {N : ℕ} {s pad Cf cf : ℝ} {Bs : ℕ �
 noncomputable def predCoefExt (F : Pred) {N : ℕ} (s : ℝ) (Z : Config N)
     (i j : Fin N) (t : ℝ) : Pos :=
   F.P.ω (‖(predPathExt F s Z i F.α-predPathExt F s Z j F.α).2‖/scBf N) •
-    (score F.E.f (RepulsiveChaos.tpClamp F.E.T t) (predPathExt F s Z i t) -
-      score F.E.f (RepulsiveChaos.tpClamp F.E.T t) (predPathExt F s Z j t))
+    (F.E.s (RepulsiveChaos.tpClamp F.E.T t) (predPathExt F s Z i t) -
+      F.E.s (RepulsiveChaos.tpClamp F.E.T t) (predPathExt F s Z j t))
 
 theorem predCoefExt_continuous (F : Pred) {N : ℕ} {s pad Cf cf : ℝ}
     (h : F.E.Good pad Cf cf) (hP : F.P.Ok) (i j : Fin N) :
@@ -237,11 +240,11 @@ theorem predCoefExt_continuous (F : Pred) {N : ℕ} {s pad Cf cf : ℝ}
     have ht := RepulsiveChaos.tpClamp_mem h.data.T_pos.le t
     exact ⟨by linarith [ht.1,h.data.pad_pos],by linarith [ht.2,h.data.pad_pos]⟩
   have hk (k : Fin N) : Continuous (fun p : Config N × ℝ =>
-      score F.E.f (RepulsiveChaos.tpClamp F.E.T p.2) (predPathExt F s p.1 k p.2)) := by
+      F.E.s (RepulsiveChaos.tpClamp F.E.T p.2) (predPathExt F s p.1 k p.2)) := by
     let g (p : Config N × ℝ) := (RepulsiveChaos.tpClamp F.E.T p.2,predPathExt F s p.1 k p.2)
     have hg : Continuous g := ((RepulsiveChaos.tpClamp_continuous _).comp continuous_snd).prodMk
       (predPathExt_continuous F h k)
-    exact (RepulsiveChaos.tp_score_continuousOn h.data.toRepulsive).comp_continuous hg
+    exact (h.vel.cont).comp_continuous hg
       (fun p => ⟨hw p.2,mem_univ _⟩)
   have hspeed : Continuous (fun p : Config N × ℝ =>
       (predPathExt F s p.1 i F.α-predPathExt F s p.1 j F.α).2) :=
@@ -252,7 +255,7 @@ theorem predCoefExt_continuous (F : Pred) {N : ℕ} {s pad Cf cf : ℝ}
 theorem predCoefExt_eq (F : Pred) {N : ℕ} {s t : ℝ} (hα : F.α ∈ Icc 0 F.E.T)
     (hs : s ∈ Icc 0 F.E.T) (ht : t ∈ Icc 0 F.E.T) (Z : Config N) (i j : Fin N) :
     predCoefExt F s Z i j t = F.coef s Z i j t := by
-  simp [predCoefExt,predPathExt,Pred.coef,Pred.path,Pred.rel,predFlowExt_eq F hα hs,
+  simp [predCoefExt,predPathExt,F.coef_eq_vel,Pred.path,Pred.rel,predFlowExt_eq F hα hs,
     predFlowExt_eq F ht hs,RepulsiveChaos.tpClamp_of_mem ht]
 
 end ChaosF.S7

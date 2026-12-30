@@ -201,7 +201,7 @@ theorem trj_far (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) : TrjFarStmt T p
         ChaosF.charge N • trfK N ((Z i).1 - (Z j).1) - ChaosF.E E.f s (Z i).1‖ ≤
           Cc * N * (N : ℝ) ^ (-(1 / 3 : ℝ)))
     (fun s hs => by
-      obtain ⟨G, hG1, hG2⟩ := hcen E.f hdata N hNc hN2 s hs
+      obtain ⟨G, hG1, hG2⟩ := hcen E.f hdata.toBaseData N hNc hN2 s hs
       exact ⟨G, hG1, hG2⟩)
   obtain ⟨G2, hG2⟩ := tri_choose (S := Icc 0 E.T) (P := fun s G => ChaosF.SampleGood (a + 3) 1
       (ChaosF.productLaw E.f s N) G ∧ ∀ Z ∈ G, ∑ i : Fin N, ∑ j ∈ univ.erase i,
@@ -213,14 +213,14 @@ theorem trj_far (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) : TrjFarStmt T p
         have := tri_rc_le_D hN1
         have := Real.rpow_nonneg hNpos.le (-(31 / 50 : ℝ))
         linarith
-      obtain ⟨G, hG1, hG2⟩ := habs E.f hdata N hNa hN2 s hs ((N : ℝ) ^ (-(31 / 50 : ℝ)) / 2)
+      obtain ⟨G, hG1, hG2⟩ := habs E.f hdata.toBaseData N hNa hN2 s hs ((N : ℝ) ^ (-(31 / 50 : ℝ)) / 2)
         hnum3 hc2 (triKap N) (triKap_meas N) (triKap_nonneg N) (triKap_symm N) (triKap_le N)
         (triKap_zero N)
       exact ⟨G, hG1, hG2⟩)
   obtain ⟨G3, hG3⟩ := tri_choose (S := Icc 0 E.T) (P := fun s G => ChaosF.SampleGood (a + 3) 1
       (ChaosF.productLaw E.f s N) G ∧ ∀ Z ∈ G, ∀ i : Fin N, 1 + ‖(Z i).2‖ ≤ C₁ * ChaosF.likelihoodScale N)
     (fun s hs => by
-      obtain ⟨G, hG⟩ := hlga E.f hdata N hNlga hN2 s
+      obtain ⟨G, hG⟩ := hlga E.f hdata.toBaseData N hNlga hN2 s
       obtain ⟨h1, h2⟩ := hG hs
       exact ⟨G, h1, fun Z hZ => (h2 Z hZ).1⟩)
   -- membership of the grid times
@@ -235,7 +235,7 @@ theorem trj_far (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) : TrjFarStmt T p
   have hEb : ∀ u ∈ Icc (0 : ℝ) E.T, ∀ s ∈ Icc (0 : ℝ) E.T, ∀ X Y : ChaosF.Pos,
       ‖ChaosF.E E.f u X - ChaosF.E E.f s Y‖ ≤ Cfa * ‖X - Y‖ + Ct * |u - s| := by
     intro u hu s hs X Y
-    have h := hEt E.f hdata u hu s hs X Y
+    have h := hEt E.f hdata.toBaseData u hu s hs X Y
     have h2 : Cf * ‖X - Y‖ ≤ Cfa * ‖X - Y‖ := by
       rw [hCfaEq]; exact mul_le_mul_of_nonneg_right (le_abs_self Cf) (norm_nonneg _)
     linarith

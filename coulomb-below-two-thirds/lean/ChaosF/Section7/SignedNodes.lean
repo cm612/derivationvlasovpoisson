@@ -253,20 +253,21 @@ theorem cur_slow (hP : P.Ok) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw F.E.f L.I.a N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∑ i ∈ Finset.univ \ O, ∑ j ∈ (Finset.univ \ O).erase i, charge N * |∫ t in L.I.a..L.I.b, (1 - P.ω (‖(F.rel L.I.a Z i j F.α).2‖ / scBf N)) *
-          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c :=
+          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (F.E.s t (F.path L.I.a Z i t) - F.E.s t (F.path L.I.a Z j t))| ≤ tiny L c :=
   ChaosF.Proofs.cur_slow_proof P hP Bs T pad Cf cf a ha Cl ml
 
 /-- **The one-variable projections of the fine kernel** (L9901-9906): `N² q ρ² h ≪ p h`; deterministic. -/
 theorem cur_projection (hP : P.Ok) : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.InnerL → ∀ (Z : Config N) (S : Finset (Fin N)), (∀ i ∈ S, ‖(Z i).2‖ ≤ logScale N ^ 2) →
-    |(∫ u in L.I.a..L.I.b, charge N * pairSum S (centredScore F.E.f (fineK F.E F.Kt N) u) (fun i => F.path L.I.a Z i u)) -
-      ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), charge N * ∫ t in L.I.a..L.I.b, inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c := by
+    |(∫ u in L.I.a..L.I.b, charge N * pairSum S (centredS F.E.s F.E.f (fineK F.E F.Kt N) u) (fun i => F.path L.I.a Z i u)) -
+      ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), charge N * ∫ t in L.I.a..L.I.b, inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (F.E.s t (F.path L.I.a Z i t) - F.E.s t (F.path L.I.a Z j t))| ≤ tiny L c := by
   obtain ⟨c, hc, N₀, h⟩ := ChaosF.Proofs.cur_projection_env_proof Bs pad Cf cf
     (fun _ _ hζ hε => ⟨ChaosF.Proofs.pi_core_continuous hζ hε, ChaosF.Proofs.cap_core_bound hζ hε⟩)
   refine ⟨c, hc, N₀, ?_⟩
   intro F N L Λ hN hF hL _ Z S _
   have hp := h F.E hF.env N hN hF.two F.Kt hF.ok.smoothed L.I.a L.I.b L.I.h
     (hF.ok.start.trans hL.start) hL.order (hL.suffix.trans (hL.stop.trans hF.ok.stop)) hL.len Z S
-  simpa only [Pred.rel, Prod.fst_sub, Pred.path, tiny] using hp
+  simp only [Pred.rel, Prod.fst_sub, Pred.path, tiny] at hp ⊢
+  exact hp
 
 /-! ## The data along the path (assembly of the lists and the tests) -/
 

@@ -5,8 +5,7 @@ public import ChaosF.Section7.Proofs.HatMatrixMat
 namespace ChaosF.Proofs
 open Set Finset MeasureTheory S6 S7 Classical
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 750000
-
+set_option maxHeartbeats 750000 in
 /-- Exact three preceding translated clauses, in the common witness
 format of hat_tests. This is a library interface, not a new hypothesis
 in the frozen statement. -/
@@ -22,6 +21,7 @@ def HatMatrixPriorLaw (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ a Cl : ℝ) (m
           ∃ O : Finset (Fin N),(O.card:ℝ)≤C*logScale N^m*likelihoodScale N ∧
             ∀ S⊆S₀\O,HatMatrixPrior F L Z y κ (C*logScale N^m) S₀ S
 
+set_option maxHeartbeats 750000 in
 /-- The exact translated mat field on the law of hat_tests.
 Only the three preceding library clauses, which are W1's separate
 assignments, are passed as a theorem input. -/

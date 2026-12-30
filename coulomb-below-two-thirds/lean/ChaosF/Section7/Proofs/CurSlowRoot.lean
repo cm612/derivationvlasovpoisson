@@ -5,6 +5,7 @@ public import ChaosF.Section7.Proofs.CurSlowOmit
 public import ChaosF.Section7.Proofs.CurScaledExponents
 public import ChaosF.Section6.Proofs.PairCapScales
 public import RepulsiveChaos.Step.Rest.Scales
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -19,7 +20,7 @@ theorem cur_slow_pointwise {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP :
     (hv : 2*Cf*scTau N≤scBf N/2) (Z : Config N) (i j : Fin N) (t : ℝ) (ht : t∈Icc L.I.a L.I.b) :
     |(1-P.ω (‖(F.rel L.I.a Z i j F.α).2‖/scBf N))*
       inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1)
-        (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))|≤
+        (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))|≤
       (3*Cf*scBf N)*curSlowInstant (fineK F.E F.Kt N) (scBf N) (F.path L.I.a Z i t) (F.path L.I.a Z j t) := by
   classical
   let b := scBf N
@@ -28,7 +29,7 @@ theorem cur_slow_pointwise {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP :
   let ν := volume.restrict (Icc L.I.a L.I.b)
   let G := fun t=>curSlowInstant K b (F.path L.I.a Z i t) (F.path L.I.a Z j t)
   let W := fun t=>(1-P.ω (w/b))*inner ℝ (K (F.rel L.I.a Z i j t).1)
-    (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))
+    (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))
   have hC := hF.env.data.C_pos
   have hq : 0≤charge N := by unfold charge; positivity
   have ha : L.I.a∈Icc 0 F.E.T := ⟨hF.ok.start.trans hL.start,hL.order.trans (hL.suffix.trans (hL.stop.trans hF.ok.stop))⟩
@@ -52,7 +53,7 @@ theorem cur_slow_pointwise {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP :
     have hzero : K (F.rel L.I.a Z i j t).1=0 := cap_fine_support hF.env.cut hF.ok.smoothed hε hερ hx
     rw [hzero,inner_zero_left,mul_zero,abs_zero]
     exact mul_nonneg (by positivity) hG0
-  · have hscore := RepulsiveChaos.shell_score_lip hF.env.data.toRepulsive hwin (F.path L.I.a Z i t) (F.path L.I.a Z j t)
+  · have hscore := hF.env.vel.lip hwin (F.path L.I.a Z i t) (F.path L.I.a Z j t)
     have hphase : ‖F.rel L.I.a Z i j t‖≤3*b := by rw [Prod.norm_def]; exact max_le (by linarith) hrelvel
     have hscore' := hscore.trans (mul_le_mul_of_nonneg_left hphase hC.le)
     have hG' : G t=‖K (F.rel L.I.a Z i j t).1‖ := by
@@ -67,7 +68,7 @@ theorem cur_slow_pointwise {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP :
     rw [abs_mul,abs_of_nonneg (by linarith : 0≤1-P.ω (w/b))]
     calc
       _ ≤ |inner ℝ (K (F.rel L.I.a Z i j t).1)
-          (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))| :=
+          (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))| :=
         mul_le_of_le_one_left (abs_nonneg _) (by linarith)
       _ ≤ _ := (abs_real_inner_le_norm _ _).trans
         ((mul_le_mul_of_nonneg_left hscore' (norm_nonneg _)).trans_eq (by ring))
@@ -86,7 +87,7 @@ theorem cur_slow_instant_integrable {F : Pred} {N : ℕ} (L : Restart N) (P : Pr
   let ν := volume.restrict (Icc L.I.a L.I.b)
   let G := fun t=>curSlowInstant K b (F.path L.I.a Z i t) (F.path L.I.a Z j t)
   let W := fun t=>(1-P.ω (w/b))*inner ℝ (K (F.rel L.I.a Z i j t).1)
-    (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))
+    (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))
   have hC := hF.env.data.C_pos
   have hq : 0≤charge N := by unfold charge; positivity
   have ha : L.I.a∈Icc 0 F.E.T := ⟨hF.ok.start.trans hL.start,hL.order.trans (hL.suffix.trans (hL.stop.trans hF.ok.stop))⟩
@@ -106,7 +107,7 @@ theorem cur_slow_domination {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP 
     (hv : 2*Cf*scTau N≤scBf N/2) (Z : Config N) (i j : Fin N) :
     charge N*|∫ t in L.I.a..L.I.b, (1-P.ω (‖(F.rel L.I.a Z i j F.α).2‖/scBf N))*
       inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1)
-        (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))|≤
+        (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))|≤
       curSlowKernel F L Cf (Z i) (Z j) := by
   classical
   let b := scBf N
@@ -115,7 +116,7 @@ theorem cur_slow_domination {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (hP 
   let ν := volume.restrict (Icc L.I.a L.I.b)
   let G := fun t=>curSlowInstant K b (F.path L.I.a Z i t) (F.path L.I.a Z j t)
   let W := fun t=>(1-P.ω (w/b))*inner ℝ (K (F.rel L.I.a Z i j t).1)
-    (score F.E.f t (F.path L.I.a Z i t)-score F.E.f t (F.path L.I.a Z j t))
+    (F.E.s t (F.path L.I.a Z i t)-F.E.s t (F.path L.I.a Z j t))
   have hC := hF.env.data.C_pos
   have hq : 0≤charge N := by unfold charge; positivity
   have hGi : Integrable G ν := cur_slow_instant_integrable L P hP Bs T pad Cf cf Λ hF hL hε hερ hb hρb hv Z i j
@@ -141,7 +142,7 @@ theorem cur_slow_proof (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad Cf cf : �
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw F.E.f L.I.a N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∑ i ∈ Finset.univ \ O, ∑ j ∈ (Finset.univ \ O).erase i, charge N * |∫ t in L.I.a..L.I.b, (1 - P.ω (‖(F.rel L.I.a Z i j F.α).2‖ / scBf N)) *
-          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c := by
+          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (F.E.s t (F.path L.I.a Z i t) - F.E.s t (F.path L.I.a Z j t))| ≤ tiny L c := by
   obtain ⟨B,hB,k,No,ho⟩ := cur_small_mass_omit (α:=Phase) a ha
   obtain ⟨Ns,hs⟩ := cap_scales Cf
   let C := 3*Cf^2*(4*Real.pi*(2+max 0 (Bs 0)))*64*RepulsiveChaos.ballVol
@@ -169,7 +170,7 @@ theorem cur_slow_proof (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad Cf cf : �
   have haW : L.I.a∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.ok.start,hL.start,hF.env.data.pad_pos],by linarith [hL.order,hL.suffix,hL.stop,hF.ok.stop,hF.env.data.pad_pos]⟩
   let μ := markLaw F.E.f L.I.a
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive _ haW).1
+  letI : IsProbabilityMeasure μ := (gen_markLaw_prob hF.env.data.toDensData haW)
   obtain ⟨G,hGm,hGp,hG⟩ := ho N (by omega) hN μ (curSlowKernel F L Cf) s M hs0 hM hDm hDs hDb
     (fun z=>(hDr z).trans ((show C*charge N*L.I.h*scRho N*scBf N^4=C*(charge N*L.I.h*scRho N*scBf N^4) by ring).le.trans hscale))
   refine ⟨G,⟨hGm,?_⟩,?_⟩
