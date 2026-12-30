@@ -3598,3 +3598,7 @@ Part B, Cut.SwitchMean. cut_switch_mean retains the factor involving the velocit
 ### 2026-12-30 15:47 UTC — Construct the conditional explicit midpoint certificate
 
 Part B, M3.ExplicitCertificate. mthree_explicit_certificate retains the common guard and exact correction. Inputs are the Z, T, E₂ and remaining raw residual estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:47 UTC — Control the two-visit product remainder
+
+Part B, Cut.TwoVisitProduct. cut_twoVisit_product bounds the nonlinear remainder by half the ordered distinct-pair sum. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
