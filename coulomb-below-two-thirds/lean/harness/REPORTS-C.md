@@ -3290,3 +3290,7 @@ Part B, M3.IntegralJets. mthree_interval_integral_jets and mthree_interval_integ
 ### 2026-12-30 15:08 UTC — Exchange the time integral and weighted shell row
 
 Part B, M3.RowTon. mthree_grad_ton hf hα hχ hΦ hr hh hh1 hs hC x hw hw0 applies directly to the majorant with any nonnegative measurable weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Make the shell gradient row mass uniform down to zero deficit
+
+Part B, M3.RowMass. mthree_grad_l1 hf hα hχ hΦ hC gives one constant before d for every d ≤ 2−α, with row size h² r^d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.

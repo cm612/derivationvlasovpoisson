@@ -1,0 +1,103 @@
+module
+
+public import RieszChaos.ProofsB.M3.RowTon
+public import RieszChaos.ProofsB.ShlVisit2
+
+@[expose] public section
+
+namespace RieszChaos.ProofsB
+
+open MeasureTheory Set
+open scoped ENNReal
+
+theorem mthree_grad_l1_row {α T d C M : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase} (hΦ : IsVlasovFrame α T f Φ)
+    (had : d ≤ 2 - α) (hC : 0 ≤ C) (hM : 0 ≤ M)
+    (hvisit : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+      ∀ (x : Pos) (b : ℝ), 0 < b →
+        vlasovMeasure f s {y : Phase | ‖position (Φ t s y) - x‖ ≤ b} ≤
+          ENNReal.ofReal (M * b ^ 3))
+    {r h s u : ℝ} (hr : 0 < r) (hrh : r ≤ h) (hh1 : h ≤ 1)
+    (hs : s ∈ Icc (0 : ℝ) T) (hu : u ∈ Ioc (0 : ℝ) h) (x : Phase) :
+    (∫⁻ y, ENNReal.ofReal (varSupGradBound α C r Φ s x y u) ∂vlasovMeasure f s) ≤
+      ENNReal.ofReal (2 * C * (8 * M + 1) * h * r ^ d) := by
+  have hs' : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have ht' : s + u ∈ profileTimeInterval T := ⟨by linarith [hs.1, hu.1],
+    by linarith [hs.2, hu.2]⟩
+  let μ := vlasovMeasure f s
+  let : IsProbabilityMeasure μ := hf.isProbabilityMeasure_vlasovMeasure hΦ hs'
+  let E : Set Phase :=
+    {y | ‖position (Φ (s+u) s x) - position (Φ (s+u) s y)‖ ≤ 2*r}
+  have hm : MeasurableSet E := by
+    have hc := flow_two_time_continuous hΦ hs' ht'
+    exact ((continuous_const.sub (continuous_fst.comp hc)).norm.measurable measurableSet_Iic)
+  have hE : μ E ≤ ENNReal.ofReal (M * (2 * r) ^ 3) := by
+    simpa only [μ, E, norm_sub_rev (position (Φ (s+u) s x))] using
+      hvisit s hs' (s+u) ht' (position (Φ (s+u) s x)) (2*r) (by positivity)
+  have hu0 : 0 ≤ u := hu.1.le
+  let a := C * (r+u) * r ^ (-1-α)
+  let b := C * (r+u) * r ^ (2-α)
+  have ha : 0 ≤ a := by dsimp [a]; positivity
+  have hb : 0 ≤ b := by dsimp [b]; positivity
+  have heq (y : Phase) : ENNReal.ofReal (varSupGradBound α C r Φ s x y u) =
+      E.indicator (fun _ => ENNReal.ofReal a) y + ENNReal.ofReal b := by
+    by_cases hy : y ∈ E
+    · change ENNReal.ofReal (C * (r+u) * (r ^ (-1-α) *
+        E.indicator (fun _ => (1 : ℝ)) y + r ^ (2-α))) = _
+      rw [indicator_of_mem hy, indicator_of_mem hy, mul_one, mul_add, ENNReal.ofReal_add ha hb]
+    · change ENNReal.ofReal (C * (r+u) * (r ^ (-1-α) *
+        E.indicator (fun _ => (1 : ℝ)) y + r ^ (2-α))) = _
+      rw [indicator_of_notMem hy, indicator_of_notMem hy, mul_zero, zero_add, zero_add]
+  change (∫⁻ y, ENNReal.ofReal (varSupGradBound α C r Φ s x y u) ∂μ) ≤ _
+  simp_rw [heq]
+  rw [lintegral_add_right _ measurable_const, lintegral_indicator hm, setLIntegral_const,
+    lintegral_const, measure_univ, mul_one]
+  refine (show ENNReal.ofReal a * μ E + ENNReal.ofReal b ≤
+    ENNReal.ofReal a * ENNReal.ofReal (M * (2 * r) ^ 3) + ENNReal.ofReal b by gcongr).trans ?_
+  rw [← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_add (by positivity) hb]
+  apply ENNReal.ofReal_le_ofReal
+  have hp : r ^ (-1-α) * r ^ (3 : ℕ) = r ^ (2-α) := by
+    rw [← Real.rpow_natCast r, ← Real.rpow_add hr]
+    norm_num
+    congr 1
+    ring
+  have he : a * (M * (2*r)^3) + b = C * (r+u) * (8*M+1) * r ^ (2-α) := by
+    dsimp [a, b]
+    linear_combination (8 * C * (r+u) * M) * hp
+  rw [he]
+  have hh0 : 0 ≤ h := hr.le.trans hrh
+  have hru : r + u ≤ 2*h := by linarith [hu.2]
+  have hdle : r ^ (2-α) ≤ r ^ d :=
+    Real.rpow_le_rpow_of_exponent_ge hr (hrh.trans hh1) had
+  calc
+    _ ≤ C * (2*h) * (8*M+1) * r ^ d  := by gcongr
+    _ = _ := by ring
+
+/-- The constant is chosen before the deficit, including zero. -/
+theorem mthree_grad_l1 {α T C : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseProfile α T f)
+    (hα : IsRieszExponent α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
+    {Φ : ℝ → ℝ → Phase → Phase} (hΦ : IsVlasovFrame α T f Φ) (hC : 0 ≤ C) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℝ, d ≤ 2 - α → ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ 1 →
+      s ∈ Icc (0 : ℝ) T → ∀ x : Phase,
+        (∫⁻ y, ENNReal.ofReal (∫ u in (0:ℝ)..h, varSupGradBound α C r Φ s x y u)
+            ∂vlasovMeasure f s) ≤ ENNReal.ofReal (K * h ^ 2 * r ^ d) := by
+  obtain ⟨M, hM, hvisit⟩ := shl_one_radius_bound hf hΦ
+  let K := 2 * C * (8 * M + 1)
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  refine ⟨K, hK, ?_⟩
+  intro d had r h s hr hrh hh1 hs x
+  have hhpos := hr.trans_le hrh
+  have hton := mthree_grad_ton hf hα hχ hΦ hr hhpos hh1 hs hC x
+    (W := fun _ => 1) measurable_const (fun _ => zero_le_one)
+  simp only [mul_one] at hton
+  refine hton.trans ?_
+  calc
+    _ ≤ ∫⁻ _ in Ioc (0 : ℝ) h, ENNReal.ofReal (K * h * r ^ d) ∂volume :=
+      setLIntegral_mono' measurableSet_Ioc fun u hu =>
+        mthree_grad_l1_row hf hΦ had hC hM hvisit hr hrh hh1 hs hu x
+    _ = _ := by
+      rw [setLIntegral_const, Real.volume_Ioc, sub_zero, ← ENNReal.ofReal_mul (by positivity)]
+      congr 1
+      ring
+
+end RieszChaos.ProofsB
