@@ -48,3 +48,13 @@ The velocity integral is essential to the visit price. On the Coulomb row
 even W = 0 has spatial visit volume of order B(0)^3, larger than M.
 The skeleton still needs all six inputs, SgcEndpointInput, SgcExternalInput,
 SgcIBPInput, SgcAccountingInput, SgcForestInput, and SgcLawInput.
+
+## 21:34 UTC
+
+Merged main `0c3ab4cec` into the team branch. E-1 closed the scaled
+endpoint map, diagonal differential on each slice, and the affine
+zero-offset formula in SgaEndpoint. E-6 closed boundedness and Lipschitz
+continuity of the generating field directly from classical and Schwartz
+hypotheses in SglField, splitting the convolution into an integrable near
+kernel and a Lipschitz far kernel. No positivity or score was used.
+No heartbeat overrides, all axiom checks passed. Job status otherwise unchanged.
