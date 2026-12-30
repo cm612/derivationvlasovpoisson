@@ -3514,3 +3514,7 @@ Part B, M3.SpatialIntegral. mthree_spatial_integral obtains C¹ velocity regular
 ### 2026-12-30 15:38 UTC — Prove the primitive jet package for the actual Vlasov frame
 
 Part B, M3.VelocityPrimitive. mthree_primitive_jets_actual hα hf hΦ hχ provides all velocity derivatives through order three, joint measurability and the uniform caps required for both choices of mark. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:38 UTC — Derive the conditional drift input from the velocity bound
+
+Part B, M3.IntegralDrift. mthree_drift_pointwise_of_velocity hb hα hΦ hχ hC hv retains the initial kernel term in the h⁻¹ average. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
