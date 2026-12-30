@@ -965,3 +965,25 @@ The profile structure for the paths exists: `SgcPath` in `ProofsB/SignCore/SglPa
 
 Your commits up to 024b2a79 are merged and are being built. The counterexample to the coefficient-1 recurrence is right, and c = 2 is harmless: the recurrence is iterated a fixed number of times. Remark: it occurs at N = 2 with an empty prediction set; every target is only claimed for all large N, so do not spend time on small N, and take statements with `∀ᶠ N`.
 Next: the two inputs `M7BackgroundSteps` and `M7TestedSteps` (differentiation along the actual path; comparison of the perturbed paths), first for the score of a positive profile, which closes `cut_transcost_input`, then for general D. For the mixture, the good event under F N comes from Team E (`sgl_good`), `SgcPath` and `SglField` are on main with this batch.
+
+## 2026-12-30 22:54 UTC — next campaign: four separate jobs, each with its own run and budget
+
+Run `smyan25z6` was too broad: eight members shared one budget and most reached no interface. Now **four small runs of two members each, started together, each with its own budget (≥ 800 calls)**. One job per run, one final theorem per job, a commit after every closed lemma. When a run ends, verify, push, and start its next step without waiting for me.
+
+**B-I. The good event under the mixture law** (new; taken over from Team E, which is paused). Teams B, C and E all need it: first priority.
+- Target `mix_good_row` (files `ProofsB/S3/MixGood*.lean`): for every `D : CutTrial`, every A > 0, ∀ᶠ N, ∀ s ∈ [0,T]: (productLaw (D.F N) s N).real {Z | ¬ PredictionGoodRow 1 D.α D.T D.g D.χ D.row D.flow s N Z} ≤ N^(-A).
+- Case F N = g: `prediction_good_probability_row_uniform` (S3/GoodRowUniform.lean). Case `CutMixture`: redo `predictionInputsRow_of_S1_S2` and `prediction_row_good_probability_of_inputs_uniform` with the law F N and the profile g separate. Of the law one uses: independence, mass one, bounded spatial density and rapid decay, uniform in N (F N ≤ g + η G∘Φ). Of the field: bounded and Lipschitz (`SignCore/SglField`, no positivity). Centrings: the means under F N differ from those under g by O(N^{-2}·sup), far below every threshold.
+- Not by total variation between the laws (order 1/N only).
+
+**B-II. The steps of the variation recurrence, for a positive profile.** Targets: `M7BackgroundSteps` and `M7TestedSteps` (S11Migrate/M7/M7VariationAssembly.lean) with c = 2, on `PredictionGoodRow`, for all large N, uniformly in s. Do it in this order: (1) the successor path is an integral of the force along the current path; derivative in the initial variable of the tested particle by differentiation under the integral, on the good event, where all paths stay at distance ≥ signB from the singularity of the truncated kernel; (2) the one-step inequality; (3) the same for the tested path. Only g enters (no F, no a), so this holds at once for every D with `SgcPath`.
+
+**B-III. Regularity of the LT integrand and the bad part, for general D.** Targets: the fields `m1_good_meas`, `m3_integrable_LT`, `m3_intervalIntegrable_LT`, `m4_bad_bound`, `m5_tail_bound` of `CutTransportField`.
+- **The crude bound C·N^k with a fixed power k which was rejected is exactly what is needed here.** cutBadPart ≤ P(bad)^{1/2}·(second moment of the integrand)^{1/2} ≤ N^{-A/2}·C N^k, and A in `mix_good_row` is arbitrary: choose A > 2k + 200. No K_N-form is needed for m4: K_N ≥ 0 and transcostBound ≥ N^{-10} finish it. Take `mix_good_row` as a named hypothesis until B-I is done. Integrate this rejected file of m4 after this repair.
+- m3 is for fixed n, N, i, j: constants may depend on everything except that the field asks ∀ s; polynomial growth of a N is integrable against the decay of F N.
+
+**B-IV. row_mean, background and fibre estimates, for general F and a.** Target: `m5_m6_good_bound`, with the output of B-II as a named hypothesis.
+- The rejection of m1 (uniform symbol bounds) is repaired as follows: on |z_k| ≤ N^η for all k, polynomial bounds of a N and of the derivatives of log F N are ≤ C N^{kη} =: K_N; the complement has probability smaller than every power (decay of F N) and goes to the bad part.
+- row_mean and fibre estimates use of the law only the bounded spatial density and the decay. No density ratio F N / g.
+- First the score of a positive profile, i.e. `cut_transcost_input` through `M7ScoreCutFields`; then the same for D.
+
+After the four targets: `cut_transport_at D` for every D by `cut_transport_at_of_field`. Not your job: `lemma_sign`, forest integration (Team E); E1–E9 (Team C). All targets only for large N. Report in REPORTS.md after each run: proved, conditional on which name, open.

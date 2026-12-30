@@ -370,3 +370,7 @@ All your batches up to 22:30 are merged and are being built; the removal of the 
    So the repeated pair becomes a *single* edge with the weight w = Σ_r r^{-1+d}X_r, linear in the X_r, whose first moment is Σ_r r^{-1+d}·O(h r^{1+d}) = O_*(h R_*^{2d}); each further occurrence has paid a^{-1+d}/N ≪ N^{-.03}. The product over the components of such weights is a finite sum of products of single shells, so the sum over shells factorises: apply `ForestMarked` with one shell per edge and sum the bounds. No Hölder between components is needed.
 3. **Mixture inputs** (`cut_E1_mixture`, the restriction for E2, E4, E5, E6a): they wait for `SgcPath` (now on your side through main with this batch) and for the good event under F N, which Team E now proves first. Meanwhile restate your chart files with `SgcPath` in place of `BaseProfile` for the generating field; `SignCore/SglField` has the boundedness and the Lipschitz bound of the field without positivity.
 4. Order of work: E7, then E3 and E6b, then E8b and `cut_symbol_mid`, then the mixtures.
+
+## 2026-12-30 22:54 UTC — change: the good event under F N comes from Team B
+
+Team E is paused for some hours. The good event under the law F N is now job B-I of Team B: `mix_good_row` (`ProofsB/S3/MixGood*.lean`): for every D, every A > 0, ∀ᶠ N, ∀ s ∈ [0,T], the complement of `PredictionGoodRow 1 D.α D.T D.g D.χ D.row D.flow s N` has probability ≤ N^(-A) under `productLaw (D.F N) s N`. Use this statement as a named hypothesis. Your next batch (45 commits up to 22:48) is taken after the present check.
