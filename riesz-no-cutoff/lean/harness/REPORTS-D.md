@@ -236,3 +236,13 @@ covariance bound from an HS estimate on the integrated generator.
 the original f, including at zeros. D-5 needs only the reference kernel
 comparison from D-1. Remaining D-1 work is regularised propagation,
 its scalar traces and removing the cutoff.
+
+## 22:56 UTC — convergence estimates
+
+D-1 `zsk_fixedR_backward_converges` gives the lifted L² limit uniformly
+in both times. `zsb_cutoff_trace` gives the full last clause of
+`ZsbKernelLimit` for any reference family with bounded continuous generators,
+via the HS rate C(2R)^(β−α) for α < β < 2. D-5 `zsc_trace_row_bounds`,
+`zsc_trace_fixedR` and `zsc_trace_fixedR_modulus` give the needed fixed-R
+estimates. We are constructing a measurable centred reference evolution
+for f to instantiate these results. No changes to `ZsbRegular`.
