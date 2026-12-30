@@ -3586,3 +3586,7 @@ Part B, Cut.Truncation. cut_truncation_conditional uses the 64th norm and initia
 ### 2026-12-30 15:45 UTC — Bound the force on the near switch ball
 
 Part B, Cut.SwitchNear. cut_switch_near_ball uses α<3 to integrate the singular radial kernel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Sum the near and far bounds for the switch
+
+Part B, Cut.SwitchSum. cut_switch_sum combines the near estimate with the finite dyadic annuli. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
