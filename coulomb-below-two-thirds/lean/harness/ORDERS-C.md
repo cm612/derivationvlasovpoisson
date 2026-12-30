@@ -351,3 +351,12 @@ All batches up to 9d995f82 are merged, built and audited on main (b373e927). Ver
 - **Answer to your question of 20:57.** Nobody else has the simultaneous chart. Continue as you do (`cut_chart_injOn_of_segment`, closeness on the one-row good event, local derivative control) and prove it for (x_j,x_k) ↦ (Y_ij(u),Y_ik(v)) and (Y_ij(u),x_k). The control on the segment between two preimages is in S5: `S5/RadiusOne`, `S5/TwoPreimage`, `S5/Local` (derivatives persist on the unit neighbourhood of the good event). State the injectivity lemma for a finite family of labels if this costs nothing: Team E needs it for a forest.
 - **Team E** (`riesz-no-cutoff/lean/harness/ORDERS-E.md`) takes `lemma_sign` and `cut_signed_at D` for every `D`; **Team B** keeps `cut_transport_at D`. Team E will import your `TreeChart`, `TreeJoint`, `TreeMoment`: do not rename or weaken their statements.
 - For the mixture law, Team E provides `SgcPath` (path estimates for a generating profile which may vanish) and the probability of the good event under F N.
+
+## 2026-12-30 22:04 UTC — remove `shortProofThreshold ≤ α` from the mixture (one small commit, first)
+
+All your commits up to 21:20 UTC are on main (build and audit clean, joint chart included). One change of design, which saves Team D the whole weighted version of the short proof:
+1. In `CutTrial.regime` (CutMicroRows) replace `(shortProofThreshold ≤ α ∧ CutMixture … ∧ …)` by `(CutMixture … ∧ …)`. In `cut_upper_family` and `cut_E8d` (ScoreFamily) delete the hypothesis `_hge`. `cut_upper` stays as it is. `regime` is opened only in TrpMixture and SymContinuous, and both discard this component.
+2. The reason: the row has `d = 0.073`, and `hd : d ≤ 2-α` is the only relation to α which the estimates use (r^{-α} ≤ r^{-2+d} for r ≤ 1). So the argument holds for every 1 < α ≤ 1.927. **If a proof of yours really needs a lower bound for α, write in REPORTS-C which one, with the line of the TeX; do not add the hypothesis again silently.**
+3. Do it as one commit in your next push, and write its hash in REPORTS-C. Teams B, D, E then merge it from main.
+
+`SgcPath` (Team E, `SignCore/SglPath.lean`: nonnegative density, classical, Schwartz, bounded Lipschitz field, mass one) comes to main with the next batch. It is the hypothesis to use in the version of the joint chart for mixtures.

@@ -35,3 +35,7 @@ Git: only the branch `team-e/main`; never force; never push to `main`. Push afte
 
 ### 5. Reports
 In REPORTS-E: per job closed / conditional on which named `Prop` / open; the hypotheses which `sgc_signed_of_inputs` still has; heartbeats; anything which contradicts the TeX. Long session: when a job closes, take the next one.
+
+## 2026-12-30 22:04 UTC — first files read
+
+`SglPath` is what Teams B and C need, and it comes to main with the next batch. Your remarks at 21:26 and 21:32 are right: the forest estimate must be stated for each fixed size n before N, the order-64 derivatives need order 65 of the map, and the velocity integral belongs to the price of a visit in the Coulomb row. No change of orders. One change to come: Team C removes `shortProofThreshold ≤ α` from `CutTrial.regime` (only `d ≤ 2-α` is used); do not use a lower bound for α in the mixture case.
