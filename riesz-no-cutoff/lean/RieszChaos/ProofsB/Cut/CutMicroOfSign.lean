@@ -4,7 +4,8 @@ public import RieszChaos.ProofsB.Cut.SignedUniform
 public import RieszChaos.ProofsB.Cut.SwitchAssembly
 public import RieszChaos.ProofsB.Cut.VisitAssembly
 public import RieszChaos.ProofsB.Cut.PairAssembly
-public import RieszChaos.ProofsB.Cut.PairCases
+public import RieszChaos.ProofsB.Cut.TreeCases
+public import RieszChaos.ProofsB.Cut.VisitCases
 public import RieszChaos.ProofsB.Cut.RepCases
 public import RieszChaos.ProofsB.Cut.TrpE5
 
@@ -145,9 +146,9 @@ theorem cut_micro_mixture
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2)
     (h3 : cut_transcost_input → cut_switch_edge_input)
-    (h4 : cut_visit_tree)
+    (h4 : cut_visit_mixture)
     (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
-    (h6a : ∀ D, ¬ cut_is_score D → cut_pair_tree_at D)
+    (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
@@ -161,7 +162,8 @@ theorem cut_micro_mixture
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have h1 := cut_repeat_cases.mpr h1
-  have h6a := cut_pair_cases h6a
+  have h4 := cut_visit_cases h4
+  have h6a := cut_tree_cases.mpr h6a
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
@@ -178,9 +180,9 @@ theorem cut_micro_of_sign
     (hmid : cut_symbol_mid)
     (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2)
     (h3 : cut_transcost_input → cut_switch_edge_input)
-    (h4 : cut_visit_tree)
+    (h4 : cut_visit_mixture)
     (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
-    (h6a : ∀ D, ¬ cut_is_score D → cut_pair_tree_at D)
+    (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
@@ -194,7 +196,8 @@ theorem cut_micro_of_sign
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have h1 := cut_repeat_cases.mpr h1
-  have h6a := cut_pair_cases h6a
+  have h4 := cut_visit_cases h4
+  have h6a := cut_tree_cases.mpr h6a
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
