@@ -338,3 +338,10 @@ A new Team D takes all of `corollary_zero` (`riesz-no-cutoff/lean/harness/ORDERS
 **Two points for the audit of the hypotheses.** (1) `cut_E2` has `20 m ≤ u, v`, `cut_E1` integrates from 0: check that `h4 : cut_E2 → cut_E4` and `h7` really need only these ranges. (2) In `cut_signed_rows` the bound is for constants chosen before `blocks` and `u`: `cut_sign_input` must have the same order; if not, say so before anybody proves the transfer.
 
 Then the six writers as in the table of 20:05.
+
+## 2026-12-30 20:50 UTC — batches up to 9d995f82 merged; `hsigned`, `htransport` for non-score trials go to Team B
+
+All batches up to 9d995f82 are merged, built and audited on main (b373e927). Very good: E8a discharged, the mixture for the whole upper range, uniform score families, E1's directional progress, the six labels of E5.
+- **The two transfers for non-score trials** (`hsigned`, `htransport` in `cut_micro_of_sign` and `cut_micro_mixture`) are not a consequence of the frozen `lemma_sign`; they need its proof with a general symbol and density. I have ordered this from **Team B** (ORDERS.md, same time): target `cut_signed_at D`, `cut_transport_at D` for every `D`. Do not work on them; keep the two predicates stable from now on, and tell me before any change of `CutTrial`, `TrialTransfer`.
+- **Joint forest estimates.** Your remark is right: the expectations E1, E2 alone do not give the estimates with attached edges. Write the joint version as one lemma (`cut_tree_moment`, writer C-6: a tree with a retained seed edge, leaves removed conditionally; your ea9a2137 is the beginning) and let E4, E5, E6, E7 use only this one.
+- Next in order: E2 (the largest open geometric estimate), E3, E5, E1; then E6, E7, E8b–E8d, E9.
