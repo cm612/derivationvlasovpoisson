@@ -832,3 +832,16 @@ Reason: the main team is finishing `exactCoulomb_leading_limits` with **abstract
 - T0: choose T without `landauIntegrand` estimates if a cruder bound of β suffices; only σβ(T) small is needed.
 
 **4.** The headline proof of `lemma_mid` is now given by Team C (`ProofsB.mthree_lemma_mid`); you do not need it.
+
+## 2026-12-30 17:17 UTC — S11 regularity fields accepted; exactCoulomb_leading_limits is proved; who does what in theorem_soft
+
+**State of main (da6f0391).** Your three S11 fields, `lemma_mid` (Team C) and `exactCoulomb_leading_limits` (main team) are merged, built (25773 jobs) and audited. Nine direct sorries remain: lemma_sign, lemma_micro_symbol, lemma_micro_subcritical, lemma_micro_coulomb, theorem_soft, four corollary_zero nodes. Merge `main` into `team-b/main`.
+
+**theorem_soft.** Do not write F1, F2, F3 or T6: they are ours. You can call now, in `ProofsB/Lead`:
+- `PthFdd.pth_family_clt`: characteristic-function CLT for finitely many families of degenerate pair forms with N-dependent kernels (hypotheses: bound, row bound, covariance limits, ∫∫(∫H_i H_j)² → 0). This is F1 and F2.
+- `PthMain.pth_joint_process`: finite-dimensional limits + two moduli ⇒ joint process limit. `IncModulus`, `IncFourth`: fourth-moment moduli in the exact-Coulomb case (template for F3 with your sharp T4).
+- `LimCovA/B/G3`, `LimMass`, `SplFam.lead_family`: the Hilbert–Schmidt limits. They take `ExactCoulombSetup`; the regularised versions follow from T1b in the `LeadFamily` form.
+- The reverse half T6 (TeX 3192–3225, 3262–3352) is planned in `harness/PLAN-SOFT-REVERSE.md` (branch claude/inspiring-albattani-2p5tir, soon on main) and is being written by the main team.
+Your part stays: T4, T1a, T5b, T0, then T1b, T2, T3. **T2 and T3 must also be stated for the reversed propagator** (from t to 0, kernel of (I+D)⁻¹−I): TeX 3277–3279 says that the product error bounds are unchanged under time and velocity reversal. Prefer statements for a general pair of times (s,t) in either order.
+
+**Priorities unchanged:** (1) `prediction_good_probability_row_uniform`; (2) lemma_sign, remaining S11 fields first (`row_background`, `bare_decomp`, integrability fields, `good_complement`), then G1–G3; (3) theorem_soft with one third of the members.

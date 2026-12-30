@@ -102,6 +102,7 @@ public import RieszChaos.ProofsB.S9.MicJSpatialShellBound
 public import RieszChaos.ProofsB.S9.Velocity.MicJVelShellClosure
 public import RieszChaos.ProofsB.S9.UniformGeneral
 public import RieszChaos.ProofsB.S10.S10Rows
+public import RieszChaos.ProofsB.S10.RowControl
 public import RieszChaos.ProofsB.S10.Corrected.Transport
 public import RieszChaos.ProofsB.S10.Corrected.Commutation
 public import RieszChaos.ProofsB.S10.S10RowWbpMain

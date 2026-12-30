@@ -1,0 +1,7 @@
+module
+
+public import SoftLead.LimNorm
+
+#print axioms RieszChaos.LimNorm.lim_norm_bound
+#print axioms RieszChaos.LimAbs.lim_inner_perturb
+#print axioms RieszChaos.LimAbs.lim_hsInner_abs

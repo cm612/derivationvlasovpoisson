@@ -1,0 +1,12 @@
+module
+
+public import SoftLead.KrnHS
+public import SoftLead.KrnJ
+public import SoftLead.KrnA
+
+@[expose] public section
+
+#print axioms RieszChaos.ProofsB.krn_hsNorm_sq_eq
+#print axioms RieszChaos.ProofsB.krn_hsInner_eq
+#print axioms RieszChaos.ProofsB.krn_J_rep
+#print axioms RieszChaos.ProofsB.krn_A

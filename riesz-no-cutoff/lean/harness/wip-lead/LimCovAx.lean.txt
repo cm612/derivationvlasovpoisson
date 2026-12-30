@@ -1,0 +1,8 @@
+module
+
+public import SoftLead.LimCovB
+
+#print axioms RieszChaos.LimCovA.lim_covA
+#print axioms RieszChaos.LimCovB.lim_beta_layer
+#print axioms RieszChaos.LimCovB.lim_covB
+#print axioms RieszChaos.LimCovB.lim_covC

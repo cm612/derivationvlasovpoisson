@@ -1,0 +1,5 @@
+module
+
+public import SoftLead.LimJ
+
+#print axioms RieszChaos.LimJ.lim_J

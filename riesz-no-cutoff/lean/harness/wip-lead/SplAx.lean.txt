@@ -1,0 +1,6 @@
+module
+
+public import SoftLead.SplFam
+
+#print axioms RieszChaos.ProofsB.lead_split
+#print axioms RieszChaos.ProofsB.lead_family

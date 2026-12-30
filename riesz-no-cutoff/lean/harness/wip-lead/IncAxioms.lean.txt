@@ -1,0 +1,12 @@
+module
+
+public import SoftLead.IncModulus
+
+#print axioms RieszChaos.ProofsB.inc_BN_fourth
+#print axioms RieszChaos.ProofsB.inc_mass_continuousOn
+#print axioms RieszChaos.ProofsB.inc_first_continuous
+#print axioms RieszChaos.ProofsB.inc_second_continuous
+#print axioms RieszChaos.ProofsB.inc_first_measurable
+#print axioms RieszChaos.ProofsB.inc_second_measurable
+#print axioms RieszChaos.ProofsB.inc_second_modulus
+#print axioms RieszChaos.ProofsB.inc_first_modulus
