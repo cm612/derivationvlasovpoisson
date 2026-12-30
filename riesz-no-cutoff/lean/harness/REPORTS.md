@@ -2799,6 +2799,155 @@ Restrict rescaled joint fourth derivatives to original parameter and fixed phase
 
 Reverse clock on actual path differentiates to precisely signed force and reindexes timed jets. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
 
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveInitialGram
+Identifies the normalized lattice initial Fisher matrix with the same centered L2 bump Gram used by the uncut comparison. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/FixedMixtureScore
+Differentiates the actual original-N mixed density, giving exact scalar weighting of the pure parameter score. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveTimeGram
+The a.e. transported score representatives give the exact time Fisher Gram identity. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalMixtureBudget
+One vanishing optional mixture error retains both common spectrum and positive Fisher gain, without amplifying by the observed fraction. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/ShortScoreModulus
+The encounter score modulus is controlled by inverse characteristic movement and the first inverse-flow jet. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalBlockCertificate
+Assembles the true posterior block, its pure and mixed spectra, positive gain, and exact original-N Newton flow from the stated derivative and Fisher inputs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalBlockMeasurable
+The actual clipped supported parameter grid gives jointly measurable canonical densities for both reference choices. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveFisherIntegrable
+Measurability and exact parameter derivative bounds imply Fisher-entry integrability throughout the doubled box. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalGridAssembly
+Assembles DenseGridAnalyticInput on the actual supported sparse sequence from exact pure Fisher, mixture error and canonical parameter derivative estimates. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/ShortFrameBackwardCompact
+Every compact physical crossing state pulls back into a uniform compact initial phase region. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CommonFrameAnySmaller
+Common field and score caps need the compatible family only on the final short observation interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ActiveDerivativeTransfer
+Equality throughout the doubled box transfers all three within-box log derivative bounds and the exact score to the canonical profiles. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/CanonicalActiveTransfer
+Actual nonlinear short Vlasov solutions agree with every compatible supplied profile; exact posterior derivative bounds therefore transfer on the active box. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ClosureFromCanonicalGrid
+Closes the frozen category and random conclusions at a chosen common horizon from one exact canonical sparse-grid analytic certificate. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortRetainedCrossExplicit
+Both the positive cross coefficient and the mesh cutoff are explicit and independent of the particular profile. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortRetainedOffDiagonalExplicit
+The buffered retained off-diagonal estimates use a common coefficient and deterministic mesh threshold across the parameter box. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortEncounterMassCaps
+Compact physical crossing cells have uniformly bounded initial labels and inherit the initial lower density bound by exact transport. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortCrossFromCompactCaps
+Connects true compact crossing mass, physical velocity drift and uncut kernel measurability to the uniform retained cross estimate. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortUniformRegularisedField
+Bounds the exact regularized field uniformly from the physical density cap and probability mass. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/UniformPureFisherComparison
+The actual uncut pure Fisher error is uniformly bounded across the family by the common Schur, Schatten and original-N mesh budgets. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/UniformPureSpectrum
+A common strictly positive spectral interval follows from compact density caps and the short propagator estimate, given the exact Gram identities. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/UniformTransportDensityCap
+Normalized densities throughout the admissible profile ball have one global upper bound, preserved under exact transport. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ActiveBumpNorm
+The centered lattice vector has norm at most the square root of its uncentered second moment. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/FixedMixtureMatrixError
+The original-N mixture Fisher matrix differs from the pure matrix entrywise by the explicit O(m¹⁸/N) score-weighting cost. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ShortScoreL2Continuity
+Bounded pointwise time-continuous score representatives are continuous in the fixed initial L² space by dominated convergence. Pinned Lake build and standard-only axiom check passed.
+
 ### W1 — 2026-12-25 20:04 UTC
 
 Phase projection preserves timed jets, and full first derivative is bounded by max(1,phase derivative) using fixed parameter. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
@@ -4856,3 +5005,1020 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 ## 2026-12-25 23:03 UTC W1 — Part B finite variant (prop:variant ii): exact theorem CLOSED
 
 Proof module: `RieszChaos.ProofsB.InfoData.VariantFiniteFinish`. The unconditional theorem `RieszChaos.ProofsB.w1_theorem_variant_finite` has exactly the frozen type of `RieszChaos.theorem_variant_finite`: the independent comparator `example : type_of% @RieszChaos.theorem_variant_finite := @RieszChaos.ProofsB.w1_theorem_variant_finite` passed after importing the proof module. Both this theorem and `w1_variant_information_family` have #print axioms = [propext, Classical.choice, Quot.sound]. The proof module source and olean were built under pinned Lean 4.37.0 and unchanged Mathlib. No remaining analytic hypothesis. The local pure Fisher matrix comparison uses the true integrated physical kernel, the logarithmic crossing estimate uniform before frequency, the actual quadratic covariance remainder and short-time propagator; the mixture stability and posterior concentration apply to both references. A single common initial density / measurable dyadic ensemble is selected via uniqueness from the actual local active descriptions, with a smaller posterior cube and a common horizon. All constants in the information family precede the frequency where required. Integrate the exact proof above into the frozen declaration; W1 has not edited `Information/VariantPower.lean` or merged main. This completes W1's chosen finite-variant item in the long queue; no claim of closing main_weak, main_thermal, general velocity conversion, dense or supercritical variants.
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/UniformShortFrame
+Constructs a common-Lipschitz measurable exact frame, with its globally clamped auxiliary flow exposed separately. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortFrameClampedConvolution
+Proves the needed lag convolution bound on the clamped auxiliary flow without extending the physical density. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalMeasure
+The two-time radial upper bound transports the actual density only at the earlier physical time. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalScore
+Carries the physical-measure radial upper bound into the true regularized diagonal kernel estimate. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRegularisedGroupPhysical
+The one-group bound now works through the whole physical window, not just its first half. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRetainedDiagonalExplicit
+The genuine uncut ξ⁷ diagonal budget uses explicit common constants and only the physical density on the observation interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: InfoGram/ShortTimeFisherFromRows
+The true bounded score row identity and a.e. representatives suffice to prove the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: InfoGram/ScoreTimeContinuityFromBounds
+Uniform parameter curvature turns actual one-sided difference quotients into jointly continuous scores in observation variables. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/PhaseJetFromJointRank
+Uniform rescaled joint Picard jets yield actual phase-only limit jets without a power of the lattice frequency. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/PerturbFamilyWithPhaseJets
+The nonlinear perturbation family retains uniform phase-only inverse jets without a lattice-frequency loss. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/PhysicalScoreCaps
+Uniform backward jets give bounded Lipschitz physical velocity scores and a time-position modulus. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/UniformBackwardFirstJet
+The genuine backward flow has an explicit first-jet bound and short-time modulus. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/UniformPhysicalEncounter
+Uniform oriented Coulomb encounters need the actual profile only up to the physical observation horizon. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/CanonicalActiveParameters
+W1's verified nonlinear parameter jets give the full pure and mixture derivative bounds on the actual supported grid. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ClosedBoxScoreContinuity
+Uniform Hessian bounds give continuous actual closed-box score coordinates even on the parameter faces. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinIntegralDerivative
+A dominated within-interval derivative passes through the actual Bochner integral. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinMassZero
+Normalized mass forces the actual tangent density to have zero integral, including at a coordinate face. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/WithinFieldParameter
+The uncut Coulomb field differentiates under the integral on a closed coordinate interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateDensityEnvelope
+Uniform coordinate scores and Hessians yield density and derivative envelopes. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/RelativeFieldChange
+Relative log-density changes give a dominated pointwise change of the actual uncut field. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/VelocityScoreParameterContinuity
+Uniform spatial score Lipschitz bounds turn relative log-density continuity into physical-score continuity. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/LogParameterSlopeWithin
+Within-coordinate finite quotients of the true characteristic log identity converge to the parameter tangent. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEqWithin
+The true short-time characteristic log identity differentiates even at closed parameter faces. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateForceDerivative
+The exact coordinate tangent has zero mass and produces the actual differentiated Coulomb field. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinatePointwiseScore
+Actual canonical parameter scores satisfy the pointwise pulled-back linearized Coulomb row identity. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalPhysicalCaps
+The genuine canonical profiles have uniform physical and phase-Lipschitz velocity score caps. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: InfoGram/ShortTimeFisherRealization
+Bounded pointwise scores and true joint rows realize the exact L² time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: InfoGram/ActualCoordinateTimeGram
+The genuine nonlinear coordinate derivatives coincide with the uncut propagator and yield the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalInitialScore
+The normalized canonical active lattice has precisely the centered bump score, including on the doubled-box faces. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalActiveGrams
+Both actual canonical pure Fisher matrices are the exact initial and evolved centered-bump Grams. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:47 UTC — W2 Part B: Dense/PhysicalScorePair
+A single physical phase-time neighborhood works for all oriented initial score pairs across the compatible profile ball. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:47 UTC — W2 Part B: Dense/PhysicalRetainedGrid
+Both crossed and same-group lattice bounds hold on the same genuine uncut propagator with explicit uniform constants. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:48 UTC — W2 Part B: Dense/CanonicalSparseMixture
+The optional mixture changes the exact Fisher matrix by a vanishing Hilbert–Schmidt error on the same original-population sparse sequence. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:49 UTC — W2 Part B: exact corollary_dense closing term
+`RieszChaos.ProofsB.dense_corollary_proof` has definitionally the frozen type. Its short horizon and positive Fisher margin are common before choosing the supplied profile family; the same sparse original-N product construction proves both conclusions for both reference laws. Pinned Lake build and axiom audit passed: only propext, Classical.choice, Quot.sound. Frozen file untouched; import this module and use the closing term when integrating. Continuing with the announced subcritical `theorem_variant_tv`, leaving the finite variant to W1.
+
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelTailConvergence
+Outside the unit ball, the actual uncut or cutoff subcritical kernel differs from Coulomb by at most 2−α once ρ≤1/2. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelLocalConvergence
+The actual singular kernels converge to Coulomb in local L¹ on the unit ball as α→2 and ρ→0. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelWeightedConvolution
+The local L¹ and exterior L∞ errors control the convolution difference against bounded integrable coefficients. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/TVFromSparseAverages
+Summable affinity averages at original sparse counts select a single smooth datum for both total-variation conclusions. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/JointKernelJets
+A measurable force with weighted convolution bounds gives joint phase-position jets without derivative loss. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedKernelJets
+The general weighted convolution preserves joint time-continuity of all parameter-position jets. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedVariantKernel
+The whole allowed subcritical exponent and cutoff family satisfies one weighted convolution bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedSelfField
+The exact variant self-field inherits the weighted time-continuous nonlinear parameter and phase jets. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedTransportDifference
+Uniform inverse-map differences control transported density errors in the manuscript's phase weight. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/VariantFieldStability
+The variant self-field is uniformly Lipschitz in weighted phase-density differences. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/FixedProfileKernelStability
+For fixed weighted phase profiles, the variant self-field converges uniformly to the Coulomb field with a common error tending to zero. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorFlow
+Both singular and regular variant Newton flows satisfy the same measurable and volume-preserving posterior transport interface. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorMeasure
+The general flow interface gives the exact posterior density and affinity identities. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorGood
+The configuration good-point bound uses only the almost-everywhere inverse identity and hence also holds with positive cutoff. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorGlobal
+The cutoff-valid posterior densities are jointly measurable and produce the exact global affinity. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorCube
+The posterior cube bound holds for the regular-cutoff flow as well as the singular flow. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorLarge
+The large-population Gaussian posterior estimate uses only the exact, kernel-independent transport interface. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/Posterior
+The full posterior affinity lemma holds for the actual subcritical variants, including positive cutoff. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorProduct
+The cutoff-valid posterior bound integrates over an active block of one common positive product prior. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/FisherEntryStability
+Fisher entries are stable under uniform score and L¹ density perturbations. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/ShortFlowWeights
+A short inverse characteristic preserves a common phase-decay weight with an absolute constant. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PicardInverseStep
+The weighted variant force estimates give one uniform inverse-characteristic Picard difference bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/TVFromPosteriorInformation
+An exact finite-block information interface suffices for the full sparse TV conclusion, with both Q choices and the same selected datum. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/PhysicalFieldJets
+The genuine variant field has weighted phase jets and joint time continuity at each supplied rank. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/ClampedForceFlow
+Short forced characteristics inherit the supplied phase jets, including quantitative backward first derivatives. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/PicardPhysicalStep
+The true variant Picard update preserves a common weighted first-order phase class. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/PhysicalPicardSequence
+The genuine variant Picard iterates exist on one common short interval and their inverse maps converge uniformly by summable geometric differences. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/PhysicalPicardLimit
+The inverse-map limit is the actual characteristic of the limiting self-consistent variant field. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/ParamDerivativeLimit
+Uniform first-derivative convergence survives a free auxiliary observation parameter and a buffered spatial domain. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:16 UTC — W2 Part B: VariantSub/SelfFieldEachTime
+The weighted variant derivative estimate allows a time-dependent majorant at each iteration step. Pinned Lake build and standard-only axiom check passed. Remaining variant work: actual smooth regularity and the stable canonical Fisher ensemble on one common horizon.
+
+
+
+### 2026-12-25 21:22 UTC — W2 Part B: VariantSub/JointPicardDefinitions
+The corrected joint Picard declarations expose the actual variant flow and weights. Fresh isolated pinned Lake test exited 0; source scan finds no sorry, admit, axiom or unsafe. Separate Lean axiom checks for the structure, force and path bound show only propext, Classical.choice, Quot.sound. The previous failed draft was never published.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardReg
+Initial and iterative rank regularity of joint transport. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardField
+Field jet estimates from the weighted densities. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardPathBounds
+Controls joint path slopes and the top derivative. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardTransportStep
+Estimates transport of the first and top derivatives. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardMajorants
+Solves scalar majorants for iterative derivative bounds. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/UniformZeroBound
+Uniformly controls the zeroth density rank. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardFirstRank
+Uniformly controls the first path and density ranks. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardHigherRank
+Inducts over arbitrary finite ranks on the same horizon. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointPicardFamily
+Constructs the joint Picard family with physical inverse. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PhaseSliceJets
+Restricts joint jets to phase jets at fixed parameter. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/UniformPhaseRankLimit
+Passes uniform phase rank bounds to the Picard limit. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/JointFamilyPhaseLimit
+Obtains uniform phase regularity of the self-consistent inverse. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/ClassicalTransport
+Proves classical transport, positivity and mass preservation. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/TransportedScoreCaps
+Propagates the initial score caps under the inverse. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/InverseKernelStability
+Controls the difference of inverse flows by the kernel field defect. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/WeightedTransportUniform
+Propagates all rapid-decay weights through transport. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/CoulombReferenceBlocks
+Extracts pure Coulomb Fisher blocks on an arbitrary short horizon. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
+
+
+### 2026-12-25 21:33 UTC — W2 Part B: VariantSub/JointFamilyParameterLimit
+The exact source blob e53f251bf7505597d2c8485608a8edaa14e50377 passed a fresh isolated pinned Lake build (exit 0, 7168 jobs); scan finds no sorry, admit, axiom or unsafe. Separate Lean audit of variant_joint_family_parameter_limit reports only propext, Classical.choice, Quot.sound. Earlier shared build logs concerned different files, not this declaration. Adds only the verified proof and report on dot/w2.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/JointSmoothProfiles
+Exact source blob a9e83ea4 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ClosedBoxScoreStability
+Exact source blob 934febe7 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/SmoothInitialProfiles
+Exact source blob 048c8dbb passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ConstantParameterJets
+Exact source blob c504b2b7 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/PicardFiberUniqueness
+Exact source blob be198c77 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ShortJointFamily
+Exact source blob 04ee7b1f passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/PhysicalProfileChart
+Exact source blob b58c5b28 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/SmoothDatumFromCharts
+Exact source blob 4961fac1 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/RestrictSmoothDatum
+Exact source blob 3758c8d2 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/CommonFrame
+Exact source blob 91c5df68 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ActiveInitialCaps
+Exact source blob 6d3ac154 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/AffinityMeasurable
+Exact source blob ea13076e passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/ChartStability
+Exact source blob 0c40e8b2 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/RelativeLogBounds
+Exact source blob d364e6e5 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FrameKernelConvergence
+Exact source blob 6e1a4d53 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FrameProfileContinuity
+Exact source blob 4a3dd957 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/GridProfileData
+Exact source blob 84cdc438 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/ActiveChartJets
+Exact source blob 1db6aa30 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockFisherContinuity
+Exact source blob a399549b passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockMatrixTransfer
+Exact source blob 88c52313 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockReferenceError
+Exact source blob 7e58d18b passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:38 UTC — W2 Part B: VariantSub/FixedBlockRegularity
+Exact source blob 3fdf1486 passed the fresh direct pinned 19274-job build of the ten input modules and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:43 UTC — W2 Part B: VariantSub/FixedBlockPosteriorTransfer
+Exact source 8f81a17c passed the fresh isolated pinned 19366-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. This turns any fixed Coulomb grid block into large-N posterior inputs for the actual subcritical flows. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:43 UTC — W2 Part B: VariantSub/GridBlockPosterior
+Exact source b557b1f9 passed the fresh isolated pinned 19366-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. This turns any fixed Coulomb grid block into large-N posterior inputs for the actual subcritical flows. Frozen statements unchanged.
+
+
+
+### 2026-12-25 21:45 UTC — W2 Part B: exact theorem_variant_tv ready to wire
+Closing term: `exact RieszChaos.ProofsB.variant_tv_proof χ hχ α ρ hα_range hρ_nonneg hα_lim hρ_lim`. Lean definitionally compares the full frozen theorem type to this declaration. The exact source blob 5644e954d22a6031ef31e3716bd1ee497390dbbe passed a fresh isolated pinned Lake build (19,882 jobs, exit 0) and an independent Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the proof source. One common smooth initial datum, true variant Vlasov profiles and Newton flows for every N≥2, and both references on one subsequence. Uses qualitative kernel convergence by selecting a fixed Fisher block before each large N; no extra convergence-rate hypothesis. Frozen VariantPower.lean untouched; no import added to the root.
+
+
+
+### 2026-12-25 21:46 UTC — W2 Part B: fixed-distribution uniform Coulomb blocks
+Returning to the explicit inputs of `theorem_fixed_distribution`. For the same canonical grid, eventually in the mesh the spectrum and full-particle pure Fisher separation hold uniformly for all t in [T/2,T]. Choose the physical-grid and error thresholds at T/2. Exact source 9f138bbf passed pinned Lake (19688 jobs) and its separate standard-only axiom audit. Frozen statements untouched.
+
+
+
+### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricMesh
+Exact source 2a3e2e32 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricTail
+Exact source d797a0fc passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:53 UTC — W2 Part B: InfoGram/SmoothGeometricGrid
+Exact source cd1d8813 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/JointFixedEvent
+Exact source 6138cb72 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+The exact JointFixedEvent source 6138cb72641f3200e6991f98bfe6cad81c51a254 also passed its isolated pinned build (exit 0, 6794 jobs) and isolated axiom check. This commit does not include ShortSupportedGrid or any short-time draft.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/MixtureAllSizes
+Exact source 8d114ae0 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/FixedFullBlockCertificate
+Exact source 3ea49ea2 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/FullPosteriorOnCanonicalGrid
+Exact source a7ebafc3 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/SmoothFixedProductLaw
+Exact source f7b50fa0 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: exact theorem_fixed_distribution ready to wire
+Closing term: `exact RieszChaos.ProofsB.fixed_distribution_proof`. Exact source ad85d3fc0342c02cc4e12c8b81076296d433e8f0, isolated pinned build completed (19,918 jobs, exit 0), separate Lean standard-only axiom check and definitionally equal to the frozen statement. One smooth product ensemble at all sufficiently large N, both references, and the complete midpoint time interval at the log N/log log N scale. Frozen Fixed.lean untouched.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortSupportedGrid
+Build the supported grid on a subsequence where t log N grows. Source 03423447 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortSparseCoulombBlocks
+Retain the actual Fisher bound at the variable observing time. Source 6e768ccc passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperSelection
+Select one datum by summability for both reference choices. Source 63bdf828 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullFisherRemainder
+Keep the actual t^4 squared-HS remainder at full population. Source d172c9a9 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullCrossBudget
+Use only cross entries for a full-norm lower bound; no diagonal budget. Source cdb06028 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperClosure
+Exact unconditional second half of corollary_short for t log N unbounded. Source a8c5cb37 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortCorollaryReduction
+The first half is reduced to ShortBoundedScaleFiniteInput: when t log N is bounded and does not tend to zero, construct one finite-regularity product law and an increasing subsequence with a uniform positive averaged affinity deficit. Unbounded case follows from the smooth separation. A smooth grid alone cannot give this bounded-scale deficit: its width exponent grows, so t times the active log mesh tends to zero when t log N stays bounded. At finite rank, full population comparison is O(t^4) and cross entries avoid the diagonal error. Finite order common-law construction is in progress. Source 791db41c passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteBackgroundSeries
+Exact content 3546fa5f passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteBackgroundInput
+Exact content 1a5e3c0e passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteDyadicAmplitudes
+Exact content 55e24ed8 passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/ShortFiniteMesh
+Exact content 9fbe459a passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/FiniteProfileCompatibility
+Exact content a03bb4c4 passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:10 UTC — W2 Part B: InfoGram/JointFiniteProfiles
+Exact content f4e58140 passed the direct isolated pinned 19976-job build and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+### 2026-12-25 22:16 UTC — W2 Part B: InfoGram/FiniteInitialBounds
+Retried verification of exact source SHA256 06111e5fe2da15e147c1fabfaded7a240f5f1780e24bca33ee72f1a2ca164bc9: isolated pinned build completed successfully (7410 jobs), separate #print axioms of fixed_finite_initial_bounds gives [propext, Classical.choice, Quot.sound], and direct source scan gave no sorry, admit, unsafe or axiom. Finite-data inputs for the bounded short-time case; no frozen edit.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteBackgroundLogModulus
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FinitePhysicalChart
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/ShortLowerFromAffinityOnly
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/ShortRetainedFullGain
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/ShortFullReference
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/ShortFullMeshThresholds
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteAmplitudeEnvelope
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteChartLogStability
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteActiveChartTransfer
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FullFisherLimitTransfer
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FinitePosteriorLimit
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteUniformBackgroundInput
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteAnchorFamily
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteBackgroundTruncations
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:21 UTC — W2 Part B: InfoGram/FiniteTruncationInput
+Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteGridTransfer
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FinitePureDensity
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteGridTransferExists
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/ShortLowerClosure
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/ShortCorollaryClosure
+Exact closing term for both halves of corollary_short. Pinned replay: 20008 jobs. Separate Lean Meta.isDefEq test confirms the exact frozen type, and #print axioms reports only propext, Classical.choice, Quot.sound. The finite lower half uses smooth truncations of one fixed-order sparse family and a positive full-Fisher gap; the upper half applies to both choices. Frozen source untouched.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteOscillatoryClock
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteOscillatoryProfiles
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterTwoTolerancesOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterKernelOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/OscillatoryStableOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterSupportOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterCubeCount
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterBumpMass
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EntryLowerOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterCountOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/EncounterPullbackOn
+Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/OscillatoryScaleOn
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/OscillatoryFrobeniusOn
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/OscillatorySoftFrame
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryFisherGain
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryInitialDensity
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryReference
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatorySmoothUpgrade
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryChart
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryDensityOn
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryChartDatum
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryChartStability
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FinitePosteriorUniformRate
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FixedFullBlockFromFull
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteDataGridPointwise
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FinitePolynomialPointwise
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/FiniteOscillatoryPhaseSlice
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryParameterPhase
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatorySmoothInput
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryLogLip
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryRegularTransfer
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteReferenceDensity
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryClockBudgets
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryEnsemble
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryJoint
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:52 UTC — W2 Part B: InfoGram/FiniteOscillatoryEnsembleExists
+Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
+
+
+
+
+### 2026-12-25 22:57 UTC — W2 Part B: InfoGram/FiniteOscillatoryEnsembleCertificate
+Passes the physical smooth-block Fisher gain to the genuinely finite ensemble and corrects the reference mixture. Pinned replay and independent standard-axiom check; no placeholders or frozen edit.
+
+
+
+
+### 2026-12-25 22:57 UTC — W2 Part B: InfoGram/FixedFiniteOscillatoryClosure
+Exact frozen closing term `RieszChaos.ProofsB.fixed_finite_proof`. Pinned replay completed (20040 jobs); a separate Lean Meta.isDefEq audit matched theorem_fixed_finite exactly and axiom print gave only propext, Classical.choice, Quot.sound. For each M≥6 and P≥1 select one finite-order datum; the likelihood bound is simultaneous for both references and all t in [T/2,T], for every sufficiently large N. The frequency is fixed before population selection; the oscillatory gain is uniform in the smooth truncations, transferred to the finite ensemble, and the affinity modulus is used after selecting a datum. No frozen edit.
+
+
