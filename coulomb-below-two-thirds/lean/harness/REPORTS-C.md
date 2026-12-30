@@ -3654,3 +3654,7 @@ Part B, Cut.TwoVisitBlock. cut_twoVisit_block_split and cut_twoVisit_block_ofRea
 ### 2026-12-30 15:50 UTC — Control the radial power in the weighted switch estimate
 
 Part B, Cut.SwitchPower. cut_switch_shell_power combines the dyadic estimate with the radius weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:50 UTC — Bound the velocity weight on switch support
+
+Part B, Cut.SwitchSpeed. cut_switch_speed_weight uses the scale row and the geometric support restriction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
