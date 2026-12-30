@@ -26,7 +26,7 @@ noncomputable def cut_star_position {α T : ℝ} {f : ℝ → Phase → ℝ}
   let P := fun l a r => position (predictedPath α χ row flow.Φ n s N i l a r Y)
   (P j j u - P j i u, P k k t - P k i t)
 
-private theorem cut_star_section_measurable {N : ℕ} (Z : Config N) (j k : Fin N) (v w : Pos) :
+theorem cut_star_section_measurable {N : ℕ} (Z : Config N) (j k : Fin N) (v w : Pos) :
     Measurable (cut_star_section Z j k v w) := by
   apply measurable_pi_iff.mpr
   intro a
