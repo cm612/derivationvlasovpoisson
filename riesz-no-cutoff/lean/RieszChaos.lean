@@ -121,6 +121,8 @@ public import RieszChaos.ProofsB.S10.OneRow.M1S10ClosureRow
 public import RieszChaos.ProofsB.S11.Weighted.WeightedCoulomb
 public import RieszChaos.ProofsB.S11Main
 public import RieszChaos.ProofsB.S11.Fields.SoftRegular
+public import RieszChaos.ProofsB.S11.Fields.M3Fields
+public import RieszChaos.ProofsB.S11.Fields.M3LTUniform
 public import RieszChaos.ProofsB.S11.Adapters.Field
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
@@ -171,6 +173,7 @@ public import RieszChaos.ProofsB.SoftShellClose
 public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftFlowTransport
 public import RieszChaos.ProofsB.SoftUniform.T1aTaylor
+public import RieszChaos.ProofsB.SoftUniform.MainSharp
 public import RieszChaos.ProofsB.SoftMeasureBochner
 public import RieszChaos.ProofsB.HSVolterra
 public import RieszChaos.ProofsB.SchattenReduction
