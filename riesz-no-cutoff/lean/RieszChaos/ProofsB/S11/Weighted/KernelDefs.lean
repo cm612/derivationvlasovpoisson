@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.S7.S7Main
+public import RieszChaos.ProofsB.S11Scale
 
 /-!
 # S11 kernel definitions: truncated relative kernels on the predicted fibre
@@ -79,17 +80,10 @@ lemma signA_le_one {row : ScalesRow} (hrow : IsSignScaleRow row) {N : ℕ} (hN :
     signA row N ≤ 1 :=
   (signA_le_signRstar hrow hN).trans (signRstar_le_one hrow hN)
 
-lemma signRstar_le_signH {row : ScalesRow} (hrow : IsSignScaleRow row) {N : ℕ} (hN : 1 ≤ N) :
-    signRstar row N ≤ signH row N := by
-  have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
-  have hrat : (row.h : ℝ) ≤ (row.Rstar : ℝ) := by
-    rcases hrow with rfl | rfl <;> norm_num [scalesRowSubcritical, scalesRowCoulomb]
-  simp only [signRstar, signH, lengthScale]
-  exact Real.rpow_le_rpow_of_exponent_le hN1 (by linarith)
 
 lemma signA_le_signH {row : ScalesRow} (hrow : IsSignScaleRow row) {N : ℕ} (hN : 1 ≤ N) :
     signA row N ≤ signH row N :=
-  (signA_le_signRstar hrow hN).trans (signRstar_le_signH hrow hN)
+  (signA_le_signRstar hrow hN).trans (signRstar_le_signH row hrow hN)
 
 /-! ## The fibre relative position and the truncated kernels -/
 

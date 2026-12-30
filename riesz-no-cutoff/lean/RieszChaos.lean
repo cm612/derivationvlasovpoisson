@@ -178,6 +178,7 @@ public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftFlowTransport
 public import RieszChaos.ProofsB.SoftUniform.T1aTaylor
 public import RieszChaos.ProofsB.SoftUniform.MainSharp
+public import RieszChaos.ProofsB.SoftUniform.T5bMain
 public import RieszChaos.ProofsB.SoftMeasureBochner
 public import RieszChaos.ProofsB.HSVolterra
 public import RieszChaos.ProofsB.SchattenReduction
