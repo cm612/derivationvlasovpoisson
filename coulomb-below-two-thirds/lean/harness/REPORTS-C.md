@@ -3442,3 +3442,7 @@ Part B, M3.MarkHyp. mthree_primitive_jets packages measurability, boundedness an
 ### 2026-12-30 15:25 UTC — Preserve the position gain after rescaling launch increments
 
 Part B, M3.SpatialScale. mthree_spatial_scale_jets bounds the rescaled phase jets by 8C and the position jets by 13C(r+u) through order three. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Convert each integrated jet to the common moment envelope
+
+Part B, M3.MajorTime. mthree_major_scale hf hΦ hC hr hrh hh1 hs x y k costs (2h/r)^k for order k+1, uniformly through u=0. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
