@@ -10,7 +10,6 @@ Integrating `‖∂kpC‖` over the first (resp. second) mark and applying Fubin
 `(1+κ) Λ |t-s|`. -/
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 800000
 
 @[expose] public section
 

@@ -11,7 +11,6 @@ derivative is obtained by differentiating under the `w`- and `r`-integrals (domi
 derivative of `Kx` is bounded by the uniform pair bound `WKernel.dbd`). No Gronwall is needed. -/
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 800000
 
 @[expose] public section
 
