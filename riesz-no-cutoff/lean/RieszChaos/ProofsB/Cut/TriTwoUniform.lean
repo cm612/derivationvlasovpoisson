@@ -1,0 +1,112 @@
+module
+
+public import RieszChaos.ProofsB.Cut.TriOrdinaryTwoRows
+public import RieszChaos.ProofsB.Cut.TriGrowth
+
+@[expose] public section
+
+namespace RieszChaos.ProofsB
+
+open Set MeasureTheory Filter
+open scoped ENNReal
+
+set_option maxHeartbeats 650000 in
+/-- Absorb the shell count and all ordinary-score truncation coefficients
+in the prescribed arbitrary power loss for the first two E2 rows. -/
+theorem cut_tri_two_good_uniform (D : CutTrial) (hD : cut_is_score D) :
+    ∀ᶠ n : ℕ in atTop, ∀ η > 0, ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
+      ∀ i j k : Fin N, i ≠ j → k ∈ predictionIndexSet i j →
+      ∀ u ∈ Icc (20 * signm D.row N) (signH D.row N),
+      ∀ v ∈ Icc (20 * signm D.row N) (signH D.row N),
+      ∀ a : Fin 3, a < 2 →
+      (∫⁻ Z in cut_tri_good_marks D s N (η/5),
+        ENNReal.ofReal (cut_tri_integrand D n N s i j k u v a Z) ∂productLaw (D.F N) s N) ≤
+        ENNReal.ofReal (C * (N : ℝ)^η * cut_tri_scale D.row N * cut_tri_factor D.row N a) := by
+  filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+  intro η hη
+  let δ := η/5
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  obtain ⟨C₀,hC₀,C₁,hC₁,C₂,hC₂,C₃,hC₃,hrows⟩ := cut_tri_ordinary_two_rows D hD hn δ
+  let ν := (volume : Measure Pos).withDensity (cut_chart_weight C₀)
+  letI : IsFiniteMeasure ν := cut_chart_weight_finite C₀
+  let d : ℝ := D.row.d
+  let p := predictionP D.row
+  let K := 4 * Real.pi * (2 : ℝ)^(1+d) / (1+d)
+  have hd : 0 ≤ d := row_d_nonneg_of_isSignScaleRow D.hrow
+  have hK : 0 ≤ K := by dsimp [K]; positivity [Real.pi_pos]
+  have hp : 0 ≤ p := (predictionP_pos D.hrow).le
+  obtain ⟨B₂,B₃,B₁,hB₂,hB₃,hB₁,hB⟩ := cut_tri_growth hp hC₃ hC₁
+  obtain ⟨Bₗ,hBₗ,hlog⟩ := cut_tri_log_loss hδ
+  let K₀ := 1600 * (Bₗ+2)*B₂ + 270*B₃
+  let K₁ := 2 * C₂ * B₁ * K
+  have hK₀ : 0 ≤ K₀ := by dsimp [K₀]; positivity
+  have hK₁ : 0 ≤ K₁ := by dsimp [K₁]; positivity
+  let C := 4096 * C₀ * ν.real univ * K₀ * K₁^2
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  refine ⟨C,hC,?_⟩
+  filter_upwards [hrows,hlog,eventually_ge_atTop (1:ℕ)] with N hrows hlog hN
+  intro s hs i j k hij hk u hu v hv a ha
+  let P := (N : ℝ)^δ
+  let R := signRstar D.row N ^ (1+d)
+  have hP : 1 ≤ P := Real.one_le_rpow (by exact_mod_cast hN) hδ.le
+  have hP₀ : 0 < P := zero_lt_one.trans_le hP
+  have hR : 0 ≤ R := Real.rpow_nonneg (signRstar_pos D.row hN).le _
+  let V := 2 * P
+  let A := C₃ * (1 + V)
+  let M := 1 + C₁ * (1 + P)
+  let G₀ := 1600 * ((Nat.log 2 N + 3 : ℕ) + V) *
+    (2 * (4*A+1)^2 + (6 * (4 : ℝ)^p)^2) * cut_tri_scale D.row N
+  let G₁ := 270 * ((4*A)^3 + (12 * (Real.sqrt (1 + V^2))^p) ^ (3 / (1+p))) *
+    cut_tri_scale D.row N
+  obtain ⟨hM,h₂,_,h₃⟩ := hB P hP
+  have hcut : 0 ≤ cut_tri_scale D.row N := by
+    have hb := signB_pos D.row hN
+    have hm := signm_pos D.row hN
+    have hθ := predictionTheta_pos D.row hN hb
+    unfold cut_tri_scale
+    exact add_nonneg (add_nonneg (add_nonneg (pow_nonneg (signH_pos D.row hN).le 4) (sq_nonneg _))
+      (div_nonneg (mul_nonneg (sq_nonneg _) (Real.rpow_nonneg hθ.le _)) (sq_nonneg _)))
+      (Real.rpow_nonneg (div_nonneg hb.le hm.le) _)
+  have hG₀ : G₀ ≤ K₀ * P^3 * cut_tri_scale D.row N := by
+    have ht : ((Nat.log 2 N + 3 : ℕ) : ℝ) + V ≤ (Bₗ+2)*P := by dsimp [V]; linarith
+    dsimp [G₀,K₀]
+    apply mul_le_mul_of_nonneg_right _ hcut
+    have ha := mul_le_mul ht h₂ (by positivity) (by positivity : 0 ≤ (Bₗ + 2) * P)
+    have hb := mul_nonneg (mul_nonneg (by norm_num : 0 ≤ (270 : ℝ)) hB₃) (pow_nonneg hP₀.le 3)
+    nlinarith only [ha,hb]
+  have hG₁ : G₁ ≤ K₀ * P^3 * cut_tri_scale D.row N := by
+    dsimp [G₁,K₀]
+    apply mul_le_mul_of_nonneg_right _ hcut
+    have hb : 0 ≤ 1600 * (Bₗ+2)*B₂ * P^3 := by positivity
+    nlinarith only [h₃,hb]
+  have hrad : 2*C₂*M*K*R ≤ K₁ * P * R := by
+    exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hM (by positivity)) hK) hR).trans_eq (by dsimp [K₁]; ring)
+  obtain ⟨hrow₀,hrow₁⟩ := hrows s hs i j k hij hk u hu v hv
+  have hmass : ν univ = ENNReal.ofReal (ν.real univ) := (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
+  have hN₀ : 0 < (N : ℝ) := by exact_mod_cast (zero_lt_one.trans_le hN)
+  have he : P ^ 5 = (N : ℝ)^η := by
+    dsimp [P,δ]
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hN₀.le]
+    congr 1
+    ring
+  have hfin (G : ℝ) (hG : G ≤ K₀ * P^3 * cut_tri_scale D.row N) :
+      (4096 : ℝ≥0∞) * (ENNReal.ofReal C₀ * ENNReal.ofReal G * ν univ) *
+        ENNReal.ofReal (2*C₂*M*K*R)^2 ≤
+      ENNReal.ofReal (C * (N : ℝ)^η * cut_tri_scale D.row N * R^2) := by
+    rw [hmass]
+    refine (mul_le_mul' (mul_le_mul' le_rfl (mul_le_mul' (mul_le_mul' le_rfl
+      (ENNReal.ofReal_le_ofReal hG)) le_rfl))
+      (pow_le_pow_left' (ENNReal.ofReal_le_ofReal hrad) 2)).trans_eq ?_
+    rw [← ENNReal.ofReal_pow (by positivity), ← ENNReal.ofReal_mul hC₀,
+      ← ENNReal.ofReal_mul (by positivity), show (4096 : ℝ≥0∞) = ENNReal.ofReal (4096 : ℝ) by norm_num,
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), ← he]
+    congr 1
+    dsimp [C]
+    ring
+  fin_cases a
+  · exact hrow₀.trans (hfin G₀ hG₀)
+  · exact hrow₁.trans (hfin G₁ hG₁)
+  · norm_num at ha
+
+end RieszChaos.ProofsB
