@@ -241,61 +241,58 @@ theorem sof_hG_uu {σ T M : ℝ} {f : ℝ → Phase → ℝ} {N₀ : ℕ} {C : �
       _ = C * M ^ 3 / softLogScale σ N ^ 2 := e
 
 /-- Uniform scaled mean: `|a_t - ℓ β(t)| ≤ ε √ℓ` on `[0,T]` eventually. -/
-theorem sof_mass_scaled {σ T : ℝ} {f : ℝ → Phase → ℝ} {N₀ : ℕ} {C : ℝ} {a : ℕ → ℝ → ℝ}
-    (hσ : 0 < σ) (hC : 0 ≤ C)
-    (hmean : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T,
-      |a N t - softLogScale σ N * softBeta f t| ≤ C * t * (1 + |Real.log t|)) :
+theorem sof_mass_scaled {σ T : ℝ} {f : ℝ → Phase → ℝ} {a : ℕ → ℝ → ℝ}
+    (hσ : 0 < σ)
+    (hmean : ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ Icc (0:ℝ) T,
+      |a N t - softLogScale σ N * softBeta f t| ≤ ε * (1 + t * Real.sqrt (softLogScale σ N))) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ Icc (0:ℝ) T,
       |a N t - softLogScale σ N * softBeta f t| ≤ ε * Real.sqrt (softLogScale σ N) := by
   intro ε hε
   have hℓ := tendsto_softLogScale_atTop hσ
-  have hsq : Tendsto (fun N : ℕ => Real.sqrt (softLogScale σ N)) atTop atTop :=
-    Real.tendsto_sqrt_atTop.comp hℓ
-  filter_upwards [hsq.eventually_ge_atTop (C * (2 + T + T ^ 2) / ε), eventually_ge_atTop N₀]
-    with N hsqN hN t ht
-  have hb := hmean N hN t ht
-  have hbd : C * t * (1 + |Real.log t|) ≤ C * (2 + T + T ^ 2) := by
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (sof_tlog_bound ht.1 ht.2) hC
-  have h2 := (div_le_iff₀ hε).1 hsqN
-  calc |a N t - softLogScale σ N * softBeta f t|
-      ≤ C * (2 + T + T ^ 2) := hb.trans hbd
-    _ ≤ Real.sqrt (softLogScale σ N) * ε := h2
-    _ = ε * Real.sqrt (softLogScale σ N) := mul_comm _ _
+  have hT1 : 0 < 1 + |T| := by positivity
+  filter_upwards [hℓ.eventually_ge_atTop 1, hmean (ε / (1 + |T|)) (by positivity)]
+    with N hge1 hN t ht
+  have hs1 : 1 ≤ Real.sqrt (softLogScale σ N) := by
+    rw [Real.one_le_sqrt]; exact hge1
+  have htT : t ≤ |T| := ht.2.trans (le_abs_self T)
+  refine (hN t ht).trans ?_
+  have h1 : 1 + t * Real.sqrt (softLogScale σ N)
+      ≤ (1 + |T|) * Real.sqrt (softLogScale σ N) := by nlinarith
+  calc ε / (1 + |T|) * (1 + t * Real.sqrt (softLogScale σ N))
+      ≤ ε / (1 + |T|) * ((1 + |T|) * Real.sqrt (softLogScale σ N)) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
+    _ = ε * Real.sqrt (softLogScale σ N) := by field_simp
 
 /-- Uniform layer mean: `|a_{u/ℓ} - κ u| ≤ ε` on `[0,M]` eventually. -/
-theorem sof_mass_layer {σ T0 M T : ℝ} {f : ℝ → Phase → ℝ} {N₀ : ℕ} {C : ℝ} {a : ℕ → ℝ → ℝ}
+theorem sof_mass_layer {σ T0 M T : ℝ} {f : ℝ → Phase → ℝ} {a : ℕ → ℝ → ℝ}
     (hf : SoftProfileCoulomb T0 f) (hT0 : 0 < T0) (hσ : 0 < σ) (hM : 0 < M)
     (hTM : ∀ᶠ N : ℕ in atTop, M / softLogScale σ N ≤ T)
-    (hC : 0 ≤ C)
-    (hmean : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T,
-      |a N t - softLogScale σ N * softBeta f t| ≤ C * t * (1 + |Real.log t|)) :
+    (hmean : ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ Icc (0:ℝ) T,
+      |a N t - softLogScale σ N * softBeta f t| ≤ ε * (1 + t * Real.sqrt (softLogScale σ N))) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ u ∈ Icc (0:ℝ) M,
       |a N (u / softLogScale σ N) - softKappa f * u| ≤ ε := by
   intro ε hε
   have hlay := sof_layer_beta_unif hf hT0 hσ hM (ε := ε / 2) (by positivity)
-  obtain ⟨δ, hδ, hg⟩ := sof_tlog_small (η := ε / (2 * (C + 1))) (by positivity)
   have hℓ := tendsto_softLogScale_atTop hσ
-  filter_upwards [hlay, hℓ.eventually_ge_atTop (M / δ + 1), eventually_ge_atTop N₀,
-    hℓ.eventually_ge_atTop 1, hTM] with N hlN hNℓ hN hge1 hMTN u hu
+  filter_upwards [hlay, hmean (ε / (2 * (1 + M))) (by positivity),
+    hℓ.eventually_ge_atTop 1, hTM] with N hlN hN hge1 hMTN u hu
   have hpos : 0 < softLogScale σ N := by linarith
-  have hMδ : M / δ < softLogScale σ N := by linarith
-  have hMlt : M < softLogScale σ N * δ := (div_lt_iff₀ hδ).1 hMδ
   have hs0 : 0 ≤ u / softLogScale σ N := div_nonneg hu.1 hpos.le
-  have hs : u / softLogScale σ N < δ := by
-    rw [div_lt_iff₀ hpos]
-    linarith [hu.2]
   have hsM : u / softLogScale σ N ≤ T :=
     (div_le_div_of_nonneg_right hu.2 hpos.le).trans hMTN
-  have hb := hmean N hN (u / softLogScale σ N) ⟨hs0, hsM⟩
-  have hgs := hg (u / softLogScale σ N) hs0 hs
-  have hCg : C * (u / softLogScale σ N) * (1 + |Real.log (u / softLogScale σ N)|) ≤ ε / 2 := by
-    rw [mul_assoc C]
-    calc C * ((u / softLogScale σ N) * (1 + |Real.log (u / softLogScale σ N)|))
-        ≤ C * (ε / (2 * (C + 1))) := mul_le_mul_of_nonneg_left hgs.le hC
-      _ ≤ ε / 2 := by
-        rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
-        nlinarith
+  have hb := hN (u / softLogScale σ N) ⟨hs0, hsM⟩
+  have hsq : Real.sqrt (softLogScale σ N) ≤ softLogScale σ N := by
+    rw [Real.sqrt_le_left hpos.le]; nlinarith
+  have h1 : u / softLogScale σ N * Real.sqrt (softLogScale σ N) ≤ M := by
+    calc u / softLogScale σ N * Real.sqrt (softLogScale σ N)
+        ≤ u / softLogScale σ N * softLogScale σ N := mul_le_mul_of_nonneg_left hsq hs0
+      _ = u := by field_simp
+      _ ≤ M := hu.2
+  have hCg : ε / (2 * (1 + M)) * (1 + u / softLogScale σ N * Real.sqrt (softLogScale σ N))
+      ≤ ε / 2 := by
+    calc _ ≤ ε / (2 * (1 + M)) * (1 + M) :=
+          mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      _ = ε / 2 := by field_simp
   have hlinu := hlN u hu
   have e : a N (u / softLogScale σ N) - softKappa f * u
       = (a N (u / softLogScale σ N) - softLogScale σ N * softBeta f (u / softLogScale σ N))

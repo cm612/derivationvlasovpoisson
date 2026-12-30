@@ -44,11 +44,11 @@ lemma rvsWir_sq_q {p ℓ b : ℝ} (hℓ : 0 ≤ ℓ) (hb : 0 ≤ b) :
   rw [mul_pow, Real.sq_sqrt (mul_nonneg hℓ hb)]
 
 /-- Real-analysis core of the finite limit (`rvs_wir_num_fin`). -/
-theorem rvs_wir_num_fin (p ℓ b t H2 : ℕ → ℝ) (C T c a : ℝ) (hc : 0 < c) (hT : T ≤ 1)
+theorem rvs_wir_num_fin (p ℓ b t H2 : ℕ → ℝ) (T c a : ℝ) (hc : 0 < c) (hT : T ≤ 1)
     (hp0 : ∀ j, 0 < p j) (hp1 : ∀ j, p j ≤ 1) (hℓ1 : ∀ j, 1 ≤ ℓ j)
     (hℓ : Tendsto ℓ atTop atTop)
     (ht0 : ∀ j, 0 ≤ t j) (htT : ∀ j, t j ≤ T) (hcb : ∀ j, c * t j ≤ b j)
-    (hC : 0 ≤ C) (hH2 : ∀ j, |H2 j - 4 * ℓ j * b j| ≤ C * t j * (1 + |Real.log (t j)|))
+    (hH2 : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, |H2 j - 4 * ℓ j * b j| ≤ ε * (1 + t j * ℓ j))
     (hlim : Tendsto (fun j => p j * Real.sqrt (ℓ j * b j)) atTop (𝓝 a)) :
     Tendsto (fun j => p j ^ 2 * H2 j) atTop (𝓝 (4 * a ^ 2)) ∧
       Tendsto (fun j => p j * t j) atTop (𝓝 0) := by
@@ -91,33 +91,29 @@ theorem rvs_wir_num_fin (p ℓ b t H2 : ℕ → ℝ) (C T c a : ℝ) (hc : 0 < c
     exact (le_abs_self _).trans (Real.abs_le_sqrt hsq3)
   -- the fluctuation `p² (H2 − 4 ℓ b) → 0`
   have hD : Tendsto (fun j => p j ^ 2 * (H2 j - 4 * ℓ j * b j)) atTop (𝓝 0) := by
-    have hsqrt : Tendsto (fun j => 3 * C * Real.sqrt (p j ^ 2 * t j)) atTop (𝓝 0) := by
-      have := (Real.continuous_sqrt.tendsto 0).comp hP2t
-      simpa [Function.comp_def] using this.const_mul (3 * C)
-    refine squeeze_zero_norm (fun j => ?_) hsqrt
-    have hX : |H2 j - 4 * ℓ j * b j| ≤ C * (3 * Real.sqrt (t j)) :=
-      (hH2 j).trans (by
-        rw [mul_assoc]
-        exact mul_le_mul_of_nonneg_left (rvsWir_tlog_le (ht0 j) (ht1 j)) hC)
-    have hp2s : (p j ^ 2 * Real.sqrt (t j)) ≤ Real.sqrt (p j ^ 2 * t j) := by
-      have hsq4 : (p j ^ 2 * Real.sqrt (t j)) ^ 2 ≤ p j ^ 2 * t j := by
-        have e1 : (p j ^ 2 * Real.sqrt (t j)) ^ 2 = p j ^ 4 * t j := by
-          rw [mul_pow, Real.sq_sqrt (ht0 j)]
-          ring
-        rw [e1]
-        have hp2le : p j ^ 4 ≤ p j ^ 2 := by
-          have hp2' : p j ^ 2 ≤ 1 := by nlinarith [hp0 j, hp1 j]
-          have e4 : p j ^ 4 = p j ^ 2 * p j ^ 2 := by ring
-          rw [e4]
-          exact mul_le_of_le_one_right (sq_nonneg _) hp2'
-        exact mul_le_mul_of_nonneg_right hp2le (ht0 j)
-      exact (le_abs_self _).trans (Real.abs_le_sqrt hsq4)
+    refine Metric.tendsto_nhds.2 fun ε hε => ?_
+    have hK : 0 < 1 + c⁻¹ * (a ^ 2 + 1) := by positivity
+    filter_upwards [hH2 (ε / (2 * (1 + c⁻¹ * (a ^ 2 + 1)))) (by positivity),
+      hA.eventually (gt_mem_nhds (lt_add_one (a ^ 2)))] with j hj hAj
+    have hp2 : p j ^ 2 ≤ 1 := by nlinarith [hp0 j, hp1 j]
     have hpos2 : 0 ≤ p j ^ 2 := sq_nonneg _
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hpos2]
-    calc p j ^ 2 * |H2 j - 4 * ℓ j * b j| ≤ p j ^ 2 * (C * (3 * Real.sqrt (t j))) :=
-          mul_le_mul_of_nonneg_left hX hpos2
-      _ = 3 * C * (p j ^ 2 * Real.sqrt (t j)) := by ring
-      _ ≤ 3 * C * Real.sqrt (p j ^ 2 * t j) := mul_le_mul_of_nonneg_left hp2s (by positivity)
+    have htb : p j ^ 2 * (t j * ℓ j) ≤ c⁻¹ * (a ^ 2 + 1) := by
+      have h1 : t j ≤ c⁻¹ * b j := by
+        rw [inv_mul_eq_div, le_div_iff₀ hc]; linarith [hcb j]
+      have h2 : p j ^ 2 * (t j * ℓ j) ≤ p j ^ 2 * (c⁻¹ * b j * ℓ j) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1 (hℓ0 j)) hpos2
+      have h3 : p j ^ 2 * (c⁻¹ * b j * ℓ j) = c⁻¹ * (p j ^ 2 * (ℓ j * b j)) := by ring
+      rw [h3] at h2
+      exact h2.trans (mul_le_mul_of_nonneg_left hAj.le (inv_nonneg.2 hc.le))
+    rw [Real.dist_eq, sub_zero, abs_mul, abs_of_nonneg hpos2]
+    calc p j ^ 2 * |H2 j - 4 * ℓ j * b j|
+        ≤ p j ^ 2 * (ε / (2 * (1 + c⁻¹ * (a ^ 2 + 1))) * (1 + t j * ℓ j)) :=
+          mul_le_mul_of_nonneg_left hj hpos2
+      _ = ε / (2 * (1 + c⁻¹ * (a ^ 2 + 1))) * (p j ^ 2 + p j ^ 2 * (t j * ℓ j)) := by ring
+      _ ≤ ε / (2 * (1 + c⁻¹ * (a ^ 2 + 1))) * (1 + c⁻¹ * (a ^ 2 + 1)) :=
+          mul_le_mul_of_nonneg_left (add_le_add hp2 htb) (by positivity)
+      _ = ε / 2 := by field_simp
+      _ < ε := by linarith
   refine ⟨?_, hpt⟩
   have e : ∀ j, p j ^ 2 * H2 j = 4 * (p j ^ 2 * (ℓ j * b j))
       + p j ^ 2 * (H2 j - 4 * ℓ j * b j) := fun j => by ring
@@ -126,11 +122,13 @@ theorem rvs_wir_num_fin (p ℓ b t H2 : ℕ → ℝ) (C T c a : ℝ) (hc : 0 < c
   exact Tendsto.congr (fun j => (e j).symm) h
 
 /-- Real-analysis core of the infinite limit (`rvs_wir_num_inf`). -/
-theorem rvs_wir_num_inf (p ℓ b H2 : ℕ → ℝ) (C : ℝ) (hC : 0 ≤ C)
+theorem rvs_wir_num_inf (p ℓ b t H2 : ℕ → ℝ) (c : ℝ) (hc : 0 < c)
     (hp0 : ∀ j, 0 < p j) (hp1 : ∀ j, p j ≤ 1) (hℓ1 : ∀ j, 1 ≤ ℓ j)
-    (hb0 : ∀ j, 0 ≤ b j) (hH1 : ∀ j, |H2 j - 4 * ℓ j * b j| ≤ C)
+    (ht0 : ∀ j, 0 ≤ t j) (hcb : ∀ j, c * t j ≤ b j)
+    (hH2 : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, |H2 j - 4 * ℓ j * b j| ≤ ε * (1 + t j * ℓ j))
     (hlim : Tendsto (fun j => p j * Real.sqrt (ℓ j * b j)) atTop atTop) :
     Tendsto (fun j => p j ^ 2 * H2 j) atTop atTop := by
+  have hb0 : ∀ j, 0 ≤ b j := fun j => (mul_nonneg hc.le (ht0 j)).trans (hcb j)
   have hℓ0 : ∀ j, 0 ≤ ℓ j := fun j => (hℓ1 j).trans' zero_le_one
   have hsq : ∀ j, (p j * Real.sqrt (ℓ j * b j)) * (p j * Real.sqrt (ℓ j * b j))
       = p j ^ 2 * (ℓ j * b j) := fun j => by
@@ -140,19 +138,25 @@ theorem rvs_wir_num_inf (p ℓ b H2 : ℕ → ℝ) (C : ℝ) (hC : 0 ≤ C)
     tendsto_atTop_mono' _ ((hlim.eventually_ge_atTop 1).mono fun j hj => by nlinarith) hlim
   have hq2 : Tendsto (fun j => p j ^ 2 * (ℓ j * b j)) atTop atTop :=
     Tendsto.congr (fun j => (hsq j)) hqq
-  have hlow : ∀ j, 4 * (p j ^ 2 * (ℓ j * b j)) + (-C) ≤ p j ^ 2 * H2 j := by
-    intro j
+  have hlow : ∀ᶠ j in atTop, 3 * (p j ^ 2 * (ℓ j * b j)) + (-1) ≤ p j ^ 2 * H2 j := by
+    filter_upwards [hH2 (min 1 c) (lt_min one_pos hc)] with j hj
     have hp2 : p j ^ 2 ≤ 1 := by nlinarith [hp0 j, hp1 j]
-    have hX := (abs_le.1 (hH1 j)).1
+    have hpos2 : 0 ≤ p j ^ 2 := sq_nonneg _
+    have htℓ : 0 ≤ t j * ℓ j := mul_nonneg (ht0 j) (hℓ0 j)
+    have hE : min 1 c * (1 + t j * ℓ j) ≤ 1 + ℓ j * b j := by
+      have h1 : min 1 c * 1 ≤ 1 := by rw [mul_one]; exact min_le_left _ _
+      have h2 : min 1 c * (t j * ℓ j) ≤ c * (t j * ℓ j) :=
+        mul_le_mul_of_nonneg_right (min_le_right _ _) htℓ
+      have h3 : c * t j * ℓ j ≤ b j * ℓ j := mul_le_mul_of_nonneg_right (hcb j) (hℓ0 j)
+      nlinarith
+    have hX := (abs_le.1 (hj.trans hE)).1
+    have hY := mul_le_mul_of_nonneg_left hX hpos2
     have e : p j ^ 2 * H2 j = 4 * (p j ^ 2 * (ℓ j * b j))
         + p j ^ 2 * (H2 j - 4 * ℓ j * b j) := by ring
-    have hY : -(p j ^ 2 * C) ≤ p j ^ 2 * (H2 j - 4 * ℓ j * b j) := by
-      have := mul_le_mul_of_nonneg_left hX (sq_nonneg (p j))
-      linarith
-    have hpC : p j ^ 2 * C ≤ C := mul_le_of_le_one_left hC hp2
+    have e2 : p j ^ 2 * -(1 + ℓ j * b j) = -(p j ^ 2) - p j ^ 2 * (ℓ j * b j) := by ring
     linarith
-  have hlow' : Tendsto (fun j => 4 * (p j ^ 2 * (ℓ j * b j)) + (-C)) atTop atTop :=
-    tendsto_atTop_add_const_right _ (-C) (hq2.const_mul_atTop (by norm_num))
-  exact tendsto_atTop_mono hlow hlow'
+  have hlow' : Tendsto (fun j => 3 * (p j ^ 2 * (ℓ j * b j)) + (-1)) atTop atTop :=
+    tendsto_atTop_add_const_right _ (-1) (hq2.const_mul_atTop (by norm_num))
+  exact tendsto_atTop_mono' _ hlow hlow'
 
 end RieszChaos.ProofsB

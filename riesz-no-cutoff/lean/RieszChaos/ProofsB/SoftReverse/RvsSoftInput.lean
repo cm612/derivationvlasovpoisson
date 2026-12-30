@@ -78,10 +78,10 @@ def RvsSoftInput (c₀ σ : ℝ) (β : ℝ → ℝ) (T : ℝ) (fin : Phase → �
         (C * (N : ℝ) ^ σ) C (C * t)),
     (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T, ∃ r, K N t = some r) ∧
     (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T, ∀ r, K N t = some r →
-        |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t| ≤ C ∧
-        |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t|
-          ≤ C * t * (1 + |Real.log t|) ∧
         (hsNorm r.D r.hsD) ^ 2 ≤ C * t * softLogScale σ N) ∧
+  (∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ softTimeInterval T, ∀ r, K N t = some r →
+      |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t|
+        ≤ ε * (1 + t * softLogScale σ N)) ∧
     ∃ ρ : (N : ℕ) → ℝ → Config N → ℝ,
       (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T,
         Measurable (ρ N t) ∧ (∀ Z, 0 ≤ ρ N t Z) ∧

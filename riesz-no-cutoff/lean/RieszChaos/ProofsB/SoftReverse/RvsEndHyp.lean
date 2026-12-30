@@ -40,7 +40,7 @@ lemma rvsEnd_rho_hyps {σ : ℝ} {β : ℝ → ℝ} {T : ℝ} {fin : Phase → �
     Tendsto (fun j => (particleLaw (S (φ j)) fin (t j)
         {Z : Config (φ j) | (1 / 40 : ℝ) * Real.log (φ j) < Real.log (ρ (φ j) (t j) Z)}).toReal)
         atTop (𝓝 0) := by
-  obtain ⟨_, _, _, _, _, _, hρ2⟩ := hN
+  obtain ⟨_, _, _, _, _, _, _, hρ2⟩ := hN
   constructor
   · intro ε hε
     refine rvsEnd_tendsto_zero _ (fun j => ENNReal.toReal_nonneg) (fun η hη => ?_)

@@ -155,10 +155,10 @@ theorem sof_fdd {σ T M T0 : ℝ} {f : ℝ → Phase → ℝ} {N₀ : ℕ} {C : 
     (hbound : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T, ∀ z w, |A N t z w| ≤ C * (N : ℝ) ^ σ)
     (hrow : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T, ∀ z,
       ∫ w, (A N t z w) ^ 2 ∂(vlasovMeasure f 0) ≤ C * (1 + t * softLogScale σ N))
-    (hcov : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T, ∀ u ∈ Icc (0:ℝ) T,
+    (hcov : ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ Icc (0:ℝ) T, ∀ u ∈ Icc (0:ℝ) T,
       |∫ z, ∫ w, A N t z w * A N u z w ∂(vlasovMeasure f 0) ∂(vlasovMeasure f 0)
         - 4 * softLogScale σ N * softBeta f (min t u)|
-        ≤ C * min t u * (1 + |Real.log (min t u)|))
+        ≤ ε * (1 + min t u * softLogScale σ N))
     (hquart : ∀ N, N₀ ≤ N → ∀ t ∈ Icc (0:ℝ) T, ∀ u ∈ Icc (0:ℝ) T,
       ∫ z, ∫ w, (∫ y, A N t z y * A N u y w ∂(vlasovMeasure f 0)) ^ 2
           ∂(vlasovMeasure f 0) ∂(vlasovMeasure f 0)
@@ -318,18 +318,18 @@ theorem sof_fdd {σ T M T0 : ℝ} {f : ℝ → Phase → ℝ} {N₀ : ℕ} {C : 
       unfold sofCovK
       simp only [sof_fam_inl_pt hN]
       rw [sof_cov_scaled_both (hposN N hN)]
-    · refine (sof_cov_cross hf hT0 hσ hM hC hTM hcov (g i).2 (g' j2).2).congr' ?_
+    · refine (sof_cov_cross hf hT0 hσ hM hTM hcov (g i).2 (g' j2).2).congr' ?_
       filter_upwards [hcutev] with N hN
       unfold sofCovK
       simp only [sof_fam_inl_pt hN, sof_fam_inr_pt hN]
       rw [sof_cov_scaled_left (hposN N hN)]
-    · refine (sof_cov_cross hf hT0 hσ hM hC hTM hcov (g i2).2 (g' i1).2).congr' ?_
+    · refine (sof_cov_cross hf hT0 hσ hM hTM hcov (g i2).2 (g' i1).2).congr' ?_
       filter_upwards [hcutev] with N hN
       rw [sof_covK_comm]
       unfold sofCovK
       simp only [sof_fam_inl_pt hN, sof_fam_inr_pt hN]
       rw [sof_cov_scaled_right (hposN N hN)]
-    · refine (sof_cov_layer hf hT0 hσ hM hC hTM hcov (g' i1).2 (g' j2).2).congr' ?_
+    · refine (sof_cov_layer hf hT0 hσ hM hTM hcov (g' i1).2 (g' j2).2).congr' ?_
       filter_upwards [hcutev] with N hN
       unfold sofCovK
       simp only [sof_fam_inr_pt hN]

@@ -26,7 +26,8 @@ theorem rvsEnd_fin_ops (A : rvsAsmSeq) (φ : ℕ → ℕ) (hφ : Tendsto φ atTo
     (tt ℓ b x : ℕ → ℝ)
     (ht0 : ∀ j, 0 ≤ tt j) (htT : ∀ j, tt j ≤ T) (hcb : ∀ j, c * tt j ≤ b j)
     (hℓ1 : ∀ j, 1 ≤ ℓ j) (hℓ : Tendsto ℓ atTop atTop)
-    (hH2 : ∀ j, |x j ^ 2 - 4 * ℓ j * b j| ≤ C * tt j * (1 + |Real.log (tt j)|))
+    (hH2 : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
+      |x j ^ 2 - 4 * ℓ j * b j| ≤ ε * (1 + tt j * ℓ j))
     (hlim : Tendsto (fun j => ((A.k j : ℝ) / (φ j : ℝ)) * Real.sqrt (ℓ j * b j)) atTop (𝓝 a))
     (hx0 : ∀ j, 0 ≤ x j) (hxsq : ∀ j, x j ^ 2 ≤ (1 / 20000) * Real.log (φ j))
     (d : ∀ j, RvsV (A.m j) →L[ℝ] RvsV (A.m j))
@@ -44,7 +45,7 @@ theorem rvsEnd_fin_ops (A : rvsAsmSeq) (φ : ℕ → ℕ) (hφ : Tendsto φ atTo
   have hp0' : ∀ j, (0 : ℝ) < (A.k j : ℝ) / (φ j : ℝ) := fun j =>
     div_pos (by exact_mod_cast A.hk j) (hφpos j)
   obtain ⟨hHn, hpt⟩ := rvs_wir_num_fin (fun j => (A.k j : ℝ) / (φ j : ℝ)) ℓ b tt
-    (fun j => x j ^ 2) C T c a hc hT hp0' hp1 hℓ1 hℓ ht0 htT hcb hC hH2 hlim
+    (fun j => x j ^ 2) T c a hc hT hp0' hp1 hℓ1 hℓ ht0 htT hcb hH2 hlim
   refine rvsEnd_fin_lim φ hφ (fun j => by have := hφ100 j; omega)
     (fun j => (A.k j : ℝ) / (φ j : ℝ)) tt x (fun j => rvsHS (d j)) (fun j => rvsHS (A.hp j))
     (fun j => ‖A.h j‖) (fun j => ‖A.hp j‖) a C hC hpk hp1 hpt hx0 hxsq hHn
@@ -67,7 +68,8 @@ theorem rvsEnd_inf_ops (A : rvsAsmSeq) (φ : ℕ → ℕ) (hφ : Tendsto φ atTo
     (tt ℓ b x : ℕ → ℝ)
     (ht0 : ∀ j, 0 ≤ tt j) (hCT : ∀ j, C * tt j ≤ 1 / 9) (hcb : ∀ j, c * tt j ≤ b j)
     (hℓ1 : ∀ j, 1 ≤ ℓ j)
-    (hH1 : ∀ j, |x j ^ 2 - 4 * ℓ j * b j| ≤ C)
+    (hH2 : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
+      |x j ^ 2 - 4 * ℓ j * b j| ≤ ε * (1 + tt j * ℓ j))
     (hlim : Tendsto (fun j => ((A.k j : ℝ) / (φ j : ℝ)) * Real.sqrt (ℓ j * b j)) atTop atTop)
     (hx0 : ∀ j, 0 ≤ x j) (hxsq : ∀ j, x j ^ 2 ≤ (1 / 20000) * Real.log (φ j))
     (d : ∀ j, RvsV (A.m j) →L[ℝ] RvsV (A.m j))
@@ -84,8 +86,8 @@ theorem rvsEnd_inf_ops (A : rvsAsmSeq) (φ : ℕ → ℕ) (hφ : Tendsto φ atTo
   have hp0' : ∀ j, (0 : ℝ) < (A.k j : ℝ) / (φ j : ℝ) := fun j =>
     div_pos (by exact_mod_cast A.hk j) (hφpos j)
   have hb0 : ∀ j, 0 ≤ b j := fun j => le_trans (mul_nonneg hc.le (ht0 j)) (hcb j)
-  have hPH := rvs_wir_num_inf (fun j => (A.k j : ℝ) / (φ j : ℝ)) ℓ b (fun j => x j ^ 2) C hC
-    hp0' hp1 hℓ1 hb0 hH1 hlim
+  have hPH := rvs_wir_num_inf (fun j => (A.k j : ℝ) / (φ j : ℝ)) ℓ b tt (fun j => x j ^ 2) c hc
+    hp0' hp1 hℓ1 ht0 hcb hH2 hlim
   have hφR : Tendsto (fun j => (φ j : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp hφ
   have hδ : Tendsto (fun j => 1 / (φ j : ℝ)) atTop (𝓝 0) := tendsto_const_nhds.div_atTop hφR
   have hδx : Tendsto (fun j => 1 / (φ j : ℝ) * x j) atTop (𝓝 0) :=

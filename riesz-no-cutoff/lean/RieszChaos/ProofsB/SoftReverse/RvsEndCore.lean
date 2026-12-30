@@ -47,7 +47,7 @@ theorem rvsEnd_allj {σ T c : ℝ} {β : ℝ → ℝ} {fin : Phase → ℝ}
       Tendsto (fun j => tvDistPaper (marginalLaw (S (φ j)) fin (t j) (k j) (hkφ j))
         (productLaw (fd (φ j)) (t j) (k j))) atTop (𝓝 1)) := by
   have hN0 := hN
-  obtain ⟨hC, hCT, hCTσ, hKex, hK2, hρ1, hρ2⟩ := hN0
+  obtain ⟨hC, hCT, hCTσ, hKex, hK2, hK3, hρ1, hρ2⟩ := hN0
   have hφR : Tendsto (fun j => (φ j : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp hφ
   have hLpos : ∀ j, (1 : ℝ) ≤ φ j := fun j => by
     have := hφ100 j; exact_mod_cast (show 1 ≤ φ j by omega)
@@ -64,7 +64,7 @@ theorem rvsEnd_allj {σ T c : ℝ} {β : ℝ → ℝ} {fin : Phase → ℝ}
   have hxsq : ∀ j, hsNorm (r j).D (r j).hsD ^ 2 ≤ (1 / 20000) * Real.log (φ j) := by
     intro j
     have h1 : hsNorm (r j).D (r j).hsD ^ 2 ≤ C * t j * softLogScale σ (φ j) :=
-      (hK2 (φ j) (hφN j) (t j) (ht j) (r j) (hr j)).2.2
+      hK2 (φ j) (hφN j) (t j) (ht j) (r j) (hr j)
     have h1' : C * t j * softLogScale σ (φ j) = C * t j * (σ * Real.log (φ j)) := by
       rw [hℓ j]
     have hCσL : 0 ≤ C * (σ * Real.log (φ j)) :=
@@ -120,11 +120,10 @@ theorem rvsEnd_allj {σ T c : ℝ} {β : ℝ → ℝ} {fin : Phase → ℝ}
     exact Tendsto.const_mul_atTop hσ0 (Real.tendsto_log_atTop.comp hφR)
   have hℓ1' : ∀ j, 1 ≤ softLogScale σ (φ j) := fun j => by rw [hℓ j]; exact hσlog j
   have hcb : ∀ j, c * t j ≤ β (t j) := fun j => hβc (t j) (ht j)
-  have hH2 : ∀ j, |hsNorm (r j).D (r j).hsD ^ 2 - 4 * softLogScale σ (φ j) * β (t j)|
-      ≤ C * t j * (1 + |Real.log (t j)|) :=
-    fun j => (hK2 (φ j) (hφN j) (t j) (ht j) (r j) (hr j)).2.1
-  have hH1 : ∀ j, |hsNorm (r j).D (r j).hsD ^ 2 - 4 * softLogScale σ (φ j) * β (t j)| ≤ C :=
-    fun j => (hK2 (φ j) (hφN j) (t j) (ht j) (r j) (hr j)).1
+  have hH2 : ∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop,
+      |hsNorm (r j).D (r j).hsD ^ 2 - 4 * softLogScale σ (φ j) * β (t j)|
+        ≤ ε * (1 + t j * softLogScale σ (φ j)) :=
+    fun ε hε => (hφ.eventually (hK3 ε hε)).mono fun j hj => hj (t j) (ht j) (r j) (hr j)
   have hnh : ∀ j, ‖h j‖ ≤ C * t j + 1 / (φ j : ℝ) := fun j =>
     (hc6 j).trans (le_of_eq (by rw [max_eq_left (mul_nonneg hC.le (ht j).1)]))
   have hCT' : ∀ j, C * t j ≤ 1 / 9 := fun j =>
@@ -203,7 +202,7 @@ theorem rvsEnd_allj {σ T c : ℝ} {β : ℝ → ℝ} {fin : Phase → ℝ}
   · intro hlim
     obtain ⟨hpb, hHSi⟩ := rvsEnd_inf_ops A φ hφ hφ100 hkl hkφ T C c σ hC.le hc
       t (fun j => softLogScale σ (φ j)) (fun j => β (t j))
-      (fun j => hsNorm (r j).D (r j).hsD) (fun j => (ht j).1) hCT' hcb hℓ1' hH1 hlim hx0 hxsq
+      (fun j => hsNorm (r j).D (r j).hsD) (fun j => (ht j).1) hCT' hcb hℓ1' hH2 hlim hx0 hxsq
       d hc4 hc11 hnh
     have hmom : ∀ j, RvsMom ((vlasovMeasure (fd (φ j)) (t j)).map (F j).e) := by
       intro j

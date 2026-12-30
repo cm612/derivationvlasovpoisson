@@ -24,10 +24,10 @@ def rvsEndIn (σ : ℝ) (β : ℝ → ℝ) (T : ℝ) (fin : Phase → ℝ)
   0 < C ∧ C * T ≤ 1 / 9 ∧ C * T * σ ≤ 1 / 20000 ∧
   (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T, ∃ r, K N t = some r) ∧
   (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T, ∀ r, K N t = some r →
-      |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t| ≤ C ∧
-      |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t|
-        ≤ C * t * (1 + |Real.log t|) ∧
       (hsNorm r.D r.hsD) ^ 2 ≤ C * t * softLogScale σ N) ∧
+  (∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ t ∈ softTimeInterval T, ∀ r, K N t = some r →
+      |(hsNorm r.D r.hsD) ^ 2 - 4 * softLogScale σ N * β t|
+        ≤ ε * (1 + t * softLogScale σ N)) ∧
   (∀ N : ℕ, N₀ ≤ N → ∀ t ∈ softTimeInterval T,
       Measurable (ρ N t) ∧ (∀ Z, 0 ≤ ρ N t Z) ∧
       ∫ Z, ρ N t Z ∂(productLaw (fd N) t N) = 1 ∧
@@ -50,7 +50,7 @@ lemma rvsEnd_in_of {σ : ℝ} {β : ℝ → ℝ} {T : ℝ} {fin : Phase → ℝ}
           (C * (N : ℝ) ^ σ) C (C * t)))
       (ρ : (N : ℕ) → ℝ → Config N → ℝ),
       rvsEndIn σ β T fin fd S C N₀ K ρ := by
-  obtain ⟨C, hC, hCT, hCTσ, N₀, K, hKex, hK2, ρ, hρ⟩ := hin
-  exact ⟨C, N₀, K, ρ, hC, hCT, hCTσ, hKex, hK2, hρ⟩
+  obtain ⟨C, hC, hCT, hCTσ, N₀, K, hKex, hK2, hK3, ρ, hρ⟩ := hin
+  exact ⟨C, N₀, K, ρ, hC, hCT, hCTσ, hKex, hK2, hK3, hρ⟩
 
 end RieszChaos.ProofsB

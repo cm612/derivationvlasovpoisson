@@ -166,7 +166,7 @@ theorem sof_process_limit {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds} {f :
         - (a n u - softLogScale σ n * softBeta f u) / Real.sqrt (softLogScale σ n)| ≤ ε := by
     intro ε hε
     refine ⟨1, one_pos, ?_⟩
-    filter_upwards [sof_mass_scaled hσ0 hC0 hmean (ε / 2) (by positivity), hpos_ev] with n hn hℓn t ht u hu _
+    filter_upwards [sof_mass_scaled hσ0 hmean (ε / 2) (by positivity), hpos_ev] with n hn hℓn t ht u hu _
     have h1 := sof_sh_small hℓn (hn t ht)
     have h2 := sof_sh_small hℓn (hn u hu)
     refine (abs_sub _ _).trans ?_
@@ -233,7 +233,7 @@ theorem sof_process_limit {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds} {f :
       |a n (t / softLogScale σ n) - a n (u / softLogScale σ n)| ≤ ε := by
     intro ε hε
     refine ⟨ε / (3 * (|softKappa f| + 1)), by positivity, ?_⟩
-    filter_upwards [sof_mass_layer hf hT0 hσ0 hM hMT hC0 hmean (ε / 3) (by positivity)] with n hn
+    filter_upwards [sof_mass_layer hf hT0 hσ0 hM hMT hmean (ε / 3) (by positivity)] with n hn
       t ht u hu hdist
     rw [Real.dist_eq] at hdist
     have h1 := hn t ht
@@ -295,7 +295,7 @@ theorem sof_process_limit {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds} {f :
     intro d k g g'
     have hfd := sof_fdd (σ := σ) (T := T) (M := M) (T0 := T0) (f := f) (N₀ := N₀) (C := C)
       hf hT0 hTT0 hT hσ0 hσ2 hM hC0 hMT hmeas hsymm hcent hbound hrow hcov hquart
-      (sof_mass_scaled hσ0 hC0 hmean) (sof_mass_layer hf hT0 hσ0 hM hMT hC0 hmean) g g' L
+      (sof_mass_scaled hσ0 hmean) (sof_mass_layer hf hT0 hσ0 hM hMT hmean) g g' L
     have hψ : Continuous (fun p : (Fin d → ℝ) × (Fin k → ℝ) =>
         (Sum.elim p.1 p.2 : Fin d ⊕ Fin k → ℝ)) := by
       apply continuous_pi
