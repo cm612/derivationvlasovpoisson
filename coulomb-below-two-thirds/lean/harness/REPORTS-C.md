@@ -3334,3 +3334,7 @@ Part B, M3.JointCutoff. mthree_cutoff_smooth and mthree_cutoff_congr use the act
 ### 2026-12-30 15:13 UTC — Retain the time singularity in the weighted visit bound
 
 Part B, M3.WeightedSlice. mthree_weighted_slice preserves r+u at fixed u and requires no positive lower bound on d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:13 UTC — Bound integrated weighted rows uniformly at zero deficit
+
+Part B, M3.Weighted. mthree_weighted hf hα hα2 hθ hθ1 hχ hΦ permits any 0<θ<1 and costs r^(−θ) uniformly before d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
