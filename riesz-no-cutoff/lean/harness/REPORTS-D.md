@@ -28,3 +28,162 @@ or the frozen statements has been found.
 
 No new heartbeat overrides. The definitive list of skeleton inputs will follow
 after the first gate compiles.
+
+## Second cycle, 2026-12-30 21:34 UTC
+
+The D-4 to D-6 dependency audit is in PLAN-ZERO-2.md. The branch includes
+the new Team C interface from main 168271cfa. We will use the two conclusions
+of `cut_micro_mixture` directly. Its signed, transport and assembly estimates
+remain with Teams E, B and C respectively.
+
+| Job | Compiled results and outstanding work |
+|---|---|
+| D-1 | Open. `ZsbLayers` specifies the common Lebesgue space and fixed-radius comparison. |
+| D-2 | Open. The new spatial and field regularity lemmas use only uniform Schwartz bounds. |
+| D-3 | Open. The shell estimate averages both endpoints. |
+| D-4 | Open. The source defect needs the product first-moment estimate and the lower-range microscopic construction. |
+| D-5 | `zsb_likelihood_contiguity` is proved conditional on the empty-test joint limit, including the zero-particle case. The limit remains open. |
+| D-6 | Path measurability, TV comparison, transfer of weak limits and outer probabilities are proved. Projection and the adjoint residual remain open. |
+| Coulomb | Conditional on Team C's `cut_zov` conclusion for the score family. |
+
+The first build is still running. The drafted skeleton uses `ZsbKernels`,
+`ZsbBackward`, `ZsbShells`, `ZsbPairs`, `ZsbCLT`, `ZsbProjection`,
+`ZsbCutCoulomb`, and `cut_upper_family`. These names are provisional
+until the gate compiles. The twenty new theorems already pushed were
+checked individually with `#print axioms` and use only the allowed three.
+No new heartbeat overrides or counterexamples.
+
+## Third cycle, 2026-12-30 21:49 UTC
+
+The initial build succeeded, including ZeroDensity and ZovZero. D-1's
+`zsk_uniform_eLpNorm` gives uniform time convergence from pointwise
+uniform convergence and a square-integrable majorant. D-2 has proved the
+backward generator equation, `zsr_backwardData` from a smooth kernel
+family, weighted kernel composition, the first phase derivative
+composition, HS and pairing estimates. The concrete generator, mixed
+time derivatives, duration estimate and weighted force tail are open.
+`zsr_kpBd_le` uses 400000 heartbeats locally. D-3 through D-6 remain
+open. The path-norm tail bound `zsb_norm_tail` is proved.
+
+Audit changes to the draft gate include shared representatives across time
+for kernel convergence and approximation, weighted duration control,
+and an explicit stopped field comparison preceding the joint CLT.
+The D-4 comparison includes the supremum over both time parameters for
+the product-law source remainder at fixed R and the terminal quadratic
+cutoff term. For arbitrary adjoint representatives, first compare on the
+f-product and transfer exceptional events by the coupling. Positivity
+of f on the whole phase space would be unjustified.
+
+## First gate ready, 2026-12-30 21:52 UTC
+
+`zsb_family` and `zsb_corollary` compile. Both print exactly propext,
+Classical.choice and Quot.sound. The family includes uniform decay of all
+orders, score and derivative bounds, transport by the field of f, C¹
+control of the field discrepancy and TV coupling. Row zero requires no
+positivity. The corollary proves the frozen combined conclusion under
+the following eight hypotheses in addition to the frozen data.
+
+| Layer | Status and remaining input |
+|---|---|
+| D-1 | Open, `ZsbKernelLimit`. The change of measure for HS kernels and the uniform lifted convergence criterion, including zero pairs, are proved. Concrete convergence and spectral limits remain. |
+| D-2 | Open, `ZsbBackward`. The previous operator and phase derivative reductions apply. |
+| D-3 | Open, `ZsbShells`. A weighted integrated shell bound is needed. |
+| D-4 | Open, `ZsbPairs`. The additional source is proved O(1/N) in product L¹ by `zsb_extra_L1`. The lower microscopic input and stopped comparison remain. |
+| D-5 | Open, `ZsbCLT`. Contiguity is proved conditional on the joint limit, via the empty test list. |
+| D-6 | Open, `ZsbProjection`. Projection and stopped fields remain. Removing the stop from the residual, projecting the empirical path, and transferring all three subcritical statements to f are proved. |
+| Coulomb | Conditional only on `ZsbCutCoulomb`, the first conjunct of `cut_micro_mixture`. |
+| Upper microscopic | Conditional only on `cut_upper_family`, its second conjunct. |
+
+`zsb_cut_mixture` and `zsb_cut_score` supply the required Team D inputs
+to these two conclusions. No additional heartbeat overrides or
+counterexamples. The frozen files are unchanged.
+
+## 22:04 orders applied, 2026-12-30 22:06 UTC
+
+D-3 cancelled. D-4 transferred to the chief. No unpublished D-4 files or
+Zsp edits. ZsbSource, ZsbCentre, ZsbRemove, ZsbLog and ZsbTransport are
+available. In particular `zsb_push` transports an arbitrary row between
+any two times in the profile interval.
+
+The seven remaining named inputs of `zsb_corollary` are now
+`ZsbKernelLimit` (D-1), `ZsbBackward` (D-2), `ZsbPairs` (chief),
+`ZsbCLT` (D-5), `ZsbProjection` (D-6), `ZsbCutCoulomb` and
+`ZsbCutSubcritical` (Team C). The latter reproduces the pending signature
+of cut_upper_family without the lower bound. `ZsbRegular` is unchanged.
+`ZsbPairs` takes only the backward data and the microscopic estimate.
+
+D-1 has proved the fixed-radius generator estimates on the support, a
+common majorant, absorption and measurability. The covariance modulus
+of the limiting flat profile is needed to construct the scalar continuous
+modification in D-5. Fixed-radius Lipschitz constants alone give no
+uniform rate as R tends to zero. D-2 has priority. D-5 has proved the
+finite-list CLT and measurable likelihood path. D-6 has proved the
+particle projection and joint cylinder reductions and the retained
+fraction limit. All four jobs remain open. No new heartbeat overrides.
+
+## 22:12 UTC
+
+D-6 uniform projection is proved conditional only on the joint limit.
+`zst_projected_mixture` discharges the second half of `ZsbProjection`.
+The stopped field estimate remains open. D-2 now has fixed-row slice
+data, the weighted score derivative, smooth centring and terminal
+derivative estimates. `zsr_correction_jets` uses 400000 heartbeats
+locally. D-5 has reduced the path limit to a covariance modulus and the
+stopped grid and modulus bounds. The seven inputs of the skeleton have
+not changed.
+
+## 22:14 UTC
+
+D-2 `zsb_rk_smoothFamily` is proved for a general ZsbSlice and ZsbRowFrame,
+including both centring identities. `zsb_slice` and `zsb_row_frame` give
+these hypotheses for every positive row. The local physical derivative
+estimate `zsb_phys_jet_le` separates score jets from the force bound.
+`zsb_rk_family_hasFDerivAt` uses 400000 heartbeats locally. D-5 also
+has the transported adjoint modulus and the centred pair moment.
+
+## 22:18 UTC
+
+D-2 fixed-cutoff bounds are now proved in abstract form by
+`zsr_backwardData_fixed`, with explicit constants depending only on the
+two jet and weight bounds and the time horizon. The mixture generator
+satisfies the required uniform estimates by `zsb_gen_jets`. The local
+heartbeat limits are 600000 for `zsr_fixed_jets` and 700000 for
+`zsr_backwardData_fixed`. D-6 has also reduced the stopped-field part to
+sweep estimates. The interface and the seven skeleton hypotheses stand.
+
+## 22:26 UTC
+
+D-2. `zsb_array` and `zsb_array_fixed` close the first two clauses of
+`ZsbRegular` for one common choice of the array. `zsb_regular_of_small`
+leaves the duration and mean estimates. No interface change.
+`zsb_tail_phase` proves the weighted force tail of order R^(1+d)
+and `zsb_diff_field` bounds the centring error. The pointwise backward
+equation, the weighted Grönwall step and the arclength bound for the
+symmetric source have compiled. Local heartbeat limits are 700000 for
+`zsr_duration_gronwall` and `zsr_arclength_rpow`, 750000 for `zsr_seed`.
+
+D-5. The tightness and limiting Gaussian grid results reduce the CLT to
+`ZscCovarianceModulus` and `ZscStoppedGridPolynomial`. D-6 has the
+weighted singular convolution and flat Dyson estimates. D-1 and all four
+final statements remain open. The seven skeleton hypotheses stand.
+Team C's main still has the threshold argument on `cut_upper_family`.
+
+## 22:33 UTC
+
+D-2. The weighted column bound `zsb_col` and the physical two-particle
+tail estimate `zsb_tail_phys` hold uniformly in N. The generic duration
+theorem `zsr_backwardData_duration` uses 600000 heartbeats locally.
+D-5 now reduces to `ZscCovarianceModulus` and
+`ZscPairGridApproximation`. Bounded recentered tensor transfer is proved.
+D-6 has the first projection change and Dyson projection. No change of
+the hypotheses of `zsb_corollary`.
+
+## 22:36 UTC
+
+D-2. `zsb_small` proves the mean error of order R^(2d) from duration.
+The change of variables and the mean estimate use default heartbeats.
+`zsr_seed_weighted` uses 700000 locally. The duration assembly is in check.
+D-1. `zsb_generator_kernels` proves all the regularised-generator
+clauses including the common-space convergence at zeros. The spectrum
+of the limiting covariance still needs its Hilbert–Schmidt estimate.
+The propagator bounds and gap now require only 0 < T and linearised data.
