@@ -10,7 +10,8 @@ public import RieszChaos.ProofsB.Cut.RepCases
 public import RieszChaos.ProofsB.Cut.TriAll
 public import RieszChaos.ProofsB.Cut.ForestCases
 public import RieszChaos.ProofsB.Cut.TreeRepOrdinary
-public import RieszChaos.ProofsB.Cut.DiscardCases
+public import RieszChaos.ProofsB.Cut.DiscardMixtureCases
+public import RieszChaos.ProofsB.Cut.SourceCases
 public import RieszChaos.ProofsB.Cut.MovingTransport
 public import RieszChaos.ProofsB.Cut.TrpE5
 
@@ -161,8 +162,8 @@ theorem cut_micro_mixture
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_source_nonordinary)
-    (h8b : cut_discard_nonordinary)
+    (hsource : cut_source_mixture)
+    (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
@@ -178,12 +179,12 @@ theorem cut_micro_mixture
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
-  have hsource := cut_source_cases.mpr hsource
+  have hsource := cut_source_mixture_cases.mpr hsource
   have h7 := h7 signed h1 h2
   have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
-  have h8b := cut_discard_cases.mpr h8b
+  have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
@@ -203,8 +204,8 @@ theorem cut_micro_of_sign
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_source_nonordinary)
-    (h8b : cut_discard_nonordinary)
+    (hsource : cut_source_mixture)
+    (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     (h9 : cut_symbol_mid → cut_E0 → cut_E8a → cut_E8b → cut_symbol_pointwise) :
@@ -220,12 +221,12 @@ theorem cut_micro_of_sign
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
-  have hsource := cut_source_cases.mpr hsource
+  have hsource := cut_source_mixture_cases.mpr hsource
   have h7 := h7 signed h1 h2
   have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
-  have h8b := cut_discard_cases.mpr h8b
+  have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
