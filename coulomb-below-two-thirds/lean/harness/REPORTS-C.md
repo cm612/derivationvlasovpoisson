@@ -3390,3 +3390,7 @@ Part B, M3.PointShell. mthree_linearised_shell_jets combines the advected force 
 ### 2026-12-30 15:21 UTC — Prove the symmetrised shell estimate through third order
 
 Part B, M3.PointSym. mthree_point_shell_jets hf hχ hC applies to any pair of phase maps with the position gain u. Actual phase maps still need the flow estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:22 UTC — Integrate the unweighted spatial envelope in time
+
+Part B, M3.SpatialTon. mthree_spatial_ton permits a nonnegative measurable mark weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
