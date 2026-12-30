@@ -18,7 +18,7 @@ namespace RieszChaos
 using the example class `f_in ∝ exp(-⟨z⟩ + u(z))`, with `u ∈ C_b^∞`. -/
 theorem exists_strongProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
     ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ StrongProfile α T f := by
-  exact ProofsB.exists_strongProfile_closed α hα1 hα2
+  exact I1.AlphaTwo.exists_strongProfile_closed α hα1 hα2
 
 /-- Existence of a positive initial probability density satisfying
 `eq:base` locally in time for `1 < α ≤ 2` (TeX 122–126), derived from the
