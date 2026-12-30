@@ -219,3 +219,12 @@ heartbeat limits are 650000 in ZstLossVisits, and 300000, 500000,
 350000, 350000 in ZstLossShells. `zsb_primitive_bound` lifts such a
 bound to a weighted Hilbert–Schmidt estimate. D-5 spectral approximation
 is compiled. D-2 and D-6 stay closed.
+
+## 22:46 UTC
+
+D-5 conditional on D-1. `zsc_canonical_clt` compiles with two analytic
+inputs, the flat covariance modulus and a witness of `ZscReferenceLimit`
+for the same array (including measurable HS reference representatives).
+There is no further stochastic grid hypothesis. Local limit 600000 in
+`ZscCanonicalPairs`. D-1 `zsb_defect_ordered` derives the full two-time
+covariance bound from an HS estimate on the integrated generator.
