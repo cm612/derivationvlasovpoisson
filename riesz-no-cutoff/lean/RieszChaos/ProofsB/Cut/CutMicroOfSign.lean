@@ -1,4 +1,6 @@
 module
+public import RieszChaos.ProofsB.Cut.PathE7
+public import RieszChaos.ProofsB.Cut.PathE4
 public import RieszChaos.ProofsB.Cut.ChargeCases
 public import RieszChaos.ProofsB.Cut.CoulCases
 public import RieszChaos.ProofsB.Cut.PathConsequences
@@ -165,11 +167,8 @@ theorem cut_micro_mixture
     (hscore : cut_forest_mixture cut_path_score_at)
     (h2 : (∀ D, cut_mix_good_at D) → cut_E2_mixture)
     (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
-    (h4 : (∀ D, cut_mix_good_at D) → cut_visit_mixture)
     (h6a : (∀ D, cut_mix_good_at D) → cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
-    (h7m : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_incident_row_at)
-    (h7p : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_charge_disjoint_at)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
@@ -180,16 +179,20 @@ theorem cut_micro_mixture
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have hgood := cut_mix_good_cases hgood
-  obtain ⟨h1,h5d,h5r,h7s⟩ := cut_path_consequences hgood hscore
+  obtain ⟨h1,h5d,h5r,_⟩ := cut_path_consequences hgood hscore
   have h2 := cut_tri_E2_of_mixture_conditional (h2 hgood)
   have h1 := cut_repeat_cases.mpr h1
-  have h4 := cut_visit_cases (h4 hgood)
+  have h4 : cut_visit_tree := by
+    apply cut_visit_cases
+    intro D hm ha
+    obtain ⟨he,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
+    exact cut_path_E4 D he hl hA hT
   have h6a := cut_tree_cases.mpr (h6a hgood)
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have hsource := cut_path_source hscore
-  have h7 := cut_charge_cases signed h0m h7s (h7m hgood) (h7p hgood)
+  have h7 := cut_path_E7 signed h0m hgood hscore
   have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
@@ -210,11 +213,8 @@ theorem cut_micro_of_sign
     (hscore : cut_forest_mixture cut_path_score_at)
     (h2 : (∀ D, cut_mix_good_at D) → cut_E2_mixture)
     (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
-    (h4 : (∀ D, cut_mix_good_at D) → cut_visit_mixture)
     (h6a : (∀ D, cut_mix_good_at D) → cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
-    (h7m : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_tree_incident_row_at)
-    (h7p : (∀ D, cut_mix_good_at D) → cut_forest_mixture cut_charge_disjoint_at)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
@@ -225,16 +225,20 @@ theorem cut_micro_of_sign
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have hgood := cut_mix_good_cases hgood
-  obtain ⟨h1,h5d,h5r,h7s⟩ := cut_path_consequences hgood hscore
+  obtain ⟨h1,h5d,h5r,_⟩ := cut_path_consequences hgood hscore
   have h2 := cut_tri_E2_of_mixture_conditional (h2 hgood)
   have h1 := cut_repeat_cases.mpr h1
-  have h4 := cut_visit_cases (h4 hgood)
+  have h4 : cut_visit_tree := by
+    apply cut_visit_cases
+    intro D hm ha
+    obtain ⟨he,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
+    exact cut_path_E4 D he hl hA hT
   have h6a := cut_tree_cases.mpr (h6a hgood)
   have h5d := cut_forest_distinct_cases h5d
   have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have hsource := cut_path_source hscore
-  have h7 := cut_charge_cases signed h0m h7s (h7m hgood) (h7p hgood)
+  have h7 := cut_path_E7 signed h0m hgood hscore
   have h0 := cut_moving_E0 h0m h0t h7 hsource
   have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
