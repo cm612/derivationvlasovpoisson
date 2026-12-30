@@ -100,6 +100,8 @@ public import RieszChaos.ProofsB.S9.MicJWeighted
 public import RieszChaos.ProofsB.S9.MicJSpatialShellBound
 public import RieszChaos.ProofsB.S9.Velocity.MicJVelShellClosure
 public import RieszChaos.ProofsB.S10.S10Rows
+public import RieszChaos.ProofsB.S10.Corrected.Transport
+public import RieszChaos.ProofsB.S10.Corrected.Commutation
 public import RieszChaos.ProofsB.S10.S10RowWbpMain
 public import RieszChaos.ProofsB.S10.AllR.S10Tail
 public import RieszChaos.ProofsB.S10.R0.S10RowsR0Fields
@@ -203,6 +205,11 @@ public import RieszChaos.Estimates.MidDefs
 public import RieszChaos.Estimates.Mid
 public import RieszChaos.Estimates.Sign
 public import RieszChaos.ProofsB.Sign.SignZeroCorollary
+public import RieszChaos.ProofsB.Sign.G3Cofactor
+public import RieszChaos.ProofsB.Sign.G4Counting
+public import RieszChaos.ProofsB.Sign.G1AnalyticStep
+public import RieszChaos.ProofsB.Sign.G1ScaleLinks
+public import RieszChaos.ProofsB.Sign.G2RegularizedAdjoint
 public import RieszChaos.ProofsB.Sign.SignVisitCurve
 public import RieszChaos.Estimates.LimitsRemark
 public import RieszChaos.Variants.ZeroDensity
