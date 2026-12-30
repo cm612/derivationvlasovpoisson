@@ -48,10 +48,10 @@ def cut_transcost_input : Prop :=
 
 /-- The reserve case. This spells out the flatness and envelope assumptions
 without importing the headline theorems through ZeroDensityDefs. -/
-structure CutMixture (T : ℝ) (g : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase)
+structure CutMixture (α T : ℝ) (g : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase)
     (F : ℕ → ℝ → Phase → ℝ) : Prop where
   nonnegative : ∀ t ∈ profileTimeInterval T, ∀ z, 0 ≤ g t z
-  classical : IsClassicalVlasovOnInterval 2 T g
+  classical : IsClassicalVlasovOnInterval α T g
   schwartz : UniformSchwartz T g
   mass : (∫ z, g 0 z) = 1
   flat : ∀ n : ℕ, 0 < n → ∀ l : ℝ, l ∈ Ioo 0 1 →
@@ -92,7 +92,7 @@ structure CutTrial where
      ((StrongProfile α T g ∧ ∀ N, a N = velocityScore g) ∨
       (α = 2 ∧ UniformPolynomialLogDerivativeBounds T g ∧
         ∃ A, UniformPolynomialSymbolBounds T A ∧ ∀ N, a N = A))) ∨
-    (α = 2 ∧ CutMixture T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))
+    (shortProofThreshold ≤ α ∧ CutMixture α T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))
 
 noncomputable def cut_raw (D : CutTrial) (n N : ℕ) (s : ℝ) (i j : Fin N) :=
   cutPredictedSymbol (fun t => D.a N (flowClamp D.T t)) D.χ D.row D.flow n s i j

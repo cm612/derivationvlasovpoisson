@@ -930,3 +930,29 @@ Team D (branch `team-d/main`, orders in `harness/ORDERS-D.md`, files in `ProofsB
 ## 2026-12-30 20:40 UTC — names declared twice: repair before S10, S11 and `lemma_sign` are assembled
 
 Two modules which declare the same full name compile separately but cannot be imported together. `python3 harness/clash.py` (from `riesz-no-cutoff/lean`) lists them. Yours: in `RieszChaos.ProofsB.S10`: `measurable_predictionWNoJ` (S10AllRMeas, S10RowsR0Aux), `predictionJ_eq_s9` (S10AllRCore, S10RowsR0Aux), `predictionWNoJ_nonneg` (S10AllRCoreCore, S10RowsR0Algebra); `S11.signRstar_le_signH` (S11/Weighted/KernelDefs, S11Scale); `RieszChaos.rpow_neg_le_of_le_mul` (S1/FinalDeriv, S11/GoodComplement/QUniform); `E4Inc.exactTruncationScale_le_one` (E4IncPhysDefs, E4ScaleLedger). Rename the version with fewer users, or import the other module, with your next batch; run the script before each push.
+
+## 2026-12-30 20:45 UTC — T5b: push the present state now, whatever it is
+
+Everything else in `theorem_soft` is now proved or being assembled; T5b is the last input. We need only two of its outputs: `dist (Φ^N s 0 z) (Φ s 0 z) ≤ C d_N` and `‖velocityScore (fd N) s z − velocityScore f s z‖ ≤ C √d_N`, for s ∈ [0,T0]. If these two compile, push them at once, without the weighted C¹ comparison. If they do not, push the partial files into `harness/wip-b/` (text files, no `sorry` in `RieszChaos/`) and say in REPORTS.md what is missing: one of my writers then finishes them, and your member goes to `lemma_sign`.
+
+## 2026-12-30 20:50 UTC — `lemma_sign` and `eq:transcost`: prove the core once, for a general symbol and density
+
+**Why.** Team C has derived the three microscopic lemmas and the density-with-zeros case from two predicates, `cut_signed_at D` and `cut_transport_at D` (`ProofsB/Cut/TrialTransfer.lean`), for a trial `D : CutTrial` (`ProofsB/Cut/CutMicroRows.lean`), in which three objects are separate: the law `F N`, the symbol `a N`, and the profile `g` whose (clamped) flow generates the predictions. The frozen `lemma_sign` gives only the case F N = g, a N = velocityScore g. The other two cases are needed for `lemma_micro_symbol` (TeX 1997–2016: general symbol, "the same bounds by moving derivatives onto this smooth function") and for `corollary_zero` (TeX 2072–2089). If the last steps are written for the score only, they must be written three times.
+
+**What to do.**
+1. Do not reopen closed lemmas. The path estimates (S3–S9: predictions, rows, good event) concern the flow of g; they stay as they are.
+2. In everything which is **not yet closed**, namely the LT fields of S11, `eq:transcost`, G1–G3 (integration by parts in the marks j_e), the forest integration and the assembly, take as arguments: a symbol `a` and a density `F`, with the hypotheses really used, i.e. derivatives of order ≤ k of `a` and of `log F` bounded by a parameter K_N (≤ C_η N^η for every η > 0), and weighted decay of F uniform in N. The bounds must be polynomial in K_N. For a = velocityScore f, F = f, K_N is a constant.
+3. Targets, in this order: (a) `cut_signed_at D` and `cut_transport_at D` for the score trial (`cut_is_score D`), from which the frozen `lemma_sign` follows with your `signProduct_congr_flow` and the homogeneity in the multipliers; (b) both predicates for every `D`. If (b) costs more than a day beyond (a), finish (a), close `lemma_sign`, push, and then do (b).
+4. For the law F N = (1-η_N) g + η_N G∘Φ, η_N ≤ N⁻²: an estimate under the law of g passes to the law F N up to N η_N · sup ≤ sup/N in total variation; where this is not enough use the uniform decay and the bounds of log F N directly.
+You may import `Cut/CutMicroRows` and `Cut/TrialTransfer` (they import nothing of your open files). Say in REPORTS.md if a step really needs the structure of the score.
+
+## 2026-12-30 20:57 UTC — T5b goes to the main team; your member is free for `lemma_sign`
+
+We now prove the flow and score comparisons ourselves by a shorter route: along the characteristics of `fd N` one has d/dt log(fd N) = 0 and d/dt log f = (E^N − E)·∇_v log f = O(d), so no bound of ∇_x log f₀ is needed. Stop T5b, unless it is already complete: in that case push it at once and say so in REPORTS.md. All members then work on S11, `eq:transcost`, G1–G3, the forest integration and `lemma_sign`, in the general form ordered in the previous entry.
+
+## 2026-12-30 21:06 UTC — a new Team E takes `lemma_sign`; Team B keeps S10, S11 and `eq:transcost`
+
+T5b flow and field comparison, the weighted C¹ comparison and the cleaning of duplicate names are received: very useful, they end one of our jobs.
+1. **`lemma_sign` goes to a new Team E** (ORDERS-E.md): forest integration, C3, G1–G3, the final assembly, in the general form. If members have unpushed work on these items, push what compiles **within the hour** and write in REPORTS.md which files are only partial; then stop on them.
+2. **All your members now work on `eq:transcost`**: unconditional LT fields, B3 and B4 for the actual paths, `trpred`, `row_mean`, uniform `S11Input`, B6. Target: `cut_transport_at D` (`ProofsB/Cut/TrialTransfer.lean`), first for the score, then for every `D : CutTrial`. The order of 20:50 on a general symbol and density stays valid for this part.
+3. Team E pushes in its first hour a structure `SgcPath` (`ProofsB/SignCore/SgcDefs.lean`): the facts on the generating profile without positivity or score. Use it as hypothesis for new statements of S10 and S11; it will be on main as soon as I have checked it. Until then `BaseProfile` is acceptable if the proof uses only `hT`, `toC2`, `schwartz`, `field_boundedLipschitz` and the mass.
