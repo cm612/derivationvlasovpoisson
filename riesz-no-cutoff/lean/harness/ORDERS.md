@@ -905,3 +905,16 @@ Addition to point 2 of the previous order. Besides the weighted C¹ comparison, 
 Do **not** divide the weighted C¹ comparison by the densities (there is no lower bound on them). Route: log fd N t = log f 0 ∘ Φ^N 0 t and log f t = log f 0 ∘ Φ 0 t (same initial datum), so |log fd N t − log f t| ≤ Lip(log f 0) · C d_N everywhere; both velocity scores are Lipschitz in z with the constant of B, and a function which is bounded by A with an L-Lipschitz v-gradient has |v-gradient| ≤ 2√(A L) (when A ≤ L; two points at distance √(A/L)). This gives √d_N.
 Lip(log f 0): the velocity gradient is bounded by hypothesis at every time; for the x-gradient differentiate log f 0 = log f t ∘ Φ t 0 in v: ∇_v log f 0 = (∇_x log f t)(Φ t 0 z) ∂_v X + (∇_v log f t)(Φ t 0 z) ∂_v V, where for a fixed small t > 0 the matrix ∂_v X = t (I + O(t²)) is invertible; this bounds ∇_x log f t on the whole phase space, and then ∇_x log f 0 by the same identity differentiated in x. Search first: a bound of the full gradient of log f may already be in the S10 or Lead files.
 The clauses of `SofForwardInput` and `RvsSoftInput` with error C t(1+|log t|) were stronger than necessary; they are now o(1 + t ℓ_N) for covariances and HS norms and o(1 + t √ℓ_N) for the mean (next push to `main`).
+
+## 2026-12-30 19:37 UTC — S11 uses the one-row good event; batch accepted; next
+
+**Received.** `row_background`, `bare_decomp` and the partial `good_complement` are merged, built and audited on main (959726fb). Your finding is right: the two-row `goodInd` cannot have small complement for the Coulomb row when α > 1927/1000. Keeping `hBadProb` explicit was the correct choice.
+
+**Decision.** `S11Input`, `goodInd`, `transcostBadPart` are ours, not frozen. Replace the event by the one-row event of the same row:
+1. `goodInd` takes `row` and is the indicator of `PredictionGoodRow 1 α T f χ row flow s N`; the same change in `S11Input.good_meas`, `m1_unweighted`, `m1_weighted`, `trpred`, and in `transcostBadPart`/`transcostGoodPart`. The two-row event implies the one-row event, so `m1_*` and `trpred` become stronger statements: check that their proofs use the good event only at the fixed row (S10 has `eq_trpred_good_row_uniform_proved` in the one-row form). If a proof uses the other row, report which one; do not restore the two-row event.
+2. `good_complement` is then `transcostBadPart_starBound_of_badProb` with `hBadProb` from `prediction_good_probability_row(_uniform)`, for all α with `row.d ≤ 2 - α`.
+3. While you change the structure, put the time inside: `∀ᶠ N, ∀ s ∈ [0,T]` for all fields (constants before `N`), since B1–B4 and G1–G3 need it uniform. If this doubles the work, do the row change first and push it.
+
+**Then:** the unconditional LT fields, the full uniform `S11Input`, `eq:transcost`; in parallel B1/B4 (uniform S5 and `PredictionGoodRow` for the clamped flow), the packaged B2, and G1–G3 with the forest integration. T5b (profile comparison: weighted C¹, flows, fields ≤ C d_N, velocity scores ≤ C√d_N) is needed by the main team; tell me in REPORTS.md when it is expected.
+
+**News.** Part F is complete on main (no open statement). In theorem_soft the uniform data, the time reversal, the operator family, the generator bounds, the two-time pair estimate and the likelihood formula are on main (`ProofsB/SoftReverse/Sd*`); do not duplicate them.
