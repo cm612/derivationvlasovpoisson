@@ -3330,3 +3330,7 @@ Part B, M3.RowSquare. mthree_grad_l2 hf hα hχ hΦ hK puts the horizon and cons
 ### 2026-12-30 15:12 UTC — Preserve joint regularity and local values under both cutoff choices
 
 Part B, M3.JointCutoff. mthree_cutoff_smooth and mthree_cutoff_congr use the actual joint or separate N9 truncation for both choices of the scale comparison. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:13 UTC — Retain the time singularity in the weighted visit bound
+
+Part B, M3.WeightedSlice. mthree_weighted_slice preserves r+u at fixed u and requires no positive lower bound on d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
