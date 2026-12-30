@@ -3610,3 +3610,7 @@ Part B, Cut.CutRepeatTail. cut_repeat_tail_conditional uses an arbitrary-power d
 ### 2026-12-30 15:48 UTC — Prove joint measurability of the actual predicted paths
 
 Part B, Cut.CutPathMeas. cut_meas_predictedPath propagates joint measurability through the finite prediction recursion. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Prove the insertion identity for ordered disjoint blocks
+
+Part B, Cut.Packing. cut_pack_insert counts each position of the new block and leaves the signed packing on its complement. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
