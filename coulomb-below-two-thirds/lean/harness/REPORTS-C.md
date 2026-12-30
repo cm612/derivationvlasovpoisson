@@ -3833,3 +3833,7 @@ Combined import through 96eb96863 passed, 480 modules, 1003 axiom checks. E3, E8
 ### 2026-12-30 23:38 UTC — Team C E7 assignment and chart update
 
 E7 ordinary incident assignment and incident moment closed in TreeOrdinaryRow. Normalizing the double-visit remainder by 1 plus the total number of active switches gives an incident comparison to the single-visit impulse and a disjoint label budget at most 8 (ChargeCount, ChargeIntegral). The disjoint marked estimate is in progress. SgcPath from main suffices for both inverses and for the forest estimate through PathEstimate. The corresponding tube transfer is underway. Fresh slot elaborations use the cached import closure while the shared flow-support rebuild continues. We will repeat the combined audit on the rebuilt closure.
+
+### 2026-12-30 23:53 UTC — Team C ordinary E7 closed and mixture transfer through E2 and E6a
+
+At 8725dafb4 both skeletons no longer take E1, E2, E4, E5, E6a, E7 or E8source. The remaining common chart data are the good-row estimate and arbitrarily small power growth of the score and its phase Lipschitz constant. The latter is being linked to the Zlg derivative estimates, alongside the E0 moving score. E8c now only needs its mixture case. E6b is being reduced to explicit integrable residuals. E8d work has started. All pushed declarations individually elaborated and audited using the slot harness. Combined rebuild against the new dependency closure is ongoing. No changes to sign or transport predicates.
