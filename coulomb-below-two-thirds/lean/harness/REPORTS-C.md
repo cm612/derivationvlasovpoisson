@@ -3426,3 +3426,7 @@ Part B, M3.MajorIntegral. mthree_major_integrable hf hΦ hC hr hh hh1 hs x y k h
 ### 2026-12-30 15:25 UTC — Deduce the ten velocity moment estimates through third order
 
 Part B, M3.MomentTransfer. mthree_moment_transfer takes three pointwise dominations at successive derivative scales. The resulting constant is four times that of the envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:25 UTC — Show joint continuity of the transported shell integrand
+
+Part B, M3.Advected. mthree_advected_continuous hf hα hΦ hχ hr hs proves continuity before weighting and mthree_velocity_bound records the shared pointwise input. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
