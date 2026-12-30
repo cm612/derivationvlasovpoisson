@@ -3554,3 +3554,7 @@ Part B, M3.Observed. mthree_observed_eq recovers the explicit formula on the pro
 ### 2026-12-30 15:43 UTC — Conditional E0 measurability and smoothness of predicted pair sums
 
 Part B, Cut.CutRegularity. cut_measurable_P, cut_measurable_A and cut_smooth_P_conditional use the corresponding joint hypotheses on the integrand. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Obtain conditional E0 transport differentiability
+
+Part B, Cut.CutTransport. cut_transport_P_conditional transfers integrand regularity to the predicted pair correction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
