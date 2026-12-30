@@ -126,6 +126,7 @@ public import RieszChaos.ProofsB.S11.Fields.M3Fields
 public import RieszChaos.ProofsB.S11.Fields.M3LTUniform
 public import RieszChaos.ProofsB.S11.M2.M2BareDecomp
 public import RieszChaos.ProofsB.S11.M2.M2RowBackgroundClosed
+public import RieszChaos.ProofsB.S11.GoodComplement.AlphaBound
 public import RieszChaos.ProofsB.S11.Adapters.Field
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
