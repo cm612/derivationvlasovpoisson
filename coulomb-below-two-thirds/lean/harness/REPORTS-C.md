@@ -3534,3 +3534,7 @@ Part B, M3.Correction. mthree_correction_smooth δ hα hf hΦ hχ hsc applies to
 ### 2026-12-30 15:41 UTC — Establish conditional E9 locality through the time derivative
 
 Part B, Cut.SymbolHistory. cut_history_local hL data P S hs hf ha r hr takes any local formula with a strict time margin. The comparison inputs need no regularity and the conclusion holds on every configuration. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:41 UTC — Prove the spatial and mixed derivative estimates for the actual primitive
+
+Part B, M3.SpatialActual. mthree_spatial_actual hα hf hΦ hχ gives differentiability, measurability, all uniform caps and integrated spatial envelopes without further hypotheses. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 500000.
