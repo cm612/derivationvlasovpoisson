@@ -3558,3 +3558,7 @@ Part B, Cut.CutRegularity. cut_measurable_P, cut_measurable_A and cut_smooth_P_c
 ### 2026-12-30 15:43 UTC — Obtain conditional E0 transport differentiability
 
 Part B, Cut.CutTransport. cut_transport_P_conditional transfers integrand regularity to the predicted pair correction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Prove conditional repeated-pair estimates for a finite shell sum
+
+Part B, Cut.CutRepeatShell. cut_repeat_shell_conditional combines shell bounds, a mean estimate and the exceptional-set contribution. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
