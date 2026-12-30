@@ -211,6 +211,6 @@ theorem cut_micro_of_sign
     rintro _ ⟨t,rfl⟩
     exact ENNReal.ofReal_le_ofReal (hN t t.property)
   · intro α T f hα hmax _ hf χ hχ S hS hge
-    exact hd (F := fun _ => f) hα hmax (Or.inl ⟨f,hf hge,fun _ => rfl⟩) χ hχ S hS hge
+    exact hd (F := fun _ => f) hα hmax (Or.inl ⟨f,hf hge,fun _ => rfl⟩) χ hχ S hS
 
 end RieszChaos.ProofsB

@@ -11,7 +11,7 @@ open MeasureTheory
 
 /-- The remaining E1 statement for mixture trials. -/
 def cut_E1_mixture : Prop := ∀ D : CutTrial,
-  shortProofThreshold ≤ D.α → CutMixture D.α D.T D.g D.flow.Φ D.F →
+  CutMixture D.α D.T D.g D.flow.Φ D.F →
   (∀ N, D.a N = velocityScore (D.F N)) →
   cut_uniform D (fun N => signH D.row N * signRstar D.row N ^ (2 * (D.row.d : ℝ)))
     fun n N s B => ∀ i j : Fin N, i ≠ j →
@@ -21,12 +21,12 @@ def cut_E1_mixture : Prop := ∀ D : CutTrial,
 /-- The two ordinary-law regimes are discharged by the actual chart. -/
 theorem cut_repeat_cases : cut_E1 ↔ cut_E1_mixture := by
   constructor
-  · intro h D _ _ _
+  · intro h D _ _
     exact h D
   · intro h D
-    rcases D.regime with ⟨hF, hf, ⟨hs, ha⟩ | ⟨_, _, a, ha, haeq⟩⟩ | ⟨hr, hm, ha⟩
+    rcases D.regime with ⟨hF, hf, ⟨hs, ha⟩ | ⟨_, _, a, ha, haeq⟩⟩ | ⟨hm, ha⟩
     · exact cut_repeat_ordinary_trial D ⟨hs, hF, ha⟩
     · exact cut_repeat_polynomial_trial D hf hF ha haeq
-    · exact h D hr hm ha
+    · exact h D hm ha
 
 end RieszChaos.ProofsB

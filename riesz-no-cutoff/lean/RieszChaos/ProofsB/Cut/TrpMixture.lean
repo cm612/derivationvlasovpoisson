@@ -91,7 +91,7 @@ theorem cut_triple_symbol_of_mixture (D : CutTrial) (N : ℕ) (hN : 1 ≤ N)
 
 theorem cut_triple_symbol_continuous (D : CutTrial) (N : ℕ) (hN : 1 ≤ N) :
     Continuous (Function.uncurry (fun t => D.a N (flowClamp D.T t))) := by
-  rcases D.regime with ⟨_, hb, hc | hc⟩ | ⟨_, hm, ha⟩
+  rcases D.regime with ⟨_, hb, hc | hc⟩ | ⟨hm, ha⟩
   · exact cut_triple_symbol_of_base D N hb (Or.inl (hc.2 N))
   · obtain ⟨_, _, a, ha, he⟩ := hc
     apply cut_triple_symbol_of_base D N hb (Or.inr ?_)
