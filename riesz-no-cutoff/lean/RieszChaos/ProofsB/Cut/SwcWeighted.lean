@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SwitchSecond
-public import RieszChaos.ProofsB.Cut.SwitchMean
+public import RieszChaos.ProofsB.Cut.SwitchWeightBase
 public import RieszChaos.ProofsB.S11Aux
 
 @[expose] public section
@@ -73,7 +73,7 @@ theorem cut_swc_velocity_support {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
 
 /-- The regular and force-weighted row means for both endpoint speed partials. -/
 theorem cut_swc_velocity_rows {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : StrongProfile α T f) (hα1 : 1 ≤ α) (hα2 : α ≤ 2)
+    (hf : BaseProfile α T f) (hα1 : 1 ≤ α) (hα2 : α ≤ 2)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) (row : ScalesRow) (hrow : IsSignScaleRow row)
     {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc (0 : ℝ) T, ∀ i : Phase,
@@ -86,8 +86,8 @@ theorem cut_swc_velocity_rows {α T : ℝ} {f : ℝ → Phase → ℝ}
         ENNReal.ofReal (D k * ‖rieszKernel α (i.1 - k.1)‖) ∂vlasovMeasure f s) ≤
         ENNReal.ofReal (C * (1 + ‖i.2‖) * signB row N * (N : ℝ) ^ η) := by
   obtain ⟨A, hA, hgrad⟩ := cut_swc_velocity_support hχ row hrow
-  obtain ⟨B, hB, hvisit⟩ := cut_switch_mean hf row hrow
-  obtain ⟨W, hW, hweight⟩ := cut_switch_weighted_mean hf hα1 hα2 hχ row hrow hη
+  obtain ⟨B, hB, hvisit⟩ := cut_switch_mean_base hf row hrow
+  obtain ⟨W, hW, hweight⟩ := cut_switch_weighted_mean_base hf hα1 hα2 hχ row hrow hη
   refine ⟨2 * (A * B + W), by positivity, ?_⟩
   filter_upwards [eventually_ge_atTop 1, hweight] with N hN hWrow
   intro s hs i D

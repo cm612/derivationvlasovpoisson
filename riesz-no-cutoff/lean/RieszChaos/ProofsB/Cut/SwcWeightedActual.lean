@@ -14,15 +14,16 @@ open scoped ENNReal
 
 set_option maxHeartbeats 750000 in
 /-- The bare-force-weighted first moment of the actual gated prediction on
-the one-row good fibre, for a separate measurable sampling density. -/
-theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
+any measurable subset of the one-row good fibre, for a separate sampling density. -/
+theorem cut_swc_weighted_actual_restrict (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
       ∀ s ∈ Icc 0 D.T, ∀ n : ℕ, 0 < n →
       ∀ i j : Fin N, i ≠ j → ∀ u ∈ Ioc 0 (signH D.row N), ∀ Z : Config N,
       ∀ ρ : Phase → ℝ, Measurable ρ → ∀ A : ℝ, 0 ≤ A →
       (∀ z, ρ z ≤ A * (1 + ‖velocity z‖ ^ 2) ^ (-2 : ℝ)) →
       ∀ B : ℝ, 0 ≤ B → ∀ ζ : Pos,
-      let G := {z : Phase | Function.update Z j z ∈ cut_chart_good D s N}
+      ∀ G : Set Phase, MeasurableSet G →
+      G ⊆ {z : Phase | Function.update Z j z ∈ cut_chart_good D s N} →
       (∀ z ∈ G,
         let W := Function.update Z j z
         let zi := predictedPath D.α D.χ D.row D.flow.Φ n s N i j i u W
@@ -49,7 +50,8 @@ theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
     cut_chart_actual_ball D.flow D.hα hf D.hχ D.hrow D.hd,
     eventually_scale_small D.row D.hrow, eventually_signH_lt_half D.row D.hrow,
     eventually_ge_atTop (1 : ℕ)] with N Hmix Hball Hsmall Hh hN
-  intro s hs n hn i j hij u hu Z ρ hρ A hA hdec B hB ζ G hsym
+  intro s hs n hn i j hij u hu Z ρ hρ A hA hdec B hB ζ G hG hGsub hsym
+  let E := {z : Phase | Function.update Z j z ∈ cut_chart_good D s N}
   let a := signA D.row N
   let R := signRstar D.row N
   let Y (z : Phase) := ‖cut_tree_position D n N s i j u (Function.update Z j z)‖
@@ -59,8 +61,6 @@ theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
   have haR : a ≤ R := signA_le_signRstar D.hrow hN
   have hu1 : u < 1 := by linarith [hu.2]
   have hL1 : 2*R < 1 := by dsimp [R]; linarith [Hsmall.2]
-  have hG : MeasurableSet G := (cut_repeat_good_meas D.hα hf.toC2 D.hχ D.hrow D.flow hs N).preimage
-    (measurable_update Z)
   have hY : Measurable Y :=
     ((cut_chart_Y_meas D n N s i j u).comp (measurable_update Z)).norm
   have hYn (z) : 0 ≤ Y z := norm_nonneg _
@@ -68,19 +68,18 @@ theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
   have hball (r : ℝ) (hr : 0 ≤ r) : μ (G ∩ {z | Y z ≤ r}) ≤
       ENNReal.ofReal ((5120*dirichletI2*A)*r^3) := by
     have H := Hball s hs n hn i j hij u ⟨hu.1.le,hu.2⟩ Z ρ hρ r hr A hA hdec
-    change μ {z | z ∈ G ∧ Y z ≤ r} ≤ _ at H
+    change μ {z | z ∈ E ∧ Y z ≤ r} ≤ _ at H
+    refine (measure_mono (show G ∩ {z | Y z ≤ r} ⊆ {z | z ∈ E ∧ Y z ≤ r} from
+      fun z hz => ⟨hGsub hz.1,hz.2⟩)).trans ?_
     exact H.trans_eq (by congr 1; ring)
   have hmix (r c : ℝ) (hr : 0 ≤ r) (hc : 0 ≤ c) :
       μ ((G ∩ {z | ‖position z-ζ‖ ≤ c}) ∩ {z | Y z ≤ r}) ≤
         ENNReal.ofReal ((C₁*A)*min (r^3) (min (c^3) (r^3*c^3/u^3))) := by
     have H := Hmix s hs n hn i j hij u hu Z ρ hρ A hA hdec r c hr hc ζ
-    change μ {z | z ∈ G ∧ Y z ≤ r ∧ ‖position z-ζ‖ ≤ c} ≤ _ at H
-    have he : ((G ∩ {z | ‖position z-ζ‖ ≤ c}) ∩ {z | Y z ≤ r}) =
-        {z | z ∈ G ∧ Y z ≤ r ∧ ‖position z-ζ‖ ≤ c} := by
-      ext z
-      simp only [mem_inter_iff, mem_ofPred_eq]
-      tauto
-    rw [he]
+    change μ {z | z ∈ E ∧ Y z ≤ r ∧ ‖position z-ζ‖ ≤ c} ≤ _ at H
+    refine (measure_mono (show ((G ∩ {z | ‖position z-ζ‖ ≤ c}) ∩ {z | Y z ≤ r}) ⊆
+        {z | z ∈ E ∧ Y z ≤ r ∧ ‖position z-ζ‖ ≤ c} from
+      fun _ hz => ⟨hGsub hz.1.1,hz.2,hz.1.2⟩)).trans ?_
     refine H.trans_eq ?_
     congr 1
     unfold C₁
@@ -155,5 +154,33 @@ theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
       congr 1
       unfold F R a d
       ring
+
+/-- The bare-force-weighted first moment of the actual gated prediction on
+the one-row good fibre, for a separate measurable sampling density. -/
+theorem cut_swc_weighted_actual (D : CutTrial) (hf : BaseProfile D.α D.T D.g) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ s ∈ Icc 0 D.T, ∀ n : ℕ, 0 < n →
+      ∀ i j : Fin N, i ≠ j → ∀ u ∈ Ioc 0 (signH D.row N), ∀ Z : Config N,
+      ∀ ρ : Phase → ℝ, Measurable ρ → ∀ A : ℝ, 0 ≤ A →
+      (∀ z, ρ z ≤ A * (1 + ‖velocity z‖ ^ 2) ^ (-2 : ℝ)) →
+      ∀ B : ℝ, 0 ≤ B → ∀ ζ : Pos,
+      let G := {z : Phase | Function.update Z j z ∈ cut_chart_good D s N}
+      (∀ z ∈ G,
+        let W := Function.update Z j z
+        let zi := predictedPath D.α D.χ D.row D.flow.Φ n s N i j i u W
+        let zj := predictedPath D.α D.χ D.row D.flow.Φ n s N i j j u W
+        ‖D.a N (flowClamp D.T (s + u)) zi - D.a N (flowClamp D.T (s + u)) zj‖ ≤ B) →
+      (∫⁻ z in G, ENNReal.ofReal (|cutEta D.χ D.row N u *
+          cut_raw D n N s i j u (Function.update Z j z)| * ‖rieszKernel D.α (position z-ζ)‖)
+        ∂oneParticleMeasure ρ) ≤
+        ENNReal.ofReal (C * A * B * signRstar D.row N ^ (D.row.d : ℝ) *
+          (signA D.row N + u) ^ (-1 + (D.row.d : ℝ))) := by
+  obtain ⟨C,hC,H⟩ := cut_swc_weighted_actual_restrict D hf
+  refine ⟨C,hC,?_⟩
+  filter_upwards [H] with N HN
+  intro s hs n hn i j hij u hu Z ρ hρ A hA hdec B hB ζ G hsym
+  have hG : MeasurableSet G :=
+    (cut_repeat_good_meas D.hα hf.toC2 D.hχ D.hrow D.flow hs N).preimage (measurable_update Z)
+  exact HN s hs n hn i j hij u hu Z ρ hρ A hA hdec B hB ζ G hG Subset.rfl hsym
 
 end RieszChaos.ProofsB
