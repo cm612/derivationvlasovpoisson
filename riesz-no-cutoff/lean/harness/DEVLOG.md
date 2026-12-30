@@ -74,3 +74,11 @@ To insert proofs which themselves use the definitions, six files were split with
 
 ## 2026-12-30: conventions not respected in files of the dots (cleanup list, no effect on correctness)
 69 files of dot W2, 48 of dot P and 23 of dot W1 use `maxHeartbeats` above 800000 (at most 1600000); nearly all files of dot P set `maxHeartbeats` and `backward.isDefEq.respectTransparency` for the whole file.
+
+## 2026-12-30 16:10 UTC: integration of all teams; full build and axiom audit; 11 statements proved with `sorry`
+Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. The proofs staged by Team C for `theorem_process`, `theorem_main_tv`, `theorem_main_contiguity`, `theorem_main_dichotomy`, the time-shift remarks and the necessity statement are inserted in `Main/TheoremProcess.lean` and `Main/TheoremMain.lean`; statements unchanged.
+- Build: root and the 631 modules which it does not reach, 25357 jobs, no failure.
+- Audit over all 3400 modules: no declared axiom; only `propext`, `Classical.choice`, `Quot.sound`. The 3717 declarations outside `ProofsB` of the previous version of `main` are present with the same text.
+- Direct `sorry` (11): `lemma_sign`, `lemma_mid`, `lemma_micro_symbol`, `lemma_micro_coulomb`, `lemma_micro_subcritical`, `exactCoulomb_leading_limits`, `theorem_soft`, `corollary_zero_{contiguity,overlap,process,tv}`.
+- These depend on them (13): `theorem_main` and its three parts, `theorem_process`, `theorem_overlap`, `remark_timeShift` and its four parts, `corollary_zero`, `corollary_zero_subcritical`. The first eleven use only `lemma_micro_subcritical`.
+- The axiom audit must be run in parts: one Lean process cannot map all modules (`vm.max_map_count`).
