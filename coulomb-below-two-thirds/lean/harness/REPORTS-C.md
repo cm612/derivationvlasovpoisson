@@ -3566,3 +3566,7 @@ Part B, Cut.CutRepeatShell. cut_repeat_shell_conditional combines shell bounds, 
 ### 2026-12-30 15:44 UTC — Pass conditional repeated-pair estimates to StarBound
 
 Part B, Cut.CutRepeatStar. cut_repeat_star_conditional transfers the finite-shell estimate given the shell and exceptional-set bounds. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Control the switch minimizer and spatial shell volume
+
+Part B, Cut.SwitchGeom. cut_switchMinimizer_mul_norm_le and cut_switch_shell_volume give geometric bounds with the actual scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
