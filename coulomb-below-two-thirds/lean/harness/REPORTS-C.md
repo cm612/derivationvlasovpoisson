@@ -3282,3 +3282,7 @@ Part B, M3.KernelScoreJets. mthree_score_jets hf uses the strong logarithmic der
 ### 2026-12-30 15:07 UTC — Prove forward locality for two Vlasov frames
 
 Part B, M3.LocalFlow. mthree_frame_local hf hΦ hΨ hs hst ht he uses Gronwall on [s,t] only. It needs no agreement of the profiles outside this interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Differentiate weighted time integrals and integrate their jet bounds
+
+Part B, M3.IntegralJets. mthree_interval_integral_jets and mthree_interval_integral_jet_bound apply in any real Banach target and to every finite order, for uniformly dominated measurable time slices. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
