@@ -6022,3 +6022,1092 @@ Passes the physical smooth-block Fisher gain to the genuinely finite ensemble an
 Exact frozen closing term `RieszChaos.ProofsB.fixed_finite_proof`. Pinned replay completed (20040 jobs); a separate Lean Meta.isDefEq audit matched theorem_fixed_finite exactly and axiom print gave only propext, Classical.choice, Quot.sound. For each M≥6 and P≥1 select one finite-order datum; the likelihood bound is simultaneous for both references and all t in [T/2,T], for every sufficiently large N. The frequency is fixed before population selection; the oscillatory gain is uniform in the smooth truncations, transferred to the finite ensemble, and the affinity modulus is used after selecting a datum. No frozen edit.
 
 
+
+### Dot P — 2026-12-25 20:12 UTC — N4 scalar derivative centering
+
+Strict Lean and standard axioms: `mid_scalar_derivative_center` differentiates an exactly centered scalar kernel under the finite law and proves its actual centered derivative integral is zero.
+
+### Dot P — 2026-12-25 20:13 UTC — N4 actual primitive derivative centering
+
+Strict Lean, standard axioms: `mid_primitive_derivative_center` proves exact second-mark centering of true shlP first-velocity derivative, at every first velocity (including any j-independent translated velocity).
+
+### Dot P — 2026-12-25 20:15 UTC — N4 actual weighted A/LU centering
+
+Strict Lean, standard axioms: `mid_impulse_center_exact` proves exact second-label centering for true arbitrary bounded measurable time-weighted impulse, with Fubini justified at fixed cutoff.
+
+### Dot P — 2026-12-25 20:17 UTC — N4 exact linear application centering adapters
+
+Strict Lean, standard axioms for `mid_linear_center_apply` and `mid_centered_vector_apply`: centered operator applied to arbitrary fixed vector and fixed operator applied to centered vector, by continuous linear integral commutation.
+
+### Dot P — 2026-12-25 20:18 UTC — N4 actual projection centering
+
+Strict Lean and standard axioms: `mid_shell_projection_center` establishes true shifted product centered in j for every j-independent offset, and actual unshifted product centered in k, for both A/LU clocks.
+
+### Dot P — 2026-12-25 20:19 UTC — N4 translated actual-derivative-shaped full row
+
+Strict Lean, standard axioms: `midTranslatedDerivativeKernel`, `mid_translated_derivative_full_moment` give centered full kernel and exact (G R)² bound for CLM-valued primitive derivative applied to vector impulse at arbitrary measurable j-independent shift, without converting to gradient coordinates.
+
+### Dot P — 2026-12-25 20:21 UTC — N4 actual translated full product
+
+Strict Lean; standard axioms: `mid_actual_translated_full_of_rows` instantiates the full CLM product estimate on actual shlP and weighted A/LU. Measurability, finite bounds, exact j-centering are unconditional; remaining quantitative inputs are only M3 primitive second row and N2 impulse second row.
+
+### Dot P — 2026-12-25 20:23 UTC — N4 actual arbitrary-clock impulse second rows
+
+Strict Lean and standard axioms: `mid_impulse_second_row` establishes both real squared rows and integrability of true weighted impulses at (C sqrt(L) J B^d)², from the physical enlarged majorant at zero translation. No extra derivative or measurability input.
+
+### Dot P — 2026-12-25 20:24 UTC — N4 actual full translated kernel with N2 discharged
+
+Strict Lean and standard axioms: `mid_shell_translated_full` proves full translated p-gradient times true A/LU squared moment (C G sqrt(L) J B^d)² with exact j-centering. Only remaining quantitative input is M3 real gradient second row G, for which chief retains ownership. Offset arbitrary measurable, including physical A/N.
+
+### Dot P — 2026-12-25 20:27 UTC — N4 translated-difference both single projections
+
+Strict Lean, standard axioms: `mid_difference_single_projection` proves both proper single projections of any signed kernel dominated by a(i,k) times D(i,j,k), using both first rows of a and the uniform j-second row of D. Exact squared bound (R M)², no max over N labels.
+
+### Dot P — 2026-12-25 20:28 UTC — N4 CLM gradient chord calculus
+
+Strict Lean and standard axioms: `mid_clm_velocity_chord`, `mid_clm_chord_norm_le`, `mid_clm_translated_difference_row` give exact chord and M2 second-row difference estimates for the genuine CLM derivative representation, at arbitrary offset without smallness.
+
+### Dot P — 2026-12-25 20:30 UTC — N4 actual impulse product first rows
+
+Strict Lean; standard axioms: `mid_impulse_product_rows` proves both true weighted impulse product first rows and integrability at C L J² B^(2d). For A·LU/L this is exactly C J² B^(2d), the physical translated difference single-projection weight.
+
+### Dot P — 2026-12-25 20:31 UTC — N4 measurable CLM chord envelope
+
+Strict Lean, standard axioms: `mid_clm_chord_envelope` constructs the exact joint measurable chord norm envelope for arbitrary measurable offsets, retaining the uniform j-second row M² and actual difference domination.
+
+### Dot P — 2026-12-25 20:32 UTC — N4 shifted difference single projection assembly
+
+Strict Lean, standard axioms: `mid_shifted_difference_single_of_rows` gives exact (R M/N)² for both single projections with actual-shaped A/N shift, product rows R, and Hessian norm M2 row M.
+
+### Dot P — 2026-12-25 20:33 UTC — N4 actual shifted-difference single projections
+
+Strict Lean and standard axioms: `mid_shell_shifted_single` proves both actual shifted-difference single projections for true shlP gradient, true n2A/N, and true A or LU impulse. Rate C L J² B^(2d) M/N before division by L. Only exact M3 second-gradient derivative regularity and row remain explicit; all A/U products, measurability, finite gradient bounds are discharged.
+
+### Dot P — 2026-12-25 20:36 UTC — N4 synchronized actual common-shift majorant
+
+Strict Lean and standard axioms: `mid_physical_common_majorant` chooses the same shell-enlargement constant K in actual A/N smallness and physical translated impulse majorant, supplies product-law change cost E, and uniform squared majorant row C₂ L J² B^(2d) for all chord parameters. This removes any mismatch between existential translation and majorant constants.
+
+### Dot P — 2026-12-25 20:39 UTC — N4 double-projection absolute-row adapter
+
+Strict Lean, standard axioms: `mid_double_projection_of_abs_integral` transfers pointwise-in-j ENNReal absolute pair bound into real double-projection second norm, preserving exact exponent.
+
+### Dot P — 2026-12-25 20:40 UTC — N4 Tonelli for absolute chord row
+
+Strict Lean and standard axioms: `mid_chord_lintegral_bound` integrates nonnegative chord with a measurable weight, preserving the uniform per-parameter lintegral bound exactly. No power from the unit interval.
+
+### Dot P — 2026-12-25 20:41 UTC — N4 common-change product row factorization
+
+Strict Lean and standard axioms: `mid_common_weight_row` factors a translated positive pair majorant and first-mark derivative row after the given measure transformation cost E, producing exact E L M.
+
+### Dot P — 2026-12-25 20:42 UTC — N4 double shifted-difference projection assembly
+
+Strict Lean and standard axioms: `mid_shifted_difference_double_of_majorant` gives exact (E R P/N)² for double projection of A/N shift, with synchronized common measure cost E, squared absolute impulse majorant row R, first Hessian row P. Chord Tonelli and absolute joint pair integration fully checked.
+
+### Dot P — 2026-12-25 20:43 UTC — N4 actual double common-translation projection
+
+Strict Lean and standard axioms: `mid_shell_shifted_double` proves true shlP/A/N shifted difference double projection at C L J² B^(2d) P/N (before division by L). All physical N3 translation cost, synchronized majorant, impulse, and primitive measurability/finite bounds discharged. Remaining explicit input is only M3 first Hessian row in i for fixed j and its derivative regularity.
+
+### Dot P — 2026-12-25 20:46 UTC — N4 shifted full and proper projection assembly
+
+Strict Lean and standard axioms: `mid_N4_projection_assembly` combines exact unshifted k-centering, the unshifted i row, both shifted single rows and shifted double row with the full shifted moment into 720(F/√N+I+S+√N J)². This is the exact combinatorial power structure.
+
+### Dot P — 2026-12-25 20:47 UTC — N4 actual entire shifted triple sum
+
+Strict Lean and standard axioms: `mid_N4_shell_actual` assembles full and all proper projections for actual shlP gradient shifted by n2A/N, with either actual n2A or n2LU as coefficient. All geometry, N2 bounds, centering, fixed-cutoff regularity and probability assembly are discharged. The only explicit remaining analytic inputs are M3 quantitative G, M₂, M₁ rows and Hessian regularity as owned by chief. Exact unnormalized rate and dyadic J powers recorded in theorem.
+
+### Dot P — 2026-12-25 20:48 UTC — N4 exact clock normalization
+
+Strict Lean and standard axioms: `mid_triple_sum_scale`, `mid_triple_moment_div` divide distinct triple-sum second-norm bound by a positive clock exactly.
+
+### Dot P — 2026-12-25 20:49 UTC — N4 actual normalized estimate, all four terms
+
+Strict Lean and standard axioms: `mid_N4_shell_normalized` proves the manuscript N4 full shifted triple sum for both U=LU/L and A/L, with exact four rates G sqrt(L) J B^d/(sqrt(N)L), sqrt(h) r^d L (J+1) B^d, M₂ J² B^(2d)/N, M₁ J² B^(2d)/sqrt(N). All N3/N2 physics and U-side analytic obligations discharged; only exact M3 rows and Hessian regularity remain explicit. This is a true N4 estimate contingent solely on chief-owned M3, not an assumed projection certificate.
+
+### Dot P — 2026-12-25 20:51 UTC — N4/Z single projections uniform in chord parameter
+
+Strict Lean and standard axioms: `mid_shell_shifted_single_param` extends both actual single projections to λA/N, λ∈[0,1], without any extra rate; apply product row to λA. Required for true Z chord.
+
+### Dot P — 2026-12-25 20:52 UTC — N4/Z double projection uniform chord parameter
+
+Strict Lean and standard axioms: `mid_shell_shifted_double_param` extends true double common-translation projection to λA/N, λ∈[0,1], using common-shift geometry at λ times the inner chord parameter. No additional factor.
+
+### Dot P — 2026-12-25 20:54 UTC — N4/Z full actual estimate uniformly over chord
+
+Strict Lean, standard axioms: `mid_N4_shell_actual_param` extends the entire four-term actual triple-sum estimate to λA/N for every λ∈[0,1], with the same bound and same M3-only inputs. Enables raw translated correction Z by integration in λ.
+
+### Dot P — 2026-12-25 20:57 UTC — exact raw Z chord identity
+
+Strict Lean and standard axioms: `mid_Z_chord_identity` identifies N⁻¹ distinct-triple sum of true primitive translated differences with the unit chord integral of N⁻² true derivative triple sum applied to A. Exact normalization, no Taylor truncation.
+
+### Dot P — 2026-12-25 20:58 UTC — Z moment from uniform true chord moment
+
+Strict Lean, standard axioms: `mid_Z_chord_moment` integrates true derivative triple moment over clamped λ using exact raw Z identity and unit-probability Jensen. Legitimate finite bounds used only for measurability/integrability; quantitative rate unchanged.
+
+### Dot P — 2026-12-25 20:59 UTC — actual Z second-moment estimate
+
+Strict Lean and standard axioms: `mid_Z_shell_actual` proves true raw Z squared moment at 720 times the unnormalized N4 four-term rate squared, exactly L times the normalized U rate in second norm. Only M3 primitive gradient/Hessian quantitative and regularity inputs remain. No conditional raw Z moment assumption.
+
+### Dot P — 2026-12-25 21:01 UTC — N5 actual arbitrary-clock impulse first rows
+
+Strict Lean and standard axioms: `mid_impulse_first_row` establishes both true weighted impulse real first rows and integrability C L J B^(1+d), with bounded measurable clock and same physical majorant. This is the direct unshifted i-projection factor for h∂vF and h∇x p.
+
+### Dot P — 2026-12-25 21:03 UTC — N5 direct unshifted proper i-projection
+
+Strict Lean and standard axioms: `mid_direct_i_projection` bounds true-shaped unshifted operator/vector product by direct first U row times second g row (R G)², and proves k-projection zero under exact U centering. No IBP.
+
+### Dot P — 2026-12-25 21:05 UTC — N5 physical observable-parametric four-term estimate
+
+Strict Lean and standard axioms: `mid_N5_physical` proves actual A/N-shift triple sum with arbitrary centered CLM observable obeying M3-type rows, for every λ and bounded impulse clock. Direct unshifted i term G L J B^(1+d), all other terms identical to unnormalized N4. This packages actual physical N5 without any A/U-side hypotheses. The next instantiation uses h∂vF and h∇x p, with their exact M3 quantitative inputs.
+
+### Dot P — 2026-12-25 21:08 UTC — N5 independent drift centering theorem
+
+Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent drift is centered under launch law, via pushforward and unweighted Fubini, for bounded continuous separately centered physical kernel.
+
+### Dot P — 2026-12-25 21:12 UTC — N5 actual drift center
+
+`mid_drift_center_exact`: actual triangular drift under the launch product law is centered in its partner variable by the exact transported law, not an assumed cancellation. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:13 UTC — N5 primitive center
+
+`mid_primitive_center_exact`: actual shell primitive is centered against the reference launch law. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:14 UTC — N5 slice derivative center
+
+`mid_pair_slice_center`: exact centering of scaled position/velocity slice derivatives from the centered primitive or drift, with uniform fixed-cutoff derivative bound for differentiation under the reference law. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:14 UTC — N6/N7 force split rows
+
+`mid_force_split_rows` for actual centered inner/outer forces, with L1 inner bound C e^(1+d), outer L2 squared bound (C e^(-1/2+d))². Definitions `midInnerForce`, `midOuterForce`. Strict Lean and transitive #print axioms passed on all three (standard).
+
+### Dot P — 2026-12-25 21:15 UTC — N6/N7 force split measurability
+
+`mid_force_split_measurable`: joint measurable physical centered split kernels; strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:16 UTC — N5 actual drift difference
+
+`mid_N5_drift_actual` controls the actual N^{-1} distinct triple sum of F^+-F by the four N5 terms, including the direct i-projection. Uses exact drift centering and derivative centering, and exact unit chord, with unscaled derivatives; substitution G/h, M₂/h, M₁/h gives L/h. The fixed-cutoff regularity and quantitative M3 rows remain explicit. Strict Lean and transitive #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:18 UTC — N5 spatial transport term
+
+`mid_N5_spatial_actual`: actual N^{-2} distinct triple sum of translated ∇x p applied to A, with exact primitive and spatial derivative centering. M3 regularity and unscaled G/h, M₂/h, M₁/h rows explicit; no loss of N. Strict Lean and #print axioms passed (standard three). Both actual N5 contributions are now bounded, conditional only on the respective M3 derivative rows and fixed-cutoff legitimacy.
+
+### Dot P — 2026-12-25 21:20 UTC — N6 complement vector L1
+
+`mid_vector_fintype_l1`: centered vector sum bound over arbitrary finite index type, exact sqrt cardinality; proved via measure-preserving reindexing. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:22 UTC — N6 conditional arbitrary index set
+
+`mid_conditional_fintype_lintegral`: conditional centered L1 bound with arbitrary finite complement cardinality, unbounded nonnegative frozen coefficient. Standard axioms only, strict Lean passed.
+
+### Dot P — 2026-12-25 21:23 UTC — N6 actual N-fold conditioning
+
+`mid_conditional_complement` freezes any finite set of marked labels in the genuine N-fold product law and sums over its complement. A sharp sqrt N factor follows by measure-preserving subtype product splitting; no union bound. Standard axioms only, strict Lean passed.
+
+### Dot P — 2026-12-25 21:24 UTC — N6 frozen tuple marginal
+
+`mid_map_finite_tuple`: exact injective finite subtuple marginal of iid product, for arbitrary finite index types including frozen-mark subtypes. Standard axioms only, strict Lean passed.
+
+### Dot P — 2026-12-25 21:25 UTC — N6 triple coefficient row
+
+`mid_N6_triple_coeff`: exact frozen i,j,m coefficient norm product row, inner force attached to either i or j, Fubini integrating m before j, with no boundedness required for the force. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:27 UTC — N6 grouped linear summand
+
+`mid_N6_grouped_linear`: actual grouped CLM/force summand over all k distinct from i,j,m, for either source. Exact L1 bound sqrt N R H E using actual product conditioning, unbounded inner force allowed. Standard transitive axioms and strict Lean.
+
+### Dot P — 2026-12-25 21:29 UTC — N6 physical grouped linear term
+
+`mid_N6_linear_actual`: exact actual centered inner force and actual impulse A, grouped by i,j,m and k on their complement, for either force source. Sharp sqrt N C₂ e^(1+d) M₁ with only dyadic shell count. Only M3 operator first row and measurability remain explicit. Standard transitive axioms and strict Lean.
+
+### Dot P — 2026-12-25 21:31 UTC — N6 exact nonlinear remainder
+
+`mid_second_chord_bound`: exact vector quadratic remainder bounded by squared translation times integral of Hessian norm along whole chord, with no smallness assumption on displacement relative to r/h. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:32 UTC — N6 quadratic partner row
+
+`mid_N6_remainder_row`: at arbitrary shift t, uniform L1 partner row of the true second-order vector remainder is bounded by |t|² times the M3 third-derivative first row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:33 UTC — N6 four-mark marginal law
+
+`mid_map_quad`: exact law of four independent marks in iterated product form. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:35 UTC — N6 four-mark coefficient
+
+`mid_N6_quad_coeff` integrates the actual four distinct labels, with arbitrary nonnegative remainder/force and impulse-square rows. Integrates m, then j, then k, force sourced at either i or j. No extra N. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:38 UTC — N6 exact nonlinear four-mark row
+
+`mid_N6_remainder_of_rows`: true translated vector Taylor remainder paired with force, under genuine N-fold law, bound E M R²/N² with first Hessian row, squared impulse and force first row; either i or j source. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:39 UTC — N6 actual nonlinear remainder
+
+`mid_N6_remainder_actual`: exact true shift A/N and centered inner force, bound C e^(1+d) M L J² B^(2d)/N² per distinct quadruple, where M=(h/r)M₁ is the third primitive derivative row. Only M3 legitimacy and Hessian first row explicit. Both physical N6 pieces now checked; next exact total regrouping. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:41 UTC — N6 finite nonnegative integral
+
+`mid_finite_lintegral`: triangle bound over any finite index set without boundedness of physical force coefficients. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:41 UTC — N6 exact four-label regrouping
+
+`mid_N6_group_identity`: exact Taylor decomposition of four-mark inner force sum grouped by i,j,m and summing k over complement. The linear part is a single centered vector sum with coefficient 1/N; the true remainder is retained. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:42 UTC — N6 distinct triple first norm
+
+`mid_triple_lintegral`: exact N³ first-norm count for grouped distinct triples with arbitrary unbounded measurable terms. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:46 UTC — N6 final coefficient count
+
+`mid_N6_total_sum`: exact whole inner-force first-norm rate L+N²R from grouped linear L and per-quadruple remainder R (the latter includes N⁻²). No loss by union bound. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:48 UTC — N7 fixed-cutoff outer force
+
+`mid_outer_force_uniform` legitimizes Bochner integrals by crude fixed-cutoff bound; no quantitative N7 estimate uses this in place of the sharp outer-force second row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:50 UTC — N6 actual grouped assembly
+
+`mid_N6_total_of_bounds`: exact full translated-difference four-label term, at coefficient N⁻², from physical grouped linear and per-quad remainder bounds. No further analytic hypothesis beyond measurable g and derivative. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:51 UTC — N7 physical empty column
+
+`mid_N7_empty_actual`: true translated vector difference times actual centered outer force (source i or j); squared bound (C κ C₂ M₂/N)² up to dyadic count. Only M3 first derivative second row and fixed-cutoff legitimacy explicit. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:54 UTC — N7 force-weighted chord row
+
+`mid_chord_force_row`: exact L2 bound of a uniform chord envelope times outer force, integrating force mark first and Jensen over the true unit chord. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:56 UTC — N6 distinct physical quadruple
+
+`mid_quad_injective`: complementary label gives injective four-tuple, exact proof of distinctness for the physical nonlinear row adapter. Strict Lean and standard transitive axioms. Dependency replay for N4 Z, N5 actual both terms, N6 linear and remainder and grouped total, N7 empty and chord-force: 408 modules, 0 failures (pinned toolchain).
+
+### Dot P — 2026-12-25 21:57 UTC — N6 complete physical inner force estimate
+
+`mid_N6_total_actual`: full N^{-2} distinct four-mark translated difference against the physical centered inner force, either source i or j, at the exact rate C e^(1+d) [H sqrt N sqrt L J B^d + M L J² B^(2d)]. Substitute H=M₁ and M=(h/r)M₁; matches N6 with no N-power loss. Only M3 first derivative and second derivative of vector g rows and legitimacy explicitly required. Strict Lean and transitive #print axioms standard three.
+
+### Dot P — 2026-12-25 22:01 UTC — N7 k true vector projection
+
+`mid_N7_k_vector`: exact translated vector kernel at fixed i, zeroth k projection using centered A and exact second chord, with actual force row in m. Bound (R² M κ/N²)² where M is the Hessian second row (h/r)M₂. Only row inputs; no assumption on shift vs velocity width. Strict Lean and transitive standard axioms.
+
+### Dot P — 2026-12-25 22:01 UTC — N7 physical velocity IBP interface
+
+`mid_N7_linear_ibp` transfers the derivative of g to A in the linear i-projection under the physical phase law, for arbitrary velocity-independent force (both sources i/j). Exact score and divergence coefficient, no bound on absolute velocity. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:04 UTC — N7 transferred i row
+
+`mid_N7_i_linear_row` bounds the true transferred linear scalar kernel in second norm by R G κ, from transfer first row R, g second row G and force second row κ. Conditional m integrated first; force can depend on i or j. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:05 UTC — N7 actual k-column
+
+`mid_N7_k_actual`: physical shifted vector difference with true A and outer force at fixed i. The k projection cancels the exact linear response and costs (C κ C₂² M/N²)², M=(h/r)M₂, i.e. manuscript κ X M₂/N before square. Both force sources; M3 Hessian second row/regularity only. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:10 UTC — N7 scalar primitive chord L1
+
+`mid_scalar_chord_first_row`: true shifted primitive difference first partner row ≤ |t| D, no small shift assumption. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:11 UTC — N7 j exact score IBP
+
+`mid_N7_j_ibp`: derivative of a scalar observable paired with a velocity-independent force transfers exactly to the velocity score, divergence zero. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:11 UTC — N7 physical i-linear row
+
+`mid_N7_i_linear_actual`: actual A and centered outer force, either source, fixed k, exact i-velocity integration by parts and second norm bounded by C κ (J+1)L² B^d G before coefficient 1/N. Only M3 g-side regularity and second row explicit; all impulse and force estimates discharged. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:14 UTC — N7 exact i-projection assembly
+
+`mid_N7_i_vector`: true vector shifted difference, linear i projection bound P plus true quadratic Hessian chord, sharp squared 2(P/N+R² M κ/N²)², integrates force mark first. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:14 UTC — N7 actual j-column (second derivative mark)
+
+`mid_N7_j_actual`: for actual centered outer force on second mark, exact IBP of the translated scalar difference, bounded by (C |t| D κ)² uniformly for arbitrary t. Primitive-side M3 first row and legitimacy explicit; score and force physical. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:17 UTC — N7 first mark exact j cancellation
+
+`mid_N7_j_centered`: first-mark vector derivative centered in j, so translated difference paired with force from i cancels exactly, uniformly in shift. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:17 UTC — N7 actual full i-column
+
+`mid_N7_i_actual`: physical A and centered outer force, either source, combines exact linear IBP and true Hessian remainder with second norm bounded by sqrt 2 κ [C (J+1)L² B^d G/N + C L J² B^(2d) M/N²]. M=(h/r)M₂. Matches paper i-column, with M3 observable rows and legitimacy explicit, no fixed N-power loss. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:18 UTC — N7 ij/jk transferred columns
+
+`mid_N7_double_j_transferred`: true scalar primitive difference after the j score IBP, with first mark map identity (ij) or constant (jk), giving C₁ D κ S /N. Only the exact impulse first row and primitive shifted first row enter. Standard axioms and strict Lean.
+
+### Dot P — 2026-12-25 22:20 UTC — N7 reusable shifted j IBP
+
+`mid_N7_j_diff_ibp`: exact second-mark derivative difference transferred to scalar primitive difference times the score and velocity-independent force, arbitrary shift, usable for all joint j projections. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:22 UTC — N7 actual ij/jk columns
+
+`mid_N7_double_j_actual`: true second-mark derivative after j-IBP, then integrate i or k with actual A first rows. Bound (C κ L J B^(1+d) D/N)² in both columns; first mark counterpart vanishes by j-centering. Only M3 primitive regularity and first row explicit. Strict Lean and transitive standard axioms.
+
+### Dot P — 2026-12-25 22:23 UTC — N7 scalar quadratic chord
+
+`mid_scalar_second_chord_bound`: scalar true Taylor remainder envelope by squared shift and whole Hessian chord, no comparison with velocity width. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:23 UTC — N7 scalar remainder first row
+
+`mid_scalar_remainder_row`: true scalar remainder first partner row ≤ |t|² M₁, from M3 Hessian first row, no fixed-power loss. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:26 UTC — N7 ik common translated chord
+
+`mid_ik_chord_transfer`: exact nonnegative integral transfer of the force-weighted whole quadratic chord using common velocity shift bounded cost and physical squared-impulse majorant. Force norm remains unchanged under common velocity translation. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:27 UTC — N7 fully integrated scalar cancellation
+
+`mid_N7_triple_transferred`: true scalar difference multiplied by score/outer force, at fixed i. Integration in k cancels its linear response, yielding (S κ C₂² M₁/N²)² from true scalar remainder first row. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:28 UTC — N7 ik weighted second norm
+
+`mid_ik_weighted_projection`: after common translation, weighted product majorant integrates in k then i, and Minkowski over force mark gives (E C₂² H κ/N²)² from Hessian first row H. All crude suprema legitimacy only. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:32 UTC — N7 exact vector ik projection
+
+`mid_N7_ik_vector`: true translated vector difference at fixed j, integrated in i,k; exact linear cancellation in k, common-shift transfer of whole Hessian chord, force m-second row, bound (E C₂² R κ/N²)². R is Hessian first row in differentiated mark i. Both force sources via velocity independence. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:32 UTC — N7 physical majorant legitimacy
+
+`mid_majorant_uniform`: crude fixed-cutoff supremum for the enlarged centered physical majorant, never enters quantitative N7 scale. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:33 UTC — N7 integrate remaining probability mark
+
+`mid_uniform_integral_l2`: integrating remaining independent mark retains uniform second norm, no power loss. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:36 UTC — N7 physical fully integrated scalar column
+
+`mid_N7_triple_actual`: fixed i, integrate k and j in true second-mark derivative kernel with physical A and centered outer force; (C κ L J² B^(2d) M₁/N²)² from exact scalar chord cancellation. Integrate i once more by uniform second norm without loss. M3 primitive Hessian first row and legitimacy explicit. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:37 UTC — N7 actual ik-column
+
+`mid_N7_ik_actual`: true A common velocity translation/enlarged physical majorant and centered outer force, either source, fixed j. Exact cancellation and transfer yield (C κ L J² B^(2d) R/N²)², R=(h/r)M₁ in M3; paper κ X M₁/N. All geometry and physical rows discharged, only M3 observable-side regularity/first row explicit. Strict Lean and standard axioms. All seven physical table columns now available at uniform conditional-row level, next exact table composition.
+
+### Dot P — 2026-12-25 22:38 UTC — N7 exact raw projection coordinate order
+
+`mid_quad_projection_shapes`: all eight midRaw expressions reduce exactly to physical i,j,k,m coordinate integrals for the frozen active list [0,1,2]. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:40 UTC — N7 exact four-mark integral under arbitrary injective ordering
+
+`MidQuadIntegralOrder`: exact four-mark integral under arbitrary injective ordering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:41 UTC — N7 uniform conditional three-mark second norm on genuine finite law
+
+`MidTripleConditionalL2`: uniform conditional three-mark second norm on genuine finite law; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:41 UTC — N7 uniform conditional two-mark second norm on genuine finite law
+
+`MidPairConditionalL2`: uniform conditional two-mark second norm on genuine finite law; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:45 UTC — N7 exact full raw N7 table from conditional columns
+
+`MidRawTableConditional`: All eight raw projections have the corresponding conditional-row norm bound; tuple reindexing and remaining probability mark integration exact. No further analytical input. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:45 UTC — N7 real Riesz gradient isometry
+
+`MidRieszVector`: midRieszCLM, mid_riesz_apply, mid_riesz_norm provide exact vector/covector identification and norm equality. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:49 UTC — N7 full table moment from conditional physical rows
+
+`MidN7TotalConditional`: mid_N7_total_conditional yields exact normalized four-label second moment 768(C mid2Second)^2 when columns are bounded by the listed physical rates. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:49 UTC — N7 Riesz derivative norm identities
+
+`MidRieszDerivative`: midRieszDerivativeCLM, mid_riesz_derivative_norm, mid_riesz_fderiv, mid_riesz_second_fderiv_norm transfer first and second derivative operator norms to vector gradients exactly. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:50 UTC — N7 actual outer kernel legitimacy and centering
+
+`MidOuterKernelRegular`: midOuterKernel and mid_outer_kernel_regular give genuine bounded measurable four-mark kernel and exact fourth-mark centering, both force sources. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:51 UTC — N7 full N7 moment with exact per-column rate coefficients
+
+`MidN7TotalConditionalRates`: full N7 moment with exact per-column rate coefficients; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:52 UTC — N7 exact associated four-mark product integral
+
+`MidQuadAssocIntegral`: exact associated four-mark product integral; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:53 UTC — N7 all containing-j projections vanish by actual centering
+
+`MidJZeroProjections`: all containing-j projections vanish by actual centering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:58 UTC — N7 physical four-mark joint measurability and bound
+
+`MidOuterKernelJoint`: physical four-mark joint measurability and bound; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:00 UTC — N7 full physical first-mark outer-force contribution
+
+`MidN7FirstActual`: full physical first-mark outer-force contribution; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:01 UTC — N7 exact second derivative identity through Riesz map
+
+`MidRieszSecondDerivative`: exact second derivative identity through Riesz map; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:01 UTC — N7 Riesz map preserves exact derivative centering
+
+`MidRieszCenter`: Riesz map preserves exact derivative centering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:02 UTC — N7 N7 j-column using actual integrated impulse second row
+
+`MidRawTableRowConditional`: N7 j-column using actual integrated impulse second row; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:03 UTC — N7 full N7 moment with sharp j-product-row input
+
+`MidN7TotalRowConditionalRates`: full N7 moment with sharp j-product-row input; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:03 UTC — N7 actual j-column integrates impulse squared with no supremum loss
+
+`MidN7JProductRow`: actual j-column integrates impulse squared with no supremum loss; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 23:04 UTC — full physical N7 second-mark contribution
+
+`mid_N7_second_actual` (MidN7SecondActual.lean) assembles all eight physical columns for the second derivative in j applied to the outer force with source j. The j-only column integrates the true impulse squared, not a supremum; ij/jk and ijk use integration by parts in j and the first/second primitive row. The remaining M3 regularity and quantitative derivative inputs are explicit. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound]. No new placeholders or N-power loss.
+
+### Dot P — 2026-12-25 23:06 UTC — N8: weighted common-translation double projection
+
+mid_shifted_difference_double_of_weighted_majorant extends the checked common-translation argument from squared impulse to arbitrary measurable nonnegative product majorant, needed for |AK^B|. No sup force in the proper projection. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:07 UTC — N8: conditional singular force on the genuine independent complement
+
+mid_N8_conditional_complement transports the normalized subset moment bound to the complement via exact product-measure splitting, allowing unbounded integrable force rows and arbitrary measurable nonnegative coefficient on the frozen marks. No fixed N power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:08 UTC — N8 full mutual-force projection
+
+`mid_N8_mutual_full` retains the sharp M₂ C₂ K/N second norm of the shifted difference, with the bounded mutual outer force K only in this full-kernel contribution. Exact centering in j, measurability and boundedness checked. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:09 UTC — N8: physical conditional Riesz discrepancy from all remaining labels
+
+mid_N8_conditional_force_actual specializes the complement estimate to the genuine singular Riesz kernel at any measurable center of the frozen marks. Exact N^(-(1+d)/3) and arbitrary nonnegative coefficient. Uniform in s and centers. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:10 UTC — N8: actual mutual outer force legitimacy and translation invariance
+
+mid_mutual_outer_facts proves measurable, symmetric norm and velocity-translation invariance of the actual sharp outer force, pointwise B^(-2+d) and domination by full Riesz norm. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:12 UTC — physical N8 mutual outer-force term
+
+`mid_N8_mutual_actual` integrates all three proper projections with the physical |AK^B| row, including the unchanged force under N3 common translation; full term is 240 N^-1 (M₂ C₂ B^(-2+d)/N)^2. All N2 and force inputs discharged, only precise M3 rows remain explicit. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound]. N7 dependency replay: 343 modules, zero failures.
+
+### Dot P — 2026-12-25 23:13 UTC — N8: exact marked triple law for singular coefficients
+
+mid_marked_triple_law gives the exact three-mark product law in nonnegative-integral form. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:13 UTC — N8: integrate shifted coefficient and derivative row on three marks
+
+mid_N8_marked_coefficient integrates the shifted j-row first with i,k fixed, then the impulse derivative row, with no supremum loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:14 UTC — N8: true second-mark impulse derivative domination
+
+mid_second_impulse_domination proves the actual second mark velocity derivative majorant, via negative reversed raw derivative and no mean derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:15 UTC — N8: actual weighted second-mark impulse derivative rows
+
+mid_actual_weighted_second_impulse_rows gives both force-weighted rows of the true second derivative, exact c^-epsilon B^(2-alpha)+nu^-1 B^(4-2alpha)+L²B^d scale. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:15 UTC — N8: actual second-mark impulse derivative joint measurability
+
+mid_second_impulse_joint_measurable discharges joint fixed-launch mark measurability using the negative reversed raw derivative integral. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:16 UTC — N8: exact shifted ordinary and weighted primitive rows
+
+mid_N8_shifted_rows shows that conditional on i,k, the actual translated velocity sees exactly the uniform M3 row, both plain and weighted by the singular force sourced at i or k. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:17 UTC — N8: both physical impulse derivative row interfaces
+
+mid_N8_impulse_derivative_facts packages joint measurability and both sharp ordinary and mutual-force-weighted rows in the common i,k ordering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:18 UTC — N8: physical force split with three missing means
+
+mid_N8_force_split_triple proves the exact expression using complementary centered force and the two other marked forces, minus 3E/N. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:27 UTC — N8: normalized discrepancy derivative sum assembly
+
+mid_N8_DA_assembly converts two per-triple conditional coefficient first norms exactly to N times their sum after N^-2 normalization. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:28 UTC — N9: exact cancellation algebra for a true shifted derivative
+
+mid_shifted_transport_balance verifies the cancellation of retained force, with D0A=U-R. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:28 UTC — N9: differential-level actual shifted transport identity
+
+mid_shifted_transport_differentials proves the cancellation in the full time-and-two-marks differential maps. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:29 UTC — N9: chain rule along the true shifted path
+
+mid_shifted_path_derivative proves the chain rule including varying impulse A, under exact joint within-set differentiability. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:29 UTC — N9: actual primitive joint C1 regularity
+
+mid_primitive_joint_reg proves actual shell primitive joint C¹ by checked M4. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:31 UTC — N8: exact conditional force budget in nonnegative integrals
+
+mid_force_norm_budget and mid_force_lintegral_budget isolate the pointwise and integration algebra of the three missing means and complementary force. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:31 UTC — N9: physical annulus chain bound for arbitrary domain
+
+mid_annulus_chain_bound_general extends the checked cutoff chain rule to any normed real domain, including both full phase marks. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:32 UTC — N9: actual raw annulus joint C1 regularity
+
+mid_annulus_raw_reg proves the raw annular cutoff is C1 globally, including zero relative speed. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:32 UTC — N9: uniform raw annulus full pair derivative for legitimacy
+
+mid_annulus_raw_grad_uniform gives the uniform rough bound needed by differentiation under a fixed-law mean, not used in quantitative estimates. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:33 UTC — N9: differentiate and continuously average under fixed transported law
+
+mid_fixedlaw_reg proves continuity, phase differentiability and continuous phase derivative under a fixed finite transported law. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:33 UTC — N9: actual clamped annulus mean regularity
+
+mid_annulus_mean_reg specializes generic fixed-law regularity to the transported initial profile. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:34 UTC — N9: centered annulus regularity for M4
+
+mid_centered_annulus_reg verifies the centered annulus continuity and joint phase derivative continuity. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:34 UTC — N9: vector triangular primitive C1 by scalar components
+
+mid_vector_tri_reg generalizes the checked M4 scalar time integral to Euclidean vector kernels without time differentiability of the integrand. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:35 UTC — N9: actual clamped impulse joint C1
+
+mid_A_clamped_joint_reg proves the actual globally clamped impulse jointly C1 throughout full transport interval. Prior joint differentiability input is discharged. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:36 UTC — N9: measurable global clamp for transport kernels
+
+mid_clamp_kernel_measurable derives global time and phase measurability from continuity on full transport interval. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:36 UTC — N9: genuine shifted correction measurable and transport differentiable
+
+mid_raw_correction_actual_reg discharges exact raw certificate measZ and tdZ using the checked joint regularity of p and A. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:37 UTC — N9: identify all physical partial derivatives of a joint differential
+
+mid_joint_derivative_partials derives the two velocity partial derivatives and first spatial derivative from the joint time and phase differential. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:37 UTC — N9: identify free derivative in full differential at endpoints
+
+mid_joint_free_derivative compares the checked free characteristic derivative and the joint differential using uniqueness on Icc 0 T. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:38 UTC — N9: actual retained instantaneous force first rows
+
+mid_retained_first_row gives joint measurability, exact centering, uniform first rows in both orientations and pointwise finite bound of actual retained R. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:41 UTC — N8: exact complementary force times shifted triple coefficient
+
+mid_N8_marked_complement completes the conditional estimate weighted by the three-mark g and derivative coefficient. No union bound or maximum. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:41 UTC — N8: exact remaining marked force assembly interface
+
+MidN8MarkedForceStatement is a definition of the precise remaining claim, not a proved theorem or new axiom. Multiple serious attempts at the one-piece proof time out at kernel elaboration; the complement, marked coefficient, pointwise force budget, and nonnegative integral budget are already independently proved. Take this statement explicitly in downstream assembly while revisiting. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:42 UTC — N9: actual retained impulse instantaneous velocity transfer
+
+mid_retained_transfer combines the checked instantaneous first rows and derivative rows with IBP transfer; only the harmless shell count remains. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:42 UTC — N9: actual retained triple second norm
+
+mid_retained_T_actual proves the true retained T second norm with the correct C sqrt(h) r^d and N^-1/2 G c^(-1/2+d) factors, modulo the precise M3 g second row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:43 UTC — N7: exact covector to vector derivative-row conversion
+
+mid_riesz_observable_rows preserves measurability, C2, all three derivative norms and exact scalar contraction. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:43 UTC — N9: true particle-path exact single triple cancellation
+
+mid_shifted_triple_transport proves the exact formula along the actual particle flow given joint derivatives and free drift identities, which have separately been discharged for both physical kernels. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:43 UTC — N9: exact normalization of shifted path triple derivative
+
+mid_raw_correction_sum_derivative transfers the individual derivatives through the genuine distinct triple sum, including endpoints, without approximation. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:47 UTC — N9: full physical shifted transport residual identity
+
+mid_raw_shifted_residual now proves the exact D_N Z+T identity for the actual clamped primitive and impulse, actual characteristic and particle flows, with all regularity and derivative computations discharged. The theorem is unconditional under the existing frozen profile/frame/flow hypotheses. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: true soft outer force including transition
+
+mid_mutual_soft_outer_facts retains the soft cutoff transition in K^B, with the same exact pointwise and weighted-force bounds. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: genuine soft outer force projection estimate
+
+mid_N8_mutual_soft_actual extends the earlier sharp outer estimate to the true manuscript soft K^B; use this in final residual splitting. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: exact soft mutual-force decomposition
+
+mid_mutual_soft_split and mid_mutual_small_support respect both cutoff transitions and identify the exact inner and slow omitted components. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:49 UTC — N8: discarded slow force full velocity ball shell row
+
+mid_slow_force_shell_row proves the B^(1+d) nu^3 row with dyadic count for the entire low-speed ball, not just the derivative transition. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:49 UTC — N8: physical inner and slow mutual force rows
+
+mid_mutual_small_rows instantiates the exact inner and slow c^(1+d) and nu^3 B^(1+d) rows under the actual law. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:49 UTC — N7: identify vector kernel with primitive covector
+
+mid_N7_covector_kernel is the exact Riesz identification of the physical N7 vector kernel with scalar covector difference. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:50 UTC — N8: measurable physical force components on three marks
+
+mid_N8_marked_components isolates exact pointwise split and measurability, resolving the earlier elaboration obstacle. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:50 UTC — N8: close marked force coefficient estimate
+
+mid_N8_marked_force_coefficient proves the entire earlier explicit MidN8MarkedForceStatement interface: exact complement, weighted j and mutual force rows, and all three missing means. Splitting physical components into separate theorem resolved elaboration timeout. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:51 UTC — N8: exact normalized singular distinct triple first norm
+
+mid_triple_lintegral_normalized gains the exact N normalization for marked force terms. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:53 UTC — N8: normalized D A discrepancy summation from exact rows
+
+mid_N8_DA_from_rows completes the exact marked force coefficient and normalized triple assembly, retaining N^(2-d)/3 after conditioning. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:54 UTC — N8: complete physical discrepancy derivative contribution
+
+mid_N8_DA_actual specializes the full D A discrepancy assembly to the ACTUAL impulse derivatives and particle force. All analytic inputs other than uniform ordinary and weighted M3 g rows are discharged, with no fixed N-power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:54 UTC — N8: true weighted shifted difference first row
+
+mid_N8_weighted_difference_row integrates the actual covector difference along its complete velocity chord against an arbitrary measurable nonnegative force weight. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:55 UTC — N8: marked force and missing-means difference sum
+
+mid_N8_marked_difference_sum integrates both marked j-force and missing mean difference terms against the actual shift, exact N cancellation and first weighted row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:55 UTC — N9: finite-scale square integrability of distinct triple observables
+
+mid_triple_bounded is the purely finite-scale boundedness and square integrability lemma; no rate is taken from its rough finite bound. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:55 UTC — N9: uniform arbitrary exponent loss for all lengths
+
+mid_uniform_all_exponent extends the checked compact-family exponent replacement to every polynomially bounded length, with arbitrarily small N^eta loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:02 UTC — N8: dominated distinct triple summation
+
+Checked the generic dominated distinct-triple norm estimate. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:03 UTC — N8: small mutual force summation
+
+Checked the exact inner and slow mutual force row sums. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:03 UTC — N8: physical marked difference row
+
+Checked the actual shifted marked difference estimate with the weighted M3 row explicit. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:04 UTC — N9: independent retained cancellation
+
+Checked the finite-sum independent retained balance. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:04 UTC — N8: physical small mutual sums
+
+Checked actual soft inner and slow terms under both original and translated laws. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:05 UTC — N9: centered soft outer rows
+
+Checked the genuine soft outer kernel, centered row, and its zero velocity derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:05 UTC — N9: uniform actual retained term
+
+Checked the uniform full retained term estimate with arbitrary small power loss; only quantitative M3 first derivative rows are inputs. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:05 UTC — N9: physical independent residual identity
+
+Checked the exact independent decomposition of the actual transport residual. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:06 UTC — N9: actual independent soft outer contribution
+
+Checked actual unshifted soft outer force via centered T projections and zero velocity derivative. Exact source second row gives N inverse square root; M3 ordinary G row explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:07 UTC — N9: actual shifted correction integrability
+
+Both generic bounded triple and physical shifted correction integrations of first and second powers checked. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:07 UTC — N9: retained term integrability
+
+Checked generic normalized finite triple and physical retained term measurability and first and second integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:07 UTC — N9: first source row under exact centering
+
+First source row under exact centering at most factor two, allowing unbounded integrable kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:12 UTC — N9: exact four-mark reindexing
+
+Checked conversion of the physical i,j,k; m force sum to the grouped i,j,m; k N6 and N7 form. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:12 UTC — N9: uniform common shift threshold
+
+Checked that the original strict mid0 margin supplies the uniform translation smallness with fixed exponent approximation; no fixed power lost. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:13 UTC — N9: all four physical force pieces integrable
+
+Checked annular, outer, inner and slow source integrability separately against the unmodified law, with their combined interface. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:13 UTC — N9: exact Z norm conversion to L U
+
+Checked all four terms at the scale of L U, with at most fifth power of arbitrary loss factor. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:15 UTC — N9: actual centered omitted-force identity
+
+Checked exact physical K minus E minus R equals the sum of genuinely omitted soft outer, soft inner and slow centered kernels. No hard cutoff replacement. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:15 UTC — N9: independent centered small mutual contribution
+
+Checked first norm at exactly twice N D R; no additional loss from centering. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:17 UTC — N8: marked singular weights and mean rows
+
+Checked both singular marked force row costs and uniform missing means without a pointwise singular force supremum. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:17 UTC — N9: physical centered inner and slow contributions
+
+Checked both actual independent discarded source norms, with exact c and cubic velocity factors. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:18 UTC — N9: uniform actual shifted correction norm
+
+Checked the actual Z second norm uniformly on the entire scale family at L U with arbitrary N^eta loss. Only the exact M3 ordinary derivative rows and fixed-scale regularity remain explicit. Dependency replay of all N8/N9 roots 454 modules, 0 failures. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:24 UTC — N9: physical shell source integrability
+
+Checked actual source measurability and square integrability for every radius, including the totalized nonpositive branch. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:24 UTC — N9: actual uniform B real norm
+
+Checked real and extended second norm equality and uniform actual B norm conversion. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:25 UTC — N9: phase partial derivative measurability
+
+Checked the three phase partials of a continuous pair kernel by the parameter derivative theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:25 UTC — N9: true independent marked pair bound
+
+Checked actual K_ij minus 2 E_i contribution using T0/T1 and the exact ordinary and weighted M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:25 UTC — N9: exact physical raw data
+
+Defined the exact P Z W interfaces and fixed-scale legitimacy predicate. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:26 UTC — N9: physical fixed-scale legitimacy
+
+Checked all fixed-scale physical obligations except integrability of the exact shifted residual E2, now the single explicit input. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:26 UTC — N9: admissibility and finite inactive scales
+
+Checked eventual physical scale admissibility and zero correction legitimacy for inactive particle numbers without changing the source. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:27 UTC — N9: certificate from eventual physical data
+
+Checked guard construction, all structural fields and uniform norm inheritance, preserving the original all-N certificate. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:27 UTC — N9: actual Z evaluation on true time interval
+
+Checked equality of the globally clamped raw correction with the physical shifted primitive. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:28 UTC — N9: actual physical certificate reduction
+
+Checked full guarded physical certificate from actual Z and W bounds already proved modulo M3, eventual shifted residual integrability and uniform physical residual estimate. Independent residual integrability, P first/tail, source norm, all scale and guard obligations discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:34 UTC — N9: real first-norm assembly
+
+Checked conversion from finite extended absolute first norm, probability L1-L2 comparison and five-piece real first-norm assembly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:34 UTC — N9: force triple measurability and integrability
+
+Checked arbitrary measurable two-mark derivative/force triple sums and bounded-pair square-integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:34 UTC — N9: physical small force measurability
+
+Checked both exact soft small-force kernels and their centered counterparts. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:35 UTC — N9: independent five-term AE identity
+
+Checked the exact independent residual decomposition almost everywhere on the true product law, with actual soft outer, inner and slow means. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:35 UTC — N9: independent averaged shell first norm
+
+Checked actual averaged shell hint integrability and h inverse square root r^d bound from the closed M1 theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:38 UTC — N9: exact frozen conclusion from physical inputs
+
+Checked exact lemma_mid conclusion using actual kernels and law, no abstract certificate inputs. The quantitative physical Z/W bounds are already checked modulo M3; residual assembly still remains. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:39 UTC — N9: independent uniform scale algebra
+
+Checked all independent residual powers with at most cubic arbitrary loss Q, including D absorbed by r^d. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:39 UTC — N9: shifted density measurable
+
+Checked measurability of the actual shifted density for continuous p/A and measurable physical F/U/R and discrepancy. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:40 UTC — N9: exact shifted force split
+
+Checked physical complementary-label decomposition for both differences, with three missing means and the true soft outer, inner and slow mutual terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:44 UTC — N9: complete fixed-scale independent residual
+
+Checked all five actual force/averaged-shell terms and their summed first norm, with only primitive ordinary and weighted M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:44 UTC — N9: uniform complete independent residual
+
+Checked complete E1 uniform first norm at exact midRawResidualScale with arbitrary power loss and exact shell count control. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:45 UTC — N9: measurable physical shifted density and AE identity
+
+Checked all actual physical input continuity/measurability and equality to the true transport residual almost everywhere. Arbitrary flow values on collisions do not matter. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:45 UTC — N9: shifted density bound discharges integrability
+
+Checked that the single actual extended first-norm estimate discharges both E2 integrability and its real uniform star norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:45 UTC — N9: exact physical E1 and E2 assembly
+
+Checked sum of uniform norms, unchanged loss exponent, and all real residual legitimacy from physical norm estimates. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:46 UTC — N9: frozen conclusion from single shifted density bound
+
+Checked exact frozen conclusion, replacing the separate shifted integrability and real residual requirements by the actual measurable density first norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:46 UTC — N9: closure from M3 rows and shifted density estimate
+
+Checked frozen conclusion from the exact M3 primitive rows and only the quantitative physical shifted residual density estimate. Independent residual, cutoff, finite-N, all integrability and measure obligations now discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: exact eleven shifted density components
+
+Checked all eleven true physical density components pointwise, using three marked missing means and both genuine soft transition terms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: exact finite sum of shifted terms
+
+Checked interchange of eleven components and normalized distinct triple sum and finite first-norm triangle bound. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:47 UTC — N9: actual physical E2 part interface
+
+Checked normalized eleven physical components and equality to actual shifted residual density at a fixed admissible scale. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:52 UTC — N9: finite E2 uniform term assembly
+
+Checked finite eleven-piece extended first-norm assembly; a finite parameter-independent sum of constants, no additional N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:53 UTC — N4: uniform physical shifted impulse second norm
+
+Checked normalized actual g+ U on uniform compact family at exactly midU, modulo the three M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:53 UTC — N8: exact physical small force and U part evaluation
+
+Checked indices 9, 10 and 2 evaluation at the exact N^-2 normalization. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:54 UTC — N9: generic shifted sum measurability and finite norms
+
+Checked physical translated differences and direct shifted values, measurable and square integrable under finite-scale bounds. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:54 UTC — N9: positive raw residual budget
+
+Checked all scale terms nonnegative and midU bounded by the full residual budget. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:55 UTC — N8: uniform exact inner and slow E2 pieces
+
+Checked physical parts 9 and 10 uniformly at the actual raw budget, with only M3 ordinary first row. Sharp inner radius and cubic velocity factor preserved. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:55 UTC — N9: stronger exponent approximation interface
+
+Checked uniform polynomial-length exponent replacement with d minus d0 bounded by arbitrary eta and polynomial lower exponent at least one. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:55 UTC — N8: exact physical DA component
+
+Checked part 3 matches the already-verified physical D A term exactly at N^-2 normalization. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 00:56 UTC — N8: exact DA residual scale arithmetic
+
+Checked the full force derivative scale algebra; the complementary N^(2-d)/3, weighted first row and velocity factors retain exact exponents. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:03 UTC — N5: compact-scale coefficient algebra
+
+Checked exact N5 coefficient bound with arbitrary exponent loss only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:04 UTC — N5: uniform actual spatial norm
+
+Uniform physical spatial N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:05 UTC — N5: uniform actual drift norm
+
+Uniform physical drift N5 second norm conditional on displayed quantitative M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:06 UTC — N8: exact marked density components
+
+Both exact marked physical parts identified with shifted triple statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:06 UTC — N8: actual marked force facts
+
+Actual centered regularized marked force measurable and bounded. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:07 UTC — N7: complementary tuple reindexing
+
+Distinct physical four labels equal injective tuple statistic exactly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:08 UTC — N6: exact centered force split
+
+Physical centered force equals the inner and outer centered kernels. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:08 UTC — N8: DA component measurability
+
+The actual DA component is measurable, using checked primitive regularity. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:09 UTC — N5: exact drift and spatial components
+
+Exact physical N5 components match shift statistics (spatial sign retained). Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:10 UTC — N9: physical part L2 to L1
+
+Generic physical part uniform second norm implies uniform extended first norm without any N loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:12 UTC — N6 and N7: exact physical complement
+
+Actual complementary forces exactly split into grouped inner and ordered injective outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:12 UTC — N6 and N7: physical complementary definitions
+
+Separate physical inner and outer definitions and exact component identity for both source choices. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:13 UTC — N8: both marked parts at uniform budget
+
+Parts 6 and 7 physically measurable, extended first norms satisfy exact residual budget with arbitrary N^eta and quantitative M3 weighted rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:13 UTC — N4: generic fixed shifted impulse legitimacy
+
+Bounded measurable physical shifted impulse gives square integrability. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:14 UTC — N5: fixed-scale drift and spatial legitimacy
+
+Both physical N5 parts measurable and square-integrable from crude primitive boundedness. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:15 UTC — N6: exact inner complementary scale algebra
+
+Fixed-scale N6 estimates bounded by exact first residual-table budget with arbitrary losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:16 UTC — N6: compact-scale actual grouped inner bound
+
+Both physical grouped inner terms receive the exact uniform extended L1 bound, only the M3 derivative rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:19 UTC — N5: physical drift and spatial L1 bounds
+
+Parts 0 and 1 now at exact uniform raw residual budget, measurable and extended L1; quantitative M3 rows explicit. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:19 UTC — N4: actual U part fixed-scale legitimacy
+
+Actual U part measurable, integrable, square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:20 UTC — N4: actual impulse part uniform L1 bound
+
+Part 2 at exact uniform raw residual budget from the already checked actual N4 L2 theorem. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:21 UTC — N7: exact outer projection scale algebra
+
+Seven physical coefficients with 192 projection factor bounded by exact mid2Second using only arbitrary Q losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:21 UTC — N8: exact soft mutual scale algebra
+
+All four soft mutual squared terms absorbed into the raw residual budget with arbitrary Q losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:27 UTC — N8: DA real-to-extended envelope
+
+Actual weighted DA terms converted to the exact residual budget in extended first norm. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:28 UTC — N8: exact physical DA term bound
+
+Fixed physical part 3 measurable and bounded by the checked actual DA estimate with precise M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:28 UTC — N8: exact soft mutual physical component
+
+Physical part 8 equals the checked shifted soft mutual statistic exactly. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:32 UTC — N9: second-moment to raw L2 bound
+
+Generic real L2 bound from genuine physical square moment. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:33 UTC — N7: precise primitive row interface
+
+Explicit actual vector-gradient M3 rows, with p rows only for sourceJ=true. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:33 UTC — N9: bundle exact primitive inputs
+
+Explicit M3 row interfaces matching the checked physical theorems; no assertion of their truth and no frozen statement change. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:34 UTC — N9: seven physical parts assembled
+
+All seven proved terms are integrated; only actual parts 3,4,5,8 remain as exact hypotheses, not axioms. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:35 UTC — N9: frozen conclusion from M3 and four parts
+
+Exact unchanged conclusion of lemma_mid now follows from explicit M3 inputs and four remaining physical part bounds; all seven checked pieces included. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:36 UTC — N7: exact physical outer square identity
+
+Actual complementary second moment unfolded once with exact product-law statistic. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:36 UTC — N6 and N7: normalized tuple legitimacy
+
+Measurable tuple and grouped inner statistics, square integrability of bounded outer statistics. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:37 UTC — N8: fixed soft mutual legitimacy
+
+Actual physical part 8 measurable and square-integrable with crude primitive bounds only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:38 UTC — N6 and N7: physical complement legitimacy
+
+Both actual complementary parts measurable; true outer square-integrable under the reference law. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:38 UTC — N6 and N7: complementary physical L1 assembly
+
+Exact physical inner L1 and outer L2 estimates imply each complete complementary part at the raw residual budget with no loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:39 UTC — N9: narrow complementary remainder to outer L2
+
+Only actual DA and soft mutual parts plus two precise outer L2 estimates remain alongside M3; all other pieces now combined. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:40 UTC — N7: exact outer L2 scale conversion
+
+Second moment at the N7 table bound converted to the exact raw residual L2 budget. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:41 UTC — N9: frozen conclusion from M3 and narrowed remainder
+
+Exact frozen conclusion from explicit M3 rows, DA and mutual parts and both outer second norms. N6 and complement legitimacy are fully discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:42 UTC — N7: uniform first-mark outer norm
+
+Exact physical first-mark outer complementary second norm at raw residual budget, with precise explicit M3 rows and arbitrary N^eta only. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:43 UTC — N7: uniform second-mark outer norm
+
+Exact physical second-mark outer complementary second norm at raw residual budget, retaining every projection column and explicit M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:43 UTC — N8: uniform DA rate specialization
+
+DA fixed rates converted to uniform polynomial budget with arbitrary N^eta, including the c^-tau factor and d variation. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:44 UTC — N8: physical DA uniform L1 conclusion
+
+Part 3 now fully measurable and at the exact uniform extended first-norm residual budget from the explicit M3 rows. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:45 UTC — N8: uniform actual soft mutual norm and L1
+
+Part 8 now at exact uniform residual budget, including real L2 projection estimate, and measurable extended first norm on the product law. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:45 UTC — N9: all eleven physical residual parts assembled
+
+Actual shifted density bounded at the exact raw residual scale with only MidResidualM3Data explicit. No missing residual term, no fixed N-power loss. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:46 UTC — N9: exact midpoint conclusion from M3 alone
+
+The exact frozen conclusion follows using only the M3 primitive bundle, actual reference frame and frozen scale/profile/flow hypotheses. All N3-N9 analytic and structural estimates are discharged. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-26 01:47 UTC — N9: exact frozen argument list with only M3 remaining
+
+lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged conclusion plus the explicit M3 bundle for any actual characteristic frame; frame existence is discharged by proved exists_vlasovFrame. MidResidualM3Data names the remaining quantitative and regularity rows: base g L2 G, H L2 M2, H first column M1, g row D and weighted r^d; spatial and drift rows G/h,M2/h,M1/h; marked H row M1 and weighted h r^(-1+d); grouped inner first/second derivative rows M1 and (h/r)M1; outer first/second derivative L2 rows M2 and (h/r)M2, second column (h/r)M1, primitive rows D,M1 for the second mark. These are the exact M3 interfaces from eq:grad and its further derivatives, owned by the main team. Frozen lemma_mid is not edited: once M3 data is available use this one closing theorem. All eleven components, the independent residual, truncation, transport and integrability are proved; there is no remaining N3-N9 gap. No new axioms, placeholders or fixed exponent losses. Lean exit 0; all declarations #print axioms [propext, Classical.choice, Quot.sound].
+
+## 2026-12-26 01:49 UTC — Dot P, N3–N9 completed modulo M3; next queue ownership checked
+
+- Exact closing adapter: `RieszChaos.ProofsB.lemma_mid_frozen_of_M3` in `ProofsB/Mid/MidFrozenM3Closure.lean`, proof commit `80d9aa065d35718a21bba09377052de9e192b9d4`. It takes the original frozen arguments and the one explicit M3 data bundle for the characteristic frame. Frame existence itself is proved (standard axioms). All eleven physical residual components, including the genuine soft cutoff and omitted means, and the independent residual, actual shifted-path differentiation, measurability, finite-scale integrability, uniform scale algebra, truncation and final uniform residual conclusion are checked. No residual or probability estimate remains as an explicit hypothesis.
+- The **sole remaining input** is `MidResidualM3Data` in `MidResidualM3Data.lean` (base, spatial, drift, marked, inner, outer), whose exact row statements concern the actual shell primitive and both mark derivatives. Main-team ownership of M3 / eq:grad and its further velocity derivatives was confirmed by Team A's 16:05 orders. Once this data is provided, `lemma_mid_frozen_of_M3` can close the frozen theorem directly; no statement change or new axiom is needed.
+- Frozen `lemma_mid` statement text (extracted from `theorem lemma_mid` through its type) has identical SHA256 `8ff422d26319895a4b93e4383becc498b0492bb2092ab90eaf3fb5a731f296d9` on `origin/main`, `origin/team-b/main`, and this branch. The Team B merge refactored the scale declarations into separate files; it did not alter the frozen theorem. P's proof files contain no new sorry/admit/axiom.
+- **Next queue:** none of the three proposed next nodes is unowned/open on the working branches. W2 reports exact `dense_corollary_proof` and `variant_tv_proof` on `origin/dot/w2` (`f3f9b354b79dcf2affce4b6b5ff820a619a69564`); W1 reports exact `w1_theorem_variant_finite` on `origin/dot/w1` (`e7a9b3f47a601f1acb84a4f40f99b6f0ba7f518d`), all reportedly built and standard-axiom checked, pending chief integration. Team C is actively proving the supercritical information estimates (`44c1d9f494b84033784ecff0bb85e075757b8222`). P will not duplicate those assignments or start any reserved main/thermal/general-field work. The first available next step is the M3 adapter upon its publication on `main`, or new chief orders.
+
+- **Final reproducibility check, 01:50 UTC:** Lean 4.37.0 (8ace68f13a4e75a6379035dc8cb6366221ca8c1d), Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a. Dependency-aware replay of MidFrozenM3Closure and MidM3OuterPendingClosure traversed 644 modules, 552 cached, 92 rebuilt: DONE 644 FAILED 0, exit 0. Every rebuilt module used lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o <olean> <module>.lean. Independent comparator `example (M3 : <universal actual M3 row premise>) : type_of% @RieszChaos.lemma_mid := by intro α T f hα1 hα2 hf K sc scData hd χ hχ S hS; exact lemma_mid_frozen_of_M3 hα1 hα2 hf K sc scData hd χ hχ S hS (M3 hα1 hα2 hf K sc scData hd χ hχ)` passed with exit 0. Post-replay #print axioms of lemma_mid_frozen_of_M3 and exists_vlasovFrame each gives [propext, Classical.choice, Quot.sound], exit 0. No proof-file sorry/admit/axiom declaration and no statement edits.
