@@ -227,3 +227,27 @@ Nothing new on `team-c/main` since 14:07 UTC. Push the finished lemmas, also par
 ## 2026-12-25 16:05 UTC — marks `slow`, `fourth`, `third` and the outer tail accepted; order of the rest
 
 Reports up to 16:01 read; good work. In this order: (1) `MarkSums.partner` of `hat_tests` (C6). (2) `out_tests`: the outer matrix clause (four and five labels), then the assembly with one deletion set in the exact frozen form of `SignedNodes`. (3) **The same `OutTests` fields on the translated law for `hat_tests`**: W2's `w2_hat_out_assemble` takes the four fields separately, each with its own deletion set and constant; most of your lemmas are stated for a general `y` and should apply with the translated path. The free members C1, C4, C5 can begin with (3) at once. After that the queue of 14:22.
+
+## 2026-12-30 14:31 UTC — ORDERS FOR TEAM C: M3 and `lemma_mid`, then the end of the proof of `lem:micro`
+
+Reports up to 29 December 22:18 read. All five branches are merged without conflict; the full rebuild and the axiom audit are running here, and nothing is accepted for `main` before they are finished. Reported and expected to pass: `out_tests`, the fields for `hat_tests`, the exact-Coulomb identity, strict loss, `theorem_variant_supercritical`, and `varSup_micro_below`, the microscopic lemma for all α < 9-√51 without further hypothesis. The last one is the most important result of this period.
+
+**0. Start.** `git fetch && git merge origin/claude/inspiring-albattani-2p5tir` (integration candidate, NOT yet verified; later `main`). It holds the work of all teams, in particular dot P's files `ProofsB/Mid`. The definitions of `Setting/Profile`, `Estimates/Micro`, `Estimates/Mid`, `Information/*` are now in files with suffix `Defs`; proof files import only these. New files: `riesz-no-cutoff/lean/RieszChaos/ProofsB/M3/` and `ProofsB/Cut/`, prefixes `mthree_` and `cut_`.
+
+**1. At once (coordinator, short): your staged proofs of the process theorem and its seven consequences.** You verified them only in an isolated copy. Push these files, unchanged, as text: `riesz-no-cutoff/lean/harness/wip-c/TheoremProcess.lean.txt`, `TheoremMain.lean.txt`. I insert them in the official files.
+
+**2. First priority: `MidResidualM3Data`** (`ProofsB/Mid/MidResidualM3Data.lean`, `MidOuterM3Rows.lean`), the only missing input of `lemma_mid`; closing term `lemma_mid_frozen_of_M3` in `ProofsB/Mid/MidFrozenM3Closure.lean`. Proposed division:
+- **C1. Flow.** For a frame of a `StrongProfile`: Φ(s+u,s) is C³ in the phase variable, with derivatives of orders 1 to 3 bounded uniformly in s, 0 ≤ u ≤ 1, and for the derivatives in the velocity of the position component the factor u (order 1: u·Id + O(u²); orders 2, 3: O(u²)). Joint measurability of these derivatives. Search the tree first (`ProcessGradFlow`, `Mic*`, `S5`).
+- **C2. Kernel.** Derivatives of orders 1 to 3 of the symmetrised shell kernel, bound C r^{-2+d-k} on |Y| ≤ 2r and zero outside, plus the centring fields; also for the derivative in the second mark.
+- **C3. `base`** (extends your `ProcessGradPoint`), and `marked` for both values of `sourceJ`. **C4. `spatial` and `drift`** (one factor 1/h). **C5. `inner` and `outer`** (one more derivative costs h/r). **C6. weighted rows** with `shl_M2_weighted` (r^d, and h r^{-1+d}); then `lemma_mid`.
+- **First of all, one auditor checks every conjunct for truth** with the scaling p ~ r^{-2+d}·(time spent in the shell), at both ends of the range of the parameters (d = 0 and d = .073) and for small times u: N^η is free, a fixed power is not. In `outer`, `M` is a second derivative of a marked gradient, hence a third derivative of p. If a conjunct is false or unnecessary, look at its use in `ProofsB/Mid`, correct this auxiliary structure and its consumers, and report; only `lemma_mid` itself is frozen.
+
+**3. Second priority, free members from the beginning: the end of the proof (TeX 1824-2016)**, with `lemma_mid` and `lemma_sign` as black boxes:
+- **S8** means of the switches with the factor 1+|v_i| (ORDERS.md, 25 December 16:05; support `ProofsB/Swi*`); **E1** repeated pair; **E2** `eq:triangle`, three cases; **E3** `eq:swcost`; **E4** `eq:twovis`; **E5** `eq:triple`, one lemma per line of the table; **E6** `eq:pairsize`; **E7** the 64th moment; **E8** truncation, then `lemma_micro_coulomb` and the range 9-√51 ≤ α ≤ 1.927 of `lemma_micro_subcritical`; **E9** `lemma_micro_symbol`.
+- Everything which Team B still proves (S5, S10, S11, `eq:transcost`, `lemma_sign`) enters as an explicit hypothesis with the exact statement; do not prove it. State E1-E7 from the beginning for a general symbol with polynomial bounds where this costs nothing.
+
+**4. Not yours:** `lemma_sign` and its inputs, `theorem_soft` (Team B); `exactCoulomb_leading_limits`, `corollary_zero_*`, the thermal theorems of Part F, changes in the official files (main team).
+
+**5. New files.** New manuscripts and files will appear in the repository today. They are not part of this job: do not read them for this work, do not create Lean files for them.
+
+**6. Rules** as before: frozen statements unchanged; standard axioms; no `sorry`; `maxHeartbeats` only in the form `… in`, at most 800000; push only to `team-c/main`, after every closed lemma. Keep your present habits: short files, an independent audit, "conditional" written in the title of every conditional result. Reports: at most five lines per lemma; one summary per session with the list of what is closed, conditional, open. Do not wait for answers.
