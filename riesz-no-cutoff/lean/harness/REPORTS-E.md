@@ -30,3 +30,21 @@ iteration are open. The audit identified that 200 labels alone do not
 cover arbitrary fixed n. A connecting chain between two blocks can have
 more intermediate vertices than the eight slots left by 64 triples. The
 forest estimate will quantify over each fixed size before N.
+
+## 21:32 UTC
+
+E-2 closed initial external and omitted-partner mixed derivative vanishing
+under the stated smoothness hypotheses in SgbSupport. E-4 closed G4 for a
+finite family of components including singletons with extra labels in
+SgpCounting. E-5 closed the lower bound and determinant for the reduced
+incidence matrix in SgfIncidence. SgcNormalize proves the rescaling, using
+max 1 (KΘ δ) to include zero or negative input bounds and δ = η/(r+1).
+All axiom checks passed. No heartbeat overrides.
+
+The auditor checked the six proposed interfaces. The mixed-offset case
+retains the affine zero rows. Only positive-order path jets are bounded.
+An order-64 derivative of a determinant uses order 65 of the map.
+The velocity integral is essential to the visit price. On the Coulomb row
+even W = 0 has spatial visit volume of order B(0)^3, larger than M.
+The skeleton still needs all six inputs, SgcEndpointInput, SgcExternalInput,
+SgcIBPInput, SgcAccountingInput, SgcForestInput, and SgcLawInput.
