@@ -10,6 +10,8 @@ public import RieszChaos.ProofsB.Cut.RepCases
 public import RieszChaos.ProofsB.Cut.TriAll
 public import RieszChaos.ProofsB.Cut.ForestCases
 public import RieszChaos.ProofsB.Cut.TreeRepOrdinary
+public import RieszChaos.ProofsB.Cut.SourceRaw
+public import RieszChaos.ProofsB.Cut.DiscardAssembly
 public import RieszChaos.ProofsB.Cut.TrpE5
 
 @[expose] public section
@@ -158,8 +160,8 @@ theorem cut_micro_mixture
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_E8source)
-    (h8b : cut_E8b)
+    (hsource : cut_source_raw_inputs)
+    (h8b : cut_discard_inputs)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
@@ -177,6 +179,8 @@ theorem cut_micro_mixture
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
+  have hsource := cut_source_of_raw_inputs hsource
+  have h8b := cut_discard_of_inputs h8b
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
@@ -195,8 +199,8 @@ theorem cut_micro_of_sign
     (h6a : cut_pair_tree_mixture)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
-    (hsource : cut_E8source)
-    (h8b : cut_E8b)
+    (hsource : cut_source_raw_inputs)
+    (h8b : cut_discard_inputs)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     (h9 : cut_symbol_mid → cut_E0 → cut_E8a → cut_E8b → cut_symbol_pointwise) :
@@ -214,6 +218,8 @@ theorem cut_micro_of_sign
   have triple := cut_E5_of_forest signed h1 h2 h5d h5r
   have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
+  have hsource := cut_source_of_raw_inputs hsource
+  have h8b := cut_discard_of_inputs h8b
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
