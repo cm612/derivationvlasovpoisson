@@ -3298,3 +3298,7 @@ Part B, M3.RowMass. mthree_grad_l1 hf hα hχ hΦ hC gives one constant before d
 ### 2026-12-30 15:11 UTC — Bound the instantaneous drift contribution in both directions
 
 Part B, M3.DriftZero. mthree_grad_zero_row hf hΦ hC and mthree_grad_zero_column hf hΦ hC give L¹ scale r^(1+d) and squared scale r^(−1+2d), uniformly in d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Prove locality for the triangular shell primitive
+
+Part B, M3.LocalPrimitive. mthree_primitive_local hf hΦ hΨ hs hh he uses only profile data on [s,s+h]. The general mthree_tri_local also allows arbitrary pairs of kernels agreeing on that interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
