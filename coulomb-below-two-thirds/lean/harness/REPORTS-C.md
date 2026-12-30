@@ -3462,3 +3462,7 @@ Part B, M3.FlowSlice. mthree_flow_slice controls the velocity jets of any fixed 
 ### 2026-12-30 15:30 UTC — Gain elapsed time in the position jets
 
 Part B, M3.FlowPosition. mthree_flow_position hα hf hΦ hm obtains the u factor in all positive velocity orders through m. This is sufficient for the master bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:31 UTC — Prove the pointwise bound for both transported velocity marks
+
+Part B, M3.FlowShell. mthree_flow_shell_jets hα hf hΦ hχ controls orders zero to three on the actual Vlasov frame, retaining the visit indicator and centring term. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
