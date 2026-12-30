@@ -3578,3 +3578,7 @@ Part B, Cut.SwitchShell. cut_switch_outer_shell bounds the kernel contribution o
 ### 2026-12-30 15:45 UTC — Compute the exact power loss in E8a
 
 Part B, Cut.TruncPower. cut_trunc_power hN A B η hA gives exponent 32η−31/100 at threshold N^(-1/200). Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Prove conditional E8a truncation from the two moment bounds
+
+Part B, Cut.Truncation. cut_truncation_conditional uses the 64th norm and initial second norm. It keeps transport differentiability, measurability, the uniform bound and MicroIntegrable. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
