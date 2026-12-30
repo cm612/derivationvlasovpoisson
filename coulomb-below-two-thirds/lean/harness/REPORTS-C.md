@@ -3763,3 +3763,15 @@ Combined import of all 164 modules and 301 declaration audits passed after the m
 | E8b | Closed arithmetic | cut_discard_scale proves all three powers for both rows with .008 margin. Analytic projection and small-speed bounds open. |
 | E8c–d | Open | Coulomb and upper subcritical assembly. |
 | E9 | Conditional locality only | cut_history_local gives the last clause for history-based corrections with strict margin. General symbol estimates and rapid-tail reduction remain open. |
+
+### 2026-12-30 20:38 UTC — Skeleton and handover of the varying-density case
+
+First push was already current at a2484bb23. Merged main. Cut/CutMicroRows, CutMicroEnd and CutMicroOfSign at 55b51b755 compile. Independent audit checked the frozen signatures and the six E5 powers. The corrected testedVariationTs uses the start-time derivative. Only propext, Classical.choice and Quot.sound. The theorem is conditional. The score-only inputs cannot be applied directly to another symbol. The transfers to cut_signed_rows and cut_transport_rows are explicit obligations. The E5 and E7 proofs need joint forest versions of the isolated E1 and E2 bounds. Symbol midpoint locality asks for h/4 to retain a strict margin at the upper endpoint.
+
+20:36 handover to D. No files in Zero or ZeroSub were changed. The only mixture work is the CutMixture alternative of CutTrial. The law, symbol and generating flow are separate, and this alternative accepts a varying score and a flat generating profile. Polynomial parameter estimates and assembly for the family remain to be supplied. D can reuse the estimate for cut_clipped through cut_E8a.
+
+### 2026-12-30 20:46 UTC — Uniform score families for Team D and audit of E2 and E7
+
+CutMixture now takes α and the third regime starts at shortProofThreshold. Import RieszChaos.ProofsB.Cut.CutMicroOfSign. Both cut_micro_mixture and cut_micro_of_sign checked at d2032d85d with propext, Classical.choice and Quot.sound. The first returns cut_zov (the entire ZovMicro body) and cut_upper_family. Apply either to Or.inr ⟨hT,g,Φ,hMix,hFlow⟩, with hMix : CutMixture α T g Φ F and hFlow for the clamped field. The two score assemblies h8c and h8d are shared, with law F N in the centring, score, integrals and error for each N. The clip step h8a is discharged. The assemblies themselves are pending.
+
+Audit of the ranges. In E4 every remainder carries η or mη′, supported on u ≥ 20m. In E7 the unsigned remainder also carries η, so its first triangle has the required offset. The unswitched pair and linear triple incident forests require no triangle gain. A repeated prediction can be bounded over the full window by positivity, but its joint estimate with attached edges must be proved as well. The pointwise E1 and E2 expectations by themselves do not imply those joint estimates. For the one-prediction E2 clause one may take the dummy v=u. For signed rows, cut_sign_input chooses C and N₁ before N, blocks, s and u. KΘ=1, NΘ=0 suffice for the normalized multipliers. Restoring their common bound costs its r-th power, r≤64.

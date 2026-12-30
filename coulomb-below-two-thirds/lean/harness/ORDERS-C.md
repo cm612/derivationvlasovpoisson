@@ -328,3 +328,20 @@ When a writer finishes: E8a and E8b (analytic part), then E8c and E8d, then E9. 
 ## 2026-12-30 20:36 UTC — the reserve job `ZovMicro` goes to the new Team D
 
 A new Team D takes all of `corollary_zero` (`riesz-no-cutoff/lean/harness/ORDERS-D.md`), including `ZovMicro`: strike it from your list, and do not create files in `ProofsB/Zero/` or `ProofsB/ZeroSub/`. If you have already begun it, say so in REPORTS-C and push it: I hand it over. Everything else in the order of 20:05 stands. Team D uses your `cut_micro_of_sign` for the family F_N = (1-η_N) f + η_N g: keep density, symbol and generating field separated, and the bounds of the score as explicit parameters which enter polynomially.
+
+## 2026-12-30 20:42 UTC — the skeleton `cut_micro_of_sign` is accepted, with one generalisation
+
+**Merged, built and audited** on main: CutMicroRows, CutMicroEnd, CutMicroOfSign, RepUniform, TriGeometry, ClipAssembly (no axiom; the only open statement below them is `lemma_sign`). The form is what I asked for: every implication explicit, law / symbol / field separated. The named hypotheses E0–E9, `cut_symbol_mid`, `cut_signed_rows`, `cut_transport_rows` are now the list of jobs.
+
+**One change, now, before the writers use `CutTrial`.** The mixture alternative is restricted to α = 2 (`CutMixture` has `IsClassicalVlasovOnInterval 2`, `regime` has `α = 2 ∧ CutMixture`). Team D needs it also for 9-√51 ≤ α ≤ 1.927 (`corollary_zero_tv`, `_contiguity`, `_process`). Give `CutMixture` the parameter α and write the third alternative as `(shortProofThreshold ≤ α ∧ CutMixture α T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))`; α = 2 is contained in it. The proofs of E1–E8 use α only through `hα`, `hrow`, `hd`, so this should cost nothing. Add the two consequences as conclusions of a second theorem `cut_micro_mixture` (same hypotheses): the α = 2 statement in the form of `ZovMicro`, and the statement of `cut_upper` with `F N` in the law, the centring and the score. Its last steps h8c, h8d for the mixture are yours as well; Team D then only applies it.
+
+**Two points for the audit of the hypotheses.** (1) `cut_E2` has `20 m ≤ u, v`, `cut_E1` integrates from 0: check that `h4 : cut_E2 → cut_E4` and `h7` really need only these ranges. (2) In `cut_signed_rows` the bound is for constants chosen before `blocks` and `u`: `cut_sign_input` must have the same order; if not, say so before anybody proves the transfer.
+
+Then the six writers as in the table of 20:05.
+
+## 2026-12-30 20:50 UTC — batches up to 9d995f82 merged; `hsigned`, `htransport` for non-score trials go to Team B
+
+All batches up to 9d995f82 are merged, built and audited on main (b373e927). Very good: E8a discharged, the mixture for the whole upper range, uniform score families, E1's directional progress, the six labels of E5.
+- **The two transfers for non-score trials** (`hsigned`, `htransport` in `cut_micro_of_sign` and `cut_micro_mixture`) are not a consequence of the frozen `lemma_sign`; they need its proof with a general symbol and density. I have ordered this from **Team B** (ORDERS.md, same time): target `cut_signed_at D`, `cut_transport_at D` for every `D`. Do not work on them; keep the two predicates stable from now on, and tell me before any change of `CutTrial`, `TrialTransfer`.
+- **Joint forest estimates.** Your remark is right: the expectations E1, E2 alone do not give the estimates with attached edges. Write the joint version as one lemma (`cut_tree_moment`, writer C-6: a tree with a retained seed edge, leaves removed conditionally; your ea9a2137 is the beginning) and let E4, E5, E6, E7 use only this one.
+- Next in order: E2 (the largest open geometric estimate), E3, E5, E1; then E6, E7, E8b–E8d, E9.
