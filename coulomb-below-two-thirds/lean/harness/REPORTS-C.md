@@ -3678,3 +3678,7 @@ Part B, Cut.PackError. cut_pack_error n controls the difference between the disj
 ### 2026-12-30 15:53 UTC — Prove conditional measurability of the switched pair multiplier
 
 Part B, Cut.CutSwitchMeas. Cutoff measurability suffices for the joint switch construction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:53 UTC — Sum the conditional two-visit means
+
+Part B, Cut.TwoVisitMean. cut_twoVisit_mean uses explicit separate hypotheses for the three-label and four-label terms. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
