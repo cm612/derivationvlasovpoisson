@@ -118,6 +118,7 @@ public import RieszChaos.ProofsB.S10.OneRow.M1R1MomentNoAlphaMax
 public import RieszChaos.ProofsB.S10.OneRow.M1S10AssemblyRow
 public import RieszChaos.ProofsB.S10.OneRow.M1R1RowUniformMain
 public import RieszChaos.ProofsB.S10.OneRow.M1S10ClosureRow
+public import RieszChaos.ProofsB.S10.OneRow.M1UniformAssemblyRow
 public import RieszChaos.ProofsB.S11.Weighted.WeightedCoulomb
 public import RieszChaos.ProofsB.S11Main
 public import RieszChaos.ProofsB.S11.Fields.SoftRegular
