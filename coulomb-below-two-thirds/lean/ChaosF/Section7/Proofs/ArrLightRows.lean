@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.RestartDefs
 public import ChaosF.Section6.Proofs.CoarseRowsKernel
 public import ChaosF.Section6.Proofs.CoarseFirstRows
@@ -129,7 +130,7 @@ theorem arr_light_rows (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha :
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hpos := hsetup.env.data.pad_pos
     exact ⟨by linarith [hsetup.ok.start, hsetup.mem.1], by linarith [hsetup.ok.stop,hsetup.mem.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hsetup.env.data.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hsetup.env.data.toDensData s hs).1
   have hτ := (hp N (by omega) hsetup.two).1
   have hm : Measurable (Function.uncurry (arr_light_kernel F N s)) :=
     measurable_const.min ((coarseBC_meas s P Bs T pad Cf cf hsetup hτ).1.div_const _)

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.StgSrcC
 public import ChaosF.Section7.Proofs.MktFourCls
 
@@ -74,7 +75,7 @@ theorem sts_quad_mass (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
   have hI3 : Icc t₁ t₂ ⊆ paddedWindow F.E.T pad := fun j hj =>
     hw j ⟨by linarith [hj.1], by linarith [hj.2]⟩
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+    (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hp : MeasurableSet {x : Phase × Phase | ∃ t ∈ Icc a₁ b₁,
       ‖(F.E.φ t s x.1).1 - (F.E.φ t s x.2).1‖ ≤ 20 * scRf N ∧
       ‖(F.E.φ t s x.1).2 - (F.E.φ t s x.2).2‖ ≤ 8 * logScale N ^ 2} :=

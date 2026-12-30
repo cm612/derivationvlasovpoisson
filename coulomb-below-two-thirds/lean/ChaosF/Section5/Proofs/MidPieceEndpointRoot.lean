@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidEndpointList
 public import ChaosF.Section5.Proofs.MidEndpointAbsorb
 public import ChaosF.Section5.Proofs.WeightedError
@@ -163,7 +164,7 @@ theorem piece_endpoint_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
   have hShift (i : Fin N) : fin I E Z true i=fin I E Z false i+bracket (scH N) (e i) := by rw [←hI.1]; exact hshift i
   have hFin : fin I E Z true=Z I.b := by
     funext i
-    exact hE.flow.self _ (RepulsiveChaos.stop_padded hE.data.toRepulsive htE) _
+    exact hE.flow.self _ (dns_stop_padded hE.data.toDensData htE) _
   refine ⟨S₁,hS₁.trans hSw,hList',?_⟩
   intro S' hS' hSlist
   have hS'w := hS'.trans hS₁

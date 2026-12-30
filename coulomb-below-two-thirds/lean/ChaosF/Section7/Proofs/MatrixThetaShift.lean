@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixReferenceMeans
 public import ChaosF.Section7.Proofs.ArrTubeSetup
 public import ChaosF.Section7.Proofs.ArrTubeNet
@@ -21,8 +22,8 @@ theorem matrix_theta_shift {N : ℕ} {F : Pred} {s pad Cf cf : ℝ}
   have hcont (a : Phase) : ContinuousOn (u a) J := by
     have hpath (w : Phase) : ContinuousOn (fun t=>F.E.φ t s w) J := by
       intro t ht
-      exact (h.env.flow.deriv _ (RepulsiveChaos.stop_padded h.env.data.toRepulsive (h.in_time h.time))
-        t (RepulsiveChaos.stop_padded h.env.data.toRepulsive (h.in_time ht)) w).continuousAt.continuousWithinAt
+      exact (h.env.flow.deriv _ (dns_stop_padded h.env.data.toDensData (h.in_time h.time))
+        t (dns_stop_padded h.env.data.toDensData (h.in_time ht)) w).continuousAt.continuousWithinAt
     unfold u
     exact ((continuousOn_const.add (((continuous_fst.comp_continuousOn (hpath a)).sub
       (continuous_fst.comp_continuousOn (hpath y))).norm)).pow 3).inv₀

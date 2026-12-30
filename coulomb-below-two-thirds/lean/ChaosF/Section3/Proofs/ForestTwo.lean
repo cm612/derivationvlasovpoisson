@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.ForestTwoSum
 public import ChaosF.Section3.Proofs.ForestTwoDet
 public import ChaosF.Section3.Proofs.ForestOne
@@ -134,7 +135,7 @@ lemma fo2_lik_one (N : ℕ) (hN : 1 ≤ N) : 1 ≤ likelihoodScale N := by
 
 /-- The second forest estimate with the constant `γ` depending only on `m, m₀`. -/
 theorem fo_two (T pad Cf cf : ℝ) (m m₀ : ℕ) : ∃ γ : ℝ, 0 < γ ∧ ∀ a K C₁ Λ₀ : ℝ, 0 < a → 0 < K →
-    1 ≤ C₁ → 0 < Λ₀ → ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    1 ≤ C₁ → 0 < Λ₀ → ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood (a + 1) 1 (RepulsiveChaos.productLaw f t₀ N) G ∧
@@ -171,7 +172,7 @@ theorem fo_two (T pad Cf cf : ℝ) (m m₀ : ℕ) : ∃ γ : ℝ, 0 < γ ∧ ∀
   have hlik1 : 1 ≤ likelihoodScale N := fo2_lik_one N (by omega)
   have hk0 : 0 ≤ k := (zero_le_one.trans hlik1).trans hk1
   obtain ⟨hprob, hprodEq⟩ :=
-    RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)
+    dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) := hprob
   have hprodN : RepulsiveChaos.productLaw f t₀ N =
       Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) := hprodEq N
@@ -271,7 +272,7 @@ theorem fo_two (T pad Cf cf : ℝ) (m m₀ : ℕ) : ∃ γ : ℝ, 0 < γ ∧ ∀
 /-- The two forest estimates, combined from `fo_one` and `fo_two`. -/
 theorem forest_counts_proof (T pad Cf cf : ℝ) (m m₀ : ℕ) :
     ∃ γ : ℝ, 0 < γ ∧ ∀ a K C₁ Λ₀ : ℝ, 0 < a → 0 < K → 1 ≤ C₁ → 0 < Λ₀ →
-      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (RepulsiveChaos.productLaw f t₀ N) G ∧ ∀ Z ∈ G,

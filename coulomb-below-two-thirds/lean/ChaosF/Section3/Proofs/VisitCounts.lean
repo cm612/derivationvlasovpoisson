@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.VisitTwo
 public import ChaosF.Section3.SamplingDefs
 public import ChaosF.Section3.Proofs.VisitCountsOmit
@@ -224,7 +225,7 @@ lemma vc_Hit₂_small {φ : ℝ → ℝ → Phase → Phase} {t₀ K : ℝ} {N m
 
 
 /-- The simultaneous counts for fixed `K`, `m`: the family `vc_Gam` and the omission lemma. -/
-lemma vc_G {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma vc_G {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {K : ℝ} (hK : 0 < K) {m N : ℕ} (hN : 2 ≤ N)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -401,7 +402,7 @@ lemma vc_G {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad
 
 /-- The simultaneous visit counts (`visit_counts` in `ChaosF/Section3/Sampling.lean`, L1494-1552). -/
 theorem visit_counts_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∀ K : ℝ, 0 < K → ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ Ca : ℝ, 0 < Ca ∧ ∀ K : ℝ, 0 < K → ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
         ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ VisitOK φ t₀ Z O m K C := by
   refine ⟨2 * a + 2, by linarith, ?_⟩
@@ -459,10 +460,10 @@ theorem visit_counts_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
     rw [Real.log_exp] at h
     exact h
   haveI hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).1
   have hprodEq : RepulsiveChaos.productLaw f t₀ N =
       Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).2 N
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).2 N
   have hpr := hprob f hf φ hφ N hN1 t₀ ht
   obtain ⟨G, hGm, hGbd, hGvis⟩ := vc_G hf hφ ht hK hN2 hH1 hHpad hHg hH0 hdN
     (RepulsiveChaos.markLaw f t₀) hCv hpr.1 hpr.2 ((2 * a + 2) * likelihoodScale N)

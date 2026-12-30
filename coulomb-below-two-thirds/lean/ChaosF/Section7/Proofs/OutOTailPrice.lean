@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailScale
 public import ChaosF.Section7.Proofs.OutOTailCombine
 
@@ -47,7 +48,7 @@ theorem out_o_tail_price (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
     exact max_le (by positivity) ((sub_le_self _ (by positivity)).trans (hb Z x))
   let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' b)
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts h.data.toRepulsive _ (miss_padded h ht (miss_from_mem ht b))).1
+    (dns_markLaw_facts h.data.toDensData _ (miss_padded h ht (miss_from_mem ht b))).1
   let X := out_o_tail_Z F.E L.I b χ (rr L) w J
   let Y := out_o_tail_Z F.E L.I b χ (out_o_far N) w J
   let D := out_o_diff F.E L.I b χ (rr L) (out_o_far N) w J

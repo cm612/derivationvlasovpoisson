@@ -33,7 +33,7 @@ lemma rx_g_int {n : ℕ} (D : Block n) (hD : D.Physical T pad f) (hn : 2 ≤ n) 
   exact (intervalIntegrable_iff_integrableOn_Icc_of_le h12).2 hgI
 
 /-- The impulse of one partner, uniformly: zero when `j` is never a partner on the window. -/
-lemma rx_gj_bound {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_gj_bound {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (h12 : t₁ ≤ t₂) (h2 : t₂ ≤ D.tf) (i : Fin n) (hi : t₂ ≤ H.entry D i)
@@ -104,7 +104,7 @@ lemma rx_L_le {n : ℕ} (hn : 2 ≤ n) : 2 * logScale n ^ 2 ≤ (n : ℝ) ^ 5 :=
   nlinarith [mul_le_mul_of_nonneg_left h3 h4]
 
 /-- Dyadic bound for the impulse `crossI` on `[t₁,t₂]`, with threshold `b` for the partner speeds. -/
-lemma rx_I_gen {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_I_gen {Cf cf K CR : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (R : RefTests D.φ D.t₀ D.β D.k (D.γ 0) D.m₀ K CR D.O)

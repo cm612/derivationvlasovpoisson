@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidSquareRows
 public import ChaosF.Section5.Proofs.CoefEnvelopeEvent
 public import ChaosF.Section5.Proofs.CentralEdgeFinalHelpers
@@ -31,7 +32,7 @@ theorem mid_small_squares_event (T pad Cf cf a CM : ℝ) (hp : 0<pad) (hCf : 0<C
   intro E hE hET N hNN hN t ht U F
   let μ := markLaw E.f t
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1,hET],by linarith [ht.2,hET]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hn1 : 1≤(N:ℝ) := by exact_mod_cast (show 1≤N by omega)
   have hh : 0<scH N := Real.rpow_pos_of_pos hn _

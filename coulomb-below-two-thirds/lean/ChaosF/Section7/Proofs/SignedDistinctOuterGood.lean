@@ -49,7 +49,7 @@ theorem signed_distinct_outer_good (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T 
   obtain ⟨hNd,hNk,hNf,hNb,hNl⟩ :
       Nd≤N ∧ Nk≤N ∧ Nf≤N ∧ Nb≤N ∧ Nl≤N := by
     simpa only [N,max_le_iff] using hN₀
-  have hT : ChaosData T pad Cf cf F.E.f := by rw [←h.time]; exact h.env.data
+  have hT : BaseData T pad Cf cf F.E.f := by rw [←h.time]; exact h.env.data
   have hs : L.I.a∈Icc 0 T := ⟨h.ok.start.trans h.mem.1,
     (h.mem.2.trans h.ok.stop).trans_eq h.time⟩
   have hpad₀ := hT.pad_pos

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.Defs
 public import ChaosF.Setting.Basic
 public import ChaosF.Section5.Proofs.TangentFlowC3
 public import ChaosF.Section5.Proofs.IntegralJets
@@ -38,7 +39,7 @@ noncomputable def spatialSlice1 (f : ℝ → Phase → ℝ) (t : ℝ) (v : Pos) 
 noncomputable def spatialSlice2 (f : ℝ → Phase → ℝ) (t : ℝ) (v : Pos) := fderiv ℝ (spatialSlice1 f t v)
 noncomputable def spatialSlice3 (f : ℝ → Phase → ℝ) (t : ℝ) (v : Pos) := fderiv ℝ (spatialSlice2 f t v)
 
-lemma density_slice_smooth {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+lemma density_slice_smooth {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) :
     ContDiff ℝ ∞ (f t) := by
   have h := hf.smooth.comp (s:=univ) (((contDiff_const (c:=t)).prodMk contDiff_id).contDiffOn)
@@ -47,7 +48,7 @@ lemma density_slice_smooth {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : C
 
 /-- Jointly smooth derivatives with respect to the spatial slot only, on
 the padded time window. This uses partial, not total time derivatives. -/
-lemma spatialSlice_joint {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) :
+lemma spatialSlice_joint {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) :
     let U := (paddedWindow T pad ×ˢ (univ : Set Pos)) ×ˢ (univ : Set Pos)
     ContDiffOn ℝ ∞ (fun p : (ℝ×Pos)×Pos => spatialSlice f p.1.1 p.1.2 p.2) U ∧
     ContDiffOn ℝ ∞ (fun p : (ℝ×Pos)×Pos => spatialSlice1 f p.1.1 p.1.2 p.2) U ∧
@@ -70,7 +71,7 @@ lemma spatialSlice_joint {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : Cha
   exact ⟨hF,hF₁,hF₂,hF₃⟩
 
 /-- Uniform spatial slice bounds, including the third derivative. -/
-lemma spatialSlice_bounds {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+lemma spatialSlice_bounds {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) (x v : Pos) :
     let B := C*Real.exp (-c*(‖x‖+‖v‖))
     ‖spatialSlice f t v x‖ ≤ B ∧ ‖spatialSlice1 f t v x‖ ≤ B ∧

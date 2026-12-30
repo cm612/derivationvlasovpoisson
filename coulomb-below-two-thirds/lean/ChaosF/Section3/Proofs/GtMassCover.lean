@@ -15,7 +15,7 @@ open ChaosF S3
 
 /-- Two hits at a mesh point `tk` with launch velocities within `R`: their reference positions are
 within `22 r` and their reference velocities within `(4 + 5 Cf) R`. -/
-lemma gm_ball_pair (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_ball_pair (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (z0 : Phase) (w0 : Pos) (R r tk : ℝ) (hR : 0 ≤ R) (hr : 0 ≤ r) (hrR : r ≤ R / 10)
     (htk0 : 0 ≤ tk) (htk1 : tk ≤ 1) (htkw : tk ≤ pad / 2) (hsmall : Cf * tk ^ 2 ≤ 1 / 4)
@@ -61,7 +61,7 @@ lemma gm_ball_pair (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
 
 /-- The ball box: the hits near a mesh point with launch velocities in the ball about `w0` lie in one
 box of position radius `22 r` and velocity radius `(4 + 5 Cf) R`. -/
-lemma gm_ball_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_ball_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (z0 : Phase) (w0 : Pos) (R r tk : ℝ) (hR : 0 ≤ R) (hr : 0 ≤ r) (hrR : r ≤ R / 10)
     (htk0 : 0 ≤ tk) (htk1 : tk ≤ 1) (htkw : tk ≤ pad / 2) (hsmall : Cf * tk ^ 2 ≤ 1 / 4) :
@@ -102,7 +102,7 @@ lemma gm_sum_const (m : ℕ) (Y : ℝ) (hY : 0 ≤ Y) :
     ← ENNReal.ofReal_mul (Nat.cast_nonneg m)]
 
 /-- The `gS` covering by the mesh, each box bounded by `gm_box_min`. -/
-lemma gm_gS_sum (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_gS_sum (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (H : ℝ) (hHp : H ≤ pad / 8)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (z0 : Phase) (s l B U V K δ : ℝ) (hs : 0 ≤ s) (hl : 0 ≤ l)
     (hsl : s + l ≤ 3 * H) (hB : 0 < B) (hBU : B ≤ U) (hV : 0 < V) (hrV : B / 10 ≤ V)
@@ -134,7 +134,7 @@ lemma gm_gS_sum (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData 
     (by linarith) (by linarith)
 
 /-- The `gV` covering by the mesh, each box bounded by `gm_ball_box`. -/
-lemma gm_gV_sum (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_gV_sum (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (H : ℝ) (hHp : H ≤ pad / 8)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (z0 : Phase) (w0 : Pos) (R : ℝ) (s l B U V K δ : ℝ)
     (hs : 0 ≤ s) (hl : 0 ≤ l) (hsl : s + l ≤ 3 * H) (hB : 0 < B) (hBU : B ≤ U) (hBR : B ≤ R)

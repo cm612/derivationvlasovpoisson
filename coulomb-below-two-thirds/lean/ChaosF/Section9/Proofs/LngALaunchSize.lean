@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngALaunchRare
 public import ChaosF.Section9.Proofs.LngALaunchCover
 public import ChaosF.Section9.Proofs.LngCLaunchCut
@@ -15,7 +16,7 @@ open RepulsiveChaos (productLaw markLaw)
 
 theorem lngA_launch_size (T pad Cf cf a : ℝ) (ha : 0 < a) (d : ℕ)
     (hd : 2 ≤ (d : ℝ) * (62*eta)) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f →
+    ∃ Ca : ℝ, 0 < Ca ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
@@ -24,7 +25,7 @@ theorem lngA_launch_size (T pad Cf cf a : ℝ) (ha : 0 < a) (d : ℕ)
   obtain ⟨B,hB,N₀,h₀⟩ := lngA_launch_rare a (C^d) ha (by positivity) d
   refine ⟨B * ((d : ℝ)+1), by positivity, N₀, ?_⟩
   intro f hf φ hφ N hN₀ hN t₀ ht
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)
   letI : IsProbabilityMeasure (markLaw f t₀) := hν
   have hmass := lngA_launch_mean hN C hC hd (markLaw f t₀) (hb f hf φ hφ N hN t₀ ht)
   obtain ⟨G,hG,hU⟩ := h₀ N hN₀ hN (markLaw f t₀) _ hmass

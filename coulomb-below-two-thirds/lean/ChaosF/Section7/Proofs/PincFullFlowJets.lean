@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 constant may depend on v, but not the actual travel time a≤v. -/
 theorem pinc_full_flow_jets (C v : ℝ) (hC : 0≤C) (hv : 0<v) (hv1 : v≤1) :
     ∃ K : ℝ, 0<K ∧ ∀ {T pad c : ℝ} {f : ℝ→Phase→ℝ} {φ : ℝ→ℝ→Phase→Phase},
-      ChaosData T pad C c f→ReferenceFlow T pad f φ→∀ s,
+      BaseData T pad C c f→ReferenceFlow T pad f φ→∀ s,
       s∈paddedWindow T pad→(∀ σ∈Icc (0:ℝ) 1,s+v*σ∈Icc (-pad/2) (T+pad/2))→
       ∀ a∈Icc (0:ℝ) v,
         ContDiff ℝ 3 (φ (s+a) s) ∧

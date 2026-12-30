@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.GtOmitBase
 public import ChaosF.Section3.Proofs.GtOmitVel
 public import ChaosF.Section3.Proofs.GtGridValid
@@ -103,7 +104,7 @@ lemma gvC_pi_one (μ : Measure Phase) [IsProbabilityMeasure μ] (S : Set Phase) 
 /-- The positive-`pad` case of `gg_omit_vel`. -/
 theorem gg_omit_vel_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (e : ℝ) (he : e < 0) :
     ∃ b : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ C₀ : ℝ, 0 < C₀ → ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood (a + 1) 1 (RepulsiveChaos.productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
@@ -131,7 +132,7 @@ theorem gg_omit_vel_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (e : �
     have := hK N hNK
     rwa [sub_zero] at this
   obtain ⟨Γ, Δ, hΓcard, hΔcard, hgrid'⟩ := hgrid f hf φ hφ N hNg t₀ ht₀
-  obtain ⟨hprob, hprodEq⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht₀)
+  obtain ⟨hprob, hprodEq⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht₀)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) := hprob
   -- the types: pairs of a grid test and a velocity ball, with small weight
   set F : Finset (GTest × (Pos × ℝ)) := (Γ ×ˢ Δ).filter fun q =>
@@ -236,7 +237,7 @@ theorem gg_omit_vel_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (e : �
 /-- **The velocity balls of one label** (`gg_omit_vel`). -/
 theorem gg_omit_vel (T pad Cf cf a : ℝ) (ha : 0 < a) (e : ℝ) (he : e < 0) :
     ∃ b : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ C₀ : ℝ, 0 < C₀ → ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood (a + 1) 1 (RepulsiveChaos.productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedPhysicalErrorBudget
 public import ChaosF.Section7.Proofs.SignedCoarseVectorBias
 public import ChaosF.Section7.Proofs.SignedCoarseBiasScale
@@ -72,7 +73,7 @@ theorem signed_outer_impulse_error_four (T pad Cf cf K Cδ Cfar : ℝ)
   let ℓ := logScale N
   let q := charge N
   haveI : IsProbabilityMeasure μ := hprob
-  haveI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive L.I.a ha).1
+  haveI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts h.env.data.toDensData L.I.a ha).1
   have hN₁ : 1 ≤ N := by omega
   have hq : 0 < q := by unfold q charge; positivity
   have hh : 0 < L.I.h := by rw [hOuter.1]; unfold sch1 powScale; positivity

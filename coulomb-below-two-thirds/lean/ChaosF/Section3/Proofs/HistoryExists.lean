@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.Proofs.HistoryStep
 
 /-! # Part F, Section 3: existence of a history (FILE 5 of the history proof)

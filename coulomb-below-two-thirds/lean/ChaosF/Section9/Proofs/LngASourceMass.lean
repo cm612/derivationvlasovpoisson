@@ -24,7 +24,7 @@ private lemma lngA_source_mono {N m m' : ℕ} (hN : 1 ≤ (N : ℝ)) (hm : m ≤
     ⟨hlo.trans (hτ.poly x hx).1, (hτ.poly x hx).2.trans hhi⟩⟩
 
 theorem lngA_source_mass (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ K : ℝ, 1 ≤ K → ∀ m : ℕ,
       ∀ τ : VisitTest, lngA_GridOk φ t₀ (sc xT N) N m τ → ∀ y D' : ℝ,

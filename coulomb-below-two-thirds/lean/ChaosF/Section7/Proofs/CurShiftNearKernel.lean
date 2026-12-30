@@ -54,7 +54,7 @@ for every centre and every reference time. -/
 theorem cur_shift_near_instant_mass {χ ζ : ℝ→ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {Bs : ℕ→ℝ} {KR : Pos→Pos} {ε r R : ℝ} (hKR : IsTrunc Bs R KR)
     (hε : 0<ε) (hR : 0<R) (hr : 0<r) (hRr : R≤r/16) (hεr : ε≤r/16)
-    {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : RepulsiveChaos.RepulsiveData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t∈paddedWindow T pad) (z : Pos) :
     (∫ w : Phase,‖KR (z-w.1)-outForce χ ζ ε r (z-w.1)‖ ∂markLaw f t)≤
       (max 0 (Bs 0)+4)*RepulsiveChaos.rhoBound Cf cf*(3*RepulsiveChaos.ballVol)*r := by

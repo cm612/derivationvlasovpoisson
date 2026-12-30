@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrRepeatFubini
 public import ChaosF.Section7.Proofs.ArrRepeatGrid
 public import ChaosF.Section7.Proofs.ArrRepeatShell
@@ -80,7 +81,7 @@ theorem arr_rep_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
   let μ := RepulsiveChaos.markLaw F.E.f s
   let V := arr_probe_coarse N (n:=0) F s L.I.b L.T'
     (arr_rep_speed F L b (n:=0) (8*logScale N^2))
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hs.env.data.toRepulsive s hs.padded).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hs.env.data.toDensData s hs.padded).1
   have hp := (hwin F N s (by omega) h).1
   have hV : MeasurableSet V := arr_probe_coarse_meas s P Bs T pad Cf cf h hp _ _ _ hspd
   let U := 2*logScale N^2

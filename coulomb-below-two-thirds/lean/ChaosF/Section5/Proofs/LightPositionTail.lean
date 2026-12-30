@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Level0.Proofs.RowSum
 public import ChaosF.Section4.Proofs.SpeedTail
 
@@ -10,15 +11,15 @@ open scoped ENNReal
 /-- Exponential spatial moment from the density decay (with no
 velocity/position exchange of the PDE). -/
 theorem light_position_moment (T pad Cf cf : ℝ) (hCf : 0 < Cf) (hcf : 0 < cf) :
-    ∃ K : ℝ,0 ≤ K ∧ ∀ f : ℝ→Phase→ℝ,ChaosData T pad Cf cf f→∀ t∈Icc 0 T,
+    ∃ K : ℝ,0 ≤ K ∧ ∀ f : ℝ→Phase→ℝ,BaseData T pad Cf cf f→∀ t∈Icc 0 T,
       Integrable (fun z : Phase=>Real.exp (cf/2*‖z.1‖)) (RepulsiveChaos.markLaw f t) ∧
       (∫ z,Real.exp (cf/2*‖z.1‖) ∂(RepulsiveChaos.markLaw f t)) ≤ K := by
   let K := Cf*((∫ x : Pos,Real.exp (-(cf/2)*‖x‖))*∫ v : Pos,Real.exp (-cf*‖v‖))
   have hK : 0 ≤ K := mul_nonneg hCf.le (mul_nonneg (integral_nonneg fun _=>Real.exp_nonneg _) (integral_nonneg fun _=>Real.exp_nonneg _))
   refine ⟨K,hK,?_⟩
   intro f hf t ht
-  have htW := RepulsiveChaos.stop_padded hf.toRepulsive ht
-  have hcont := (RepulsiveChaos.density_continuous hf.toRepulsive htW).measurable
+  have htW := dns_stop_padded hf.toDensData ht
+  have hcont := (dns_density_continuous hf.toDensData htW).measurable
   have hnn := fun z=>(hf.positive t htW z).le
   have hbd : Integrable (fun z : Phase=>Cf*(Real.exp (-(cf/2)*‖z.1‖)*Real.exp (-cf*‖z.2‖))) := by
     rw [Measure.volume_eq_prod]
@@ -48,7 +49,7 @@ theorem light_position_moment (T pad Cf cf : ℝ) (hCf : 0 < Cf) (hcf : 0 < cf) 
 /-- A product-law count of terminal marks outside the logarithmic
 position box. -/
 theorem light_position_event (T pad Cf cf a : ℝ) (hCf : 0 < Cf) (hcf : 0 < cf) (ha : 0 < a) :
-    ∃ C : ℝ,0 < C ∧ ∃ N₀ : ℕ,∀ f : ℝ→Phase→ℝ,ChaosData T pad Cf cf f→∀ N ≥ N₀,2 ≤ N→∀ t∈Icc 0 T,
+    ∃ C : ℝ,0 < C ∧ ∃ N₀ : ℕ,∀ f : ℝ→Phase→ℝ,BaseData T pad Cf cf f→∀ N ≥ N₀,2 ≤ N→∀ t∈Icc 0 T,
       ∃ G : Set (Config N),SampleGood a 1 (productLaw f t N) G ∧ ∀ w∈G,
         ((univ.filter (fun i=>logScale N^2 < ‖(w i).1‖)).card:ℝ) ≤ C*likelihoodScale N := by
   obtain ⟨K,hK,hMom⟩ := light_position_moment T pad Cf cf hCf hcf
@@ -66,7 +67,7 @@ theorem light_position_event (T pad Cf cf a : ℝ) (hCf : 0 < Cf) (hcf : 0 < cf)
     unfold L logScale RepulsiveChaos.logScale
     exact (Real.le_log_iff_exp_le (by positivity)).2 (hN₀.trans (hn'.trans (by linarith)))
   let μ := RepulsiveChaos.markLaw f t
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t (RepulsiveChaos.stop_padded hf.toRepulsive ht)).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t (dns_stop_padded hf.toDensData ht)).1
   let V := fun z : Phase=>if L^2 < ‖z.1‖ then (1:ℝ) else 0
   have hVm : Measurable V := measurable_const.piecewise (measurableSet_lt measurable_const measurable_fst.norm) measurable_const
   have hVb (z : Phase) : 0 ≤ V z ∧ V z ≤ 1 := by unfold V; split <;> norm_num

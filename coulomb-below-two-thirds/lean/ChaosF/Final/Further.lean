@@ -175,13 +175,19 @@ theorem main_thermal_further (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (h�
       FluxConclusion ζ β T C f N hN ∧ ∀ φ : ℝ → Phase → ℝ, WeakTest T pad K₀ φ →
         (productLaw f 0 N) {Z₀ : Config N | ¬ WeakGood ζ β T C f φ Z₀} ≤
           ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) ∧
-        SignedFluxConclusion ζ β T C f φ N hN := by
-  sorry
+        SignedFluxConclusion ζ β T C f φ N hN :=
+  (thermal_all ζ hζ β hβ γ T pad C₀ c₀ K₀ hγ hT hpad hC hc hK₀).2.2.2.1
 
 /-- The fluctuations under the thermal condition. -/
 theorem main_thermal_clt (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (γ T pad C₀ c₀ : ℝ) (hγ : 0 < γ)
     (f : ℝ → Phase → ℝ) (hf : ThermalData γ T pad C₀ c₀ f) (hf' : ExtraRegularity T pad f) : CltConclusion ζ β T pad f := by
-  sorry
+  have he : ChaosF.Proofs.adj_WeakTest = WeakTest := by
+    funext T pad K φ
+    exact propext ⟨fun h => { h with }, fun h => { h with }⟩
+  have h := (thermal_all ζ hζ β hβ γ T pad C₀ c₀ 1 hγ hf.T_pos hf.pad_pos hf.C_pos hf.c_pos one_pos).2.2.2.2 f hf hf'
+  unfold ChaosF.Proofs.clt_Conclusion ChaosF.Proofs.adj_AdjointSolution at h
+  rw [he] at h
+  exact h
 
 /-- `exp(-√(1+|x|²) - γ|v|²/2 + ψ(x,v))` (not normalised). -/
 noncomputable def thermalWeight (γ : ℝ) (ψ : Phase → ℝ) (z : Phase) : ℝ :=

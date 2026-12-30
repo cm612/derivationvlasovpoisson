@@ -12,7 +12,7 @@ open scoped ENNReal
 sum costs one inverse-square/inverse-cube price per shell pair.
 The fixed centre of each factor can be a different tree vertex. -/
 theorem signed_repeated_suffix_cost {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b c d : ℝ} (ha : a ∈ paddedWindow T pad) (hbc : b ≤ c) (hcd : c ≤ d)
     (hW : Icc b d ⊆ paddedWindow T pad) (hsmall : Cf*(d-b)^2 ≤ 1/4)
     (μ : Measure Phase) [SFinite μ] (K q Q : ℝ) (hK : 0 ≤ K) (hq : 0 ≤ q) (hQ : 0 ≤ Q)

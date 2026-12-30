@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurCapScale
 public import ChaosF.Section7.Proofs.CurReceiverScales
 public import ChaosF.Section2.Proofs.ExtKernel
@@ -60,7 +61,7 @@ theorem cur_receiver_displacement {F : Pred} {N : ℕ} (L : Restart N) (P : Prof
     dsimp [l] at hlow
     dsimp [u] at hhigh
     exact ⟨by linarith [hF.env.data.pad_pos],by linarith [hF.env.data.pad_pos]⟩
-  have hEc := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive clamp
+  have hEc := dns_reference_clamped_field hF.env.data clamp
     (continuous_const.min (continuous_const.max continuous_id)) hclamp
   have hE : ContinuousOn E W := by
     apply (hEc.continuousOn.comp (continuousOn_id.prodMk (hpath i).fst) (fun _ _=>mem_univ _)).congr

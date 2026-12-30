@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CoarseForestScales
 public import RepulsiveChaos.Step.Rest.SpeedTailProduct
 
@@ -11,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- Exponential speed-tail moment under a dominated probability law.
 The baseline one is preserved by applying domination only to w-1. -/
 theorem coarse_speed_moment {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) (s : ℝ) (hs : s ∈ Icc 0 T)
+    (hf : BaseData T pad Cf cf f) (s : ℝ) (hs : s ∈ Icc 0 T)
     (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)
     (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s) (R : ℝ) :
     let M := Cf*((∫ x : Pos, Real.exp (-cf*‖x‖))*∫ v : Pos, Real.exp (-(cf/2)*‖v‖))
@@ -20,9 +21,9 @@ theorem coarse_speed_moment {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   intro M w
   let ν := RepulsiveChaos.oneLaw f s
   change μ ≤ ENNReal.ofReal K • ν at hμ
-  have hsP := RepulsiveChaos.stop_padded hf.toRepulsive hs
-  haveI hν : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hsP).1
-  have hm := RepulsiveChaos.StepRest.speed_tail_moment hf.toRepulsive s hs R
+  have hsP := dns_stop_padded hf.toDensData hs
+  haveI hν : IsProbabilityMeasure ν := (dns_markLaw_facts hf.toDensData s hsP).1
+  have hm := dns_speed_tail_moment hf.toDensData s hs R
   change Integrable w ν ∧ (∫ z, w z ∂ν) ≤ 1+M*Real.exp (-(cf/4)*R) at hm
   have h1 (z : Phase) : 1 ≤ w z := by
     apply Real.one_le_exp_iff.mpr
@@ -47,7 +48,7 @@ theorem coarse_speed_moment {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 /-- Product exponential test for a speed tail, uniformly in the dominated marginal. -/
 theorem coarse_speed_product (T pad Cf cf K a : ℝ) (hCf : 0 < Cf) (hcf : 0 < cf)
     (hK : 0 ≤ K) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ s ∈ Icc 0 T,
       ∀ (μ : Measure Phase) [IsProbabilityMeasure μ], μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s →
       ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => μ) G ∧

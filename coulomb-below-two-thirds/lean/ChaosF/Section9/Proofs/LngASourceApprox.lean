@@ -24,7 +24,7 @@ private lemma lngA_source_cost_image (g : VisitTest → VisitTest) (Lst : Finset
     · rw [Finset.sum_insert hg]
       linarith
 
-theorem lngA_source_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lngA_source_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {N : ℕ} (hN : 2 ≤ N) (P : S9.Pm) (D : Block N) (hφ : ReferenceFlow T pad f D.φ)
     (ht : D.t₀ ∈ Icc 0 T)
     (hH1 : 3 * sc S9.xT N ≤ 1) (hHpad : 3 * sc S9.xT N < pad)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureOneTest
 public import ChaosF.Section5.Proofs.VisitWeightFubini
 
@@ -21,13 +22,13 @@ theorem future_one_mean (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 0<cf)
   have hD : 0<D := by positivity [sp_C0_nonneg]
   refine ⟨4*D,by positivity,?_⟩
   intro E hE hET t₀ ht₀ H hH hW r v hr hv back vel x
-  have hf : ChaosData T pad Cf cf E.f := by rw [← hET]; exact hE.data
+  have hf : BaseData T pad Cf cf E.f := by rw [← hET]; exact hE.data
   have hφ : ReferenceFlow T pad E.f E.φ := by rw [← hET]; exact hE.flow
   have ht₀W : t₀∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
   have hW' (w : ℝ) (hw : w∈Icc (-H) H) : t₀+w∈paddedWindow E.T pad := by
     rw [hET]; exact ⟨by linarith [(hW w hw).1],by linarith [(hW w hw).2]⟩
   let μ := markLaw E.f t₀
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   let g := fun y t=>futureOneIndicator E t₀ H r v back vel ((x,y),t)
   have hg : Measurable (Function.uncurry g) :=
     (future_one_indicator_meas hE ht₀W hH hW' r v back vel).comp (by fun_prop)

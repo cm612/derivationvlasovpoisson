@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureInternalScaleData
 
 @[expose] public section
@@ -35,7 +36,7 @@ theorem future_internal_data (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 
   let D' := futureJointSameKernel E t₀ h τ y r u
   let E₂ := futureJointKernel E t₀ (2*h) (2*τ) y r u V
   have ht₀W : t₀∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   have hW' (w : ℝ) (hw : w∈Icc (-(2*τ)) (2*τ)) : t₀+w∈paddedWindow E.T pad := by
     have h := hW w hw; rw [hET]; exact ⟨by linarith [h.1],by linarith [h.2]⟩
   have hWp (w : ℝ) (hw : w∈Icc (-(2*h)) (2*h)) : t₀+w∈paddedWindow T (pad/2) :=

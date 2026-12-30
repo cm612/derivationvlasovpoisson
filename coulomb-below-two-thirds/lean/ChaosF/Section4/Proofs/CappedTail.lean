@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.CappedMean
 public import RepulsiveChaos.Likelihood.Stop
 
@@ -9,9 +10,9 @@ open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem capped_phase_tail (T pad Cf cf a : ℝ) (hCf : 0<Cf) (hcf : 0<cf) (ha : 0<a) :
-    ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N≥N₀, 2≤N →
+    ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N≥N₀, 2≤N →
       ∀ t∈Set.Icc 0 T, SampleGood (a+1) 1 (productLaw f t N) {Z : Config N | ∀ i, ‖Z i‖≤(N:ℝ)^3} := by
-  obtain ⟨K,hK,hK'⟩ := RepulsiveChaos.stop_product_tail T pad Cf cf hCf hcf
+  obtain ⟨K,hK,hK'⟩ := dns_stop_product_tail T pad Cf cf hCf hcf
   obtain ⟨N₀,hN₀⟩ := exists_nat_ge (2/cf*(a+K+2))
   refine ⟨N₀,?_⟩
   intro f hf N hN hN2 t ht
@@ -34,7 +35,7 @@ theorem capped_phase_tail (T pad Cf cf a : ℝ) (hCf : 0<Cf) (hcf : 0<cf) (ha : 
   have he : Hᶜ={Z : Config N | ∃ i,(N:ℝ)^3<‖Z i‖} := by ext Z; simp [H,not_le]
   refine ⟨hHm,?_⟩
   rw [he,one_mul]
-  refine (hK' f hf.toRepulsive t ht N ((N:ℝ)^3)).trans (ENNReal.ofReal_le_ofReal ?_)
+  refine (hK' f hf.toDensData t ht N ((N:ℝ)^3)).trans (ENNReal.ofReal_le_ofReal ?_)
   calc
     _ ≤ Real.exp ((N:ℝ)*K)*Real.exp (-(cf/2)*(N:ℝ)^3) := mul_le_mul_of_nonneg_right (by linarith [Real.add_one_le_exp ((N:ℝ)*K)]) (Real.exp_pos _).le
     _ = Real.exp ((N:ℝ)*K-(cf/2)*(N:ℝ)^3) := by rw [←Real.exp_add]; congr 1; ring

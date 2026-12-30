@@ -16,7 +16,7 @@ theorem lngA_ready_sample (T pad Cf cf a : ℝ) (ha : 0 < a) (m₁ : ℕ)
     (κ₀ : ℝ) (hκ₀ : 0 < κ₀) (𝒵₀ : Finset ℝ) (h𝒵 : ∀ x ∈ 𝒵₀, 0 < x)
     (mc_min : ℕ) (Cmin : ℝ) :
     ∃ P : Pm, P.Big m₁ κ₀ 𝒵₀ ∧ mc_min ≤ P.mc ∧ Cmin ≤ P.C ∧ P.CR ≤ P.C ∧
-      ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+      ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
       ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N),

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.FrameDefs
 public import ChaosF.Section3.Proofs.MeetProb
 public import RepulsiveChaos.Likelihood.VisitProof
@@ -74,7 +75,7 @@ theorem visit_time_proof (T pad Cf cf A : ℝ) (hA : 1 ≤ A) :
       (mul_nonneg (by linarith) hr.le) hr.le
       (fun u hu => (hx z u hu).sub (hx z' u hu))
       (fun u hu => (hv z u hu).sub (hv z' u hu))
-      (fun u hu => RepulsiveChaos.repulsive_field_lipschitz hE.data.toRepulsive (hwin u hu) _ _)
+      (fun u hu => dns_repulsive_field_lipschitz hE.data (hwin u hu) _ _)
     rw [intervalIntegral.integral_of_le hτp.le,← integral_Icc_eq_integral_Ioc]
     exact hk.trans_eq (by ring)
   · refine ⟨0,?_⟩

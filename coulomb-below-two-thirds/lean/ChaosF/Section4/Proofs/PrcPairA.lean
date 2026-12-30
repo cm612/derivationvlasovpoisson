@@ -23,7 +23,7 @@ lemma prc_ball_volume (x : Pos) {ρ : ℝ} (hρ : 0 ≤ ρ) :
   simp
 
 /-- The density of `f t` is bounded by `C` on the padded window. -/
-lemma prc_density_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+lemma prc_density_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) : f t z ≤ C := by
   have h := hf.density_derivatives t ht z 0 (Nat.zero_le _)
   rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs, abs_of_pos (hf.positive t ht z)] at h
@@ -37,7 +37,7 @@ lemma prc_density_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
   nlinarith
 
 /-- Transport of the reference law: the pull-back of a set by `φ s t` has the law at time `s`. -/
-lemma prc_markLaw_pre {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma prc_markLaw_pre {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {s t : ℝ}
     (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad) {A : Set Phase}
     (hA : MeasurableSet A) :
@@ -49,7 +49,7 @@ lemma prc_markLaw_pre {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chao
     _ = RepulsiveChaos.markLaw f s A := by rw [hmap]
 
 /-- Mass of a product ball at time `s`, measured at time `t` through `φ s t`. -/
-lemma prc_ball_pair_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma prc_ball_pair_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {s t : ℝ}
     (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad) (x₀ v₀ : Pos)
     {ρ₁ ρ₂ : ℝ} (h1 : 0 ≤ ρ₁) (h2 : 0 ≤ ρ₂) :

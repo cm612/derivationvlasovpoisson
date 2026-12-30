@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrTubeNet
 public import ChaosF.Section7.Proofs.ArrTubeRequest
 public import ChaosF.Section7.Proofs.SignedPhysicalOccupation
@@ -44,7 +45,7 @@ theorem out_o_repeat_tw {N : ℕ} {F : Pred} {L : Restart N} {b : Bool} {pad Cf 
   have hq : 0 ≤ q := by unfold q charge scTau powScale; positivity
   have hsub : I ⊆ Icc F.α F.θ := Icc_subset_Icc hp hq'
   have hwin (t : ℝ) (ht : t ∈ Icc F.α F.θ) : t ∈ paddedWindow F.E.T pad :=
-    RepulsiveChaos.stop_padded h.env.data.toRepulsive (h.in_time ht)
+    dns_stop_padded h.env.data.toDensData (h.in_time ht)
   have hφ (a : Phase) : ContinuousOn (fun t => F.E.φ t s a) I := fun t ht =>
     (h.env.flow.deriv _ (hwin s h.time) t (hwin t (hsub ht)) a).continuousAt.continuousWithinAt
   have hd : ContinuousOn d I := ((hφ (Z i)).fst.sub (hφ (Z k)).fst).norm

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpAsm
 public import ChaosF.Section2.Proofs.ExtNorms
 public import ChaosF.Section2.Proofs.ExtKernel
@@ -23,7 +24,7 @@ theorem trp_from_padded {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad C
 theorem trp_ro_padded {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) (I : Step N)
     (ht : I.InTime E.T) (back : Bool) (u : ℝ) :
     ro_cl (I.from' back) (I.to' back) u ∈ paddedWindow E.T pad :=
-  RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back u).2
+  dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back u).2
 
 /-- The outward force against the mark law at a time `σ` of the window: `∫ ‖K_out(x − X_σ(w))‖ dμ(w) ≤ C`. -/
 theorem trp_out_flow_mean {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) (I : Step N)
@@ -49,10 +50,10 @@ theorem trp_out_flow_mean {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad
   beta_reduce at h
   rw [h]
   set x := (I.path E back σ z).1 with hx
-  have hρnn := fun y : Pos => RepulsiveChaos.spatial_nonneg hE.data.toRepulsive hσ y
-  have hρle := fun y : Pos => RepulsiveChaos.spatial_le hE.data.toRepulsive hσ y
-  have hρint := RepulsiveChaos.spatial_integrable hE.data.toRepulsive hσ
-  have hρ1 := RepulsiveChaos.spatial_integral hE.data.toRepulsive hσ
+  have hρnn := fun y : Pos => dns_spatial_nonneg hE.data.toDensData hσ y
+  have hρle := fun y : Pos => dns_spatial_le hE.data.toDensData hσ y
+  have hρint := dns_spatial_integrable hE.data.toDensData hσ
+  have hρ1 := dns_spatial_integral hE.data.toDensData hσ
   have hψint : ∫ y : Pos, (if ‖y‖ ≤ 1 then (‖y‖ ^ 2)⁻¹ else 0) = 3 * RepulsiveChaos.ballVol := by
     rw [RepulsiveChaos.integral_inv_sq_ball zero_le_one]
     ring

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutFarModulus
 public import ChaosF.Section7.Proofs.OutFarSpeed
 public import ChaosF.Section7.Proofs.OutFarRow
@@ -19,7 +20,7 @@ lemma out_mark_preserve {N : ℕ} {E : Env} {pad Cf cf s u : ℝ}
     (hE : E.Good pad Cf cf) (hs : s ∈ paddedWindow E.T pad) (hu : u ∈ paddedWindow E.T pad)
     (i : Fin N) :
     MeasurePreserving (fun Z : Config N => E.φ u s (Z i)) (productLaw E.f s N) (markLaw E.f u) := by
-  obtain ⟨hprob, heq⟩ := markLaw_facts hE.data.toRepulsive u hu
+  obtain ⟨hprob, heq⟩ := dns_markLaw_facts hE.data.toDensData u hu
   let _ := hprob
   have he : MeasurePreserving (fun Z : Config N => Z i) (productLaw E.f u N) (markLaw E.f u) := by
     rw [heq N]
@@ -76,7 +77,7 @@ theorem out_far_change_configs {N : ℕ} {χ : ℝ → ℝ} (hχ : RadialCutoff 
   have hup := out_in_pad hE hu
   have hvp := out_in_pad hE hv
   haveI : IsProbabilityMeasure (productLaw E.f s N) := by
-    obtain ⟨hprob, heq⟩ := markLaw_facts hE.data.toRepulsive s hp
+    obtain ⟨hprob, heq⟩ := dns_markLaw_facts hE.data.toDensData s hp
     let _ := hprob
     rw [heq N]
     infer_instance

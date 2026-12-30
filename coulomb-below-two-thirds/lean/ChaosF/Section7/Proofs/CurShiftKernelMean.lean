@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurShiftLocalKernels
 public import ChaosF.Section7.Proofs.CurShiftKernelTransport
 
@@ -59,7 +60,7 @@ theorem cur_shift_kernel_mean {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (h
   have hGG : 0<GG N := by unfold GG gg gz charge; positivity
   have hwin : s∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.ok.start,hL.start,hF.env.data.pad_pos],by linarith [hF.ok.stop,hL.suffix,hL.stop,hL.order,hF.env.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure (markLaw F.E.f s) := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s hwin).1
+  haveI : IsProbabilityMeasure (markLaw F.E.f s) := (dns_markLaw_facts hF.env.data.toDensData s hwin).1
   have hMc : 0≤Mc := by unfold Mc; positivity [integral_nonneg (μ:=volume) (fun v : Pos=>(Real.exp_pos (-(cf*‖v‖))).le)]
   have hMn : 0≤Mn := by unfold Mn; positivity [RepulsiveChaos.rhoBound_nonneg (cd:=cf) hF.env.data.C_pos.le,show 0≤RepulsiveChaos.ballVol by exact measureReal_nonneg]
   have hMm : 0≤Mm := by

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpNorms
 
 /-! # Part F, Section 2: the encounter bound for the time-integrated kernel (file ImpEnc)
@@ -85,7 +86,7 @@ lemma ie_min_le {y r s : ℝ} (hy : 0 < y) (hr : 0 < r) (hs : 0 < s) :
 
 /-- Transport of the two-time estimate to the marks at `a`: the flow `φ(u,a)` maps `markLaw a` to `markLaw u`, and
 `φ(v,u)∘φ(u,a) = φ(v,a)`.  Here `H2` is the two-time estimate for the marks at time `t` (`I:twotime`). -/
-lemma ie_pair_transport {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_pair_transport {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ}
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -126,7 +127,7 @@ lemma ie_R_cont {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → 
   exact (continuous_const.sub (continuous_fst.comp (im_slice_cont hφ ha hu))).norm
 
 /-- The real-valued pair estimate: `E[1{R_u ≤ y} 1{R_v ≤ r}] ≤ B · min(y³, r³, y³r³/(v-u)³)`. -/
-lemma ie_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -139,7 +140,7 @@ lemma ie_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
         ∂(RepulsiveChaos.markLaw f a) ≤
       B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (v - u) ^ 3) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hset : MeasurableSet {z' : Phase | im_R φ a z z' u ≤ y ∧ im_R φ a z z' v ≤ r} :=
     (measurableSet_le (ie_R_cont hφ ha hu z).measurable measurable_const).inter
       (measurableSet_le (ie_R_cont hφ ha hv z).measurable measurable_const)
@@ -206,7 +207,7 @@ lemma ie_b_real (k j : ℕ) :
     _ ≤ 16 * ((2 : ℝ) ^ k + (2 : ℝ) ^ j) := by linarith [key]
 
 /-- A pair term of the double sum, bounded by the `y²r²/s` form of the two-time estimate. -/
-lemma ie_term_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_term_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -313,7 +314,7 @@ lemma ie_term_int {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ �
   exact mul_le_mul h1' h2' h2 (by positivity)
 
 /-- The dyadic termwise bound `16 B (2^k + 2^j)`. -/
-lemma ie_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -353,7 +354,7 @@ lemma ie_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
     _ = 16 * B * ((2 : ℝ) ^ k + (2 : ℝ) ^ j) := by ring
 
 /-- The sum of the termwise bounds of `(a)`: `K² · 16 B / (v - u)`. -/
-lemma ie_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -365,7 +366,7 @@ lemma ie_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
     ∫ z', im_A K φ a z z' u * im_A K φ a z z' v ∂(RepulsiveChaos.markLaw f a) ≤
       (K : ℝ) ^ 2 * (16 * B / (v - u)) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have h := ie_EA_gen hφ (RepulsiveChaos.markLaw f a) ha hu hv z K (fun _ _ => 16 * B / (v - u))
     (fun k j => ie_term_a hf hφ hB H2 ha hu hv huv hvu z k j)
     (fun k j => ie_term_int hφ _ ha hu hv z k j)
@@ -374,7 +375,7 @@ lemma ie_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
   ring
 
 /-- The sum of the dyadic termwise bounds: `≤ 32 B K² 2^K`. -/
-lemma ie_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -386,7 +387,7 @@ lemma ie_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
     ∫ z', im_A K φ a z z' u * im_A K φ a z z' v ∂(RepulsiveChaos.markLaw f a) ≤
       32 * B * (K : ℝ) ^ 2 * (2 : ℝ) ^ K := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have h := ie_EA_gen hφ (RepulsiveChaos.markLaw f a) ha hu hv z K
     (fun k j => 16 * B * ((2 : ℝ) ^ k + (2 : ℝ) ^ j))
     (fun k j => ie_term_b hf hφ hB H2 ha hu hv huv hvu z k j)

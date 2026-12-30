@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailJoin
 public import ChaosF.Section7.Proofs.OutOGPair
 public import ChaosF.Section4.Proofs.PointwiseContinuity
@@ -78,7 +79,7 @@ theorem out_o_imp_point_weighted {N : ℕ} (F : Pred) (L : Restart N) (b : Bool)
   have hq₀ : 0 ≤ charge N := inv_nonneg.mpr (Nat.cast_nonneg N)
   have hp := miss_padded hE ht
   have hs := hp (miss_from_mem ht b)
-  let : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+  let : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
   have hφ (x : Phase) : ContinuousOn (fun u => F.E.φ u s x) (Icc I.a I.b) := fun u hu =>
     (hE.flow.deriv s hs u (hp hu) x).continuousAt.continuousWithinAt
   have hK : Continuous (outForce χ F.E.ζ (F.E.ε N) r) := by

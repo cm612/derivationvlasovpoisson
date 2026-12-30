@@ -10,7 +10,7 @@ small offset radius. Rescaling *after* that estimate gives the full
 factor (r^j) for each derivative in the frozen left offset. -/
 theorem frozen_reference_jets (C : ℝ) (hC : 0≤C) :
     ∃ B : ℝ, 0≤B ∧ ∀ {T pad c : ℝ} {f : ℝ → Phase → ℝ}
-      {φ : ℝ → ℝ → Phase → Phase}, ChaosData T pad C c f →
+      {φ : ℝ → ℝ → Phase → Phase}, BaseData T pad C c f →
       ReferenceFlow T pad f φ → ∀ {s v r : ℝ}, 0<v → v≤1 → 0≤r →
       s∈paddedWindow T pad → (∀ σ∈Icc (0:ℝ) 1,s+v*σ∈Icc (-pad/2) (T+pad/2)) →
       ∀ z : Phase, ∀ a ∈ Icc (0:ℝ) v,

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatMatrixConcreteMeans
 
 @[expose] public section
@@ -28,7 +29,7 @@ theorem hat_matrix_four_major_facts {N : ℕ} (F : Pred) (L : Restart N) (back :
   intro Q
   let s := L.I.from' back
   let ν := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure ν := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨hAm,_,_⟩ := matrix_coarse_weight_facts s P Bs T pad Cf cf hF hpad (μ:=ν) rfl
   obtain ⟨hBm,hB₀,_⟩ := matrix_theta_facts s P Bs T pad Cf cf hF hpad (μ:=ν) rfl
@@ -99,7 +100,7 @@ theorem hat_matrix_four_concrete_mean {N : ℕ} (F : Pred) (L : Restart N) (back
       ENNReal.ofReal ((32*coarseMassK Cf cf+1)*charge N*scTau N^2*logScale N) * ENNReal.ofReal Dn := by
   let s := L.I.from' back
   let ν := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure ν := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨hAm,_,hAmean⟩ := matrix_coarse_weight_facts s P Bs T pad Cf cf hF hpad (μ:=ν) rfl
   obtain ⟨hBm,_,hBmean⟩ := matrix_theta_facts s P Bs T pad Cf cf hF hpad (μ:=ν) rfl

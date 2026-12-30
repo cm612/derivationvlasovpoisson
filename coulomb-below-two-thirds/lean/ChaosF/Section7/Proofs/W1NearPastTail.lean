@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MktMass
 public import ChaosF.Section7.Proofs.ArrVisitMean
 public import ChaosF.Section7.Proofs.ArrBatchTest
@@ -56,7 +57,7 @@ theorem w1_near_past_tail (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad Cf cf :
       _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,←ENNReal.ofReal_natCast,←ENNReal.ofReal_mul (by positivity)]
   have hs : s∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.env.data.pad_pos,hF.ok.start,hF.mem.1],by linarith [hF.env.data.pad_pos,hF.ok.stop,hF.mem.2]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s hs).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData s hs).1
   let X := {p : Fin 2→Phase | p 0∈V ∧ w1NearPast F s a b v w (p 0) (p 1)}
   have ha' : Icc a b⊆paddedWindow F.E.T pad := by
     intro x hx

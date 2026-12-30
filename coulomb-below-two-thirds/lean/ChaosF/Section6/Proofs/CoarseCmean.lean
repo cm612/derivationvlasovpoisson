@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 velocity restriction. The restriction can be transported to the current
 velocity on the spatial support. -/
 theorem coarse_static_slow {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/8)
     (z : Phase) (R ρ u : ℝ) (hR : 0 < R) (hρ : R ≤ ρ) (hu : 0 ≤ u) (hscale : 2*C*τ*ρ ≤ u/4)

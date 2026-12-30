@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedTubeMass
 public import ChaosF.Section6.Proofs.PairCapScales
 public import ChaosF.Section3.Proofs.SparseCells
@@ -104,7 +105,7 @@ theorem arr_tube_mass (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     exact ⟨t, hsub ht, hx, hv⟩
   · intro w
     let μ := RepulsiveChaos.markLaw F.E.f s
-    have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+    have : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
     have hmass := signed_tube_mass h.env.data h.env.flow hs hwin
       (by rwa [hlen]) hy hu₀ (by rwa [hlen]) μ 1 zero_le_one (by simp [μ]) w
     change μ {z | (w,z) ∈ G} ≤ _ at hmass

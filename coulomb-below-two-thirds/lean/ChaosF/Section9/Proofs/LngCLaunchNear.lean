@@ -13,7 +13,7 @@ namespace ChaosF.Proofs
 open S3 S9 Set
 
 /-- The stated near condition is covered by a grid tube with a controlled mean. -/
-lemma lngC_launch_near {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngC_launch_near {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {N : ℕ} (hN : 2 ≤ N) (P : Pm) (D : Block N) (hφ : ReferenceFlow T pad f D.φ)
     (ht : D.t₀ ∈ Icc 0 T) (hH1 : 3 * sc xT N ≤ 1) (hHpad : 3 * sc xT N < pad)
     (hHg : max 1 Cf * (3 * sc xT N) ≤ 1 / 21) (hk : 0 < P.κ) (hk' : P.κ ≤ 1 / 100000)

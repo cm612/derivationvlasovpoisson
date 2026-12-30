@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.PiAdd
 
 @[expose] public section
@@ -25,7 +26,7 @@ theorem cap_acc_cont {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P : Prof) (B
     constructor
     · exact (by linarith : -pad < -pad/2).trans_le (le_max_left _ _)
     · exact max_lt (by linarith) ((min_le_left _ _).trans_lt (by linarith : F.E.T+pad/2 < F.E.T+pad))
-  have hfield := RepulsiveChaos.reference_clamped_field h.env.data.toRepulsive K hK hKw
+  have hfield := dns_reference_clamped_field h.env.data K hK hKw
   have hEc : ContinuousOn (fun t => E F.E.f t (F.path s Z i t).1) I := by
     apply (hfield.comp_continuousOn (continuousOn_id.prodMk (hpath i).fst)).congr
     intro t ht

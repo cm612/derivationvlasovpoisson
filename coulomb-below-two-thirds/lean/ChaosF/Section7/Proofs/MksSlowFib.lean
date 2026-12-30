@@ -256,7 +256,7 @@ theorem mks_fib_mix (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
       have := hS.env.data.pad_pos
       exact ⟨by linarith [hS.ok.start], by linarith [hS.ok.order, hS.ok.stop]⟩
     have htr := (coarse_reference_transport hS.env.data hS.env.flow hsp htp).2
-    have hbox := visit_phase_box hS.env.data.toRepulsive hS.env.flow hsp htp htr
+    have hbox := visit_phase_box hS.env.data hS.env.flow hsp htp htr
       (F.E.φ (t₁ + m * δ) s x).1 (F.E.φ (t₁ + m * δ) s y).2 (9 * scRf N) (6 * u) (by positivity) (by positivity)
     refine (measure_mono (fun z hz => ?_)).trans (hbox.trans (ENNReal.ofReal_le_ofReal ?_))
     · rw [hV] at hz

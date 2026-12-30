@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrProbeSets
 public import ChaosF.Section7.Proofs.ArrProbeWindow
 public import ChaosF.Section7.Proofs.PthWorkScales
@@ -65,7 +66,7 @@ theorem tcl_fibre' (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ
     nlinarith [mul_le_mul_of_nonneg_left hsq hCf.le]
   have hs := hw s (hwin h.mem)
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+    (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hI : Icc t₁ t₂ ⊆ paddedWindow F.E.T pad := fun j hj =>
     hw j ⟨by linarith [hj.1], by linarith [hj.2]⟩
   have hμ : RepulsiveChaos.markLaw F.E.f s ≤
@@ -240,7 +241,7 @@ theorem tcl_triple_mass' (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf 
   have hI2 : Icc t₁ t₂ ⊆ paddedWindow F.E.T pad := fun j hj =>
     hw j ⟨by linarith [hj.1], by linarith [hj.2]⟩
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+    (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hF1 : ∀ x : Phase, RepulsiveChaos.markLaw F.E.f s
       {y : Phase | ∃ t ∈ Icc a₁ b₁, ‖(F.E.φ t s x).1 - (F.E.φ t s y).1‖ ≤ 20 * scRf N ∧
         ‖(F.E.φ t s x).2 - (F.E.φ t s y).2‖ ≤ 4 * U₁} ≤

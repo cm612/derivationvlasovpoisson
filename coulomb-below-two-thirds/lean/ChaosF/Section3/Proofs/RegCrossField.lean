@@ -47,7 +47,7 @@ lemma rx_absorb0 {K C L s Z : ℝ} (hKC : K ≤ C) (h0 : 0 ≤ L ^ 4 * s * Z) :
 
 /-- The field `cross` of `RegularBounds` with exponent `4`, uniform in the window and the target. -/
 lemma rx_cross_all (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ : ℕ, ∀ CR : ℝ, 0 < CR →
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N →
       ∀ D : Block N, D.Physical T pad f → D.tf < pad → D.m₀ = m₀ →
       RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       ∀ H : Entries N, H.IsHistory D →

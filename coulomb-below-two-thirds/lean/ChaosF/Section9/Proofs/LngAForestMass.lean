@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAForestChain
 public import ChaosF.Section9.Proofs.LngAForestLoss
 public import ChaosF.Section9.Proofs.LngAForestRoot
@@ -15,7 +16,7 @@ open S3 S9 MeasureTheory Set
 open scoped ENNReal
 
 theorem lngA_fmass (T pad Cf cf κ : ℝ) (hk : 0 < κ) (m₀ : ℕ) :
-    ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ t₀ ∈ Icc 0 T,
       ∀ (N m : ℕ), N₀ ≤ N → 2 ≤ N → ∀ σ ⊆ lngA_fgrid φ t₀ N m,
       (∀ e ∈ σ, 0 < e.2) →
@@ -54,7 +55,7 @@ theorem lngA_fmass (T pad Cf cf κ : ℝ) (hk : 0 < κ) (m₀ : ℕ) :
   have hK : 1 ≤ K :=
     Real.one_le_rpow (by exact_mod_cast (show 1 ≤ N by omega)) (by positivity)
   have htpad := vc_t0_win hpad ht
-  let _ : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ htpad).1
+  let _ : IsProbabilityMeasure ν := (dns_markLaw_facts hf.toDensData t₀ htpad).1
   have hM0 : 0 ≤ M := by
     apply Finset.sum_nonneg
     intro e he

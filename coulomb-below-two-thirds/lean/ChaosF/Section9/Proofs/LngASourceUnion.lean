@@ -13,7 +13,7 @@ open S3 S9 VisitTest MeasureTheory Set
 open scoped ENNReal
 
 theorem lngA_source_union (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ K : ℝ, 1 ≤ K → ∀ m : ℕ,
       ∀ L : Finset VisitTest, (∀ τ ∈ L, lngA_GridOk φ t₀ (sc xT N) N m τ) →

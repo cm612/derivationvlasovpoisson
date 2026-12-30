@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 open S3 MeasureTheory Set
 open scoped ENNReal
 
-lemma lngA_vel_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma lngA_vel_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (s : ℝ) (hs : 0 ≤ s) (hpad : s < pad) (hsm : max 1 Cf * s ≤ 1 / 21)
     (c v : Pos) (r V : ℝ) (hr : 0 ≤ r) (hV : 0 ≤ V) :

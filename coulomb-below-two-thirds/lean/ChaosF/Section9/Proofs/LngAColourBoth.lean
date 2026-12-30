@@ -14,7 +14,7 @@ open Set S3 S9
 open RepulsiveChaos (productLaw)
 
 lemma lngA_colour_both (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) :
-    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f →
+    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ (20*a+60)*likelihoodScale N ∧

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutSmallClean
 public import ChaosF.Section7.Proofs.OutLongInputs
 public import ChaosF.Section7.Proofs.OutLongOn
@@ -70,7 +71,7 @@ theorem out_small_assemble (T pad Cf cf a : ℝ) (ha : 0<a)
   obtain ⟨Q,hQ,hq,htr'⟩ := htr E hE rfl N (by omega) hN I hs hd ht b
   let μ := RepulsiveChaos.markLaw E.f (I.from' b)
   have hfrom := miss_from_mem ht b
-  obtain ⟨hμ,hprod⟩ := RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE ht hfrom)
+  obtain ⟨hμ,hprod⟩ := dns_markLaw_facts hE.data.toDensData _ (miss_padded hE ht hfrom)
   have : IsProbabilityMeasure μ := hμ
   obtain ⟨G₁,g₁,f₁⟩ := hcov N (by omega) hN 1 le_rfl μ P hP (by simpa only [mul_one] using hp)
   obtain ⟨G₂,g₂,f₂⟩ := hcov' N (by omega) hN 1 le_rfl μ Q hQ (by simpa only [mul_one] using hq)

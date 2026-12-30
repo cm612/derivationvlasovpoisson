@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.StepDefs
 public import ChaosF.Section4.Proofs.FreeFlight
 public import ChaosF.Section4.Proofs.FreeForestTail
@@ -11,7 +12,7 @@ open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem free_encounter_prob {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (U h r : ℝ) (hU : 1 ≤ U) (hr : 0 < r) (hrh : r ≤ h) (z : Phase) :
     (RepulsiveChaos.markLaw f t) {z' | freeEncounter U r (-h) h z z'} ≤
       ENNReal.ofReal (80*coarseMassK C c*U*h*r^2) := by
@@ -42,7 +43,7 @@ set_option maxHeartbeats 600000 in
 /-- Frozen free_groups with the graph definition expanded, so that no
 open theorem in StepNodes is imported by the proof module. -/
 theorem free_groups_proof (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
-    ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N*h*r^2 ≤ (N:ℝ)^(-c₀) →
+    ∃ m₁ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N*h*r^2 ≤ (N:ℝ)^(-c₀) →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z∈G,
         ((univ.filter fun i => m₁ < (univ.filter fun j =>
           (SimpleGraph.fromRel fun i j => freeEncounter (logScale N^2) r (-h) h (Z i) (Z j)).Reachable i j).card).card:ℝ) ≤ likelihoodScale N := by
@@ -70,8 +71,8 @@ theorem free_groups_proof (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c
   refine ⟨m,max N₁ N₂,?_⟩
   intro f hf N hN hN2 t ht h r hr hrh hh hscale
   let μ := RepulsiveChaos.markLaw f t
-  have ht' := RepulsiveChaos.stop_padded hf.toRepulsive ht
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht').1
+  have ht' := dns_stop_padded hf.toDensData ht
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t ht').1
   have hn : (0:ℝ) < N := by exact_mod_cast (show 0<N by omega)
   have hn1 : (1:ℝ) ≤ N := by exact_mod_cast (show 1≤N by omega)
   have ⟨_,_,_,_,_,_,_,_,_,_,_,hlog,_⟩ := coarse_scale_bounds N hN2

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailFarScale
 public import ChaosF.Section7.Proofs.OutOTailSecond
 public import ChaosF.Section7.Proofs.OutOTailMeas
@@ -63,7 +64,7 @@ theorem out_o_tail_far (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a
   let μ := RepulsiveChaos.markLaw E.f (L.I.from' b)
   let ν := productLaw E.f (L.I.from' b) N
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts he.data.toRepulsive _ (miss_padded he ht (miss_from_mem ht b))).1
+    (dns_markLaw_facts he.data.toDensData _ (miss_padded he ht (miss_from_mem ht b))).1
   have : IsProbabilityMeasure ν :=
     inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin N => μ))
   let F (Z : Config N) := ‖out_o_tail_Z E L.I b χ d w J Z x‖

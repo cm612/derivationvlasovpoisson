@@ -20,7 +20,7 @@ theorem ball_visit_set_meas (y : ℝ) (Cs : Finset Pos) : MeasurableSet (ballVis
 
 /-- The union bound for the spatial marginal has the exact total
 volume scale card(Cs) y³, with no velocity restriction. -/
-theorem ball_visit_set_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad C c f)
+theorem ball_visit_set_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad C c f)
     {t y : ℝ} (ht : t∈paddedWindow T pad) (hy : 0<y) (Cs : Finset Pos) :
     (markLaw f t).real (ballVisitSet y Cs)≤coarseMassK C c*((Cs.card:ℝ)*y^3) := by
   have hK : 0≤coarseMassK C c := coarseMassK_nonneg C c hf.C_pos.le

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.Proofs.MxPath
 public import ChaosF.Section5.Proofs.FieldIntegralJets
 public import ChaosF.Section5.Proofs.SpatialDensityJets
@@ -19,9 +20,9 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 variable {N : ℕ}
 
 /-- The data restricted to a smaller padded window. -/
-lemma cp_cap_chaos_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+lemma cp_cap_chaos_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {T' pad' : ℝ} (hT' : 0 < T') (hp' : 0 < pad') (hsub : paddedWindow T' pad' ⊆ paddedWindow T pad) :
-    ChaosData T' pad' C c f where
+    BaseData T' pad' C c f where
   T_pos := hT'
   pad_pos := hp'
   C_pos := hf.C_pos
@@ -31,10 +32,12 @@ lemma cp_cap_chaos_sub {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
   probability := fun t ht => hf.probability t (hsub ht)
   equation := fun t ht z => hf.equation t (hsub ht) z
   density_derivatives := fun t ht z j hj => hf.density_derivatives t (hsub ht) z j hj
-  field_score_derivatives := fun t ht z j hj => hf.field_score_derivatives t (hsub ht) z j hj
+  field_derivatives := fun t ht z j hj => hf.field_derivatives t (hsub ht) z j hj
+  score_derivatives := fun t ht z j h1 hj => hf.score_derivatives t (hsub ht) z j h1 hj
+  smooth4 := hf.smooth4.mono (prod_mono hsub subset_rfl)
 
 /-- The field is continuous along the reference path (through the clamped jets of the field). -/
-lemma cp_cap_E_path {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f)
+lemma cp_cap_E_path {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f)
     {tf t₀ : ℝ} (htf : 0 ≤ tf) (hpad : tf < pad) (ht₀ : t₀ ∈ Icc 0 T) {g : ℝ → Pos}
     (hg : ContinuousOn g (Icc 0 tf)) :
     ContinuousOn (fun x => E f (t₀ + x) (g x)) (Icc 0 tf) := by
@@ -144,7 +147,7 @@ lemma cp_cap_Vf_hasDeriv {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N)
     rw [cp_cap_clamp_id (Ioo_subset_Icc_self hv)]
   exact (mx_bar_snd_hasDeriv D hD hpad j ⟨hu.1.le, hu.2.le.trans ht⟩).congr_of_eventuallyEq hev
 
-lemma cp_cap_Vf_contDiff {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma cp_cap_Vf_contDiff {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {t : ℝ} (ht : t ≤ D.tf)
     (j : Fin N) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ t) :
     ContDiffOn ℝ 1 (cp_cap_Vf D t j) (Icc a b) := by
@@ -160,9 +163,9 @@ lemma cp_cap_Vf_contDiff {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : C
   rw [cp_cap_clamp_id ⟨ha.trans hu.1, hu.2.trans hb⟩]
 
 /-- The field is bounded by the constant of the data. -/
-lemma cp_cap_E_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {x : ℝ}
+lemma cp_cap_E_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {x : ℝ}
     (hx : x ∈ paddedWindow T pad) (z : Pos) : ‖E f x z‖ ≤ C := by
-  have h := hf.field_score_derivatives x hx (z, 0) 0 (by norm_num)
+  have h := hf.field_derivatives x hx (z, 0) 0 (by norm_num)
   simp only [norm_iteratedFDeriv_zero] at h
   linarith [norm_nonneg (score f x (z, 0))]
 

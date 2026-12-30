@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.W1NearPastTail
 public import ChaosF.Section7.Proofs.W1NearOrdinary
 public import ChaosF.Section7.Proofs.ArrTubeCatalogue
@@ -37,7 +38,7 @@ theorem w1_near_catalogue_one (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad Cf 
   let μ := RepulsiveChaos.markLaw F.E.f s
   have hs : s∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.env.data.pad_pos,hF.ok.start,hF.mem.1],by linarith [hF.env.data.pad_pos,hF.ok.stop,hF.mem.2]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s hs).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData s hs).1
   let V := arr_tube_vol N y u
   let M := A*logScale N^2*V
   have hV : 0≤V := arr_tube_vol_nonneg ((Real.rpow_nonneg (Nat.cast_nonneg _) _ : 0≤scRf N).trans hy) u

@@ -440,7 +440,7 @@ theorem gm_nearfree (n : ℕ) (H C₀ : ℝ) (hH0 : 0 ≤ H) (hH1 : H ≤ 1) (hC
 /-! ## The flow equivalence: the reference flow pushes the one-mark law -/
 
 /-- For a reference flow, `z ↦ φ (t₀+s) t₀ z` is a measure-preserving bijection with inverse `φ t₀ (t₀+s)`. -/
-theorem gm_flow_equiv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+theorem gm_flow_equiv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (s : ℝ)
     (hs : t₀ + s ∈ Icc (-pad / 2) (T + pad / 2)) :
     ∃ e : Phase ≃ᵐ Phase, (⇑e = φ (t₀ + s) t₀) ∧ MeasurePreserving e volume volume := by

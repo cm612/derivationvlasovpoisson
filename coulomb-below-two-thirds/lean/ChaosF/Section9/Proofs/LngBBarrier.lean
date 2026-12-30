@@ -45,7 +45,7 @@ lemma lngB_barrier (S : Finset (Fin N)) {a t : ℝ} (ha : 0 < a) (V : Fin N → 
   have hax : x ∈ A := mem_iUnion₂.mpr ⟨k, hk, ⟨hx.1, hx.2.trans hwt⟩, hx'.ge⟩
   exact (not_lt.mpr (csInf_le hb hax)) (hlt.trans_le hw.2)
 
-theorem lngB_fast_group (hN : 2 ≤ N) (hf : ChaosData T pad Cf cf f)
+theorem lngB_fast_group (hN : 2 ≤ N) (hf : BaseData T pad Cf cf f)
     (D : Block N) (hD : Physical D T pad f) (hpad : D.tf < pad)
     (P : Pm) (hforce : ForceTests P D f) (H : Entries N) (hh : IsHistory D H)
     {a U : ℝ} (ha : 0 < a) (hU : 0 < U) (hscale : a + Cf * D.tf ≤ U)

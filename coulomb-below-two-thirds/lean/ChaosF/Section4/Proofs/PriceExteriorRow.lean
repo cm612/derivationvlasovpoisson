@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PriceDyad
 public import ChaosF.Section2.Proofs.ImpRows
 public import ChaosF.Section2.Proofs.ImpGen
@@ -37,7 +38,7 @@ theorem price_ext_row_meas {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
   have hφ := ro_joint hE.flow hE.data.pad_pos ha hb
   have hpath (j : Fin N) : Continuous (fun p : Config N × ℝ => I.path E back (k p.2) (p.1 j)) :=
     hφ.comp (continuous_snd.prodMk ((continuous_apply j).comp continuous_fst))
-  have hEcont := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k (ro_cont _ _)
+  have hEcont := dns_reference_clamped_field hE.data k (ro_cont _ _)
     (fun t => iv_mem hE.data.pad_pos (ro_mem_Icc ha hb t))
   have hfield : Continuous (fun p : Config N × ℝ => RepulsiveChaos.E E.f (k p.2) (I.path E back (k p.2) (p.1 i)).1) :=
     hEcont.comp (continuous_snd.prodMk (hpath i).fst)

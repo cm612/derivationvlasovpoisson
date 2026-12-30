@@ -63,7 +63,7 @@ theorem ann_annulus_omission (T pad Cf cf a : ℝ) (ha : 0 < a) :
   have h4 : Nsc ≤ N := by omega
   have h5 : Np ≤ N := by omega
   have h6 : 4 ≤ N := by omega
-  have hdat : ChaosData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
+  have hdat : BaseData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
   have hflow : ReferenceFlow T pad E.f E.φ := by rw [← hTE]; exact hE.flow
   have hs : I.from' back ∈ Icc I.a I.b := by
     cases back <;> simp [Step.from', hIT.order]

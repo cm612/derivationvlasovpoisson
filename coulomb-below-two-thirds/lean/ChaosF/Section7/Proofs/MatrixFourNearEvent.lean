@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixFourEvent
 public import ChaosF.Section7.Proofs.MatrixFourTrim
 
@@ -31,7 +32,7 @@ theorem matrix_four_near_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ
   refine ⟨G,hGm,hGp,?_⟩
   have hs := hF.mem
   let μ₀ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData (L.I.from' back)
     ⟨by linarith [hF.ok.start,hs.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hs.2,hF.env.data.pad_pos]⟩).1
   intro Z hZ S₀ Λ₀ hprices
   let P₀ := fun i j=>i≠j ∧ L.I.near F.E back (Z i) (Z j)

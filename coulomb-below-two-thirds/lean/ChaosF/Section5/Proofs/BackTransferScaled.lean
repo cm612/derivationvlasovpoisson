@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LagReference
 public import ChaosF.Section5.MidDefs
 
@@ -57,7 +58,7 @@ theorem back_lag_second {E₀ : ℝ→Pos→Pos} (hE : Jet3 E₀) {C : ℝ} (hC 
 /-- The scaled reference map and its inverse have uniform Lipschitz
 constants, while the Hessian gains h³. -/
 theorem back_scaled_reference {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ)
     {a b h : ℝ} (ha : a∈Icc 0 T) (hab : a≤b) (hbh : b-a≤h)
     (hh : 0<h) (hh1 : h≤1) (hhpad : h≤pad/2) :
     let G := fun z=>backScaleL h⁻¹ (φ b a (backScaleL h z))
@@ -93,7 +94,7 @@ theorem back_scaled_reference {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ}
     · nlinarith [ha.2,mul_le_of_le_one_right hh.le hu.2]
   have he : G=ψ σ 0 := by
     funext x
-    have hm := lagReference_match hf hφ hh hh1 (RepulsiveChaos.stop_padded hf.toRepulsive ha) hwin hψ (backScaleL h x) σ hσ
+    have hm := lagReference_match hf hφ hh hh1 (dns_stop_padded hf.toDensData ha) hwin hψ (backScaleL h x) σ hσ
     change ψ σ 0 (backScaleL h⁻¹ (backScaleL h x))=
       backScaleL h⁻¹ (φ (a+h*σ) a (backScaleL h x)) at hm
     rw [back_scale_inv hh.ne',htime] at hm

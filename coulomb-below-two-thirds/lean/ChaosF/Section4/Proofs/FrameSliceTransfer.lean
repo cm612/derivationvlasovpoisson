@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.Defs
 public import ChaosF.Section2.Proofs.LikLikelihoodTransfer
 
 @[expose] public section
@@ -6,11 +7,71 @@ namespace ChaosF.Proofs
 open MeasureTheory Set
 open ChaosF.BarrierProofs
 
+/-- The time slice of a base datum is continuous (`lk_sp_slice_cont` for `BaseData`). -/
+theorem fst_slice_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
+    (ht : t ∈ paddedWindow T pad) : Continuous (f t) := by
+  have h : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
+    hf.smooth.continuousOn
+  have hc : Continuous (fun z : Phase => ((t, z) : ℝ × Phase)) := continuous_const.prodMk continuous_id
+  exact h.comp_continuous hc (fun z => ⟨ht, mem_univ z⟩)
+
+/-- Numerator density measurable in the configuration (`lk_sp_pd_meas` for `BaseData`). -/
+theorem fst_pd_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {K : Pos → Pos}
+    (hK : General.FlowKernel K) {N : ℕ} (hN : 1 ≤ N) {u : ℝ} (hu : u ∈ paddedWindow T pad) :
+    Measurable (fun Y : Config N => General.particleDensity K f u Y) := by
+  have hm := (bf_flow_general K hK N hN).1
+  have hf0 : Measurable (f 0) := (fst_slice_cont hf (t := 0)
+    ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩).measurable
+  unfold General.particleDensity
+  refine Measurable.ite hm ?_ measurable_const
+  exact Finset.measurable_prod _ fun i _ =>
+    hf0.comp ((measurable_pi_apply i).comp (lk_sp_flow_meas hK hN (-u)))
+
+/-- Fixed-time measurability of the likelihood (`lk_sp_meas` for `BaseData`). -/
+theorem fst_lk_meas {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {K : Pos → Pos}
+    (hK : General.FlowKernel K) {N : ℕ} (hN : 1 ≤ N) {u : ℝ} (hu : u ∈ paddedWindow T pad) :
+    Measurable (fun Z : Config N => General.likelihood K f u Z) := by
+  have hm := (bf_flow_general K hK N hN).1
+  have hfu : Measurable (f u) := (fst_slice_cont hf hu).measurable
+  have hfl := lk_sp_flow_meas hK hN u
+  unfold General.likelihood
+  refine Measurable.ite hm ?_ measurable_const
+  refine Measurable.sub ?_ ?_
+  · exact Real.measurable_log.comp ((fst_pd_meas hf hK hN hu).comp hfl)
+  · exact Real.measurable_log.comp
+      (Finset.measurable_prod _ fun i _ => hfu.comp ((measurable_pi_apply i).comp hfl))
+
+/-- Density-ratio bound at a good initial point (`lk_lt_density_bound` for `BaseData`; only the positivity
+and the padding clauses of the datum are used). -/
+theorem fst_density_bound {T pad C c H : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {K : Pos → Pos}
+    {N : ℕ} (hgrp : ∀ s t (Z : Config N), General.flow K s (General.flow K t Z) = General.flow K (s + t) Z)
+    {t : ℝ} (ht : t ∈ paddedWindow T pad) {Y : Config N} (hY : Y ∈ General.goodInitial K)
+    (hΛ : General.likelihood K f t (General.flow K (-t) Y) ≤ H) :
+    ∏ i, f 0 (General.flow K (-t) Y i) ≤ Real.exp H * ∏ i, f t (Y i) := by
+  have hZ : General.flow K (-t) Y ∈ General.goodInitial K := bf_flow_good hY (-t)
+  have hfl : General.flow K t (General.flow K (-t) Y) = Y := by
+    rw [hgrp, add_neg_cancel, bf_flow_zero]
+  have hL : General.likelihood K f t (General.flow K (-t) Y) =
+      Real.log (∏ i, f 0 (General.flow K (-t) Y i)) - Real.log (∏ i, f t (Y i)) := by
+    unfold General.likelihood
+    rw [if_pos hZ, hfl]
+    unfold General.particleDensity
+    rw [if_pos hY]
+    rfl
+  have ha : 0 < ∏ i, f 0 (General.flow K (-t) Y i) :=
+    Finset.prod_pos fun i _ => hf.positive 0 ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩ _
+  have hb : 0 < ∏ i, f t (Y i) :=
+    Finset.prod_pos fun i _ => hf.positive t ht _
+  have hlog : Real.log (∏ i, f 0 (General.flow K (-t) Y i)) ≤ Real.log (Real.exp H * ∏ i, f t (Y i)) := by
+    rw [Real.log_mul (Real.exp_pos H).ne' hb.ne', Real.log_exp]
+    linarith
+  exact (Real.log_le_log_iff ha (mul_pos (Real.exp_pos H) hb)).mp hlog
+
 /-- Likelihood-slice transfer for the actual general flow; no
 first-hitting-time condition is needed. This is the same
 change-of-density argument as the checked stopped transfer. -/
 theorem frame_slice_transfer {K : Pos → Pos} (hK : General.FlowKernel K) {T pad C c H : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) (A : Set (Config N)) :
+    (hf : BaseData T pad C c f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) (A : Set (Config N)) :
     productLaw f 0 N {Z | General.likelihood K f t Z ≤ H ∧ General.flow K t Z ∈ A} ≤
       ENNReal.ofReal (Real.exp H) * productLaw f t N A := by
   have hfl := bf_flow_general K hK N hN
@@ -20,9 +81,9 @@ theorem frame_slice_transfer {K : Pos → Pos} (hK : General.FlowKernel K) {T pa
   have hpres := hfl.2.2.2.2.2
   have hmem0 : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
   have htP : t ∈ paddedWindow T pad := ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
-  have hΛm := lk_sp_meas hf hK hN htP
-  have hm0 : Measurable (f 0) := (lk_sp_slice_cont hf hmem0).measurable
-  have hmt : Measurable (f t) := (lk_sp_slice_cont hf htP).measurable
+  have hΛm := fst_lk_meas hf hK hN htP
+  have hm0 : Measurable (f 0) := (fst_slice_cont hf hmem0).measurable
+  have hmt : Measurable (f t) := (fst_slice_cont hf htP).measurable
   have hP0 : productLaw f 0 N = volume.withDensity (fun Z : Config N => ∏ i, ENNReal.ofReal (f 0 (Z i))) :=
     CoulombCutoff.initialLaw_eq_withDensity hm0
   have hPt : productLaw f t N = volume.withDensity (fun Y : Config N => ∏ i, ENNReal.ofReal (f t (Y i))) :=
@@ -59,7 +120,7 @@ theorem frame_slice_transfer {K : Pos → Pos} (hK : General.FlowKernel K) {T pa
       have hmemS : General.flow K (-t) Y ∈ S' := hc
       rw [indicator_of_mem hmemS, indicator_of_mem hYA]
       have hΛ : General.likelihood K f t (General.flow K (-t) Y) ≤ H := hc.1
-      have hb := lk_lt_density_bound hf hgrp htP hY hΛ
+      have hb := fst_density_bound hf hgrp htP hY hΛ
       have e1 : ∏ i, ENNReal.ofReal (f 0 (General.flow K (-t) Y i)) =
           ENNReal.ofReal (∏ i, f 0 (General.flow K (-t) Y i)) :=
         (ENNReal.ofReal_prod_of_nonneg fun i _ => (hf.positive 0 hmem0 _).le).symm

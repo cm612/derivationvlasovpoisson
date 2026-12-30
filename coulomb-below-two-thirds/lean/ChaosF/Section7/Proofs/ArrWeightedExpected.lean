@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedRowAll
 public import ChaosF.Section7.Proofs.ArrWeightedIncrements
 public import ChaosF.Section7.Proofs.ArrWeightedContinuous
@@ -16,7 +17,7 @@ theorem arr_weighted_expected (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ 1 →
@@ -36,7 +37,7 @@ theorem arr_weighted_expected (T pad Cf cf : ℝ) :
     arr_weighted_source_clamped hφ hχ hζ hε hd hq ha hc he hce x hx
   have heq (u : ℝ) (hu : u ∈ Icc c e) (z : Phase) : g' u z = g u z :=
     hagree u hu z
-  obtain ⟨hprob,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive a ha
+  obtain ⟨hprob,hprod⟩ := dns_markLaw_facts hf.toDensData a ha
   have : IsProbabilityMeasure μ := hprob
   let ν := Measure.pi fun _ : Fin N => μ
   have hν : productLaw f a N = ν := hprod N

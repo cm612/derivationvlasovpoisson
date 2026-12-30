@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonLargeFamily
 public import RepulsiveChaos.Likelihood.Outer.RowTests
@@ -92,7 +93,7 @@ theorem canon_shell_signed (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
     have h : (∫ z',H z z' ∂markLaw E.f t)=0 := (hc z).2
     simp only [F,integral_const_mul,h,mul_zero]
   have htW : t∈paddedWindow E.T pad := by rw [hT]; exact ⟨by linarith [ht.1,hE.data.pad_pos],by linarith [ht.2,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure (markLaw E.f t) := (markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure (markLaw E.f t) := (dns_markLaw_facts hE.data.toDensData t htW).1
   obtain ⟨G,hGm,hGp,hG⟩ := canon_scalar_row_test (markLaw E.f t) N F hFm b m s hb hm0 (by positivity)
     hFb hFmean hFint hFzero
   have hCap : b≤8*M*B*q/canonR N := by

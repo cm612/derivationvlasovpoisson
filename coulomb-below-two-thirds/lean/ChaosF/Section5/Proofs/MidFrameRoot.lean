@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidFrameList
 public import ChaosF.Section5.Proofs.MidFrameInputs
 public import ChaosF.Section4.Proofs.FrameStepInputs
@@ -117,14 +118,14 @@ theorem frame_mid_step_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
     rw [hgridA] at h
     have href : I.ref E Z false I.a=Z I.a := by
       funext i
-      exact hE.flow.self _ (RepulsiveChaos.stop_padded hE.data.toRepulsive haE) _
+      exact hE.flow.self _ (dns_stop_padded hE.data.toDensData haE) _
     rwa [href] at h
   have hBz : Q I.b (Z I.b) := by
     have h := heGrid true ⟨N^10,by omega⟩
     rw [hgridB] at h
     have href : I.ref E Z true I.b=Z I.b := by
       funext i
-      exact hE.flow.self _ (RepulsiveChaos.stop_padded hE.data.toRepulsive hbE) _
+      exact hE.flow.self _ (dns_stop_padded hE.data.toDensData hbE) _
     rwa [href] at h
   have hBy : Q I.b (fin I E Z false) := by
     have h := heGrid false ⟨N^10,by omega⟩

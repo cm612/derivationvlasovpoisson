@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightMeanBias
 public import ChaosF.Section5.Proofs.LightFarImpulse
 
@@ -135,7 +136,7 @@ theorem light_kernel_impulse_integrable {E : Env} {pad Cf cf : ℝ} (hE : E.Good
     Integrable (lightKernelImpulse K E I back z) (RepulsiveChaos.markLaw E.f I.b) := by
   have hb : I.b∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
   let μ := RepulsiveChaos.markLaw E.f I.b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hb).1
   exact (integrable_const (charge N*I.h*B)).mono'
     ((light_kernel_impulse_meas hE I ht K hK back).comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
     (ae_of_all _ (light_kernel_impulse_cap hE I ht hh hpad K hK B hB hcap back z))

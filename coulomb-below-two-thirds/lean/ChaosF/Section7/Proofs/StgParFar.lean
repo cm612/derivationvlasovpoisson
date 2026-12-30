@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.StgParFarA
 
 /-! # Class lemma for the fine pairs with a predictor distance in `[R, y]`: at most `C N² y z² u³ D` of them. -/
@@ -192,7 +193,7 @@ theorem stg_far (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ : ℝ)
       have hQm : MeasurableSet {w : Fin (0 + 2) → Phase | stg_farQ (N := N) F (L.I.from' back) L.I.b (t₂ e)
           (32 * scRf N) (4 * u e) N w} := stg_farQ_meas hS.env.flow hs _ _ _ _ (hI2 e)
       have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-        (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hs).1
+        (dns_markLaw_facts hS.env.data.toDensData _ hs).1
       have hm := stg_fin_two (RepulsiveChaos.markLaw F.E.f (L.I.from' back))
         (fun x z => ‖x.2 - z.2‖ ≤ 4 * u e ∧ ∃ t ∈ Icc L.I.b (t₂ e),
           ‖(F.E.φ t (L.I.from' back) x).1 - (F.E.φ t (L.I.from' back) z).1‖ ≤ 32 * scRf N) _ hQm hfibre

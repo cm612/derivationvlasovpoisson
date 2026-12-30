@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MktThirdLaunch
 public import ChaosF.Section7.Proofs.TclClass
 
@@ -72,7 +73,7 @@ theorem mkt_third_cond (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : 
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   have hM1 : 0 ≤ C1 * logScale N ^ 9 * L.h' * scRf N ^ 2 :=
     mul_nonneg (mul_nonneg (mul_nonneg hC1.le (pow_nonneg hL0 _)) hh'0.le) (sq_nonneg _)
   have hM2 : 0 ≤ C2 * logScale N ^ 2 * L.h' * scRf N ^ 2 * u ^ 3 :=

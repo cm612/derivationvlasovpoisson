@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurReceiverFarScalar
 public import ChaosF.Section7.Proofs.CurReceiverForceMass
 public import ChaosF.Section6.Proofs.CoarseSignedTest
@@ -17,7 +18,7 @@ ratio that would consume the prescribed confidence. -/
 theorem cur_receiver_far_instant (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (Cf cf D a : ℝ)
     (hCf : 0<Cf) (hD : 0≤D) (ha : 0<a) :
     ∃ C : ℝ,0<C ∧ ∀ {N : ℕ} (hN : 2≤N) {T pad : ℝ} {f : ℝ→Phase→ℝ}
-      (hf : ChaosData T pad Cf cf f) {t : ℝ} (ht : t∈paddedWindow T pad)
+      (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t∈paddedWindow T pad)
       {ζ : ℝ→ℝ} (hζ : Cutoff ζ) {ε r : ℝ} (hε : 0<ε) (hr : 0<r) (hεr : ε≤r/16)
       (hrcube : r^3=charge N*likelihoodScale N) (hqr : charge N≤r)
       (hDr : D*scRf N≤1) (hRr : scRf N≤r)
@@ -39,7 +40,7 @@ theorem cur_receiver_far_instant (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (Cf cf
   refine ⟨C,hC,?_⟩
   intro N hN T pad f hf t ht ζ hζ ε r hε hr hεr hrcube hqr hDr hRr μ _ hlo hhi
   let ν := markLaw f t
-  letI : IsProbabilityMeasure ν := (markLaw_facts hf.toRepulsive t ht).1
+  letI : IsProbabilityMeasure ν := (dns_markLaw_facts hf.toDensData t ht).1
   let K := outForce χ ζ ε r
   let q := charge N
   let Y := fun z z' : Phase=>q • K (z.1-z'.1)
@@ -57,7 +58,7 @@ theorem cur_receiver_far_instant (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (Cf cf
     exact (mul_le_mul_of_nonneg_left (hKcap _) hq.le).trans_eq (by ring)
   have hYint (z : Phase) : Integrable (Y z) ν := Integrable.of_bound
     (hYm.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable _ (ae_of_all _ (hYcap z))
-  have hFmass (x : Pos) := cur_receiver_force_mass hf.toRepulsive ht K hKm r hr hKcap hKpoint hKzero x
+  have hFmass (x : Pos) := cur_receiver_force_mass hf ht K hKm r hr hKcap hKpoint hKzero x
   have hμD : μ≤ENNReal.ofReal (1+D) • ν := by
     have hn1 : 1≤(N:ℝ) := by exact_mod_cast (show 1≤N by omega)
     have hRf : scRf N≤1 := by unfold scRf powScale; exact Real.rpow_le_one_of_one_le_of_nonpos hn1 (by norm_num [eta])
@@ -101,7 +102,7 @@ theorem cur_receiver_far_instant (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (Cf cf
     hcontrast.trans ((mul_le_mul_of_nonneg_left hmeanabs (show 0≤3*(D*scRf N) by positivity)).trans_eq (by ring))
   have hmeanref : ‖mν-((N:ℝ)-1)⁻¹ • ChaosF.E f t y.1‖≤Cb*q*(r+q) := by
     unfold mν Y
-    rw [integral_smul,mark_integral_eq_vec hf.toRepulsive ht,
+    rw [integral_smul,dns_mark_integral_eq_vec hf.toDensData ht,
       Measure.volume_eq_prod,integral_prod _]
     · have he : (fun y' : Pos=>∫ v : Pos, f t (y',v) • K (y.1-y'))=
           fun y'=>CoulombCutoff.spatialDensity f t y' • K (y.1-y') := by
@@ -109,8 +110,8 @@ theorem cur_receiver_far_instant (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (Cf cf
       rw [he]
       exact xt_mean_field hχ hζ hf ht hε hεr hr N hN y.1
     · rw [←Measure.volume_eq_prod]
-      refine Integrable.mono' ((phase_probability_integrable hf.toRepulsive ht).norm.mul_const (16/r^2))
-        (((dens_contDiff hf.toRepulsive ht).continuous.aestronglyMeasurable).smul
+      refine Integrable.mono' ((dns_phase_probability_integrable hf.toDensData ht).norm.mul_const (16/r^2))
+        (((dns_dens_contDiff hf.toDensData ht).continuous.aestronglyMeasurable).smul
           ((hKm.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable)) ?_
       exact ae_of_all _ fun z=>by rw [norm_smul]; exact mul_le_mul_of_nonneg_left (hKcap _) (norm_nonneg _)
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)

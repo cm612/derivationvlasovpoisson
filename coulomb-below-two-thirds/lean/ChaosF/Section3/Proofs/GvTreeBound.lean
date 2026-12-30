@@ -56,7 +56,7 @@ lemma gv_lint_pi : ∀ (m : ℕ) (h : Fin m → Phase → ℝ≥0∞), (∀ i, M
           rw [Fin.prod_univ_castSucc]; ring
 
 /-- A continuous-in-`z` density: `f t` is continuous on the padded window. -/
-lemma gv_cont_slice (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f) (t : ℝ)
+lemma gv_cont_slice (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f) (t : ℝ)
     (ht : t ∈ paddedWindow T pad) : Continuous (f t) := by
   have h1 : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -184,7 +184,7 @@ lemma gv_fubini (n : ℕ) (Fl : Fin n → (Phase ≃ᵐ Phase)) (hFl : ∀ u, Me
 the linked pairs are covered by boxes `B k` with `∑ ρ₁³ρ₂³ ≤ σ`, that the edge flows `E k` realise the reference flow at
 the times `s k`, and that every root section of the preimage of `Hset` has volume at most `M`. Then the linked tree
 configurations inside `Hset` have `ν`-measure at most `(ofReal Cf)^(n+1) · (C₁ · ofReal σ)^n · M` with `C₁ = C₀²`. -/
-theorem gm_tree_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+theorem gm_tree_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (N n : ℕ) (parent : Fin n → Fin (n + 1)) (hpar : ∀ u : Fin n, (parent u).val < u.val + 1)
     (ι : Type) [Fintype ι] (s ρ₁ ρ₂ : ι → ℝ)

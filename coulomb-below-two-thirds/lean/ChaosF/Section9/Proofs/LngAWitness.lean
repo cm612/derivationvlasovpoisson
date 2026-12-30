@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAWitnessMass
 public import ChaosF.Section9.Proofs.LngAWitnessGrid
 public import ChaosF.Section9.Proofs.LngCLaunchNear
@@ -18,7 +19,7 @@ open RepulsiveChaos (markLaw productLaw)
 theorem lngA_witness (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ)
     (hk : 0 < κ) (hk' : κ ≤ 1/100000) :
     ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ →
-      ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+      ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ 9*((2*(a+2)+2)*likelihoodScale N) ∧
@@ -42,7 +43,7 @@ theorem lngA_witness (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ
   subst m₀ m κ
   obtain ⟨hH4,hH,hH1,hHpad,hHg⟩ := h₂ N (by omega) hN
   let ν := markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   let _ : IsProbabilityMeasure ν := hν
   let Γ := s9TubeGrid φ t₀ (sc xT N) N (P.m+1)
   let S (σ : ↥Γ) : Set Phase := {z | ∃ u, σ.1.Hit φ t₀ 17 u z}

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureDwellRectangle
 
 @[expose] public section
@@ -90,7 +91,7 @@ theorem future_joint_test (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) :
       hA'.stronglyMeasurable.integral_prod_right'.measurable
     exact measurableSet_le measurable_const hI.stronglyMeasurable.integral_prod_right'.measurable
   let μ := markLaw E.f t₀
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   have hl₀ : 0<l₀ := by unfold l₀; positivity
   have hUpper (t : ℝ) (ht : t∈Ioc 0 H) (s : ℝ) (hs : s∈Ioc 0 U) :
       (∫ x,A (x,t,s) ∂μ)≤C*(min (2*y) (2*r))^3*min ((2*u)^3) ((max (2*y) (2*r))^3/(t+s)^3) := by

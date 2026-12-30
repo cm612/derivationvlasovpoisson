@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.CappedKernelRows
 public import ChaosF.Section4.Proofs.InlA
 public import ChaosF.Section7.OuterDefs
@@ -33,7 +34,7 @@ theorem out_gap_cap_mean {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
   let ν := (volume : Measure ℝ).restrict J
   haveI : IsFiniteMeasure ν := ⟨by unfold ν J; rw [Measure.restrict_apply_univ]; exact measure_Icc_lt_top⟩
   have hs := miss_padded hE ht (miss_from_mem ht back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   let k := fun t : ℝ => max I.a (min t I.b)
   have hkm (t : ℝ) : k t∈J := ⟨le_max_left _ _,max_le ht.order (min_le_right _ _)⟩
   have hkc : Continuous k := continuous_const.max (continuous_id.min continuous_const)
@@ -233,7 +234,7 @@ theorem out_gap_cap_rows (T pad Cf cf a : ℝ) (ha : 0<a) :
   have hh := (miss_step_scales I hN2 hI).1
   have hd : 0 < ρ := (Real.rpow_pos_of_pos (by positivity : (0:ℝ) < N) _).trans_le hρN
   let μ := RepulsiveChaos.markLaw E.f (I.from' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs').1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs').1
   let W := fun g : TubeIndex => out_gap_capped I E back ρ (tubeIntercept N g,tubeVelocity N g)
   let M := K*logScale N*charge N
   have hL : 1≤logScale N := by obtain ⟨_,_,_,_,_,_,_,_,_,_,_,hL,_⟩ := coarse_scale_bounds N hN2; exact hL

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatMatrixHeavyEvent
 public import ChaosF.Section7.Proofs.MatrixLightRows
 public import ChaosF.Section7.Proofs.MatrixHeavyEvent
@@ -44,7 +45,7 @@ theorem hat_matrix_five_light_bound {N : ℕ} (F : Pred) (L : Restart N) (third 
   let back := false
   let Z := shift p.1 p.2
   let μ := RepulsiveChaos.markLaw F.E.f L.I.a
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive L.I.a
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData L.I.a
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨_,hB₀,hBsym,_⟩ := matrix_step_kernel_facts L back P Bs T pad Cf cf Λ hF hL hpad (μ:=μ) rfl
   obtain ⟨_,hT₀,_⟩ := matrix_theta_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpNorms
 public import ChaosF.Section2.Proofs.ExtKernel
 
@@ -17,14 +18,14 @@ open MeasureTheory Set Classical
 open scoped ENNReal
 
 /-- The spatial marginal: `∫ K(x - z.1) dμ_t = ∫ ρ_t(y) K(x - y) dy`, for a bounded measurable kernel `K`. -/
-lemma ib_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma ib_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (K : Pos → Pos) (hK : Measurable K) {C : ℝ}
     (hKb : ∀ y, ‖K y‖ ≤ C) (x : Pos) :
     ∫ z, K (x - z.1) ∂(RepulsiveChaos.markLaw f t) =
       ∫ y, CoulombCutoff.spatialDensity f t y • K (x - y) := by
-  have hr := hf.toRepulsive
-  rw [RepulsiveChaos.mark_integral_eq_vec hr ht]
-  have hfi := RepulsiveChaos.phase_probability_integrable hr ht
+  have hr := hf
+  rw [dns_mark_integral_eq_vec hr.toDensData ht]
+  have hfi := dns_phase_probability_integrable hr.toDensData ht
   have hint : Integrable (fun z : Phase => f t z • K (x - z.1)) (volume : Measure Phase) := by
     refine Integrable.mono' (hfi.norm.mul_const C)
       (hfi.aestronglyMeasurable.smul (hK.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable)
@@ -38,7 +39,7 @@ lemma ib_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
   exact integral_smul_const (fun v => f t (y, v)) (K (x - y))
 
 /-- Transport of the kernel from the marks at `a` to the marks at `u`, then the spatial marginal. -/
-lemma ib_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ib_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad) (K : Pos → Pos) (hK : Measurable K)
     {C : ℝ} (hKb : ∀ y, ‖K y‖ ≤ C) (z : Phase) :
@@ -54,7 +55,7 @@ lemma ib_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
 
 /-- **Pointwise bias**: `‖q ∫ K^out dμ_a(∘φ_u) - E_u/(N-1)‖ ≤ C q (d + q)`, with `q = 1/N`. -/
 lemma ib_pointwise {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad) {ε d : ℝ} (hε : 0 < ε)
     (hεd : ε ≤ d / 16) (hd : 0 < d) (N : ℕ) (hN : 2 ≤ N) (z : Phase) :
@@ -114,14 +115,14 @@ lemma ib_clamp_id {c e u : ℝ} (hu : u ∈ uIcc c e) : max (min c e) (min u (ma
   rw [min_eq_left hu.2, max_eq_right hu.1]
 
 /-- The field at the clamped time, along the characteristic of a fixed mark, is continuous in time. -/
-lemma ib_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ib_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad) (z : Phase) :
     Continuous (fun u : ℝ => E f (max (min c e) (min u (max c e))) (φ (max (min c e) (min u (max c e))) a z).1) := by
   have hk : Continuous (fun u : ℝ => max (min c e) (min u (max c e))) := by fun_prop
   have hki : ∀ t, max (min c e) (min t (max c e)) ∈ paddedWindow T pad :=
     fun t => ib_uIcc_sub hc he (ib_clamp_mem c e t)
-  have hE := RepulsiveChaos.reference_clamped_field hf.toRepulsive _ hk hki
+  have hE := dns_reference_clamped_field hf _ hk hki
   have hcont : ContinuousOn (fun t : ℝ => φ t a z) (uIcc c e) := by
     have h1 := im_cont_time hφ ha (ib_uIcc_sub hc he) z
     exact h1.comp (by fun_prop : Continuous fun t : ℝ => (t, z)).continuousOn
@@ -134,7 +135,7 @@ lemma ib_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
 `∫ W(z,·) dμ_a` (with `W` the time-integrated kernel of `im_UI`) and the time-integrated field `∫_c^e E/(N-1)`
 is at most `C q (d + q) |e - c|`. -/
 lemma ib_bias {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (N : ℕ) (hN : 2 ≤ N) (z : Phase) :
@@ -143,7 +144,7 @@ lemma ib_bias {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T
       (3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf) * (N : ℝ)⁻¹ *
         (d + (N : ℝ)⁻¹) * |e - c| := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hS : uIoc c e ⊆ paddedWindow T pad := (Set.uIoc_subset_uIcc).trans (ib_uIcc_sub hc he)
   have hUc : uIcc c e ⊆ paddedWindow T pad := ib_uIcc_sub hc he
   set F : ℝ → Phase → Pos := fun u w => (N : ℝ)⁻¹ • outForce χ ζ ε d ((φ u a z).1 - (φ u a w).1) with hFdef

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpBias
 public import ChaosF.Section2.Proofs.ImpInst
 public import ChaosF.Section2.Proofs.ImpRow
@@ -61,7 +62,7 @@ lemma if_arith {N : ℕ} (hN : 2 ≤ N) {q r p A l C1 V₀ : ℝ} (hq : q = (N :
 /-- **Far row, symmetric set.** For `r` with `ε ≤ r/16`, the centred far kernel `ii_Y` summed over the sources has
 the bound `if_Cfar · (e - c) · r` on a set of probability `≥ 1 - 8 exp(-A p)`. -/
 theorem if_far_gen {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ} (hCf : 0 < Cf)
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {N : ℕ} (hN : 2 ≤ N)
     {ε r p A : ℝ} (hε : 0 < ε) (hr0 : 0 < r) (hr1 : r ≤ 1) (hA : 0 ≤ A) (hp : 0 ≤ p)
     (hr3 : r ^ 3 = p * charge N) (hQ : 1 ≤ A * p) (hlog : Real.log (6 * (N : ℝ)) ≤ A * p)
@@ -75,7 +76,7 @@ theorem if_far_gen {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
           (ic_W χ ζ ε r (charge N) φ a c e S) (Z i) (Z k)‖ ≤
             if_Cfar (4 * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol))) A * (e - c) * r := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hN0 : (0 : ℝ) < N := by
     have : (2 : ℝ) ≤ N := by exact_mod_cast hN
     linarith
@@ -115,7 +116,7 @@ theorem if_far_gen {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
 /-- **Far row, actual rows.** The time integral over `[c,e]` of the far outRow (with the bias), for `r` with
 `ε ≤ r/16` and `q ≤ r`: bounded by `(if_Cfar + 2 C_b) (e - c) r`. -/
 theorem if_far_row {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ} (hCf : 0 < Cf)
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {N : ℕ} (hN : 2 ≤ N)
     {ε r p A : ℝ} (hε : 0 < ε) (hεr : ε ≤ r / 16) (hr0 : 0 < r) (hr1 : r ≤ 1) (hA : 0 ≤ A) (hp : 0 ≤ p)
     (hqr : charge N ≤ r)
@@ -129,7 +130,7 @@ theorem if_far_row {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
         (if_Cfar (4 * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol))) A +
           2 * (3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf)) * (e - c) * r := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hN0 : (0 : ℝ) < N := by
     have : (2 : ℝ) ≤ N := by exact_mod_cast hN
     linarith

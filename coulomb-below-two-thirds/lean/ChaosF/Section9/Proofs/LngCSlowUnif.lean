@@ -82,9 +82,9 @@ theorem lngC_slow_unif : lngC_SlowUnif := by
   · refine lngC_slow_source D H hR.physical hpad ht hU hCf
       ((mul_le_mul_of_nonneg_left htH hCf).trans hCU) ?_ (fun u hu i hi => (hvel u hu i hi).trans hxf)
     intro i u htu
-    have hF := hR.data.field_score_derivatives _ (lngB_shift_mem D hR.physical hpad
+    have hF := hR.data.field_derivatives _ (lngB_shift_mem D hR.physical hpad
       ⟨htu.1,htu.2.trans ht⟩) (D.bar u i) 0 (by norm_num)
     simp only [norm_iteratedFDeriv_zero] at hF
-    exact (le_add_of_nonneg_right (norm_nonneg _)).trans hF
+    exact hF
 
 end ChaosF.Proofs

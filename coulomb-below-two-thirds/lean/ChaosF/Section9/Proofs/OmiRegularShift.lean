@@ -13,7 +13,7 @@ namespace ChaosF.Proofs
 open S3 Set
 
 theorem omi_regular_shift (T pad Cf cf K : ℝ) (hK : 0 < K) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N ≥ N₀, ∀ D : S3.Block N, D.Physical T pad f → D.tf < pad →
       ∀ u ∈ Icc 0 D.tf, ∀ z : Phase, ∀ d : Pos,
         let Z := S3.ref D.φ D.t₀ u z

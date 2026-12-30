@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtScales
 public import ChaosF.Section4.Proofs.PrcMeas
 public import ChaosF.Section7.Proofs.TwoVisitSide
@@ -24,7 +25,7 @@ noncomputable def out_o_drow {N : ℕ} (F : Pred) (L : Restart N) (b : Bool)
     out_o_drow_pair F.E.φ (L.I.from' b) L.I.a L.I.b (rr L) x (Z l))
 
 private theorem out_o_drow_pair_bounds {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s a b r R : ℝ} (hs : s ∈ paddedWindow T pad) (hab : a ≤ b)
     (hW : Icc a b ⊆ paddedWindow T pad) (hR : 0 < R) (hR₁ : R ≤ 1) (hRr : R ≤ r) :
     let P := out_o_drow_pair φ s a b r
@@ -33,7 +34,7 @@ private theorem out_o_drow_pair_bounds {T pad Cf cf : ℝ} {f : ℝ → Phase �
       ∀ z, (∫⁻ x, ENNReal.ofReal (P x z) ∂μ) ≤
         ENNReal.ofReal ((8*coarseMassK Cf cf*(Real.logb 2 (1/R)+2)+1)*(b-a)) := by
   intro P μ
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   let c (u : ℝ) := max a (min u b)
   have hc : Continuous c := continuous_const.max (continuous_id.min continuous_const)
   have hcm (u : ℝ) : c u ∈ Icc a b := ⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightKernelImpulse
 public import ChaosF.Section2.Proofs.ImpBias
 
@@ -68,7 +69,7 @@ theorem light_kernel_impulse_mean {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad C
   have hIcc : uIcc s t=Icc I.a I.b := by cases back <;> simp [s,t,Step.from',Step.to',uIcc_of_le ht.order,uIcc_comm I.b I.a]
   have hb : I.b∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
   have ha : I.a∈paddedWindow E.T pad := ⟨by linarith [ht.start,hE.data.pad_pos],by linarith [ht.order,ht.stop,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hb).1
   let ν := volume.restrict (uIoc s t)
   haveI : IsFiniteMeasure ν := ⟨by unfold ν; rw [Measure.restrict_apply_univ]; exact measure_uIoc_lt_top⟩
   let cl := fun u=>max I.a (min u I.b)

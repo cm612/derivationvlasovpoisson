@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.RestartDefs
 public import ChaosF.Section7.Proofs.MltSDeg
 public import ChaosF.Section7.Proofs.MltSSym
@@ -91,7 +92,7 @@ theorem mlt_count_array (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf �
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   have hab : L.I.a ≤ L.I.b := hL.order
   have haθ : L.I.a ∈ Icc F.α F.θ := ⟨hL.start, (hab.trans hL.suffix).trans hL.stop⟩
   -- the changing factors

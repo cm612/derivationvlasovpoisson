@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailDiffMean
 public import ChaosF.Section7.Proofs.OutOTailConfidence
 public import ChaosF.Section7.Proofs.ArrWeightedMainTail
@@ -82,7 +83,7 @@ theorem out_o_tail_diff_good (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
   have hr : 0 < r := hq.trans_le hqr
   have hB : 0 ≤ B := by dsimp [B]; positivity
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE hI (miss_from_mem hI b))).1
+    (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE hI (miss_from_mem hI b))).1
   let D := out_o_diff E L.I b χ r d w J
   let P (p : Config N × Phase) := max 0 (‖D p.1 p.2‖-T0 L/8)
   let F (Z : Config N) := ∫ x, P (Z,x) ∂μ

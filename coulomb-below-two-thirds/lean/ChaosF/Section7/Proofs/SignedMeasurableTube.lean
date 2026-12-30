@@ -43,7 +43,7 @@ theorem signed_tube_test_meas {T pad : ℝ} {f : ℝ → Phase → ℝ}
   exact measurableSet_le measurable_const (measurable_measure_prodMk_left hA)
 
 theorem signed_tube_hit_subset_test {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveChaos.RepulsiveData T pad Cf cf f)
+    (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {s a b y u : ℝ}
     (hs : s∈paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad) (hle : a ≤ b)
     (hy : 0 < y) (hu : 0 < u) (hyu : y ≤ (b-a)*u) (hsmall : Cf*(b-a)^2 ≤ 1/4)

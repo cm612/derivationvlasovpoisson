@@ -446,7 +446,7 @@ lemma sg_good_of_hit {φ : ℝ → ℝ → Phase → Phase} {t₀ K : ℝ} {τ �
 
 /-- **`sg_one`**: the one-mark bound for two visits, with the sharp mean `meanSharp` (L2814-2830). -/
 theorem sg_one (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
       ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ τ τ' : VisitTest,
         τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m → ∀ D' : ℝ, 0 < D' → τ.B / τ.U ≤ D' / 8 → τ'.B / τ'.U ≤ D' / 8 →
         RepulsiveChaos.markLaw f t₀ {z | τ.Hit₂ φ t₀ K D' τ' z z} ≤ ENNReal.ofReal (C * τ.meanSharp D' τ') := by
@@ -543,7 +543,7 @@ theorem sg_one (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
 /-- **`sg_group`**: the first conjunct of `GroupVisitMean` with the sharp mean `meanSharp`, under the
 additional hypotheses `B/U ≤ D'/8` on both tests (the pieces of a test are then admissible). -/
 theorem sg_group (hG : GroupVisitMean) (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c₁) (m m₀ : ℕ) :
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
       ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ n : ℕ, n < m₀ → ∀ parent : Fin n → Fin (n + 1),
       (∀ u, (parent u).val < u.val + 1) →

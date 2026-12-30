@@ -37,7 +37,7 @@ theorem current_hat_weighted_receiver (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
   have hd : 0 < d := hq.trans_le hqd
   have hpad : Icc a b ⊆ paddedWindow E.T pad := by
     intro u hu
-    have hp := hE.data.toRepulsive.pad_pos
+    have hp := hE.data.pad_pos
     exact ⟨by linarith [hu.1],by linarith [hu.2]⟩
   have ha' := hpad (left_mem_Icc.mpr hab)
   have hb' := hpad (right_mem_Icc.mpr hab)

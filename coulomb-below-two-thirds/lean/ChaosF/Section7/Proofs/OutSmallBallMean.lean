@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.OuterDefs
 public import ChaosF.Section7.Proofs.ArrVisitBallMean
 public import ChaosF.Section4.Proofs.RatioGeometry
@@ -81,7 +82,7 @@ theorem out_small_ball_mean (T pad Cf cf : ℝ) :
     have hwin : Icc I.a (I.a+I.h) ⊆ paddedWindow E.T pad := fun _ ht' =>
       ⟨by linarith [ht.start,ht'.1,hpos.2],by linarith [ht.order,ht.stop,ht'.2]⟩
     have hs := hwin (hincl (miss_from_mem ht b))
-    haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+    haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
     have hV' : V = ⋃ x ∈ G, {w : Phase | ‖w.1-x‖ ≤ H} := by ext w; simp [V]
     have hV : MeasurableSet V := by
       rw [hV']

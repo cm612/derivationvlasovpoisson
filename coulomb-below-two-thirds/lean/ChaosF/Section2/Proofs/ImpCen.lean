@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpEncSum
 
 /-! # Part F, Section 2: the centred kernel of the time-integrated impulse (file ImpCen)
@@ -123,12 +124,12 @@ lemma ic_W_le_UI (χ ζ : ℝ → ℝ) (ε d q : ℝ) (φ : ℝ → ℝ → Phas
 
 /-- The centred kernel is bounded by `32 q |e-c|/d²`. -/
 lemma ic_Y_norm_le {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d)
-    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} {a c e : ℝ} (ha : a ∈ paddedWindow T pad)
     (S : Set (Phase × Phase)) (z z' : Phase) :
     ‖ic_Y χ ζ ε d q φ f a c e S z z'‖ ≤ (32 * q / d ^ 2) * |e - c| := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   unfold ic_Y
   have hW := ic_W_norm_le (T := T) (pad := pad) hχ hζ hε hd hq (f := f) (φ := φ) (a := a) (c := c) (e := e) S z z'
   have hM : ‖∫ w, ic_W χ ζ ε d q φ a c e S z w ∂(RepulsiveChaos.markLaw f a)‖ ≤ (16 * q / d ^ 2) * |e - c| := by
@@ -160,39 +161,39 @@ lemma ic_UI_row_meas {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ
 
 /-- The row of the centred kernel is integrable against `markLaw f a`. -/
 lemma ic_row_int {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d)
-    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad) (hce : c ≤ e)
     {S : Set (Phase × Phase)} (hS : MeasurableSet S) (z : Phase) :
     Integrable (fun w => ic_W χ ζ ε d q φ a c e S z w) (RepulsiveChaos.markLaw f a) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   exact Integrable.of_bound (ic_row_meas hφ hχ hζ hε ha hc he hce hS z).aestronglyMeasurable
     ((16 * q / d ^ 2) * |e - c|) (ae_of_all _ fun w => ic_W_norm_le hχ hζ hε hd hq (f := f) (T := T) (pad := pad) S z w)
 
 /-- The centred kernel has mean zero along each row. -/
 lemma ic_Y_mean_zero {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d)
-    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad) (hce : c ≤ e)
     {S : Set (Phase × Phase)} (hS : MeasurableSet S) (z : Phase) :
     ∫ z', ic_Y χ ζ ε d q φ f a c e S z z' ∂(RepulsiveChaos.markLaw f a) = 0 := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   unfold ic_Y
   rw [integral_sub (ic_row_int hχ hζ hε hd hq hf hφ ha hc he hce hS z) (integrable_const _), integral_const,
     probReal_univ, one_smul, sub_self]
 
 /-- `L¹` row bound for the centred kernel: `∫ ‖Y(z,·)‖ dμ ≤ 2 · (row L¹ bound of im_UI)`. -/
 lemma ic_Y_row_L1 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d)
-    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad) (hce : c ≤ e)
     {S : Set (Phase × Phase)} (hS : MeasurableSet S) (z : Phase) :
     ∫ z', ‖ic_Y χ ζ ε d q φ f a c e S z z'‖ ∂(RepulsiveChaos.markLaw f a) ≤
       2 * (q * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1) * |e - c|) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   set μ := RepulsiveChaos.markLaw f a with hμ
   have hWi := ic_row_int hχ hζ hε hd hq hf hφ ha hc he hce hS z
   set A := ∫ w, ‖ic_W χ ζ ε d q φ a c e S z w‖ ∂μ with hA
@@ -223,14 +224,14 @@ lemma ic_Y_row_L1 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ
 
 /-- `L²` row bound for the centred kernel: `∫ ‖Y(z,·)‖² dμ ≤ 4 · (row L² bound of im_UI)`. -/
 lemma ic_Y_row_L2 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d)
-    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    (hq : 0 ≤ q) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad) (hce : c ≤ e)
     {S : Set (Phase × Phase)} (hS : MeasurableSet S) (z : Phase) :
     ∫ z', ‖ic_Y χ ζ ε d q φ f a c e S z z'‖ ^ 2 ∂(RepulsiveChaos.markLaw f a) ≤
       4 * (q ^ 2 * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol * (d / 4)⁻¹)) * |e - c| ^ 2) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   set μ := RepulsiveChaos.markLaw f a with hμ
   have hWi := ic_row_int hχ hζ hε hd hq hf hφ ha hc he hce hS z
   have hWm := ic_row_meas (d := d) (q := q) hφ hχ hζ hε ha hc he hce hS z

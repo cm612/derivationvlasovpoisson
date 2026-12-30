@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixFourMean
 public import ChaosF.Section7.Proofs.OutOMatFive
 
@@ -49,7 +50,7 @@ theorem out_o_mat_four_mean {N : ℕ} (F : Pred) (L : Restart N) (back : Bool)
       ENNReal.ofReal ((16*coarseMassK Cf cf*(8000+400*(1+Cf)))*scTau N*scRf N^2*logScale N^2) *
       ENNReal.ofReal ((32*coarseMassK Cf cf+1)*charge N*scTau N^2*logScale N) * ENNReal.ofReal D₀ := by
   intro s μ
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   let A := matrixCoarseWeight F N s Cf
   let B := matrixTheta F N s

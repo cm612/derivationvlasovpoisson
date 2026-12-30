@@ -32,7 +32,7 @@ def gt_RDs (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (t₀ : ℝ) : Set (
   {p | ∃ g, IsLevel N g ∧ lStar ≤ g ∧ g ≤ aStar ∧ Meet φ N t₀ (sc (eB g) N) (sc (eU - g * eP) N) p.1 p.2}
 
 /-- The one-mark cost of a Meet relation, with the exponent of `H r² V⁴`. -/
-lemma gt_meet_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gt_meet_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ a b : ℝ, sc a N ≤ sc b N * sc eH N → sc b N ≤ 1 → ∀ z' : Phase,
         markLaw f t₀ {w | Meet φ N t₀ (sc a N) (sc b N) w z'} ≤ ENNReal.ofReal (C * sc (eH + 2 * a + 4 * b) N) := by
@@ -101,7 +101,7 @@ lemma gt_levelFin_card (N : ℕ) (hN : 2 ≤ N) :
   linarith
 
 /-- The cost of `D_c`. -/
-lemma gt_RC_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gt_RC_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ z : Phase, markLaw f t₀ {y | (z, y) ∈ gt_RC φ N t₀} ≤ ENNReal.ofReal (C * sc (eH + 2 * ebs + 4 * eU) N) := by
   obtain ⟨C, hC, N₀, hm⟩ := gt_meet_cost T pad Cf cf
@@ -130,7 +130,7 @@ lemma gt_CL_pos : 0 < (6 + EStar * eP) / Real.log 2 := by
   linarith
 
 /-- The cost of `D_m`: a union over the `O(log N)` medium levels. -/
-lemma gt_RDm_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gt_RDm_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ z : Phase, markLaw f t₀ {y | (z, y) ∈ gt_RDm φ N t₀} ≤
         ENNReal.ofReal (C * logScale N * sc (eH + 2 * eb + 4 * eU) N) := by
@@ -171,7 +171,7 @@ lemma gt_RDm_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, �
         gt_level_total C _ _ _ _ hC (gt_sc_pos _ N h1).le hcard
 
 /-- The cost of `D_s`: a union over the levels in `[l_*, a_*]`. -/
-lemma gt_RDs_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gt_RDs_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ z : Phase, markLaw f t₀ {y | (z, y) ∈ gt_RDs φ N t₀} ≤
         ENNReal.ofReal (C * logScale N * sc (eH + 2 * eB lStar + 4 * (eU - lStar * eP)) N) := by
@@ -227,7 +227,7 @@ lemma gt_box_norm (a b : Phase) (ρ1 ρ2 : ℝ) (h : a - b ∈ Metric.closedBall
 
 /-- **The cost of a link.** The one-mark probability of `Linked`, through the finite cover of
 `gl_cover` by boxes and the box bound `sp_box`. -/
-lemma gt_linked_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gt_linked_cost (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ z : Phase, markLaw f t₀ {y | (z, y) ∈ {p : Phase × Phase | Linked φ N t₀ p.1 p.2}} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-1 - 1 / 25 : ℝ)) := by

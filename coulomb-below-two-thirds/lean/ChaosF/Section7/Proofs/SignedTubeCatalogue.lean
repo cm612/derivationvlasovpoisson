@@ -11,7 +11,7 @@ open scoped ENNReal
 /-- Real-valued mass bound for the enlarged, measurable tube test used
 in the finite placement catalogue. -/
 theorem signed_tube_test_probability {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {s a b y u : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad)
     (hsmall : Cf*(b-a)^2 ≤ 1/4) (hy : 0 < y) (hu : 0 < u) (hyu : y ≤ (b-a)*u)
@@ -50,7 +50,7 @@ theorem signed_tube_test_probability {T pad Cf cf : ℝ} {f : ℝ → Phase → 
 /-- Every tube in the phase box is tested by a member of the phase grid,
 using only a factor two in the two radii. -/
 theorem signed_catalogue_covers {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {a h δ X V y u : ℝ}
     (ha : a∈paddedWindow T pad) (hh : 0 ≤ h) (hh₁ : h ≤ 1)
     (hcov : Icc a (a+h) ⊆ paddedWindow T pad) (hsmall : Cf*h^2 ≤ 1/4)
@@ -60,7 +60,7 @@ theorem signed_catalogue_covers {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
     ∃ g ∈ signedPhaseGrid δ X V,
       {w | ∃ t∈Icc a (a+h), ‖(φ t a z).1-(φ t a w).1‖ ≤ y ∧
         ‖(φ t a z).2-(φ t a w).2‖ ≤ u} ⊆ signedTubeTest φ a a (a+h) (2*y) (2*u) g := by
-  obtain ⟨g,hg,hcovg⟩ := signed_reference_tube_grid hf.toRepulsive hφ ha hh hh₁ hcov hδ z hX hV
+  obtain ⟨g,hg,hcovg⟩ := signed_reference_tube_grid hf hφ ha hh hh₁ hcov hδ z hX hV
   refine ⟨g,hg,(hcovg y u).trans ?_⟩
   refine (show {w | ∃ t∈Icc a (a+h), ‖(φ t a g).1-(φ t a w).1‖ ≤ y+Real.exp (1+Cf)*δ ∧
       ‖(φ t a g).2-(φ t a w).2‖ ≤ u+Real.exp (1+Cf)*δ} ⊆
@@ -69,7 +69,7 @@ theorem signed_catalogue_covers {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   · rintro w ⟨t,ht,hx,hv⟩
     exact ⟨t,ht,by linarith,by linarith⟩
   · have he : a+h-a=h := by ring
-    exact signed_tube_hit_subset_test hf.toRepulsive hφ ha hcov (by linarith) (by positivity)
+    exact signed_tube_hit_subset_test hf hφ ha hcov (by linarith) (by positivity)
       (by positivity) (by rw [he]; linarith) (by rwa [he]) g
 
 end ChaosF.S7

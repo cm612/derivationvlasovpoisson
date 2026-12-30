@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedRowAll
 public import ChaosF.Section7.Proofs.ArrWeightedIncrements
 public import ChaosF.Section7.Proofs.ArrWeightedContinuous
@@ -18,7 +19,7 @@ theorem current_hat_weighted_expected (T pad Cf cf Cμ : ℝ) (hCμ : 0<Cμ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ 1 →
@@ -40,7 +41,7 @@ theorem current_hat_weighted_expected (T pad Cf cf Cμ : ℝ) (hCμ : 0<Cμ) :
   have heq (u : ℝ) (hu : u ∈ Icc c e) (z : Phase) : g' u z = g u z :=
     hagree u hu z
   let μ₀ := RepulsiveChaos.markLaw f a
-  have : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  have : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hf.toDensData a ha).1
   let ν := Measure.pi fun _ : Fin N => μ
   let M := q * (16 / d^2)
   let V := (N:ℝ) * (Cμ*C) * q^2 * (1+|Real.log d|)^3

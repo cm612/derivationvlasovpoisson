@@ -13,7 +13,7 @@ open scoped ENNReal
 cutoff. Combining the marginal and secant bounds gives the regularized
 inverse cube used when the two time intervals have disjoint interiors. -/
 theorem signed_two_ball_kernel {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a t u : ℝ} (ha : a ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad)
     (hu : u ∈ paddedWindow T pad) (htu : t ≤ u) (hsmall : Cf*(u-t)^2 ≤ 1/4)
     (μ : Measure Phase) (K : ℝ) (hK : 0 ≤ K)
@@ -70,7 +70,7 @@ theorem signed_two_ball_kernel {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
     have hd' : 0 < d := hbigR.trans hlt
     have hm (t : ℝ) (ht : t ∈ paddedWindow T pad) (s : ℝ) (hs : s ∈ paddedWindow T pad) :=
       (coarse_reference_transport hf hφ ht hs).2
-    have hv := visit_joint_positions hf.toRepulsive hφ hm ha ht hu (sub_pos.mp hd')
+    have hv := visit_joint_positions hf hφ hm ha ht hu (sub_pos.mp hd')
       hsmall x y hr hR
     have hmr : (r*R)^3 = m^3*M^3 := by
       rcases le_total r R with hh | hh

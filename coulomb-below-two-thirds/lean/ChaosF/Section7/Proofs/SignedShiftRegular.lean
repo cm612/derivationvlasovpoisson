@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.PredRegular
 public import ChaosF.Section6.Proofs.PiAdd
 public import ChaosF.Section7.SignedDefs
@@ -99,7 +100,7 @@ theorem jhat_measurable {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ → ℝ)
   have hwin (t : ℝ) : RepulsiveChaos.tpClamp F.E.T t ∈ paddedWindow F.E.T pad := by
     have ht := RepulsiveChaos.tpClamp_mem h.data.T_pos.le t
     exact ⟨by linarith [ht.1,h.data.pad_pos],by linarith [ht.2,h.data.pad_pos]⟩
-  have hField := RepulsiveChaos.reference_clamped_field h.data.toRepulsive (RepulsiveChaos.tpClamp F.E.T)
+  have hField := dns_reference_clamped_field h.data (RepulsiveChaos.tpClamp F.E.T)
     (RepulsiveChaos.tpClamp_continuous _) hwin
   let g (Z : Config N) (u : ℝ) := charge N • ∑ k ∈ Finset.univ.erase i,
     outForce χ F.E.ζ (F.E.ε N) (rr L)

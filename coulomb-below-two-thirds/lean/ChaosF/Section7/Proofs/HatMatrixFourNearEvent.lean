@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatMatrixFiveSelected
 public import ChaosF.Section7.Proofs.MatrixHeavyEvent
 public import ChaosF.Section7.Proofs.MatrixFourEvent
@@ -34,7 +35,7 @@ theorem hat_matrix_four_near_event (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pa
   let back := false
   have hs := hF.mem
   let μ₀ := RepulsiveChaos.markLaw F.E.f L.I.a
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive L.I.a
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData L.I.a
     ⟨by linarith [hF.ok.start,hs.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hs.2,hF.env.data.pad_pos]⟩).1
   intro p hp S₀ Λ₀ hprices
   let Z := shift p.1 p.2

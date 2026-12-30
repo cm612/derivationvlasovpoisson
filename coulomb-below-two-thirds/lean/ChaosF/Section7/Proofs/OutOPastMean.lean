@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrRepeatPast
 public import ChaosF.Section4.Proofs.RatioPrefix
 public import ChaosF.Section6.Proofs.DyadicRadii
@@ -14,7 +15,7 @@ open MeasureTheory Set S6 S7
 open scoped ENNReal
 
 private lemma out_o_past_occ {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s a b : ℝ} (hs : s ∈ paddedWindow T pad)
     (hW : Ico a b ⊆ paddedWindow T pad) (z : Phase) {r : ℝ} (hr : 0 < r) :
     let μ := RepulsiveChaos.markLaw f s
@@ -23,7 +24,7 @@ private lemma out_o_past_occ {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
         ENNReal.ofReal (coarseMassK Cf cf*r^3)*volume (Icc a b) := by
   classical
   intro μ
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   let S : Set (Phase × ℝ) := Prod.snd ⁻¹' Ico a b
   have hS : MeasurableSet S := measurable_snd measurableSet_Ico
   let D (p : Phase × ℝ) := ‖(φ p.2 s p.1).1 - (φ p.2 s z).1‖

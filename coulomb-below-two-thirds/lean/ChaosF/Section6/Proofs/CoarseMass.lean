@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CoarseLawTransport
 public import RepulsiveChaos.Infra.Product.P3
 
@@ -17,7 +18,7 @@ theorem coarseMassK_nonneg (C c : ℝ) (hC : 0 ≤ C) : 0 ≤ coarseMassK C c :=
   positivity
 
 theorem coarse_one_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s t : ℝ} (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad)
     (μ : Measure Phase) (K : ℝ) (hK : 0 ≤ K)
     (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s)
@@ -35,11 +36,11 @@ theorem coarse_one_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     _ = ENNReal.ofReal K * (RepulsiveChaos.markLaw f t) S := by rw [Measure.smul_apply]; rfl
     _ ≤ ENNReal.ofReal K * ENNReal.ofReal (coarseMassK C c*r^3) := by
       gcongr
-      exact RepulsiveChaos.repulsive_position_mass hf.toRepulsive ht x r hr
+      exact dns_repulsive_position_mass hf.toDensData ht x r hr
     _ = _ := by rw [←ENNReal.ofReal_mul hK]; congr 1; ring
 
 theorem coarse_two_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s t u : ℝ} (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad)
     (htu : t < u) (hsmall : C*(u-t)^2 ≤ 1/4)
     (μ : Measure Phase) (K : ℝ) (hK : 0 ≤ K)
@@ -64,7 +65,7 @@ theorem coarse_two_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     _ = ENNReal.ofReal K * (RepulsiveChaos.markLaw f t) S := by rw [Measure.smul_apply]; rfl
     _ ≤ ENNReal.ofReal K * ENNReal.ofReal (64*C*RepulsiveChaos.spatialBallConstant^2*(r^3*r^3/(u-t)^3)) := by
       gcongr
-      exact RepulsiveChaos.reference_joint_mass hf.toRepulsive hφ ht hu htu hsmall z₁ r r hr hr
+      exact dns_reference_joint_mass hf hφ ht hu htu hsmall z₁ r r hr hr
     _ = _ := by rw [←ENNReal.ofReal_mul hK]; congr 1; ring
 
 end ChaosF.Proofs

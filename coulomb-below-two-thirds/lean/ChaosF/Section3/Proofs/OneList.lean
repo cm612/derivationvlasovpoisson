@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.VisitCounts
 public import ChaosF.Section3.SamplingDefs
 
@@ -21,7 +22,7 @@ open ChaosF S3 VisitTest
 /-- The statement of `group_visit_mean` (`Sampling.lean`), taken as a hypothesis. -/
 def GroupVisitMean : Prop :=
   ∀ (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c₁) (m m₀ : ℕ),
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ n : ℕ, n < m₀ → ∀ parent : Fin n → Fin (n + 1), (∀ u, (parent u).val < u.val + 1) →
       ∀ i₁ i₂ : Fin (n + 1), ∀ τ τ' : VisitTest, τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m →
         let μ := Measure.pi fun _ : Fin (n + 1) => markLaw f t₀
@@ -330,7 +331,7 @@ lemma ol_exp_sum (N m d : ℕ) (hN : 2 ≤ N) (Gam : Finset VisitTest) (hG : Gam
 
 /-- **`one_list_counts`** (L2738-2750): the one-visit test for lists of at most `k` tests, without omission. -/
 theorem one_list_counts_proof (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, OneListOK φ t₀ k Z m K C := by
   rcases lt_or_ge 0 Cf with hCf | hCf
@@ -368,10 +369,10 @@ theorem one_list_counts_proof (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 
   have hP1 : 1 ≤ logScale N ^ 4 := one_le_pow₀ hL1
   have hP0 : 0 ≤ logScale N ^ 4 := by linarith
   haveI hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).1
   have hprodEq : RepulsiveChaos.productLaw f t₀ N =
       Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).2 N
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).2 N
   have hpr := (hprob f hf φ hφ N hN1 t₀ ht).1
   obtain ⟨Gam, hGam⟩ : ∃ Gam : Finset VisitTest,
       Gam = vc_Gam φ t₀ N m (vc_eps N m) (3 * sc eH N) (vc_nn N m) := ⟨_, rfl⟩

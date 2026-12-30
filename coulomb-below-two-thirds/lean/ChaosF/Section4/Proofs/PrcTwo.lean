@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PrcMeas
 
 /-! # Part F, Section 4: pair and tuple probabilities from the one-mark statement (P1)
@@ -65,7 +66,7 @@ lemma prc_prob_one {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {N : ℕ}
     IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) := by
   have hmem : I.from' back ∈ paddedWindow E.T pad :=
     prc_Icc_sub_window hE hI (prc_from'_mem hI back)
-  exact (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hmem).1
+  exact (dns_markLaw_facts hE.data.toDensData (I.from' back) hmem).1
 
 /-- **Pair probability for two copies** (P1, from the one-mark statement). -/
 theorem prc_pair_two_of {T pad Cf cf : ℝ} (h : PrcPairProb T pad Cf cf) :

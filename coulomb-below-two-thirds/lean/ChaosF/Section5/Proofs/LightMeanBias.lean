@@ -76,10 +76,10 @@ theorem light_full_mean_bias (Cf cf : ℝ) (hCf : 0<Cf) :
         (f:=fun w : Phase=>E.K N ((E.φ u I.b z).1-w.1))
         ((hK.comp (continuous_const.sub continuous_fst)).measurable.aestronglyMeasurable)).symm
     have hfield : ‖ChaosF.E E.f u (E.φ u I.b z).1‖≤Cf := by
-      have he := hE.data.field_score_derivatives u huW (E.φ u I.b z) 0 (by omega)
-      rw [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_zero] at he
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans he
-    have hbias := lk_rb_bias hE.cut hE.data.toRepulsive huW hε hε1 (E.φ u I.b z).1
+      have he := hE.data.field_derivatives u huW (E.φ u I.b z) 0 (by omega)
+      rw [norm_iteratedFDeriv_zero] at he
+      exact he
+    have hbias := lk_rb_bias hE.cut hE.data huW hε hε1 (E.φ u I.b z).1
     rw [htrans]
     unfold G
     rw [show charge N • RepulsiveChaos.forceMean (E.K N) E.f u (E.φ u I.b z).1-

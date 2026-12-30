@@ -65,7 +65,7 @@ theorem omi_regular_block (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
     have hl' : l < nSteps (blockLen E.T N) te := by rwa [hT]
     obtain ⟨hReady, hh, _, _, hreg⟩ := hR l hl'
     have hDT : D.Physical T pad E.f := hT ▸ hReady.physical
-    have hf : ChaosData T pad Cf cf E.f := hT ▸ hE.data
+    have hf : BaseData T pad Cf cf E.f := hT ▸ hE.data
     have htf : D.tf < pad := by
       have h := omi_block_tf hReady.data.T_pos hN te l
       have hs := hp' N ((le_max_right _ _).trans hn)

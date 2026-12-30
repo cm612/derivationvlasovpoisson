@@ -18,7 +18,7 @@ open RepulsiveChaos (productLaw)
 theorem lngA_sources (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (hd : 80 ≤ m₀) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∀ κ : ℝ, 0 < κ → κ ≤ 1 / 100000 → ∃ N₀ : ℕ,
       ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → 4 ≤ P.mc → 17 ≤ P.C →
-      ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+      ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧

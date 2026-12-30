@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOMatKernel
 public import ChaosF.Section7.Proofs.OutONearSum
 public import ChaosF.Section7.Proofs.MatrixFiveEvent
@@ -62,7 +63,7 @@ theorem out_o_mat_five_mean {N : ℕ} (F : Pred) (L : Restart N) (back third : B
       ENNReal.ofReal ((32*coarseMassK Cf cf+1)*charge N*scTau N^2*logScale N) *
       ENNReal.ofReal ((256*coarseMassK Cf cf+8)*logScale N*charge N)*ENNReal.ofReal Dn := by
   intro s μ U
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   let A := matrixCoarseWeight F N s Cf
   let B := matrixTheta F N s

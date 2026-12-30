@@ -142,7 +142,7 @@ theorem rate_eq_scoreSum_proof (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad C c :
   have hbias : ∀ x, ‖forceMean (coreForce ζ (ChaosF.coreRadius β N)) f t x - E f t x‖ ≤
       B₀ * (ChaosF.coreRadius β N) ^ 2 := by
     intro x
-    have h := lk_rb_bias hζ hf.toRepulsive ht' hεpos hε1 x
+    have h := lk_rb_bias hζ hf.toBaseData ht' hεpos hε1 x
     rw [hB₀def, hCa]
     exact h
   have hK := lk_rate_bound_gen hf.toRepulsive ht' (xt_coreForce_meas hζ hεpos)

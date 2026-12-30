@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FrameNearKernels
 public import ChaosF.Gen.EnvVel
 
@@ -16,8 +17,8 @@ theorem frame_near_ref_cont {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   let g : ℝ→ℝ×ℝ×Phase := fun u=>(u,I.a,Z I.a i)
   have hg : Continuous g := continuous_id.prodMk (continuous_const.prodMk continuous_const)
   have hm : MapsTo g (Icc I.a I.b) (paddedWindow E.T pad ×ˢ (paddedWindow E.T pad ×ˢ (univ : Set Phase))) :=
-    fun u hu=>⟨RepulsiveChaos.stop_padded hE.data.toRepulsive (hsub hu),
-      RepulsiveChaos.stop_padded hE.data.toRepulsive ha,mem_univ _⟩
+    fun u hu=>⟨dns_stop_padded hE.data.toDensData (hsub hu),
+      dns_stop_padded hE.data.toDensData ha,mem_univ _⟩
   exact hE.flow.joint_continuous.comp hg.continuousOn hm
 
 /-- Actual reference work is exactly the sum of the mid and fine

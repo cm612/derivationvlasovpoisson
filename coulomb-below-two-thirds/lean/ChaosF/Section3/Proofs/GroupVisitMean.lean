@@ -76,7 +76,7 @@ lemma gv_meet2_side (N : ℕ) (hN : 1 ≤ (N : ℝ)) :
 
 /-- **One-mark link bound**: for a fixed mark `z'`, the probability that a mark is linked to `z'` is `O(N^{-1-2c})`, `c = 1/50`, in either order. -/
 theorem gv_linked_one (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
         markLaw f t₀ {z | Linked φ N t₀ z z'} ≤ ENNReal.ofReal (C * (N : ℝ) ^ (-1 - 2 * (1 / 50 : ℝ))) := by
   obtain ⟨Cm, hCm, N₁, hN₁⟩ := meet_probability_proof T pad Cf cf

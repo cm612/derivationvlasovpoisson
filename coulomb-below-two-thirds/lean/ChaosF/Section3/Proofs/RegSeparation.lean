@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.Proofs.RegBasicRef
 public import ChaosF.Section2.Proofs.VirialSoftened
 
@@ -85,7 +86,7 @@ lemma rs_not_linked_parts {z z' : Phase} (φ : ℝ → ℝ → Phase → Phase) 
 
 /-- A reference pair which does not meet at the given radius and speed has a large reference relative speed. -/
 lemma rs_speed_of_not_meet (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    (hC : ChaosData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin N) {r V : ℝ}
+    (hC : BaseData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin N) {r V : ℝ}
     (hNM : ¬ S3.Meet D.φ N D.t₀ r V (D.γ 0 i) (D.γ 0 j))
     (hd : ‖(D.bar u i).1 - (D.bar u j).1‖ ≤ 10 * r) :
     20 * V - 2 * (Cf * u) ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
@@ -145,7 +146,7 @@ lemma rs_cls_secondary (D : Block N) (i : Fin N) (h : D.kind i = Cls.secondary) 
 
 /-- The relative velocity of the reference paths differs from the initial one by at most `2 Cf u`. -/
 lemma rs_relvel_close (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    (hC : ChaosData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin N) :
+    (hC : BaseData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin N) :
     ‖(D.bar u i).2 - (D.bar u j).2 - ((D.γ 0 i).2 - (D.γ 0 j).2)‖ ≤ 2 * (Cf * u) := by
   have hi' := rg_bar_vel_change D hD hpad hC i hu
   have hj' := rg_bar_vel_change D hD hpad hC j hu
@@ -214,7 +215,7 @@ lemma rs_dist_general (T pad : ℝ) :
 
 /-- Labels of distinct groups, neither secondary: initial relative speed at least `sc eU`. -/
 lemma rs_speed_nonsec (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       D.kind i ≠ Cls.secondary → D.kind j ≠ Cls.secondary →
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
@@ -238,7 +239,7 @@ lemma rs_speed_nonsec (T pad Cf cf : ℝ) :
 
 /-- Labels of distinct groups, one primary and one secondary: initial relative speed at least `sc eU`. -/
 lemma rs_speed_prim_sec (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       D.kind i = Cls.primary → D.kind j = Cls.secondary →
       u ≤ H.entry D i → u < H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
@@ -268,7 +269,7 @@ lemma rs_speed_prim_sec (T pad Cf cf : ℝ) :
 
 /-- Labels of distinct groups, in general: initial relative speed at least `sc eUm`. -/
 lemma rs_speed_general (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
       sc eUm n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
@@ -301,7 +302,7 @@ lemma rs_no_levelmeet (D : Block N) (i : Fin N) (g : ℝ) (hlev : IsLevel N g)
 
 /-- Labels `i ≠ j` of one group at a level `g`, with the positions within `sc (eB g)`: initial relative speed at least `sc (eU - g eP)`. -/
 lemma rs_speed_level (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n, i ≠ j →
       u ≤ H.entry D i → u ≤ H.entry D j → j ∈ D.grp i → ∀ g : ℝ, IsLevel n g →
       (D.kind i = Cls.primary ∨ (D.kind i = Cls.medium ∧ lStar ≤ g ∧ g ≤ aStar)) →

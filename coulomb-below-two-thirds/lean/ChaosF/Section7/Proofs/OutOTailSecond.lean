@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedRowAll
 public import ChaosF.Section7.Proofs.ArrWeightedIncrements
 public import ChaosF.Section7.Proofs.TwoVisitSide
@@ -49,7 +50,7 @@ private lemma out_o_tail_ui_le {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (h�
     intervalIntegral.integral_const, intervalIntegral.integral_of_le hce, smul_eq_mul, mul_one]
 
 private theorem out_o_tail_long {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -66,7 +67,7 @@ private theorem out_o_tail_long {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (h
   intro ε d q hε hd hd1 hq a c e ha hc he hce hl hl1 hdl x hx
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have : IsFiniteMeasure (volume.restrict (Ioc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hce' : c ≤ e := hce.le
@@ -117,7 +118,7 @@ private theorem out_o_tail_long {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (h
         ∫ z', (∫ u in Ioc c e, arr_weighted_Ac K φ a c e x z' u) ^ 2 ∂(RepulsiveChaos.markLaw f a) := hsplit
     _ ≤ 2 * (1 + 18432 * B) * q ^ 2 * (e - c) * (1 + |Real.log d|) ^ 3 := key
 private theorem out_o_tail_short_time {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    {φ : ℝ → ℝ → Phase → Phase} (hf : ChaosData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
+    {φ : ℝ → ℝ → Phase → Phase} (hf : BaseData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
     {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q)
     {a c e : ℝ} (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad)
@@ -139,7 +140,7 @@ private theorem out_o_tail_short_time {T pad Cf cf : ℝ} {f : ℝ → Phase →
   let E := fun u (z : Phase) => q • outForce χ ζ ε d (x u - (φ (τ u) a z).1)
   let F := fun u z => ‖E u z‖
   let μ := RepulsiveChaos.markLaw f a
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   have hX : Continuous (fun p : ℝ × Phase => x p.1) := hx.comp continuous_fst
   have hdiff : Measurable (fun p : ℝ × Phase => x p.1 - (φ (τ p.1) a p.2).1) :=
     (hX.sub (continuous_fst.comp hJ)).measurable
@@ -187,7 +188,7 @@ private theorem out_o_tail_short (T pad Cf cf : ℝ) :
     ∃ C u₀ : ℝ, 0 < C ∧ 0 < u₀ ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ u₀ → e-c ≤ 1 →
@@ -281,7 +282,7 @@ private theorem out_o_tail_row_all (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ 1 →
@@ -294,7 +295,7 @@ private theorem out_o_tail_row_all (T pad Cf cf : ℝ) :
   refine ⟨(2:ℝ)^K*C, mul_pos (by positivity) hC, ?_⟩
   intro χ ζ hχ hζ f φ hf hφ ε d q hε hd hd₁ hq a c e ha hc he hce hlen x hx
   let μ := RepulsiveChaos.markLaw f a
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   let R (l r : ℝ) :=
     ∫ z, (∫ t in l..r, ‖q • outForce χ ζ ε d (x t - (φ t a z).1)‖)^2 ∂μ
   let A := C*q^2*(1+|Real.log d|)^3
@@ -351,7 +352,7 @@ theorem out_o_tail_second (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf c
   have hs := miss_padded hE ht (miss_from_mem ht b)
   have ha := miss_padded hE ht (left_mem_Icc.mpr ht.order)
   have hb := miss_padded hE ht (right_mem_Icc.mpr ht.order)
-  obtain ⟨hprob, hprod⟩ := RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs
+  obtain ⟨hprob, hprod⟩ := dns_markLaw_facts hE.data.toDensData s hs
   letI : IsProbabilityMeasure μ := hprob
   let c (t : ℝ) := max I.a (min t I.b)
   have hc : Continuous c := continuous_const.max (continuous_id.min continuous_const)

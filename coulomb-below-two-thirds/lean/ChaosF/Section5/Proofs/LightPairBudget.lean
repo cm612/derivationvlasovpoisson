@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightPairSplit
 public import ChaosF.Section5.Proofs.LightNearMeanBias
 
@@ -38,9 +39,9 @@ theorem light_far_pair_cap {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env} {p
     intro u hu
     have huW := (ordConnected_Ioo).out ha hb hu
     have hfield : ‖ChaosF.E E.f u (E.φ u I.b z).1‖≤Cf := by
-      have he := hE.data.field_score_derivatives u huW (E.φ u I.b z) 0 (by omega)
-      rw [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_zero] at he
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans he
+      have he := hE.data.field_derivatives u huW (E.φ u I.b z) 0 (by omega)
+      rw [norm_iteratedFDeriv_zero] at he
+      exact he
     rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (by linarith : 0≤(N:ℝ)-1))]
     exact (mul_le_mul hqo hfield (norm_nonneg _) (by positivity)).trans_eq (by ring)
   have hi : I.h≤I.h⁻¹ := by rw [←one_div]; exact (le_div_iff₀ hh).2 (by nlinarith)
@@ -71,7 +72,7 @@ theorem light_received_mean_split {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : 
   let U := lightNearRaw χ E I back z
   let V := lightKernelImpulse (outForce χ E.ζ (E.ε N) (4*I.h)) E I back z
   have hb : I.b∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hb).1
   have hi : Integrable U μ := (integrable_const (2*(N:ℝ))).mono'
     ((light_near_raw_meas hχ hE I ht hε back).comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
     (ae_of_all _ (light_near_poly_cap hχ hE hN I ht hh hh1 hpad hε back z))

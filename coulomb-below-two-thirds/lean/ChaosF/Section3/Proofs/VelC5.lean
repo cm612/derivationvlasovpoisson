@@ -96,7 +96,7 @@ lemma vc5_ext_eq {N : ℕ} (ζ : ℝ → ℝ) (ε : ℝ) (I A : Finset (Fin N)) 
 
 /-- A label before its entry has velocity within `sc eWr N / 100` of its launch velocity. -/
 lemma vc5_launch {T pad : ℝ} {f : ℝ → Phase → ℝ} {N : ℕ} {D : Block N} {H : Entries N} (hD : D.Physical T pad f)
-    (hpad : D.tf < pad) {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f)
+    (hpad : D.tf < pad) {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f)
     (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) (j : Fin N)
     (hj : H.entry D j ∈ Icc 0 D.tf) :

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurSlowMass
 public import ChaosF.Section7.Proofs.CurPhaseAverage
 public import ChaosF.Section6.Proofs.FrozenMeanMass
@@ -82,11 +83,11 @@ theorem cur_slow_kernel_mass {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs
     unfold K'
     rw [integral_div]
     apply div_le_div_of_nonneg_right _ hM
-    refine (cur_slow_instant_mass hF.env.data.toRepulsive (htwin t ht) K hKc hKi b hb z).trans ?_
+    refine (cur_slow_instant_mass hF.env.data (htwin t ht) K hKc hKi b hb z).trans ?_
     unfold M₁
     gcongr <;> first | exact hF.env.data.C_pos.le | exact hKmass | positivity
   let μ := markLaw F.E.f L.I.a
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive _ ha).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData _ ha).1
   let U := fun z z' : Phase=>(1/L.I.h)*∫ t in Icc L.I.a L.I.b,K' (F.E.φ t L.I.a z) (F.E.φ t L.I.a z')
   obtain ⟨hUm,hUs,hUb,hUr⟩ := cur_phase_average L P Bs T pad Cf cf Λ hF hL hh μ 1 zero_le_one
     (by rw [ENNReal.ofReal_one,one_smul]) K' hK'm hK'b hK's (M₁/M) (div_nonneg hM₁ hM) hmean

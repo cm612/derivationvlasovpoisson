@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.TwoVisitFlow
 public import ChaosF.Section7.Proofs.TwoVisitOccupation
 
@@ -66,7 +67,7 @@ theorem visit_flow_continuous_on_clock (hφ : ReferenceFlow T pad f φ)
 
 /-- Both relative trajectory estimates hold on the entire common horizon;
 the position estimate is then read only at clocks within one dwell time. -/
-theorem visit_flow_occupation (hf : RepulsiveData T pad Cf cf f)
+theorem visit_flow_occupation (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ) {s a b L r w : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad)
     (hL : b-a ≤ L) (hL0 : 0 ≤ L) (hw : 0 < w) (hr : r ≤ L*w)
@@ -90,7 +91,7 @@ theorem visit_flow_occupation (hf : RepulsiveData T pad Cf cf f)
 /-- Fixed two-time tests for one orientation of the common endpoint.
 Use both time occupations if there is room; otherwise force the exterior
 visit at the common endpoint and retain its velocity bound. -/
-theorem visit_one_side (hf : RepulsiveData T pad Cf cf f)
+theorem visit_one_side (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ)
     (hm : ∀ t ∈ paddedWindow T pad, ∀ u ∈ paddedWindow T pad,
       (markLaw f t).map (φ u t) = markLaw f u)
@@ -120,7 +121,7 @@ theorem visit_one_side (hf : RepulsiveData T pad Cf cf f)
     (∃ x ∈ Icc (0:ℝ) h', ‖(φ (τ₂ x) s z).1-(φ (τ₂ x) s z₂).1‖ ≤ y ∧
       ‖(φ (τ₂ x) s z).2-(φ (τ₂ x) s z₂).2‖ ≤ u)}
   change markLaw f s B₀ ≤ _
-  have : IsProbabilityMeasure (markLaw f s) := (markLaw_facts hf s hs).1
+  have : IsProbabilityMeasure (markLaw f s) := (dns_markLaw_facts hf.toDensData s hs).1
   let A (ref : Phase) (W : ℝ) : Set (Phase × (ℝ × ℝ)) :=
     {p |
       ‖(φ (τ₁ p.2.1) s p.1).1-(φ (τ₁ p.2.1) s z₁).1‖ ≤ 3*v ∧

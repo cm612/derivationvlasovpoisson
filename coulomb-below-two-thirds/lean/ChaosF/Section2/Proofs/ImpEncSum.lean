@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpEnc
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
@@ -16,19 +17,19 @@ open MeasureTheory Set Classical
 open scoped ENNReal
 
 /-- The two-time estimate `H2` of `ImpEnc`, with constants from `RepulsiveChaos.two_time_mass`. -/
-lemma ie_H2_inst {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ie_H2_inst {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) :
     ∃ B u₀ : ℝ, 0 < B ∧ 0 < u₀ ∧ ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
       CoulombCutoff.initialMeasure (f t)
         {w' | ‖w.1 - w'.1‖ ≤ y ∧ ‖(φ s t w).1 - (φ s t w').1‖ ≤ r} ≤
         ENNReal.ofReal (B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (s - t) ^ 3)) := by
-  obtain ⟨B, u₀, hB, hu₀, hTM⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B, u₀, hB, hu₀, hTM⟩ := dns_two_time_mass T pad Cf cf
   refine ⟨B, u₀, hB, hu₀, fun t s w y r ht hs hst hsu hy hr => ?_⟩
   have htr : ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
       (CoulombCutoff.initialMeasure (f t)).map (φ s t) = CoulombCutoff.initialMeasure (f s) :=
     fun t ht s hs => im_map hf hφ hs ht
-  exact hTM f hf.toRepulsive φ hφ htr t ht s hs hst hsu w y r hy hr
+  exact hTM f hf φ hφ htr t ht s hs hst hsu w y r hy hr
 
 /-- The dyadic level: for `0 < d ≤ 1` there is `K` with `4/d ≤ 2^K ≤ 8/d` and `K ≤ 6 (1 + |log d|)`. -/
 lemma ie_K_exists {d : ℝ} (hd : 0 < d) (hd1 : d ≤ 1) :
@@ -389,7 +390,7 @@ lemma ic_A_le (K : ℕ) (φ : ℝ → ℝ → Phase → Phase) (a : ℝ) (z z' :
   exact Finset.sum_le_sum fun k _ => by split_ifs <;> first | exact le_rfl | positivity
 
 /-- The encounter bound for an ordered pair `u < v`, in the kernel form `1{v-u<d} 256 B K²/d + 16 B K² 1{d ≤ v-u}/(v-u)`. -/
-lemma ic_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ic_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -414,7 +415,7 @@ lemma ic_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
     linarith
 
 /-- The pair bound for any two distinct times of `(c,e]` (both orders). -/
-lemma ic_pair_gb {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ic_pair_gb {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -632,7 +633,7 @@ lemma iq_Y_sq_int {K : ℕ} {φ : ℝ → ℝ → Phase → Phase} {a c e : ℝ}
   exact pow_le_pow_left₀ h0 h1 2
 
 /-- Almost everywhere on `(c,e]²` off the diagonal, the pair mean is bounded by the kernel majorant. -/
-lemma iq_G_ae {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma iq_G_ae {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -688,7 +689,7 @@ lemma iq_S_bound {B K d L : ℝ} (hB : 0 ≤ B) (hK : 0 ≤ K) (hd : 0 < d) (hL 
 and `d ≤ l`, `∫ ‖im_UI‖² dμ ≤ C q² l (1 + |log d|)³`, with `C = 2(1 + 18432 B)` depending only on the two-time
 constant `B`. -/
 theorem ie_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -704,7 +705,7 @@ theorem ie_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ
   intro ε d q hε hd hd1 hq a c e ha hc he hce hl hl1 hdl z
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (Ioc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hce' : c ≤ e := hce.le

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtKernel
 
 /-! # Part F, Section 2: norms of the centred pair kernel (nodes F-X2, file ExtNorms)
@@ -37,13 +38,13 @@ lemma xt_mass_bound {μ : Measure Phase} [IsProbabilityMeasure μ] {g : Phase �
   simpa using this
 
 /-- Position marginal of the mark law: `∫ g(z - w.1) dμ(w) = ∫ ρ(x) g(z - x) dx`. -/
-lemma xt_marg {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xt_marg {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Pos) {g : Pos → ℝ} (hgm : Measurable g) {B : ℝ}
     (hgB : ∀ v, ‖g v‖ ≤ B) :
     ∫ w : Phase, g (z - w.1) ∂(RepulsiveChaos.markLaw f t) =
       ∫ x : Pos, CoulombCutoff.spatialDensity f t x * g (z - x) := by
   show ∫ w : Phase, g (z - w.1) ∂(RepulsiveChaos.phaseLaw f t) = _
-  have h := RepulsiveChaos.phaseLaw_mean hf.toRepulsive ht z hgm hgB
+  have h := dns_phaseLaw_mean hf.toDensData ht z hgm hgB
   simpa only [smul_eq_mul] using h
 
 /-- `‖outForce w‖ ≤ 1_{‖w‖ ≤ 1} ‖w‖⁻² + 1`. -/
@@ -88,7 +89,7 @@ lemma xt_int_out_norm {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutof
 /-- **(ext:norms), instantaneous.** For a scalar coordinate `e`, `(l,V) = (1,1/d)`:
 the sup bound, the row `L¹` bound, and the row `L²` bound of the centred pair kernel. -/
 theorem xt_norms_inst {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1) (hq : 0 ≤ q) (e : Fin 3) :
     (∀ z z' : Phase, |xt_pairU χ ζ ε d q e (RepulsiveChaos.markLaw f t) z z'| ≤ 32 * q / d ^ 2) ∧
     (∀ z : Phase, ∫ z', |xt_pairU χ ζ ε d q e (RepulsiveChaos.markLaw f t) z z'|
@@ -99,15 +100,15 @@ theorem xt_norms_inst {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutof
       (24 * RepulsiveChaos.rhoBound Cf cf * RepulsiveChaos.ballVol +
         2 * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1) ^ 2) * q ^ 2 / d) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
     unfold RepulsiveChaos.ballVol
     exact measureReal_nonneg
-  have hρnn := fun x : Pos => RepulsiveChaos.spatial_nonneg hf.toRepulsive ht x
-  have hρle := fun x : Pos => RepulsiveChaos.spatial_le hf.toRepulsive ht x
-  have hρint := RepulsiveChaos.spatial_integrable hf.toRepulsive ht
-  have hρ1 := RepulsiveChaos.spatial_integral hf.toRepulsive ht
+  have hρnn := fun x : Pos => dns_spatial_nonneg hf.toDensData ht x
+  have hρle := fun x : Pos => dns_spatial_le hf.toDensData ht x
+  have hρint := dns_spatial_integrable hf.toDensData ht
+  have hρ1 := dns_spatial_integral hf.toDensData ht
   have hnO : Measurable (fun v : Pos => ‖outForce χ ζ ε d v‖) :=
     (xt_out_meas hχ hζ hε d).norm
   have hOB : ∀ v : Pos, ‖‖outForce χ ζ ε d v‖‖ ≤ 16 / d ^ 2 := by

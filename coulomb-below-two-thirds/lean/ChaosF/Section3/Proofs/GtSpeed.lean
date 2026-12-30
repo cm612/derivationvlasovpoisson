@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Section3.Proofs.GtAllExp
 public import ChaosF.Section2.Proofs.LikSpeedCap
+public import ChaosF.Gen.DensBasicD
 
 /-! # The speed event of `gg_all` (`GtSpeed`)
 
@@ -26,17 +27,16 @@ lemma gt_norm_le_sum (z : Phase) : ‖z‖ ≤ ‖z.1‖ + ‖z.2‖ := by
   exact max_le (by linarith [norm_nonneg z.2]) (by linarith [norm_nonneg z.1])
 
 /-- The one-mark tail: the mass of `{R < ‖z.1‖+‖z.2‖}` is at most `|C| e^{-cR/2} I`. -/
-lemma gt_tail_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma gt_tail_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (R : ℝ) :
     markLaw f t {z : Phase | R < ‖z.1‖ + ‖z.2‖} ≤
       ENNReal.ofReal (|Cf| * Real.exp (-(cf / 2) * R) * gt_Ik cf) := by
-  have hrf := hf.toRepulsive
   have hIt : (∫⁻ z : Phase, ENNReal.ofReal (Real.exp (-(cf / 2) * (‖z.1‖ + ‖z.2‖)))) ≠ ⊤ := by
     have h := RepulsiveChaos.phase_exp_lintegral_lt_top (κ := cf / 2) (by linarith [hf.c_pos])
     simp only [← neg_mul] at h
     exact h.ne
   have ha : 0 ≤ |Cf| * Real.exp (-(cf / 2) * R) := mul_nonneg (abs_nonneg Cf) (Real.exp_pos _).le
-  have h1 := RepulsiveChaos.repulsive_single_tail (N := R) hrf ht
+  have h1 := dns_repulsive_single_tail (N := R) hf.toDensData ht
   have e : ENNReal.ofReal (|Cf| * Real.exp (-(cf / 2) * R) * gt_Ik cf)
       = ENNReal.ofReal (|Cf| * Real.exp (-(cf / 2) * R)) *
         (∫⁻ z : Phase, ENNReal.ofReal (Real.exp (-(cf / 2) * (‖z.1‖ + ‖z.2‖)))) := by
@@ -58,7 +58,7 @@ lemma gt_speed_ok {N : ℕ} {z : Phase} (h : z ∉ gt_speedBad N) :
 lemma gt_Ik_nonneg (cf : ℝ) : 0 ≤ gt_Ik cf := ENNReal.toReal_nonneg
 
 /-- The mass of the speed set of one label. -/
-lemma gt_speed_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma gt_speed_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ Icc 0 T) (N : ℕ) :
     markLaw f t (gt_speedBad N) ≤
       ENNReal.ofReal (|Cf| * gt_Ik cf * (Real.exp (-(cf / 2) * (logScale N) ^ 2) +

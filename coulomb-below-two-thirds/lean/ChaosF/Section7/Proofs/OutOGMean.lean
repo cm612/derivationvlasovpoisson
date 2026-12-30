@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOGuard
 public import ChaosF.Section7.Proofs.OutORepeatEvent
 
@@ -82,7 +83,7 @@ theorem out_o_GH_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
   have hH := out_o_majorant_meas hs hok.suffix hW j G J
   let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' b)
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts hs.env.data.toRepulsive _ hs.padded).1
+    (dns_markLaw_facts hs.env.data.toDensData _ hs.padded).1
   have hQ := arr_rep_speed_meas (n:=0) hs (8*logScale N^2)
   have hE : MeasurableSet (arr_ext_E F L b) :=
     arr_probe_coarse_meas (L.I.from' b) P Bs T pad Cf cf h hτpad _ _ _ hQ

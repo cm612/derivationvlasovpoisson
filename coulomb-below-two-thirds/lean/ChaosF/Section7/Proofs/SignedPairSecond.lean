@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedImpulseSecond
 public import ChaosF.Section7.Proofs.SignedNearFar
 
@@ -104,7 +105,7 @@ theorem signed_kernel_second_of_two_time {F : Pred} {N : ℕ} (L : Restart N) (�
     rw [integral_const_mul,integral_add (integrable_const _) hAi,integral_const]
     simp [Measure.real,Real.volume_Ioc,hca.le]
   let μ := RepulsiveChaos.markLaw F.E.f L.I.a
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive _ ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData _ ha).1
   have hYm : Measurable (fun z' => ∫ u in Ioc a c, A u z') := iq_Y_meas hAm
   have hGm : Measurable G := (measurable_const.add hYm).const_mul q
   have hg (z' : Phase) : (0 ≤ ∫ u in Ioc a c, A u z') ∧
@@ -139,7 +140,7 @@ theorem signed_kernel_second_uniform (T pad Cf cf : ℝ) :
       L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
       ∫ z', ‖signedKernelImpulse F L U z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
         C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
-  obtain ⟨B,u₀,hB,hu₀,hTM⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B,u₀,hB,hu₀,hTM⟩ := dns_two_time_mass T pad Cf cf
   refine ⟨2*(1+18432*B),u₀,by positivity,hu₀,?_⟩
   intro F N L χ hχ U hU P Bs h
   rw [←h.time] at hTM
@@ -149,7 +150,7 @@ theorem signed_kernel_second_uniform (T pad Cf cf : ℝ) :
     fun t ht s hs => im_map h.env.data h.env.flow hs ht
   apply signed_kernel_second_of_two_time L χ hχ U hU P Bs T pad Cf cf h hB.le
   intro t s w y r ht hs hst hsu hy hr
-  exact hTM F.E.f h.env.data.toRepulsive F.E.φ h.env.flow htr t ht s hs hst hsu w y r hy hr
+  exact hTM F.E.f h.env.data F.E.φ h.env.flow htr t ht s hs hst hsu w y r hy hr
 
 /-- Pointwise existential form, with the same global choices. -/
 theorem signed_kernel_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)

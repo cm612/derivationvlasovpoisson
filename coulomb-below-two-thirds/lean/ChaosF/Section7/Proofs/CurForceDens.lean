@@ -6,7 +6,7 @@ public import CoulombCutoff.Infra.Potential.LocalIntegrability
 /-! # Part F, general velocity field: the force-mean bound for a density (`DensData`)
 
 Copies of the density lemmas of `RepulsiveChaos.Likelihood.Identity` (`dens_fderiv_bound`, `rho_lip'`, ...) and of
-`cur_forceMean_bound` (CurProjectionKernel), with `DensData` in place of `RepulsiveData`: the forceMean bound uses only the
+`cur_forceMean_bound` (CurProjectionKernel), with `DensData` in place of `BaseData`: the forceMean bound uses only the
 density (its clauses `density_derivatives`, `positive`, `probability`, `smooth4`), not the score.  Names carry `fd_`. -/
 
 @[expose] public section

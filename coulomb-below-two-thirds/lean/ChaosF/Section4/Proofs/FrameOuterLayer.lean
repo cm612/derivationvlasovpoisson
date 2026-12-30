@@ -29,7 +29,7 @@ theorem frame_layer_index {B p L C q : ℝ} (hB : 0<B) (hp : 0<p) (hC : 0<C)
 /-- The union over a finite number of stopped likelihood slices costs
 only the number of layers, absorbed in one confidence exponent. -/
 theorem frame_layer_union {N : ℕ} {K : Pos→Pos} (hK : General.FlowKernel K)
-    {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     (hN : 1≤N) {t : ℝ} (ht : t∈Icc 0 T)
     {B p C : ℝ} (hB : 0<B) (hp : 0<p) (hC : 0<C)
     (hcount : ((⌈B⌉₊+1:ℕ):ℝ)≤Real.exp p) (Q : Config N→ℝ)

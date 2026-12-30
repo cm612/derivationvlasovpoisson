@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.BackTransferLinear
 
 @[expose] public section
@@ -137,8 +138,8 @@ theorem backward_transfer_proof (T pad Cf cf : ℝ) :
   have hb : I.b∈Icc 0 E.T := ⟨ht.start.trans ht.order,hET.symm ▸ ht.stop⟩
   let G := fun x=>backScaleL I.h⁻¹ (E.φ I.b I.a (backScaleL I.h x))
   obtain ⟨hG,hG₁,hG₂,hLip⟩ := back_scaled_reference hE.data hE.flow ha ht.order ht.length hh hh1 hhpad
-  have ha' := RepulsiveChaos.stop_padded hE.data.toRepulsive ha
-  have hb' := RepulsiveChaos.stop_padded hE.data.toRepulsive hb
+  have ha' := dns_stop_padded hE.data.toDensData ha
+  have hb' := dns_stop_padded hE.data.toDensData hb
   have hrecv := back_recv_valid I E hE ha' hb' hh.ne' (G:=G) hG rfl hG₁
   refine ⟨⟨hrecv.meas,hrecv.linear,fun z s=>(hrecv.bound z s).trans (mul_le_mul_of_nonneg_right hBC (norm_nonneg _))⟩,?_⟩
   intro Z

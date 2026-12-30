@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidLinearEventScale
 public import ChaosF.Section5.Proofs.CoefClass
 public import ChaosF.Section5.Proofs.MidSmallSquaresEvent
@@ -93,8 +94,8 @@ theorem linear_positive_test_proof (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ)
   have hBud : 0≤Bud := by unfold Bud; positivity
   have htT : I.b∈Icc 0 T := ⟨ht.start.trans ht.order,ht.stop⟩
   have htE : I.b∈Icc 0 E.T := hET.symm ▸ htT
-  have htW := RepulsiveChaos.stop_padded hE.data.toRepulsive htE
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b htW).1
+  have htW := dns_stop_padded hE.data.toDensData htE
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b htW).1
   have hτsmall := hNτ N (by omega)
   obtain ⟨hPm,_,hPc,hF⟩ := hf E hE hET N (by omega) hN Q hQ I.b htT
   obtain ⟨hWm,hWdata⟩ := hw E hE hET N (by omega) hN Q hQ I.b htT

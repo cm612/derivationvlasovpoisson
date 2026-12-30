@@ -69,7 +69,7 @@ lemma lngA_dbl_ok {φ : ℝ → ℝ → Phase → Phase} {t₀ : ℝ} {N k : ℕ
       show ((N : ℝ) ^ (k + 1))⁻¹ ≤ 2 * σ.U ∧ 2 * σ.U ≤ (N : ℝ) ^ (k + 1)
       exact ⟨le_trans (inv_anti₀ hXpos hkk) (by linarith), by linarith⟩
 
-lemma lngA_long_choice {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_long_choice {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K D' : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc xT N ≤ 1) (hHpad : 3 * sc xT N < pad) (hHg : max 1 Cf * (3 * sc xT N) ≤ 1 / 21)

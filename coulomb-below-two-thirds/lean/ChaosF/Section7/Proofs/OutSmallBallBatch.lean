@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutSmallBallTail
 public import ChaosF.Section7.Proofs.OutSmallBallMean
 public import ChaosF.Section7.Proofs.ArrBatchTest
@@ -64,7 +65,7 @@ theorem out_small_ball_batch (T pad Cf cf a : ℝ) (ha : 0 < a) :
       obtain ⟨h₁,h₂⟩ := miss_from_mem ht b
       exact ⟨ht.start.trans h₁,h₂.trans ht.stop⟩
     have hsp : s ∈ paddedWindow E.T pad := miss_padded hE ht' (miss_from_mem ht' b)
-    have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hsp).1
+    have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hsp).1
     let U (A : Finset Pos) := {w : Fin 2 → Phase | (∃ x∈A, ‖(w 0).1-x‖ ≤ 2*l^3*I.h) ∧
       ‖(w 0).2‖ ≤ l^2 ∧ ‖(w 1).2‖ ≤ l^2 ∧ Small E I b (w 0) (w 1)}
     let Q (Z : Config N) (x : Pos) (m : Fin 2 → Fin N) :=

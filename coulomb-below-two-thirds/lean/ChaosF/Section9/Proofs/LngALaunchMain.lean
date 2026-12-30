@@ -19,7 +19,7 @@ lemma lngA_launch_main (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ)
     (hd : 2 ≤ (m₀ : ℝ) * (62*eta)) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ mc : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ,
       ∀ P : Pm, P.m₀ = m₀ → P.m = m → mc ≤ P.mc → C₁ ≤ P.C →
-      ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+      ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
       ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ,
         likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidDiagWeight
 
 @[expose] public section
@@ -43,7 +44,7 @@ theorem mid_diag_event (Bs : ℕ→ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0<a) (h
   have hq : 0<charge N := by unfold charge; positivity
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1,hET,hE.data.pad_pos],by linarith [ht.2,hET,hE.data.pad_pos]⟩
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let W := Q.I E N A t
   let K := midDiagWeight Q E N A Cf CM t
   obtain ⟨_,_,hv,_⟩ := visit_lag_params N hN Q.v₀ Q.v hQ.lag

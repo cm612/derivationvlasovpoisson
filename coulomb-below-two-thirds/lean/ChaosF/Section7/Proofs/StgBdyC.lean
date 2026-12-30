@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.StgBdyB
 public import ChaosF.Section7.Proofs.StgBdyTime
 
@@ -75,7 +76,7 @@ theorem stg_fix_mass_K (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf K 
     ⟨by linarith [h.ok.start, hj.1], by linarith [h.ok.order, h.ok.stop, hj.2]⟩
   have hsP : s ∈ paddedWindow F.E.T pad := hw s ⟨h.mem.1, by linarith [h.mem.2]⟩
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hsP).1
+    (dns_markLaw_facts h.env.data.toDensData s hsP).1
   have hmeas : MeasurableSet (stg_fix_coarse N F s b σ u (n := 0) (fun _ => True)) :=
     stg_fix_coarse_meas s P Bs T pad Cf cf h hτpad b σ u ⟨hαb, hbθ⟩ (fun _ => True)
       (by simp)

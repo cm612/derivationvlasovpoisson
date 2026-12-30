@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedAdjacentOccupation
 public import ChaosF.Section7.Proofs.SignedPhysicalOccupation
 public import ChaosF.Section7.Proofs.ArrRepeatGrid
@@ -36,7 +37,7 @@ private lemma out_o_radius_product {r v : ℝ} (_hr : 0 ≤ r) (_hv : 0 ≤ v) :
     exact le_rfl
 
 theorem out_o_repeat_shell {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {s a b θ : ℝ} (hs : s ∈ paddedWindow T pad)
     (hab : a ≤ b) (hb : b ≤ θ) (hw : Icc a θ ⊆ paddedWindow T pad)
     (hsmall : Cf * (θ-a)^2 ≤ 1/4) (x y : Phase) (q τ R : ℝ) (hq : 0 ≤ q)
@@ -47,7 +48,7 @@ theorem out_o_repeat_shell {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
       ENNReal.ofReal ((G.card : ℝ)*J.card*
         (2^24*(coarseMassK Cf cf+4096*Cf*RepulsiveChaos.spatialBallConstant^2))*q^2*τ) := by
   let μ := RepulsiveChaos.markLaw f s
-  let _ : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  let _ : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   have hμ : μ ≤ ENNReal.ofReal 1 • RepulsiveChaos.markLaw f s := by simp [μ]
   let C := coarseMassK Cf cf+4096*Cf*RepulsiveChaos.spatialBallConstant^2
   have hC : 0 ≤ C := add_nonneg (coarseMassK_nonneg Cf cf hf.C_pos.le) (by
@@ -192,7 +193,7 @@ theorem out_o_repeat_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf
   let μ := RepulsiveChaos.markLaw F.E.f s
   let V := arr_probe_coarse N (n:=0) F s L.I.b L.T'
     (arr_rep_speed F L b (n:=0) (8*logScale N^2))
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hs.env.data.toRepulsive s hs.padded).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hs.env.data.toDensData s hs.padded).1
   have hp := (hwin F N s (by omega) h).1
   have hV : MeasurableSet V := arr_probe_coarse_meas s P Bs T pad Cf cf h hp _ _ _ hspd
   let U := 2*logScale N^2

@@ -1,4 +1,7 @@
 module
+public import ChaosF.Gen.DensBasicF
+public import ChaosF.Gen.KernelOuter
+public import ChaosF.Gen.Defs
 public import ChaosF.Setting.Basic
 public import RepulsiveChaos.Likelihood.Outer.A04
 public import CoulombCutoff.Infra.Potential.LocalIntegrability
@@ -15,7 +18,7 @@ noncomputable def curCubeNorm (r : ℝ) (x : Pos) : ℝ := r^3/(max r ‖x‖)^3
 row. At the current radius its (r^{11/4}) mass is already (o(1/N)),
 so no logarithmic singular integral at power three is necessary. -/
 theorem cur_receiver_cube_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : RepulsiveChaos.RepulsiveData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
     (r : ℝ) (hr : 0<r) (hr1 : r≤1) (x : Pos) :
     (∫ z,curCubeNorm r (x-z.1) ∂markLaw f t)≤
       (|C| *(∫ v : Pos,Real.exp (-(c*‖v‖)))*(4*Real.pi/3+16*Real.pi)+1)*r^(11/4:ℝ) := by
@@ -25,9 +28,9 @@ theorem cur_receiver_cube_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
   let k := (11/4:ℝ)
   have hM : 0≤M := mul_nonneg (abs_nonneg _) (integral_nonneg fun _=>(Real.exp_pos _).le)
   have hρ0 (y : Pos) : 0≤ρ y := integral_nonneg fun v=>(hf.positive t ht (y,v)).le
-  have hρi : Integrable ρ := RepulsiveChaos.rho_integrable hf ht
+  have hρi : Integrable ρ := dns_spatial_integrable hf.toDensData ht
   have hρb (y : Pos) : ρ y≤M := by
-    have h := RepulsiveChaos.rho_bound' hf ht y
+    have h := dns_rho_bound' hf.toDensData ht y
     rwa [Real.norm_of_nonneg (hρ0 y)] at h
   have hmass : (∫ y,ρ y)=1 := by
     unfold ρ CoulombCutoff.spatialDensity
@@ -39,7 +42,7 @@ theorem cur_receiver_cube_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
     have hp : 0<max r ‖y‖ := hr.trans_le (le_max_left _ _)
     exact ⟨by unfold curCubeNorm; positivity,(div_le_one (pow_pos hp 3)).mpr
       (pow_le_pow_left₀ hr.le (le_max_left _ _) _)⟩
-  rw [RepulsiveChaos.outer_mark_spatial hf ht _ hQm (fun y=>by rw [Real.norm_of_nonneg (hQb _).1]; exact (hQb _).2)]
+  rw [gen_outer_mark_spatial hf.toDensData ht _ hQm (fun y=>by rw [Real.norm_of_nonneg (hQb _).1]; exact (hQb _).2)]
   let A := (ball (0:Pos) r).indicator (fun _ : Pos=>(1:ℝ))
   let B := (ball (0:Pos) 1).indicator (fun z : Pos=>‖z‖^(-k))
   have hAi : Integrable A := (integrable_indicator_iff measurableSet_ball).mpr

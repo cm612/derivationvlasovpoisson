@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatErrD1
 public import ChaosF.Section7.Proofs.HatErrD6
 
@@ -37,7 +38,7 @@ theorem hte_g_field {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
   have hkI (t : ℝ) : k t ∈ Icc I.a I.b := ⟨le_max_left _ _, max_le hI.order (min_le_right _ _)⟩
   have hke (t : ℝ) (ht : t ∈ Icc I.a I.b) : k t = t := by
     unfold k; rw [min_eq_left ht.2, max_eq_right ht.1]
-  have hfield := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k hk (fun t => hw _ (hkI t))
+  have hfield := dns_reference_clamped_field hE.data k hk (fun t => hw _ (hkI t))
   have hmap : ContinuousOn (fun u => (u, (E.φ u s z).1)) (Icc I.a I.b) :=
     continuous_id.continuousOn.prodMk (hte_g_flow hE I hI s hs z).fst
   have hcomp := hfield.continuousOn.comp hmap (mapsTo_univ _ _)

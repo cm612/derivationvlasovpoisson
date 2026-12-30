@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.PredDefs
 public import RepulsiveChaos.Infra.Flow.Reference
 public import RepulsiveChaos.Likelihood.TransportProof
@@ -104,7 +105,7 @@ theorem pi_work_integrand_cont {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P 
   have hwin (u : ℝ) (hu : u ∈ Icc 0 F.E.T) : u ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [hu.1,hd.pad_pos],by linarith [hu.2,hd.pad_pos]⟩
   have hpath (i : Fin N) := pi_path_cont s Z pad Cf cf hsetup.env hs hs.1 hsetup.ok.stop i
-  have hfield := RepulsiveChaos.reference_clamped_field hd.toRepulsive (RepulsiveChaos.tpClamp F.E.T)
+  have hfield := dns_reference_clamped_field hd (RepulsiveChaos.tpClamp F.E.T)
     (RepulsiveChaos.tpClamp_continuous _) (fun t => hwin _ (RepulsiveChaos.tpClamp_mem hd.T_pos.le t))
   have hEc (i : Fin N) : ContinuousOn (fun t => E F.E.f t (F.path s Z i t).1) (Icc s F.θ) := by
     apply (hfield.comp_continuousOn (continuousOn_id.prodMk (hpath i).fst)).congr

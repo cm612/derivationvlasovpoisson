@@ -22,7 +22,7 @@ variable {N : ℕ}
 
 /-- `K` is a width constant for which `regular_bounds` holds: `regular_bounds` is `∃ K, 0 < K ∧ RegK T pad Cf cf K`. -/
 def RegK (T pad Cf cf K : ℝ) : Prop :=
-  ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+  ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.Physical T pad f → D.m₀ = m₀ → likelihoodScale N ≤ D.k → D.k ≤ CR * likelihoodScale N →
       RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → D.ForceTests f (CR * logScale N ^ m₁) CR →
         ∀ H : Entries N, H.IsHistory D → H.RegularBounds D f C c m
@@ -32,7 +32,7 @@ theorem exists_regK (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ RegK T pad Cf c
 
 /-- The data and the deterministic tests on a block: reference tests (`groups_tests`) and force tests. -/
 structure Block.Ready (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR : ℝ) (f : ℝ → Phase → ℝ) (D : Block N) : Prop where
-  data : ChaosData T pad Cf cf f
+  data : BaseData T pad Cf cf f
   physical : D.Physical T pad f
   m₀_eq : D.m₀ = m₀
   k_low : likelihoodScale N ≤ D.k

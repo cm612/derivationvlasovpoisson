@@ -21,7 +21,7 @@ lemma lngA_poly {φ : ℝ → ℝ → Phase → Phase} {t₀ : ℝ} {N m : ℕ} 
   rw [vc_rpow_neg] at hB hU
   exact ⟨hB.1, hB.2, hU.1, hU.2⟩
 
-theorem lngA_two_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lngA_two_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K) (k : ℕ)
     (hH1 : 3 * sc xT N ≤ 1) (hHpad : 3 * sc xT N < pad) (hHg : max 1 Cf * (3 * sc xT N) ≤ 1 / 21)

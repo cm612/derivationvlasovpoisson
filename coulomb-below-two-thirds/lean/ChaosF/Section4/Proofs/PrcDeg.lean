@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PrcCovers
 public import ChaosF.Section4.Proofs.TubeCount
 public import ChaosF.Section4.Proofs.SpeedTail
@@ -52,7 +53,7 @@ theorem prc_sg_weaken {N : ℕ} {a b C : ℝ} {μ : Measure (Config N)} {G : Set
 
 /-- The Vlasov characteristic of a reference time `s` is within `C h²` of the free flight on a
 step `[a,b]` of length at most `h`. -/
-theorem prc_flow_err {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem prc_flow_err {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a b h : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hbT : b ≤ T) (hlen : b - a ≤ h) (hh : 0 ≤ h)
     {s : ℝ} (hs : s ∈ Icc a b) (z : Phase) :
@@ -73,7 +74,7 @@ theorem prc_flow_err {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
   have hVb : ∀ x ∈ Icc a b, ‖(φ x s z).2 - (φ s s z).2‖ ≤ Cf * ‖x - s‖ := fun x hx =>
     Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := fun u => (φ u s z).2)
       (f' := fun y => RepulsiveChaos.E f y (φ y s z).1) (C := Cf) hV
-      (fun y hy => RepulsiveChaos.E_norm_le hf.toRepulsive (hW y hy) _)
+      (fun y hy => dns_E_norm_le hf (hW y hy) _)
       (convex_Icc a b) hs hx
   have hGb : ∀ x ∈ Icc a b, ‖(φ x s z).2 - z.2‖ ≤ Cf * h := by
     intro x hx
@@ -241,7 +242,7 @@ theorem prc_degree (T pad Cf cf a : ℝ) (ha : 0 < a) : PrcDegree T pad Cf cf a 
   have h4 : Nsc ≤ N := by omega
   have h5 : Np ≤ N := by omega
   have h6 : 4 ≤ N := by omega
-  have hdat : ChaosData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
+  have hdat : BaseData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
   have hflow : ReferenceFlow T pad E.f E.φ := by rw [← hTE]; exact hE.flow
   have hs : I.from' back ∈ Icc I.a I.b := by
     cases back <;> simp [Step.from', hIT.order]

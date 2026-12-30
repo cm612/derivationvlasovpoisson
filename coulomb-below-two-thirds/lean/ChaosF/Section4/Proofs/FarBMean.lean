@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.CappedMean
 
 @[expose] public section
@@ -22,7 +23,7 @@ theorem far_B_mean {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
   let ν := (volume : Measure ℝ).restrict J
   haveI : IsFiniteMeasure ν := ⟨by unfold ν J; rw [Measure.restrict_apply_univ]; exact measure_Icc_lt_top⟩
   have hs := miss_padded hE ht (miss_from_mem ht back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   let k := fun t : ℝ => max I.a (min t I.b)
   have hkm (t : ℝ) : k t∈J := ⟨le_max_left _ _,max_le ht.order (min_le_right _ _)⟩
   have hkc : Continuous k := continuous_const.max (continuous_id.min continuous_const)

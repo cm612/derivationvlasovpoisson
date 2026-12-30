@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedTubeMass
 public import ChaosF.Section7.OuterDefs
 public import ChaosF.Section4.Proofs.RatioGeometry
@@ -77,7 +78,7 @@ theorem out_small_degree_mean_wide (T pad Cf cf : ℝ) :
   have hv₀ : 0 < v := (div_pos hy₀ hh₀).trans_le hyv
   have hyv' : y ≤ v * I.h := (div_le_iff₀ hh₀).mp hyv
   let μ := RepulsiveChaos.markLaw E.f s
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
   let Bad : Set Phase := {w | ∃ t ∈ J,
     ‖(E.φ t s z).1 - (E.φ t s w).1‖ ≤ y ∧ ‖(E.φ t s z).2 - (E.φ t s w).2‖ ≤ 2 * v}
   have hmass := signed_tube_mass hE.data hE.flow hs hwin

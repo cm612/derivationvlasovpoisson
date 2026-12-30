@@ -73,7 +73,7 @@ lemma rsa_isSystem (D : Block N) (hD : D.Physical T pad f) (hN : 2 ≤ N) (A : F
     rw [rsa_sum_split A hi, smul_add]
     simp
 
-lemma rsa_g_cont (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
+lemma rsa_g_cont (hC : BaseData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (j : Fin N) : ContinuousOn (rsa_g D f j) (Icc 0 D.tf) :=
   rbv_E_cont hC hD.start hD.range.1 hpad (fun s => (D.bar s j).1)
     (continuous_fst.comp_continuousOn (bar_contOn D hD hpad j))
@@ -113,7 +113,7 @@ lemma rsa_pair_sum {P : Fin N → Fin N → ℝ} (hP : ∀ i l, 0 ≤ P i l) (hs
   linarith
 
 /-- The velocity difference of `j` from its reference, as the time integral of the force minus the mean field. -/
-lemma rsa_vel_ftc (D : Block N) (hC : ChaosData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
+lemma rsa_vel_ftc (D : Block N) (hC : BaseData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
     (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     (D.γ u j).2 - (D.bar u j).2 = ∫ s in (0 : ℝ)..u,
       ((charge N • ∑ l ∈ Finset.univ.erase j, coreForce D.ζ D.ε ((D.γ s j).1 - (D.γ s l).1)) - rsa_g D f j s) := by
@@ -154,7 +154,7 @@ lemma rsa_pt_bound (D : Block N) (f : ℝ → Phase → ℝ) (j : Fin N) (s : �
 
 /-- The velocity difference, integrated: at most the time integral of the pair forces of `j` in its group plus the
 time integral of the exterior part. -/
-lemma rsa_vel_int (D : Block N) (hC : ChaosData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
+lemma rsa_vel_int (D : Block N) (hC : BaseData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
     (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     ‖(D.γ u j).2 - (D.bar u j).2‖ ≤ (∫ s in (0 : ℝ)..u, ∑ i ∈ (D.grp j).erase j, D.F s j i)
       + ∫ s in (0 : ℝ)..u, ‖rsa_ext D (D.grp j) s j - rsa_g D f j s‖ := by
@@ -178,7 +178,7 @@ lemma rsa_vel_int (D : Block N) (hC : ChaosData T pad Cf cf f) (hD : D.Physical 
 /-- The projected virial bound on the velocity difference of a label `j` with group of size at most `k`, with a
 constant depending only on `k`: `‖V_j(u) − V̄_j(u)‖ ≤ C (√(charge/ε) + ∫_0^u ∑_{i∈A} ‖e_i − g‖)`, `A` the group of `j`. -/
 lemma rsa_vel_bound (k : ℕ) (hk : 1 ≤ k) : ∃ C : ℝ, 0 < C ∧ ∀ (T pad Cf cf : ℝ) (N : ℕ) (f : ℝ → Phase → ℝ)
-    (D : Block N) (hC : ChaosData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
+    (D : Block N) (hC : BaseData T pad Cf cf f) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.tf < pad)
     (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf), (D.grp j).card ≤ k →
     ‖(D.γ u j).2 - (D.bar u j).2‖ ≤ C * (Real.sqrt (charge N / D.ε)
       + ∫ s in (0 : ℝ)..u, ∑ i ∈ D.grp j, ‖rsa_ext D (D.grp j) s i - rsa_g D f j s‖) := by

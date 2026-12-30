@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.Proofs.HistoryMarked
 
 /-! # Part F, Section 3: one extension step of a history (FILE 4 of the history proof)

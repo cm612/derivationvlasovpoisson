@@ -24,7 +24,7 @@ private lemma lngA_part_back_deriv {N : ℕ} {T pad : ℝ} {f : ℝ → Phase �
   simpa [Function.comp_def] using hd.scomp v hadd
 
 lemma lngA_part_mark_norm {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (D : Block N) (hD : S9.Physical D T pad f) (hf : ChaosData T pad Cf cf f)
+    (D : Block N) (hD : S9.Physical D T pad f) (hf : BaseData T pad Cf cf f)
     (hpad : D.tf < pad) (h1 : D.tf ≤ 1) (hN : (4 : ℝ) ≤ N) (hCf : |Cf| + 1 ≤ (N : ℝ)^2)
     (i : Fin N) (hbox : ‖D.γ 0 i‖ ≤ (N : ℝ)^2)
     {s : ℝ} (hs : s ∈ Icc 0 D.tf) (hdev : ∀ v ∈ Icc 0 s, ‖(D.γ v i).2-(D.bar v i).2‖ ≤ 1)
@@ -98,7 +98,7 @@ lemma lngA_part_mark_norm {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → �
 
 theorem lngA_part_mark (T pad Cf cf : ℝ) :
     ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ {f : ℝ → Phase → ℝ} (D : Block N),
-      S9.Physical D T pad f → ChaosData T pad Cf cf f → D.tf < pad → D.tf ≤ 1 →
+      S9.Physical D T pad f → BaseData T pad Cf cf f → D.tf < pad → D.tf ≤ 1 →
       ∀ i : Fin N, ‖D.γ 0 i‖ ≤ (N : ℝ)^2 → ∀ s ∈ Icc 0 D.tf,
       (∀ v ∈ Icc 0 s, ‖(D.γ v i).2-(D.bar v i).2‖ ≤ 1) → ∀ t ∈ Icc 0 s,
       ∃ z : Phase, ‖z‖ ≤ (N : ℝ)^4 ∧ ∀ u ∈ Icc s D.tf,

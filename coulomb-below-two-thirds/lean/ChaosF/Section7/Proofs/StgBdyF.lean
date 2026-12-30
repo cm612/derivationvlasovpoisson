@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.StgBdyE
 public import ChaosF.Section7.Proofs.StgBdyMass
 public import ChaosF.Section7.Proofs.StgBdyC
@@ -66,7 +67,7 @@ theorem stg_k2_class_fix (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf κ : ℝ) (h
   have hsP : L.I.from' back ∈ paddedWindow F.E.T pad :=
     hw _ ⟨hS.mem.1, le_trans hS.mem.2 (by linarith)⟩
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsP).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsP).1
   have hmeas : MeasurableSet {w : Fin (0 + 2) → Phase | ∃ t ∈ Icc wa (wa + l),
       ‖(F.E.φ t (L.I.from' back) (w 0)).1 - (F.E.φ t (L.I.from' back) (w 1)).1‖ ≤ 2 * y0 ∧
       ‖(F.E.φ t (L.I.from' back) (w 0)).2 - (F.E.φ t (L.I.from' back) (w 1)).2‖ ≤ 4 * u0} := by

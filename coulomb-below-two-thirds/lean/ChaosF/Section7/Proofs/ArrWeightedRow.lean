@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedEncounter
 
 /-! # Second moment for a single moving receiver -/
@@ -136,7 +137,7 @@ lemma arr_weighted_Y_sq_int {K : ℕ} {φ : ℝ → ℝ → Phase → Phase} {a 
   exact pow_le_pow_left₀ h0 h1 2
 
 /-- Almost everywhere on `(c,e]²` off the diagonal, the pair mean is bounded by the kernel majorant. -/
-lemma arr_weighted_G_ae {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_G_ae {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -171,7 +172,7 @@ lemma arr_weighted_G_ae {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
 and `d ≤ l`, the squared integrated force has expectation at most
 `2(1 + 18432 B) q² l (1 + |log d|)³` for a continuous receiver path. -/
 theorem arr_weighted_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -188,7 +189,7 @@ theorem arr_weighted_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ :
   intro ε d q hε hd hd1 hq a c e ha hc he hce hl hl1 hdl x hx
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have : IsFiniteMeasure (volume.restrict (Ioc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hce' : c ≤ e := hce.le

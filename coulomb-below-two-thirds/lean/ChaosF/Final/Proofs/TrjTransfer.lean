@@ -61,7 +61,7 @@ theorem trt_transfer (hstop : fin_stop_prop) (ζ : ℝ → ℝ) (hζ : Cutoff ζ
   obtain ⟨Cs, cs, hCs, hcs, N₁, hN₁⟩ := hstop ζ hζ β hβ T pad Cf cf hT hpad
   have hB : (0 : ℝ) < Cs + 1 := by linarith
   refine ⟨Cs + 1 + 2, 2, min cs 1, by linarith, by norm_num, lt_min hcs zero_lt_one, fun mt => ?_⟩
-  obtain ⟨N₂, hN₂⟩ := tested_prob_proof pad (envPotC Cf) cf (Cs + 1) (Cs + 1 + 2) hB (by linarith) mt
+  obtain ⟨N₂, hN₂⟩ := tested_prob_proof pad (envPotC T pad Cf cf) cf (Cs + 1) (Cs + 1 + 2) hB (by linarith) mt
   refine ⟨max N₁ N₂, fun f φ hf hφ N hNa hN2 Q hQ => ?_⟩
   have hNN₁ : N₁ ≤ N := (le_max_left _ _).trans hNa
   have hNN₂ : N₂ ≤ N := (le_max_right _ _).trans hNa
@@ -69,7 +69,7 @@ theorem trt_transfer (hstop : fin_stop_prop) (ζ : ℝ → ℝ) (hζ : Cutoff ζ
   have hnr : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hp : 0 < likelihoodScale N := by unfold likelihoodScale; exact Real.rpow_pos_of_pos hnr _
   let E : Env := { f := f, φ := φ, ζ := ζ, β := β, T := T }
-  have hE : E.Good pad (envPotC Cf) cf := env_good_of_chaos hf le_rfl hφ hζ hβ (hCb.mono (le_envPotC _))
+  have hE : E.Good pad (envPotC T pad Cf cf) cf := env_good_of_chaos hf le_rfl hφ hζ hβ (hCb.mono (le_envPotC _ _ _ _))
   have hS0 := hN₂ E hE N hNN₂ hN2 Q hQ
   have hLbad := hN₁ f hf N hNN₁ hN2
   have hK : General.FlowKernel (E.K N) := tested_core_flowKernel ζ hζ (Real.rpow_pos_of_pos hnr _)

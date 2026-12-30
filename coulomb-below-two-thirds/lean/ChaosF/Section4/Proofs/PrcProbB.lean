@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PrcProbA
 public import ChaosF.Section4.Proofs.RatioGeometry
 
@@ -42,7 +43,7 @@ theorem prc_diff_deriv {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ} (hE : 
   · intro t ht₁
     exact ((hsnd t ht₁ z).sub (hsnd t ht₁ z')).hasDerivWithinAt
   · intro t ht₁
-    have hF := (RepulsiveChaos.reference_field_lip hE.data.toRepulsive t (hwin ht₁)).dist_le_mul
+    have hF := (dns_reference_field_lip hE.data t (hwin ht₁)).dist_le_mul
       (I.path E back t z).1 (I.path E back t z').1
     rw [dist_eq_norm, dist_eq_norm] at hF
     exact hF

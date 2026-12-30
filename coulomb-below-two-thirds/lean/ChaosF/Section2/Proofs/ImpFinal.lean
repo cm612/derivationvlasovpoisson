@@ -171,7 +171,7 @@ lemma fin_termY_eq {N : ℕ} {Kd : Pos → Pos} {f : ℝ → Phase → ℝ} {φ 
 /-- The impulse bounds for one `N` and one pair `a ≠ b`, from the level bounds of `iu_Good`,
 the clamped row bounds and the difference bounds. -/
 theorem fin_N {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf δd δh β : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {N : ℕ} {a b Λ C : ℝ} {K : ℕ} {S : Finset (Fin N)}
     {Z : Fin N → Phase} (hexp : ExteriorExponents (100315 * eta) δd δh) (hΛ : 1 ≤ Λ) (hC : 0 < C)
     (hN2 : 2 ≤ N) (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
@@ -321,7 +321,7 @@ theorem fin_N {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T
 /-- The impulse bounds of the exterior force: the statement of `exterior_impulse`. -/
 theorem exterior_impulse_proof (χ ζ : ℝ → ℝ) (hχ : RadialCutoff χ) (hζ : Cutoff ζ) (δd δh : ℝ)
     (hexp : ExteriorExponents (100315 * eta) δd δh) (T pad Cf cf a₀ : ℝ) (ha₀ : 0 < a₀) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ a ∈ Icc 0 T, ∀ b ∈ Icc 0 T, |b - a| ≤ (N : ℝ) ^ (-δh) → ∀ S : Finset (Fin N),
       ∃ G : Set (Config N), SampleGood a₀ 1 (productLaw f a N) G ∧ ∀ Z ∈ G,

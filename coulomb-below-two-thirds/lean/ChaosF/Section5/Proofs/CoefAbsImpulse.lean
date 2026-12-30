@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefDyadicCap
 public import ChaosF.Section4.Proofs.PointwiseDuhamel
 public import ChaosF.Section4.Proofs.PointwiseContinuity
@@ -84,7 +85,7 @@ theorem coef_abs_dominates {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hk : Continuous k := continuous_const.max (continuous_id.min continuous_const)
   have hkw (u : ℝ) : k u∈Icc (I.b-I.h) I.b := ⟨le_max_left _ _,max_le (by linarith) (min_le_right _ _)⟩
   have heq (u : ℝ) (hu : u∈Icc (I.b-I.h) I.b) : k u=u := by unfold k; rw [min_eq_left hu.2,max_eq_right hu.1]
-  have hField := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k hk (fun u=>hW (hkw u))
+  have hField := dns_reference_clamped_field hE.data k hk (fun u=>hW (hkw u))
   have hcfield : ContinuousOn (fun u=>ChaosF.E E.f u (E.φ u I.b z).1) (Icc (I.b-I.h) I.b) := by
     refine (hField.continuousOn.comp (continuous_id.continuousOn.prodMk (hZc z).fst) (mapsTo_univ _ _)).congr ?_
     intro u hu; simp only [Function.comp_apply,id_eq,heq u hu]
@@ -105,8 +106,8 @@ theorem coef_abs_dominates {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hFn (u : ℝ) (hu : u∈Icc (I.b-I.h) I.b) :
       ‖F u‖≤charge N*‖E.K N ((E.φ u I.b z).1-(E.φ u I.b z').1)‖+2*Cf*charge N := by
     have hfield : ‖ChaosF.E E.f u (E.φ u I.b z).1‖≤Cf := by
-      have hh := hE.data.field_score_derivatives u (hW hu) (E.φ u I.b z) 0 (by omega)
-      simpa only [norm_iteratedFDeriv_zero] using (le_trans (le_add_of_nonneg_right (norm_nonneg _)) hh)
+      have hh := hE.data.field_derivatives u (hW hu) (E.φ u I.b z) 0 (by omega)
+      simpa only [norm_iteratedFDeriv_zero] using hh
     unfold F
     refine (norm_sub_le _ _).trans ?_
     rw [norm_smul,norm_smul,Real.norm_of_nonneg hq.le,Real.norm_of_nonneg (inv_nonneg.mpr (sub_nonneg.mpr hNreal.le))]

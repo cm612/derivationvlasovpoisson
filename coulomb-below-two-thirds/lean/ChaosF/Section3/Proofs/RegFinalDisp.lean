@@ -301,7 +301,7 @@ lemma rfd_core (D : Block N) (hD : D.Physical T pad f) (hN : 2 ≤ N) (H : Entri
 
 /-- **The displaced clause** (`displaced` of `RegularBounds`), with the constant `4 m₀`, for `N` large. -/
 theorem rf_disp (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       ∀ H : Entries N, H.IsHistory D → rb_Hyp D H D.tf →
         ∀ t ∈ Icc 0 D.tf, H.displacedImpulse D t ≤ 4 * m₀ * H.Y D t := by

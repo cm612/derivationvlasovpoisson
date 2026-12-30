@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOMatFive
 public import ChaosF.Section7.Proofs.HatMatrixLocalMajorants
 
@@ -21,7 +22,7 @@ theorem out_o_hat_five_major_facts {N : ℕ} (F : Pred) (L : Restart N) (back th
     ∀ w (ξ : Pos),hatMatrixCoarseMajor N 3 A Q (Function.update w 1 ((w 1).1,ξ))=hatMatrixCoarseMajor N 3 A Q w := by
   intro Q A
   let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData (L.I.from' back)
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨hAm,_,_⟩ := matrix_coarse_weight_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl
   obtain ⟨hBm,hB₀,_⟩ := matrix_theta_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl
@@ -53,7 +54,7 @@ theorem out_o_hat_five_concrete_mean {N : ℕ} (F : Pred) (L : Restart N) (back 
       ENNReal.ofReal ((256*coarseMassK Cf cf+8)*logScale N*charge N)*ENNReal.ofReal Dn := by
   intro s
   let ν := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure ν := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   let A := matrixCoarseWeight F N s Cf
   let B := matrixTheta F N s

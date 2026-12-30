@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.VisitWeight
 public import ChaosF.Section5.Proofs.VisitWeightAbstract
 
@@ -58,7 +59,7 @@ theorem visit_weight_parameters (T pad Cf cf A : ℝ) (hA : 1 ≤ A) :
       visitG_bounds E t τ r v ell A hr.le he0 he1 z z' u
     have hW₀bound (z z' : Phase) (u : ℝ) : 0 ≤ W₀ z z' u ∧ W₀ z z' u ≤ 2 :=
       visitG_bounds E t τ r v 0 A hr.le (by norm_num) (by norm_num) z z' u
-    letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+    letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
     have hW₀int (z z' : Phase) : ∫ u in Icc 0 τ,W₀ z z' u ≤ Cv*r := by
       have he : ∫ u in Icc 0 τ,W₀ z z' u = ∫ u in (0:ℝ)..τ,
           (if ‖(E.φ (t+u) t z).1-(E.φ (t+u) t z').1‖ ≤ A*r then

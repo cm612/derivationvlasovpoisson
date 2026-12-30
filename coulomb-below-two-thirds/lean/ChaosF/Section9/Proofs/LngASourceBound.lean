@@ -33,7 +33,7 @@ lemma lngA_source_bound (C K H y r d e M M' : ℝ) (hc : 0 < C) (hk : 1 ≤ K)
     _ = _ := by ring
 
 theorem lngA_source_ready (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       3 * sc xT N ≤ 1 → 3 * sc xT N < pad → max 1 Cf * (3 * sc xT N) ≤ 1/21 →

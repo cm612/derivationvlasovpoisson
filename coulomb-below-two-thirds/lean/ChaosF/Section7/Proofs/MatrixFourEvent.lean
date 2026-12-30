@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixFourMean
 
 @[expose] public section
@@ -50,7 +51,7 @@ theorem matrix_four_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ) (h�
   have hDn : 0≤Dn := by unfold Dn; positivity
   have ht' : L.I.InTime F.E.T := hF.time ▸ ht
   let μ₀ := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨hBm,hB₀,_⟩ := matrix_theta_facts s P Bs T pad Cf cf hF hpad (μ:=μ₀) rfl
   have hDm := matrix_near_price_meas L.I F.E back hF.env ht'

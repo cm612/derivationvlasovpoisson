@@ -18,7 +18,7 @@ The constants `Λ`, `N₀` depend only on `T, pad, Cf, cf, χ, ζ, δd, δh, A`.
 theorem iv_piece {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ} (hCf : 0 < Cf)
     {δd δh : ℝ} (hexp : ExteriorExponents (100315 * eta) δd δh) {A : ℝ} (hA1 : 1 ≤ A)
     (hA6 : 6 ^ (100315 * eta) / (100315 * eta) ≤ A) :
-    ∃ Λ : ℝ, 0 < Λ ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ Λ : ℝ, 0 < Λ ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ → ∀ β : ℝ, BetaRange β →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ {a b c e : ℝ}, a ∈ Icc (0 : ℝ) T → b ∈ Icc (0 : ℝ) T →
       c ∈ Icc (0 : ℝ) T → e ∈ Icc (0 : ℝ) T → c < e → e - c ≤ (N : ℝ) ^ (-δh) →

@@ -12,7 +12,7 @@ included in the test and the test is included in the enlarged hit
 used for geometric trimming. Its first and second moments use
 only the probability of a single independent source mark. -/
 theorem signed_measurable_replacement_class {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {s a b y u : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad) (hle : a ≤ b)
     (hsmall : Cf*(b-a)^2 ≤ 1/4) (hy : 0 < y) (hu : 0 < u) (hyu : y ≤ (b-a)*u)
@@ -67,7 +67,7 @@ theorem signed_measurable_replacement_class {T pad Cf cf : ℝ} {f : ℝ → Pha
   refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun i _ _ => hπ i)
   intro i hi
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
-  exact signed_tube_hit_subset_test hf.toRepulsive hφ hs hab hle hy hu hyu hsmall (x i)
+  exact signed_tube_hit_subset_test hf hφ hs hab hle hy hu hyu hsmall (x i)
     (Finset.mem_filter.mp hi).2
 
 end ChaosF.S7

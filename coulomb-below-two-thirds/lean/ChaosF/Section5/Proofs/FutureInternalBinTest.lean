@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureInternalData
 
 @[expose] public section
@@ -67,7 +68,7 @@ theorem future_internal_bin_test (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) (hc
   have hg : 0≤g := by unfold g; positivity
   have hM : 0≤M := by unfold M; positivity
   have ht₀W : t₀∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   obtain ⟨hJ,hP,hD,_⟩ := hData E hE hET t₀ ht₀ h τ y r u V b hh hhτ hsmall hW hy hr hu hV hyu
   obtain ⟨_,hQ,_,hD₂⟩ := hData E hE hET t₀ ht₀ h τ z r v V b hh hhτ hsmall hW hz hr hv hV hzv
   let C₁ := C*V

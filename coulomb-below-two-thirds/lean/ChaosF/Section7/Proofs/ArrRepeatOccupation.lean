@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedPhysicalOccupation
 public import ChaosF.Section7.Proofs.SignedMixedOccupation
 public import ChaosF.Section7.Proofs.ArrRepeatKernel
@@ -15,7 +16,7 @@ open Set MeasureTheory S7
 open scoped ENNReal
 
 theorem arr_repeat_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {s α a b θ : ℝ} (hs : s ∈ paddedWindow T pad)
     (hα : α ≤ a) (hab : a ≤ b) (hb : b ≤ θ) (hw : Icc α θ ⊆ paddedWindow T pad)
     (hsmall : Cf * (θ-α)^2 ≤ 1/4) (x y : Phase) (r R : ℝ) (hr : 0 < r) (hR : 0 < R) :
@@ -23,7 +24,7 @@ theorem arr_repeat_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
       ENNReal.ofReal ((b-a)*8*(coarseMassK Cf cf+4096*Cf*RepulsiveChaos.spatialBallConstant^2)*
         (min r R)^3*max r R) := by
   let μ := RepulsiveChaos.markLaw f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   let cl (t : ℝ) := max a (min t b)
   let cr (u : ℝ) := max α (min u θ)
   let A (z : Phase) (t : ℝ) := if ‖(φ (cl t) s z).1-(φ (cl t) s x).1‖ ≤ r then (1 : ℝ≥0∞) else 0

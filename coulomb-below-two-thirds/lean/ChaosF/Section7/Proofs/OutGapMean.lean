@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedTubeMass
 public import ChaosF.Section7.OuterDefs
 public import ChaosF.Section4.Proofs.RatioGeometry
@@ -78,7 +79,7 @@ theorem out_gap_mean (T pad Cf cf : ℝ) :
         (le_div_iff₀ hy₀).mpr (by simpa only [pow_two] using hyh)
       _ = _ := by dsimp [v]; ring
   let μ := RepulsiveChaos.markLaw E.f s
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
   let Bad : Set Phase := {w | ∃ t ∈ J,
     ‖(E.φ t s z).1 - (E.φ t s w).1‖ ≤ 2 * y ∧ ‖(E.φ t s z).2 - (E.φ t s w).2‖ ≤ 8 * v}
   have hmass := signed_tube_mass hE.data hE.flow hs hwin

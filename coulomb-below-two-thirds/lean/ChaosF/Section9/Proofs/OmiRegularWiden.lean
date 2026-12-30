@@ -46,7 +46,7 @@ lemma omi_regular_widen_scales :
   · simpa only [one_mul] using h₃ N (by omega)
 
 theorem omi_regular_widen (T pad Cf cf K CR : ℝ) (hK : 0<K) (hCR : 0<CR) :
-    ∃ C : ℝ, 0<C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0<C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N ≥ N₀, ∀ D : Block N, D.Physical T pad f → D.tf < pad →
       RefTests D.φ D.t₀ D.β D.k (D.γ 0) D.m₀ K CR D.O →
       ∀ l : ℕ, ∀ U : ℝ, U = 2^l*sc eUm N → 2*U ≤ (N:ℝ)^5 →

@@ -52,7 +52,7 @@ private lemma lngA_fgrid_image_weight (g : VisitTest × ℝ → VisitTest × ℝ
     · rw [Finset.sum_insert hg]
       linarith
 
-theorem lngA_fgrid_round {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lngA_fgrid_round {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {N : ℕ} (hN : 2 ≤ N) (P : Pm) (D : Block N) (hφ : ReferenceFlow T pad f D.φ)
     (ht : D.t₀ ∈ Icc 0 T)
     (hH1 : 3 * sc xT N ≤ 1) (hHpad : 3 * sc xT N < pad)

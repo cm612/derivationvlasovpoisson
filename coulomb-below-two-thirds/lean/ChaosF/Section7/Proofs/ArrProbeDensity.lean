@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.OffsetDensity
 public import RepulsiveChaos.Likelihood.Identity
 
@@ -19,10 +20,10 @@ theorem arr_probe_density (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
           g (z + (scRf N • x, 0)) ≤ ENNReal.ofReal K * g z) ∧
         productLaw F.E.f s N = volume.withDensity (fun Z : Config N => ∏ i, g (Z i)) ∧
         IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) := by
-  obtain ⟨C, hC, hlip⟩ := log_lip_x T pad Cf cf
+  obtain ⟨C, hC, hlip⟩ := logLipX_const T Cf
   refine ⟨Real.exp C, Real.exp_pos _, ?_⟩
   intro F N s h
-  have hd : ChaosData T pad Cf cf F.E.f := by
+  have hd : BaseData T pad Cf cf F.E.f := by
     rw [← h.time]
     exact h.env.data
   have hθ : F.θ ≤ T := by
@@ -37,9 +38,9 @@ theorem arr_probe_density (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hpos (z : Phase) : 0 < F.E.f s z := hd.positive s hwin z
   have hR := od_scRf_bounds ((by decide : 1 ≤ 2).trans h.two)
   refine ⟨ENNReal.measurable_ofReal.comp hfm, ?_,
-    CoulombCutoff.initialLaw_eq_withDensity hfm, (RepulsiveChaos.markLaw_facts hd.toRepulsive s hwin).1⟩
+    CoulombCutoff.initialLaw_eq_withDensity hfm, (dns_markLaw_facts hd.toDensData s hwin).1⟩
   intro z x hx
-  have hlog := od_log_shift (hlip _ hd s hs) hR.1 hC z (-x) (by simpa only [norm_neg] using hx)
+  have hlog := od_log_shift (hlip F.E.f (by rw [← h.time]; exact h.env.logx) s hs) hR.1 hC z (-x) (by simpa only [norm_neg] using hx)
   have harg : ((z.1 - scRf N • (-x), z.2) : Phase) = z + (scRf N • x, 0) := by
     ext <;> simp [smul_neg, sub_neg_eq_add]
   rw [harg] at hlog

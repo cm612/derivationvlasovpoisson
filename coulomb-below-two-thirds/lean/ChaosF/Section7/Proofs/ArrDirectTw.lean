@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrProbeWindow
 public import ChaosF.Section6.Proofs.CoarseFirstRows
 public import ChaosF.Section6.Proofs.CoarseScales
@@ -52,7 +53,7 @@ theorem arr_direct_tw (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1], by linarith [h.ok.stop,h.mem.2]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hμ : μ ≤ ENNReal.ofReal 1 • RepulsiveChaos.markLaw F.E.f s := by simp [μ]
   have hmean := coarseB_mean s P Bs T pad Cf cf h hpad μ 1 zero_le_one hμ x
   have hscalar := arr_direct_tw_scalar N h.two (coarseMassK Cf cf)

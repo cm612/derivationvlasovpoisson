@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 inner steps at all observation times. -/
 theorem contact_both_grid (T pad Cf cf a : ℝ) (ha : 0<a)
     (Q : ∀ N : ℕ,Config N→Prop) (n₁ : ℕ)
-    (hfixed : ∀ f,ChaosData T pad Cf cf f →∀ N≥n₁,2≤N →∀ t∈Icc 0 T,
+    (hfixed : ∀ f,BaseData T pad Cf cf f →∀ N≥n₁,2≤N →∀ t∈Icc 0 T,
       ∃ G : Set (Config N),SampleGood (a+1) 1 (productLaw f t N) G ∧ ∀ Z∈G,Q N Z) :
     ∃ N₀ : ℕ,∀ E : Env,E.Good pad Cf cf → E.T=T →∀ N≥N₀,2≤N →
       Tested (N:=N) E a 16 fun Z te=>∀ j<nSteps (innerLen T N) te,∀ back : Bool,

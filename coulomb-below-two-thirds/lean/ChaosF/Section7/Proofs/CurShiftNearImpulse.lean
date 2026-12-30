@@ -81,7 +81,7 @@ theorem cur_near_imp_average {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs
   have hwin (t : ℝ) (ht : t∈Icc L.I.a L.I.b) : t∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.ok.start,hL.start,ht.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hL.suffix,hL.stop,ht.2,hF.env.data.pad_pos]⟩
   have hmean (t : ℝ) (ht : t∈Icc L.I.a L.I.b) (x : Pos) : ∫ z,J (x-z.1) ∂markLaw F.E.f t≤R^2*M/A := by
-    have H := cur_shift_near_instant_mass hχ hF.env.cut hF.ok.trunc hε hR hr hRr hεr hF.env.data.toRepulsive (hwin t ht) x
+    have H := cur_shift_near_instant_mass hχ hF.env.cut hF.ok.trunc hε hR hr hRr hεr hF.env.data (hwin t ht) x
     unfold J
     rw [integral_div,integral_const_mul]
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left H (sq_nonneg R)) hA.le

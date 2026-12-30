@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightFarMoments
 public import ChaosF.Section5.Proofs.LightFarGridProbability
 public import ChaosF.Section5.Proofs.LightFarTruncation
@@ -46,7 +47,7 @@ theorem light_far_slow_facts {χ : ℝ→ℝ} (hχ : RadialCutoff χ)
       (∫ z,‖A z‖^2 ∂(RepulsiveChaos.markLaw E.f b))≤128*C*charge N^2/y := by
   intro y A C
   let μ := RepulsiveChaos.markLaw E.f b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData b hb).1
   have huW := (ordConnected_Ioo).out hc hb hu
   obtain ⟨hm,hcap,hmean,hvar⟩ := light_far_shell_moments hχ hE hε hh hb huW k hy x
   let S := {z : Phase|‖z.2‖≤logScale N^2}
@@ -105,7 +106,7 @@ theorem light_far_shell_event {χ : ℝ→ℝ} (hχ : RadialCutoff χ)
           ‖∑ j : Fin N,(A i (w j)-∫ z,A i z ∂(RepulsiveChaos.markLaw E.f b))‖≤B := by
   intro y lam ρ A hΓ hsmall
   let μ := RepulsiveChaos.markLaw E.f b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData b hb).1
   have hNR : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hq : charge N=1/(N:ℝ) := by simp [charge,one_div]
   have hy0 : 0<y := light_far_radius_pos k

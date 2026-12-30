@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagForce
 public import ChaosF.Section5.Proofs.CentralDiagFubini
 public import ChaosF.Section5.Proofs.CentralDiagLag
@@ -31,7 +32,7 @@ theorem central_diag_time {E : Env} {pad Cf cf B u₀ : ℝ} (hE : E.Good pad Cf
     Measurable P ∧ Measurable V ∧ (∀ w,0≤P w ∧ P w≤(2/(E.ε N)^2)*h) ∧ (∀ w,0≤V w ∧ V w≤v-v₀) ∧
     (∀ w,IntegrableOn (fun u=>if im_R E.φ t z w (t+u)≤A*r then (1:ℝ) else 0) (Ioc v₀ v)) := by
   intro μ P V J
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t ht).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t ht).1
   let ν₁ := volume.restrict (Ioc 0 h)
   let ν₂ := volume.restrict (Ioc v₀ v)
   letI : IsFiniteMeasure ν₁ := ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩

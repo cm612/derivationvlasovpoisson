@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import RepulsiveChaos.Infra.Product.P3
 public import RepulsiveChaos.Likelihood.Identity
 public import ChaosF.Section7.Proofs.TwoVisitPersistence
@@ -16,7 +17,7 @@ variable {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → P
 
 /-- A comparison mark for two possibly different reference centres. The
 comparing characteristic can be chosen from the nonempty joint event. -/
-theorem visit_joint_positions (hf : RepulsiveData T pad Cf cf f)
+theorem visit_joint_positions (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ)
     (hm : ∀ t ∈ paddedWindow T pad, ∀ u ∈ paddedWindow T pad,
       (markLaw f t).map (φ u t) = markLaw f u)
@@ -49,7 +50,7 @@ theorem visit_joint_positions (hf : RepulsiveData T pad Cf cf f)
         linarith [hz₀.2, hz.2]
     refine (measure_mono hsA).trans ?_
     change CoulombCutoff.initialMeasure (f t) _ ≤ _
-    refine (reference_joint_mass hf hφ ht hu htu hsmall z₀ (2*r) (2*R)
+    refine (dns_reference_joint_mass hf hφ ht hu htu hsmall z₀ (2*r) (2*R)
       (by positivity) (by positivity)).trans_eq ?_
     congr 1
     ring
@@ -58,7 +59,7 @@ theorem visit_joint_positions (hf : RepulsiveData T pad Cf cf f)
 
 /-- The transported mark law assigns an arbitrary phase box at most the
 product of its spatial and velocity volumes times the density bound. -/
-theorem visit_phase_box (hf : RepulsiveData T pad Cf cf f)
+theorem visit_phase_box (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ) {s t : ℝ} (hs : s ∈ paddedWindow T pad)
     (ht : t ∈ paddedWindow T pad) (hm : (markLaw f s).map (φ t s) = markLaw f t)
     (x v : Pos) (r b : ℝ) (hr : 0 ≤ r) (hb : 0 ≤ b) :
@@ -72,7 +73,7 @@ theorem visit_phase_box (hf : RepulsiveData T pad Cf cf f)
     simp [Q, Metric.mem_closedBall, dist_eq_norm]
   rw [hpre, ← Measure.map_apply (reference_continuous hφ hs ht).measurable hQ, hm]
   have hden (z : Phase) : f t z ≤ Cf := by
-    obtain ⟨_, hh, _, _⟩ := repulsive_density_bounds hf ht
+    obtain ⟨_, hh, _, _⟩ := dns_repulsive_density_bounds hf.toDensData ht
     exact (hh z).2.trans (by
       have he : Real.exp (-(cf*‖z.2‖)) ≤ 1 :=
         Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg hf.c_pos.le (norm_nonneg _)))
@@ -98,7 +99,7 @@ theorem visit_phase_box (hf : RepulsiveData T pad Cf cf f)
 
 /-- Propagate the relative velocity of a pair on a fixed short window,
 then use its time-integrated cap to propagate the spatial visit. -/
-theorem visit_flow_relative (hf : RepulsiveData T pad Cf cf f)
+theorem visit_flow_relative (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ) {s a b t₀ L r w : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad)
     (ht₀ : t₀ ∈ Icc a b) (hL : b-a ≤ L) (hL0 : 0 ≤ L) (hw : 0 < w)
@@ -123,12 +124,12 @@ theorem visit_flow_relative (hf : RepulsiveData T pad Cf cf f)
       ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t
         (hφ.deriv s hs t (hab ht) z'))
   exact visit_relative_cap X V A a b t₀ L r w ht₀ hL hL0 hw hr Cf hf.C_pos.le hsmall hX hV
-    (fun t ht => repulsive_field_lipschitz hf (hab ht) _ _) hx₀ hv₀
+    (fun t ht => dns_repulsive_field_lipschitz hf (hab ht) _ _) hx₀ hv₀
 
 /-- A two-time event with a velocity cap at either observation time. Use
 the phase box at the smaller spatial scale and the secant bound at large
 time separations. The centres at the two times need not form a trajectory. -/
-theorem visit_capped_kernel (hf : RepulsiveData T pad Cf cf f)
+theorem visit_capped_kernel (hf : BaseData T pad Cf cf f)
     (hφ : ReferenceFlow T pad f φ)
     (hm : ∀ t ∈ paddedWindow T pad, ∀ u ∈ paddedWindow T pad,
       (markLaw f t).map (φ u t) = markLaw f u)

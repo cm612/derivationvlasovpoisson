@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngBStops
 public import ChaosF.Section3.Proofs.MeetProb
 public import ChaosF.Section2.Proofs.ExtKernel
@@ -63,7 +64,7 @@ lemma lngB_force_cont (D : Block N) (hD : Physical D T pad f) (hN : 2 ≤ N)
     ((lngA_phys_gamma D hD i u hu).sub (lngA_phys_gamma D hD j u hu))
 
 lemma lngB_field_cont (D : Block N) (hD : Physical D T pad f)
-    (hf : ChaosData T pad Cf cf f) (hpad : D.tf < pad)
+    (hf : BaseData T pad Cf cf f) (hpad : D.tf < pad)
     (X : ℝ → Pos) (hX : ContinuousOn X (Icc 0 D.tf)) :
     ContinuousOn (fun u => E f (D.t₀ + u) (X u)) (Icc 0 D.tf) := by
   let k (u : ℝ) := D.t₀ + max 0 (min u D.tf)
@@ -73,7 +74,7 @@ lemma lngB_field_cont (D : Block N) (hD : Physical D T pad f)
     have h₁ := le_max_left (0:ℝ) (min u D.tf)
     have h₂ := max_le hD.range.1 (min_le_right u D.tf)
     exact ⟨by linarith [hD.start.1, hf.pad_pos], by linarith [hD.start.2]⟩
-  have h := RepulsiveChaos.reference_clamped_field hf.toRepulsive k hk hki
+  have h := dns_reference_clamped_field hf k hk hki
   refine (h.comp_continuousOn (continuousOn_id.prodMk hX)).congr ?_
   intro u hu
   simp only [Function.comp_apply, id, k, min_eq_left hu.2, max_eq_right hu.1]

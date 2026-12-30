@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CurrentSignedPairIntegrands
 public import RepulsiveChaos.Infra.Flow.Reference
 
@@ -27,7 +28,7 @@ theorem current_tcur_joint_meas {N : ℕ} (F : Pred) (L : Restart N)
     exact (pi_core_continuous hF.env.cut he).sub
       ((hχ.smooth.continuous.comp (continuous_norm.div_const _)).smul (pi_core_continuous hF.env.cut he))
   let Ecl := fun t=>RepulsiveChaos.tpClamp F.E.T t
-  have hE := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive Ecl
+  have hE := dns_reference_clamped_field hF.env.data Ecl
     (RepulsiveChaos.tpClamp_continuous _) (fun t=>by
       have ht := RepulsiveChaos.tpClamp_mem hF.env.data.T_pos.le t
       exact ⟨by linarith [ht.1,hF.env.data.pad_pos],by linarith [ht.2,hF.env.data.pad_pos]⟩)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.StepDefs
 
 @[expose] public section
@@ -58,7 +59,7 @@ theorem pointwise_field_cont {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hk : Continuous k := by unfold k; fun_prop
   have hkI (t : ℝ) : k t∈Icc I.a I.b := ⟨le_max_left _ _,max_le hI.order (min_le_right _ _)⟩
   have hke (t : ℝ) (ht : t∈Icc I.a I.b) : k t=t := by unfold k; rw [min_eq_left ht.2,max_eq_right ht.1]
-  have hfield := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k hk (fun t=>hw _ (hkI t))
+  have hfield := dns_reference_clamped_field hE.data k hk (fun t=>hw _ (hkI t))
   have href : ContinuousOn (fun u=>I.ref E Z back u i) (Icc I.a I.b) := by
     unfold Step.ref Env.bar
     exact hE.flow.joint_continuous.comp (continuous_id.prodMk (continuous_const.prodMk continuous_const)).continuousOn

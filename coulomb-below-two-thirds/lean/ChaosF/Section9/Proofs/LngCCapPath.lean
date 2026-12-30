@@ -149,7 +149,7 @@ lemma lngC_cap_Vf_hasDeriv {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block 
     rw [cp_cap_clamp_id (Ioo_subset_Icc_self hv)]
   exact (lngC_cap_bar_vel D hD hpad j ⟨hu.1.le, hu.2.le.trans ht⟩).congr_of_eventuallyEq hev
 
-lemma lngC_cap_Vf_contDiff {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngC_cap_Vf_contDiff {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad) {t : ℝ} (ht : t ≤ D.tf)
     (j : Fin N) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ t) :
     ContDiffOn ℝ 1 (cp_cap_Vf D t j) (Icc a b) := by

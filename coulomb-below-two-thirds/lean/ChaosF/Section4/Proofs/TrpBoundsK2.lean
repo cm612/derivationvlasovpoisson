@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpAsm
 public import ChaosF.Section4.Proofs.PrcPairA
 public import ChaosF.Level1.Proofs.ShellDerivative
@@ -52,7 +53,7 @@ lemma trpPsi_ball {α : ℝ} (h0 : 0 < α) (h3 : α < 3) :
   exact hc 3 (by norm_num)
 
 /-- The density of the phase law is continuous in the phase, at each time of the window. -/
-lemma trp_slice_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma trp_slice_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) : Continuous (fun z : Phase => f t z) := by
   have hc : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -62,11 +63,11 @@ lemma trp_slice_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
 
 /-- The spatial marginal of the mark law at a time of the window is at most `ρ` times
 the Lebesgue measure: `∫ G(x) dμ_t ≤ ρ ∫ G`, for the truncated power `ψ_α(x - ·)`. -/
-lemma trp_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma trp_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) (α : ℝ) (x : Pos) :
     ∫⁻ p, ENNReal.ofReal (trpPsi α (x - p.1)) ∂(RepulsiveChaos.markLaw f t) ≤
       ENNReal.ofReal (RepulsiveChaos.rhoBound Cf cf) * ∫⁻ q, ENNReal.ofReal (trpPsi α (x - q)) := by
-  have hR := hf.toRepulsive
+  have hR := hf
   have hcont := trp_slice_cont hf ht
   have hmf : Measurable (fun z : Phase => ENNReal.ofReal (f t z)) :=
     ENNReal.measurable_ofReal.comp hcont.measurable
@@ -79,11 +80,11 @@ lemma trp_spatial {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
       refine Integrable.mono' ((CoulombCutoff.integrable_exp_neg_const_mul_norm hR.c_pos).const_mul Cf)
         hcb.aestronglyMeasurable (Filter.Eventually.of_forall fun b => ?_)
       rw [Real.norm_eq_abs, abs_of_pos (hR.positive t ht (a, b))]
-      have h := (RepulsiveChaos.density_bound hR ht (a, b)).2
+      have h := (dns_density_bound hR.toDensData ht (a, b)).2
       dsimp only at h
       refine h.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hR.C_pos.le)
       nlinarith [norm_nonneg a, hR.c_pos, norm_nonneg b]
-    have hsp := RepulsiveChaos.spatial_le hR ht a
+    have hsp := dns_spatial_le hR.toDensData ht a
     unfold CoulombCutoff.spatialDensity at hsp
     rw [← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun b => (hR.positive t ht _).le)]
     exact ENNReal.ofReal_le_ofReal hsp
@@ -111,7 +112,7 @@ lemma trp_kern_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) 
       trpPsi (3 - δ) ((I.path E back (ro_cl (I.from' back) (I.to' back) t) z).1 -
         (I.path E back (ro_cl (I.from' back) (I.to' back) t) w).1) := by
   have hτ : ro_cl (I.from' back) (I.to' back) t ∈ paddedWindow E.T pad :=
-    RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back t).2
+    dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back t).2
   have hCf : 0 ≤ Cf := hE.data.C_pos.le
   have hq : 0 ≤ charge N := by unfold charge; positivity
   have hcoef : 0 ≤ |charge N| * (2 * Cf) * (CK * (E.ε N) ^ (-δ)) :=
@@ -175,7 +176,7 @@ lemma trp_mean_bound {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf c
     obtain ⟨hfa, -, -, -⟩ := price_step_ends ht back
     exact ⟨by linarith [hE.data.pad_pos, hfa.1], by linarith [hE.data.pad_pos, hfa.2]⟩
   have hτw : ro_cl (I.from' back) (I.to' back) t ∈ paddedWindow E.T pad :=
-    RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back t).2
+    dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back t).2
   obtain ⟨hYc, hmap⟩ := coarse_reference_transport hE.data hE.flow hfrom hτw
   set μ := RepulsiveChaos.markLaw E.f (I.from' back) with hμ
   set τ := ro_cl (I.from' back) (I.to' back) t with hτ

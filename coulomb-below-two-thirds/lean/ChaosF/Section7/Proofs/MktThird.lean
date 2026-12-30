@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MktThirdClass
 public import ChaosF.Section7.Proofs.MktDeg
 
@@ -102,7 +103,7 @@ theorem mkt_third (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : 
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   -- the classes
   obtain ⟨lo, hlo⟩ : ∃ lo : ℝ, lo = scRf N / L.h' := ⟨_, rfl⟩
   have hlo0 : 0 < lo := by rw [hlo]; exact div_pos hR hh'0

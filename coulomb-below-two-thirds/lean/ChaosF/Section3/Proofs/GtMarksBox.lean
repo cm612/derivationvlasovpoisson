@@ -19,7 +19,7 @@ namespace ChaosF.Proofs
 open ChaosF S3
 
 /-- The sheared box bound. -/
-lemma gm_shear_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_shear_box (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (a H ρ : ℝ) (hH : 0 ≤ H) (hρ : 0 ≤ ρ) (x0 c2 : Pos) :
     CoulombCutoff.initialMeasure (f t₀)
         {z : Phase | ‖z.1 + a • z.2 - x0‖ ≤ H * ρ ∧ ‖z.2 - c2‖ ≤ ρ}

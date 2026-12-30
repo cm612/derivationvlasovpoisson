@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpMeanFinC
 public import ChaosF.Section4.Proofs.TrpMeanTop
 public import ChaosF.Section4.Proofs.TrpExt
@@ -44,7 +45,7 @@ theorem trp_hint {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) (
     (hP : ∀ t, ‖trpPK I E χ back t (Z i) (Z k)‖ ≤ c1) :
     Integrable (fun t => trpB I E χ K back g Z i k t) (trpNu I) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   have hM := trpM_meas hE ht hχ back hg (K := K)
   have hDm : Measurable (fun t : ℝ => trpD (RepulsiveChaos.markLaw E.f (I.from' back))
       (trpM I E χ K back g) t (Z i)) :=
@@ -107,7 +108,7 @@ theorem trp_mean_stmt (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a 
   have hLnn : 0 ≤ logScale N := by linarith [(trp_logScale_bounds hN2).1]
   have hh1 : I.h ≤ 1 := by rw [hh, ← trpPw_zero (N := N)]; exact trpPw_le hN2 (by norm_num)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I htE back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I htE back)).1
   -- the kernel bounds
   have hBB : ∀ z z', |trpKer I E χ K back g z z'| ≤ CB * trpPw N (-1025448) := fun z z' =>
     (hKB E hE hT N hNB hN2 I back K g H z z').trans (trp_B_num hβ hN2 hh CB hCB.le)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpCtrW
 public import ChaosF.Section4.Proofs.TrpCtrU
 public import ChaosF.Section4.Proofs.TrpCtr
@@ -33,7 +34,7 @@ def CtrCenAt (N : ℕ) (A η : ℝ) : Prop :=
 /-- The time-zero probability of the marks of a step. -/
 theorem ctr_prob {N : ℕ} {pad Cf cf : ℝ} {E : Env} (hE : E.Good pad Cf cf) (I : Step N)
     (ht : I.InTime E.T) (back : Bool) : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-  (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+  (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
 
 /-- The constant of the kernel is nonnegative (from the derivative bound at a point `x ≠ 0`). -/
 theorem ctr_CK {N : ℕ} {E : Env} {K : Pos → Pos} {CK : ℝ} (hε : 0 < E.ε N) (hK : TrpKernel (E.ε N) CK K) :

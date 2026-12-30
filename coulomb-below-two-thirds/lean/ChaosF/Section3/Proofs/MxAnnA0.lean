@@ -24,7 +24,7 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 variable {N : ℕ}
 
 /-- The sources of the line test: the reference paths `X̄_j`, `V̄_j`, acceleration `E f (t₀+u) X̄_j`. -/
-lemma mxn_src {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) (D : Block N)
+lemma mxn_src {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) (D : Block N)
     (hD : D.Physical T pad f) (hpad : D.tf < pad) (t : ℝ) (ht : t ≤ D.tf) (S : Finset (Fin N)) :
     mx_Src t S ∅ (fun j u => (D.bar (max u 0) j).1) (fun j u => (D.bar (max u 0) j).2)
       (fun j u => (D.bar (max u 0) j).2) (fun j u => E f (D.t₀ + u) (D.bar u j).1) := by

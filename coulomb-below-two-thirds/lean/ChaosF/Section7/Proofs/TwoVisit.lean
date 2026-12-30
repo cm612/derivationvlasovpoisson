@@ -26,7 +26,7 @@ theorem two_sided_visit_proof (T pad Cf cf : ℝ) :
   have hC3 : 2*243*D ≤ C := by dsimp [C]; linarith [abs_nonneg Cf]
   refine ⟨C,hC0,?_⟩
   intro E hE hET s α a b θ hα hαa hab hbθ hθ hshort hs w₁ w₂ v w y u hv hy hvw hyu hw₁ hu₁
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   have hφ := hE.flow
   have hCf : 0 < Cf := hf.C_pos
   have hpad : 0 < pad := hf.pad_pos
@@ -36,7 +36,7 @@ theorem two_sided_visit_proof (T pad Cf cf : ℝ) :
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hsI : s ∈ Icc α θ := by rcases hs with rfl | rfl <;> constructor <;> linarith
   have hsa := hI hsI
-  obtain ⟨φD, hφD, hDflow⟩ := RepulsiveChaos.referenceFlow_exists hf
+  obtain ⟨φD, hφD, hDflow⟩ := dns_referenceFlow_exists hf
   have hm (t : ℝ) (ht : t ∈ paddedWindow E.T pad) (q : ℝ)
       (hq : q ∈ paddedWindow E.T pad) : (markLaw E.f t).map (E.φ q t) = markLaw E.f q := by
     rw [ChaosF.Proofs.lk_ct_eq_reference hf hφ hφD hq ht]

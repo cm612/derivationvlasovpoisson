@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrTubeMass
 public import ChaosF.Section7.RestartDefs
 public import ChaosF.Section7.Proofs.ArrVisitMean
@@ -69,7 +70,7 @@ theorem arr_tube_coarse_tail (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad C
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1],by linarith [h.ok.stop,h.mem.2]⟩
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
   let q := D*l^2*scTau N*r^2
   let p := (400*D)*l^2*(A.card:ℝ)*(N:ℝ)^2*scTau N*(scRf N)^2*B
   have hq : 0 ≤ q := by dsimp [q]; positivity
