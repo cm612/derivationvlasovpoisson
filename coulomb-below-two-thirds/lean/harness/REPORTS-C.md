@@ -3454,3 +3454,7 @@ Part B, M3.FlowIntegral. mthree_flow_integral_norm transports uniform derivative
 ### 2026-12-30 15:28 UTC — Obtain jointly continuous flow jets on the full time strip
 
 Part B, M3.FlowUniform. mthree_flow_uniform hα hf hΦ hm gives arbitrary finite order and uniform positive-order bounds. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:29 UTC — Restrict phase jets to velocity slices
+
+Part B, M3.FlowSlice. mthree_flow_slice controls the velocity jets of any fixed linear projection. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
