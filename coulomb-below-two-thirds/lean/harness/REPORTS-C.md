@@ -3728,3 +3728,38 @@ Verified status on team-c/main. “Closed” means the actual Lean module and st
 ### 2026-12-30 16:09 UTC — C1–C6 and frozen lemma_mid closed for the score
 
 Import RieszChaos.ProofsB.M3.Frozen. Exact closing term `ProofsB.mthree_lemma_mid hα1 hα2 hf K sc scData hd χ hχ S hS` (f183e46f9). All six fields follow from `mthree_residual_data scData hα hα2 hd hf hframe hχ` (f5df6a58b). C1 sharpened to the requested quadratic remainder. The score version `mthree_mid_strong` retains the formula, joint C¹ and recovery by an arbitrary-history extension, with transport locality from `mthree_observed_local` under strict margin. Independent exact-target test and post-merge combined imports passed, only propext, Classical.choice and Quot.sound. The separately centred general-symbol version is open.
+
+### 2026-12-30 16:12 UTC — Team C session summary and status of the microscopic estimates
+
+Combined import of all 164 modules and 301 declaration audits passed after the merge of 8c02c360d. The only axioms found were propext, Classical.choice and Quot.sound. The independent copied-target test for lemma_mid also passed. This updates the 15:56 table.
+
+| Job | Status | Result or precise remaining inputs |
+|---|---|---|
+| C1 regularity, measurability and three derivatives | Closed | mthree_flow_uniform, mthree_flow_jets and the quadratic remainder in mthree_flow_position_sharp. |
+| C2 kernel, both marks and centring | Closed for score | mthree_point_shell_jets, mthree_flow_shell_jets and mthree_velocity_bound_actual retain the off-shell centring term. |
+| C3 base and both marked cases | Closed | mthree_primitive_jets_actual supplies the input to mthree_base_conditional and mthree_marked_conditional. |
+| C4 spatial, mixed and uniform caps | Closed | mthree_spatial_m3_of_pointwise applied to mthree_spatial_actual. |
+| C4 drift and initial term | Closed | mthree_drift_m3_of_pointwise with the velocity bound. |
+| C5 inner and outer, both marks | Closed | mthree_inner_conditional and mthree_outer_conditional applied to mthree_primitive_jets_actual. |
+| C6 weighted gradient and marked derivative | Closed | mthree_weighted_absorb and mthree_mark_uniform_conditional. |
+| C6 all six fields and frozen statement | Closed | mthree_residual_data at f5df6a58b and mthree_lemma_mid at f183e46f9. No extra inputs. |
+| Strong score, formula and guard | Closed | mthree_mid_strong at 8e4908c33 with mthree_correction. |
+| Symmetry, measurability, transport differentiability and MicroIntegrable | Closed for score | First four clauses for the same explicit correction. |
+| Little-power sup bound, first moment and residual moment | Closed for score | Last three clauses with the physical inputs discharged. |
+| Joint C¹ and locality of values and derivatives | Closed for score | mthree_observed_eq and mthree_observed_local allow an arbitrary comparison history. Derivative locality requires a strict margin. |
+| General symbol | Open | Need separately centred derivative and moment estimates and a rapid-tail reduction. |
+| S8 | Closed at the relative-velocity cutoff | cut_switch_mean, cut_switch_weighted_mean, cut_switch_second_weighted_mean. The two force-weighted estimates use relative speed at most 2 N^min(η,1/20) and retain 1+‖v_i‖. |
+| E0 | Conditional | Actual path, switched symbol and integrals measurable. Symmetry requires raw equivariance and pair exchange. Transport requires joint C¹ of the integrand. |
+| E1 | Conditional | cut_repeat_score_conditional now takes only the good-event second moment beyond the profile, row, frame and cutoff hypotheses. Uses prediction_good_probability_row at fixed s. Need directional stability on active visits and a chart density bound to apply the proved caps and means, and uniformity in s. |
+| E2 | Open | All three triangle cases. |
+| E3 | Open | Needs the space-time transcost estimate and switch derivative contributions. |
+| E4 | Conditional | cut_twoVisit_switch_fderiv and product expansion closed. cut_twoVisit_estimate and cut_twoVisit_l1 need measurable errors, pointwise majorization and the tree and triangle means h R_*^(1+d) M² and h R_*^(1+d) M Dtri. |
+| E5 | Open | Triple table. |
+| E6 | Conditional | cut_uncut_pair_size_conditional takes cut_pair_size_input for tapered and plain. Repeated and tree moments plus integrability required. Disjoint estimate cut_sign_pair_size_conditional uses exact lemma_sign and joint time-square integrability. Transport assembly open. |
+| E7a | Closed | cut_pow64_le bounds the Young-reduced sum by twice the signed disjoint sum plus K J^32. |
+| E7b | Conditional | cut_sign_pack_conditional uses cut_sign_input (exact lemma_sign), valid multipliers, homogeneous block count and joint integrability on the time cube. |
+| E7c | Open | Need incident J^32 and positive remainder forest bounds. cut_moment_integral_conditional supplies the signed reduction. |
+| E8a | Conditional | cut_truncation_conditional takes raw transport regularity, integrability and residual bound plus 64th norm ≤ A N^(η−.03) and source second norm ≤ B N^.49. Cost B A^32 N^(32η−.31). |
+| E8b | Closed arithmetic | cut_discard_scale proves all three powers for both rows with .008 margin. Analytic projection and small-speed bounds open. |
+| E8c–d | Open | Coulomb and upper subcritical assembly. |
+| E9 | Conditional locality only | cut_history_local gives the last clause for history-based corrections with strict margin. General symbol estimates and rapid-tail reduction remain open. |
