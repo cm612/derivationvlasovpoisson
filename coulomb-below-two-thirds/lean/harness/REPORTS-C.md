@@ -3318,3 +3318,7 @@ Part B, M3.MarkMeasurable. mthree_measurable_fderiv uses finite-dimensional diff
 ### 2026-12-30 15:11 UTC — Control nested derivatives of the marked covector
 
 Part B, M3.MarkNested. MarkNested converts the iterated derivative bounds into the explicit nested form used by the rows. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Apply the jet estimates to triangular and drift integrals
+
+Part B, M3.IntegralPrimitive. mthree_triangular_integral_jets and mthree_drift_integral_jets include the instantaneous endpoint in the drift estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
