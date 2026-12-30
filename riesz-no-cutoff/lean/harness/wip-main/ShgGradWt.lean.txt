@@ -1,0 +1,165 @@
+module
+
+public import RieszChaos.ProofsB.ShgGradOne
+public import RieszChaos.ProofsB.ShgGradWtC0
+public import RieszChaos.ProofsB.ShgGradWtV
+public import RieszChaos.ProofsB.ShlM2
+public import RieszChaos.Proofs.Centring
+
+/-!
+# Visit-weighted bound for the shell gradient (M3 (d))
+
+`∫ shlGrad(zi,·) · ‖rieszKernel α (pos · − ζ)‖ dμ ≤ C r^d` (d > 0) and
+`≤ C (1 + |log r|)` (d = 0), by the Tonelli swap over the time variable `u ∈ (0,h]`,
+the visit-weighted bound `shl_M2_weighted`, the uniform centring bound `shg_centre_bound`,
+and the integrated real bounds of `ShgGradWtV`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology intervalIntegral
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+lemma shg_W_meas (α : ℝ) (ζ : Pos) :
+    Measurable (fun z : Phase => ‖rieszKernel α (position z - ζ)‖) :=
+  ((pr_rieszKernel_measurable α).comp (measurable_fst.sub_const ζ)).norm
+
+set_option maxHeartbeats 800000 in
+lemma shg_fg_meas_real {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} (K : ℝ)
+    (hT : 0 < T) (hframe : IsVlasovFrame α T f Φ) {s r : ℝ} (hsI : s ∈ profileTimeInterval T)
+    (zi : Phase) :
+    Measurable (fun q : Phase × ℝ => shgFg α K T Φ s r zi q.1 q.2) := by
+  have hS : MeasurableSet {q : Phase × ℝ | q.1 ∈ shgVis T Φ s r zi q.2} := by
+    have hJ := shgVis_joint hT hframe (r := r) hsI zi
+    have hP := hJ.preimage measurable_swap
+    exact hP
+  have hind : Measurable (fun q : Phase × ℝ =>
+      (shgVis T Φ s r zi q.2).indicator (fun _ => (1 : ℝ)) q.1) := by
+    have e : (fun q : Phase × ℝ => (shgVis T Φ s r zi q.2).indicator (fun _ => (1 : ℝ)) q.1) =
+        {q : Phase × ℝ | q.1 ∈ shgVis T Φ s r zi q.2}.indicator (fun _ => (1 : ℝ)) := by
+      funext q; rfl
+    rw [e]; exact measurable_const.indicator hS
+  have e2 : (fun q : Phase × ℝ => shgFg α K T Φ s r zi q.1 q.2) =
+      (fun q : Phase × ℝ => 2 * K * ((q.2 * r ^ (-α - 1) + r ^ (-α)) *
+        (shgVis T Φ s r zi q.2).indicator (fun _ => (1 : ℝ)) q.1 + q.2 * r ^ (2 - α) +
+        r ^ (3 - α))) := by
+    funext q; rfl
+  rw [e2]
+  exact shg_meas_fg (c := fun q : Phase × ℝ => (shgVis T Φ s r zi q.2).indicator
+    (fun _ => (1 : ℝ)) q.1) K α r hind
+
+lemma shg_pow_id1 {α r : ℝ} (hr : 0 < r) : r ^ (-α - 1) * r ^ 3 = r ^ (2 - α) := by
+  rw [← Real.rpow_natCast, ← Real.rpow_add hr]; congr 1; push_cast; ring
+
+lemma shg_pow_id2 {α r : ℝ} (hr : 0 < r) : r ^ (-α) * r ^ 3 = r ^ (3 - α) := by
+  rw [← Real.rpow_natCast, ← Real.rpow_add hr]; congr 1; push_cast; ring
+
+lemma shg_real_id {α K CM C0 r u d : ℝ} (hr : 0 < r) :
+    2 * K * (u * r ^ (-α - 1) + r ^ (-α)) * (CM * r ^ 3 * (r + u) ^ (-2 + d)) +
+        2 * K * (u * r ^ (2 - α) + r ^ (3 - α)) * C0 =
+      2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α))) := by
+  have key : (u * r ^ (-α - 1) + r ^ (-α)) * r ^ 3 = u * r ^ (2 - α) + r ^ (3 - α) := by
+    calc (u * r ^ (-α - 1) + r ^ (-α)) * r ^ 3 = u * (r ^ (-α - 1) * r ^ 3) + r ^ (-α) * r ^ 3 := by
+          ring
+      _ = u * r ^ (2 - α) + r ^ (3 - α) := by rw [shg_pow_id1 hr, shg_pow_id2 hr]
+  rw [show (-2 + d) = d - 2 by ring]
+  linear_combination (2 * K * CM * (r + u) ^ (d - 2)) * key
+
+set_option maxHeartbeats 800000 in
+/-- Per-`u` bound: the `zj`-integral of the weighted `shgFg`. -/
+lemma shg_per_u {α T K CM C0 r h s u d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hT : 0 < T) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hα0 : 0 < α) (hK0 : 0 ≤ K) (hCM : 0 ≤ CM) (hC0 : 0 ≤ C0)
+    (hr : 0 < r) (hs : s ∈ Set.Icc (0 : ℝ) T) (hu0 : 0 ≤ u) (huh : u ≤ h) (hh1 : h ≤ 1)
+    (zi : Phase) (ζ : Pos)
+    (hC0bd : ∫⁻ z, ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖) ∂(vlasovMeasure f s) ≤
+      ENNReal.ofReal C0)
+    (hM2 : ∫⁻ zj, ENNReal.ofReal (Set.indicator
+        {zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r}
+        (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj) ∂(vlasovMeasure f s) ≤
+      ENNReal.ofReal (CM * r ^ 3 * (r + u) ^ (-2 + d))) :
+    ∫⁻ zj, ENNReal.ofReal (shgFg α K T Φ s r zi zj u * ‖rieszKernel α (position zj - ζ)‖)
+        ∂(vlasovMeasure f s) ≤
+      ENNReal.ofReal (2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α)))) := by
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hmem : s + u ∈ profileTimeInterval T := ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  haveI := hbase.isProbabilityMeasure_vlasovMeasure hframe hsI
+  have hc : micClamp T (s + u) = s + u := micClamp_of_mem hmem
+  have hset : shgVis T Φ s r zi u = {zj : Phase |
+      ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r} := by
+    unfold shgVis; rw [hc]
+  have hAmeas : MeasurableSet {zj : Phase |
+      ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r} := by
+    rw [← hset]; exact shgVis_measurable hT hframe hsI zi u
+  have hWn : ∀ zj : Phase, 0 ≤ ‖rieszKernel α (position zj - ζ)‖ := fun zj => norm_nonneg _
+  have ha0 : 0 ≤ 2 * K * (u * r ^ (-α - 1) + r ^ (-α)) :=
+    mul_nonneg (mul_nonneg (by norm_num) hK0)
+      (add_nonneg (mul_nonneg hu0 (Real.rpow_nonneg hr.le _)) (Real.rpow_nonneg hr.le _))
+  have hb0 : 0 ≤ 2 * K * (u * r ^ (2 - α) + r ^ (3 - α)) :=
+    mul_nonneg (mul_nonneg (by norm_num) hK0)
+      (add_nonneg (mul_nonneg hu0 (Real.rpow_nonneg hr.le _)) (Real.rpow_nonneg hr.le _))
+  have hX : 0 ≤ CM * r ^ 3 * (r + u) ^ (-2 + d) :=
+    mul_nonneg (mul_nonneg hCM (pow_nonneg hr.le 3))
+      (Real.rpow_nonneg (by linarith) _)
+  have hpt : ∀ zj : Phase, ENNReal.ofReal (shgFg α K T Φ s r zi zj u *
+      ‖rieszKernel α (position zj - ζ)‖) ≤
+      ENNReal.ofReal (2 * K * (u * r ^ (-α - 1) + r ^ (-α))) *
+        ENNReal.ofReal ({zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖
+          ≤ 2 * r}.indicator (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj) +
+      ENNReal.ofReal (2 * K * (u * r ^ (2 - α) + r ^ (3 - α))) *
+        ENNReal.ofReal (‖rieszKernel α (position zj - ζ)‖) := by
+    intro zj
+    have hI : 0 ≤ {zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖
+        ≤ 2 * r}.indicator (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj :=
+      Set.indicator_nonneg (fun _ _ => norm_nonneg _) zj
+    have e : shgFg α K T Φ s r zi zj u * ‖rieszKernel α (position zj - ζ)‖ =
+        2 * K * (u * r ^ (-α - 1) + r ^ (-α)) *
+          {zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖
+            ≤ 2 * r}.indicator (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj +
+        2 * K * (u * r ^ (2 - α) + r ^ (3 - α)) * ‖rieszKernel α (position zj - ζ)‖ := by
+      unfold shgFg
+      rw [hset]
+      by_cases hz : zj ∈ {zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖
+          ≤ 2 * r}
+      · rw [Set.indicator_of_mem hz, Set.indicator_of_mem hz]; ring
+      · rw [Set.indicator_of_notMem hz, Set.indicator_of_notMem hz]; ring
+    rw [e, ENNReal.ofReal_add (mul_nonneg ha0 hI) (mul_nonneg hb0 (hWn zj)),
+      ENNReal.ofReal_mul ha0, ENNReal.ofReal_mul hb0]
+  have hmA : Measurable (fun zj : Phase => ENNReal.ofReal
+      ({zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r}.indicator
+        (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj)) :=
+    ENNReal.measurable_ofReal.comp ((shg_W_meas α ζ).indicator hAmeas)
+  have hmW : Measurable (fun zj : Phase => ENNReal.ofReal (‖rieszKernel α (position zj - ζ)‖)) :=
+    ENNReal.measurable_ofReal.comp (shg_W_meas α ζ)
+  calc ∫⁻ zj, ENNReal.ofReal (shgFg α K T Φ s r zi zj u * ‖rieszKernel α (position zj - ζ)‖)
+        ∂(vlasovMeasure f s)
+      ≤ ∫⁻ zj, (ENNReal.ofReal (2 * K * (u * r ^ (-α - 1) + r ^ (-α))) *
+          ENNReal.ofReal ({zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖
+            ≤ 2 * r}.indicator (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj) +
+          ENNReal.ofReal (2 * K * (u * r ^ (2 - α) + r ^ (3 - α))) *
+            ENNReal.ofReal (‖rieszKernel α (position zj - ζ)‖)) ∂(vlasovMeasure f s) :=
+        lintegral_mono hpt
+    _ = ENNReal.ofReal (2 * K * (u * r ^ (-α - 1) + r ^ (-α))) * ∫⁻ zj, ENNReal.ofReal
+          ({zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r}.indicator
+            (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj) ∂(vlasovMeasure f s) +
+        ENNReal.ofReal (2 * K * (u * r ^ (2 - α) + r ^ (3 - α))) * ∫⁻ zj, ENNReal.ofReal
+          (‖rieszKernel α (position zj - ζ)‖) ∂(vlasovMeasure f s) := by
+        rw [lintegral_add_left (hmA.const_mul _), lintegral_const_mul _ hmA,
+          lintegral_const_mul _ hmW]
+    _ ≤ ENNReal.ofReal (2 * K * (u * r ^ (-α - 1) + r ^ (-α))) *
+          ENNReal.ofReal (CM * r ^ 3 * (r + u) ^ (-2 + d)) +
+        ENNReal.ofReal (2 * K * (u * r ^ (2 - α) + r ^ (3 - α))) * ENNReal.ofReal C0 :=
+        add_le_add (mul_le_mul_left' hM2 _) (mul_le_mul_left' hC0bd _)
+    _ = ENNReal.ofReal (2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+          C0 * (u * r ^ (2 - α) + r ^ (3 - α)))) := by
+        rw [← ENNReal.ofReal_mul ha0, ← ENNReal.ofReal_mul hb0,
+          ← ENNReal.ofReal_add (mul_nonneg ha0 hX) (mul_nonneg hb0 hC0)]
+        congr 1
+        exact shg_real_id hr
+
+end RieszChaos.ProofsB

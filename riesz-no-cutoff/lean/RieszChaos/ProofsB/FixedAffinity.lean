@@ -1,7 +1,7 @@
 module
 
-public import RieszChaos.Information.Fixed
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.FixedDefs
+public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Infra.Concentration
 
 /-!

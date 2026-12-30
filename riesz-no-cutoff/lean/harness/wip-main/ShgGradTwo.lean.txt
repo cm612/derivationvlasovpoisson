@@ -1,0 +1,132 @@
+module
+
+public import RieszChaos.ProofsB.ShgGradPt
+public import RieszChaos.ProofsB.ShgL2Core
+public import RieszChaos.ProofsB.ShlVisit2
+
+/-!
+# Second moment of the shell-gradient bound (M3 (c))
+
+`∫ shlGrad² dμ ≤ C² h³ r^{2(-1+d)}`, via `shlGrad ≤ ∫_0^h shgFg` and `shg_L2_core`
+applied with the constant `K_c = 4 K h / r`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+open scoped InnerProduct InnerProductSpace
+
+/-- Real inequality: the `shgFg` integrand is dominated by the `K_c`-form used in `shg_L2_core`. -/
+lemma shg_F_real {α K h r u i : ℝ} (hK0 : 0 ≤ K) (hr : 0 < r) (hrh : r ≤ h)
+    (hu : 0 ≤ u) (huh : u ≤ h) (hi : 0 ≤ i) (hα : 0 < α) :
+    2 * K * ((u * r ^ (-α - 1) + r ^ (-α)) * i + u * r ^ (2 - α) + r ^ (3 - α)) ≤
+      4 * K * h / r * (2 : ℝ) ^ α * r ^ (-α) * i + 4 * K * h / r * r ^ (3 - α) := by
+  have hX : 0 ≤ r ^ (-α) * i := mul_nonneg (Real.rpow_nonneg hr.le _) hi
+  have hc : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have hb : r ^ (-α - 1) = r ^ (-α) / r := Real.rpow_sub_one hr.ne' _
+  have he : r ^ (3 - α) = r ^ (2 - α) * r := by
+    rw [← Real.rpow_add_one hr.ne']; congr 1; ring
+  have ht : 1 ≤ (2 : ℝ) ^ α := Real.one_le_rpow (by norm_num) hα.le
+  have hq : 1 ≤ h / r := (one_le_div hr).2 hrh
+  have hqu : u / r ≤ h / r := by gcongr
+  have hh0 : 0 ≤ h := le_trans hr.le hrh
+  have hq0 : 0 ≤ h / r := div_nonneg hh0 hr.le
+  have h2K : 0 ≤ 2 * K := by linarith
+  have h4K : 0 ≤ 4 * K := by linarith
+  have A : u / r * (r ^ (-α) * i) ≤ h / r * (r ^ (-α) * i) :=
+    mul_le_mul_of_nonneg_right hqu hX
+  have B : r ^ (-α) * i ≤ h / r * (r ^ (-α) * i) := le_mul_of_one_le_left hX hq
+  have C : h / r * (r ^ (-α) * i) ≤ h / r * (r ^ (-α) * i) * (2 : ℝ) ^ α :=
+    le_mul_of_one_le_right (mul_nonneg hq0 hX) ht
+  have D : u * r ^ (2 - α) ≤ h * r ^ (2 - α) := mul_le_mul_of_nonneg_right huh hc
+  have E : r * r ^ (2 - α) ≤ h * r ^ (2 - α) := mul_le_mul_of_nonneg_right hrh hc
+  have e1 : 2 * K * ((u * r ^ (-α - 1) + r ^ (-α)) * i + u * r ^ (2 - α) + r ^ (3 - α)) =
+      2 * K * (u / r * (r ^ (-α) * i) + r ^ (-α) * i) + 2 * K * (u * r ^ (2 - α) + r ^ (2 - α) * r) := by
+    rw [hb, he]; ring
+  have e2 : 4 * K * h / r * (2 : ℝ) ^ α * r ^ (-α) * i =
+      4 * K * (h / r * (r ^ (-α) * i) * (2 : ℝ) ^ α) := by ring
+  have hrr : r / r = 1 := div_self hr.ne'
+  have e3 : 4 * K * h / r * r ^ (3 - α) = 4 * K * h * r ^ (2 - α) := by
+    rw [he]
+    have : 4 * K * h / r * (r ^ (2 - α) * r) = 4 * K * h * r ^ (2 - α) * (r / r) := by ring
+    rw [this, hrr, mul_one]
+  rw [e1, e2, e3]
+  nlinarith [mul_le_mul_of_nonneg_left A h2K, mul_le_mul_of_nonneg_left B h2K,
+    mul_le_mul_of_nonneg_left C h4K, mul_le_mul_of_nonneg_left D h2K,
+    mul_le_mul_of_nonneg_left E h2K]
+
+set_option maxHeartbeats 800000 in
+/-- Part (c) of M3: the second moment of `shlGrad` is `≤ C² h³ r^{2(-1+d)}`. -/
+lemma shg_M3c {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T → ∀ zi : Phase,
+        ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj ^ 2) ∂(vlasovMeasure f s) ≤
+          ENNReal.ofReal (C ^ 2 * h ^ 3 * r ^ (2 * (-1 + d))) := by
+  have hIRE : IsRieszExponent α := ⟨hα1, by linarith⟩
+  have hα0 : 0 < α := by linarith
+  have hT : 0 < T := hbase.hT
+  obtain ⟨h₀f, hh₀f, hfl⟩ := shg_flow_fderiv hbase hframe
+  obtain ⟨K, hK0, hK⟩ := shg_ker_dir hIRE hbase hχ
+  obtain ⟨Cv, hCv0, u₀, hu₀pos, hu₀le, hvis⟩ := shl_visit_bound2 hbase hframe
+  obtain ⟨C1, hC10, hC1⟩ := shl_one_radius_bound hbase hframe
+  refine ⟨min u₀ h₀f, lt_min hu₀pos hh₀f, 40 * K * (2 ^ α + 1) * (1 + (C1 + Cv)),
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hK0) (by positivity)) (by linarith), ?_⟩
+  intro r h s hr hrh hhh hs zi
+  have hhu : h ≤ u₀ := hhh.trans (min_le_left _ _)
+  have hhh₀ : h ≤ h₀f := hhh.trans (min_le_right _ _)
+  have hh0 : 0 ≤ h := le_trans hr.le hrh
+  have hh0' : 0 < h := lt_of_lt_of_le hr hrh
+  have hh1 : h ≤ 1 := hhu.trans hu₀le
+  have hr1 : r ≤ 1 := hrh.trans hh1
+  have hKc : 0 ≤ 4 * K * h / r :=
+    div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hK0) hh0) hr.le
+  have hpt : ∀ zj : Phase, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj ^ 2) ≤
+      ENNReal.ofReal ((∫ u in (0 : ℝ)..h, shgFg α K T Φ s r zi zj u) ^ 2) := by
+    intro zj
+    apply ENNReal.ofReal_le_ofReal
+    have h1 := shg_fderiv_pt_bound hIRE hbase hframe hχ hr hr1 hh0' hh1 hs
+      hfl hhh₀ hK0 hK (position zi) (velocity zi) zj
+    exact pow_le_pow_left₀ (norm_nonneg _) h1 2
+  have hF : ∀ u ∈ Ioc (0 : ℝ) h, ∀ x w : Phase,
+      |shgFg α K T Φ s r x w u| ≤ 4 * K * h / r * (2 : ℝ) ^ α * r ^ (-α) *
+          (shgVis T Φ s r x u).indicator (fun _ => (1 : ℝ)) w + 4 * K * h / r * r ^ (3 - α) := by
+    intro u hu x w
+    have hind : 0 ≤ (shgVis T Φ s r x u).indicator (fun _ => (1 : ℝ)) w :=
+      Set.indicator_nonneg (fun _ _ => zero_le_one) w
+    rw [abs_of_nonneg (shgFg_nonneg hK0 hα0 hr x w hu.1.le)]
+    unfold shgFg
+    exact shg_F_real hK0 hr hrh hu.1.le hu.2 hind hα0
+  have hEq : (10 * (4 * K * h / r * (2 : ℝ) ^ α + 4 * K * h / r) * (1 + (C1 + Cv))) ^ 2 * h *
+      r ^ (2 * d) = (40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) ^ 2 * h ^ 3 * r ^ (2 * (-1 + d)) := by
+    have hr2 : r ^ (2 * (-1 + d)) * r ^ (2 : ℕ) = r ^ (2 * d) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_add hr]; congr 1; push_cast; ring
+    rw [← hr2]
+    have hfac : 10 * (4 * K * h / r * (2 : ℝ) ^ α + 4 * K * h / r) * (1 + (C1 + Cv)) =
+        (40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) * (h / r) := by ring
+    rw [hfac]
+    have hdr : h / r * r = h := div_mul_cancel₀ h hr.ne'
+    calc ((40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) * (h / r)) ^ 2 * h *
+          (r ^ (2 * (-1 + d)) * r ^ (2 : ℕ))
+        = (40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) ^ 2 * (h / r * r) ^ 2 * h *
+          r ^ (2 * (-1 + d)) := by ring
+      _ = (40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) ^ 2 * h ^ 3 * r ^ (2 * (-1 + d)) := by
+          rw [hdr]; ring
+  calc ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj ^ 2) ∂(vlasovMeasure f s)
+      ≤ ∫⁻ zj, ENNReal.ofReal ((∫ u in (0 : ℝ)..h, shgFg α K T Φ s r zi zj u) ^ 2)
+          ∂(vlasovMeasure f s) := lintegral_mono hpt
+    _ ≤ ENNReal.ofReal ((10 * (4 * K * h / r * (2 : ℝ) ^ α + 4 * K * h / r) *
+          (1 + (C1 + Cv))) ^ 2 * h * r ^ (2 * d)) :=
+        shg_L2_core (F := fun u x w => shgFg α K T Φ s r x w u) (K := 4 * K * h / r)
+          hα0 hT hbase hframe hKc hC10 hCv0 hC1 hvis hu₀le hd0 hdα hs hr hr1 hh0 hh1 hhu hF zi
+    _ = ENNReal.ofReal ((40 * K * (2 ^ α + 1) * (1 + (C1 + Cv))) ^ 2 * h ^ 3 *
+          r ^ (2 * (-1 + d))) := by
+        rw [hEq]
+
+end RieszChaos.ProofsB

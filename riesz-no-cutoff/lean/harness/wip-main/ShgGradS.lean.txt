@@ -1,0 +1,185 @@
+module
+
+public import RieszChaos.ProofsB.ShlCentre
+public import RieszChaos.ProofsB.MshKernel
+public import RieszChaos.Proofs.RegKernel1
+
+/-!
+# Shell force and centring field: scaling and Lipschitz bounds (input to M3)
+
+* `shg_rieszKernel_smul`: homogeneity `K(c x) = c^{-α} K(x)`.
+* `shg_shell_scale`: `S_r(x) = r^{-α} S_1(x/r)`.
+* `shg_shell1_lip`: `S_1` is globally Lipschitz (difference of two regularised kernels).
+* `shg_shell_lip`: `S_r` is globally Lipschitz with constant `L r^{-α-1}`.
+* `shg_shell_zero`: `S_r(x) = 0` for `|x| > 2r`.
+* `shg_centre_lip`: for `|x - x'| ≤ r`, `|E_r(x) - E_r(x')| ≤ C r^{2-α} |x - x'|`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+lemma shg_rieszKernel_smul {α c : ℝ} (hc : 0 < c) (x : Pos) :
+    rieszKernel α (c • x) = c ^ (-α) • rieszKernel α x := by
+  by_cases hx : x = 0
+  · subst hx
+    simp [rieszKernel_zero]
+  · have hcx : c • x ≠ 0 := smul_ne_zero hc.ne' hx
+    unfold rieszKernel
+    rw [if_neg hcx, if_neg hx, norm_smul, Real.norm_of_nonneg hc.le,
+      Real.mul_rpow hc.le (norm_nonneg _), smul_smul, smul_smul]
+    have h1 : c ^ (-(1 + α)) * c = c ^ (-α) := by
+      rw [← Real.rpow_add_one hc.ne']
+      congr 1
+      ring
+    congr 1
+    rw [show c ^ (-(1 + α)) * ‖x‖ ^ (-(1 + α)) * c = (c ^ (-(1 + α)) * c) * ‖x‖ ^ (-(1 + α)) by ring,
+      h1]
+
+lemma shg_shell_scale {α : ℝ} {χ : ℝ → ℝ} {r : ℝ} (hr : 0 < r) (x : Pos) :
+    shellRieszKernel α χ r x = r ^ (-α) • shellRieszKernel α χ 1 (r⁻¹ • x) := by
+  have hn : ‖r⁻¹ • x‖ = ‖x‖ / r := by
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hr.le), div_eq_inv_mul]
+  have hp : r ^ (-α) * (r⁻¹ ^ (-α)) = 1 := by
+    rw [Real.inv_rpow hr.le]
+    exact mul_inv_cancel₀ (Real.rpow_pos_of_pos hr _).ne'
+  have e2 : 2 * (‖x‖ / r) = 2 * ‖x‖ / r := by ring
+  unfold shellRieszKernel
+  rw [if_pos hr, if_pos zero_lt_one, shg_rieszKernel_smul (inv_pos.2 hr), hn, div_one, div_one,
+    e2, smul_smul, smul_smul]
+  congr 1
+  linear_combination (-(χ (‖x‖ / r) - χ (2 * ‖x‖ / r))) * hp
+
+lemma shg_shell1_lip {α : ℝ} (hα : 1 < α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ x y : Pos,
+      ‖shellRieszKernel α χ 1 x - shellRieszKernel α χ 1 y‖ ≤ L * ‖x - y‖ := by
+  obtain ⟨D1, hD10, hD1⟩ := rk_regKernel_fderiv_bound hα hχ (by norm_num : (0 : ℝ) < 1 / 2)
+  obtain ⟨D2, hD20, hD2⟩ := rk_regKernel_fderiv_bound hα hχ (by norm_num : (0 : ℝ) < 1)
+  have hd1 : ∀ x : Pos, DifferentiableAt ℝ (regularisedKernel α χ (1 / 2)) x := fun x =>
+    ((rk_regKernel_contDiff hα hχ (by norm_num : (0 : ℝ) < 1 / 2)).differentiable
+      (by norm_num)) x
+  have hd2 : ∀ x : Pos, DifferentiableAt ℝ (regularisedKernel α χ 1) x := fun x =>
+    ((rk_regKernel_contDiff hα hχ (by norm_num : (0 : ℝ) < 1)).differentiable (by norm_num)) x
+  refine ⟨D1 + D2, by positivity, fun x y => ?_⟩
+  rw [msh_shellRieszKernel_eq_sub α χ 1 x, msh_shellRieszKernel_eq_sub α χ 1 y]
+  have key := Convex.norm_image_sub_le_of_norm_fderiv_le
+    (f := fun x : Pos => regularisedKernel α χ (1 / 2) x - regularisedKernel α χ 1 x)
+    (s := (univ : Set Pos)) (C := D1 + D2)
+    (fun x _ => (hd1 x).sub (hd2 x))
+    (fun x _ => by
+      have e : fderiv ℝ (fun x : Pos => regularisedKernel α χ (1 / 2) x - regularisedKernel α χ 1 x) x =
+          fderiv ℝ (regularisedKernel α χ (1 / 2)) x - fderiv ℝ (regularisedKernel α χ 1) x :=
+        fderiv_sub (hd1 x) (hd2 x)
+      rw [e]
+      exact (norm_sub_le _ _).trans (add_le_add (hD1 x) (hD2 x)))
+    convex_univ (mem_univ y) (mem_univ x)
+  exact key
+
+lemma shg_shell_lip {α : ℝ} {χ : ℝ → ℝ} {L : ℝ} (hL : ∀ x y : Pos,
+      ‖shellRieszKernel α χ 1 x - shellRieszKernel α χ 1 y‖ ≤ L * ‖x - y‖)
+    {r : ℝ} (hr : 0 < r) (x y : Pos) :
+    ‖shellRieszKernel α χ r x - shellRieszKernel α χ r y‖ ≤ L * r ^ (-α - 1) * ‖x - y‖ := by
+  rw [shg_shell_scale hr x, shg_shell_scale hr y, ← smul_sub, norm_smul,
+    Real.norm_of_nonneg (Real.rpow_nonneg hr.le _)]
+  have h1 := hL (r⁻¹ • x) (r⁻¹ • y)
+  have h2 : ‖r⁻¹ • x - r⁻¹ • y‖ = r⁻¹ * ‖x - y‖ := by
+    rw [← smul_sub, norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hr.le)]
+  rw [h2] at h1
+  rw [Real.rpow_sub_one hr.ne', div_eq_mul_inv]
+  calc r ^ (-α) * ‖shellRieszKernel α χ 1 (r⁻¹ • x) - shellRieszKernel α χ 1 (r⁻¹ • y)‖
+      ≤ r ^ (-α) * (L * (r⁻¹ * ‖x - y‖)) := mul_le_mul_of_nonneg_left h1 (Real.rpow_nonneg hr.le _)
+    _ = L * (r ^ (-α) * r⁻¹) * ‖x - y‖ := by ring
+
+lemma shg_shell_zero {α : ℝ} (hα : 0 < α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {r : ℝ} (hr : 0 < r)
+    {x : Pos} (hx : 2 * r < ‖x‖) : shellRieszKernel α χ r x = 0 := by
+  have h := shl_shell_kernel_le hα hχ hr x
+  rw [if_neg (not_le.2 hx)] at h
+  exact norm_le_zero_iff.1 h
+
+lemma shg_centre_lip {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} (hα : IsRieszExponent α)
+    (hbase : BaseProfile α T f) (hχ : SmoothCutoff χ) {L : ℝ} (hL0 : 0 ≤ L)
+    (hL : ∀ x y : Pos, ‖shellRieszKernel α χ 1 x - shellRieszKernel α χ 1 y‖ ≤ L * ‖x - y‖) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 0 < r → ∀ s ∈ profileTimeInterval T, ∀ x x' : Pos,
+      ‖x - x'‖ ≤ r →
+      ‖shellRieszField α χ r f s x - shellRieszField α χ r f s x'‖ ≤ C * r ^ (2 - α) * ‖x - x'‖ := by
+  obtain ⟨R, hR0, hR⟩ := exists_spatialDensity_bound hbase.toC2
+  have hc0 : 0 ≤ volume.real (Metric.closedBall (0 : Pos) 1) := measureReal_nonneg
+  refine ⟨64 * R * L * volume.real (Metric.closedBall (0 : Pos) 1), by positivity, ?_⟩
+  intro r hr s hs x x' _hxx'
+  have hα0 : 0 < α := lt_of_lt_of_le zero_lt_one (le_of_lt hα.1)
+  have hI : ∀ z : Pos, Integrable
+      (fun y : Pos => spatialDensity f s y • shellRieszKernel α χ r (z - y)) := by
+    intro z
+    have e : (fun y : Pos => spatialDensity f s y • shellRieszKernel α χ r (z - y)) =
+        fun y => spatialDensity f s y • regularisedKernel α χ (r / 2) (z - y) -
+          spatialDensity f s y • regularisedKernel α χ r (z - y) := by
+      funext y
+      rw [msh_shellRieszKernel_eq_sub, smul_sub]
+    rw [e]
+    exact (msh_integrable_spatialDensity_regKernel hbase.toC2 hα hχ (half_pos hr) hs z).sub
+      (msh_integrable_spatialDensity_regKernel hbase.toC2 hα hχ hr hs z)
+  have hE : shellRieszField α χ r f s x - shellRieszField α χ r f s x' =
+      ∫ y : Pos, (spatialDensity f s y • shellRieszKernel α χ r (x - y) -
+        spatialDensity f s y • shellRieszKernel α χ r (x' - y)) := by
+    unfold shellRieszField
+    rw [integral_sub (hI x) (hI x')]
+  have hgI : Integrable (fun y : Pos => (R * (L * r ^ (-α - 1) * ‖x - x'‖)) *
+      (Metric.closedBall x (4 * r)).indicator (fun _ => (1 : ℝ)) y) := by
+    refine Integrable.const_mul ?_ _
+    exact (integrable_indicator_iff Metric.isClosed_closedBall.measurableSet).2
+      (integrableOn_const measure_closedBall_lt_top.ne)
+  have hbound : ‖∫ y : Pos, (spatialDensity f s y • shellRieszKernel α χ r (x - y) -
+        spatialDensity f s y • shellRieszKernel α χ r (x' - y))‖ ≤
+      ∫ y : Pos, (R * (L * r ^ (-α - 1) * ‖x - x'‖)) *
+        (Metric.closedBall x (4 * r)).indicator (fun _ => (1 : ℝ)) y := by
+    refine norm_integral_le_of_norm_le hgI (Eventually.of_forall fun y => ?_)
+    rw [← smul_sub, norm_smul, Real.norm_eq_abs]
+    by_cases hy : ‖x - y‖ ≤ 4 * r
+    · have hyb : y ∈ Metric.closedBall x (4 * r) := by
+        rw [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev]; exact hy
+      rw [indicator_of_mem hyb, mul_one]
+      have hS := shg_shell_lip hL hr (x - y) (x' - y)
+      rw [sub_sub_sub_cancel_right] at hS
+      exact mul_le_mul (hR s hs y) hS (norm_nonneg _)
+        hR0
+    · have hyb : y ∉ Metric.closedBall x (4 * r) := fun h => hy (by
+        rw [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] at h; exact h)
+      have h2 : 2 * r < ‖x - y‖ := by
+        have := not_le.1 hy; linarith
+      have htri : ‖x - y‖ ≤ ‖x - x'‖ + ‖x' - y‖ := by
+        rw [show x - y = (x - x') + (x' - y) by abel]
+        exact norm_add_le _ _
+      have h3 : 2 * r < ‖x' - y‖ := by
+        have := not_le.1 hy
+        have := _hxx'
+        linarith
+      rw [shg_shell_zero hα0 hχ hr h2, shg_shell_zero hα0 hχ hr h3, sub_zero, norm_zero,
+        mul_zero, indicator_of_notMem hyb, mul_zero]
+  have hvol : volume.real (Metric.closedBall x (4 * r)) = (4 * r) ^ 3 * volume.real (Metric.closedBall (0 : Pos) 1) := by
+    have hv := Measure.addHaar_closedBall' (volume : Measure Pos) x (by positivity : (0 : ℝ) ≤ 4 * r)
+    rw [measureReal_def, hv, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+    simp [measureReal_def]
+  have hIg : ∫ y : Pos, (R * (L * r ^ (-α - 1) * ‖x - x'‖)) *
+      (Metric.closedBall x (4 * r)).indicator (fun _ => (1 : ℝ)) y =
+      (R * (L * r ^ (-α - 1) * ‖x - x'‖)) * ((4 * r) ^ 3 * volume.real (Metric.closedBall (0 : Pos) 1)) := by
+    rw [integral_const_mul, integral_indicator_const _ Metric.isClosed_closedBall.measurableSet,
+      smul_eq_mul, mul_one, hvol]
+  have hp : r ^ (-α - 1) * r ^ 3 = r ^ (2 - α) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add hr]
+    congr 1
+    push_cast
+    ring
+  rw [hE]
+  calc ‖∫ y : Pos, (spatialDensity f s y • shellRieszKernel α χ r (x - y) -
+        spatialDensity f s y • shellRieszKernel α χ r (x' - y))‖
+      ≤ ∫ y : Pos, (R * (L * r ^ (-α - 1) * ‖x - x'‖)) *
+        (Metric.closedBall x (4 * r)).indicator (fun _ => (1 : ℝ)) y := hbound
+    _ = (R * (L * r ^ (-α - 1) * ‖x - x'‖)) * ((4 * r) ^ 3 * volume.real (Metric.closedBall (0 : Pos) 1)) := hIg
+    _ = 64 * R * L * volume.real (Metric.closedBall (0 : Pos) 1) * r ^ (2 - α) * ‖x - x'‖ := by
+        rw [← hp]; ring
+
+end RieszChaos.ProofsB

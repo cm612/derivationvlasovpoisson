@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.VarSup.LossStrict
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Main.CentredSigma
 public import RieszChaos.ProofsB.EqUClosing
@@ -61,7 +62,7 @@ theorem strict_loss_of_independence {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (D : LinearisedData α T f) {t : ℝ} (ht : t ∈ Set.Ioc 0 T) :
     centredSigmaOperator D t (mem_profileTimeInterval_of_mem_processTimeInterval ⟨ht.1.le, ht.2⟩) ≠ 1 := by
-  sorry
+  exact ProofsB.varSup_strict_loss_of_independence hα1 hαmax hbase hstrong D ht
 
 /-- The Gaussian law `N_C` on the countable product of real lines, with mean
 zero and covariance `C` in the coordinates of the chosen centred basis

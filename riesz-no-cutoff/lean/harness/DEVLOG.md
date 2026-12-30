@@ -44,3 +44,41 @@ Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the c
 
 ## 2026-12-24: correction of `fixedEventProbability_le_exp_mul_affinity`
 Added the hypothesis `hq_meas` (measurability of the reference product density). Without it the statement is false in general: `withDensity` of a non-measurable positive function is the measure of a measurable minorant and can vanish. All intended uses (finite regularity and smooth data) satisfy it by `contDiff_time`. The theorem moved from `Information/Fixed.lean` to `ProofsB/FixedAffinity.lean`, same name and namespace.
+
+## 2026-12-25: S10 r=1 single-proof module-size exception
+`ProofsB/S10/R1/R1Moment02.lean` is 489 lines because it contains the single declaration `R1MomentInput_proved`. Its proof and statement were not shortened or changed during integration; the other new S10 r=1 modules are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-25: S11 single-declaration module-size exceptions
+`ProofsB/S11Inputs.lean` is 500 lines for the single `S11Input` structure, and `ProofsB/S11PairCore01.lean` is 710 lines for `transcost_pair_eventually`. Their statements and proofs were preserved; other deterministic S11 modules were split at checked declaration boundaries where practical. The auxiliary `m1_weighted` field was corrected to require `Measurable ζ`, with the two deterministic bare-centre calls updated accordingly. There are no heartbeat overrides.
+
+## 2026-12-25: S5 explicit transition single-proof module-size exception
+`ProofsB/S5/ForceDeriv/S5ForceDerivTransitionExplicit.lean` is 721 lines. Its substantive declaration `predictionQLineDeriv_norm_le_transition_explicit` preserves the long production transition estimate with the cutoff constants fixed explicitly; splitting its internal estimates would require restructuring the proof rather than a declaration-boundary split. The other explicit-C1 modules are below 450 lines. The only heartbeat override is declaration-local 790000.
+
+## 2026-12-25: E4 gradient-modulus single-proof module-size exception
+`ProofsB/E4Free/E4FreeTimeGrad.lean` is 703 lines and contains the single theorem `qKernel_gradNorm_time_le`. It preserves the reviewed proof verbatim because there is no internal declaration boundary at which to split it without restructuring. The other thirteen salvaged E4 support modules are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
+
+## 2026-12-26: L4 dyadic-chaining single-proof module-size exception
+`ProofsB/E4TruncSup/L4Sup.lean` is 486 lines and contains the single theorem `dyadic_terminal_sup_lintegral_sq_le`. It preserves the reviewed L4 chaining proof verbatim; shortening below 450 lines would require restructuring internal estimates rather than a declaration-boundary split. `L4Core.lean`, `L4Chain.lean`, `Defs.lean` and `Assembly.lean` are below 450 lines. There are no heartbeat overrides.
+
+## 2026-12-26: discarded-transport chaining single-proof module-size exception
+`ProofsB/E4Disc/ChainingOscSq.lean` is 583 lines and contains `weighted_dyadOsc_sq_le` together with its small `min_sqrt_div_mono` helper. The long proof was preserved verbatim rather than restructured during integration. The other eighteen discarded-transport dependency/final modules are below 450 lines, split at checked declaration and namespace boundaries. `TransportBound.lean` has declaration-local `maxHeartbeats 750000`; there are no file-wide heartbeat overrides.
+
+## 2026-12-26: sharp free-reference single-proof module-size exception
+`ProofsB/S5/Sharp/SharpFreeReference.lean` is 475 lines and contains `norm_fderiv_independentPath_sub_freeFlow_le_sharp` with two small phase-norm helpers. Its long proof was preserved verbatim rather than restructured during integration; the other six sharp-initial modules are below 450 lines. The only heartbeat override is declaration-local `maxHeartbeats 600000`.
+
+## 2026-12-26: physical fourth-moment single-proof module-size exception
+`ProofsB/M2FourthPair/PhysIncrement.lean` is 561 lines and contains `truncatedQuadraticFourthMomentIncrement_proved`. The long physical increment proof was preserved verbatim; its compatibility predicate was moved to `PhysIncrementPredicate.lean`. All other fourth-moment modules, including the declaration-boundary splits `PairMomentsCore/Fourth` and `RowBoundsCore/Aux`, are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
+
+## 2026-12-30: definitions and headline statements in separate files (orchestrator)
+To insert proofs which themselves use the definitions, six files were split without any change of a statement: `Setting/Profile`, `Estimates/Mid`, `Estimates/Micro`, `Information/Fixed`, `Information/ShortDense`, `Information/VariantPower`. The definitions and elementary lemmas are now in the file with suffix `Defs`, the headline theorems in the old file, which imports the proof. Proof files import only the `Defs` files. Check: all declarations outside `ProofsB` have the same text as at `be115988`, except for the proofs inserted.
+
+## 2026-12-30: conventions not respected in files of the dots (cleanup list, no effect on correctness)
+69 files of dot W2, 48 of dot P and 23 of dot W1 use `maxHeartbeats` above 800000 (at most 1600000); nearly all files of dot P set `maxHeartbeats` and `backward.isDefEq.respectTransparency` for the whole file.
+
+## 2026-12-30 16:10 UTC: integration of all teams; full build and axiom audit; 11 statements proved with `sorry`
+Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. The proofs staged by Team C for `theorem_process`, `theorem_main_tv`, `theorem_main_contiguity`, `theorem_main_dichotomy`, the time-shift remarks and the necessity statement are inserted in `Main/TheoremProcess.lean` and `Main/TheoremMain.lean`; statements unchanged.
+- Build: root and the 631 modules which it does not reach, 25357 jobs, no failure.
+- Audit over all 3400 modules: no declared axiom; only `propext`, `Classical.choice`, `Quot.sound`. The 3717 declarations outside `ProofsB` of the previous version of `main` are present with the same text.
+- Direct `sorry` (11): `lemma_sign`, `lemma_mid`, `lemma_micro_symbol`, `lemma_micro_coulomb`, `lemma_micro_subcritical`, `exactCoulomb_leading_limits`, `theorem_soft`, `corollary_zero_{contiguity,overlap,process,tv}`.
+- These depend on them (13): `theorem_main` and its three parts, `theorem_process`, `theorem_overlap`, `remark_timeShift` and its four parts, `corollary_zero`, `corollary_zero_subcritical`. The first eleven use only `lemma_micro_subcritical`.
+- The axiom audit must be run in parts: one Lean process cannot map all modules (`vm.max_map_count`).

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 
 /-!
 # Mass conservation for the base profile (task 2 helper)

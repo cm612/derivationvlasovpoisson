@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Proofs.RegKernelFamily
-public import RieszChaos.Estimates.Mid
+public import RieszChaos.Estimates.MidDefs
 public import RieszChaos.ProofsB.MicLagTri
 
 /-!

@@ -1,0 +1,7 @@
+module
+
+public import SoftLead.SfnF
+
+#print axioms RieszChaos.ProofsB.lead_S4_Td
+#print axioms RieszChaos.ProofsB.lead_S4_U
+#print axioms RieszChaos.ProofsB.sfn_U_norm

@@ -1,5 +1,19 @@
 module
 
+public import RieszChaos.ProofsB.VarSup.UniformTV
+public import RieszChaos.ProofsB.VarSup.CylinderProcess
+
+public import RieszChaos.ProofsB.VarSup.LikelihoodContiguity
+
+public import RieszChaos.ProofsB.VarSup.ShiftFixed
+public import RieszChaos.ProofsB.VarSup.BlockSuffices
+public import RieszChaos.ProofsB.VarSup.BlockNecessary
+
+public import RieszChaos.ProofsB.VarSup.ShiftNecessary
+public import RieszChaos.ProofsB.VarSup.ShiftError
+
+public import RieszChaos.ProofsB.VarSup.ShiftContiguity
+
 public import RieszChaos.Main.Covariance
 
 /-!
@@ -138,6 +152,41 @@ theorem theorem_main_hilbertSchmidt {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-! ## Uniform Gaussian approximation -/
 
+private theorem joint_of_process {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (P : ProofsB.VarSupExperiment hbase) : P.Joint := by
+  let _ := P.W.mΩ
+  let _ := P.W.prob
+  let : ∀ n, IsProbabilityMeasure (initialProductLaw (f 0) n) :=
+    fun n => isProbabilityMeasure_initialProductLaw_of_base hbase n
+  intro d a
+  let φ := fun i => ProofsB.varSupProcessTest hbase (a i)
+  obtain ⟨L⟩ := exists_continuousLimitModel hα1 hαmax hbase hstrong P.D P.W P.res φ
+  let ψ := fun i => Classical.choice
+    (exists_adjointRepresentative hα1 hαmax hbase hstrong P.D (φ i))
+  refine ⟨fun n z => processJointPath hbase P.D (P.S n) (P.hS n) φ z,
+    processLimitPath P.D P.W P.res φ L,
+    (theorem_process hα1 hαmax hbase hstrong P.S P.hS φ P.D P.W P.res L ψ).1,?_,?_⟩
+  · intro n t
+    have hz : (0 : ℝ) ∈ profileTimeInterval T := ⟨le_rfl, by linarith [hbase.hT]⟩
+    have hfin := (hbase.schwartz.contDiff 0 hz).continuous.measurable
+    have hfree : ∀ᵐ Z ∂initialProductLaw (f 0) n, IsCollisionFree Z := by
+      rw [ae_iff]
+      refine measure_mono_null ?_ (initialProductLaw_collisionSet_eq_zero hfin)
+      intro Z hZ
+      by_contra hn
+      exact hZ ((isCollisionFree_iff_not_mem_collisionSet Z).mpr hn)
+    filter_upwards [hfree] with z hZ
+    rw [processJointPath_eq_of_collisionFree hbase P.D (P.S n) (P.hS n) φ hZ]
+    exact ⟨ProofsB.varSup_cylinder_sample P a t z,rfl⟩
+  · intro t
+    filter_upwards [L.ae_eq t] with z hz
+    unfold processLimitPath
+    rw [hz]
+    exact ⟨ProofsB.varSup_cylinder_field P a t z,rfl⟩
+
 /-- The uniform formula `eq:TV` of `theo:main` (TeX 146–151). -/
 theorem theorem_main_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
@@ -149,24 +198,26 @@ theorem theorem_main_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     Tendsto (mainTVSupremum D B S) atTop (𝓝 0) := by
-  sorry
-
-/-! ## The `k = o(N)` dichotomy -/
-
-/-- At each fixed `t ∈ (0,T]`, the marginal TV distance tends to zero
-exactly when `k_N = o(N)` (TeX 152–154). -/
-theorem theorem_main_dichotomy {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
-    (hbase : BaseProfile α T f)
-    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
-    (S : (N : ℕ) → ℝ → Config N → Config N)
-    (_hS : ∀ N, IsRieszParticleFlow α (S N))
-    {t : ℝ} (ht : t ∈ Set.Ioc 0 T) (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) :
-    Tendsto (fun N : ℕ => tvDistPaper
-      (marginalLaw (S N) (f 0) t (k N) (hk N)) (productLaw f t (k N)))
-      atTop (𝓝 0) ↔
-    (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
-  sorry
+  let _ := D.finiteMeasure
+  let W := chosenIsonormalData (Lp ℝ 2 (vlasovMeasure f 0))
+  let res := fun t ht => Classical.choice
+    (exists_A_t_spectralResolution hα1 hαmax hbase hstrong D (t := t) ht)
+  let P : ProofsB.VarSupExperiment hbase := ⟨S, _hS, D, W, res⟩
+  have h : P.Joint := joint_of_process hα1 hαmax hbase hstrong P
+  let X (n : ℕ) := processTimeInterval T × {j : ℕ // 1 ≤ j ∧ j ≤ n}
+  let t (n : ℕ) (q : X n) : processTimeInterval T := q.1
+  let s (n : ℕ) (_ : X n) : processTimeInterval T := ⟨0,le_rfl,hbase.hT.le⟩
+  let k (n : ℕ) (q : X n) : ℕ := q.2.1
+  have hk (n : ℕ) (q : X n) : k n q ≤ n := q.2.2.2
+  have ht (n : ℕ) (q : X n) := mem_profileTimeInterval_of_mem_processTimeInterval (t n q).2
+  let A (n : ℕ) (q : X n) := centredSigmaOperator D (t n q) (ht n q)
+  let ρ (n : ℕ) (q : X n) := gaussianLaw B (centredCovariance D (k n q) (hk n q)
+    (t n q) (ht n q)) (isCovarianceOperator_scaledSigma D (k n q) (hk n q) _ (ht n q))
+  have hc := ProofsB.varSup_uniform_tv P h s t k hk B A (fun _ _ _ => rfl)
+    ρ (gaussianIdentityLaw B) (fun _ _ => gaussianLaw_spec B _ _)
+    (gaussianLaw_spec B _ isCovarianceOperator_id)
+  simp only [s,sub_zero] at hc
+  exact hc
 
 /-! ## Mutual contiguity of the full laws -/
 
@@ -184,7 +235,67 @@ theorem theorem_main_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     Tendsto (fun N : ℕ =>
       (particleLaw (S N) (f 0) (t N)).real (A N)) atTop (𝓝 0) ↔
     Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0) := by
-  sorry
+  have ha : IsRieszExponent α :=
+    ⟨hα1,hαmax.trans_lt (by norm_num [maxSubcriticalAlpha])⟩
+  obtain ⟨P⟩ := exists_linearisedPropagatorData ha hbase
+  let D := LinearisedData.ofPropagatorData P
+  let W := chosenIsonormalData (Lp ℝ 2 (vlasovMeasure f 0))
+  let res := fun t ht => Classical.choice
+    (exists_A_t_spectralResolution hα1 hαmax hbase hstrong D (t := t) ht)
+  let φ : Fin 0 → ProcessTest f T := Fin.elim0
+  obtain ⟨L⟩ := exists_continuousLimitModel hα1 hαmax hbase hstrong D W res φ
+  let ψ : ∀ k, AdjointRepresentative D (φ k) := fun k => Fin.elim0 k
+  have h := (theorem_process hα1 hαmax hbase hstrong S _hS φ D W res L ψ).1
+  refine ProofsB.varSup_likelihood_contiguity hbase ha S _hS D W res
+    (fun n z => processJointPath hbase D (S n) (_hS n) φ z)
+    (processLimitPath D W res φ L) ?_ ?_ h t ht A hA
+  · intro n z hz a
+    rw [processJointPath_eq_of_collisionFree hbase D (S n) (_hS n) φ hz]
+    rfl
+  · intro a
+    filter_upwards [L.ae_eq a] with z hz
+    exact congrArg Prod.snd hz
+
+/-! ## The `k = o(N)` dichotomy -/
+
+/-- At each fixed `t ∈ (0,T]`, the marginal TV distance tends to zero
+exactly when `k_N = o(N)` (TeX 152–154). -/
+theorem theorem_main_dichotomy {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    {t : ℝ} (ht : t ∈ Set.Ioc 0 T) (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) :
+    Tendsto (fun N : ℕ => tvDistPaper
+      (marginalLaw (S N) (f 0) t (k N) (hk N)) (productLaw f t (k N)))
+      atTop (𝓝 0) ↔
+    (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
+  have ha : 1 < α ∧ α < 2 := ⟨hα1,hαmax.trans_lt (by norm_num [maxSubcriticalAlpha])⟩
+  have htime : t ∈ processTimeInterval T := ⟨ht.1.le,ht.2⟩
+  constructor
+  · intro htv
+    obtain ⟨P⟩ := exists_linearisedPropagatorData ⟨ha.1,ha.2.trans (by norm_num)⟩ hbase
+    let D := LinearisedData.ofPropagatorData P
+    let _ := D.finiteMeasure
+    obtain ⟨B⟩ := exists_countableCentredBasis hbase
+    let ht' := mem_profileTimeInterval_of_mem_processTimeInterval htime
+    let ν (n : ℕ) := gaussianLaw B
+      (centredCovariance D (k n) (hk n) t ht')
+      (isCovarianceOperator_scaledSigma D (k n) (hk n) t ht')
+    refine ProofsB.varSup_block_necessary hbase ha D B ht k hk ν (gaussianIdentityLaw B)
+      (fun n => gaussianLaw_spec B _ _) (gaussianLaw_spec B _ isCovarianceOperator_id) ?_
+    let E (n : ℕ) (q : processTimeInterval T × {j : ℕ // 1 ≤ j ∧ j ≤ n}) :=
+      mainProcessTVError D B (S n) q.1.2 q.2.1 q.2.2.2
+    refine ProofsB.varSup_shift_error_sup _ (fun n => tvDistPaper (ν n) (gaussianIdentityLaw B))
+      E k htv (theorem_main_tv hα1 hαmax hbase hstrong S _hS D B)
+      (mainTVSupremum_bddAbove (isProbabilityMeasure_vlasovMeasure_zero hbase) D B S) ?_
+    intro n hn
+    exact ⟨(⟨t,htime⟩,⟨k n,hn,hk n⟩),rfl⟩
+  · exact ProofsB.varSup_block_suffices hbase ⟨ha.1,ha.2.trans (by norm_num)⟩ S _hS
+      (fun _ => t) (fun _ => htime) k hk (fun A hA =>
+        (theorem_main_contiguity hα1 hαmax hbase hstrong S _hS
+          (fun _ => t) (fun _ => htime) A hA).mpr)
 
 /-! ## Packaged headline theorem -/
 
@@ -807,7 +918,26 @@ theorem remark_timeShift_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     Tendsto (timeShiftTVSupremum D B S) atTop (𝓝 0) := by
-  sorry
+  let _ := D.finiteMeasure
+  let W := chosenIsonormalData (Lp ℝ 2 (vlasovMeasure f 0))
+  let res := fun t ht => Classical.choice
+    (exists_A_t_spectralResolution hα1 hαmax hbase hstrong D (t := t) ht)
+  let P : ProofsB.VarSupExperiment hbase := ⟨S, _hS, D, W, res⟩
+  have h : P.Joint := joint_of_process hα1 hαmax hbase hstrong P
+  let X (n : ℕ) := processTimeTriangle T × {j : ℕ // 1 ≤ j ∧ j ≤ n}
+  let s (n : ℕ) (q : X n) : processTimeInterval T := ⟨_,q.1.2.1⟩
+  let t (n : ℕ) (q : X n) : processTimeInterval T := ⟨_,q.1.2.2.1⟩
+  let k (n : ℕ) (q : X n) := q.2.1
+  have hk (n : ℕ) (q : X n) : k n q ≤ n := q.2.2.2
+  have hs (n : ℕ) (q : X n) := mem_profileTimeInterval_of_mem_processTimeInterval (s n q).2
+  have ht (n : ℕ) (q : X n) := mem_profileTimeInterval_of_mem_processTimeInterval (t n q).2
+  let A (n : ℕ) (q : X n) := centredSigmaShifted D (s n q) (t n q) (hs n q) (ht n q)
+  let ρ (n : ℕ) (q : X n) := gaussianLaw B (centredCovarianceShifted D (k n q) (hk n q)
+    (s n q) (t n q) (hs n q) (ht n q))
+    (isCovarianceOperator_scaledSigmaShifted D (k n q) (hk n q) (hs n q) (ht n q))
+  exact ProofsB.varSup_uniform_tv P h s t k hk B A (fun _ _ _ => rfl)
+    ρ (gaussianIdentityLaw B) (fun _ _ => gaussianLaw_spec B _ _)
+    (gaussianLaw_spec B _ isCovarianceOperator_id)
 
 /-- **OPEN (analytic).** Uniform mutual contiguity for independent sampling
 from `f_s` and arbitrary sequences `0 ≤ s_N ≤ t_N ≤ T` (TeX 159–161). -/
@@ -823,7 +953,7 @@ theorem remark_timeShift_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     Tendsto (fun N : ℕ =>
       (timeShiftParticleLaw (S N) f (s N) (t N)).real (A N)) atTop (𝓝 0) ↔
     Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0) := by
-  sorry
+  exact ProofsB.varSup_shift_contiguity @theorem_main_contiguity hα1 hαmax hbase hstrong S _hS s t hs ht hst A hA
 
 /-- **OPEN (analytic).** Necessity of `k = o(N)` for the shifted marginal TV
 distance at every fixed `0 ≤ s < t ≤ T` (TeX 161–162). -/
@@ -839,7 +969,7 @@ theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
       (timeShiftMarginalLaw (S N) f s t (k N) (hk N))
       (productLaw f t (k N))) atTop (𝓝 0) →
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
-  sorry
+  exact ProofsB.varSup_shift_fixed @theorem_main_dichotomy hα1 hαmax hbase hstrong S _hS hs ht hst k hk
 
 /-- **OPEN (analytic).** Uniform necessity of `k = o(N)` when the time gap
 `t - s` is bounded away from zero: for every `δ > 0` and every sequence
@@ -858,7 +988,32 @@ theorem remark_timeShift_necessity_uniform {α T : ℝ} {f : ℝ → Phase → �
       (timeShiftMarginalLaw (S N) f (s N) (t N) (k N) (hk N))
       (productLaw f (t N) (k N))) atTop (𝓝 0) →
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
-  sorry
+  intro htv
+  have ha : 1 < α ∧ α < 2 := ⟨hα1,hαmax.trans_lt (by norm_num [maxSubcriticalAlpha])⟩
+  obtain ⟨P⟩ := exists_linearisedPropagatorData ⟨ha.1,ha.2.trans (by norm_num)⟩ hbase
+  let D := LinearisedData.ofPropagatorData P
+  let _ := D.finiteMeasure
+  obtain ⟨B⟩ := exists_countableCentredBasis hbase
+  let C (a b : processTimeInterval T) := centredSigmaShifted D a b
+    (mem_profileTimeInterval_of_mem_processTimeInterval a.2)
+    (mem_profileTimeInterval_of_mem_processTimeInterval b.2)
+  let ν (n : ℕ) := gaussianLaw B
+    (centredCovarianceShifted D (k n) (hk n) (s n) (t n)
+      (mem_profileTimeInterval_of_mem_processTimeInterval (hs n))
+      (mem_profileTimeInterval_of_mem_processTimeInterval (ht n)))
+    (isCovarianceOperator_scaledSigmaShifted D (k n) (hk n)
+      (mem_profileTimeInterval_of_mem_processTimeInterval (hs n))
+      (mem_profileTimeInterval_of_mem_processTimeInterval (ht n)))
+  refine ProofsB.varSup_shift_necessary hbase ha D B s t hs ht hδ hgap k hk C
+    (fun _ _ _ => rfl) ν (gaussianIdentityLaw B)
+    (fun n => gaussianLaw_spec B _ _) (gaussianLaw_spec B _ isCovarianceOperator_id) ?_
+  let E (n : ℕ) (q : processTimeTriangle T × {j : ℕ // 1 ≤ j ∧ j ≤ n}) :=
+    timeShiftTVError D B (S n) q.1.2.1 q.1.2.2.1 q.2.1 q.2.2.2
+  refine ProofsB.varSup_shift_error_sup _ (fun n => tvDistPaper (ν n) (gaussianIdentityLaw B))
+    E k htv (remark_timeShift_tv hα1 hαmax hbase hstrong S _hS D B)
+    (timeShiftTVSupremum_bddAbove (isProbabilityMeasure_vlasovMeasure_zero hbase) D B S) ?_
+  intro n hn
+  exact ⟨(⟨(s n,t n),hs n,ht n,by linarith [hgap n]⟩,⟨k n,hn,hk n⟩),rfl⟩
 
 /-- **Remark 2 (`remark_timeShift`, TeX 158–162): shifted assertion.**
 Under the hypotheses of `theo:main`, for independent sampling from `f_s`:

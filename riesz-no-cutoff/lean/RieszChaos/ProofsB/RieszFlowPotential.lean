@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Setting.C2Profile
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension

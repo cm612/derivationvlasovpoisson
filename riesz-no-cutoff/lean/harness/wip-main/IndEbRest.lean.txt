@@ -1,0 +1,68 @@
+module
+
+public import RieszChaos.ProofsB.IndEbSq
+public import RieszChaos.ProofsB.IndEAbs
+public import RieszChaos.ProofsB.IndDDefs
+
+@[expose] public section
+
+/-!
+# IND-E: remaining statements (`IndEbRest`), not yet proved
+
+Targets, with `m₀ x y z = ind_g x y (ind_kout α f b s x z)` and `μ = vlasovMeasure f s`:
+* `indeb_centre_y` (b): `∫ y, ind_g x y v dμ(y) = 0`;
+* `indeb_q_formula` (c): velocity integration by parts, `∫ m₀ x y z dμ(x) =
+  -∫ shlP x y · ∂_κ f(x) dx` (Lebesgue, `∂_κ` the velocity derivative of `f` in `κ(x,z)`);
+* `indeb_q_L2` (d): `∫∫ q² dμ⊗μ ≤ C h r^{2d}` by Schur with the weight `|∇_v f|`;
+* `inde_outer_thm` (f): `IndOuter` from `inde_abs`.
+
+Uniformity in `s ∈ [0,T]` of the constants (needed by `IndOuter`) is NOT yet established:
+`indeb_m0_L2` and `indeb_ind_kout_L2` are for a fixed `s`.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter Finset
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+/-- (b) Centring of the force kernel in its second slot. -/
+theorem indeb_centre_y {α T d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r h : ℝ} (hr : 0 < r) (hh : 0 < h) {s : ℝ}
+    (hs : s ∈ Set.Icc (0 : ℝ) T) (x : Phase) (v : Pos) :
+    ∫ y : Phase, ind_g T h α χ r f Φ s x y v ∂(vlasovMeasure f s) = 0 := by
+  sorry
+
+/-- (c) Velocity integration by parts for the pair kernel `q(y,z)`. -/
+theorem indeb_q_formula {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r h b : ℝ} (hr : 0 < r) (hh : 0 < h) (hb : 0 < b) {s : ℝ}
+    (hs : s ∈ Set.Icc (0 : ℝ) T) (y z : Phase) :
+    ∫ x : Phase, ind_g T h α χ r f Φ s x y (ind_kout α f b s x z) ∂(vlasovMeasure f s)
+      = -∫ x : Phase, shlP T h α χ r f Φ s x y *
+          fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x) (ind_kout α f b s x z) := by
+  sorry
+
+/-- (d) Schur bound for the pair kernel `q`. -/
+theorem indeb_q_L2 {α T d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hd : 0 < d) (hd2 : d < 1 / 2) (hαd : α ≤ 2 - d)
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) (hχ : SmoothCutoff χ)
+    (hM1 : IndM1 α T d χ f Φ) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ r h b : ℝ, 0 < r → r ≤ h → h ≤ h₀ → 0 < b → b ≤ 1 →
+      ∫ p : Phase × Phase,
+          (∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2) ∂(vlasovMeasure f s)) ^ 2
+            ∂((vlasovMeasure f s).prod (vlasovMeasure f s))
+        ≤ C * h * r ^ (2 * d) := by
+  sorry
+
+/-- (f) The outer bound `IndOuter`, assembled from `inde_abs`, `indeb_m0_L2`, `indeb_q_L2`. -/
+theorem inde_outer_thm_stmt {α T d : ℝ} (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase)
+    (hα : IsRieszExponent α) (hα2 : α ≤ 2) (hd : 0 < d) (hdα : d ≤ 2 - α) (hd2 : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hM1 : IndM1 α T d χ f Φ) (hM3 : IndM3 α T d χ f Φ) :
+    IndOuter α T d χ f Φ := by
+  sorry
+
+end RieszChaos.ProofsB

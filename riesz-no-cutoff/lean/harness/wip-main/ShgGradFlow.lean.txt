@@ -1,0 +1,157 @@
+module
+
+public import RieszChaos.ProofsB.ShlPairEst
+public import RieszChaos.ProofsB.ShlPointB
+public import RieszChaos.ProofsB.MshPairPhi
+
+/-!
+# Velocity sensitivity of the two-time flow (input to M3)
+
+For initial data `(x, v)` and `(x, v')` at the same position at time `s`, at a time `u ∈ [0,h]`:
+`‖pos Φ_{s+u,s}(x,v) - pos Φ_{s+u,s}(x,v')‖ ≤ 2u‖v-v'‖` and `‖vel … ‖ ≤ 2‖v-v'‖`
+(from `shl_pair_E` with `u₀ = 0`, `r = 0`). Consequently the partial derivatives in the
+velocity of the components of the flow are bounded by `2u` and `2`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos
+
+lemma shg_Phi_differentiable {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hframe : IsVlasovFrame α T f Φ) {t s : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hs : s ∈ profileTimeInterval T) : Differentiable ℝ (fun z : Phase => Φ t s z) := by
+  have h0 : (0 : ℝ) ∈ profileTimeInterval T := ⟨le_rfl, by linarith [hs.1, hs.2]⟩
+  have hfun : (fun z : Phase => Φ t s z) = (fun y : Phase => Φ t 0 y) ∘ (fun z : Phase => Φ 0 s z) :=
+    funext fun z => (hframe.characteristics.composition t ht 0 h0 s hs z).symm
+  rw [hfun]
+  exact (msh_fwd_contDiff hframe ht).differentiable (by norm_num) |>.comp
+    ((msh_bwd_contDiff hframe hs).differentiable (by norm_num))
+
+/-- Velocity sensitivity of the flow from a common position (`shl_pair_E` with `u₀ = 0`). -/
+lemma shg_flow_lip {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ h : ℝ, 0 ≤ h → h ≤ h₀ →
+      ∀ u ∈ Set.Icc (0 : ℝ) h, ∀ x v v' : Pos,
+        ‖position (Φ (s + u) s (x, v)) - position (Φ (s + u) s (x, v'))‖ ≤ 2 * u * ‖v - v'‖ ∧
+        ‖velocity (Φ (s + u) s (x, v)) - velocity (Φ (s + u) s (x, v'))‖ ≤ 2 * ‖v - v'‖ := by
+  obtain ⟨Λ, hΛ0, hΛ⟩ := shl_field_lip hbase
+  refine ⟨min (1 / 4) (1 / (8 * (Λ + 1))), lt_min (by norm_num) (by positivity), ?_⟩
+  intro s hs h hh0 hh1 u hu x v v'
+  have hh14 : h ≤ 1 / 4 := le_trans hh1 (min_le_left _ _)
+  have hhL : h ≤ 1 / (8 * (Λ + 1)) := le_trans hh1 (min_le_right _ _)
+  have hΛ1 : (Λ + 1) * h ≤ 1 / 8 := by
+    rw [le_div_iff₀ (by positivity)] at hhL
+    nlinarith
+  have hΛh : Λ * h ≤ 1 / 8 := by nlinarith
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hid : ∀ z : Phase, Φ s s z = z := fun z => hframe.characteristics.identity s hsI z
+  have hPair := shl_pair_E (zi := (x, v)) (zj := (x, v')) (Λ := Λ) (h := h) (r := 0)
+    (Y := fun u => position (Φ (s + u) s (x, v)) - position (Φ (s + u) s (x, v')))
+    (W := fun u => velocity (Φ (s + u) s (x, v)) - velocity (Φ (s + u) s (x, v')))
+    (G := fun u => rieszField α f (s + u) (position (Φ (s + u) s (x, v))) -
+      rieszField α f (s + u) (position (Φ (s + u) s (x, v'))))
+    (u0 := 0) hbase hframe hs hΛ0 hΛ hh0 hh14 hΛh (by linarith) le_rfl (fun u => rfl) (fun u => rfl)
+    (fun u => rfl) ⟨le_rfl, hh0⟩ (by
+      show ‖position (Φ (s + 0) s (x, v)) - position (Φ (s + 0) s (x, v'))‖ ≤ 2 * 0
+      simp only [add_zero, hid]
+      show ‖x - x‖ ≤ 2 * 0
+      simp)
+  obtain ⟨hW, hY⟩ := hPair
+  simp only [add_zero, hid] at hW hY
+  have hY0 : position (x, v) - position (x, v') = 0 := sub_self x
+  have hW0 : velocity (x, v) - velocity (x, v') = v - v' := rfl
+  have ha : 0 ≤ ‖v - v'‖ := norm_nonneg _
+  have hΛh2 : Λ * h * h ≤ 1 / 32 := by
+    have := mul_le_mul hΛh hh14 hh0 (by norm_num)
+    linarith
+  have hu0 : 0 ≤ u := hu.1
+  have hWu := hW u hu
+  have hYu := hY u hu
+  rw [hW0] at hWu
+  rw [hY0, hW0] at hYu
+  simp only [sub_zero, zero_sub, mul_zero, zero_add] at hWu hYu
+  rw [abs_of_nonneg hu0] at hYu
+  have h2 : 2 * Λ * (h * ‖v - v'‖) * h ≤ ‖v - v'‖ := by
+    calc 2 * Λ * (h * ‖v - v'‖) * h = 2 * (Λ * h * h) * ‖v - v'‖ := by ring
+      _ ≤ 2 * (1 / 32) * ‖v - v'‖ := by gcongr
+      _ ≤ ‖v - v'‖ := by linarith
+  constructor
+  · have hYn : ‖position (Φ (s + u) s (x, v)) - position (Φ (s + u) s (x, v'))‖ ≤
+        ‖position (Φ (s + u) s (x, v)) - position (Φ (s + u) s (x, v')) - u • (v - v')‖ +
+          ‖u • (v - v')‖ := by
+      calc _ = ‖(position (Φ (s + u) s (x, v)) - position (Φ (s + u) s (x, v')) - u • (v - v')) +
+            u • (v - v')‖ := by rw [sub_add_cancel]
+        _ ≤ _ := norm_add_le _ _
+    rw [norm_smul, Real.norm_of_nonneg hu0] at hYn
+    have hk : 2 * Λ * (h * ‖v - v'‖) * u ≤ (1 / 4) * ‖v - v'‖ * u := by
+      calc 2 * Λ * (h * ‖v - v'‖) * u = (2 * (Λ * h)) * ‖v - v'‖ * u := by ring
+        _ ≤ (2 * (1 / 8)) * ‖v - v'‖ * u := by gcongr
+        _ = (1 / 4) * ‖v - v'‖ * u := by ring
+    nlinarith
+  · have h1 := norm_sub_norm_le (velocity (Φ (s + u) s (x, v)) - velocity (Φ (s + u) s (x, v')))
+      (v - v')
+    linarith
+
+/-- Velocity derivative of the flow components, from the Lipschitz bounds: the position
+component of `D_z Φ_{s+u,s}(x,v)(0,w)` is at most `2u‖w‖`, the velocity component at most `2‖w‖`. -/
+lemma shg_flow_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ h : ℝ, 0 ≤ h → h ≤ h₀ →
+      ∀ u ∈ Set.Icc (0 : ℝ) h, ∀ x v w : Pos,
+        ‖(fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v) (0, w)).1‖ ≤ 2 * u * ‖w‖ ∧
+        ‖(fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v) (0, w)).2‖ ≤ 2 * ‖w‖ := by
+  obtain ⟨h₀, hh₀, hflow⟩ := shg_flow_lip hbase hframe
+  refine ⟨min h₀ 1, lt_min hh₀ one_pos, fun s hs h hh0 hh1' u hu x v w => ?_⟩
+  have hh1 : h ≤ h₀ := le_trans hh1' (min_le_left _ _)
+  have hle1 : h ≤ 1 := le_trans hh1' (min_le_right _ _)
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have htI : s + u ∈ profileTimeInterval T := ⟨by linarith [hs.1, hu.1], by linarith [hs.2, hu.2]⟩
+  have hD : Differentiable ℝ (fun z : Phase => Φ (s + u) s z) :=
+    shg_Phi_differentiable hframe htI hsI
+  have hι : HasFDerivAt (fun w' : Pos => (x, w')) ((0 : Pos →L[ℝ] Pos).prod
+      (ContinuousLinearMap.id ℝ Pos)) v := (hasFDerivAt_const x v).prodMk (hasFDerivAt_id v)
+  have hGd : HasFDerivAt (fun w' : Pos => Φ (s + u) s (x, w'))
+      ((fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v)).comp
+        ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos))) v :=
+    (hD (x, v)).hasFDerivAt.comp v hι
+  have hnn : 0 ≤ 2 * u := by linarith [hu.1]
+  have hnn' : (0 : ℝ) ≤ 2 := by norm_num
+  constructor
+  · have hP : HasFDerivAt (fun w' : Pos => (Φ (s + u) s (x, w')).1)
+        ((ContinuousLinearMap.fst ℝ Pos Pos).comp ((fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v)).comp
+          ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos)))) v :=
+      (ContinuousLinearMap.fst ℝ Pos Pos).hasFDerivAt.comp v hGd
+    have hlip : LipschitzWith (Real.toNNReal (2 * u)) (fun w' : Pos => (Φ (s + u) s (x, w')).1) := by
+      refine LipschitzWith.of_dist_le_mul fun a b => ?_
+      rw [Real.coe_toNNReal _ hnn, dist_eq_norm, dist_eq_norm]
+      exact (hflow s hs h hh0 hh1 u hu x a b).1
+    have hb := norm_fderiv_le_of_lipschitz (𝕜 := ℝ) (x₀ := v) hlip
+    rw [Real.coe_toNNReal _ hnn] at hb
+    have e : (fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v) (0, w)).1 =
+        fderiv ℝ (fun w' : Pos => (Φ (s + u) s (x, w')).1) v w := by
+      rw [hP.fderiv]
+      simp
+    rw [e]
+    exact (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))
+  · have hP : HasFDerivAt (fun w' : Pos => (Φ (s + u) s (x, w')).2)
+        ((ContinuousLinearMap.snd ℝ Pos Pos).comp ((fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v)).comp
+          ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos)))) v :=
+      (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp v hGd
+    have hlip : LipschitzWith (Real.toNNReal 2) (fun w' : Pos => (Φ (s + u) s (x, w')).2) := by
+      refine LipschitzWith.of_dist_le_mul fun a b => ?_
+      rw [Real.coe_toNNReal _ hnn', dist_eq_norm, dist_eq_norm]
+      exact (hflow s hs h hh0 hh1 u hu x a b).2
+    have hb := norm_fderiv_le_of_lipschitz (𝕜 := ℝ) (x₀ := v) hlip
+    rw [Real.coe_toNNReal _ hnn'] at hb
+    have e : (fderiv ℝ (fun z : Phase => Φ (s + u) s z) (x, v) (0, w)).2 =
+        fderiv ℝ (fun w' : Pos => (Φ (s + u) s (x, w')).2) v w := by
+      rw [hP.fderiv]
+      simp
+    rw [e]
+    exact (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))
+
+end RieszChaos.ProofsB

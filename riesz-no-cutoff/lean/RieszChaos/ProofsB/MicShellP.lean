@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.MicLagTri
-public import RieszChaos.Estimates.Mid
+public import RieszChaos.Estimates.MidDefs
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 

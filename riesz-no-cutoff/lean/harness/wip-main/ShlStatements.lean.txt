@@ -1,0 +1,85 @@
+module
+
+public import RieszChaos.ProofsB.ShlDefs
+
+/-!
+# Exact statements for the shell estimates M1, M2, M3 (TeX eq:shell, eq:weighted, eq:grad)
+
+Standing hypotheses: `1 < α ≤ 2`, `0 ≤ d ≤ 2 - α`, `d < 1/2`, `χ` a smooth cutoff, `f` a
+`BaseProfile`, `Φ` a Vlasov frame. Times `s ∈ [0,T]`, shell radius `0 < r`, step `0 < h ≤ h₀`
+with `r ≤ h`; all constants are independent of `r, h, s, z, zi, zj, ζ, u`.
+
+Notation: `μ_s = vlasovMeasure f s`; `p = shlP … s` is the triangular average (TeX `p_r`), and
+`shlHint … s z z' = ∫_0^h b(u) du = h · b̄_r` (TeX `h b̄_r`). `Y_u` is the relative position
+`position (Φ (s+u) s zi) - position (Φ (s+u) s zj)`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos
+
+/-- **M1, sup bound (TeX eq:shell, first line).** -/
+theorem shl_M1_sup {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        ∀ z z' : Phase, |shlP T h α χ r f Φ s z z'| ≤ C * r ^ (-1 + d) := by
+  sorry
+
+/-- **M1, L² bounds (TeX eq:shell, second line), both variables and for `h b̄`.** Written with
+lower integrals of squares: `(∫ g² dμ_s)^{1/2} ≤ C √h r^d` is `∫⁻ g² ≤ C² h r^{2d}`. -/
+theorem shl_M1_L2 {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        (∀ z : Phase, ∫⁻ z', ENNReal.ofReal (shlP T h α χ r f Φ s z z' ^ 2) ∂(vlasovMeasure f s)
+            ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) ∧
+        (∀ z' : Phase, ∫⁻ z, ENNReal.ofReal (shlP T h α χ r f Φ s z z' ^ 2) ∂(vlasovMeasure f s)
+            ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) ∧
+        (∀ z : Phase, ∫⁻ z', ENNReal.ofReal (shlHint T h α χ r f Φ s z z' ^ 2)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) := by
+  sorry
+
+/-- **M3 (TeX eq:grad), first gradient bound and differentiability.** The velocity gradient of
+`p_r(·, zj)` in the first variable exists everywhere, and
+`∫|g| f_s dz_j ≤ C h² r^d`, `(∫|g|² f_s dz_j)^{1/2} ≤ C h^{3/2} r^{-1+d}`. -/
+theorem shl_M3_grad {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        (∀ zi zj : Phase, DifferentiableAt ℝ
+            (fun w : Pos => shlP T h α χ r f Φ s (position zi, w) zj) (velocity zi)) ∧
+        (∀ zi : Phase, ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C * h ^ 2 * r ^ d)) ∧
+        (∀ zi : Phase, ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj ^ 2)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C ^ 2 * h ^ 3 * r ^ (2 * (-1 + d)))) := by
+  sorry
+
+/-- **M3, weighted gradient bound (TeX eq:grad, third line).** For `d > 0` the bound is `C r^d`;
+at `d = 0` it is `C (1 + |log r|)`. -/
+theorem shl_M3_weighted {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ 1 → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        ∀ (zi : Phase) (ζ : Pos),
+        (0 < d → ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj *
+            ‖rieszKernel α (position zj - ζ)‖) ∂(vlasovMeasure f s)
+              ≤ ENNReal.ofReal (C * r ^ d)) ∧
+        (d = 0 → ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj *
+            ‖rieszKernel α (position zj - ζ)‖) ∂(vlasovMeasure f s)
+              ≤ ENNReal.ofReal (C * (1 + |Real.log r|))) := by
+  sorry
+
+end RieszChaos.ProofsB

@@ -1,0 +1,258 @@
+module
+
+public import RieszChaos.ProofsB.IndEbRad
+public import RieszChaos.ProofsB.IndBPair
+public import RieszChaos.ProofsB.IndDbMeas
+public import RieszChaos.ProofsB.IndDbBall
+
+@[expose] public section
+
+/-!
+# IND-E helpers: bounds on the centred outer kernel (`IndEbGrad`)
+
+* `indeb_Kout_norm_le`: `‖K^out(u)‖ ≤ b^{-α}`.
+* `indeb_ind_kout_bound`: `‖κ^out(x,z)‖ ≤ 2 b^{-α}` (bounded centred kernel).
+* `indeb_ind_kout_L2`: `∫ ‖κ^out(x,z)‖² dμ(z) ≤ C b^{-1+2d}` uniformly in `x`, `b ∈ (0,1]`.
+-/
+
+open MeasureTheory Set Filter Topology
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+lemma indeb_rieszKernel_norm (α : ℝ) {u : Pos} (hu : u ≠ 0) :
+    ‖rieszKernel α u‖ = ‖u‖ ^ (-α) := by
+  rw [rieszKernel_of_ne_zero α hu, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (Real.rpow_nonneg (norm_nonneg u) _)]
+  have hnw : 0 < ‖u‖ := norm_pos_iff.2 hu
+  have h1 : ‖u‖ ^ (-(1 + α)) * ‖u‖ = ‖u‖ ^ (-α) := by
+    rw [← Real.rpow_add_one hnw.ne']; congr 1; ring
+  exact h1
+
+lemma indeb_Kout_norm_le (α b : ℝ) (hα : 0 < α) (hb : 0 < b) (u : Pos) :
+    ‖ind_Kout α b u‖ ≤ b ^ (-α) := by
+  unfold ind_Kout ind_Kin
+  by_cases hu : ‖u‖ ≤ b
+  · rw [if_pos hu, sub_self, norm_zero]
+    exact Real.rpow_nonneg hb.le _
+  · rw [if_neg hu, sub_zero]
+    have hu0 : u ≠ 0 := by
+      intro h; rw [h, norm_zero] at hu; exact hu (by linarith)
+    rw [indeb_rieszKernel_norm α hu0]
+    exact Real.rpow_le_rpow_of_nonpos hb (not_le.1 hu).le (by linarith)
+
+
+/-- The centred outer kernel is bounded by `2 b^{-α}`. -/
+theorem indeb_ind_kout_bound (α : ℝ) (f : ℝ → Phase → ℝ) (b s : ℝ) (hα : 0 < α) (hb : 0 < b)
+    (hprob : IsProbabilityMeasure (vlasovMeasure f s)) (x z : Phase) :
+    ‖ind_kout α f b s x z‖ ≤ 2 * b ^ (-α) := by
+  unfold ind_kout
+  have h1 := indeb_Kout_norm_le α b hα hb (position x - position z)
+  have h2 : ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖
+      ≤ b ^ (-α) := by
+    have := norm_integral_le_of_norm_le_const (μ := vlasovMeasure f s)
+      (f := fun w : Phase => ind_Kout α b (position x - position w)) (C := b ^ (-α))
+      (Filter.Eventually.of_forall fun w => indeb_Kout_norm_le α b hα hb _)
+    rw [probReal_univ, mul_one] at this
+    exact this
+  have h3 := norm_sub_le (ind_Kout α b (position x - position z))
+    (∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s))
+  linarith
+
+/-- **Spatial `L²` bound, uniform in the marginal.** The constant depends only on `Mu`
+(a bound of the spatial marginal), `α`, `d`; this is the body of `indeb_kout_spatial`. -/
+theorem indeb_kout_spatial_unif (α d : ℝ) (hα : 1 < α) (hd : 0 < d) (hd2 : d < 1 / 2)
+    (hαd : α ≤ 2 - d) (Mu : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : ℝ → Phase → ℝ) (s : ℝ), Measurable (f s) →
+      (∀ u : Pos, ∫⁻ v : Pos, ENNReal.ofReal (f s (u, v)) ≤ ENNReal.ofReal Mu) →
+      IsProbabilityMeasure (vlasovMeasure f s) →
+      ∀ b : ℝ, 0 < b → b ≤ 1 → ∀ x : Pos,
+        ∫⁻ z : Phase, ENNReal.ofReal (‖ind_Kout α b (x - position z)‖ ^ 2) ∂(vlasovMeasure f s)
+          ≤ ENNReal.ofReal (C * b ^ (-1 + 2 * d)) := by
+  obtain ⟨Cr, hCr0, hCr⟩ := indeb_annulus_real d α hα hd hd2 hαd
+  have hMp : 0 ≤ max Mu 0 := le_max_right _ _
+  refine ⟨max Mu 0 * Cr + 1, by positivity, fun f s hfm hM hprob b hb hb1 x => ?_⟩
+  set A : Pos → ℝ := fun w => Set.indicator (Set.Ioc b 1) (fun y : ℝ => y ^ (-(2 * α))) ‖w‖
+    with hA
+  have hAnn0 : ∀ w, 0 ≤ A w := fun w =>
+    Set.indicator_nonneg (fun y (hy : y ∈ Set.Ioc b 1) => Real.rpow_nonneg (lt_trans hb hy.1).le _) _
+  have hAnn : ∀ w, ‖ind_Kout α b w‖ ^ 2 ≤ A w + 1 := by
+    intro w
+    rw [indeb_kout_sq α b hb w]
+    by_cases hw : b < ‖w‖
+    · rw [if_pos hw]
+      by_cases h1 : ‖w‖ ≤ 1
+      · have hmem : ‖w‖ ∈ Set.Ioc b 1 := ⟨hw, h1⟩
+        have : A w = ‖w‖ ^ (-(2 * α)) := by
+          simp only [hA]; rw [Set.indicator_of_mem hmem]
+        linarith
+      · have hnm : A w = 0 := by
+          simp only [hA]
+          exact Set.indicator_of_notMem (fun (h : ‖w‖ ∈ Set.Ioc b 1) => h1 h.2) _
+        have h2 : ‖w‖ ^ (-(2 * α)) ≤ 1 :=
+          Real.rpow_le_one_of_one_le_of_nonpos (not_le.1 h1).le (by linarith)
+        linarith
+    · rw [if_neg hw]; linarith [hAnn0 w]
+  have hAm : Measurable A :=
+    ((measurable_id.pow_const (-(2 * α))).indicator measurableSet_Ioc).comp measurable_norm
+  have hint : Integrable A := by
+    refine Integrable.mono' (g := Set.indicator (Metric.closedBall (0 : Pos) 1)
+      (fun _ => b ^ (-(2 * α)))) ?_ hAm.aestronglyMeasurable ?_
+    · exact (integrableOn_const (μ := (volume : Measure Pos)) measure_closedBall_lt_top.ne
+        (by finiteness)).integrable_indicator measurableSet_closedBall
+    · refine Filter.Eventually.of_forall fun w => ?_
+      rw [Real.norm_eq_abs, abs_of_nonneg (hAnn0 w)]
+      by_cases hmem : ‖w‖ ∈ Set.Ioc b 1
+      · have hw1 : w ∈ Metric.closedBall (0 : Pos) 1 := by
+          simpa [mem_closedBall_zero_iff] using hmem.2
+        rw [Set.indicator_of_mem hw1]
+        have : A w = ‖w‖ ^ (-(2 * α)) := by
+          simp only [hA]; rw [Set.indicator_of_mem hmem]
+        rw [this]
+        exact Real.rpow_le_rpow_of_nonpos hb hmem.1.le (by linarith)
+      · have hnm : A w = 0 := by
+          simp only [hA]
+          exact Set.indicator_of_notMem hmem _
+        rw [hnm]
+        by_cases hw1 : w ∈ Metric.closedBall (0 : Pos) 1
+        · rw [Set.indicator_of_mem hw1]
+          exact Real.rpow_nonneg hb.le _
+        · rw [Set.indicator_of_notMem hw1]
+  have hfm' : Measurable (fun z : Phase => ENNReal.ofReal (f s z)) := hfm.ennreal_ofReal
+  have hAe : Measurable (fun w : Pos => ENNReal.ofReal (A w)) := hAm.ennreal_ofReal
+  have hdens : ∫⁻ z : Phase, ENNReal.ofReal (A (x - position z)) ∂(vlasovMeasure f s)
+      ≤ ENNReal.ofReal (max Mu 0 * (Cr * b ^ (-1 + 2 * d))) := by
+    have hmeasAz : Measurable (fun z : Phase => ENNReal.ofReal (A (x - position z))) :=
+      hAe.comp (measurable_const.sub measurable_fst)
+    have hmeasP : Measurable (fun p : Phase => ENNReal.ofReal (f s p) *
+        ENNReal.ofReal (A (x - position p))) :=
+      hfm'.mul (hAe.comp (measurable_const.sub measurable_fst))
+    have hinner : ∀ u : Pos, ∫⁻ v : Pos, ENNReal.ofReal (f s (u, v)) * ENNReal.ofReal (A (x - u))
+        ∂(volume : Measure Pos) ≤ ENNReal.ofReal Mu * ENNReal.ofReal (A (x - u)) := by
+      intro u
+      have hm : Measurable (fun v : Pos => ENNReal.ofReal (f s (u, v))) :=
+        hfm'.comp (measurable_const.prodMk measurable_id)
+      rw [lintegral_mul_const _ hm]
+      exact mul_le_mul' (hM u) le_rfl
+    unfold vlasovMeasure
+    rw [lintegral_withDensity_eq_lintegral_mul _ hfm' hmeasAz]
+    simp only [Pi.mul_apply]
+    rw [Measure.volume_eq_prod, lintegral_prod _ hmeasP.aemeasurable]
+    calc ∫⁻ u : Pos, ∫⁻ v : Pos, ENNReal.ofReal (f s (u, v)) * ENNReal.ofReal (A (x - u))
+          ∂(volume : Measure Pos) ∂(volume : Measure Pos)
+        ≤ ∫⁻ u : Pos, ENNReal.ofReal Mu * ENNReal.ofReal (A (x - u)) ∂(volume : Measure Pos) :=
+          lintegral_mono fun u => hinner u
+      _ = ENNReal.ofReal Mu * ∫⁻ u : Pos, ENNReal.ofReal (A (x - u)) ∂(volume : Measure Pos) :=
+          lintegral_const_mul _ (hAe.comp (measurable_const.sub measurable_id))
+      _ = ENNReal.ofReal Mu * ∫⁻ w : Pos, ENNReal.ofReal (A w) ∂(volume : Measure Pos) := by
+          rw [lintegral_sub_left_eq_self (fun w : Pos => ENNReal.ofReal (A w)) x]
+      _ = ENNReal.ofReal Mu * ENNReal.ofReal (∫ w, A w) := by
+          rw [ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hAnn0)]
+      _ ≤ ENNReal.ofReal (max Mu 0) * ENNReal.ofReal (∫ w, A w) :=
+          mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left Mu 0)) le_rfl
+      _ = ENNReal.ofReal (max Mu 0 * ∫ w, A w) := (ENNReal.ofReal_mul hMp).symm
+      _ ≤ ENNReal.ofReal (max Mu 0 * (Cr * b ^ (-1 + 2 * d))) :=
+          ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (hCr b hb hb1) hMp)
+  have hbe1 : 1 ≤ b ^ (-1 + 2 * d) :=
+    Real.one_le_rpow_of_pos_of_le_one_of_nonpos hb hb1 (by linarith)
+  calc ∫⁻ z : Phase, ENNReal.ofReal (‖ind_Kout α b (x - position z)‖ ^ 2) ∂(vlasovMeasure f s)
+      ≤ ∫⁻ z : Phase, (ENNReal.ofReal (A (x - position z)) + 1) ∂(vlasovMeasure f s) := by
+        refine lintegral_mono fun z => ?_
+        rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_add (hAnn0 _) zero_le_one]
+        exact ENNReal.ofReal_le_ofReal (hAnn _)
+    _ = ∫⁻ z : Phase, ENNReal.ofReal (A (x - position z)) ∂(vlasovMeasure f s) + 1 := by
+        rw [lintegral_add_right _ measurable_const]
+        simp
+    _ ≤ ENNReal.ofReal (max Mu 0 * (Cr * b ^ (-1 + 2 * d))) + 1 := add_le_add hdens le_rfl
+    _ ≤ ENNReal.ofReal ((max Mu 0 * Cr + 1) * b ^ (-1 + 2 * d)) := by
+        rw [← ENNReal.ofReal_one]
+        rw [← ENNReal.ofReal_add (mul_nonneg hMp (mul_nonneg hCr0 (Real.rpow_nonneg hb.le _)))
+          zero_le_one]
+        apply ENNReal.ofReal_le_ofReal
+        have e : (max Mu 0 * Cr + 1) * b ^ (-1 + 2 * d)
+            = max Mu 0 * (Cr * b ^ (-1 + 2 * d)) + b ^ (-1 + 2 * d) := by ring
+        rw [e]
+        linarith
+
+/-- **Spatial `L²` bound of the centred outer kernel, uniform in `s ∈ [0,T]`.** -/
+theorem indeb_ind_kout_L2 {α T d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hα : IsRieszExponent α) (hd : 0 < d) (hd2 : d < 1 / 2) (hαd : α ≤ 2 - d)
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) T → ∀ b : ℝ, 0 < b → b ≤ 1 → ∀ x : Phase,
+      ∫⁻ z : Phase, ENNReal.ofReal (‖ind_kout α f b s x z‖ ^ 2) ∂(vlasovMeasure f s)
+        ≤ ENNReal.ofReal (C * b ^ (-1 + 2 * d)) := by
+  obtain ⟨M, hMne, hMx⟩ := inddb_spatial_unif hbase
+  obtain ⟨Cs, hCs0, hCs⟩ := indeb_kout_spatial_unif α d hα.1 hd hd2 hαd M.toReal
+  obtain ⟨C1, hC10, hC1⟩ := inddb_mu_kernel_unif hα hbase hframe
+  refine ⟨2 * Cs + 2 * C1 ^ 2, by positivity, fun s hs0 b hb hb1 x => ?_⟩
+  have hs : s ∈ profileTimeInterval T := ⟨hs0.1, by linarith [hs0.2]⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hs
+  have hfm : Measurable (f s) := by
+    have e : f s = fun z => (ENNReal.ofReal (f s z)).toReal :=
+      funext fun z => (ENNReal.toReal_ofReal (hbase.positive s hs z).le).symm
+    rw [e]
+    exact ENNReal.measurable_toReal.comp (indb_fs_measurable hbase hs)
+  have hMu : ∀ u : Pos, ∫⁻ v : Pos, ENNReal.ofReal (f s (u, v)) ≤ ENNReal.ofReal M.toReal :=
+    fun u => (hMx s hs u).trans_eq (ENNReal.ofReal_toReal hMne).symm
+  have hKb := hCs f s hfm hMu hprob
+  have hmeasK : Measurable (fun w : Phase => ind_Kout α b (position x - position w)) :=
+    (inddb_Kout_meas α b).comp (measurable_const.sub measurable_fst)
+  have hc : ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖ ≤ C1 := by
+    have h1 := norm_integral_le_integral_norm
+      (μ := vlasovMeasure f s) (fun w : Phase => ind_Kout α b (position x - position w))
+    have hKle : ∀ (b : ℝ) (u : Pos), ‖ind_Kout α b u‖ ≤ ‖rieszKernel α u‖ := by
+      intro b u; unfold ind_Kout ind_Kin; split_ifs <;> simp
+    have h2 : ∫ w : Phase, ‖ind_Kout α b (position x - position w)‖ ∂(vlasovMeasure f s) ≤ C1 := by
+      rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun w => norm_nonneg _)
+        hmeasK.norm.aestronglyMeasurable]
+      apply ENNReal.toReal_le_of_le_ofReal hC10
+      calc ∫⁻ w : Phase, ENNReal.ofReal ‖ind_Kout α b (position x - position w)‖
+            ∂(vlasovMeasure f s)
+          ≤ ∫⁻ w : Phase, ENNReal.ofReal ‖rieszKernel α (position x - position w)‖
+            ∂(vlasovMeasure f s) :=
+            lintegral_mono fun w => ENNReal.ofReal_le_ofReal (hKle b _)
+        _ ≤ ENNReal.ofReal C1 := hC1 s hs (position x)
+    exact h1.trans h2
+  have hbe1 : 1 ≤ b ^ (-1 + 2 * d) :=
+    Real.one_le_rpow_of_pos_of_le_one_of_nonpos hb hb1 (by linarith)
+  have hpt : ∀ z : Phase, ‖ind_kout α f b s x z‖ ^ 2 ≤
+      2 * ‖ind_Kout α b (position x - position z)‖ ^ 2 + 2 * C1 ^ 2 := by
+    intro z
+    unfold ind_kout
+    have h3 := norm_sub_le (ind_Kout α b (position x - position z))
+      (∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s))
+    have hcs : ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖ ^ 2
+        ≤ C1 ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hc 2
+    have ha := norm_nonneg (ind_Kout α b (position x - position z))
+    have hsq : ‖ind_Kout α b (position x - position z) - ∫ w : Phase,
+        ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖ ^ 2
+        ≤ (‖ind_Kout α b (position x - position z)‖ +
+          ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) h3 2
+    nlinarith [sq_nonneg (‖ind_Kout α b (position x - position z)‖ -
+      ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖)]
+  have hpt' : ∀ z : Phase, ENNReal.ofReal (‖ind_kout α f b s x z‖ ^ 2) ≤
+      ENNReal.ofReal 2 * ENNReal.ofReal (‖ind_Kout α b (position x - position z)‖ ^ 2)
+        + ENNReal.ofReal (2 * C1 ^ 2) := by
+    intro z
+    rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (hpt z)
+  have hS := hKb b hb hb1 (position x)
+  calc ∫⁻ z : Phase, ENNReal.ofReal (‖ind_kout α f b s x z‖ ^ 2) ∂(vlasovMeasure f s)
+      ≤ ∫⁻ z : Phase, (ENNReal.ofReal 2 * ENNReal.ofReal (‖ind_Kout α b (position x - position z)‖ ^ 2)
+          + ENNReal.ofReal (2 * C1 ^ 2)) ∂(vlasovMeasure f s) := lintegral_mono hpt'
+    _ = ENNReal.ofReal 2 * ∫⁻ z : Phase, ENNReal.ofReal (‖ind_Kout α b (position x - position z)‖ ^ 2)
+          ∂(vlasovMeasure f s) + ENNReal.ofReal (2 * C1 ^ 2) := by
+        rw [lintegral_add_right _ measurable_const,
+          lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_const, measure_univ, mul_one]
+    _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal (Cs * b ^ (-1 + 2 * d)) + ENNReal.ofReal (2 * C1 ^ 2) :=
+        add_le_add (mul_le_mul' le_rfl hS) le_rfl
+    _ ≤ ENNReal.ofReal ((2 * Cs + 2 * C1 ^ 2) * b ^ (-1 + 2 * d)) := by
+        rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+        apply ENNReal.ofReal_le_ofReal
+        nlinarith [mul_nonneg (sq_nonneg C1) (sub_nonneg.2 hbe1), mul_nonneg hCs0 (sub_nonneg.2 hbe1)]
+
+end RieszChaos.ProofsB

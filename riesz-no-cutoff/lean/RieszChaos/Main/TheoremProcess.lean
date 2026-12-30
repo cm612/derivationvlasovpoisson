@@ -1,11 +1,15 @@
 module
+public import RieszChaos.Estimates.Micro
+public import RieszChaos.ProofsB.VarSup.ProcessFinal
 public import RieszChaos.Main.ProcessData
 public import RieszChaos.Main.CovarianceDefect
 public import RieszChaos.Main.FieldPath
 public import RieszChaos.ProofsB.AdjointRepDefs
 public import RieszChaos.ProofsB.AdjointRep
+public import RieszChaos.ProofsB.CovarianceModulus.CovarianceModulus
+public import RieszChaos.ProofsB.I1TraceLog.TraceLogModulus
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.Linearised
@@ -254,7 +258,16 @@ theorem exists_continuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
       HasSpectralResolution (A_t D.Ufam t))
     {m : ℕ} (φ : Fin m → ProcessTest f T) :
     Nonempty (ContinuousLimitModel D W res φ) := by
-  sorry
+  have hmod : I1.CovarianceDefectHSModulus D := by
+    obtain ⟨C, hC0, hC⟩ := ProofsB.covarianceDefect_modulus_rpow hα1 hαmax hbase D
+    refine ⟨C, hC0, fun s t hs ht => ?_⟩
+    obtain ⟨h, hbound⟩ := hC s hs t ht
+    exact ⟨h, hbound⟩
+  obtain ⟨L⟩ := I1.exists_continuousLimitModel_of_HS_modulus hα1 hαmax hbase D W res φ hmod
+  refine ⟨{ path := L.path, measurable := L.measurable, ae_eq := ?_ }⟩
+  intro t
+  filter_upwards [L.ae_eq t] with ω hω
+  exact hω
 
 /-- The limiting path-valued random variable determined by an arbitrary
 continuous modification `L` (TeX 196–209, 202–206). -/
@@ -340,6 +353,20 @@ theorem theorem_process {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
           {Z : Config N | ∃ t ∈ processTimeInterval T, ∃ k : Fin m,
             ε < |processResidualValue D (S N) (φ k) (ψ k) t Z|})
         atTop (𝓝 0) := by
-  sorry
+  let P : ProofsB.VarSupExperiment hbase := ⟨S,hS,D,W,res⟩
+  let X := fun (n : ℕ) (z : Config n) => processJointPath hbase D (S n) (hS n) φ z
+  let Y := fun ω => processLimitPath D W res φ L ω
+  have hx : ProofsB.VarSupProcessSample P φ X := by
+    intro n z
+    constructor
+    · intro hz t
+      unfold X
+      rw [processJointPath_eq_of_collisionFree hbase D (S n) (hS n) φ hz]
+      rfl
+    · exact processJointPath_of_mem_collisionSet hbase D (S n) (hS n) φ
+  have hy : ProofsB.VarSupProcessValues P φ Y := L.ae_eq
+  obtain ⟨χ,hχ⟩ := exists_smoothCutoff
+  exact ProofsB.varSup_process_final P hx hy L.measurable (ψ := ψ) hα1 hαmax hχ
+    (lemma_micro_subcritical hα1 hαmax hbase hstrong χ hχ S hS)
 
 end RieszChaos
