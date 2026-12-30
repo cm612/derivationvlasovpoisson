@@ -3378,3 +3378,7 @@ Part B, M3.LocalImpulse. mthree_impulse_local hf hΦ hΨ hs hL he needs agreemen
 ### 2026-12-30 15:18 UTC — Bound inner products at the shell derivative scale
 
 Part B, M3.PointBilinear. mthree_inner_jets transfers the pointwise derivative bounds to the real inner product. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:19 UTC — Prove the two-visit spatial square bound directly
+
+Part B, M3.SpatialSquare. mthree_spatial_l2 hf hα hχ hΦ hK controls the integrated spatial envelope by C² h r^(−2+2d) in square mean without dividing by the time window. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
