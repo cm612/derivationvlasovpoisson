@@ -193,10 +193,12 @@ public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
 public import RieszChaos.Infra.Isonormal
 public import RieszChaos.Infra.SecondChaos
+public import RieszChaos.Estimates.MicroDefs
 public import RieszChaos.Estimates.Micro
 public import RieszChaos.Estimates.SchattenDefs
 public import RieszChaos.Estimates.Schatten
 public import RieszChaos.Estimates.Backward
+public import RieszChaos.Estimates.MidDefs
 public import RieszChaos.Estimates.Mid
 public import RieszChaos.Estimates.Sign
 public import RieszChaos.ProofsB.Sign.SignZeroCorollary
@@ -215,9 +217,12 @@ public import RieszChaos.Loss.TubesDefs
 public import RieszChaos.Loss.Tubes
 public import RieszChaos.Loss.PathLoss
 public import RieszChaos.Loss.PathLossExtended
+public import RieszChaos.Information.FixedDefs
 public import RieszChaos.Information.Fixed
 public import RieszChaos.Information.Posterior
+public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.Information.VariantPower
 public import RieszChaos.Soft.TheoremSoft
 public import RieszChaos.Soft.ExactCoulomb
@@ -226,6 +231,7 @@ public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
 public import RieszChaos.Infra.TV
 public import RieszChaos.Setting.Prelude
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.PathLossProfile
 public import RieszChaos.Setting.Linearised

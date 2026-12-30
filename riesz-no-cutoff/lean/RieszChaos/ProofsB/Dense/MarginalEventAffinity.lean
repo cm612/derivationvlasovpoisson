@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # The likelihood-event bound for arbitrary dominated laws, including marginals -/
 

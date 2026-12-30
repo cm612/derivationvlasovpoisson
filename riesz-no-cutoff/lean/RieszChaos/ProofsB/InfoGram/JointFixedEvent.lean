@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Loss.PathLossGaussianSupport
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # The actual likelihood event is measurable in the initial parameter -/
 

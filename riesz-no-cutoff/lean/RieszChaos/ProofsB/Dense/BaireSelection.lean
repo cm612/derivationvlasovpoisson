@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Baire selection with increasing accuracies and observation counts -/
 

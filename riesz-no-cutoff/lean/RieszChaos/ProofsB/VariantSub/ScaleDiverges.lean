@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 
 /-! # Divergent effective logarithmic window for the subcritical approach -/
 

@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.ProofsB.ShlWeighted
 public import RieszChaos.ProofsB.ShlVisit2
-public import RieszChaos.Estimates.Mid
+public import RieszChaos.Estimates.MidDefs
 
 /-!
 # Pointwise bounds on the symmetrised shell kernel (input to M1, TeX eq:shell)

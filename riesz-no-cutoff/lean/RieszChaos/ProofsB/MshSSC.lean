@@ -4,7 +4,7 @@ public import RieszChaos.ProofsB.MshC1
 public import RieszChaos.ProofsB.MshLag
 public import RieszChaos.ProofsB.MshKernel
 public import RieszChaos.ProofsB.MicTrunc
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 
 /-!
 # `SmoothSymmetricCorrection` for the shell pair average and its truncation (`MshSSC`)

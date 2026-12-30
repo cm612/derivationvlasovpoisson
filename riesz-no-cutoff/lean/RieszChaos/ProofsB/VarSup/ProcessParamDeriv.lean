@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence

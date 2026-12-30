@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 public import RieszChaos.ProofsB.TailLocalization
 public import RieszChaos.ProofsB.IndGTel
 

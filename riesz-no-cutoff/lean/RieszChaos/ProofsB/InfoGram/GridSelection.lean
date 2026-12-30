@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # Select one datum on every sufficiently large affinity grid -/
 

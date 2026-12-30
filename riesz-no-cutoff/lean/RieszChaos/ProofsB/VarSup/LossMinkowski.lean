@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import Mathlib.MeasureTheory.Integral.MeanInequalities
 
 @[expose] public section

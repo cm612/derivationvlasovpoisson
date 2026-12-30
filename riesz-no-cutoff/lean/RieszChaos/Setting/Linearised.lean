@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Infra.Schatten
 public import Mathlib.Analysis.ODE.PicardLindelof
 public import Mathlib.Analysis.ODE.Gronwall

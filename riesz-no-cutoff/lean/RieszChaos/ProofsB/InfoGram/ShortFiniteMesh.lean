@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.InfoGram.FiniteScale
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # A fixed-width sparse mesh when t log N stays positively separated from zero -/
 

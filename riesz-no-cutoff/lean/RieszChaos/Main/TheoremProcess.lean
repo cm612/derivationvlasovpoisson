@@ -7,7 +7,7 @@ public import RieszChaos.ProofsB.AdjointRep
 public import RieszChaos.ProofsB.CovarianceModulus.CovarianceModulus
 public import RieszChaos.ProofsB.I1TraceLog.TraceLogModulus
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.Linearised

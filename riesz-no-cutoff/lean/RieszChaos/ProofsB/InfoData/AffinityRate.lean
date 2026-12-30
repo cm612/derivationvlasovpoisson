@@ -1,5 +1,5 @@
 module
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 

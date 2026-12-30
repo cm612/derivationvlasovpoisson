@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 public import Mathlib.Analysis.Calculus.MeanValue
 
 /-! # Uniform small-time stability in the logarithmic density metric -/

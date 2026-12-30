@@ -1,5 +1,8 @@
 module
 
+public import RieszChaos.ProofsB.E4DiscSup.E4DiscSupMain
+public import RieszChaos.ProofsB.M2FourthPair.Closing
+public import RieszChaos.ProofsB.VarSup.ECIdentity
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
 public import RieszChaos.ProofsB.E4Disc.TransportBound
@@ -91,7 +94,7 @@ theorem exists_exactCoulombOperators {σ T0 : ℝ} {χ : ℝ → ℝ}
     Nonempty (ExactCoulombOperators T0 f χ σ Φ) :=
   RieszChaos.exists_exactCoulombOperators_proof hb hΦ
 
-/-- **OPEN analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
+/-- **Analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
 every fixed horizon `T ∈ (0,T0]` (in particular the `T` of `theorem_soft`),
 there is `γ > 0` such that, uniformly up to the first passage of the exact
 likelihood `Λ_{N,s}` at `γ log N`,
@@ -103,7 +106,11 @@ theorem exactCoulomb_identity {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
     {T : ℝ} (hTpos : 0 < T) (hT : T ≤ T0) :
     ∃ γ : ℝ, 0 < γ ∧ ExactCoulombStoppedRemainderSmall D T γ := by
-  sorry
+  exact ProofsB.varSup_ec_identity D hTpos hT
+    (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT)
+    (ProofsB.E4Disc.exactCoulombDiscNonPairingBound_proved D hTpos hT)
+    (exactCoulombTruncatedQuadraticSupBound_proved D hTpos hT)
+    (ProofsB.exactCoulombDiscardedQuadraticSupBound_proved D hTpos hT)
 
 /-- **OPEN analytic node (first integral bound, TeX 3369–3371).**  The first
 integral in the exact-Coulomb identity is bounded by `C t`, uniformly in

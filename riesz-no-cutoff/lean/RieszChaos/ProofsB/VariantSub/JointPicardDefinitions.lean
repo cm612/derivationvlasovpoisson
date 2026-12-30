@@ -1,7 +1,7 @@
 module
 
 /- Kernel-independent adaptation of W1’s weighted Picard estimates. -/
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.ProofsB.InfoData.PerturbJointInitial
 public import RieszChaos.ProofsB.InfoData.PerturbUniformBracket
 

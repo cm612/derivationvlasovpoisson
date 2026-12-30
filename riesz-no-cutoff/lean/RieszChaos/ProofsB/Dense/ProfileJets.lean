@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 /-! # The exact Fréchet topology is induced by bounded continuous jets -/

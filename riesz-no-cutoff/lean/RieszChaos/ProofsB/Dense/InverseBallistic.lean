@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Dense.ShortFrame
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 public import Mathlib.Analysis.Calculus.MeanValue
 
 /-! # Uniform inverse Vlasov flow error from a bounded field -/

@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Estimates.Mid
+public import RieszChaos.Estimates.MidDefs
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 
 @[expose] public section

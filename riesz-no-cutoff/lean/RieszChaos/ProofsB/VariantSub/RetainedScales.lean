@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 
 /-! # The retained dyadic scales have a uniform Riesz weight -/
 

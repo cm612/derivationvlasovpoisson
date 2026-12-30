@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Proofs.TbVel
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 
 @[expose] public section
 

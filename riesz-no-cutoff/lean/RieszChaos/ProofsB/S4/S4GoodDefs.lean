@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.Estimates.SignDefs
 public import RieszChaos.Setting.Measures
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Infra.Asymptotics

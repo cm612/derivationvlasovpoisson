@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.ProofsB.VarSup.ShiftFixed
+public import RieszChaos.ProofsB.VarSup.ShiftContiguity
 public import RieszChaos.Main.Covariance
 
 /-!
@@ -823,7 +825,7 @@ theorem remark_timeShift_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     Tendsto (fun N : ℕ =>
       (timeShiftParticleLaw (S N) f (s N) (t N)).real (A N)) atTop (𝓝 0) ↔
     Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0) := by
-  sorry
+  exact ProofsB.varSup_shift_contiguity @theorem_main_contiguity hα1 hαmax hbase hstrong S _hS s t hs ht hst A hA
 
 /-- **OPEN (analytic).** Necessity of `k = o(N)` for the shifted marginal TV
 distance at every fixed `0 ≤ s < t ≤ T` (TeX 161–162). -/
@@ -839,7 +841,7 @@ theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
       (timeShiftMarginalLaw (S N) f s t (k N) (hk N))
       (productLaw f t (k N))) atTop (𝓝 0) →
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
-  sorry
+  exact ProofsB.varSup_shift_fixed @theorem_main_dichotomy hα1 hαmax hbase hstrong S _hS hs ht hst k hk
 
 /-- **OPEN (analytic).** Uniform necessity of `k = o(N)` when the time gap
 `t - s` is bounded away from zero: for every `δ > 0` and every sequence

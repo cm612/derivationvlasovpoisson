@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.InfoGram.OscillatoryInformation
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # A fixed inverse-frequency window gives an arbitrarily large information coefficient -/
 

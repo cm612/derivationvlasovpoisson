@@ -1,5 +1,5 @@
 module
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 public import RieszChaos.Information.PosteriorMeasure
 public import RieszChaos.ProofsB.InfoData.AffinityScalar
 

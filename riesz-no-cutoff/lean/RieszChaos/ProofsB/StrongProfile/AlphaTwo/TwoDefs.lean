@@ -3,7 +3,7 @@ module
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpDatumDeriv
 public import RieszChaos.ProofsB.StrongProfile.Jet.FlowJet
 public import RieszChaos.ProofsB.StrongProfile.Jet.Jet
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import CoulombCutoff.Infra.VP.NonVacuity
 public import CoulombCutoff.Infra.VP.BoundsParts.Chain
 public import Mathlib.Analysis.Calculus.ContDiff.Operations

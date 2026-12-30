@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # Interpolation of affinity estimates off a finite time grid -/
 

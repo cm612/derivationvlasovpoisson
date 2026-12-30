@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.InfoGram.BlockScale
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Sparse dyadic blocks along the unbounded short-time subsequence -/
 

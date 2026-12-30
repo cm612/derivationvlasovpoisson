@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.Information.PosteriorMeasure
 
 /-! # Densities for both cutoff regimes of the variant particle flow -/

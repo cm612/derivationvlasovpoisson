@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Dense.TransverseVelocity
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Uniform initial transverse directions in a prescribed profile ball -/
 

@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! # Short-time conclusions from the averaged information estimates -/

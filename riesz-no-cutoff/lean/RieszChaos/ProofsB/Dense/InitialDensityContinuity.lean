@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Uniform changes of log profile give quantitative L¹ changes of the datum -/
 

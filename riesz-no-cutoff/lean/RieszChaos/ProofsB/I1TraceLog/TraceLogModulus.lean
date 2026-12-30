@@ -3,7 +3,7 @@ module
 public import RieszChaos.Infra.TraceLog
 public import RieszChaos.Main.ProcessData
 public import RieszChaos.Setting.Linearised
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.ProofsB.EqUClosing
 public import RieszChaos.ProofsB.I1TraceLog.TraceLogPerturb
 public import RieszChaos.ProofsB.I1TraceLog.TraceLogDataBounds

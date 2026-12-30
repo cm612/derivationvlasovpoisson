@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Mid.MidJointObservable
-public import RieszChaos.Estimates.Mid
+public import RieszChaos.Estimates.MidDefs
 
 @[expose] public section
 namespace RieszChaos.ProofsB

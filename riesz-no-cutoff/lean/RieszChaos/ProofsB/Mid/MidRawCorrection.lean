@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Mid.MidSumMultiplicity
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 
 @[expose] public section
 namespace RieszChaos.ProofsB

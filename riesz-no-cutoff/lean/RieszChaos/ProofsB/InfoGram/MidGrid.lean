@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.FixedDefs
 
 /-! # A finite time grid staying inside the required interval -/
 

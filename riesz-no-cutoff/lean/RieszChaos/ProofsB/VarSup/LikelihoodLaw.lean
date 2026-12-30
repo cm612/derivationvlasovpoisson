@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Setting.Measures
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.ParticleFlow
 
 @[expose] public section

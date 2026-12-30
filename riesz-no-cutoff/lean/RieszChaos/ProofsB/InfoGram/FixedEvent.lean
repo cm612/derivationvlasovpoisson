@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.FixedAffinity
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Information.PosteriorMeasure
 
 /-! # Convert affinity bounds to fixed-data event bounds -/

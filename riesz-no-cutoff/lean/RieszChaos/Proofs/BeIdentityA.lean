@@ -3,7 +3,7 @@ module
 public import RieszChaos.Proofs.BeChar
 public import RieszChaos.Proofs.BeInitial
 public import RieszChaos.Estimates.BackwardDefs
-public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.MicroDefs
 
 /-!
 # Step A of the residual identity: the time derivative of the pair observable

@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.InfoGram.BlockScale
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Dense active scales and the marginal-projection cost -/
 

@@ -1,6 +1,6 @@
 module
 public import RieszChaos.ProofsB.InfoData.AffinityForceRow
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 
 @[expose] public section
 namespace RieszChaos.ProofsB

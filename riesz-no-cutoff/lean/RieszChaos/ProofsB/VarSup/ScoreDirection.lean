@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.VarSup.MixtureJets
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import Mathlib.Analysis.Calculus.MeanValue
 
 @[expose] public section

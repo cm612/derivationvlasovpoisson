@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.ProofsB.InfoGram.PosteriorFixed
 
 /-! # Affinity-to-variation transfer on the actual fixed-data laws -/

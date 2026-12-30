@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Setting.Linearised
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.ProofsB.MicLagTri
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 

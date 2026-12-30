@@ -1,5 +1,5 @@
 module
-public import RieszChaos.Information.VariantPower
+public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.Information.PosteriorMeasure
 public import RieszChaos.ProofsB.FixedAffinity
 

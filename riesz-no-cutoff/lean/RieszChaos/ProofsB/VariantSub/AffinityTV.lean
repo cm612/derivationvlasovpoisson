@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.VariantSub.LawDensity
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 
 /-! # Hellinger separation implies variation separation for the variant laws -/
 

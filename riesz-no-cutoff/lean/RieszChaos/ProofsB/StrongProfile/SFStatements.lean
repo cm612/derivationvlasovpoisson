@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import CoulombCutoff.Infra.Flow.TimeDependent
 public import CoulombCutoff.Infra.Flow.Liouville
 public import CoulombCutoff.Infra.VP.LocalFlow

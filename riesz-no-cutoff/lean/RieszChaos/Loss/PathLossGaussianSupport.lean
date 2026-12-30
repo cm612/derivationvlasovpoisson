@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.Loss.PathLossGaussianDefs
 public import RieszChaos.Setting.Prelude
-public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ProfileDefs
 public import RieszChaos.Setting.PathLossProfile
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures

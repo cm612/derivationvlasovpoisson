@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Dense.MarginalEventAffinity
-public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Information.PosteriorMeasure
 
 /-! # Event-to-affinity transfer for the exact observed fixed-datum laws -/
