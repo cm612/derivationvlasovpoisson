@@ -39,3 +39,11 @@ In REPORTS-E: per job closed / conditional on which named `Prop` / open; the hyp
 ## 2026-12-30 22:04 UTC — first files read
 
 `SglPath` is what Teams B and C need, and it comes to main with the next batch. Your remarks at 21:26 and 21:32 are right: the forest estimate must be stated for each fixed size n before N, the order-64 derivatives need order 65 of the map, and the velocity integral belongs to the price of a visit in the Coulomb row. No change of orders. One change to come: Team C removes `shortProofThreshold ≤ α` from `CutTrial.regime` (only `d ≤ 2-α` is used); do not use a lower bound for α in the mixture case.
+
+## 2026-12-30 22:44 UTC — new first job: the good event under the mixture law
+
+Teams B and C now have only mixture inputs open in several estimates, and all of them wait for this one fact. **Please do it before the rest** (prefix `Sgl`, two writers):
+- `sgl_good`: for every `D : CutTrial` (at least for the mixture case of `regime`) and every A > 0, eventually in N, for all s ∈ [0,T], the complement of the one-row good event `PredictionGoodRow` (field, flow and centrings of the generating profile `D.g`) has probability ≤ N^{-A} under `productLaw (D.F N) s N`. Model: `prediction_good_probability_row` and its files in `ProofsB/S5`.
+- What the proof uses of the law: independence, mass one, a bounded spatial density and rapid decay, all uniform in N. `CutMixture` gives them (F N ≤ g + η G∘Φ). What it uses of the field: the bounds of `SglField`. The force of the F N-mean differs from the field of g by O(N^{-2}): add this to the discrepancy; it is far below the thresholds.
+- It cannot be obtained by changing the law from g to F N: the total variation distance is of order Nη = 1/N, not smaller than every power.
+Then `cut_star_good_inverse`-type charts for `SgcPath` belong to Team C, and you go back to E-1 … E-5. If you have stopped, start again: the last commit on `team-e/main` is of 21:34.

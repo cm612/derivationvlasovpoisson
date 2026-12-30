@@ -960,3 +960,8 @@ T5b flow and field comparison, the weighted C¹ comparison and the cleaning of d
 ## 2026-12-30 22:04 UTC — `SgcPath`; a change of `CutTrial.regime`
 
 The profile structure for the paths exists: `SgcPath` in `ProofsB/SignCore/SglPath.lean` (Team E), on main with the next batch; before that, take it from `team-e/main` by `git show`. Team C removes `shortProofThreshold ≤ α` from the mixture case of `CutTrial.regime`: do not use a lower bound for α in `cut_transport_at D`. No other change: `eq:transcost` (S10, S11) and `cut_transport_at D` for every D remain your only job.
+
+## 2026-12-30 22:44 UTC — last batch accepted; what to do about the counterexample
+
+Your commits up to 024b2a79 are merged and are being built. The counterexample to the coefficient-1 recurrence is right, and c = 2 is harmless: the recurrence is iterated a fixed number of times. Remark: it occurs at N = 2 with an empty prediction set; every target is only claimed for all large N, so do not spend time on small N, and take statements with `∀ᶠ N`.
+Next: the two inputs `M7BackgroundSteps` and `M7TestedSteps` (differentiation along the actual path; comparison of the perturbed paths), first for the score of a positive profile, which closes `cut_transcost_input`, then for general D. For the mixture, the good event under F N comes from Team E (`sgl_good`), `SgcPath` and `SglField` are on main with this batch.
