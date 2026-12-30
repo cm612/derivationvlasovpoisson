@@ -7289,3 +7289,9 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - The proof discharges `sun_field_diff_bounds` using the integrated weighted-C1 theorem, then compares the regularised and exact characteristic ODEs with residual `Cfield*d_N`, exact-field phase Lipschitz constant `1+B.field_lipschitz`, and Grönwall constant `Cfield*exp((1+B.field_lipschitz)T0)`. Regularised and exact frames remain distinct; `t=0` and joint frame existence are proved.
 - Checks: independent and production strict builds; all ten declarations print exactly `[propext, Classical.choice, Quot.sound]`. Declaration/proof bodies differ only in imports. No sorry/custom axioms/native_decide/heartbeat overrides/frozen edits; all files below 450 lines. `harness/clash.py` is clean; no full-root build.
 - The only remaining T5b output under the 20:45 order is `‖velocityScore(fd N)−velocityScore f‖≤C√d_N`: `smyalmv2n` m2 is actively working on it and will be pushed as soon as it compiles. The extra clean field output is already included; no T0/T1b/T2/T3/T5a/T6 or theorem_soft assembly was started.
+
+
+## 2026-12-30 — T5b stopped under the 20:57 handoff; flow result already integrated
+
+- The 20:57 order transfers the remaining T5b score work to the main team. `smyalmv2n` is stopped solved: m1's flow+field comparison was accepted and integrated as `9d1c3bbf4` (flow `sun_flow_dist_classical`/`sun_flow_dist_regularisedFrame` and clean field bound), while m2's `velocityScore` estimate was not complete and was not continued or replaced by Team B.
+- Main's shorter characteristic-log route now owns the flow/score completion. Team B's next work is the general-symbol/density S11 and `eq:transcost`, G1–G3, forest integration and `lemma_sign`, with no further T0/T1b/T2/T3/T5a/T6 or T5b duplication.
