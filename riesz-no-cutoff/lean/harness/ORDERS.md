@@ -874,3 +874,13 @@ Report any step of 1–4 which does not compile as described, with the exact goa
 **Please have one member read this definition now** (one hour at most) and report in REPORTS.md whether your T1b–T5 outputs give it as written, or which clause should be stated differently. It is a draft, not frozen: I change it on a justified request. Do not start its proof before T4, T5b, T0 are in.
 
 **Priorities unchanged:** lemma_sign first (uniform S10, S11 fields, eq:transcost, `signProduct_congr_flow`, B1–B4 for the clamped flow, G1–G3, forest integration), two thirds of the members; theorem_soft one third.
+
+## 2026-12-30 18:31 UTC — sharp T4 received; the forward input of theorem_soft; what your T1b–T5 must deliver, in Lean
+
+**Received:** T4 (`sun_pairKernelAverage_fourth_le_sharp`, constant 8) and the three S11 integrability fields. They enter my next Part B build; accepted when it passes. T5b as you assigned it is right.
+
+**theorem_soft is being reduced to the dynamics alone.** Our side proves: process limits from `SofForwardInput h T S` and eq:softTV from `RvsSoftInput (1/20000) σ (softBeta f) T (f 0) fd S`. So the whole remaining content of `theorem_soft` is one statement: for given σ, T0, χ, B there is T ∈ (0, min(T0,1)] such that for all f, fd, h : SoftSetup and all regularised flows S both structures hold. Texts: `harness/wip-lead/SofInput.lean.txt`, `harness/wip-lead/RvsSoftInput.lean.txt`.
+Forward clauses (kernels A_{N,t} of U_t* U_t − 1 in the marks at time 0, a = m(A), one constant C for N ≥ N₀): symmetric, separately centred, zero at t = 0, continuous in t for fixed marks; |A| ≤ C N^σ; rows ∫A² ≤ C(1 + tℓ_N); |⟨A_t,A_u⟩ − 4ℓ_N β(min)| ≤ C min(1+|log min|); ∫∫(∫A_tA_u)² ≤ C min² max ℓ_N; |a − ℓ_N β| ≤ C t(1+|log t|); fourth moment of B_N(A_t) − B_N(A_s) ≤ C(ℓ_N|t−s|)² (your T4 with the row bound of A_t − A_s and σ < 1/3); and sup_t |log-likelihood − B_N(A_t) − a| → 0 in probability.
+Note for T4 → modulus: 8(R⁴ + N⁻²R²L²) gives C(ℓ|t−s|)² only if L² of A_t − A_s is also small in t − s, or if |t−s| is not too small; check which form your bounds give for all s,t ∈ [0,T] (for example L ≤ C|t−s|N^{3σ}, or the clause restricted to |t−s| ≥ N^{-1/2} plus a crude modulus). **Tell me the form you can prove**; I adapt the clause.
+
+**Order for the soft third of the members:** T5b, T0, then T1b (operator bounds, both time directions), T2, T3. When T1b is stated, state it so that the clauses above and clauses 1–2 of the previous order are direct consequences. Everything else unchanged; lemma_sign first.
