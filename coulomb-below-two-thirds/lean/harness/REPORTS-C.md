@@ -3474,3 +3474,7 @@ Part B, M3.VelocityBound. mthree_velocity_bound_actual hα hf hΦ hχ applies to
 ### 2026-12-30 15:32 UTC — Specify the conditional spatial input
 
 Part B, M3.SpatialHyp. mthree_spatial_pointwise separates the mixed position and velocity bounds from moment transfer. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:33 UTC — Recover physical spatial jets from scaled jets
+
+Part B, M3.SpatialScaleBack. mthree_spatial_scale_back divides the first spatial derivative and its velocity derivative by the same length. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
