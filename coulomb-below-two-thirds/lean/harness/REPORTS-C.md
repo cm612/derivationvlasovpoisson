@@ -3650,3 +3650,7 @@ Part B, Cut.TwoVisitCount. cut_twoVisit_count records the multiplicities needed 
 ### 2026-12-30 15:49 UTC — Split the two-visit block into nonnegative pieces
 
 Part B, Cut.TwoVisitBlock. cut_twoVisit_block_split and cut_twoVisit_block_ofReal pass the decomposition to nonnegative integrands. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:50 UTC — Control the radial power in the weighted switch estimate
+
+Part B, Cut.SwitchPower. cut_switch_shell_power combines the dyadic estimate with the radius weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
