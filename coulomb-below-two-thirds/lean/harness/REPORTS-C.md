@@ -3486,3 +3486,7 @@ Part B, M3.SpatialScaleShell. mthree_spatial_flow_shell_of_jets uses the positiv
 ### 2026-12-30 15:34 UTC — Control the mixed derivatives of the actual transported shell
 
 Part B, M3.SpatialScaleFlow. mthree_spatial_flow_shell hα hf hχ hΦ supplies the spatial envelope and the mixed bound with factor 2h/r. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:36 UTC — Differentiate the triangular time integral in position
+
+Part B, M3.SpatialDerivative. mthree_spatial_derivative applies the first Taylor coefficient isometry to exchange differentiation and averaging. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
