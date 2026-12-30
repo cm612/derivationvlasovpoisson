@@ -167,3 +167,13 @@ D-5. The tightness and limiting Gaussian grid results reduce the CLT to
 weighted singular convolution and flat Dyson estimates. D-1 and all four
 final statements remain open. The seven skeleton hypotheses stand.
 Team C's main still has the threshold argument on `cut_upper_family`.
+
+## 22:33 UTC
+
+D-2. The weighted column bound `zsb_col` and the physical two-particle
+tail estimate `zsb_tail_phys` hold uniformly in N. The generic duration
+theorem `zsr_backwardData_duration` uses 600000 heartbeats locally.
+D-5 now reduces to `ZscCovarianceModulus` and
+`ZscPairGridApproximation`. Bounded recentered tensor transfer is proved.
+D-6 has the first projection change and Dyson projection. No change of
+the hypotheses of `zsb_corollary`.
