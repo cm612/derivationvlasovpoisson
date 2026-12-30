@@ -1,0 +1,337 @@
+module
+
+public import RieszChaos.ProofsB.IndEc3
+public import RieszChaos.ProofsB.IndEc4
+
+@[expose] public section
+
+/-!
+# IND-E(d): uniform `L²` bound for the pair kernel `q` (`IndEc5`)
+
+* `indec_Kout_le`: `|K^out(u)| ≤ |K(u)|`.
+* `indec_kout_col`: uniform `L¹` column bound `∫ |κ(x,z)| dμ(x) ≤ C`.
+* `indec_q_pointwise`: `|q(y,z)| ≤ B ∫ |shlP(x,y)| |κ(x,z)| dμ(x)`.
+* `indec_q_L2`: uniform `L²` bound `∫∫ q² dμ⊗μ ≤ C h r^{2d}` by Schur.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_Kout_le (α b : ℝ) (u : Pos) : ‖ind_Kout α b u‖ ≤ ‖rieszKernel α u‖ := by
+  unfold ind_Kout ind_Kin
+  split_ifs <;> simp
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_kout_col {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ b : ℝ, 0 < b → ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z : Phase,
+      ∫⁻ x : Phase, ENNReal.ofReal ‖ind_kout α f b s x z‖ ∂(vlasovMeasure f s)
+        ≤ ENNReal.ofReal Cc := by
+  obtain ⟨C, hC0, hC⟩ := inddb_mu_kernel_unif hα hbase hframe
+  refine ⟨2 * C, by linarith, fun b hb s hs z => ?_⟩
+  have hsub : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hsub
+  have hsym : ∀ x : Phase, ‖rieszKernel α (position x - position z)‖
+      = ‖rieszKernel α (position z - position x)‖ := by
+    intro x
+    have e : position x - position z = -(position z - position x) := by abel
+    rw [e, rieszKernel_neg, norm_neg]
+  have hpt : ∀ x : Phase, ENNReal.ofReal ‖ind_kout α f b s x z‖ ≤
+      ENNReal.ofReal ‖rieszKernel α (position z - position x)‖ + ENNReal.ofReal C := by
+    intro x
+    have hI : ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖ ≤ C := by
+      refine (norm_integral_le_lintegral_norm _).trans ?_
+      refine ENNReal.toReal_le_of_le_ofReal hC0 ?_
+      refine le_trans (lintegral_mono fun w => ?_) (hC s hsub (position x))
+      exact ENNReal.ofReal_le_ofReal (indec_Kout_le α b _)
+    have h1 : ‖ind_kout α f b s x z‖ ≤ ‖rieszKernel α (position z - position x)‖ + C := by
+      unfold ind_kout
+      calc ‖ind_Kout α b (position x - position z)
+            - ∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖
+          ≤ ‖ind_Kout α b (position x - position z)‖
+              + ‖∫ w : Phase, ind_Kout α b (position x - position w) ∂(vlasovMeasure f s)‖ :=
+            norm_sub_le _ _
+        _ ≤ ‖rieszKernel α (position z - position x)‖ + C := by
+            rw [← hsym x]
+            exact add_le_add (indec_Kout_le α b _) hI
+    exact (ENNReal.ofReal_le_ofReal h1).trans ENNReal.ofReal_add_le
+  haveI := hprob
+  calc ∫⁻ x : Phase, ENNReal.ofReal ‖ind_kout α f b s x z‖ ∂(vlasovMeasure f s)
+      ≤ ∫⁻ x : Phase, (ENNReal.ofReal ‖rieszKernel α (position z - position x)‖
+          + ENNReal.ofReal C) ∂(vlasovMeasure f s) := lintegral_mono hpt
+    _ = (∫⁻ x : Phase, ENNReal.ofReal ‖rieszKernel α (position z - position x)‖
+          ∂(vlasovMeasure f s)) + ENNReal.ofReal C := by
+        rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one]
+    _ ≤ ENNReal.ofReal C + ENNReal.ofReal C := add_le_add (hC s hsub (position z)) le_rfl
+    _ = ENNReal.ofReal (2 * C) := by
+        rw [← ENNReal.ofReal_add hC0 hC0]
+        congr 1
+        ring
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_meas_slice_x {α T h r : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    {χ : ℝ → ℝ} {s : ℝ} (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
+    (hframe : IsVlasovFrame α T f Φ) (hχ : SmoothCutoff χ) (hr : 0 < r) (hh : 0 < h)
+    (hs : s ∈ Set.Icc (0 : ℝ) T) (y : Phase) :
+    Measurable (fun x : Phase => shlP T h α χ r f Φ s x y) := by
+  have hG := indd_shlP_differentiable hα hbase hframe hχ hr hh hs
+  have hc := indec_cont (P := fun z y' => shlP T h α χ r f Φ s z y') hG
+  have key : (fun x : Phase => shlP T h α χ r f Φ s x y)
+      = (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) ∘ (fun x : Phase => ((x, y) : Phase × Phase)) :=
+    rfl
+  rw [key]
+  exact hc.measurable.comp (measurable_id.prodMk measurable_const)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_meas_slice_y {α T h r : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    {χ : ℝ → ℝ} {s : ℝ} (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
+    (hframe : IsVlasovFrame α T f Φ) (hχ : SmoothCutoff χ) (hr : 0 < r) (hh : 0 < h)
+    (hs : s ∈ Set.Icc (0 : ℝ) T) (x : Phase) :
+    Measurable (fun y : Phase => shlP T h α χ r f Φ s x y) := by
+  have hG := indd_shlP_differentiable hα hbase hframe hχ hr hh hs
+  have hc := indec_cont (P := fun z y' => shlP T h α χ r f Φ s z y') hG
+  have key : (fun y : Phase => shlP T h α χ r f Φ s x y)
+      = (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) ∘ (fun y : Phase => ((x, y) : Phase × Phase)) :=
+    rfl
+  rw [key]
+  exact hc.measurable.comp (measurable_const.prodMk measurable_id)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_meas_kout {f : ℝ → Phase → ℝ} {s : ℝ} (α b : ℝ) (z : Phase) :
+    Measurable (fun x : Phase => ind_kout α f b s x z) := by
+  have h0 := inddb_ind_kout_meas (f := f) (s := s) α b
+  have key : (fun x : Phase => ind_kout α f b s x z)
+      = (fun q : Phase × Phase => ind_kout α f b s q.1 q.2) ∘ (fun x : Phase => ((x, z) : Phase × Phase)) :=
+    rfl
+  rw [key]
+  exact h0.comp (measurable_id.prodMk measurable_const)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+theorem indec_q_pointwise {α T h r : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    {χ : ℝ → ℝ} (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
+    (hframe : IsVlasovFrame α T f Φ) (hχ : SmoothCutoff χ) {b B : ℝ} (hr : 0 < r) (hh : 0 < h)
+    (hb : 0 < b) (hB0 : 0 ≤ B)
+    (hB : ∀ s ∈ profileTimeInterval T, ∀ p w u : Pos,
+      ‖fderiv ℝ (fun v : Pos => f s (p, v)) w u‖ ≤ B * f s (p, w) * ‖u‖)
+    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) (y z : Phase) :
+    |∫ x : Phase, ind_g T h α χ r f Φ s x y (ind_kout α f b s x z) ∂(vlasovMeasure f s)|
+      ≤ B * ∫ x : Phase, |shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖
+          ∂(vlasovMeasure f s) := by
+  have hsub : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hsub
+  obtain ⟨Cs, hCs0, hCs⟩ := indec_shlP_bound (Φ := Φ) hα hbase hχ hr hh
+  have hcontF : Continuous (f s) := (hbase.schwartz.contDiff s hsub).continuous
+  have hfm : Measurable (f s) := hcontF.measurable
+  have hpos : ∀ x : Phase, 0 ≤ f s x := fun x => (hbase.positive s hsub x).le
+  have hkb : ∀ x : Phase, ‖ind_kout α f b s x z‖ ≤ 2 * b ^ (-α) :=
+    fun x => indeb_ind_kout_bound α f b s hα0 hb (hbase.isProbabilityMeasure_vlasovMeasure hframe hsub) x z
+  have hmS := indec_meas_slice_x (Φ := Φ) hα hbase hframe hχ hr hh hs y
+  have hmK := indec_meas_kout (f := f) (s := s) α b z
+  rw [indec_q_formula hα hbase hframe hχ hr hh hb hs y z, abs_neg]
+  have hpoint : ∀ x : Phase,
+      ‖shlP T h α χ r f Φ s x y * fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+          (ind_kout α f b s x z)‖
+        ≤ B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖)) := by
+    intro x
+    rw [norm_mul, Real.norm_eq_abs]
+    have h2 : ‖fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+        (ind_kout α f b s x z)‖ ≤ B * f s x * ‖ind_kout α f b s x z‖ :=
+      hB s hsub (position x) (velocity x) (ind_kout α f b s x z)
+    calc |shlP T h α χ r f Φ s x y| * ‖fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+          (ind_kout α f b s x z)‖
+        ≤ |shlP T h α χ r f Φ s x y| * (B * f s x * ‖ind_kout α f b s x z‖) :=
+          mul_le_mul_of_nonneg_left h2 (abs_nonneg _)
+      _ = B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖)) := by ring
+  have hmeasG : Measurable (fun x : Phase =>
+      B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖))) :=
+    measurable_const.mul (hfm.mul ((continuous_abs.measurable.comp hmS).mul hmK.norm))
+  have hint : Integrable (fun x : Phase =>
+      B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖))) volume := by
+    refine Integrable.mono' ((indec_f_integrable hbase hframe hsub).const_mul (B * (Cs * (2 * b ^ (-α)))))
+      hmeasG.aestronglyMeasurable (ae_of_all _ fun x => ?_)
+    have hnn : 0 ≤ B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖)) :=
+      mul_nonneg hB0 (mul_nonneg (hpos x) (mul_nonneg (abs_nonneg _) (norm_nonneg _)))
+    rw [Real.norm_of_nonneg hnn]
+    have hs1 : |shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖ ≤ Cs * (2 * b ^ (-α)) :=
+      mul_le_mul (hCs s hsub x y) (hkb x) (norm_nonneg _) hCs0
+    calc B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖))
+        ≤ B * (f s x * (Cs * (2 * b ^ (-α)))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs1 (hpos x)) hB0
+      _ = (B * (Cs * (2 * b ^ (-α)))) * f s x := by ring
+  have h1 := norm_integral_le_of_norm_le hint (ae_of_all _ hpoint)
+  have hw := integral_withDensity_eq_integral_toReal_smul (μ := (volume : Measure Phase))
+    (f := fun x => ENNReal.ofReal (f s x)) hfm.ennreal_ofReal
+    (ae_of_all _ fun x => ENNReal.ofReal_lt_top)
+    (fun x => |shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖)
+  have hw' : (fun x : Phase => (ENNReal.ofReal (f s x)).toReal
+      • (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖))
+      = fun x => f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖) := by
+    funext x
+    rw [ENNReal.toReal_ofReal (hpos x), smul_eq_mul]
+  rw [hw', ← show vlasovMeasure f s = volume.withDensity (fun x => ENNReal.ofReal (f s x)) from rfl]
+    at hw
+  have h2 : ∫ x : Phase, B * (f s x * (|shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖)) ∂volume
+      = B * ∫ x : Phase, |shlP T h α χ r f Φ s x y| * ‖ind_kout α f b s x z‖ ∂(vlasovMeasure f s) := by
+    rw [integral_const_mul, hw]
+  rw [← h2]
+  rw [Real.norm_eq_abs] at h1
+  exact h1
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+/-- (d) Uniform `L²` bound for `q`: `∫∫ q² dμ⊗μ ≤ C h r^{2d}`, `C` uniform in `s ∈ [0,T]`, `b`.
+Proof: `|q| ≤ B ∫ |shlP||κ| dμ` and the Schur bound `indec_schur_L2`. -/
+theorem indec_q_L2 {α T d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) (hM1 : IndM1 α T d χ f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ r h b s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → 0 < b → b ≤ 1 →
+      s ∈ Set.Icc (0 : ℝ) T →
+      ∫ p : Phase × Phase,
+          (∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2) ∂(vlasovMeasure f s)) ^ 2
+            ∂((vlasovMeasure f s).prod (vlasovMeasure f s))
+        ≤ C * h * r ^ (2 * d) := by
+  obtain ⟨B, hB0, hB⟩ := indec_fderiv_slice_le hbase
+  obtain ⟨Cc, hCc0, hCc⟩ := indec_kout_col hα hbase hframe
+  obtain ⟨h₀, hh₀, C, hC0, hrow⟩ := hM1.2
+  refine ⟨h₀, hh₀, B ^ 2 * 2 * C ^ 2 * Cc ^ 2, by positivity, ?_⟩
+  intro r h b s hr hrh hh₀' hb hb1 hs
+  have hh : 0 < h := lt_of_lt_of_le hr hrh
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hsub : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hsub
+  haveI := hprob
+  obtain ⟨Cs, hCs0, hCs⟩ := indec_shlP_bound (Φ := Φ) hα hbase hχ hr hh
+  have hrowc := (hrow r h s hr hrh hh₀' hs).1
+  have hX : 0 ≤ C ^ 2 * h * r ^ (2 * d) :=
+    mul_nonneg (mul_nonneg (sq_nonneg C) hh.le) (Real.rpow_nonneg hr.le _)
+  have hG := indd_shlP_differentiable hα hbase hframe hχ hr hh hs
+  have hcj := indec_cont (P := fun a c => shlP T h α χ r f Φ s a c) hG
+  have hA : Measurable (fun p : Phase × Phase => ENNReal.ofReal |shlP T h α χ r f Φ s p.1 p.2|) :=
+    (continuous_abs.measurable.comp hcj.measurable).ennreal_ofReal
+  have hK : Measurable (fun p : Phase × Phase => ENNReal.ofReal ‖ind_kout α f b s p.1 p.2‖) :=
+    (inddb_ind_kout_meas (f := f) (s := s) α b).norm.ennreal_ofReal
+  have hQt : ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d)) + ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))
+      ≠ ⊤ := ENNReal.add_ne_top.2 ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩
+  have hQ : ∀ x x' : Phase, ∫⁻ y : Phase, ENNReal.ofReal |shlP T h α χ r f Φ s x y|
+      * ENNReal.ofReal |shlP T h α χ r f Φ s x' y| ∂(vlasovMeasure f s)
+        ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d)) + ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d)) := by
+    intro x x'
+    calc ∫⁻ y : Phase, ENNReal.ofReal |shlP T h α χ r f Φ s x y|
+          * ENNReal.ofReal |shlP T h α χ r f Φ s x' y| ∂(vlasovMeasure f s)
+        ≤ ∫⁻ y : Phase, (ENNReal.ofReal (shlP T h α χ r f Φ s x y ^ 2)
+            + ENNReal.ofReal (shlP T h α χ r f Φ s x' y ^ 2)) ∂(vlasovMeasure f s) := by
+          refine lintegral_mono fun y => ?_
+          rw [← ENNReal.ofReal_mul (abs_nonneg _), ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _)]
+          refine ENNReal.ofReal_le_ofReal ?_
+          nlinarith [sq_abs (shlP T h α χ r f Φ s x y), sq_abs (shlP T h α χ r f Φ s x' y),
+            sq_nonneg (|shlP T h α χ r f Φ s x y| - |shlP T h α χ r f Φ s x' y|)]
+      _ = (∫⁻ y : Phase, ENNReal.ofReal (shlP T h α χ r f Φ s x y ^ 2) ∂(vlasovMeasure f s))
+            + ∫⁻ y : Phase, ENNReal.ofReal (shlP T h α χ r f Φ s x' y ^ 2) ∂(vlasovMeasure f s) := by
+          refine lintegral_add_left ?_ _
+          exact ((indec_meas_slice_y (Φ := Φ) hα hbase hframe hχ hr hh hs x).pow_const 2).ennreal_ofReal
+      _ ≤ _ := add_le_add (hrowc x) (hrowc x')
+  have hcol : ∀ z : Phase, ∫⁻ x : Phase, ENNReal.ofReal ‖ind_kout α f b s x z‖ ∂(vlasovMeasure f s)
+      ≤ ENNReal.ofReal Cc := fun z => hCc b hb s hs z
+  have hS := indec_schur_L2 (vlasovMeasure f s)
+    (fun x y => ENNReal.ofReal |shlP T h α χ r f Φ s x y|)
+    (fun x z => ENNReal.ofReal ‖ind_kout α f b s x z‖) hA hK hQ hcol hQt
+  obtain ⟨F, hF⟩ : ∃ F : Phase × Phase → ENNReal, ∀ p : Phase × Phase,
+      F p = ∫⁻ x : Phase, ENNReal.ofReal |shlP T h α χ r f Φ s x p.1|
+        * ENNReal.ofReal ‖ind_kout α f b s x p.2‖ ∂(vlasovMeasure f s) := ⟨_, fun p => rfl⟩
+  have hS' : ∫⁻ p : Phase × Phase, (F p) ^ 2 ∂((vlasovMeasure f s).prod (vlasovMeasure f s))
+      ≤ (ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d)) + ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d)))
+        * ENNReal.ofReal Cc ^ 2 :=
+    le_trans (le_of_eq (lintegral_congr fun p => by rw [hF p])) hS
+  have hkb : ∀ x z : Phase, ‖ind_kout α f b s x z‖ ≤ 2 * b ^ (-α) :=
+    fun x z => indeb_ind_kout_bound α f b s hα0 hb hprob x z
+  have hFtop : ∀ p : Phase × Phase, F p ≠ ⊤ := by
+    intro p
+    rw [hF p]
+    have hbound : ∫⁻ x : Phase, ENNReal.ofReal |shlP T h α χ r f Φ s x p.1|
+        * ENNReal.ofReal ‖ind_kout α f b s x p.2‖ ∂(vlasovMeasure f s)
+          ≤ ∫⁻ _x : Phase, ENNReal.ofReal (Cs * (2 * b ^ (-α))) ∂(vlasovMeasure f s) :=
+      lintegral_mono fun x => by
+        rw [← ENNReal.ofReal_mul (abs_nonneg _)]
+        exact ENNReal.ofReal_le_ofReal
+          (mul_le_mul (hCs s hsub x p.1) (hkb x p.2) (norm_nonneg _) hCs0)
+    rw [lintegral_const, measure_univ, mul_one] at hbound
+    exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top hbound
+  have hqb : ∀ p : Phase × Phase, |∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2)
+      ∂(vlasovMeasure f s)| ≤ B * (F p).toReal := by
+    intro p
+    have h1 := indec_q_pointwise (Φ := Φ) hα hbase hframe hχ hr hh hb hB0 hB hs p.1 p.2
+    have hmG : Measurable (fun x : Phase => |shlP T h α χ r f Φ s x p.1| * ‖ind_kout α f b s x p.2‖) :=
+      (continuous_abs.measurable.comp (indec_meas_slice_x (Φ := Φ) hα hbase hframe hχ hr hh hs p.1)).mul
+        (indec_meas_kout α b p.2).norm
+    have h2 : ∫ x : Phase, |shlP T h α χ r f Φ s x p.1| * ‖ind_kout α f b s x p.2‖ ∂(vlasovMeasure f s)
+        = (F p).toReal := by
+      rw [hF p, integral_eq_lintegral_of_nonneg_ae
+        (ae_of_all _ fun x => mul_nonneg (abs_nonneg _) (norm_nonneg _)) hmG.aestronglyMeasurable]
+      congr 1
+      exact lintegral_congr fun x => ENNReal.ofReal_mul (abs_nonneg _)
+    rw [h2] at h1
+    exact h1
+  have hsq : ∀ p : Phase × Phase, ENNReal.ofReal ((∫ x : Phase,
+      ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2) ∂(vlasovMeasure f s)) ^ 2)
+        ≤ ENNReal.ofReal (B ^ 2) * F p ^ 2 := by
+    intro p
+    have hsq' : (∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2)
+        ∂(vlasovMeasure f s)) ^ 2 ≤ (B * (F p).toReal) ^ 2 := by
+      have h0 := hqb p
+      calc (∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2)
+              ∂(vlasovMeasure f s)) ^ 2
+          = |∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2)
+              ∂(vlasovMeasure f s)| ^ 2 := (sq_abs _).symm
+        _ ≤ (B * (F p).toReal) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) h0 2
+    calc ENNReal.ofReal ((∫ x : Phase, ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2)
+              ∂(vlasovMeasure f s)) ^ 2)
+        ≤ ENNReal.ofReal ((B * (F p).toReal) ^ 2) := ENNReal.ofReal_le_ofReal hsq'
+      _ = ENNReal.ofReal (B ^ 2) * ENNReal.ofReal (F p).toReal ^ 2 := by
+          rw [mul_pow, ENNReal.ofReal_mul (sq_nonneg B), ENNReal.ofReal_pow ENNReal.toReal_nonneg]
+      _ = ENNReal.ofReal (B ^ 2) * F p ^ 2 := by rw [ENNReal.ofReal_toReal (hFtop p)]
+  have hconst : ENNReal.ofReal (B ^ 2) * ((ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))
+        + ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) * ENNReal.ofReal Cc ^ 2)
+      = ENNReal.ofReal (B ^ 2 * 2 * C ^ 2 * Cc ^ 2 * h * r ^ (2 * d)) := by
+    rw [← ENNReal.ofReal_pow hCc0, ← ENNReal.ofReal_add hX hX,
+      ← ENNReal.ofReal_mul (add_nonneg hX hX), ← ENNReal.ofReal_mul (sq_nonneg B)]
+    congr 1
+    ring
+  have hK0 : 0 ≤ B ^ 2 * 2 * C ^ 2 * Cc ^ 2 * h * r ^ (2 * d) :=
+    mul_nonneg (mul_nonneg (by positivity) hh.le) (Real.rpow_nonneg hr.le _)
+  have hint : ∫⁻ p : Phase × Phase, ENNReal.ofReal ((∫ x : Phase,
+      ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2) ∂(vlasovMeasure f s)) ^ 2)
+        ∂((vlasovMeasure f s).prod (vlasovMeasure f s))
+      ≤ ENNReal.ofReal (B ^ 2 * 2 * C ^ 2 * Cc ^ 2 * h * r ^ (2 * d)) := by
+    rw [← hconst]
+    calc _ ≤ ∫⁻ p : Phase × Phase, ENNReal.ofReal (B ^ 2) * F p ^ 2
+            ∂((vlasovMeasure f s).prod (vlasovMeasure f s)) := lintegral_mono hsq
+      _ = ENNReal.ofReal (B ^ 2) * ∫⁻ p : Phase × Phase, F p ^ 2
+            ∂((vlasovMeasure f s).prod (vlasovMeasure f s)) :=
+          lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+      _ ≤ ENNReal.ofReal (B ^ 2) * ((ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))
+            + ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) * ENNReal.ofReal Cc ^ 2) :=
+          mul_le_mul_of_nonneg_left hS' zero_le
+  by_cases hm : AEStronglyMeasurable (fun p : Phase × Phase => (∫ x : Phase,
+      ind_g T h α χ r f Φ s x p.1 (ind_kout α f b s x p.2) ∂(vlasovMeasure f s)) ^ 2)
+      ((vlasovMeasure f s).prod (vlasovMeasure f s))
+  · rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun p => sq_nonneg _) hm]
+    exact ENNReal.toReal_le_of_le_ofReal hK0 hint
+  · rw [integral_undef (fun hi => hm hi.aestronglyMeasurable)]
+    exact hK0
+
+end RieszChaos.ProofsB

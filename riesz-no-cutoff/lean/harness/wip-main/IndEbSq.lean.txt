@@ -1,0 +1,128 @@
+module
+
+public import RieszChaos.ProofsB.IndEbGrad
+public import RieszChaos.ProofsB.IndEbA
+public import RieszChaos.ProofsB.IndDT01
+
+@[expose] public section
+
+/-!
+# IND-E(e): the `L²` bound of the triple kernel `m₀ = g(x,y)·κ^out(x,z)` (`IndEbSq`)
+
+`|m₀(x,y,z)| ≤ shlGrad(x,y) ‖κ^out(x,z)‖`; the `y`-integral of `shlGrad²` is bounded by IndM3,
+the `z`-integral of `‖κ^out‖²` by `indeb_ind_kout_L2`; `indeb_fin3_prod_bound` combines them.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter Finset
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+/-- Joint measurability of `(z,z',z'') ↦ κ^out(z, z'')` (composition written in `comp` form). -/
+lemma indeb_kout3_meas {f : ℝ → Phase → ℝ} {s : ℝ} [SFinite (vlasovMeasure f s)] (α b : ℝ) :
+    Measurable (fun p : Phase × Phase × Phase => ind_kout α f b s p.1 p.2.2) := by
+  have h2 : Measurable (fun p : Phase × Phase × Phase => (p.1, p.2.2)) :=
+    measurable_fst.prodMk (measurable_snd.comp measurable_snd)
+  have h3 : Measurable (fun q : Phase × Phase => ind_kout α f b s q.1 q.2) :=
+    inddb_ind_kout_meas (f := f) (s := s) α b
+  have key : (fun p : Phase × Phase × Phase => ind_kout α f b s p.1 p.2.2)
+      = (fun q : Phase × Phase => ind_kout α f b s q.1 q.2) ∘
+        (fun p : Phase × Phase × Phase => (p.1, p.2.2)) := rfl
+  rw [key]
+  exact h3.comp h2
+
+set_option maxHeartbeats 800000 in
+/-- **IND-E(e) (fixed time).** For fixed `s ∈ [0,T]`:
+`∫ m₀² dμ^{⊗3} ≤ C h³ r^{2(-1+d)} b^{-1+2d}`, `m₀(x,y,z) = g_{xy}(κ^out(x,z))`. -/
+theorem indeb_m0_L2 {α T d : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hd : 0 < d) (hd2 : d < 1 / 2) (hαd : α ≤ 2 - d)
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) (hχ : SmoothCutoff χ)
+    (hM3 : IndM3 α T d χ f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ r h b s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → 0 < b → b ≤ 1 →
+      s ∈ Set.Icc (0 : ℝ) T → ∫ W : Fin 3 → Phase,
+          (ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) ^ 2
+            ∂(Measure.pi fun _ : Fin 3 => vlasovMeasure f s)
+        ≤ C * h ^ 3 * r ^ (2 * (-1 + d)) * b ^ (-1 + 2 * d) := by
+  obtain ⟨⟨h₀, hh₀, C3, hC30, hC3⟩, _⟩ := hM3
+  obtain ⟨Cb, hCb0, hCb⟩ := indeb_ind_kout_L2 hα hd hd2 hαd hbase hframe
+  refine ⟨h₀, hh₀, C3 ^ 2 * Cb, by positivity, fun r h b s hr hrh hhh b0 b1 hs => ?_⟩
+  have hs' : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hh : 0 < h := lt_of_lt_of_le hr hrh
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hs'
+  have hG := indd_shlP_differentiable hα hbase hframe hχ hr hh hs
+  have hK3 : Measurable (fun p : Phase × Phase × Phase => ind_kout α f b s p.1 p.2.2) :=
+    indeb_kout3_meas α b
+  have m1 : Measurable (fun p : Phase × Phase × Phase => p.1) := measurable_fst
+  have m2 : Measurable (fun p : Phase × Phase × Phase => p.2.1) := measurable_fst.comp measurable_snd
+  have hmap : Measurable (fun p : Phase × Phase × Phase =>
+      ((p.1, p.2.1), ind_kout α f b s p.1 p.2.2)) :=
+    (m1.prodMk m2).prodMk hK3
+  have hm0 : Measurable (fun p : Phase × Phase × Phase =>
+      ind_g T h α χ r f Φ s p.1 p.2.1 (ind_kout α f b s p.1 p.2.2)) := by
+    have key : (fun p : Phase × Phase × Phase =>
+        ind_g T h α χ r f Φ s p.1 p.2.1 (ind_kout α f b s p.1 p.2.2))
+        = (fun q : (Phase × Phase) × Pos => ind_g T h α χ r f Φ s q.1.1 q.1.2 q.2) ∘
+          (fun p : Phase × Phase × Phase => ((p.1, p.2.1), ind_kout α f b s p.1 p.2.2)) := rfl
+    rw [key]
+    exact (inddb_ind_g_apply_meas hG).comp hmap
+  have hW3 : Measurable (fun W : Fin 3 → Phase => (W 0, W 1, W 2)) :=
+    (measurable_pi_apply 0).prodMk ((measurable_pi_apply 1).prodMk (measurable_pi_apply 2))
+  have hmeasW : Measurable (fun W : Fin 3 → Phase =>
+      ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) := by
+    have key : (fun W : Fin 3 → Phase =>
+        ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2)))
+        = (fun p : Phase × Phase × Phase =>
+            ind_g T h α χ r f Φ s p.1 p.2.1 (ind_kout α f b s p.1 p.2.2)) ∘
+          (fun W : Fin 3 → Phase => (W 0, W 1, W 2)) := rfl
+    rw [key]
+    exact hm0.comp hW3
+  have hA : Measurable (fun p : Phase × Phase =>
+      ENNReal.ofReal (shlGrad T h α χ r f Φ s p.1 p.2 ^ 2)) :=
+    ((inddb_shlGrad_meas hG).pow_const 2).ennreal_ofReal
+  have hB : Measurable (fun p : Phase × Phase =>
+      ENNReal.ofReal (‖ind_kout α f b s p.1 p.2‖ ^ 2)) :=
+    (((inddb_ind_kout_meas α b).norm).pow_const 2).ennreal_ofReal
+  have ha : ∀ x : Phase, ∫⁻ y, ENNReal.ofReal (shlGrad T h α χ r f Φ s x y ^ 2)
+      ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C3 ^ 2 * h ^ 3 * r ^ (2 * (-1 + d))) :=
+    fun x => (hC3 r h s hr hrh hhh hs).2.2 x
+  have hb : ∀ x : Phase, ∫⁻ z, ENNReal.ofReal (‖ind_kout α f b s x z‖ ^ 2)
+      ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (Cb * b ^ (-1 + 2 * d)) :=
+    fun x => hCb s hs b b0 b1 x
+  have hpt : ∀ W : Fin 3 → Phase,
+      ENNReal.ofReal ((ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) ^ 2)
+        ≤ ENNReal.ofReal (shlGrad T h α χ r f Φ s (W 0) (W 1) ^ 2)
+          * ENNReal.ofReal (‖ind_kout α f b s (W 0) (W 2)‖ ^ 2) := by
+    intro W
+    have h1 := indd_ind_g_le hG (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))
+    have h2 : (ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) ^ 2
+        ≤ (shlGrad T h α χ r f Φ s (W 0) (W 1) * ‖ind_kout α f b s (W 0) (W 2)‖) ^ 2 := by
+      have e : (ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) ^ 2
+          = ‖ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))‖ ^ 2 := by
+        rw [Real.norm_eq_abs, sq_abs]
+      rw [e]
+      exact pow_le_pow_left₀ (norm_nonneg _) h1 2
+    rw [← ENNReal.ofReal_mul (sq_nonneg _)]
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_pow] at h2
+    exact h2
+  have key := indeb_fin3_prod_bound (vlasovMeasure f s)
+    (fun x y => ENNReal.ofReal (shlGrad T h α χ r f Φ s x y ^ 2))
+    (fun x z => ENNReal.ofReal (‖ind_kout α f b s x z‖ ^ 2)) hA hB _ _ ha hb
+  have hnn : ∀ W : Fin 3 → Phase, 0 ≤ (ind_g T h α χ r f Φ s (W 0) (W 1) (ind_kout α f b s (W 0) (W 2))) ^ 2 :=
+    fun W => sq_nonneg _
+  rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall hnn)
+    (hmeasW.pow_const 2).aestronglyMeasurable]
+  have hX : 0 ≤ C3 ^ 2 * h ^ 3 * r ^ (2 * (-1 + d)) := by positivity
+  have hY : 0 ≤ Cb * b ^ (-1 + 2 * d) := by positivity
+  apply ENNReal.toReal_le_of_le_ofReal (by positivity)
+  calc _ ≤ _ := lintegral_mono hpt
+    _ ≤ ENNReal.ofReal (C3 ^ 2 * h ^ 3 * r ^ (2 * (-1 + d))) * ENNReal.ofReal (Cb * b ^ (-1 + 2 * d)) :=
+        key
+    _ = ENNReal.ofReal ((C3 ^ 2 * h ^ 3 * r ^ (2 * (-1 + d))) * (Cb * b ^ (-1 + 2 * d))) :=
+        (ENNReal.ofReal_mul hX).symm
+    _ ≤ _ := ENNReal.ofReal_le_ofReal (le_of_eq (by ring))
+
+end RieszChaos.ProofsB

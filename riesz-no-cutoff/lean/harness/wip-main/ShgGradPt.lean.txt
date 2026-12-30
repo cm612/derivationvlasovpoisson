@@ -1,0 +1,231 @@
+module
+
+public import RieszChaos.ProofsB.ShgGradKer
+public import RieszChaos.ProofsB.ShgGradFlow
+public import RieszChaos.ProofsB.ShgL2Vis
+public import RieszChaos.ProofsB.ShgL2Ton
+public import RieszChaos.ProofsB.ShlDefs
+public import RieszChaos.ProofsB.MshPair
+public import RieszChaos.ProofsB.MshKernel
+
+/-!
+# Pointwise bound on the velocity derivative of the averaged shell kernel (M3, input)
+
+For `zi = (p, v)`, the operator norm of `w ↦ shlP (p, w) zj` at `w = v` is bounded by
+`∫_0^h shgFg u zi zj du`, where `shgFg` is the phase-space bound of the integrand: the shell
+indicator of the visit set times `u r^{-α-1}`, plus an indicator-free remainder.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+open scoped InnerProduct InnerProductSpace
+
+/-- Pointwise bound on the phase-derivative integrand, as a function of the offset `u`. -/
+noncomputable def shgFg (α K T : ℝ) (Φ : ℝ → ℝ → Phase → Phase) (s r : ℝ) (z w : Phase) (u : ℝ) : ℝ :=
+  2 * K * ((u * r ^ (-α - 1) + r ^ (-α)) * (shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w
+    + u * r ^ (2 - α) + r ^ (3 - α))
+
+lemma shg_ind_eq' {T : ℝ} {Φ : ℝ → ℝ → Phase → Phase} {s r : ℝ} (z w : Phase) (u : ℝ) :
+    (shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w =
+      if ‖(Φ (micClamp T (s + u)) s z).1 - (Φ (micClamp T (s + u)) s w).1‖ ≤ 2 * r then 1 else 0 := by
+  by_cases hw : ‖(Φ (micClamp T (s + u)) s z).1 - (Φ (micClamp T (s + u)) s w).1‖ ≤ 2 * r
+  · have hmem : w ∈ shgVis T Φ s r z u := hw
+    rw [indicator_of_mem hmem, if_pos hw]
+  · have hmem : w ∉ shgVis T Φ s r z u := hw
+    rw [indicator_of_notMem hmem, if_neg hw]
+
+lemma shgFg_nonneg {α K T : ℝ} {Φ : ℝ → ℝ → Phase → Phase} {s r : ℝ} (hK : 0 ≤ K) (hα : 0 < α)
+    (hr : 0 < r) (z w : Phase) {u : ℝ} (hu : 0 ≤ u) : 0 ≤ shgFg α K T Φ s r z w u := by
+  unfold shgFg
+  have hind : 0 ≤ (shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w := by
+    unfold Set.indicator; split_ifs <;> norm_num
+  have h1 : 0 ≤ u * r ^ (-α - 1) + r ^ (-α) := by positivity
+  have h2 : 0 ≤ u * r ^ (2 - α) := by positivity
+  have h3 : 0 ≤ r ^ (3 - α) := by positivity
+  have : 0 ≤ (u * r ^ (-α - 1) + r ^ (-α)) * (shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w :=
+    mul_nonneg h1 hind
+  have : 0 ≤ 2 * K := by linarith
+  positivity
+
+
+lemma shg_mshDv_le {α T h : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r s : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) (hh : 0 < h) (hh1 : h ≤ 1)
+    (hs : s ∈ Set.Icc (0 : ℝ) T)
+    {h₀ : ℝ} (hfl : ∀ s' ∈ Set.Icc (0 : ℝ) T, ∀ h' : ℝ, 0 ≤ h' → h' ≤ h₀ →
+      ∀ u ∈ Set.Icc (0 : ℝ) h', ∀ x v w : Pos,
+        ‖(fderiv ℝ (fun z : Phase => Φ (s' + u) s' z) (x, v) (0, w)).1‖ ≤ 2 * u * ‖w‖ ∧
+        ‖(fderiv ℝ (fun z : Phase => Φ (s' + u) s' z) (x, v) (0, w)).2‖ ≤ 2 * ‖w‖)
+    (hhh₀ : h ≤ h₀) {K : ℝ} (hK0 : 0 ≤ K)
+    (hK : ∀ r' : ℝ, 0 < r' → r' ≤ 1 → ∀ t ∈ profileTimeInterval T, ∀ x v x' v' a b : Pos,
+      ‖fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r' f t q.1 q.2)
+          ((x, v), (x', v')) ((a, b), 0)‖ ≤
+        K * ((r' ^ (-α - 1) * (if ‖x - x'‖ ≤ 2 * r' then 1 else 0) + r' ^ (2 - α)) * ‖a‖) +
+        K * ((r' ^ (-α) * (if ‖x - x'‖ ≤ 2 * r' then 1 else 0) + r' ^ (3 - α)) * ‖b‖))
+    (x : Phase × Phase) (φ : Pos) {u : ℝ} (hu : u ∈ Set.Ioc (0 : ℝ) h) :
+    ‖mshDv T h (shellSymmetrisedKernel α χ r f) Φ s x u ((0, φ), 0)‖ ≤
+      shgFg α K T Φ s r x.1 x.2 u * ‖φ‖ := by
+  obtain ⟨hu0, huh⟩ := hu
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hT : 0 < T := hbase.hT
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hsu : s + u ∈ profileTimeInterval T :=
+    ⟨by linarith [hs.1, hu0], by linarith [hs.2, huh, hh1]⟩
+  have hcu : micClamp T (s + u) = s + u := micClamp_of_mem hsu
+  have hcs : micClamp T s = s := micClamp_of_mem hsI
+  have hmt : micClamp T (s + u) ∈ profileTimeInterval T := micClamp_mem hT _
+  have hw1 : 0 ≤ 1 - u / h := by
+    rw [sub_nonneg, div_le_one hh]; exact huh
+  have hw2 : 1 - u / h ≤ 1 := by
+    have : 0 ≤ u / h := div_nonneg hu0.le hh.le
+    linarith
+  have hι0 : (0 : ℝ) ≤ (if ‖(Φ (micClamp T (s + u)) s x.1).1 - (Φ (micClamp T (s + u)) s x.2).1‖
+      ≤ 2 * r then 1 else 0) := by split_ifs <;> norm_num
+  have hpos1 : 0 ≤ r ^ (-α) := Real.rpow_nonneg hr.le _
+  have hpos3 : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have hpos4 : 0 ≤ r ^ (-α - 1) := Real.rpow_nonneg hr.le _
+  have hpos2 : 0 ≤ r ^ (3 - α) := Real.rpow_nonneg hr.le _
+  have hD1 : ‖(fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).1‖ ≤
+      2 * u * ‖φ‖ := by
+    rw [hcu]
+    exact (hfl s hs h hh.le hhh₀ u ⟨hu0.le, huh⟩ x.1.1 x.1.2 φ).1
+  have hD2 : ‖(fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).2‖ ≤
+      2 * ‖φ‖ := by
+    rw [hcu]
+    exact (hfl s hs h hh.le hhh₀ u ⟨hu0.le, huh⟩ x.1.1 x.1.2 φ).2
+  have hk := hK r hr hr1 (micClamp T (s + u)) hmt (Φ (micClamp T (s + u)) s x.1).1
+    (Φ (micClamp T (s + u)) s x.1).2 (Φ (micClamp T (s + u)) s x.2).1
+    (Φ (micClamp T (s + u)) s x.2).2
+    (fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).1
+    (fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).2
+  unfold mshDv
+  rw [hcs]
+  dsimp only
+  rw [map_zero]
+  unfold shgFg
+  rw [shg_ind_eq' x.1 x.2 u]
+  set ι := (if ‖(Φ (micClamp T (s + u)) s x.1).1 - (Φ (micClamp T (s + u)) s x.2).1‖ ≤ 2 * r
+    then (1 : ℝ) else 0) with hι
+  have hc1 : 0 ≤ r ^ (-α - 1) * ι + r ^ (2 - α) := add_nonneg (mul_nonneg hpos4 hι0) hpos3
+  have hc2 : 0 ≤ r ^ (-α) * ι + r ^ (3 - α) := add_nonneg (mul_nonneg hpos1 hι0) hpos2
+  calc ‖(1 - u / h) * fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f
+          (micClamp T (s + u)) q.1 q.2)
+          (Φ (micClamp T (s + u)) s x.1, Φ (micClamp T (s + u)) s x.2)
+          (fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ), 0)‖
+      = |1 - u / h| * ‖fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f
+          (micClamp T (s + u)) q.1 q.2)
+          (Φ (micClamp T (s + u)) s x.1, Φ (micClamp T (s + u)) s x.2)
+          (fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ), 0)‖ := by
+        rw [norm_mul, Real.norm_eq_abs]
+    _ ≤ 1 * ‖fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f
+          (micClamp T (s + u)) q.1 q.2)
+          (Φ (micClamp T (s + u)) s x.1, Φ (micClamp T (s + u)) s x.2)
+          (fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ), 0)‖ :=
+        mul_le_mul_of_nonneg_right (abs_le.2 ⟨by linarith, hw2⟩) (norm_nonneg _)
+    _ ≤ K * ((r ^ (-α - 1) * ι + r ^ (2 - α)) *
+          ‖(fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).1‖) +
+        K * ((r ^ (-α) * ι + r ^ (3 - α)) *
+          ‖(fderiv ℝ (fun z : Phase => Φ (micClamp T (s + u)) s z) x.1 (0, φ)).2‖) := by
+        rw [one_mul]; exact hk
+    _ ≤ K * ((r ^ (-α - 1) * ι + r ^ (2 - α)) * (2 * u * ‖φ‖)) +
+        K * ((r ^ (-α) * ι + r ^ (3 - α)) * (2 * ‖φ‖)) := by
+        apply add_le_add
+        · exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hD1 hc1) hK0
+        · exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hD2 hc2) hK0
+    _ = 2 * K * ((u * r ^ (-α - 1) + r ^ (-α)) * ι + u * r ^ (2 - α) + r ^ (3 - α)) * ‖φ‖ := by
+        ring
+    _ = 2 * K * ((u * r ^ (-α - 1) + r ^ (-α)) * ι + u * r ^ (2 - α) + r ^ (3 - α)) * ‖φ‖ := rfl
+
+
+lemma shgFg_intervalIntegrable {α K T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hT : 0 < T) (hframe : IsVlasovFrame α T f Φ) {s r h : ℝ} (hs : s ∈ profileTimeInterval T)
+    (hh0 : 0 ≤ h) (z w : Phase) (c : ℝ) :
+    IntervalIntegrable (fun u => shgFg α K T Φ s r z w u * c) volume 0 h := by
+  have hint : IntervalIntegrable (fun u : ℝ => (shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w)
+      volume 0 h := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hh0]
+    exact (integrable_const (1 : ℝ)).indicator (shg_offset_set hT hframe hs z w)
+  have hcont : ContinuousOn (fun u : ℝ => u * r ^ (-α - 1) + r ^ (-α)) (uIcc 0 h) :=
+    (by fun_prop : Continuous (fun u : ℝ => u * r ^ (-α - 1) + r ^ (-α))).continuousOn
+  have hcont2 : Continuous (fun u : ℝ => u * r ^ (2 - α) + r ^ (3 - α)) := by fun_prop
+  have key : (fun u => shgFg α K T Φ s r z w u * c) = fun u =>
+      (2 * K * c) * ((shgVis T Φ s r z u).indicator (fun _ => (1 : ℝ)) w *
+        (u * r ^ (-α - 1) + r ^ (-α))) + (2 * K * c) * (u * r ^ (2 - α) + r ^ (3 - α)) := by
+    funext u; unfold shgFg; ring
+  rw [key]
+  exact ((hint.mul_continuousOn hcont).const_mul _).add
+    ((hcont2.intervalIntegrable _ _).const_mul _)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+lemma shg_shlP_diff {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r s h : ℝ} (hr : 0 < r) (hh : 0 < h) (hs : s ∈ Set.Icc (0 : ℝ) T)
+    (p : Pos) (zj : Phase) (w0 : Pos) :
+    DifferentiableAt ℝ (fun w : Pos => shlP T h α χ r f Φ s (p, w) zj) w0 := by
+  have hT : 0 < T := hbase.hT
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hβc := msh_shell_continuousOn hα hbase hχ hr
+  have hβd : ∀ t ∈ profileTimeInterval T, ∀ w : Phase × Phase,
+      DifferentiableAt ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f t q.1 q.2) w :=
+    fun t ht w => msh_shell_differentiableAt hα hbase hχ hr ht w
+  have hβpg := msh_shell_fderiv_continuousOn hα hbase hχ hr
+  have hdiffF := msh_micTri_differentiableAt hT hframe hh hβc hβd hβpg hsI ((p, w0), zj)
+  exact DifferentiableAt.comp (g := fun q : Phase × Phase =>
+      micTriKernel T h (shellSymmetrisedKernel α χ r f) Φ s q.1 q.2)
+    (f := fun w : Pos => ((p, w), zj)) w0 hdiffF (by fun_prop)
+
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+/-- Operator-norm bound for the velocity derivative of `w ↦ shlP (p, w) zj`. -/
+lemma shg_fderiv_pt_bound {α T h : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r s : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) (hh : 0 < h) (hh1 : h ≤ 1)
+    (hs : s ∈ Set.Icc (0 : ℝ) T)
+    {h₀ : ℝ} (hfl : ∀ s' ∈ Set.Icc (0 : ℝ) T, ∀ h' : ℝ, 0 ≤ h' → h' ≤ h₀ →
+      ∀ u ∈ Set.Icc (0 : ℝ) h', ∀ x v w : Pos,
+        ‖(fderiv ℝ (fun z : Phase => Φ (s' + u) s' z) (x, v) (0, w)).1‖ ≤ 2 * u * ‖w‖ ∧
+        ‖(fderiv ℝ (fun z : Phase => Φ (s' + u) s' z) (x, v) (0, w)).2‖ ≤ 2 * ‖w‖)
+    (hhh₀ : h ≤ h₀) {K : ℝ} (hK0 : 0 ≤ K)
+    (hK : ∀ r' : ℝ, 0 < r' → r' ≤ 1 → ∀ t ∈ profileTimeInterval T, ∀ x v x' v' a b : Pos,
+      ‖fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r' f t q.1 q.2)
+          ((x, v), (x', v')) ((a, b), 0)‖ ≤
+        K * ((r' ^ (-α - 1) * (if ‖x - x'‖ ≤ 2 * r' then 1 else 0) + r' ^ (2 - α)) * ‖a‖) +
+        K * ((r' ^ (-α) * (if ‖x - x'‖ ≤ 2 * r' then 1 else 0) + r' ^ (3 - α)) * ‖b‖))
+    (p v : Pos) (zj : Phase) :
+    ‖fderiv ℝ (fun w : Pos => shlP T h α χ r f Φ s (p, w) zj) v‖ ≤
+      ∫ u in (0 : ℝ)..h, shgFg α K T Φ s r (p, v) zj u := by
+  have hT : 0 < T := hbase.hT
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hsI : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hβc := msh_shell_continuousOn hα hbase hχ hr
+  have hβd : ∀ t ∈ profileTimeInterval T, ∀ w : Phase × Phase,
+      DifferentiableAt ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f t q.1 q.2) w :=
+    fun t ht w => msh_shell_differentiableAt hα hbase hχ hr ht w
+  have hβpg := msh_shell_fderiv_continuousOn hα hbase hχ hr
+  have hfun : (fun q : Phase × Phase => micTriKernel T h (shellSymmetrisedKernel α χ r f) Φ s
+      q.1 q.2) = (fun q : Phase × Phase => ∫ u in (0 : ℝ)..h,
+        mshF T h (shellSymmetrisedKernel α χ r f) Φ s q u) :=
+    funext fun q => mshF_eq_micTri hsI q
+  have hdiffF := msh_micTri_differentiableAt hT hframe hh hβc hβd hβpg hsI ((p, v), zj)
+  have hh0 : 0 ≤ h := hh.le
+  have hnn : 0 ≤ ∫ u in (0 : ℝ)..h, shgFg α K T Φ s r (p, v) zj u :=
+    intervalIntegral.integral_nonneg hh0 (fun u hu => shgFg_nonneg hK0 hα0 hr _ _ hu.1)
+  refine ContinuousLinearMap.opNorm_le_bound _ hnn (fun φ => ?_)
+  have e2 : fderiv ℝ (fun w : Pos => shlP T h α χ r f Φ s (p, w) zj) v φ =
+      fderiv ℝ (fun q : Phase × Phase => micTriKernel T h (shellSymmetrisedKernel α χ r f) Φ s
+        q.1 q.2) ((p, v), zj) ((0, φ), 0) := shg_partial_snd hdiffF φ
+  rw [e2, hfun, mshInt_fderiv_apply hT hframe hh hβc hβd hβpg s ((p, v), zj) ((0, φ), 0),
+    ← intervalIntegral.integral_mul_const]
+  exact intervalIntegral.norm_integral_le_of_norm_le hh0
+    (Filter.Eventually.of_forall fun u (hu : u ∈ Set.Ioc (0 : ℝ) h) =>
+      shg_mshDv_le hα hbase hframe hχ hr hr1 hh hh1 hs hfl hhh₀ hK0 hK ((p, v), zj) φ hu)
+    (shgFg_intervalIntegrable hT hframe hsI hh0 (p, v) zj ‖φ‖)
+
+end RieszChaos.ProofsB

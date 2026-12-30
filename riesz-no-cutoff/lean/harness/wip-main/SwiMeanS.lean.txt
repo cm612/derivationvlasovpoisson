@@ -1,0 +1,39 @@
+module
+
+public import RieszChaos.ProofsB.SwiScale
+public import RieszChaos.Setting.Linearised
+
+/-!
+# S8(i): the switch set has mass `≲ m b²` (statement only)
+
+Notation: `Y = x_i - x_k`, `W = v_i - v_k`, `U = |W|`, `B = predictionRadius row N (signB row N) W`,
+`S = switchS`. The density hypothesis is `f_s(x,v) ≤ F(v)` with `F` bounded and integrable against
+`1 + |v|`.
+
+Correction to the literal TeX claim `∫ S f dz_k ≤ C m b²`: the switch set `{Y : min ≤ 8}` contains
+a tube of length `≈ m U` and radius `≈ B`, so its volume is of order `B²(B + m U)`. Integrating
+`F(v_k)` gives a bound of order `m b² (1 + |v_i|)`, which is not uniform in `v_i`. The statement
+below carries the factor `(1 + |v_i|)`; for `|v_i| ≤ N^η` it becomes `N^η m b²`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos
+
+/-- **S8(i), corrected form.** For `N ≥ 1` and any mark `zi`,
+`∫ S_ik f_s dz_k ≤ C (1 + |v_i|) m b²`. -/
+theorem swi_meanS_volume (row : ScalesRow) (hrow : IsSignScaleRow row)
+    (f : ℝ → Phase → ℝ) (s : ℝ) (F : Pos → ℝ)
+    (hF0 : ∀ v : Pos, 0 ≤ F v) (hFb : ∃ M : ℝ, ∀ v : Pos, F v ≤ M)
+    (hFint : Integrable (fun v : Pos => (1 + ‖v‖) * F v))
+    (hfF : ∀ z : Phase, f s z ≤ F (velocity z)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N → ∀ zi : Phase,
+      ∫⁻ zk, ENNReal.ofReal (switchS row N zi zk) ∂(vlasovMeasure f s)
+        ≤ ENNReal.ofReal (C * (1 + ‖velocity zi‖) * signm row N * signB row N ^ 2) := by
+  sorry
+
+end RieszChaos.ProofsB

@@ -1,0 +1,225 @@
+module
+
+public import RieszChaos.ProofsB.ShgGradWtU
+
+/-!
+# Integrated bounds for the visit-weighted shell-gradient integrand (M3 (d))
+
+For `0 < r ≤ 1`, `d ≤ 2 - α`:
+`∫_0^h (u r^{2-α} + r^{3-α})(r+u)^{d-2} du ≤ r^d (2/d + 1/(1-d))` (d > 0), and the
+logarithmic analogue for d = 0; and `∫_0^h (u r^{2-α} + r^{3-α}) du ≤ 2 r^{2-α}`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology intervalIntegral
+
+namespace RieszChaos.ProofsB
+
+lemma shg_cont_lin {r c e ex h : ℝ} (hr : 0 < r) (hh : 0 ≤ h) :
+    IntervalIntegrable (fun u : ℝ => (u * c + e) * (r + u) ^ ex) volume 0 h := by
+  apply ContinuousOn.intervalIntegrable
+  apply ContinuousOn.mul (by fun_prop)
+  apply ContinuousOn.rpow_const (by fun_prop)
+  intro x hx
+  left
+  rw [Set.uIcc_of_le hh] at hx
+  have : 0 < r + x := by linarith [hx.1]
+  exact this.ne'
+
+lemma shg_lin_int {c e h : ℝ} (hh : 0 ≤ h) :
+    IntervalIntegrable (fun u : ℝ => u * c + e) volume 0 h := by
+  apply Continuous.intervalIntegrable
+  fun_prop
+
+lemma shg_pow_succ_eq {x e : ℝ} (hx : 0 < x) : x ^ (e + 1) = x ^ e * x := by
+  rw [Real.rpow_add hx, Real.rpow_one]
+
+lemma shg_pw_pointwise {r u c e d : ℝ} (hr : 0 < r) (hu : 0 ≤ u) (hc : 0 ≤ c) :
+    (u * c + e) * (r + u) ^ (d - 2) ≤ c * (r + u) ^ (d - 1) + e * (r + u) ^ (d - 2) := by
+  have hpos : 0 < r + u := by linarith
+  have hX : 0 ≤ (r + u) ^ (d - 2) := Real.rpow_nonneg hpos.le _
+  have h1 : (r + u) ^ (d - 1) = (r + u) ^ (d - 2) * (r + u) := by
+    rw [show d - 1 = (d - 2) + 1 by ring, shg_pow_succ_eq hpos]
+  have h2 : u * (r + u) ^ (d - 2) ≤ (r + u) ^ (d - 1) := by
+    rw [h1]
+    calc u * (r + u) ^ (d - 2) ≤ (r + u) * (r + u) ^ (d - 2) :=
+          mul_le_mul_of_nonneg_right (by linarith) hX
+      _ = (r + u) ^ (d - 2) * (r + u) := mul_comm _ _
+  nlinarith [mul_le_mul_of_nonneg_left h2 hc]
+
+set_option maxHeartbeats 800000 in
+lemma shg_wt_A_pos {α r h d : ℝ} (hα2 : α ≤ 2) (hd0 : 0 < d) (hd1 : d < 1 / 2)
+    (hdα : d ≤ 2 - α) (hr : 0 < r) (hr1 : r ≤ 1) (hh : 0 ≤ h) (hh1 : h ≤ 1) :
+    ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+      r ^ d * (2 / d + 1 / (1 - d)) := by
+  have hc : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have he : 0 ≤ r ^ (3 - α) := Real.rpow_nonneg hr.le _
+  have hpt : ∀ u ∈ Set.Icc (0 : ℝ) h,
+      (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+        r ^ (2 - α) * (r + u) ^ (d - 1) + r ^ (3 - α) * (r + u) ^ (d - 2) := fun u hu =>
+    shg_pw_pointwise hr hu.1 hc
+  have hint1 : ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+      ∫ u in (0 : ℝ)..h, (r ^ (2 - α) * (r + u) ^ (d - 1) + r ^ (3 - α) * (r + u) ^ (d - 2)) :=
+    intervalIntegral.integral_mono_on hh (shg_cont_lin hr hh) (((shg_cont_shift hr hh).const_mul _).add
+      ((shg_cont_shift hr hh).const_mul _)) hpt
+  rw [intervalIntegral.integral_add ((shg_cont_shift hr hh).const_mul _)
+    ((shg_cont_shift hr hh).const_mul _), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul] at hint1
+  have hA := shg_int_upow_bound (r := r) (h := h) (d := d) hd0 (by linarith) hr hh
+    (by linarith)
+  have hB := shg_int_neg_bound (r := r) (h := h) (d := d) (by linarith) hr hh
+  have hpowA : r ^ (2 - α) ≤ r ^ d := Real.rpow_le_rpow_of_exponent_ge hr hr1 hdα
+  have hpowB : r ^ (3 - α) * r ^ (d - 1) = r ^ (2 - α) * r ^ d := by
+    rw [← Real.rpow_add hr, ← Real.rpow_add hr]
+    congr 1
+    ring
+  have hle1 : r ^ (2 - α) * r ^ d ≤ r ^ d := by
+    have := Real.rpow_le_one hr.le hr1 (show (0 : ℝ) ≤ 2 - α by linarith)
+    nlinarith [Real.rpow_nonneg hr.le d]
+  have hdpos : 0 < 1 - d := by linarith
+  have hBfin : r ^ (3 - α) * (r ^ (d - 1) / (1 - d)) ≤ r ^ d / (1 - d) := by
+    rw [← mul_div_assoc, hpowB]
+    apply div_le_div_of_nonneg_right _ hdpos.le
+    exact hle1
+  have hAfin : r ^ (2 - α) * (2 / d) ≤ r ^ d * (2 / d) :=
+    mul_le_mul_of_nonneg_right hpowA (by positivity)
+  have hAB : r ^ (3 - α) * ∫ u in (0 : ℝ)..h, (r + u) ^ (d - 2) ≤
+      r ^ (3 - α) * (r ^ (d - 1) / (1 - d)) := mul_le_mul_of_nonneg_left hB he
+  have hAA : r ^ (2 - α) * ∫ u in (0 : ℝ)..h, (r + u) ^ (d - 1) ≤ r ^ (2 - α) * (2 / d) :=
+    mul_le_mul_of_nonneg_left hA hc
+  calc _ ≤ _ := hint1
+    _ ≤ r ^ d * (2 / d) + r ^ d / (1 - d) := by linarith
+    _ = r ^ d * (2 / d + 1 / (1 - d)) := by ring
+
+set_option maxHeartbeats 800000 in
+lemma shg_wt_A_zero {α r h d : ℝ} (hα2 : α ≤ 2) (hd : d = 0) (hr : 0 < r) (hr1 : r ≤ 1)
+    (hh : 0 ≤ h) (hh1 : h ≤ 1) :
+    ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+      (Real.log 2 - Real.log r) + 1 := by
+  subst hd
+  have hc : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have hc1 : r ^ (2 - α) ≤ 1 := Real.rpow_le_one hr.le hr1 (by linarith)
+  have he : r ^ (3 - α) = r ^ (2 - α) * r := by
+    rw [show 3 - α = (2 - α) + 1 by ring, shg_pow_succ_eq hr]
+  have hpt : ∀ u ∈ Set.Icc (0 : ℝ) h,
+      (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ ((0 : ℝ) - 2) ≤
+        r ^ (2 - α) * (r + u) ^ (-1 : ℝ) + r ^ (3 - α) * (r + u) ^ ((0 : ℝ) - 2) := by
+    intro u hu
+    have := shg_pw_pointwise (e := r ^ (3 - α)) (d := 0) hr hu.1 hc
+    rw [zero_sub] at this ⊢
+    simpa using this
+  have hint1 : ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ ((0 : ℝ) - 2) ≤
+      ∫ u in (0 : ℝ)..h, (r ^ (2 - α) * (r + u) ^ (-1 : ℝ) +
+        r ^ (3 - α) * (r + u) ^ ((0 : ℝ) - 2)) :=
+    intervalIntegral.integral_mono_on hh (shg_cont_lin hr hh)
+      (((shg_cont_shift hr hh).const_mul _).add ((shg_cont_shift hr hh).const_mul _)) hpt
+  rw [intervalIntegral.integral_add ((shg_cont_shift hr hh).const_mul _)
+    ((shg_cont_shift hr hh).const_mul _), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul] at hint1
+  have hL := shg_int_log_bound (r := r) (h := h) hr hh hr1 (by linarith)
+  have hB := shg_int_neg_bound (r := r) (h := h) (d := 0) (by norm_num) hr hh
+  have hLnn : 0 ≤ Real.log 2 - Real.log r := by
+    have : Real.log r ≤ 0 := Real.log_nonpos hr.le hr1
+    have : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+    linarith
+  have hpowe : r ^ (3 - α) * (r ^ ((0 : ℝ) - 1) / (1 - 0)) ≤ 1 := by
+    have e1 : r ^ (3 - α) * r ^ ((0 : ℝ) - 1) = r ^ (2 - α) := by
+      rw [← Real.rpow_add hr]; congr 1; ring
+    rw [sub_zero, div_one, e1]
+    exact hc1
+  have hBm : r ^ (3 - α) * ∫ u in (0 : ℝ)..h, (r + u) ^ ((0 : ℝ) - 2) ≤ 1 :=
+    le_trans (mul_le_mul_of_nonneg_left hB (Real.rpow_nonneg hr.le _)) hpowe
+  have hLm : r ^ (2 - α) * ∫ u in (0 : ℝ)..h, (r + u) ^ (-1 : ℝ) ≤ Real.log 2 - Real.log r :=
+    le_trans (mul_le_mul_of_nonneg_left hL hc)
+      (by nlinarith [hc1, hLnn])
+  linarith
+
+lemma shg_wt_B {α r h : ℝ} (hα2 : α ≤ 2) (hr : 0 < r) (hr1 : r ≤ 1) (hh : 0 ≤ h)
+    (hh1 : h ≤ 1) :
+    ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) ≤ 2 * r ^ (2 - α) := by
+  have hc : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have he : r ^ (3 - α) = r ^ (2 - α) * r := by
+    rw [show 3 - α = (2 - α) + 1 by ring, shg_pow_succ_eq hr]
+  have hc1 : r ^ (2 - α) ≤ 1 := Real.rpow_le_one hr.le hr1 (by linarith)
+  have hpt : ∀ u ∈ Set.Icc (0 : ℝ) h, u * r ^ (2 - α) + r ^ (3 - α) ≤ 2 * r ^ (2 - α) := by
+    intro u hu
+    rw [he]
+    nlinarith [hu.2, hu.1, hc, hr1, hh1]
+  have hint : ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) ≤
+      ∫ _u in (0 : ℝ)..h, 2 * r ^ (2 - α) :=
+    intervalIntegral.integral_mono_on hh
+      (shg_lin_int (c := r ^ (2 - α)) (e := r ^ (3 - α)) hh) intervalIntegrable_const hpt
+  rw [intervalIntegral.integral_const] at hint
+  simp only [smul_eq_mul, sub_zero] at hint
+  nlinarith [hc, hh, hh1]
+
+set_option maxHeartbeats 800000 in
+lemma shg_wt_total_pos {α K CM C0 r h d : ℝ} (hα2 : α ≤ 2) (hK0 : 0 ≤ K) (hCM : 0 ≤ CM)
+    (hC0 : 0 ≤ C0) (hd0 : 0 < d) (hd1 : d < 1 / 2) (hdα : d ≤ 2 - α) (hr : 0 < r) (hr1 : r ≤ 1)
+    (hh : 0 ≤ h) (hh1 : h ≤ 1) :
+    ∫ u in (0 : ℝ)..h, 2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α))) ≤
+      (2 * K * CM * (2 / d + 1 / (1 - d)) + 2 * K * C0 * 2) * r ^ d := by
+  have e : (fun u : ℝ => 2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α)))) =
+      fun u : ℝ => (2 * K * CM) * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        (2 * K * C0) * (u * r ^ (2 - α) + r ^ (3 - α)) := by
+    funext u; ring
+  rw [e, intervalIntegral.integral_add ((shg_cont_lin hr hh).const_mul _)
+    ((shg_lin_int hh).const_mul _), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul]
+  have hA := shg_wt_A_pos hα2 hd0 hd1 hdα hr hr1 hh hh1
+  have hB := shg_wt_B hα2 hr hr1 hh hh1
+  have hpowA : r ^ (2 - α) ≤ r ^ d := Real.rpow_le_rpow_of_exponent_ge hr hr1 hdα
+  have hK : 0 ≤ 2 * K := by linarith
+  have h1 : (2 * K * CM) * ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+      (2 * K * CM) * (r ^ d * (2 / d + 1 / (1 - d))) :=
+    mul_le_mul_of_nonneg_left hA (by positivity)
+  have h2 : (2 * K * C0) * ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) ≤
+      (2 * K * C0) * (2 * r ^ d) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  nlinarith [h1, h2]
+
+set_option maxHeartbeats 800000 in
+lemma shg_wt_total_zero {α K CM C0 r h d : ℝ} (hα2 : α ≤ 2) (hK0 : 0 ≤ K) (hCM : 0 ≤ CM)
+    (hC0 : 0 ≤ C0) (hd : d = 0) (hr : 0 < r) (hr1 : r ≤ 1) (hh : 0 ≤ h) (hh1 : h ≤ 1) :
+    ∫ u in (0 : ℝ)..h, 2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α))) ≤
+      (2 * K * CM * (1 + Real.log 2) + 2 * K * C0 * 2) * (1 + |Real.log r|) := by
+  have e : (fun u : ℝ => 2 * K * (CM * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        C0 * (u * r ^ (2 - α) + r ^ (3 - α)))) =
+      fun u : ℝ => (2 * K * CM) * ((u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) +
+        (2 * K * C0) * (u * r ^ (2 - α) + r ^ (3 - α)) := by
+    funext u; ring
+  rw [e, intervalIntegral.integral_add ((shg_cont_lin hr hh).const_mul _)
+    ((shg_lin_int hh).const_mul _), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul]
+  have hA := shg_wt_A_zero hα2 hd hr hr1 hh hh1
+  have hB := shg_wt_B hα2 hr hr1 hh hh1
+  have hc1 : r ^ (2 - α) ≤ 1 := Real.rpow_le_one hr.le hr1 (by linarith)
+  have hl2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have hx : |Real.log r| = -Real.log r := abs_of_nonpos (Real.log_nonpos hr.le hr1)
+  have hx0 : 0 ≤ |Real.log r| := abs_nonneg _
+  have hxl : Real.log 2 - Real.log r = Real.log 2 + |Real.log r| := by rw [hx]; ring
+  have hq : Real.log 2 + |Real.log r| + 1 ≤ (1 + Real.log 2) * (1 + |Real.log r|) := by
+    nlinarith [mul_nonneg hl2 hx0]
+  have hfA : ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2) ≤
+      (1 + Real.log 2) * (1 + |Real.log r|) := by linarith
+  have hfB : ∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) ≤ 2 := by linarith
+  have hK2 : 0 ≤ 2 * K := by linarith
+  have hT1 : 2 * K * CM * (∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α)) * (r + u) ^ (d - 2)) ≤
+      2 * K * CM * ((1 + Real.log 2) * (1 + |Real.log r|)) :=
+    mul_le_mul_of_nonneg_left hfA (mul_nonneg hK2 hCM)
+  have hT2 : 2 * K * C0 * (∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α))) ≤
+      2 * K * C0 * 2 * (1 + |Real.log r|) := by
+    have h1 : 2 * K * C0 * (∫ u in (0 : ℝ)..h, (u * r ^ (2 - α) + r ^ (3 - α))) ≤ 2 * K * C0 * 2 :=
+      mul_le_mul_of_nonneg_left hfB (mul_nonneg hK2 hC0)
+    have h2 : 2 * K * C0 * 2 ≤ 2 * K * C0 * 2 * (1 + |Real.log r|) :=
+      le_mul_of_one_le_right (mul_nonneg (mul_nonneg hK2 hC0) (by norm_num)) (by linarith)
+    linarith
+  calc _ ≤ 2 * K * CM * ((1 + Real.log 2) * (1 + |Real.log r|)) +
+        2 * K * C0 * 2 * (1 + |Real.log r|) := by linarith
+    _ = (2 * K * CM * (1 + Real.log 2) + 2 * K * C0 * 2) * (1 + |Real.log r|) := by ring
+
+end RieszChaos.ProofsB

@@ -1,0 +1,156 @@
+module
+
+public import RieszChaos.ProofsB.EcWQuad
+public import RieszChaos.ProofsB.EcVTransport
+public import RieszChaos.ProofsB.EcTAB
+public import RieszChaos.ProofsB.EcTFrame
+public import RieszChaos.ProofsB.EcSPkernelJoint
+public import RieszChaos.ProofsB.EcSTransfer
+public import RieszChaos.ProofsB.ECM1SoftOps
+public import RieszChaos.ProofsB.SoftBetaContinuity
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unusedSectionVars false
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+open scoped Topology InnerProduct InnerProductSpace
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+variable {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+
+/-- Joint continuity of the phase derivative of the frame map on the soft box. -/
+lemma ecx_fderivWithin_cont (D : ExactCoulombSetup σ T0 χ f) :
+    ContinuousOn (fun q : ℝ × (Phase × Phase) =>
+        fderivWithin ℝ (ect_F3 D) (softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase))) q)
+      (softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase))) :=
+  ect_fderivWithin_joint_cont D.base.hT0 (ect_F3_contDiffOn D)
+
+set_option maxHeartbeats 800000 in
+/-- Chain rule: the phase derivative of the physical kernel at time `s` is the derivative of
+`Pkernel` composed with the frame map, in the phase direction `c`. -/
+lemma ecx_fderiv_chain (D : ExactCoulombSetup σ T0 χ f) [IsProbabilityMeasure (vlasovMeasure f 0)]
+    {N : ℕ} {s t : ℝ} (hs : s ∈ softTimeInterval T0) (ht : t ∈ softTimeInterval T0)
+    (x c : Phase × Phase) :
+    fderiv ℝ (fun p : Phase × Phase => exactCoulombPhysicalKernel D N t s p.1 p.2) x c =
+      fderiv ℝ (fun y : Phase × Phase => D.ops.Pkernel N s t y.1 y.2) (ect_F3 D (s, x))
+        (fderivWithin ℝ (ect_F3 D) (softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase)))
+          (s, x) (0, c)) := by
+  set S := softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase)) with hSdef
+  have hpS : (s, x) ∈ S := ⟨hs, mem_univ _⟩
+  have hF : DifferentiableWithinAt ℝ (ect_F3 D) S (s, x) :=
+    ((ect_F3_contDiffOn D).differentiableOn (by norm_num)) (s, x) hpS
+  have hFd := hF.hasFDerivWithinAt
+  have hι : HasFDerivAt (fun p : Phase × Phase => ((s, p) : ℝ × (Phase × Phase)))
+      (ContinuousLinearMap.inr ℝ ℝ (Phase × Phase)) x := by
+    have h0 := (hasFDerivAt_const s x).prodMk (hasFDerivAt_id x)
+    convert h0 using 1
+    ext v <;> simp
+  have hmaps : MapsTo (fun p : Phase × Phase => ((s, p) : ℝ × (Phase × Phase)))
+      univ S := fun p _ => ⟨hs, mem_univ _⟩
+  have hH := HasFDerivWithinAt.comp x (g := ect_F3 D) (hFd)
+    (hι.hasFDerivWithinAt (s := univ)) hmaps
+  have hHd : HasFDerivAt (ect_F3 D ∘ fun p : Phase × Phase => ((s, p) : ℝ × (Phase × Phase)))
+      ((fderivWithin ℝ (ect_F3 D) S (s, x)).comp (ContinuousLinearMap.inr ℝ ℝ (Phase × Phase))) x :=
+    hasFDerivWithinAt_univ.mp hH
+  have hPk : HasFDerivAt (fun y : Phase × Phase => D.ops.Pkernel N s t y.1 y.2)
+      (fderiv ℝ (fun y : Phase × Phase => D.ops.Pkernel N s t y.1 y.2) (ect_F3 D (s, x)))
+      (ect_F3 D (s, x)) :=
+    ((D.ops.Pkernel_phase_contDiff N s hs t ht).differentiable one_ne_zero _).hasFDerivAt
+  have hcomp := hPk.comp x hHd
+  have hfun : (fun p : Phase × Phase => exactCoulombPhysicalKernel D N t s p.1 p.2) =
+      (fun y : Phase × Phase => D.ops.Pkernel N s t y.1 y.2) ∘
+        (ect_F3 D ∘ fun p : Phase × Phase => ((s, p) : ℝ × (Phase × Phase))) := rfl
+  rw [hfun, hcomp.fderiv]
+  rfl
+
+/-- Joint continuity of the physical-kernel phase derivative in a phase direction, on the soft box
+times the phase pair space. -/
+lemma ecx_phys_dir_cont (D : ExactCoulombSetup σ T0 χ f) [IsProbabilityMeasure (vlasovMeasure f 0)]
+    {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ softTimeInterval T0) :
+    ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+        fderiv ℝ (fun y : Phase × Phase => D.ops.Pkernel N q.1 t y.1 y.2) (ect_F3 D (q.1, q.2.1))
+          (fderivWithin ℝ (ect_F3 D) (softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase)))
+            (q.1, q.2.1) (0, q.2.2)))
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) := by
+  set S := softTimeInterval T0 ×ˢ (univ : Set (Phase × Phase)) with hSdef
+  have hFc : ContinuousOn (ect_F3 D) S := (ect_F3_contDiffOn D).continuousOn
+  have hm1 : Continuous (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) => ((q.1, q.2.1) : ℝ × (Phase × Phase))) :=
+    continuous_fst.prodMk (continuous_fst.comp continuous_snd)
+  have hm1S : MapsTo (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) => ((q.1, q.2.1) : ℝ × (Phase × Phase)))
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) S := fun q hq => ⟨hq.1, mem_univ _⟩
+  have hFq : ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) => ect_F3 D (q.1, q.2.1))
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) := hFc.comp hm1.continuousOn hm1S
+  have hA : ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+      fderiv ℝ (fun y : Phase × Phase => D.ops.Pkernel N q.1 t y.1 y.2) (ect_F3 D (q.1, q.2.1)))
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) := by
+    have hT2 : ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+        (((q.1, t), ect_F3 D (q.1, q.2.1)) : (ℝ × ℝ) × (Phase × Phase)))
+        (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) :=
+      ((continuous_fst.prodMk continuous_const).continuousOn).prodMk hFq
+    have hmap : MapsTo (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+        (((q.1, t), ect_F3 D (q.1, q.2.1)) : (ℝ × ℝ) × (Phase × Phase)))
+        (softTimeInterval T0 ×ˢ (univ ×ˢ univ))
+        ((softTimeInterval T0 ×ˢ softTimeInterval T0) ×ˢ (univ : Set (Phase × Phase))) :=
+      fun q hq => ⟨⟨hq.1, ht⟩, mem_univ _⟩
+    exact (EcS.ecs_Pkernel_fderiv_joint D hN).comp hT2 hmap
+  have hB0 : ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+      fderivWithin ℝ (ect_F3 D) S (q.1, q.2.1)) (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) :=
+    (ecx_fderivWithin_cont D).comp hm1.continuousOn hm1S
+  have hB1 : ContinuousOn (fun q : ℝ × ((Phase × Phase) × (Phase × Phase)) =>
+      fderivWithin ℝ (ect_F3 D) S (q.1, q.2.1) (0, q.2.2)) (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) :=
+    hB0.clm_apply (continuous_const.prodMk (continuous_snd.comp continuous_snd)).continuousOn
+  exact hA.clm_apply hB1
+
+/-- Joint continuity of the regularised linearised kernel on the soft box. -/
+lemma ecx_regLin_joint {T0 : ℝ} {f : ℝ → Phase → ℝ} (hf : SoftProfileCoulomb T0 f) (hT0 : 0 < T0)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
+    ContinuousOn (fun p : ℝ × Phase × Phase =>
+        regularisedLinearisedKernel 2 χ R f p.1 p.2.1 p.2.2)
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) := by
+  set S := softTimeInterval T0 ×ˢ (univ ×ˢ univ : Set (Phase × Phase)) with hSdef
+  have hα : IsRieszExponent (2 : ℝ) := ⟨by norm_num, by norm_num⟩
+  have hmap1 : MapsTo (fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase))
+      S (softTimeInterval T0 ×ˢ univ) := fun p hp => ⟨hp.1, mem_univ _⟩
+  have hc1 : Continuous (fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase)) :=
+    continuous_fst.prodMk (continuous_fst.comp continuous_snd)
+  have hsc : ContinuousOn (fun p : ℝ × Phase × Phase => velocityScore f p.1 p.2.1) S :=
+    (soft_velocityScore_continuousOn hf hT0).comp hc1.continuousOn hmap1
+  have hpos1 : Continuous (fun p : ℝ × Phase × Phase => position p.2.1) :=
+    continuous_fst.comp (continuous_fst.comp continuous_snd)
+  have hpos2 : Continuous (fun p : ℝ × Phase × Phase => position p.2.2) :=
+    continuous_fst.comp (continuous_snd.comp continuous_snd)
+  have hK : ContinuousOn (fun p : ℝ × Phase × Phase =>
+      regularisedKernel 2 χ R (position p.2.1 - position p.2.2)) S :=
+    ((pr_regKernel_continuous hα hχ hR).comp (hpos1.sub hpos2)).continuousOn
+  have hcE : Continuous (fun p : ℝ × Phase × Phase => ((p.1, position p.2.1) : ℝ × Pos)) :=
+    continuous_fst.prodMk hpos1
+  have hE : ContinuousOn (fun p : ℝ × Phase × Phase =>
+      regularisedRieszField 2 χ R f p.1 (position p.2.1)) S :=
+    (ecm1_regField_continuousOn hf hT0 hχ hR).comp hcE.continuousOn
+      (fun p hp => ⟨hp.1, mem_univ _⟩)
+  unfold regularisedLinearisedKernel regularisedForceKernel
+  exact hsc.inner (hK.sub hE)
+
+/-- Joint continuity of the symmetrised regularised kernel `b_s` on the soft box. -/
+lemma ecx_bKernel_joint {T0 : ℝ} {f : ℝ → Phase → ℝ} (hf : SoftProfileCoulomb T0 f) (hT0 : 0 < T0)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
+    ContinuousOn (fun p : ℝ × Phase × Phase =>
+        bKernel (fun (r : ℝ) (z z' : Phase) => regularisedLinearisedKernel 2 χ R f r z z') p.1
+          p.2.1 p.2.2)
+      (softTimeInterval T0 ×ˢ (univ ×ˢ univ)) := by
+  set S := softTimeInterval T0 ×ˢ (univ ×ˢ univ : Set (Phase × Phase)) with hSdef
+  have h := ecx_regLin_joint hf hT0 hχ hR
+  have hsw : Continuous (fun p : ℝ × Phase × Phase => ((p.1, (p.2.2, p.2.1)) : ℝ × Phase × Phase)) :=
+    continuous_fst.prodMk ((continuous_snd.comp continuous_snd).prodMk (continuous_fst.comp continuous_snd))
+  have h2 := h.comp hsw.continuousOn (fun p hp => ⟨hp.1, mem_univ _, mem_univ _⟩)
+  unfold bKernel symmetrisedKernel transposedKernel
+  exact h.add h2
+
+end RieszChaos.ProofsB

@@ -1,0 +1,122 @@
+module
+
+public import RieszChaos.ProofsB.IndEc3
+
+@[expose] public section
+
+/-!
+# IND-E(d): Schur bound for the pair kernel (`IndEc4`)
+
+`indec_schur_L2`: an abstract `L²` Schur estimate on a probability space.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+/-- Tonelli for three variables, with the outer variable `p` on a general space. -/
+theorem indec_tonelli3 {P X : Type*} [MeasurableSpace P] [MeasurableSpace X] (μ : Measure P)
+    (ν : Measure X) [SFinite μ] [SFinite ν] (H : P → X → X → ℝ≥0∞)
+    (hH : Measurable (fun t : P × X × X => H t.1 t.2.1 t.2.2)) :
+    ∫⁻ p, ∫⁻ x, ∫⁻ x', H p x x' ∂ν ∂ν ∂μ = ∫⁻ x, ∫⁻ x', ∫⁻ p, H p x x' ∂μ ∂ν ∂ν := by
+  have hG : Measurable (fun q : P × X => ∫⁻ x', H q.1 q.2 x' ∂ν) := by
+    have h3 : Measurable (fun t : (P × X) × X => H t.1.1 t.1.2 t.2) :=
+      hH.comp ((measurable_fst.fst).prodMk ((measurable_fst.snd).prodMk measurable_snd))
+    exact Measurable.lintegral_prod_right' h3
+  calc ∫⁻ p, ∫⁻ x, ∫⁻ x', H p x x' ∂ν ∂ν ∂μ
+      = ∫⁻ x, ∫⁻ p, ∫⁻ x', H p x x' ∂ν ∂μ ∂ν :=
+        lintegral_lintegral_swap (μ := μ) (ν := ν) (f := fun p x => ∫⁻ x', H p x x' ∂ν)
+          hG.aemeasurable
+    _ = ∫⁻ x, ∫⁻ x', ∫⁻ p, H p x x' ∂μ ∂ν ∂ν := by
+        refine lintegral_congr fun x => ?_
+        have hx : Measurable (fun q : P × X => H q.1 x q.2) :=
+          hH.comp ((measurable_fst).prodMk ((measurable_const).prodMk measurable_snd))
+        exact lintegral_lintegral_swap (μ := μ) (ν := ν) (f := fun p x' => H p x x') hx.aemeasurable
+
+/-- Abstract Schur bound: `∫∫ (∫ A(x,y) K(x,z) dμ(x))² dμ(y) dμ(z) ≤ Q Cc²`, where
+`∫ A(x,y)A(x',y) dμ(y) ≤ Q` (row bound on `A`) and `∫ K(x,z) dμ(x) ≤ Cc` (column bound on `K`). -/
+theorem indec_schur_L2 {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (A K : X → X → ℝ≥0∞) (hA : Measurable (fun p : X × X => A p.1 p.2))
+    (hK : Measurable (fun p : X × X => K p.1 p.2)) {Q Cc : ℝ≥0∞}
+    (hQ : ∀ x x' : X, ∫⁻ y, A x y * A x' y ∂μ ≤ Q)
+    (hcol : ∀ z : X, ∫⁻ x, K x z ∂μ ≤ Cc) (hQt : Q ≠ ⊤) :
+    ∫⁻ p : X × X, (∫⁻ x, A x p.1 * K x p.2 ∂μ) ^ 2 ∂(μ.prod μ) ≤ Q * Cc ^ 2 := by
+  have hAx : ∀ y : X, Measurable (fun x : X => A x y) := fun y =>
+    hA.comp (measurable_id.prodMk measurable_const)
+  have hKx : ∀ z : X, Measurable (fun x : X => K x z) := fun z =>
+    hK.comp (measurable_id.prodMk measurable_const)
+  have hKz : ∀ x : X, Measurable (fun z : X => K x z) := fun x =>
+    hK.comp (measurable_const.prodMk measurable_id)
+  have mH : Measurable (fun t : (X × X) × X × X =>
+      (A t.2.1 t.1.1 * K t.2.1 t.1.2) * (A t.2.2 t.1.1 * K t.2.2 t.1.2)) := by
+    have mA1 : Measurable (fun t : (X × X) × X × X => A t.2.1 t.1.1) :=
+      hA.comp ((measurable_snd.fst).prodMk (measurable_fst.fst))
+    have mK1 : Measurable (fun t : (X × X) × X × X => K t.2.1 t.1.2) :=
+      hK.comp ((measurable_snd.fst).prodMk (measurable_fst.snd))
+    have mA2 : Measurable (fun t : (X × X) × X × X => A t.2.2 t.1.1) :=
+      hA.comp ((measurable_snd.snd).prodMk (measurable_fst.fst))
+    have mK2 : Measurable (fun t : (X × X) × X × X => K t.2.2 t.1.2) :=
+      hK.comp ((measurable_snd.snd).prodMk (measurable_fst.snd))
+    exact (mA1.mul mK1).mul (mA2.mul mK2)
+  -- Step 1: squares as double integrals
+  have step1 : ∀ p : X × X, (∫⁻ x, A x p.1 * K x p.2 ∂μ) ^ 2
+      = ∫⁻ x, ∫⁻ x', (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2) ∂μ ∂μ := by
+    intro p
+    have hm : Measurable (fun x : X => A x p.1 * K x p.2) := (hAx p.1).mul (hKx p.2)
+    calc (∫⁻ x, A x p.1 * K x p.2 ∂μ) ^ 2
+        = (∫⁻ x, A x p.1 * K x p.2 ∂μ) * (∫⁻ x', A x' p.1 * K x' p.2 ∂μ) := by rw [sq]
+      _ = ∫⁻ x, A x p.1 * K x p.2 * (∫⁻ x', A x' p.1 * K x' p.2 ∂μ) ∂μ :=
+          (lintegral_mul_const _ hm).symm
+      _ = ∫⁻ x, ∫⁻ x', (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2) ∂μ ∂μ :=
+          lintegral_congr fun x => (lintegral_const_mul _ hm).symm
+  -- Step 2: the inner integral over the product factorises
+  have step2 : ∀ x x' : X, ∫⁻ p : X × X, (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2) ∂(μ.prod μ)
+      = (∫⁻ y, A x y * A x' y ∂μ) * (∫⁻ z, K x z * K x' z ∂μ) := by
+    intro x x'
+    have e : (fun p : X × X => (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2))
+        = fun p : X × X => (fun y => A x y * A x' y) p.1 * (fun z => K x z * K x' z) p.2 := by
+      funext p; ring
+    rw [e]
+    have hAz : ∀ x : X, Measurable (fun y : X => A x y) := fun x =>
+      hA.comp (measurable_const.prodMk measurable_id)
+    have m1 : Measurable (fun y => A x y * A x' y) := Measurable.mul (hAz x) (hAz x')
+    have m2 : Measurable (fun z => K x z * K x' z) := Measurable.mul (hKz x) (hKz x')
+    exact lintegral_prod_mul (μ := μ) (ν := μ) (f := fun y => A x y * A x' y)
+      (g := fun z => K x z * K x' z) m1.aemeasurable m2.aemeasurable
+  -- Step 3: the column integral
+  have step3 : ∀ z : X, ∫⁻ x, ∫⁻ x', K x z * K x' z ∂μ ∂μ ≤ Cc * Cc := by
+    intro z
+    have e : ∀ x : X, ∫⁻ x', K x z * K x' z ∂μ = K x z * ∫⁻ x', K x' z ∂μ :=
+      fun x => lintegral_const_mul _ (hKx z)
+    simp only [e]
+    calc ∫⁻ x, K x z * ∫⁻ x', K x' z ∂μ ∂μ = (∫⁻ x, K x z ∂μ) * ∫⁻ x', K x' z ∂μ :=
+          lintegral_mul_const _ (hKx z)
+      _ ≤ Cc * Cc := mul_le_mul' (hcol z) (hcol z)
+  calc ∫⁻ p : X × X, (∫⁻ x, A x p.1 * K x p.2 ∂μ) ^ 2 ∂(μ.prod μ)
+      = ∫⁻ p : X × X, ∫⁻ x, ∫⁻ x', (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2) ∂μ ∂μ ∂(μ.prod μ) :=
+        lintegral_congr fun p => step1 p
+    _ = ∫⁻ x, ∫⁻ x', ∫⁻ p : X × X, (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2) ∂(μ.prod μ) ∂μ ∂μ :=
+        indec_tonelli3 (μ.prod μ) μ (fun p x x' => (A x p.1 * K x p.2) * (A x' p.1 * K x' p.2))
+          mH
+    _ = ∫⁻ x, ∫⁻ x', (∫⁻ y, A x y * A x' y ∂μ) * (∫⁻ z, K x z * K x' z ∂μ) ∂μ ∂μ :=
+        lintegral_congr fun x => lintegral_congr fun x' => step2 x x'
+    _ ≤ ∫⁻ x, ∫⁻ x', Q * (∫⁻ z, K x z * K x' z ∂μ) ∂μ ∂μ :=
+        lintegral_mono fun x => lintegral_mono fun x' => mul_le_mul' (hQ x x') le_rfl
+    _ = Q * ∫⁻ x, ∫⁻ x', ∫⁻ z, K x z * K x' z ∂μ ∂μ ∂μ :=
+        (lintegral_congr fun x => lintegral_const_mul' (μ := μ) Q _ hQt).trans
+          (lintegral_const_mul' (μ := μ) Q _ hQt)
+    _ = Q * ∫⁻ z, ∫⁻ x, ∫⁻ x', K x z * K x' z ∂μ ∂μ ∂μ := by
+        congr 1
+        exact (indec_tonelli3 μ μ (fun z x x' => K x z * K x' z)
+          (by
+            have a1 : Measurable (fun t : X × X × X => K t.2.1 t.1) :=
+              hK.comp ((measurable_snd.fst).prodMk measurable_fst)
+            have a2 : Measurable (fun t : X × X × X => K t.2.2 t.1) :=
+              hK.comp ((measurable_snd.snd).prodMk measurable_fst)
+            exact a1.mul a2)).symm
+    _ ≤ Q * ∫⁻ z, Cc * Cc ∂μ := mul_le_mul' le_rfl (lintegral_mono step3)
+    _ = Q * Cc ^ 2 := by
+        rw [lintegral_const, measure_univ, mul_one, sq]
+
+end RieszChaos.ProofsB

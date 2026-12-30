@@ -1,0 +1,305 @@
+module
+
+public import RieszChaos.ProofsB.IndEc2
+public import RieszChaos.Proofs.BeApplyIBP
+
+@[expose] public section
+
+/-!
+# IND-E(c): velocity integration by parts for the pair kernel (`IndEc3`)
+
+`indec_q_formula`: `∫ m₀(x,y,z) dμ(x) = -∫ shlP(x,y) ∂_κ f_s(x) dx` where `κ = κ^out(x,z)` depends
+only on the position of `x`; proved slice by slice in the velocity variable (`be_slice_ibp`)
+and then by Fubini on `Phase = Pos × Pos`.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter Topology
+open scoped ENNReal
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+/-- Continuity of a jointly differentiable function on the product of phase spaces. -/
+lemma indec_cont {P : Phase → Phase → ℝ}
+    (hP : Differentiable ℝ (fun q : Phase × Phase => P q.1 q.2)) :
+    Continuous (fun q : Phase × Phase => P q.1 q.2) :=
+  hP.continuous
+
+/-- Partial velocity derivative of a differentiable function in terms of its full derivative. -/
+lemma indec_partial_fderiv_eq {F : Phase → ℝ} (hF : Differentiable ℝ F) (x : Phase) (u : Pos) :
+    fderiv ℝ (fun v : Pos => F (x.1, v)) x.2 u = fderiv ℝ F x ((0 : Pos), u) := by
+  obtain ⟨p, w⟩ := x
+  have h : HasFDerivAt (fun v : Pos => F (p, v))
+      ((fderiv ℝ F (p, w)).comp ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos))) w :=
+    (hF (p, w)).hasFDerivAt.comp w ((hasFDerivAt_const p w).prodMk (hasFDerivAt_id w))
+  rw [h.fderiv]
+  simp
+
+/-- The slices `v ↦ f_s(p,v)` are integrable (finite spatial marginal). -/
+lemma indec_slice_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) {s : ℝ}
+    (hs : s ∈ profileTimeInterval T) (p : Pos) :
+    Integrable (fun v : Pos => f s (p, v)) volume := by
+  obtain ⟨M, hMne, hM⟩ := inddb_spatial_unif hbase
+  refine ⟨((hbase.schwartz.contDiff s hs).continuous.comp
+    (continuous_const.prodMk continuous_id)).aestronglyMeasurable, ?_⟩
+  rw [hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun v => (hbase.positive s hs _).le)]
+  exact (hM s hs p).trans_lt (lt_top_iff_ne_top.2 hMne)
+
+/-- Integrability of a function dominated by an integrable one (constant multiple). -/
+lemma indec_integrable_of_dom {X : Type*} [MeasurableSpace X] {μ : Measure X} {g k : X → ℝ}
+    {C : ℝ} (hg : Integrable g μ) (hk : AEStronglyMeasurable k μ)
+    (hkb : ∀ x, ‖k x‖ ≤ C * g x) : Integrable k μ :=
+  Integrable.mono' (hg.const_mul C) hk (Filter.Eventually.of_forall hkb)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 800000 in
+/-- Velocity integration by parts for the pair kernel (IND-E(c)). -/
+theorem indec_q_formula {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hχ : SmoothCutoff χ) {r h b : ℝ} (hr : 0 < r) (hh : 0 < h) (hb : 0 < b) {s : ℝ}
+    (hs : s ∈ Set.Icc (0 : ℝ) T) (y z : Phase) :
+    ∫ x : Phase, ind_g T h α χ r f Φ s x y (ind_kout α f b s x z) ∂(vlasovMeasure f s)
+      = -∫ x : Phase, shlP T h α χ r f Φ s x y *
+          fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x) (ind_kout α f b s x z) := by
+  have hsub : s ∈ profileTimeInterval T := ⟨hs.1, by linarith [hs.2]⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure f s) :=
+    hbase.isProbabilityMeasure_vlasovMeasure hframe hsub
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hG := indd_shlP_differentiable hα hbase hframe hχ hr hh hs
+  obtain ⟨Cs, hCs0, hCs⟩ := indec_shlP_bound (Φ := Φ) hα hbase hχ hr hh
+  obtain ⟨M, hM0, hM⟩ := rk_flow_fderiv_bound hbase hframe
+  obtain ⟨M', hM'0, hM'⟩ := indb_flow_back_fderiv_bound hbase hframe
+  obtain ⟨CD, hCD0, hCD⟩ := ind_micTri_fderiv_le hα hbase hframe hχ hr hh hM hM'
+  obtain ⟨B, hB0, hB⟩ := indec_fderiv_slice_le hbase
+  have hCDs : ∀ w : Phase × Phase,
+      ‖fderiv ℝ (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) w‖ ≤ CD :=
+    fun w => hCD s hsub w
+  have hcontF : Continuous (f s) := (hbase.schwartz.contDiff s hsub).continuous
+  have hdiffF : Differentiable ℝ (f s) := (hbase.schwartz.contDiff s hsub).differentiable (by simp)
+  have hcontD : Continuous (fderiv ℝ (f s)) :=
+    (hbase.schwartz.contDiff s hsub).continuous_fderiv (by simp)
+  have hfm : Measurable (f s) := hcontF.measurable
+  have hkb : ∀ x : Phase, ‖ind_kout α f b s x z‖ ≤ 2 * b ^ (-α) :=
+    fun x => indeb_ind_kout_bound α f b s hα0 hb hprob x z
+  have hκm : Measurable (fun x : Phase => ind_kout α f b s x z) := by
+    have h0 : Measurable (fun q : Phase × Phase => ind_kout α f b s q.1 q.2) :=
+      inddb_ind_kout_meas (f := f) (s := s) α b
+    have h1 : Measurable (fun x : Phase => ((x, z) : Phase × Phase)) :=
+      measurable_id.prodMk measurable_const
+    have key : (fun x : Phase => ind_kout α f b s x z)
+        = (fun q : Phase × Phase => ind_kout α f b s q.1 q.2) ∘ (fun x : Phase => ((x, z) : Phase × Phase)) :=
+      rfl
+    rw [key]
+    exact h0.comp h1
+  have hGm : Measurable (fun x : Phase => ind_g T h α χ r f Φ s x y (ind_kout α f b s x z)) := by
+    have h0 : Measurable (fun p : (Phase × Phase) × Pos => ind_g T h α χ r f Φ s p.1.1 p.1.2 p.2) :=
+      inddb_ind_g_apply_meas hG
+    have h1 : Measurable (fun x : Phase => (((x, y) : Phase × Phase), ind_kout α f b s x z)) := by
+      refine Measurable.prodMk ?_ hκm
+      exact measurable_id.prodMk measurable_const
+    have key : (fun x : Phase => ind_g T h α χ r f Φ s x y (ind_kout α f b s x z))
+        = (fun p : (Phase × Phase) × Pos => ind_g T h α χ r f Φ s p.1.1 p.1.2 p.2) ∘
+          (fun x : Phase => (((x, y) : Phase × Phase), ind_kout α f b s x z)) :=
+      rfl
+    rw [key]
+    exact h0.comp h1
+  have hGb : ∀ x : Phase, ‖ind_g T h α χ r f Φ s x y (ind_kout α f b s x z)‖
+      ≤ CD * (2 * b ^ (-α)) := fun x =>
+    (indec_ind_g_bound hG hCDs x y _).trans (mul_le_mul_of_nonneg_left (hkb x) hCD0)
+  have hnn : ∀ x : Phase, ENNReal.toReal (ENNReal.ofReal (f s x)) = f s x :=
+    fun x => ENNReal.toReal_ofReal (hbase.positive s hsub x).le
+  -- LHS as a Lebesgue integral
+  have hLHS : ∫ x : Phase, ind_g T h α χ r f Φ s x y (ind_kout α f b s x z) ∂(vlasovMeasure f s)
+      = ∫ x : Phase, f s x • ind_g T h α χ r f Φ s x y (ind_kout α f b s x z) := by
+    unfold vlasovMeasure
+    rw [integral_withDensity_eq_integral_toReal_smul (f := fun z => ENNReal.ofReal (f s z))
+      hfm.ennreal_ofReal (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+    simp only [hnn]
+  have hI1 : Integrable (fun x : Phase => f s x • ind_g T h α χ r f Φ s x y (ind_kout α f b s x z)) := by
+    refine indec_integrable_of_dom (C := CD * (2 * b ^ (-α)))
+      (indec_f_integrable hbase hframe hsub) (hfm.smul hGm).aestronglyMeasurable (fun x => ?_)
+    rw [norm_smul, Real.norm_of_nonneg (hbase.positive s hsub x).le]
+    calc f s x * ‖ind_g T h α χ r f Φ s x y (ind_kout α f b s x z)‖
+        ≤ f s x * (CD * (2 * b ^ (-α))) := mul_le_mul_of_nonneg_left (hGb x) (hbase.positive s hsub x).le
+      _ = CD * (2 * b ^ (-α)) * f s x := mul_comm _ _
+  -- the derivative of the density in the direction κ
+  have hD_eq : ∀ x : Phase, fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+      (ind_kout α f b s x z) = fderiv ℝ (f s) x ((0 : Pos), ind_kout α f b s x z) :=
+    fun x => indec_partial_fderiv_eq hdiffF x _
+  have hDm : Measurable (fun x : Phase => fderiv ℝ (f s) x ((0 : Pos), ind_kout α f b s x z)) := by
+    have hev : Continuous (fun p : (Phase →L[ℝ] ℝ) × Phase => p.1 p.2) :=
+      isBoundedBilinearMap_apply.continuous
+    exact hev.measurable.comp (hcontD.measurable.prodMk (measurable_const.prodMk hκm))
+  have hDb : ∀ x : Phase, ‖fderiv ℝ (f s) x ((0 : Pos), ind_kout α f b s x z)‖
+      ≤ B * f s x * (2 * b ^ (-α)) := by
+    intro x
+    rw [← hD_eq x]
+    have h1 : ‖fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+        (ind_kout α f b s x z)‖ ≤ B * f s (position x, velocity x) * ‖ind_kout α f b s x z‖ :=
+      hB s hsub (position x) (velocity x) _
+    have hpos : 0 ≤ B * f s (position x, velocity x) :=
+      mul_nonneg hB0 (hbase.positive s hsub (position x, velocity x)).le
+    calc _ ≤ B * f s (position x, velocity x) * ‖ind_kout α f b s x z‖ := h1
+      _ ≤ B * f s (position x, velocity x) * (2 * b ^ (-α)) :=
+          mul_le_mul_of_nonneg_left (hkb x) hpos
+      _ = B * f s x * (2 * b ^ (-α)) := rfl
+  have hI2 : Integrable (fun x : Phase => shlP T h α χ r f Φ s x y *
+      fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x) (ind_kout α f b s x z)) := by
+    have hc2 : Continuous (fun x : Phase => ((x, y) : Phase × Phase)) :=
+      continuous_id.prodMk continuous_const
+    have hshl : Continuous (fun x : Phase => shlP T h α χ r f Φ s x y) := by
+      have e : (fun x : Phase => shlP T h α χ r f Φ s x y)
+          = (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) ∘
+            (fun x : Phase => ((x, y) : Phase × Phase)) := rfl
+      rw [e]
+      exact Continuous.comp (indec_cont (P := fun z y => shlP T h α χ r f Φ s z y) hG) hc2
+    have hmeasD : Measurable (fun x : Phase => fderiv ℝ (fun w : Pos => f s (position x, w))
+        (velocity x) (ind_kout α f b s x z)) := by
+      have e : (fun x : Phase => fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x)
+          (ind_kout α f b s x z)) = fun x => fderiv ℝ (f s) x ((0 : Pos), ind_kout α f b s x z) :=
+        funext hD_eq
+      rw [e]
+      exact hDm
+    have hmeasP : Measurable (fun x : Phase => shlP T h α χ r f Φ s x y) := hshl.measurable
+    refine indec_integrable_of_dom (C := Cs * (B * (2 * b ^ (-α))))
+      (indec_f_integrable hbase hframe hsub) (hmeasP.mul hmeasD).aestronglyMeasurable (fun x => ?_)
+    rw [norm_mul, Real.norm_eq_abs (shlP T h α χ r f Φ s x y)]
+    rw [hD_eq x]
+    have hA : |shlP T h α χ r f Φ s x y| ≤ Cs := hCs s hsub x y
+    have hDx := hDb x
+    have hfx := (hbase.positive s hsub x).le
+    calc |shlP T h α χ r f Φ s x y| * ‖fderiv ℝ (f s) x ((0 : Pos), ind_kout α f b s x z)‖
+        ≤ Cs * (B * f s x * (2 * b ^ (-α))) :=
+          mul_le_mul hA hDx (norm_nonneg _) hCs0
+      _ = Cs * (B * (2 * b ^ (-α))) * f s x := by ring
+  -- per position `p`: integration by parts in the velocity variable
+  have hper : ∀ p : Pos,
+      ∫ w : Pos, f s (p, w) • ind_g T h α χ r f Φ s (p, w) y (ind_kout α f b s (p, w) z)
+        = -∫ w : Pos, shlP T h α χ r f Φ s (p, w) y *
+            fderiv ℝ (fun v : Pos => f s (p, v)) w (ind_kout α f b s (p, w) z) := by
+    intro p
+    have hκc : ∀ w : Pos, ind_kout α f b s (p, w) z = ind_kout α f b s (p, 0) z :=
+      fun w => rfl
+    have eL : ∫ w : Pos, f s (p, w) • ind_g T h α χ r f Φ s (p, w) y (ind_kout α f b s (p, w) z)
+        = ∫ w : Pos, f s (p, w) • ind_g T h α χ r f Φ s (p, w) y (ind_kout α f b s (p, 0) z) :=
+      integral_congr_ae (Filter.Eventually.of_forall fun w =>
+        congrArg (fun a => f s (p, w) • ind_g T h α χ r f Φ s (p, w) y a) (hκc w))
+    have eR : ∫ w : Pos, shlP T h α χ r f Φ s (p, w) y *
+            fderiv ℝ (fun v : Pos => f s (p, v)) w (ind_kout α f b s (p, w) z)
+        = ∫ w : Pos, shlP T h α χ r f Φ s (p, w) y *
+            fderiv ℝ (fun v : Pos => f s (p, v)) w (ind_kout α f b s (p, 0) z) :=
+      integral_congr_ae (Filter.Eventually.of_forall fun w =>
+        congrArg (fun a => shlP T h α χ r f Φ s (p, w) y *
+          fderiv ℝ (fun v : Pos => f s (p, v)) w a) (hκc w))
+    rw [eL, eR]
+    obtain ⟨a, ha⟩ : ∃ a : Pos, ind_kout α f b s (p, 0) z = a := ⟨_, rfl⟩
+    rw [ha]
+    have hpa : ∀ w : Pos, ind_g T h α χ r f Φ s (p, w) y a
+        = fderiv ℝ (fun v : Pos => shlP T h α χ r f Φ s (p, v) y) w a :=
+      fun w => (indd_partial_apply hG (p, w) y a).symm
+    simp only [hpa, smul_eq_mul]
+    have hφ : ∀ v : Pos, DifferentiableAt ℝ (fun v' : Pos => f s (p, v')) v := fun v =>
+      (hdiffF (p, v)).comp v ((differentiableAt_const p).prodMk differentiableAt_id)
+    have hu : ∀ v : Pos, DifferentiableAt ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v :=
+      fun v => (hG ((p, v), y)).comp v
+        (((differentiableAt_const p).prodMk differentiableAt_id).prodMk (differentiableAt_const y))
+    have hpos : ∀ v : Pos, 0 ≤ f s (p, v) := fun v => (hbase.positive s hsub (p, v)).le
+    have hUb : ∀ v : Pos, ‖fderiv ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v a‖
+        ≤ CD * ‖a‖ := fun v => by
+      rw [← hpa v]
+      exact indec_ind_g_bound hG hCDs (p, v) y a
+    have huC : ∀ v : Pos, ‖shlP T h α χ r f Φ s (p, v) y‖ ≤ Cs := fun v => by
+      rw [Real.norm_eq_abs]; exact hCs s hsub (p, v) y
+    have hcontu : Continuous (fun v : Pos => shlP T h α χ r f Φ s (p, v) y) := by
+      have hc3 : Continuous (fun v : Pos => ((((p, v) : Phase), y) : Phase × Phase)) :=
+        (continuous_const.prodMk continuous_id).prodMk continuous_const
+      have e : (fun v : Pos => shlP T h α χ r f Φ s (p, v) y)
+          = (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) ∘
+            (fun v : Pos => ((((p, v) : Phase), y) : Phase × Phase)) := rfl
+      rw [e]
+      exact Continuous.comp (indec_cont (P := fun z y => shlP T h α χ r f Φ s z y) hG) hc3
+    have hUm : Measurable (fun v : Pos => fderiv ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v a) := by
+      have e : (fun v : Pos => fderiv ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v a)
+          = fun v : Pos => ind_g T h α χ r f Φ s (p, v) y a := funext fun v => (hpa v).symm
+      rw [e]
+      have h0 : Measurable (fun q : (Phase × Phase) × Pos => ind_g T h α χ r f Φ s q.1.1 q.1.2 q.2) :=
+        inddb_ind_g_apply_meas hG
+      have h1 : Measurable (fun v : Pos => ((((p, v) : Phase), y), a)) :=
+        ((measurable_const.prodMk measurable_id).prodMk measurable_const).prodMk measurable_const
+      have key : (fun v : Pos => ind_g T h α χ r f Φ s (p, v) y a)
+          = (fun q : (Phase × Phase) × Pos => ind_g T h α χ r f Φ s q.1.1 q.1.2 q.2) ∘
+            (fun v : Pos => ((((p, v) : Phase), y), a)) := rfl
+      rw [key]
+      exact h0.comp h1
+    have hφm : Measurable (fun v : Pos => f s (p, v)) := by
+      have hc4 : Continuous (fun v : Pos => ((p, v) : Phase)) := continuous_const.prodMk continuous_id
+      exact (hcontF.comp hc4).measurable
+    have hdφm : Measurable (fun v : Pos => fderiv ℝ (fun v' : Pos => f s (p, v')) v a) := by
+      have e : (fun v : Pos => fderiv ℝ (fun v' : Pos => f s (p, v')) v a)
+          = fun v : Pos => fderiv ℝ (f s) ((p, v) : Phase) ((0 : Pos), a) :=
+        funext fun v => indec_partial_fderiv_eq hdiffF (p, v) a
+      rw [e]
+      have hc4 : Continuous (fun v : Pos => ((p, v) : Phase)) := continuous_const.prodMk continuous_id
+      exact ((hcontD.comp hc4).clm_apply continuous_const).measurable
+    have hdφb : ∀ v : Pos, ‖fderiv ℝ (fun v' : Pos => f s (p, v')) v a‖
+        ≤ B * f s (p, v) * ‖a‖ := fun v => hB s hsub p v a
+    have S := indec_slice_integrable hbase hframe hsub p
+    have h1 : Integrable (fun v : Pos => fderiv ℝ (fun v' : Pos => f s (p, v')) v a
+        * shlP T h α χ r f Φ s (p, v) y) := by
+      refine indec_integrable_of_dom (C := B * ‖a‖ * Cs) S
+        ((hdφm.mul (hcontu.measurable)).aestronglyMeasurable) (fun v => ?_)
+      rw [norm_mul]
+      calc ‖fderiv ℝ (fun v' : Pos => f s (p, v')) v a‖ * ‖shlP T h α χ r f Φ s (p, v) y‖
+          ≤ (B * f s (p, v) * ‖a‖) * Cs :=
+            mul_le_mul (hdφb v) (huC v) (norm_nonneg _)
+              (mul_nonneg (mul_nonneg hB0 (hpos v)) (norm_nonneg _))
+        _ = (B * ‖a‖ * Cs) * f s (p, v) := by ring
+    have h2 : Integrable (fun v : Pos => f s (p, v) *
+        fderiv ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v a) := by
+      refine indec_integrable_of_dom (C := CD * ‖a‖) S
+        ((hφm.mul hUm).aestronglyMeasurable) (fun v => ?_)
+      rw [norm_mul, Real.norm_of_nonneg (hpos v)]
+      calc f s (p, v) * ‖fderiv ℝ (fun v' : Pos => shlP T h α χ r f Φ s (p, v') y) v a‖
+          ≤ f s (p, v) * (CD * ‖a‖) := mul_le_mul_of_nonneg_left (hUb v) (hpos v)
+        _ = (CD * ‖a‖) * f s (p, v) := by ring
+    have h3 : Integrable (fun v : Pos => f s (p, v) * shlP T h α χ r f Φ s (p, v) y) := by
+      refine indec_integrable_of_dom (C := Cs) S
+        ((hφm.mul hcontu.measurable).aestronglyMeasurable) (fun v => ?_)
+      rw [norm_mul, Real.norm_of_nonneg (hpos v)]
+      calc f s (p, v) * ‖shlP T h α χ r f Φ s (p, v) y‖ ≤ f s (p, v) * Cs :=
+            mul_le_mul_of_nonneg_left (huC v) (hpos v)
+        _ = Cs * f s (p, v) := by ring
+    have hI := be_slice_ibp (φ := fun v : Pos => f s (p, v))
+      (u := fun v : Pos => shlP T h α χ r f Φ s (p, v) y) a hφ hu h1 h2 h3
+    rw [hI]
+    congr 1
+    exact integral_congr_ae (Filter.Eventually.of_forall fun w => mul_comm _ _)
+  -- assemble: Fubini on Phase = Pos × Pos on both sides
+  have hFub1 : ∫ x : Phase, f s x • ind_g T h α χ r f Φ s x y (ind_kout α f b s x z)
+      = ∫ p : Pos, ∫ w : Pos, f s (p, w) • ind_g T h α χ r f Φ s (p, w) y
+          (ind_kout α f b s (p, w) z) := by
+    have hI : Integrable (fun q : Pos × Pos => f s q • ind_g T h α χ r f Φ s q y
+        (ind_kout α f b s q z)) (volume.prod volume) := by
+      rw [← Measure.volume_eq_prod]; exact hI1
+    rw [Measure.volume_eq_prod]
+    exact integral_prod _ hI
+  have hFub2 : ∫ x : Phase, shlP T h α χ r f Φ s x y *
+        fderiv ℝ (fun w : Pos => f s (position x, w)) (velocity x) (ind_kout α f b s x z)
+      = ∫ p : Pos, ∫ w : Pos, shlP T h α χ r f Φ s (p, w) y *
+          fderiv ℝ (fun v : Pos => f s (p, v)) w (ind_kout α f b s (p, w) z) := by
+    have hI : Integrable (fun q : Pos × Pos => shlP T h α χ r f Φ s q y *
+        fderiv ℝ (fun w : Pos => f s (position q, w)) (velocity q) (ind_kout α f b s q z))
+        (volume.prod volume) := by
+      rw [← Measure.volume_eq_prod]; exact hI2
+    rw [Measure.volume_eq_prod]
+    exact integral_prod _ hI
+  rw [hLHS, hFub1, hFub2, ← integral_neg]
+  congr 1
+  funext p
+  exact hper p
+
+end RieszChaos.ProofsB

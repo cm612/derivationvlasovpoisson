@@ -1,0 +1,308 @@
+module
+
+public import RieszChaos.ProofsB.ShgGradS
+public import RieszChaos.ProofsB.ShgGradFlow
+public import RieszChaos.ProofsB.ShlPointB
+public import RieszChaos.ProofsB.ShlL2Kernel
+public import RieszChaos.ProofsB.MshKernel
+
+/-!
+# Phase derivative of the shell kernel, with the support indicator (input to M3)
+
+For `r ≤ 1`, the derivative of `z ↦ b_{t,r}(z, z')` in a direction `(φ,0)` is bounded by
+`K₁ r^{-α-1} 1{|x-x'|≤2r} |φ_x| + K₂ r^{2-α} |φ_x| + K₃ r^{-α} 1{|x-x'|≤2r} |φ_v| + K₄ r^{3-α} |φ_v|`.
+Proof: the derivative splits into the position and velocity partials; each partial is bounded
+by its local Lipschitz constant (`HasFDerivAt.le_of_lip'`).
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+open scoped InnerProduct InnerProductSpace
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+lemma shg_partial_fst {G : Phase × Phase → ℝ} {x v : Pos} {z2 : Phase}
+    (hG : DifferentiableAt ℝ G ((x, v), z2)) (φ : Pos) :
+    fderiv ℝ (fun x' : Pos => G ((x', v), z2)) x φ = fderiv ℝ G ((x, v), z2) ((φ, 0), 0) := by
+  have h1 : HasFDerivAt (fun x' : Pos => (x', v)) ((ContinuousLinearMap.id ℝ Pos).prod (0 : Pos →L[ℝ] Pos)) x :=
+    (hasFDerivAt_id x).prodMk (hasFDerivAt_const (𝕜 := ℝ) v x)
+  have hι : HasFDerivAt (fun x' : Pos => ((x', v), z2)) _ x := h1.prodMk (hasFDerivAt_const (𝕜 := ℝ) z2 x)
+  have h := hG.hasFDerivAt.comp x hι
+  rw [show (fun x' : Pos => G ((x', v), z2)) = G ∘ (fun x' : Pos => ((x', v), z2)) from rfl, h.fderiv]
+  rfl
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+lemma shg_partial_snd {G : Phase × Phase → ℝ} {x v : Pos} {z2 : Phase}
+    (hG : DifferentiableAt ℝ G ((x, v), z2)) (φ : Pos) :
+    fderiv ℝ (fun v' : Pos => G ((x, v'), z2)) v φ = fderiv ℝ G ((x, v), z2) ((0, φ), 0) := by
+  have h1 : HasFDerivAt (fun v' : Pos => (x, v')) ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos)) v :=
+    (hasFDerivAt_const (𝕜 := ℝ) x v).prodMk (hasFDerivAt_id v)
+  have hι : HasFDerivAt (fun v' : Pos => ((x, v'), z2)) _ v := h1.prodMk (hasFDerivAt_const (𝕜 := ℝ) z2 v)
+  have h := hG.hasFDerivAt.comp v hι
+  rw [show (fun v' : Pos => G ((x, v'), z2)) = G ∘ (fun v' : Pos => ((x, v'), z2)) from rfl, h.fderiv]
+  rfl
+
+lemma shg_beta_eq {α : ℝ} {χ : ℝ → ℝ} {r : ℝ} {f : ℝ → Phase → ℝ} (t : ℝ) (x v x' v' : Pos) :
+    shellSymmetrisedKernel α χ r f t (x, v) (x', v') =
+      ⟪velocityScore f t (x, v) - velocityScore f t (x', v'), shellRieszKernel α χ r (x - x')⟫_ℝ -
+        ⟪velocityScore f t (x, v), shellRieszField α χ r f t x⟫_ℝ -
+        ⟪velocityScore f t (x', v'), shellRieszField α χ r f t x'⟫_ℝ :=
+  shl_shell_symm_eq α χ r f t (x, v) (x', v')
+
+lemma shg_shell_norm_le {α : ℝ} (hα : 0 < α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {r : ℝ} (hr : 0 < r)
+    (w : Pos) : ‖shellRieszKernel α χ r w‖ ≤ 2 ^ α * r ^ (-α) := by
+  refine (shl_shell_kernel_le hα hχ hr w).trans ?_
+  split_ifs
+  · exact le_rfl
+  · positivity
+
+lemma shg_ind_norm {α : ℝ} (hα : 0 < α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {r : ℝ} (hr : 0 < r)
+    (w : Pos) : ‖shellRieszKernel α χ r w‖ ≤ (if ‖w‖ ≤ 2 * r then 1 else 0) * (2 ^ α * r ^ (-α)) := by
+  have h := shl_shell_kernel_le hα hχ hr w
+  by_cases hc : ‖w‖ ≤ 2 * r
+  · rw [if_pos hc, one_mul]; rwa [if_pos hc] at h
+  · rw [if_neg hc, zero_mul]; rwa [if_neg hc] at h
+
+/-- Local Lipschitz bound on a real function gives the bound on its directional derivative. -/
+lemma shg_slot_norm {g : Pos → ℝ} {x : Pos} (hg : DifferentiableAt ℝ g x) {L : ℝ} (hL0 : 0 ≤ L)
+    (hloc : ∀ᶠ y in nhds x, ‖g y - g x‖ ≤ L * ‖y - x‖) (φ : Pos) :
+    ‖fderiv ℝ g x φ‖ ≤ L * ‖φ‖ := by
+  have h := hg.hasFDerivAt.le_of_lip' hL0 hloc
+  exact (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
+
+/-- Position-slot increment of the symmetrised kernel (generic vector form). -/
+lemma shg_x_step {Ψ Sf Ef : Pos → Pos} {q x y : Pos} {B Ls a1 a2 e1 e2 : ℝ}
+    (hB0 : 0 ≤ B) (hLs0 : 0 ≤ Ls) (hΨB : ∀ w, ‖Ψ w‖ ≤ B) (hqB : ‖q‖ ≤ B)
+    (hΨL : ‖Ψ y - Ψ x‖ ≤ Ls * ‖y - x‖)
+    (hS1 : ‖Sf y‖ ≤ a1) (hS2 : ‖Sf y - Sf x‖ ≤ a2 * ‖y - x‖)
+    (hE1 : ‖Ef y‖ ≤ e1) (hE2 : ‖Ef y - Ef x‖ ≤ e2 * ‖y - x‖) :
+    ‖(⟪Ψ y - q, Sf y⟫_ℝ - ⟪Ψ y, Ef y⟫_ℝ) - (⟪Ψ x - q, Sf x⟫_ℝ - ⟪Ψ x, Ef x⟫_ℝ)‖ ≤
+      (Ls * a1 + 2 * B * a2 + Ls * e1 + B * e2) * ‖y - x‖ := by
+  have key : (⟪Ψ y - q, Sf y⟫_ℝ - ⟪Ψ y, Ef y⟫_ℝ) - (⟪Ψ x - q, Sf x⟫_ℝ - ⟪Ψ x, Ef x⟫_ℝ)
+      = ⟪Ψ y - Ψ x, Sf y - Ef y⟫_ℝ + ⟪Ψ x - q, Sf y - Sf x⟫_ℝ - ⟪Ψ x, Ef y - Ef x⟫_ℝ := by
+    simp only [inner_sub_left, inner_sub_right]; ring
+  rw [key]
+  have hq2 : ‖Ψ x - q‖ ≤ 2 * B := by
+    have := norm_sub_le (Ψ x) q; linarith [hΨB x]
+  have b1 : ‖⟪Ψ y - Ψ x, Sf y - Ef y⟫_ℝ‖ ≤ (Ls * ‖y - x‖) * (a1 + e1) := by
+    refine (norm_inner_le_norm _ _).trans (mul_le_mul hΨL ?_ (norm_nonneg _)
+      (mul_nonneg hLs0 (norm_nonneg _)))
+    exact (norm_sub_le _ _).trans (add_le_add hS1 hE1)
+  have b2 : ‖⟪Ψ x - q, Sf y - Sf x⟫_ℝ‖ ≤ (2 * B) * (a2 * ‖y - x‖) :=
+    (norm_inner_le_norm _ _).trans (mul_le_mul hq2 hS2 (norm_nonneg _) (by linarith))
+  have b3 : ‖⟪Ψ x, Ef y - Ef x⟫_ℝ‖ ≤ B * (e2 * ‖y - x‖) :=
+    (norm_inner_le_norm _ _).trans (mul_le_mul (hΨB x) hE2 (norm_nonneg _) hB0)
+  calc _ ≤ ‖⟪Ψ y - Ψ x, Sf y - Ef y⟫_ℝ + ⟪Ψ x - q, Sf y - Sf x⟫_ℝ‖
+        + ‖⟪Ψ x, Ef y - Ef x⟫_ℝ‖ := norm_sub_le _ _
+    _ ≤ ‖⟪Ψ y - Ψ x, Sf y - Ef y⟫_ℝ‖ + ‖⟪Ψ x - q, Sf y - Sf x⟫_ℝ‖
+        + ‖⟪Ψ x, Ef y - Ef x⟫_ℝ‖ := by gcongr; exact norm_add_le _ _
+    _ ≤ (Ls * ‖y - x‖) * (a1 + e1) + (2 * B) * (a2 * ‖y - x‖) + B * (e2 * ‖y - x‖) := by linarith
+    _ = (Ls * a1 + 2 * B * a2 + Ls * e1 + B * e2) * ‖y - x‖ := by ring
+
+/-- Velocity-slot increment of the symmetrised kernel (generic vector form). -/
+lemma shg_v_step {p1 p0 q S E : Pos} :
+    ‖(⟪p1 - q, S⟫_ℝ - ⟪p1, E⟫_ℝ) - (⟪p0 - q, S⟫_ℝ - ⟪p0, E⟫_ℝ)‖ ≤ ‖p1 - p0‖ * (‖S‖ + ‖E‖) := by
+  have key : (⟪p1 - q, S⟫_ℝ - ⟪p1, E⟫_ℝ) - (⟪p0 - q, S⟫_ℝ - ⟪p0, E⟫_ℝ)
+      = ⟪p1 - p0, S - E⟫_ℝ := by
+    simp only [inner_sub_left, inner_sub_right]; ring
+  rw [key]
+  exact (norm_inner_le_norm _ _).trans
+    (mul_le_mul_of_nonneg_left (norm_sub_le S E) (norm_nonneg _))
+
+lemma shg_kernel_eq {α : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} {r t : ℝ} (y v x' v' : Pos) :
+    shellSymmetrisedKernel α χ r f t (y, v) (x', v') =
+      (⟪velocityScore f t (y, v) - velocityScore f t (x', v'),
+          shellRieszKernel α χ r (y - x')⟫_ℝ -
+        ⟪velocityScore f t (y, v), shellRieszField α χ r f t y⟫_ℝ) -
+        ⟪velocityScore f t (x', v'), shellRieszField α χ r f t x'⟫_ℝ := by
+  rw [shl_shell_symm_eq]
+  rfl
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+/-- Directional phase derivative of the symmetrised shell kernel in its first argument. -/
+lemma shg_ker_dir {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} (hα : IsRieszExponent α)
+    (hbase : BaseProfile α T f) (hχ : SmoothCutoff χ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ r : ℝ, 0 < r → r ≤ 1 → ∀ t ∈ profileTimeInterval T,
+      ∀ x v x' v' a b : Pos,
+      ‖fderiv ℝ (fun q : Phase × Phase => shellSymmetrisedKernel α χ r f t q.1 q.2)
+          ((x, v), (x', v')) ((a, b), 0)‖ ≤
+        K * ((r ^ (-α - 1) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (2 - α)) * ‖a‖) +
+        K * ((r ^ (-α) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α)) * ‖b‖) := by
+  have hα1 : 1 < α := hα.1
+  have hα0 : 0 < α := by linarith
+  obtain ⟨B, hB0, Ls, hLs0, hBd, hLsd⟩ := shl_score_facts hbase
+  obtain ⟨L, hL0, hL⟩ := shg_shell1_lip hα1 hχ
+  obtain ⟨Cc, hCc0, hCc⟩ := shg_centre_lip hα hbase hχ hL0 hL
+  obtain ⟨CE, hCE0, hCE⟩ := shl_centre_field_le hα0 hbase hχ
+  have h1 : 0 ≤ Ls * 2 ^ α := mul_nonneg hLs0 (by positivity)
+  have h2 : 0 ≤ 2 * B * L := mul_nonneg (mul_nonneg (by norm_num) hB0) hL0
+  have h3 : 0 ≤ Ls * CE := mul_nonneg hLs0 hCE0
+  have h4 : 0 ≤ B * Cc := mul_nonneg hB0 hCc0
+  refine ⟨Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc, by linarith, ?_⟩
+  intro r hr hr1 t ht x v x' v' a b
+  have hpa : r ^ (-α) ≤ r ^ (-α - 1) := Real.rpow_le_rpow_of_exponent_ge hr hr1 (by linarith)
+  have hpb : r ^ (3 - α) ≤ r ^ (2 - α) := Real.rpow_le_rpow_of_exponent_ge hr hr1 (by linarith)
+  have hpos1 : 0 ≤ r ^ (-α) := Real.rpow_nonneg hr.le _
+  have hpos2 : 0 ≤ r ^ (3 - α) := Real.rpow_nonneg hr.le _
+  have hpos3 : 0 ≤ r ^ (2 - α) := Real.rpow_nonneg hr.le _
+  have hpos4 : 0 ≤ r ^ (-α - 1) := Real.rpow_nonneg hr.le _
+  have hD := msh_shell_differentiableAt hα hbase hχ hr ht ((x, v), (x', v'))
+  have hsplit : ((a, b), (0 : Phase)) =
+      (((a, 0) : Phase), (0 : Phase)) + (((0, b) : Phase), (0 : Phase)) := by
+    simp
+  have hXd : DifferentiableAt ℝ (fun y : Pos => shellSymmetrisedKernel α χ r f t (y, v) (x', v')) x :=
+    DifferentiableAt.comp (g := fun q : Phase × Phase => shellSymmetrisedKernel α χ r f t q.1 q.2)
+      (f := fun y : Pos => ((y, v), (x', v'))) x hD (by fun_prop)
+  have hYd : DifferentiableAt ℝ (fun w : Pos => shellSymmetrisedKernel α χ r f t (x, w) (x', v')) v :=
+    DifferentiableAt.comp (g := fun q : Phase × Phase => shellSymmetrisedKernel α χ r f t q.1 q.2)
+      (f := fun w : Pos => ((x, w), (x', v'))) v hD (by fun_prop)
+  have hxs := shg_partial_fst hD a
+  have hvs := shg_partial_snd hD b
+  have hΨB : ∀ w : Pos, ‖velocityScore f t (w, v)‖ ≤ B := fun w => hBd t ht (w, v)
+  have hqB : ‖velocityScore f t (x', v')‖ ≤ B := hBd t ht (x', v')
+  have hΨL : ∀ y : Pos, ‖velocityScore f t (y, v) - velocityScore f t (x, v)‖ ≤ Ls * ‖y - x‖ := by
+    intro y
+    have hpd : phaseDist (y, v) (x, v) ≤ ‖y - x‖ := by
+      have h := shl_phaseDist_le (y, v) (x, v)
+      simpa using h
+    exact (hLsd t ht (y, v) (x, v)).trans (mul_le_mul_of_nonneg_left hpd hLs0)
+  have hEb : ∀ y : Pos, ‖shellRieszField α χ r f t y‖ ≤ CE * r ^ (3 - α) := fun y => hCE r hr t ht y
+  -- velocity slot
+  have hV : ‖fderiv ℝ (fun w : Pos => shellSymmetrisedKernel α χ r f t (x, w) (x', v')) v b‖ ≤
+      (Ls * ((if ‖x - x'‖ ≤ 2 * r then 1 else 0) * (2 ^ α * r ^ (-α)) + CE * r ^ (3 - α))) * ‖b‖ := by
+    refine shg_slot_norm hYd (mul_nonneg hLs0 (by positivity)) ?_ b
+    refine Filter.Eventually.of_forall (fun w => ?_)
+    show ‖shellSymmetrisedKernel α χ r f t (x, w) (x', v') -
+        shellSymmetrisedKernel α χ r f t (x, v) (x', v')‖ ≤ _ * ‖w - v‖
+    rw [shg_kernel_eq, shg_kernel_eq, sub_sub_sub_cancel_right]
+    have hpd : phaseDist (x, w) (x, v) ≤ ‖w - v‖ := by
+      have h := shl_phaseDist_le (x, w) (x, v)
+      simpa using h
+    have hp : ‖velocityScore f t (x, w) - velocityScore f t (x, v)‖ ≤ Ls * ‖w - v‖ :=
+      (hLsd t ht (x, w) (x, v)).trans (mul_le_mul_of_nonneg_left hpd hLs0)
+    have hSE : ‖shellRieszKernel α χ r (x - x')‖ + ‖shellRieszField α χ r f t x‖ ≤
+        (if ‖x - x'‖ ≤ 2 * r then 1 else 0) * (2 ^ α * r ^ (-α)) + CE * r ^ (3 - α) :=
+      add_le_add (shg_ind_norm hα0 hχ hr _) (hEb x)
+    have hm := mul_le_mul hp hSE (add_nonneg (norm_nonneg _) (norm_nonneg _))
+      (mul_nonneg hLs0 (norm_nonneg _))
+    exact (shg_v_step).trans (le_of_le_of_eq hm (by ring))
+  have hK : 0 ≤ Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc := by linarith
+  have hind0 : (0 : ℝ) ≤ (if ‖x - x'‖ ≤ 2 * r then 1 else 0) := by split_ifs <;> norm_num
+  -- position slot, near case
+  have hXnear : ‖x - x'‖ ≤ 2 * r →
+      ‖fderiv ℝ (fun y : Pos => shellSymmetrisedKernel α χ r f t (y, v) (x', v')) x a‖ ≤
+        (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) *
+          ((r ^ (-α - 1) * 1 + r ^ (2 - α)) * ‖a‖) := by
+    intro hc
+    have hLc0 : 0 ≤ Ls * (2 ^ α * r ^ (-α)) + 2 * B * (L * r ^ (-α - 1)) +
+        Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α)) := by
+      have := mul_nonneg hLs0 (mul_nonneg (by positivity : (0:ℝ) ≤ 2 ^ α) hpos1)
+      have := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hB0) (mul_nonneg hL0 hpos4)
+      have := mul_nonneg hLs0 (mul_nonneg hCE0 hpos2)
+      have := mul_nonneg hB0 (mul_nonneg hCc0 hpos3)
+      linarith
+    have hloc : ∀ᶠ y in nhds x,
+        ‖shellSymmetrisedKernel α χ r f t (y, v) (x', v') -
+          shellSymmetrisedKernel α χ r f t (x, v) (x', v')‖ ≤
+          (Ls * (2 ^ α * r ^ (-α)) + 2 * B * (L * r ^ (-α - 1)) +
+            Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α))) * ‖y - x‖ := by
+      filter_upwards [Metric.ball_mem_nhds x hr] with y hy
+      have hyr : ‖y - x‖ ≤ r := by
+        have : dist y x < r := hy
+        rw [dist_eq_norm] at this
+        exact this.le
+      rw [shg_kernel_eq, shg_kernel_eq, sub_sub_sub_cancel_right]
+      have hS2 : ‖shellRieszKernel α χ r (y - x') - shellRieszKernel α χ r (x - x')‖ ≤
+          (L * r ^ (-α - 1)) * ‖y - x‖ := by
+        have := shg_shell_lip hL hr (y - x') (x - x')
+        rw [sub_sub_sub_cancel_right] at this
+        linarith
+      have hE2 : ‖shellRieszField α χ r f t y - shellRieszField α χ r f t x‖ ≤
+          (Cc * r ^ (2 - α)) * ‖y - x‖ := hCc r hr t ht y x hyr
+      exact shg_x_step (Ψ := fun w => velocityScore f t (w, v))
+        (Sf := fun w => shellRieszKernel α χ r (w - x'))
+        (Ef := fun w => shellRieszField α χ r f t w) (q := velocityScore f t (x', v'))
+        hB0 hLs0 hΨB hqB (hΨL y) (shg_shell_norm_le hα0 hχ hr _) hS2 (hEb y) hE2
+    have := (shg_slot_norm hXd hLc0 hloc a)
+    have h' := mul_le_mul_of_nonneg_right
+      (show Ls * (2 ^ α * r ^ (-α)) + 2 * B * (L * r ^ (-α - 1)) +
+          Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α)) ≤
+          (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) * (r ^ (-α - 1) * 1 + r ^ (2 - α)) by
+        nlinarith [mul_le_mul_of_nonneg_left hpa h1, mul_le_mul_of_nonneg_left hpb h3,
+          mul_nonneg h2 hpos4, mul_nonneg h4 hpos3, mul_nonneg h1 hpos3])
+      (norm_nonneg a)
+    linarith
+  -- position slot, far case
+  have hXfar : ¬ ‖x - x'‖ ≤ 2 * r →
+      ‖fderiv ℝ (fun y : Pos => shellSymmetrisedKernel α χ r f t (y, v) (x', v')) x a‖ ≤
+        (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) *
+          ((r ^ (-α - 1) * 0 + r ^ (2 - α)) * ‖a‖) := by
+    intro hc
+    have hδ : 0 < min r (‖x - x'‖ - 2 * r) := lt_min hr (by linarith [not_le.1 hc])
+    have hLf0 : 0 ≤ Ls * 0 + 2 * B * 0 + Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α)) := by
+      have := mul_nonneg hLs0 (mul_nonneg hCE0 hpos2)
+      have := mul_nonneg hB0 (mul_nonneg hCc0 hpos3)
+      linarith
+    have hloc : ∀ᶠ y in nhds x,
+        ‖shellSymmetrisedKernel α χ r f t (y, v) (x', v') -
+          shellSymmetrisedKernel α χ r f t (x, v) (x', v')‖ ≤
+          (Ls * 0 + 2 * B * 0 + Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α))) * ‖y - x‖ := by
+      filter_upwards [Metric.ball_mem_nhds x hδ] with y hy
+      have hyd : ‖y - x‖ < min r (‖x - x'‖ - 2 * r) := by
+        have : dist y x < min r (‖x - x'‖ - 2 * r) := hy
+        rwa [dist_eq_norm] at this
+      have hyr : ‖y - x‖ ≤ r := (lt_of_lt_of_le hyd (min_le_left _ _)).le
+      have hyf : ‖y - x‖ < ‖x - x'‖ - 2 * r := lt_of_lt_of_le hyd (min_le_right _ _)
+      have htri : ‖x - x'‖ ≤ ‖y - x‖ + ‖y - x'‖ := by
+        have h := norm_add_le (x - y) (y - x')
+        rw [sub_add_sub_cancel, norm_sub_rev x y] at h
+        exact h
+      have hzy : shellRieszKernel α χ r (y - x') = 0 :=
+        shg_shell_zero hα0 hχ hr (by linarith)
+      have hzx : shellRieszKernel α χ r (x - x') = 0 :=
+        shg_shell_zero hα0 hχ hr (by linarith [not_le.1 hc])
+      rw [shg_kernel_eq, shg_kernel_eq, sub_sub_sub_cancel_right]
+      have hS1 : ‖shellRieszKernel α χ r (y - x')‖ ≤ 0 := by rw [hzy, norm_zero]
+      have hS2 : ‖shellRieszKernel α χ r (y - x') - shellRieszKernel α χ r (x - x')‖ ≤
+          0 * ‖y - x‖ := by rw [hzy, hzx]; simp
+      exact shg_x_step (Ψ := fun w => velocityScore f t (w, v))
+        (Sf := fun w => shellRieszKernel α χ r (w - x'))
+        (Ef := fun w => shellRieszField α χ r f t w) (q := velocityScore f t (x', v'))
+        hB0 hLs0 hΨB hqB (hΨL y) hS1 hS2 (hEb y) (hCc r hr t ht y x hyr)
+    have := shg_slot_norm hXd hLf0 hloc a
+    have h' := mul_le_mul_of_nonneg_right
+      (show Ls * 0 + 2 * B * 0 + Ls * (CE * r ^ (3 - α)) + B * (Cc * r ^ (2 - α)) ≤
+          (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) * (r ^ (-α - 1) * 0 + r ^ (2 - α)) by
+        nlinarith [mul_le_mul_of_nonneg_left hpb h3, mul_nonneg h1 hpos3,
+          mul_nonneg h2 hpos3, mul_nonneg h4 hpos3])
+      (norm_nonneg a)
+    linarith
+  have hXfull : ‖fderiv ℝ (fun y : Pos => shellSymmetrisedKernel α χ r f t (y, v) (x', v')) x a‖ ≤
+      (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) *
+        ((r ^ (-α - 1) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (2 - α)) * ‖a‖) := by
+    by_cases hc : ‖x - x'‖ ≤ 2 * r
+    · rw [if_pos hc]; exact hXnear hc
+    · rw [if_neg hc]; exact hXfar hc
+  have hY : 0 ≤ r ^ (-α) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α) :=
+    add_nonneg (mul_nonneg hpos1 hind0) hpos2
+  have hVfin : (Ls * ((if ‖x - x'‖ ≤ 2 * r then 1 else 0) * (2 ^ α * r ^ (-α)) + CE * r ^ (3 - α))) *
+      ‖b‖ ≤ (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) *
+        ((r ^ (-α) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α)) * ‖b‖) := by
+    have hcoef : Ls * ((if ‖x - x'‖ ≤ 2 * r then 1 else 0) * (2 ^ α * r ^ (-α)) + CE * r ^ (3 - α)) ≤
+        (Ls * 2 ^ α + 2 * B * L + Ls * CE + B * Cc) *
+          (r ^ (-α) * (if ‖x - x'‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α)) := by
+      nlinarith [mul_nonneg h1 hpos2, mul_nonneg (add_nonneg h2 h4) hY,
+        mul_nonneg h3 (mul_nonneg hpos1 hind0)]
+    have := mul_le_mul_of_nonneg_right hcoef (norm_nonneg b)
+    linarith
+  rw [hsplit, map_add, ← hxs, ← hvs]
+  exact (norm_add_le _ _).trans (add_le_add hXfull (hV.trans hVfin))
+
+end RieszChaos.ProofsB

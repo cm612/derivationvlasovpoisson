@@ -1,0 +1,108 @@
+module
+
+public import RieszChaos.ProofsB.IndInt
+
+@[expose] public section
+
+/-!
+# Definitions and statements for `eq:independent` (`IndA`)
+
+Copies of the shell definitions `shlP`, `shlHint`, `shlGrad` of `ShlStatements` (not imported, since
+that file contains `sorry`), the shell estimates M1, M2, M3 packaged as propositions `IndM1`,
+`IndM2`, `IndM3` (hypotheses of the independence estimate), and the target `ind_independent`.
+-/
+
+open MeasureTheory Set Filter Topology
+open scoped InnerProduct InnerProductSpace
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+/-- The triangular average `p_r` of the shell kernel, started at time `s` (TeX eq:lag). -/
+noncomputable def shlP (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
+    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) : Phase → Phase → ℝ :=
+  micTriKernel T h (shellSymmetrisedKernel α χ r f) Φ s
+
+/-- `∫_0^h b_{s+u,r}(Φ z, Φ z') du = h · b̄_r` (TeX eq:lag). -/
+noncomputable def shlHint (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
+    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) (z z' : Phase) : ℝ :=
+  ∫ u in (0 : ℝ)..h,
+    shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+      (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')
+
+/-- The velocity derivative of `p_r(·, zj)` in the first variable, as a norm (TeX `|g_{ij}|`). -/
+noncomputable def shlGrad (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
+    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) (zi zj : Phase) : ℝ :=
+  ‖fderiv ℝ (fun w : Pos => shlP T h α χ r f Φ s (position zi, w) zj) (velocity zi)‖
+
+/-- Hypothesis M1 (TeX eq:shell): the pointwise bound `|p_r| ≤ C r^{-1+d}` and the two `L²` bounds
+`√h r^d` for both variables and for `h b̄`. Body of `shl_M1_sup` and `shl_M1_L2`. -/
+def IndM1 (α T d : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase) : Prop :=
+  (∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        ∀ z z' : Phase, |shlP T h α χ r f Φ s z z'| ≤ C * r ^ (-1 + d)) ∧
+  (∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        (∀ z : Phase, ∫⁻ z', ENNReal.ofReal (shlP T h α χ r f Φ s z z' ^ 2) ∂(vlasovMeasure f s)
+            ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) ∧
+        (∀ z' : Phase, ∫⁻ z, ENNReal.ofReal (shlP T h α χ r f Φ s z z' ^ 2) ∂(vlasovMeasure f s)
+            ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))) ∧
+        (∀ z : Phase, ∫⁻ z', ENNReal.ofReal (shlHint T h α χ r f Φ s z z' ^ 2)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C ^ 2 * h * r ^ (2 * d))))
+
+/-- Hypothesis M2 (TeX eq:weighted): the weighted visit bound for `|K|` against the second particle.
+Body of `shl_M2_weighted`. -/
+def IndM2 (α T d : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase) : Prop :=
+  ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+    ∀ r h s u : ℝ, 0 < r → r ≤ h → 0 < h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+      0 ≤ u → u ≤ h → ∀ (ζ : Pos) (zi : Phase),
+      ∫⁻ zj, ENNReal.ofReal
+          (Set.indicator {zj : Phase | ‖position (Φ (s + u) s zi) - position (Φ (s + u) s zj)‖ ≤ 2 * r}
+            (fun zj => ‖rieszKernel α (position zj - ζ)‖) zj)
+        ∂(vlasovMeasure f s)
+        ≤ ENNReal.ofReal (C * r ^ 3 * (r + u) ^ (-2 + d))
+
+/-- Hypothesis M3 (TeX eq:grad): differentiability of `p_r(·, zj)` in the velocity of the first
+variable, the `L¹` and `L²` bounds on the gradient, and the weighted gradient bound. Bodies of
+`shl_M3_grad` and `shl_M3_weighted`. -/
+def IndM3 (α T d : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase) : Prop :=
+  (∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        (∀ zi zj : Phase, DifferentiableAt ℝ
+            (fun w : Pos => shlP T h α χ r f Φ s (position zi, w) zj) (velocity zi)) ∧
+        (∀ zi : Phase, ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C * h ^ 2 * r ^ d)) ∧
+        (∀ zi : Phase, ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj ^ 2)
+            ∂(vlasovMeasure f s) ≤ ENNReal.ofReal (C ^ 2 * h ^ 3 * r ^ (2 * (-1 + d))))) ∧
+  (∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ r h s : ℝ, 0 < r → r ≤ 1 → r ≤ h → h ≤ h₀ → s ∈ Set.Icc (0 : ℝ) T →
+        ∀ (zi : Phase) (ζ : Pos),
+        (0 < d → ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj *
+            ‖rieszKernel α (position zj - ζ)‖) ∂(vlasovMeasure f s)
+              ≤ ENNReal.ofReal (C * r ^ d)) ∧
+        (d = 0 → ∫⁻ zj, ENNReal.ofReal (shlGrad T h α χ r f Φ s zi zj *
+            ‖rieszKernel α (position zj - ζ)‖) ∂(vlasovMeasure f s)
+              ≤ ENNReal.ofReal (C * (1 + |Real.log r|))))
+
+/-- **eq:independent (target).** For `N ≥ 2`, any particle flow `S`, `0 < r ≤ h ≤ h₀ ≤ 1`,
+`0 < b ≤ 1` and `s ∈ [0,T]`, the `L¹(G_s)` norm of the transport derivative of the clamped shell
+average plus its drift term is bounded by
+`C (h^{-1/2} r^d + N h² r^d b^{1+d} + N^{-1/2} h^{3/2} r^{-1+d} b^{-1/2+d})`. -/
+theorem ind_independent {α T d : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    (hα : IsRieszExponent α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
+    (hχ : SmoothCutoff χ) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)
+    (hM1 : IndM1 α T d χ f Φ) (hM2 : IndM2 α T d χ f Φ) (hM3 : IndM3 α T d χ f Φ) :
+    ∃ h₀ : ℝ, 0 < h₀ ∧ h₀ ≤ 1 ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ N : ℕ, 2 ≤ N → ∀ S : ℝ → Config N → Config N, IsRieszParticleFlow α S →
+        ∀ r h b s : ℝ, 0 < r → r ≤ h → h ≤ h₀ → 0 < b → b ≤ 1 → s ∈ profileTimeInterval T →
+        configL1Norm f s (fun Z : Config N =>
+            particleTransportDerivative T S
+                (mshPClamp T h (shellSymmetrisedKernel α χ r f) Φ) s Z +
+              pairKernelAverage (shellSymmetrisedKernel α χ r f s) Z) ≤
+          C * (h ^ (-(1 / 2 : ℝ)) * r ^ d + N * h ^ 2 * r ^ d * b ^ (1 + d) +
+            (N : ℝ) ^ (-(1 / 2 : ℝ)) * h ^ (3 / 2 : ℝ) * r ^ (-1 + d) * b ^ (-1 / 2 + d)) := by
+  sorry
+
+end RieszChaos.ProofsB

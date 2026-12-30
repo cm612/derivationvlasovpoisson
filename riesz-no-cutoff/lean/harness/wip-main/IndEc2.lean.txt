@@ -1,0 +1,84 @@
+module
+
+public import RieszChaos.ProofsB.IndEc1
+public import RieszChaos.ProofsB.ShlPointB
+public import RieszChaos.ProofsB.IndEbGrad
+
+@[expose] public section
+
+/-!
+# IND-E(c,d) helpers (`IndEc2`)
+
+* `indec_fderiv_slice_le`: `|∂_u f_s(p,·)(w)| ≤ B f_s(p,w) |u|` (bounded score).
+* `indec_ind_g_bound`: `‖g(z,z') v‖ ≤ C_D |v|` from a bound on the joint derivative of `shlP`.
+* `indec_f_integrable`: `f_s` is Lebesgue integrable on phase space.
+-/
+
+open MeasureTheory ProbabilityTheory Set Filter Topology
+open scoped ENNReal InnerProductSpace
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+/-- The velocity derivative of the density is bounded by `B f |u|` (bounded score). -/
+theorem indec_fderiv_slice_le {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase : BaseProfile α T f) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ s ∈ profileTimeInterval T, ∀ p w u : Pos,
+      ‖fderiv ℝ (fun v : Pos => f s (p, v)) w u‖ ≤ B * f s (p, w) * ‖u‖ := by
+  obtain ⟨B, hB0, _, _, hBd, _⟩ := shl_score_facts hbase
+  refine ⟨B, hB0, fun s hs p w u => ?_⟩
+  have hpos : 0 < f s (p, w) := hbase.positive s hs (p, w)
+  have hdiffF : Differentiable ℝ (fun z : Phase => f s z) :=
+    (hbase.schwartz.contDiff s hs).differentiable (by simp)
+  have hFd : DifferentiableAt ℝ (fun v : Pos => f s (p, v)) w :=
+    (hdiffF (p, w)).comp w ((differentiableAt_const p).prodMk differentiableAt_id)
+  have hlog : HasFDerivAt (fun v : Pos => Real.log (f s (p, v)))
+      ((f s (p, w))⁻¹ • fderiv ℝ (fun v : Pos => f s (p, v)) w) w :=
+    hFd.hasFDerivAt.log (ne_of_gt hpos)
+  have hinner : inner ℝ (velocityScore f s (p, w)) u
+      = fderiv ℝ (fun v : Pos => Real.log (f s (p, v))) w u := by
+    rw [velocityScore_of_pos f s (p, w) hpos]
+    unfold gradient
+    rw [InnerProductSpace.toDual_symm_apply]
+  have hkey : fderiv ℝ (fun v : Pos => f s (p, v)) w u
+      = f s (p, w) * fderiv ℝ (fun v : Pos => Real.log (f s (p, v))) w u := by
+    rw [hlog.fderiv, smul_apply, smul_eq_mul]
+    field_simp
+  have hsc : |fderiv ℝ (fun v : Pos => Real.log (f s (p, v))) w u| ≤ B * ‖u‖ := by
+    have h1 := abs_real_inner_le_norm (velocityScore f s (p, w)) u
+    rw [hinner] at h1
+    exact h1.trans (mul_le_mul_of_nonneg_right (hBd s hs (p, w)) (norm_nonneg _))
+  rw [hkey, norm_mul, Real.norm_of_nonneg hpos.le, Real.norm_eq_abs]
+  calc f s (p, w) * |fderiv ℝ (fun v : Pos => Real.log (f s (p, v))) w u|
+      ≤ f s (p, w) * (B * ‖u‖) := mul_le_mul_of_nonneg_left hsc hpos.le
+    _ = B * f s (p, w) * ‖u‖ := by ring
+
+/-- A bound on the joint derivative of `shlP` gives the bound `‖g(z,z') v‖ ≤ C ‖v‖`. -/
+theorem indec_ind_g_bound {α T h r : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    {χ : ℝ → ℝ} {s : ℝ} (hG : Differentiable ℝ (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2))
+    {CD : ℝ} (hCD : ∀ w : Phase × Phase,
+      ‖fderiv ℝ (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) w‖ ≤ CD)
+    (z z' : Phase) (v : Pos) :
+    ‖ind_g T h α χ r f Φ s z z' v‖ ≤ CD * ‖v‖ := by
+  rw [indd_ind_g_eq hG z z' v]
+  have h1 := (fderiv ℝ (fun q : Phase × Phase => shlP T h α χ r f Φ s q.1 q.2) (z, z')).le_opNorm
+    (((0 : Pos), v), (0 : Phase))
+  have h3 : ‖((((0 : Pos), v) : Phase), (0 : Phase))‖ = ‖v‖ := by simp
+  rw [h3] at h1
+  exact h1.trans (mul_le_mul_of_nonneg_right (hCD _) (norm_nonneg _))
+
+/-- The density `f_s` is integrable on phase space. -/
+theorem indec_f_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) {s : ℝ}
+    (hs : s ∈ profileTimeInterval T) : Integrable (f s) volume := by
+  have hprob := hbase.isProbabilityMeasure_vlasovMeasure hframe hs
+  have h1 : ∫⁻ z, ENNReal.ofReal (f s z) ∂(volume : Measure Phase) = 1 := by
+    have := measure_univ (μ := vlasovMeasure f s)
+    unfold vlasovMeasure at this
+    rwa [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at this
+  refine ⟨(hbase.schwartz.contDiff s hs).continuous.aestronglyMeasurable, ?_⟩
+  rw [hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun z => (hbase.positive s hs z).le),
+    h1]
+  exact ENNReal.one_lt_top
+
+end RieszChaos.ProofsB

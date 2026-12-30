@@ -1,0 +1,61 @@
+module
+
+public import ChaosF.Section4.StepDefs
+public import ChaosF.Section4.Proofs.PrcPairA
+
+/-! # Part F, Section 4: pair and tuple probabilities for the prices (P1, `S:prices`)
+
+For a pair of marks `z, z'` at the start of a step, the probability that the pair is close,
+`pr ≤ r` and `pu ≤ u`, is at most `C L^m h r² u⁴` (text L3518-3600).  These are the statements
+used for `near_prices` and `inner_prices`: the bound is uniform in the speed-bounded first mark
+`z`, and the tuple version conditions on the shared first label. -/
+
+@[expose] public section
+
+namespace ChaosF.Proofs
+
+open MeasureTheory Set
+open scoped ENNReal
+
+open ChaosF
+
+/-- **Pair probability** (P1).  For a mark `z` of speed at most `L²`, and `ε ≤ r ≤ 1`, `r/h ≤ u ≤ 4L²`,
+the law at the start of the step gives the pair the bound `C L^m h r² u⁴`. -/
+theorem prc_pair_prob (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ I : Step N, I.Scales → I.InTime T → ∀ (back : Bool) (z : Phase), ‖z.2‖ ≤ logScale N ^ 2 →
+      ∀ r u : ℝ, E.ε N ≤ r → r ≤ 1 → r / I.h ≤ u → u ≤ 4 * logScale N ^ 2 →
+        RepulsiveChaos.markLaw E.f (I.from' back)
+          {z' | ‖z'.2‖ ≤ logScale N ^ 2 ∧ I.pr E back z z' ≤ r ∧ I.pu E back z z' ≤ u}
+          ≤ ENNReal.ofReal (C * logScale N ^ m * (I.h * r ^ 2 * u ^ 4)) := by
+  sorry
+
+/-- **Pair probability for two copies** (P1, pairs of labels): the product of two copies of the
+start law gives the pair the same bound. -/
+theorem prc_pair_two (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ I : Step N, I.Scales → I.InTime T → ∀ back : Bool,
+      ∀ r u : ℝ, E.ε N ≤ r → r ≤ 1 → r / I.h ≤ u → u ≤ 4 * logScale N ^ 2 →
+        (Measure.pi fun _ : Fin 2 => RepulsiveChaos.markLaw E.f (I.from' back))
+          {w : Fin 2 → Phase | ‖(w 0).2‖ ≤ logScale N ^ 2 ∧ ‖(w 1).2‖ ≤ logScale N ^ 2 ∧
+            I.pr E back (w 0) (w 1) ≤ r ∧ I.pu E back (w 0) (w 1) ≤ u}
+          ≤ ENNReal.ofReal (C * logScale N ^ m * (I.h * r ^ 2 * u ^ 4)) := by
+  sorry
+
+/-- **Tuple probability** (P1, two pairs sharing the first label): under three copies of the start
+law, with the first mark of speed at most `L²`, the two pairs `(w 0, w 1)` and `(w 0, w 2)` have
+the product bound `(C L^m)² (h r² u⁴)(h r'² u'⁴)`. -/
+theorem prc_pair_tuple (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ I : Step N, I.Scales → I.InTime T → ∀ back : Bool,
+      ∀ r u r' u' : ℝ, E.ε N ≤ r → r ≤ 1 → r / I.h ≤ u → u ≤ 4 * logScale N ^ 2 →
+        E.ε N ≤ r' → r' ≤ 1 → r' / I.h ≤ u' → u' ≤ 4 * logScale N ^ 2 →
+        (Measure.pi fun _ : Fin 3 => RepulsiveChaos.markLaw E.f (I.from' back))
+          {w : Fin 3 → Phase | ‖(w 0).2‖ ≤ logScale N ^ 2 ∧
+            (‖(w 1).2‖ ≤ logScale N ^ 2 ∧ I.pr E back (w 0) (w 1) ≤ r ∧ I.pu E back (w 0) (w 1) ≤ u) ∧
+            (‖(w 2).2‖ ≤ logScale N ^ 2 ∧ I.pr E back (w 0) (w 2) ≤ r' ∧ I.pu E back (w 0) (w 2) ≤ u')}
+          ≤ ENNReal.ofReal ((C * logScale N ^ m) ^ 2 *
+              ((I.h * r ^ 2 * u ^ 4) * (I.h * r' ^ 2 * u' ^ 4))) := by
+  sorry
+
+end ChaosF.Proofs

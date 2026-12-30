@@ -1,0 +1,41 @@
+module
+
+public import RieszChaos.ProofsB.SwiGradC
+public import RieszChaos.Setting.Linearised
+
+/-!
+# S8(ii): the velocity derivative of the switch cutoff (statement only)
+
+For `|v_i| ≤ N^η` and all marks `zk`, the cutoff `C_ik = switchC χ` is differentiable in `v_i`, and
+`∫_{|Y| ≤ 1} |∂_{v_i} C_ik| |x_i - x_k|^{-2+d} f_s dz_k ≤ C N^η b`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos
+
+/-- **S8(ii).** For every `η > 0` there is `C` such that for all large `N`, all marks `zi` with
+`|v_i| ≤ N^η`, and all `zk`, the cutoff is differentiable in `v_i`, and the weighted integral over
+`|x_i - x_k| ≤ 1` is at most `C N^η b`. -/
+theorem swi_meanK_grad (row : ScalesRow) (hrow : IsSignScaleRow row)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {d : ℝ} (hd0 : 0 ≤ d) (hd : d < 1 / 2)
+    (f : ℝ → Phase → ℝ) (s : ℝ) (F : Pos → ℝ)
+    (hF0 : ∀ v : Pos, 0 ≤ F v) (hFb : ∃ M : ℝ, ∀ v : Pos, F v ≤ M)
+    (hFint : Integrable (fun v : Pos => (1 + ‖v‖) * F v))
+    (hfF : ∀ z : Phase, f s z ≤ F (velocity z)) :
+    ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ zi : Phase,
+      ‖velocity zi‖ ≤ (N : ℝ) ^ η →
+        (∀ zk : Phase, DifferentiableAt ℝ
+            (fun w : Pos => switchC χ row N (position zi, w) zk) (velocity zi)) ∧
+        ∫⁻ zk, Set.indicator {zk : Phase | ‖position zi - position zk‖ ≤ 1}
+            (fun zk => ENNReal.ofReal
+              (‖fderiv ℝ (fun w : Pos => switchC χ row N (position zi, w) zk) (velocity zi)‖ *
+                ‖position zi - position zk‖ ^ (-2 + d))) zk ∂(vlasovMeasure f s)
+          ≤ ENNReal.ofReal (C * (N : ℝ) ^ η * signB row N) := by
+  sorry
+
+end RieszChaos.ProofsB

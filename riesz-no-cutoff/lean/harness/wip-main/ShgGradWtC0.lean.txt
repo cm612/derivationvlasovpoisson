@@ -1,0 +1,155 @@
+module
+
+public import RieszChaos.ProofsB.ShlVisit2
+public import RieszChaos.ProofsB.ShgL2Ton
+
+/-!
+# Uniform centring bound for the Riesz weight (M3 (d) ingredient)
+
+`∫ ‖rieszKernel α (pos z − ζ)‖ dμ_s ≤ C0` uniformly in `ζ` and `s ∈ [0,T]`, from the
+one-radius visit bound `μ_s {‖pos − ζ‖ ≤ b} ≤ C1 b³` (with `Φ_{s,s} = id`) and a dyadic
+decomposition of `‖y‖^{-α}` on `‖y‖ ≤ 1`, using `α < 3`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Set Filter Topology
+
+namespace RieszChaos.ProofsB
+
+open RieszChaos RieszChaos.Proofs
+
+lemma shg_pow_half_rpow (α : ℝ) (n : ℕ) :
+    ((1 / 2 : ℝ) ^ (n + 1)) ^ (-α) = (2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ n := by
+  have e : (1 / 2 : ℝ) ^ (n + 1) = (2 : ℝ) ^ (-((n + 1 : ℕ) : ℝ)) := by
+    rw [Real.rpow_neg (by norm_num), Real.rpow_natCast, one_div, inv_pow]
+  have e2 : (-((n + 1 : ℕ) : ℝ)) * (-α) = α + α * (n : ℝ) := by push_cast; ring
+  rw [e, ← Real.rpow_mul (by norm_num), e2, Real.rpow_add (by norm_num),
+    Real.rpow_mul (by norm_num), Real.rpow_natCast]
+
+lemma shg_half_pow_cube (k : ℕ) : ((1 / 2 : ℝ) ^ k) ^ 3 = (1 / 8 : ℝ) ^ k := by
+  rw [← pow_mul, show k * 3 = 3 * k from mul_comm _ _, pow_mul]; norm_num
+
+lemma shg_dyadic_pt (α : ℝ) (hα : 0 < α) (y : Pos) (hy : y ≠ 0) (hy1 : ‖y‖ ≤ 1) :
+    ∃ n : ℕ, ‖rieszKernel α y‖ ≤ (2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ n ∧ ‖y‖ ≤ (1 / 2 : ℝ) ^ n := by
+  have hyp : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  obtain ⟨n, hn1, hn2⟩ := exists_nat_pow_near (x := 1 / ‖y‖) (y := (2 : ℝ))
+    ((one_le_div hyp).2 hy1) one_lt_two
+  refine ⟨n, ?_, ?_⟩
+  · rw [norm_rieszKernel α hy]
+    have hlo : (1 / 2 : ℝ) ^ (n + 1) < ‖y‖ := by
+      rw [one_div, inv_pow]
+      have h3 : (1 : ℝ) < (2 : ℝ) ^ (n + 1) * ‖y‖ := by
+        have := (div_lt_iff₀ hyp).1 hn2
+        linarith
+      rw [inv_lt_iff_one_lt_mul₀ (by positivity)]
+      linarith
+    have hpow := Real.rpow_le_rpow_of_nonpos (by positivity) hlo.le (show -α ≤ 0 by linarith)
+    rw [shg_pow_half_rpow α n] at hpow
+    exact hpow
+  · have h1 : (2 : ℝ) ^ n * ‖y‖ ≤ 1 := (le_div_iff₀ hyp).1 hn1
+    rw [one_div_pow, le_div_iff₀ (by positivity)]
+    linarith
+
+set_option maxHeartbeats 800000 in
+lemma shg_centre_bound {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+    (hα0 : 0 < α) (hα3 : α < 3) (hbase : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ) :
+    ∃ C0 : ℝ, 0 ≤ C0 ∧ ∀ s ∈ profileTimeInterval T, ∀ ζ : Pos,
+      ∫⁻ z, ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖) ∂(vlasovMeasure f s) ≤
+        ENNReal.ofReal C0 := by
+  obtain ⟨C1, hC10, hC1⟩ := shl_one_radius_bound hbase hframe
+  have h2a : (2 : ℝ) ^ α < 8 := by
+    calc (2 : ℝ) ^ α < (2 : ℝ) ^ (3 : ℝ) := Real.rpow_lt_rpow_of_exponent_lt (by norm_num) hα3
+      _ = 8 := by rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]; norm_num
+  have hq0 : 0 ≤ (2 : ℝ) ^ α * (1 / 8) := by positivity
+  have hq1 : (2 : ℝ) ^ α * (1 / 8) < 1 := by linarith
+  have hsum : Summable (fun k : ℕ => ((2 : ℝ) ^ α * C1) * ((2 : ℝ) ^ α * (1 / 8)) ^ k) :=
+    (summable_geometric_of_lt_one hq0 hq1).mul_left _
+  refine ⟨1 + (2 : ℝ) ^ α * C1 * (1 - (2 : ℝ) ^ α * (1 / 8))⁻¹, ?_, ?_⟩
+  · have : 0 < (1 - (2 : ℝ) ^ α * (1 / 8))⁻¹ := inv_pos.2 (by linarith)
+    have := mul_nonneg (mul_nonneg (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ α) hC10) this.le
+    linarith
+  intro s hs ζ
+  haveI := hbase.isProbabilityMeasure_vlasovMeasure hframe hs
+  have hid : ∀ z : Phase, Φ s s z = z := fun z => hframe.characteristics.identity s hs z
+  have hball : ∀ k : ℕ, vlasovMeasure f s {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k} ≤
+      ENNReal.ofReal (C1 * ((1 / 2 : ℝ) ^ k) ^ 3) := by
+    intro k
+    have := hC1 s hs s hs ζ ((1 / 2 : ℝ) ^ k) (by positivity)
+    simpa only [hid] using this
+  have hBm : ∀ k : ℕ, MeasurableSet {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k} :=
+    fun k => measurableSet_le ((measurable_fst.sub_const ζ).norm) measurable_const
+  have hpt : ∀ z : Phase, ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖) ≤
+      1 + ∑' k : ℕ, ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+        {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z := by
+    intro z
+    by_cases hy : position z - ζ = 0
+    · rw [hy, rieszKernel, if_pos rfl, norm_zero, ENNReal.ofReal_zero]
+      exact zero_le
+    have hyp : 0 < ‖position z - ζ‖ := norm_pos_iff.mpr hy
+    by_cases h1 : 1 < ‖position z - ζ‖
+    · have hle : ‖rieszKernel α (position z - ζ)‖ ≤ 1 := by
+        rw [norm_rieszKernel α hy]
+        exact Real.rpow_le_one_of_one_le_of_nonpos h1.le (by linarith)
+      calc ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖) ≤ ENNReal.ofReal 1 :=
+            ENNReal.ofReal_le_ofReal hle
+        _ = 1 := ENNReal.ofReal_one
+        _ ≤ _ := le_self_add
+    · obtain ⟨n, hn1, hn2⟩ := shg_dyadic_pt α hα0 (position z - ζ) hy (not_lt.1 h1)
+      have hmem : z ∈ {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ n} := hn2
+      have hterm : ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ n) *
+          {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ n}.indicator (fun _ => (1 : ENNReal)) z =
+          ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ n) := by
+        rw [Set.indicator_of_mem hmem, mul_one]
+      calc ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖)
+          ≤ ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ n) := ENNReal.ofReal_le_ofReal hn1
+        _ = _ := hterm.symm
+        _ ≤ ∑' k : ℕ, ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+            {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z :=
+          (ENNReal.le_tsum (f := fun k : ℕ => ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+            {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z) n)
+        _ ≤ _ := le_add_self
+  have hmeasT : ∀ k : ℕ, Measurable (fun z : Phase =>
+      ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+        {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z) :=
+    fun k => (measurable_const.indicator (hBm k)).const_mul _
+  have hterm_bound : ∀ k : ℕ, ∫⁻ z, ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+      {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z
+      ∂(vlasovMeasure f s) ≤ ENNReal.ofReal ((2 : ℝ) ^ α * C1 * ((2 : ℝ) ^ α * (1 / 8)) ^ k) := by
+    intro k
+    rw [lintegral_const_mul _ (measurable_const.indicator (hBm k)),
+      lintegral_indicator_const (hBm k), one_mul]
+    calc ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+          vlasovMeasure f s {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}
+        ≤ ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+          ENNReal.ofReal (C1 * ((1 / 2 : ℝ) ^ k) ^ 3) := by
+          gcongr; exact hball k
+      _ = ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k * (C1 * ((1 / 2 : ℝ) ^ k) ^ 3)) := by
+          exact (ENNReal.ofReal_mul (by positivity)).symm
+      _ = ENNReal.ofReal ((2 : ℝ) ^ α * C1 * ((2 : ℝ) ^ α * (1 / 8)) ^ k) := by
+          congr 1
+          rw [shg_half_pow_cube k, mul_pow]
+          ring
+  have hT : ∑' k : ℕ, ENNReal.ofReal ((2 : ℝ) ^ α * C1 * ((2 : ℝ) ^ α * (1 / 8)) ^ k) =
+      ENNReal.ofReal ((2 : ℝ) ^ α * C1 * (1 - (2 : ℝ) ^ α * (1 / 8))⁻¹) := by
+    rw [← ENNReal.ofReal_tsum_of_nonneg
+      (fun k => mul_nonneg (mul_nonneg (by positivity) hC10) (pow_nonneg hq0 k)) hsum,
+      tsum_mul_left, tsum_geometric_of_lt_one hq0 hq1]
+  calc ∫⁻ z, ENNReal.ofReal (‖rieszKernel α (position z - ζ)‖) ∂(vlasovMeasure f s)
+      ≤ ∫⁻ z, (1 + ∑' k : ℕ, ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+          {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z)
+          ∂(vlasovMeasure f s) := lintegral_mono hpt
+    _ = 1 + ∑' k : ℕ, ∫⁻ z, ENNReal.ofReal ((2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ k) *
+          {z : Phase | ‖position z - ζ‖ ≤ (1 / 2 : ℝ) ^ k}.indicator (fun _ => (1 : ENNReal)) z
+          ∂(vlasovMeasure f s) := by
+        rw [lintegral_add_left measurable_const, lintegral_tsum (fun k => (hmeasT k).aemeasurable),
+          lintegral_const, measure_univ, mul_one]
+    _ ≤ 1 + ∑' k : ℕ, ENNReal.ofReal ((2 : ℝ) ^ α * C1 * ((2 : ℝ) ^ α * (1 / 8)) ^ k) :=
+        add_le_add le_rfl (ENNReal.tsum_le_tsum hterm_bound)
+    _ = ENNReal.ofReal (1 + (2 : ℝ) ^ α * C1 * (1 - (2 : ℝ) ^ α * (1 / 8))⁻¹) := by
+        rw [hT, ENNReal.ofReal_add zero_le_one (by
+          have : 0 < (1 - (2 : ℝ) ^ α * (1 / 8))⁻¹ := inv_pos.2 (by linarith)
+          have := mul_nonneg (mul_nonneg (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ α) hC10) this.le
+          linarith), ENNReal.ofReal_one]
+
+end RieszChaos.ProofsB
