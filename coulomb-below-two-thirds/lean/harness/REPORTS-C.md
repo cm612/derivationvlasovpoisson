@@ -3498,3 +3498,7 @@ Part B, M3.DriftHyp. mthree_drift_pointwise retains the initial kernel term in a
 ### 2026-12-30 15:37 UTC — Bound the time integral of the spatial majorant
 
 Part B, M3.SpatialTime. mthree_spatial_time gives a uniform cap, interval integrability and the h times cap estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:37 UTC — Establish uniform bounds for the marked derivatives
+
+Part B, M3.MarkUniform. The estimates apply to the base mark and the opposite mark with the same envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
