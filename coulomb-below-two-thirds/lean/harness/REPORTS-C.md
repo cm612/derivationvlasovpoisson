@@ -3354,3 +3354,7 @@ Part B, M3.ComposeBilinear. mthree_norm_bilinear_jets retains the exact power L^
 ### 2026-12-30 15:16 UTC — Derive measurability for time slices of iterated phase derivatives
 
 Part B, M3.IntegralMeasurable. mthree_interval_integral_measurable_jets gives the exact hypotheses for differentiating triangular and drift primitives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Dominate the two terms of the primitive drift
+
+Part B, M3.DriftEnvelope. mthree_drift_second_le absorbs the instantaneous term in the common second derivative bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
