@@ -3270,3 +3270,7 @@ Part B, M3.MarkVelocity. mthree_marked_velocity_jets hq sourceJ w bounds each re
 ### 2026-12-30 15:07 UTC — Bound shell force derivatives with exact support
 
 Part B, M3.KernelJets. mthree_kernel_jet_bounds hχ m gives every finite order by scaling the unit shell. Derivatives vanish outside 2r. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Control centring field derivatives through third order
+
+Part B, M3.KernelFieldJets. mthree_field_jets_base hf hχ gains the full shell volume r³ using the spatial density bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
