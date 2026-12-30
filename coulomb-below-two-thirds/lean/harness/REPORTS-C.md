@@ -3322,3 +3322,7 @@ Part B, M3.MarkNested. MarkNested converts the iterated derivative bounds into t
 ### 2026-12-30 15:11 UTC — Apply the jet estimates to triangular and drift integrals
 
 Part B, M3.IntegralPrimitive. mthree_triangular_integral_jets and mthree_drift_integral_jets include the instantaneous endpoint in the drift estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:12 UTC — Make the square row uniform through the Coulomb endpoint
+
+Part B, M3.RowSquare. mthree_grad_l2 hf hα hχ hΦ hK puts the horizon and constant before d and allows 0 ≤ d ≤ 2−α. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
