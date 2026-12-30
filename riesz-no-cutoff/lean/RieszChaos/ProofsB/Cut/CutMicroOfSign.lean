@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.CutMicroEnd
+public import RieszChaos.ProofsB.Cut.ClipFinal
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -171,7 +171,6 @@ theorem cut_micro_of_sign
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
-    (h8a : cut_E0 → cut_E6b → cut_E7 → cut_E8source → cut_E8a)
     (h8b : cut_E8b)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_coulomb_pointwise)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_upper)
@@ -179,7 +178,7 @@ theorem cut_micro_of_sign
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed := hsigned hsign
   have raw := h6b (htransport htrans) h0 (h3 htrans) (h4 h2) (h5 signed h1 h2) (h6a signed h1)
-  have clipped := h8a h0 raw (h7 signed h1 h2) hsource
+  have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   refine ⟨?_, ?_, h8d h0 clipped h8b⟩
   · intro T f hf S hS
     obtain ⟨P,hm,ht,hb,hi,he⟩ := h8c h0 clipped h8b hf S hS
