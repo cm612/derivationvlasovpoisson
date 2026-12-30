@@ -85,3 +85,11 @@ Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. T
 
 ## 2026-12-30 16:45 UTC: definition of the second path in `exactCoulomb_leading_limits` corrected (orchestrator)
 `exactCoulombLeadingSecondPath` (ProofsB/ExactCoulombLeadingLimits.lean) evaluates the kernels `Pkernel N 0 t` at `t = u / ℓ_N`, `u ≤ M`. For the finitely many small `N` with `M / ℓ_N > T0` these times are outside `[0,T0]`, where the structure `ExactCoulombOperators` says nothing; for a non-measurable choice there the path is not measurable in `Z`, and `TendstoInDistribution`, which requires measurability for every `N`, is false. The definition now returns the zero path unless `0 < ℓ_N` and `M / ℓ_N ≤ T0`, exactly as `softSecondPathWithin` in `theorem_soft`. The condition depends on `N` only and holds for all large `N`; the mathematical content is unchanged. The text of the theorem and of its conclusion is unchanged.
+
+## 2026-12-30 17:13 UTC — lemma_mid and exactCoulomb_leading_limits closed; 9 statements with a direct sorry
+
+- `lemma_mid` (Team C, `ProofsB/M3`) is installed in `Estimates/Mid.lean`.
+- `exactCoulomb_leading_limits` (TeX 3367–3369) is proved: folder `ProofsB/Lead` (133 files). The definitions moved to `ProofsB/ExactCoulombLeadingDefs.lean`, unchanged apart from the corrected second path (entry above). Route: splitting of the regularised generator with a uniform horizon, Hilbert–Schmidt limits of the kernels, characteristic-function CLT for degenerate pair sums, fourth-moment moduli, joint tightness.
+- First lemmas for `corollary_zero` (`ProofsB/Zero`): smooth envelope, propagation of flatness with flow derivatives of every order, total-variation coupling, conditional reduction.
+- Team B: three S11 regularity fields (`ProofsB/S11/Fields`) merged.
+- Checks: full build (25773 jobs) exit 0; axiom audit of all 3608 modules in 24 parts: no declared or non-standard axiom; direct sorry in lemma_sign, lemma_micro_symbol, lemma_micro_subcritical, lemma_micro_coulomb, theorem_soft and the four corollary_zero nodes; 23 declarations depend on them. All 3718 declarations outside `ProofsB` have their text unchanged against 8c02c360.
