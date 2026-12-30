@@ -3402,3 +3402,7 @@ Part B, M3.SpatialMass. mthree_spatial_l1 hf hα hχ hΦ hC gives scale h r^d do
 ### 2026-12-30 15:23 UTC — Control the three spatial integrals at the required scales
 
 Part B, M3.SpatialRows. mthree_spatial_rows hf hα hχ hΦ hC gives both squared rows and the mixed derivative column under one constant. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:24 UTC — Define the common velocity envelope and its four moment bounds
+
+Part B, M3.MomentBounds. mthree_moment_envelope is the time integral of the velocity majorant. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
