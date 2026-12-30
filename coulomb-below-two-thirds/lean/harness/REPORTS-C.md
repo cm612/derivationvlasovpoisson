@@ -3274,3 +3274,7 @@ Part B, M3.KernelJets. mthree_kernel_jet_bounds hχ m gives every finite order b
 ### 2026-12-30 15:07 UTC — Control centring field derivatives through third order
 
 Part B, M3.KernelFieldJets. mthree_field_jets_base hf hχ gains the full shell volume r³ using the spatial density bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Bound the velocity score and its first three derivatives
+
+Part B, M3.KernelScoreJets. mthree_score_jets hf uses the strong logarithmic derivatives, including the order-zero score itself. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
