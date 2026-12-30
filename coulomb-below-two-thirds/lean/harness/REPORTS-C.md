@@ -3670,3 +3670,7 @@ Part B, Cut.PackRecurrence. cut_pack_recur uses only the lower-order signed pack
 ### 2026-12-30 15:52 UTC — Bound all orders of the signed packing
 
 Part B, Cut.PackBound. cut_pack_bound n gives one constant independent of the number of blocks, the weights and the label space. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Control the intersection error at every order
+
+Part B, Cut.PackError. cut_pack_error n controls the difference between the disjoint sum and the signed power at order n+2 by C times J times (|S|+√J)^n. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
