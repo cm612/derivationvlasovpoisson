@@ -131,3 +131,12 @@ derivative estimates. `zsr_correction_jets` uses 400000 heartbeats
 locally. D-5 has reduced the path limit to a covariance modulus and the
 stopped grid and modulus bounds. The seven inputs of the skeleton have
 not changed.
+
+## 22:14 UTC
+
+D-2 `zsb_rk_smoothFamily` is proved for a general ZsbSlice and ZsbRowFrame,
+including both centring identities. `zsb_slice` and `zsb_row_frame` give
+these hypotheses for every positive row. The local physical derivative
+estimate `zsb_phys_jet_le` separates score jets from the force bound.
+`zsb_rk_family_hasFDerivAt` uses 400000 heartbeats locally. D-5 also
+has the transported adjoint modulus and the centred pair moment.
