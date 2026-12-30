@@ -20,14 +20,19 @@ private theorem cut_swc_edge_speed_meas {χ : ℝ → ℝ} (hχ : SmoothCutoff �
   exact ((cut_switch_first_derivative_measurable hχ r hN).comp hm).norm.ennreal_ofReal
 
 set_option maxHeartbeats 750000 in
-/-- The ordinary one-row good-event edge reduces to two retained-edge
-integrals with the exact coefficients from the conditional force estimate. -/
-theorem cut_swc_weighted_good_edge (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
-    (hF : ∀ N, D.F N = D.g) (ha : ∀ N, D.a N = velocityScore D.g) :
-    ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ᶠ N : ℕ in atTop,
-      ∀ s ∈ Icc 0 D.T, ∀ n : ℕ, 0 < n →
-      ∀ i j : Fin N, i ≠ j → ∀ e ∈ cut_twoVisitFactors i j,
-      ∀ u ∈ Ioc 0 (signH D.row N),
+/-- Fixed-offset switch-edge bound from the two conditional first moments
+on a measurable subevent. -/
+theorem cut_swc_weighted_edge_of_fibers (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
+    (n : ℕ) {N : ℕ} (hN : 1 ≤ N) (s : ℝ) (hs : s ∈ Icc 0 D.T)
+    {i j : Fin N} (hij : i ≠ j) {e : Fin N × Bool} (he : e ∈ cut_twoVisitFactors i j)
+    (u : ℝ) (E : Set (Config N)) (hE : MeasurableSet E) (B₀ B₁ : ℝ≥0∞)
+    (H : ∀ Z : Config N,
+      let q := cut_swc_omitted i j e
+      let U := (update Z q) ⁻¹' E
+      let P (z : Phase) := ENNReal.ofReal |cutEta D.χ D.row N u * cut_raw D n N s i j u (update Z q z)|
+      let μ := vlasovMeasure (D.F N) s
+      (∫⁻ z in U, P z ∂μ) ≤ B₀ ∧
+      ∀ ζ : Pos, (∫⁻ z in U, ENNReal.ofReal ‖rieszKernel D.α (ζ-position z)‖ * P z ∂μ) ≤ B₁) :
       let l := cut_twoVisitMark i j e.2
       let k := e.1
       let q := cut_swc_omitted i j e
@@ -36,28 +41,19 @@ theorem cut_swc_weighted_good_edge (D : CutTrial) (hf : BaseProfile D.α D.T D.g
         ENNReal.ofReal ‖fderiv ℝ (fun v : Pos => switchC D.χ D.row N ((Z l).1,v) (Z k)) (Z l).2‖
       let F (Z : Config N) := ENNReal.ofReal
         (‖predictionDeltaNoJ D.α D.g s N q Z l‖ + ‖predictionDeltaNoJ D.α D.g s N q Z k‖)
-      (∫⁻ Z in cut_chart_good D s N, ENNReal.ofReal (cut_swc_edge D n s i j e u Z) ∂ρ) ≤
-        ENNReal.ofReal (C₀ * signRstar D.row N ^ (1+(D.row.d : ℝ))) *
+      (∫⁻ Z in E, ENNReal.ofReal (cut_swc_edge D n s i j e u Z) ∂ρ) ≤
+        B₀ *
           (∫⁻ Z, G Z * F Z ∂ρ) +
-        (N : ℝ≥0∞)⁻¹ * (2 * ENNReal.ofReal (C₁ * signRstar D.row N ^ (D.row.d : ℝ) *
-          (signA D.row N + u) ^ (-1 + (D.row.d : ℝ))) * (∫⁻ Z, G Z ∂ρ)) := by
-  obtain ⟨C₀,C₁,hC₀,hC₁,H⟩ := cut_swc_omitted_ordinary D hf hF ha
-  refine ⟨C₀,C₁,hC₀,hC₁,?_⟩
-  filter_upwards [eventually_ge_atTop (1:ℕ),H] with N hN HN
-  intro s hs n hn i j hij e he u hu l k q ρ G F
+        (N : ℝ≥0∞)⁻¹ * (2 * B₁ * (∫⁻ Z, G Z ∂ρ)) := by
+  intro l k q ρ G F
   have hG : Measurable G := cut_swc_edge_speed_meas D.hχ D.row hN l k
   have hs' : s ∈ profileTimeInterval D.T := ⟨hs.1,by linarith [hs.2]⟩
-  let E := cut_chart_good D s N
   let μ := vlasovMeasure (D.F N) s
   let P := E.indicator (fun Z : Config N => ENNReal.ofReal
     |cutEta D.χ D.row N u * cut_raw D n N s i j u Z|)
   let K (Z : Config N) := ENNReal.ofReal
     (‖rieszKernel D.α (position (Z l) - position (Z q))‖ +
       ‖rieszKernel D.α (position (Z k) - position (Z q))‖)
-  let B₀ := ENNReal.ofReal (C₀ * signRstar D.row N ^ (1+(D.row.d : ℝ)))
-  let B₁ := ENNReal.ofReal (C₁ * signRstar D.row N ^ (D.row.d : ℝ) *
-    (signA D.row N + u) ^ (-1 + (D.row.d : ℝ)))
-  have hE : MeasurableSet E := cut_repeat_good_meas D.hα hf.toC2 D.hχ D.hrow D.flow hs N
   have hP : Measurable P := (measurable_const.mul
     (cut_visit_fixed_meas D n N hN s u i j)).abs.ennreal_ofReal.indicator hE
   have hF' : Measurable F := ((m2_measurable_predictionDeltaNoJ_norm hf hs N q l).add
@@ -82,7 +78,7 @@ theorem cut_swc_weighted_good_edge (D : CutTrial) (hf : BaseProfile D.α D.T D.g
         · have hZE : update Z q z ∉ E := hz
           rw [show P (update Z q z) = 0 from indicator_of_notMem hZE _, indicator_of_notMem hz]),
       lintegral_indicator hU]
-    exact (HN s hs n hn i j hij e u hu Z).1
+    exact (H Z).1
   · intro Z
     let U := (update Z q) ⁻¹' E
     have hU : MeasurableSet U := hE.preimage (measurable_update Z)
@@ -108,7 +104,37 @@ theorem cut_swc_weighted_good_edge (D : CutTrial) (hf : BaseProfile D.α D.T D.g
     have hQ : Measurable Q := (measurable_const.mul ((cut_visit_fixed_meas D n N hN s u i j).comp
       (measurable_update Z))).abs.ennreal_ofReal
     rw [lintegral_add_left (show Measurable (fun z => L z * Q z) from hLm.mul hQ), two_mul]
-    exact add_le_add ((HN s hs n hn i j hij e u hu Z).2 (position (Z l)))
-      ((HN s hs n hn i j hij e u hu Z).2 (position (Z k)))
+    exact add_le_add ((H Z).2 (position (Z l)))
+      ((H Z).2 (position (Z k)))
+
+set_option maxHeartbeats 650000 in
+/-- The ordinary one-row good-event edge reduces to two retained-edge
+integrals with the exact coefficients from the conditional force estimate. -/
+theorem cut_swc_weighted_good_edge (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
+    (hF : ∀ N, D.F N = D.g) (ha : ∀ N, D.a N = velocityScore D.g) :
+    ∃ C₀ C₁ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ s ∈ Icc 0 D.T, ∀ n : ℕ, 0 < n →
+      ∀ i j : Fin N, i ≠ j → ∀ e ∈ cut_twoVisitFactors i j,
+      ∀ u ∈ Ioc 0 (signH D.row N),
+      let l := cut_twoVisitMark i j e.2
+      let k := e.1
+      let q := cut_swc_omitted i j e
+      let ρ := productLaw (D.F N) s N
+      let G (Z : Config N) :=
+        ENNReal.ofReal ‖fderiv ℝ (fun v : Pos => switchC D.χ D.row N ((Z l).1,v) (Z k)) (Z l).2‖
+      let F (Z : Config N) := ENNReal.ofReal
+        (‖predictionDeltaNoJ D.α D.g s N q Z l‖ + ‖predictionDeltaNoJ D.α D.g s N q Z k‖)
+      (∫⁻ Z in cut_chart_good D s N, ENNReal.ofReal (cut_swc_edge D n s i j e u Z) ∂ρ) ≤
+        ENNReal.ofReal (C₀ * signRstar D.row N ^ (1+(D.row.d : ℝ))) *
+          (∫⁻ Z, G Z * F Z ∂ρ) +
+        (N : ℝ≥0∞)⁻¹ * (2 * ENNReal.ofReal (C₁ * signRstar D.row N ^ (D.row.d : ℝ) *
+          (signA D.row N + u) ^ (-1 + (D.row.d : ℝ))) * (∫⁻ Z, G Z ∂ρ)) := by
+  obtain ⟨C₀,C₁,hC₀,hC₁,H⟩ := cut_swc_omitted_ordinary D hf hF ha
+  refine ⟨C₀,C₁,hC₀,hC₁,?_⟩
+  filter_upwards [eventually_ge_atTop (1:ℕ),H] with N hN HN
+  intro s hs n hn i j hij e he u hu l k q ρ G F
+  exact cut_swc_weighted_edge_of_fibers D hf n hN s hs hij he u (cut_chart_good D s N)
+    (cut_repeat_good_meas D.hα hf.toC2 D.hχ D.hrow D.flow hs N) _ _
+    (HN s hs n hn i j hij e u hu)
 
 end RieszChaos.ProofsB
