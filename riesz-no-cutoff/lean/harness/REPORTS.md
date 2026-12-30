@@ -7193,3 +7193,15 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - The 1059-line submission was split at declaration boundaries into `CornerDilation`, `CornerDerivative`, `CornerGaussian` and `CornerTs`, plus `BoundaryCounterexample`; all are below 450 lines and all 30 declarations print exactly `[propext, Classical.choice, Quot.sound]` after independent and production strict builds.
 - Scope: this is a counterexample package, not B1/B2 closure. The ordered-box `HasDerivWithinAt` formula does not supply the ambient `deriv` used at off-strip corners. The B4 ambient endpoint blocker remains; no unconditional two-sided `mathcalTs` corner estimate is claimed without a justified one-sided parameter-domain interface.
 - The original eight-member run is now ended with seven accepted solutions. No sorry/custom axioms/native_decide/heartbeat overrides/frozen edits; targeted builds only.
+
+## 2026-12-30 — new S10/S11 replacement run; T4 still active
+
+- `smyaewcck` (4 members, 1600 calls, 360 minutes): m1 proves the final one-row S10 r=1 `B1B0W_mean` and packages the three pending mean fields using the proved uniform r=0 adapter; m2 takes S11 `row_background`/`bare_decomp`; m3 takes the five S11 integrability fields; m4 takes S11 `good_complement`. All use the new uniform S3/S9 inputs and preserve exact N powers. Full B2/S10/S11 is not claimed at assignment.
+- `smyacyn3h` m2 continues the abstract sharp fourth-moment T4. Uniform S3 and T1a are integrated and pushed. T5b/T0 wait for T4; no T5a/F1-F3/T6/T7 or reserved work is started. Future T2/T3 must include the reversed propagator per the 17:17 order.
+
+## 2026-12-30 — S10 three mean bounds CLOSED; fixed-s one-row assembly closed
+
+- Code `0547182e0`: `s10RowR0R1RowInputs_proved` and `s10RowR0R1RowInputs_uniform_proved` discharge `B1W_mean`, `B0W_mean`, `B1B0W_mean` from official one-row hypotheses, with no `maxSubcriticalAlpha`, both-row S9 input or both-row good event. The r=0 fields use the proved uniform adapter; the r=1 path adapts leaf/diagonal estimates to `R1GoodRow`, uses the uniform S9 record and S3 probability, and has a genuinely time-uniform `L^{4/3}` moment.
+- `M1S10ClosureRow.lean` adds `S10RowInputs_of_components_row_proved`, `eq_row_of_components_row_proved` and their large-n forms: the old three-field pending interface is now discharged, so the **fixed-s** one-row S10RowInputs and eq:row assemblies are closed. Diagonal bad-event absorption uses `D=3M+4η+16`; no fixed power of N is lost. Integrability fields were untouched.
+- This is not yet full uniform B2/S10: the uniform three mean bounds are proved, but the earlier fixed-s allR/tail bounds and `S10RowMomentInputs` still need a common `∀ᶠN,∀s∈[0,T]` assembly. S11 fields continue in `smyaewcck`; T4 continues in `smyacyn3h`.
+- Checks: independent strict rebuild of all ten submitted modules and all 25 declarations, then strict production build of those plus the closure wrappers; all 29 declarations print exactly `[propext, Classical.choice, Quot.sound]`. Every file is below 450 lines. No sorry/custom axioms/native_decide/heartbeat overrides/frozen edits. Targeted builds only.
