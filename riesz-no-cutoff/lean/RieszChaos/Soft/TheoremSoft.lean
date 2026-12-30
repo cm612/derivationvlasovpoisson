@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.ProofsB.SoftReverse.SfcFinal
+public import RieszChaos.ProofsB.SoftReverse.SdzFinal
 public import RieszChaos.Soft.Setup
 public import RieszChaos.Soft.Coefficient
 public import RieszChaos.Soft.Trajectory
@@ -45,12 +47,10 @@ used in both.  `TendstoInDistribution` includes measurability of each
 random variable, and `SoftGaussianLimit` carries measurable continuous paths
 realising the two independent Brownian motions almost surely.
 
-The theorem is an explicitly OPEN analytic node (`sorry`); all definitions
-it mentions are total, all support lemmas it relies on are proved and
-axiom-checked, and the remaining open obligations are listed in
-`B19_AUDIT.md` (positivity and continuity of the Landau coefficient,
-existence and uniqueness of the Brownian model, and the analytic proof of
-the two limits and `eq:softTV`).
+The proof is in `ProofsB/SoftReverse`: `SfcFinal` derives the theorem from the
+dynamical input `SfcDynamics` (forward input: covariance, mean, fourth moments
+and remainder of the likelihood; reversed input: the likelihood along the
+time-reversed flow), and `SdzFinal` proves this input.
 -/
 
 @[expose] public section
@@ -67,18 +67,14 @@ bounds `B` alone (before the limiting profile `f` and the regularised
 family `fd`), such that for every fixed `M > 0` the joint Gaussian limits
 of `(Λ_{N,t} - ℓ_N β(t))/√ℓ_N` and `Λ_{N,u/ℓ_N}` hold in
 `C([0,T],ℝ) × C([0,M],ℝ)` with independent standard Brownian motions, and
-the uniform total-variation formula `eq:softTV` holds.
-
-This is an explicitly OPEN analytic statement (`sorry`); see `B19_AUDIT.md`
-for the declaration map, TeX lines, degenerate cases, and the list of open
-support nodes. -/
+the uniform total-variation formula `eq:softTV` holds. -/
 theorem theorem_soft :
     ∀ (σ T0 : ℝ) (χ : ℝ → ℝ) (B : SoftBounds),
       0 < σ → σ < 1 / 3 → 0 < T0 → SmoothCutoff χ →
         ∃ T : ℝ, 0 < T ∧ T ≤ T0 ∧
           ∀ (f : ℝ → Phase → ℝ) (fd : ℕ → ℝ → Phase → ℝ)
             (h : SoftSetup σ T0 χ B f fd),
-            SoftTheoremConclusion h T := by
-  sorry
+            SoftTheoremConclusion h T :=
+  ProofsB.sfc_theorem_soft_of_dynamics ProofsB.sdz_dynamics
 
 end RieszChaos

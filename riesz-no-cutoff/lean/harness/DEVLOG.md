@@ -97,3 +97,9 @@ Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. T
 ## 2026-12-30 — the two conclusion definitions of theorem_soft moved (orchestrator)
 
 `SoftProcessLimitConclusion` and `SoftTheoremConclusion` moved, with the same text, from `Soft/TheoremSoft.lean` to the new `Soft/Conclusion.lean`, which `TheoremSoft` imports. Reason: the proof (`ProofsB/SoftReverse/SfcFinal.lean`, `sfc_theorem_soft_of_dynamics`) needs them, and `TheoremSoft` will import that proof. The frozen statement of `theorem_soft` is unchanged (comparison script: 3718 declarations outside `ProofsB` unchanged). theorem_soft now depends on one open statement, `SfcDynamics`; plan in `harness/PLAN-SOFT-DYN.md`.
+
+## 2026-12-30 22:28 UTC — `theorem_soft` proved; 8 statements with a direct sorry
+
+`Soft/TheoremSoft.lean` now takes its proof from `ProofsB/SoftReverse`: `sfc_theorem_soft_of_dynamics` (SfcFinal) reduces the theorem to `SfcDynamics`, and `sdz_dynamics` (SdzFinal) proves `SfcDynamics` without hypotheses. The statement is unchanged; the docstrings no longer call it open.
+Inputs of `sdz_dynamics`: uniform L² bound of the likelihood error on [0,T] (Sds*, Sde7*), its measurability in time (Sdme*), the forward estimates (Sdwf*, Sdwr*), absence of early stopping and tails (Sdsb*, Sdvd*), comparison of the regularised with the limiting profile (Sdpg*).
+Open: `lemma_sign`, `lemma_micro_subcritical` (only α ≥ 9-√51), `lemma_micro_coulomb`, `lemma_micro_symbol`, `corollary_zero_{tv,contiguity,process,overlap}`.
