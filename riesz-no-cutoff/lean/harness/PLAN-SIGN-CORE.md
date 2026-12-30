@@ -177,3 +177,89 @@ theorem sgq_hull {U : P → Set (ι × κ → ℝ)} (hU : ∀ p, IsOpen (U p))
 
 end RieszChaos.ProofsB
 ```
+
+## The concrete weight: connected sets of edges (prefix `Sgw`)
+Vertices: V = ι ⊕ L, the blocks and all the other labels. ω(e) ∈ [0,1] is the weight of an edge (N^κ' × symmetrised `linkWeight`; at a block: the sum over its marks), with row sums ≤ ρ = N^-c. `sgwAn ω m A` is the sum over the connected **sets of edges** G, |G| ≤ m, which touch all points of A. Coincidences of intermediate labels do not exist here: a union of edge sets is already the graph of the image. The elementary weight of `sgqHull` is w₀ = `sgwBlock ω m`. The chief's writers prove G1–G6 now; the analytic teams use them:
+
+- the derivative of the predicted path of label p in marks of the labels A is ≤ C · `sgwAn ω m (insert p A)` (S-2), with G3 for products and G4 for the sum over the partner in one update;
+- the integral over the good set (E-5) has to be done only for a single forest `SgwForest Q K T` (G5, then G6): acyclic, distinct labels, |T| ≤ K.
+
+```lean
+open scoped Classical in
+/-- The end points of the edges of `G`. -/
+noncomputable def sgwVerts {V : Type*} [Fintype V] (G : Finset (Sym2 V)) : Finset V :=
+  Finset.univ.filter fun v => ∃ e ∈ G, v ∈ e
+
+/-- Two vertices are joined by edges of `G`. -/
+def SgwJoin {V : Type*} (G : Finset (Sym2 V)) (a b : V) : Prop :=
+  (SimpleGraph.fromEdgeSet (G : Set (Sym2 V))).Reachable a b
+
+/-- A connected set of edges without loops. -/
+def SgwConn {V : Type*} [Fintype V] (G : Finset (Sym2 V)) : Prop :=
+  (∀ e ∈ G, ¬ e.IsDiag) ∧ ∀ a ∈ sgwVerts G, ∀ b ∈ sgwVerts G, SgwJoin G a b
+
+open scoped Classical in
+/-- Sum over the connected sets of at most `m` edges which touch all the points of `A`. -/
+noncomputable def sgwAn {V : Type*} [Fintype V] (ω : Sym2 V → ℝ) (m : ℕ) (A : Finset V) : ℝ :=
+  if A.card ≤ 1 then 1 else
+    ∑ G : Finset (Sym2 V), if G.card ≤ m ∧ SgwConn G ∧ A ⊆ sgwVerts G then ∏ e ∈ G, ω e else 0
+
+/-- Edge weights: between 0 and 1, with row sums at most `ρ`. -/
+structure SgwEdge {V : Type*} [Fintype V] [DecidableEq V] (ω : Sym2 V → ℝ) (ρ : ℝ) : Prop where
+  nonneg : ∀ e, 0 ≤ ω e
+  le_one : ∀ e, ω e ≤ 1
+  row : ∀ p, ∑ q ∈ Finset.univ.erase p, ω s(p, q) ≤ ρ
+
+/-- The weight of a set of blocks; the vertices are the blocks and the other labels. -/
+noncomputable def sgwBlock {ι L : Type*} [Fintype ι] [Fintype L] (ω : Sym2 (ι ⊕ L) → ℝ)
+    (m : ℕ) (E : Finset ι) : ℝ := sgwAn ω m (E.map Function.Embedding.inl)
+
+/-- Forests with at most `K` edges which join the blocks of each part of `Q` with at least two
+elements; every tree touches such a part. -/
+def SgwForest {ι L : Type*} [Fintype ι] [DecidableEq ι] [Fintype L]
+    (Q : Finpartition (Finset.univ : Finset ι)) (K : ℕ) (T : Finset (Sym2 (ι ⊕ L))) : Prop :=
+  T.card ≤ K ∧ (∀ e ∈ T, ¬ e.IsDiag) ∧
+    (SimpleGraph.fromEdgeSet (T : Set (Sym2 (ι ⊕ L)))).IsAcyclic ∧
+    (∀ E ∈ Q.parts, 2 ≤ E.card → ∀ a ∈ E, ∀ b ∈ E, SgwJoin T (.inl a) (.inl b)) ∧
+    ∀ v ∈ sgwVerts T, ∃ E ∈ Q.parts, 2 ≤ E.card ∧ ∃ a ∈ E, SgwJoin T v (.inl a)
+
+/-- G1. Rooted connected sets of edges: each edge costs a row sum. -/
+theorem sgw_small (m : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {V : Type} [Fintype V] [DecidableEq V]
+    {ω : Sym2 V → ℝ} {ρ : ℝ}, SgwEdge ω ρ → ρ ≤ 1 → ∀ A : Finset V, 2 ≤ A.card →
+      sgwAn ω m A ≤ C * ρ := by
+  sorry
+
+/-- G2. Monotonicity in the number of edges and in the set of points. -/
+theorem sgw_mono {V : Type} [Fintype V] {ω : Sym2 V → ℝ} (h0 : ∀ e, 0 ≤ ω e) {m n : ℕ}
+    (hmn : m ≤ n) {A B : Finset V} (hAB : A ⊆ B) (h1 : sgwAn ω m B ≤ 1) :
+    0 ≤ sgwAn ω m B ∧ sgwAn ω m B ≤ sgwAn ω n A := by
+  sorry
+
+/-- G3. Products of weights of sets which meet. -/
+theorem sgw_mul (m n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {V : Type} [Fintype V] [DecidableEq V]
+    {ω : Sym2 V → ℝ}, (∀ e, 0 ≤ ω e ∧ ω e ≤ 1) → ∀ A B : Finset V, (A ∩ B).Nonempty →
+      sgwAn ω m A * sgwAn ω n B ≤ C * sgwAn ω (m + n) (A ∪ B) := by
+  sorry
+
+/-- G4. Summation over a neighbour. -/
+theorem sgw_step (m : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {V : Type} [Fintype V] [DecidableEq V]
+    {ω : Sym2 V → ℝ} {ρ : ℝ}, SgwEdge ω ρ → ρ ≤ 1 → (∀ A, sgwAn ω m A ≤ 1) →
+      ∀ (p : V) (A : Finset V), ∑ q ∈ Finset.univ.erase p, ω s(p, q) * sgwAn ω m (insert q A)
+        ≤ C * sgwAn ω (m + 1) (insert p A) := by
+  sorry
+
+/-- G5. The generated weight of the abstract accounting is of the same form. -/
+theorem sgw_hull (ι : Type) [Fintype ι] [DecidableEq ι] (m : ℕ) : ∃ (K : ℕ) (C : ℝ), 0 ≤ C ∧
+    ∀ {L : Type} [Fintype L] {ω : Sym2 (ι ⊕ L) → ℝ}, (∀ e, 0 ≤ ω e ∧ ω e ≤ 1) →
+      ∀ E : Finset ι, sgqHull (sgwBlock ω m) E ≤ C * sgwBlock ω K E := by
+  sorry
+
+open scoped Classical in
+/-- G6. The product over the parts of a partition is bounded by a sum over forests. -/
+theorem sgw_forest (ι : Type) [Fintype ι] [DecidableEq ι] (m : ℕ) : ∃ (K : ℕ) (C : ℝ), 0 ≤ C ∧
+    ∀ {L : Type} [Fintype L] {ω : Sym2 (ι ⊕ L) → ℝ}, (∀ e, 0 ≤ ω e ∧ ω e ≤ 1) →
+      ∀ Q : Finpartition (Finset.univ : Finset ι),
+        ∏ E ∈ Q.parts, sgwBlock ω m E ≤
+          C * ∑ T : Finset (Sym2 (ι ⊕ L)), if SgwForest Q K T then ∏ e ∈ T, ω e else 0 := by
+  sorry
+```

@@ -59,3 +59,7 @@ E-3 and E-4 are **replaced** by an abstract accounting without graph enumeration
 ## 2026-12-30 23:39 UTC — division with Team D
 
 Team D has finished its jobs and takes E-1 and E-2 (its items S-1 … S-5 in `ORDERS-D.md`, prefix `Sge`). When you restart: **E-5** (integral over the good set of potentials, visits and weights `sgqHull w₀`, for each partition of the blocks, with Team C's forest charts and `signG4_counting`; for every `CutTrial`), then the passage from the product law to Lebesgue measure in the marks j_e and the final assembly `cut_signed_at D` and `lemma_sign` from `sgq_ibp`, `sgq_account`, `sgq_crude`, S-1 … S-5 and E-5. Push first a skeleton of this assembly with named hypotheses.
+
+## 2026-12-30 23:47 UTC — E-5 is reduced to one forest
+
+See the last section of `PLAN-SIGN-CORE.md`: by G5 and G6 (chief's writers) the product of the weights is ≤ C times a sum over forests `SgwForest Q K T` with distinct labels. E-5 is then: for each partition Q of the blocks, the sum over these T of the integral over the good set of ∏_{e ∈ T} ω(e) · ∏ seeds ≤ C N^η M^{r'} R_*^{(2+d)r} ∏_{E ∈ Q, |E| ≥ 2} β^{|E|}. The sum over the intermediate labels is a sum over injections of at most K labels (N^k terms), against the integrals of the edges.
