@@ -7295,3 +7295,10 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 
 - The 20:57 order transfers the remaining T5b score work to the main team. `smyalmv2n` is stopped solved: m1's flow+field comparison was accepted and integrated as `9d1c3bbf4` (flow `sun_flow_dist_classical`/`sun_flow_dist_regularisedFrame` and clean field bound), while m2's `velocityScore` estimate was not complete and was not continued or replaced by Team B.
 - Main's shorter characteristic-log route now owns the flow/score completion. Team B's next work is the general-symbol/density S11 and `eq:transcost`, G1–G3, forest integration and `lemma_sign`, with no further T0/T1b/T2/T3/T5a/T6 or T5b duplication.
+
+
+## 2026-12-30 — general-symbol/density campaign assigned; current state pushed
+
+- `smyamk9bn` (8 members, 2400 shared calls, 360 minutes) implements ORDERS 20:36–20:57: m1 one-row S11 good-event migration; m2 general bad-part/moment interface; m3 general LT regularity/crude bound; m4 general `cut_transport_at` assembly; m5–m7 general G1/G2/G3 and forest work; m8 score-trial audit and mixture-law transfer. All open steps use separate symbol `a`, law `F` and profile `g`, with `K_N`-polynomial bounds and no fixed-power loss.
+- Existing `cut_signed_score` and `cut_transport_score` will be verified, not reopened. Closed S3–S10 estimates and prior row/bare results are reused unchanged. T5b remains handed to main; no T0/T1b/T2/T3/T5a/T6 or theorem_soft work was assigned.
+- Current code is pushed through `9d90ac0a`, including T5b flow comparison and the duplicate cleanup. `harness/clash.py` is clean. The new `Cut` dependency artifacts are only being restored locally for verification; no production source was changed for that purpose.
