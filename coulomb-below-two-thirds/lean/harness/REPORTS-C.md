@@ -3386,3 +3386,7 @@ Part B, M3.SpatialSquare. mthree_spatial_l2 hf hα hχ hΦ hK controls the integ
 ### 2026-12-30 15:20 UTC — Control the linearised shell along smooth phase maps
 
 Part B, M3.PointShell. mthree_linearised_shell_jets combines the advected force difference, score and centring field with one constant for all orders through three. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:21 UTC — Prove the symmetrised shell estimate through third order
+
+Part B, M3.PointSym. mthree_point_shell_jets hf hχ hC applies to any pair of phase maps with the position gain u. Actual phase maps still need the flow estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
