@@ -7215,3 +7215,14 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 ## 2026-12-30 — new chief order: flow-independence reduction for the endpoint blocker
 
 - `smyafy4fj` (1 member, 400 calls, 180 minutes) proves `signProduct_congr_flow`: two `IndependentVlasovFlow`s of the same profile give the same `signProduct` for `N≥1`, `s∈[0,T]` and all `u_e∈[0,signH N]`, using forward/backward ODE uniqueness and induction through background/tested/predicted paths and block values. This replaces the arbitrary-family endpoint workaround; no arbitrary ambient corner estimate or frozen-structure change is attempted. B1–B4 and S11 will use the good clamped-flow representative after this reduction.
+
+## 2026-12-30 — SoftUniform T5b assignment
+
+- `smyagar1p` (1 member, 700 calls, 240 minutes) proves the weighted-C¹ profile replacement `⟨z⟩^{12}(|fd N - f| + |D(fd N - f)|) ≤ C d_N`, uniformly in `N`, `t∈[0,T0]` and phase `z`, with constants only from `B.decay`, `B.field_lipschitz`, `B.score_lipschitz`, σ, T0 and χ. The proof uses matching-kernel classical equations and Gronwall along characteristics. No unweighted/L²-only substitute and no T0/T1b/T5a/T6 work is authorised.
+
+## 2026-12-30 — three S11 integrability fields CLOSED; LT remains conditional
+
+- Code `60173e9f7`: `m3_integrable_bare_term_proved`, `m3_interval_integrable_terms_proved` and `m3_interval_integrable_source_soft_proved` close three official S11Input fields under BaseProfile/frame/cutoff/row/α/`row.d≤2-α`/time/C0, with every conjunct and both i/j placements. Bare/source-soft/tiny pieces have measurability, nonnegativity, L1 propagation and interval domination; eventual N≥1 handles N=0 irrelevance and N=1 vacuity.
+- `m3_LT_fields_of_inputs` proves `integrable_LT` and `interval_integrable_LT` only from three explicit additional inputs: joint predictionLT measurability, one integrable V dominating both tested variation sizes on `(0,h]`, and the `u=0` case. These are **not** unconditional LT closures. Remaining LT work belongs to the new clamped-flow analysis, not an arbitrary-family corner argument.
+- Remaining: `row_background`, `bare_decomp`, `integrable_LT`, `interval_integrable_LT`, `good_complement`, full S11Input and `eq:transcost`. S10's three mean bounds and fixed-s assembly are already integrated separately.
+- Checks: independent strict rebuild and production rebuild of all six modules, exact field-shape audit, and all 40 declarations printing exactly `[propext, Classical.choice, Quot.sound]`. Sole declaration-local heartbeat 400000; no sorry/custom axioms/native_decide/frozen edits. Targeted builds only.
