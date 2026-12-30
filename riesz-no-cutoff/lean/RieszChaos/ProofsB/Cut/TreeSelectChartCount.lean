@@ -14,7 +14,7 @@ theorem cut_tree_select_chart_count {V : Type} [Fintype V] {N : ℕ} (e : V ↪ 
     ∃ (T : SimpleGraph V), H ≤ T ∧ T ≤ G ∧ T.IsAcyclic ∧ T.Reachable = G.Reachable ∧
       ∃ (ι : Type) (_ : Fintype ι) (F : CutForest (N := N) ι (Fintype.card V)),
         Nat.card ι + Nat.card T.ConnectedComponent = Fintype.card V ∧
-        (∀ a, ∃ x, F.child a = e x) ∧
+        (∀ a, ∃ x y, F.child a = e x ∧ F.parent (F.child a) = e y) ∧
         ∀ x y, T.Adj x y ↔
           (∃ a, F.child a = e x ∧ F.parent (F.child a) = e y) ∨
           (∃ a, F.child a = e y ∧ F.parent (F.child a) = e x) := by
@@ -62,7 +62,7 @@ theorem cut_tree_select_chart_count {V : Type} [Fintype V] {N : ℕ} (e : V ↪ 
       injective := fun _ _ h => Subtype.ext (e.injective h) }
   have hcount : Nat.card ι + Nat.card T.ConnectedComponent = Fintype.card V :=
     cut_tree_root_count T root hroot hrc d hd0
-  refine ⟨T,hHT,hTG,hT,hreach,ι,inferInstance,F,hcount,fun a => ⟨a.val,rfl⟩,?_⟩
+  refine ⟨T,hHT,hTG,hT,hreach,ι,inferInstance,F,hcount,fun a => ⟨a.val,p a.val,rfl,hp a.val⟩,?_⟩
   have hstep (x y : V) : (∃ a, F.child a = e x ∧ F.parent (F.child a) = e y) ↔
       0 < d x ∧ p x = y := by
     constructor
