@@ -11,7 +11,7 @@ open MeasureTheory Set Filter Finset
 
 /-- The four one- and two-mark estimates required for the discard step.
 The symbol, sampling law, and generating field may differ. -/
-def cut_discard_inputs : Prop := ∀ D : CutTrial, ∀ η : ℝ, 0 < η →
+def cut_discard_inputs_at (D : CutTrial) : Prop := ∀ η : ℝ, 0 < η →
   ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
     let μ := vlasovMeasure (D.F N) s
     let J := fun x => ∫ w, cut_discard_outer D N s x w ∂μ
@@ -30,6 +30,15 @@ def cut_discard_inputs : Prop := ∀ D : CutTrial, ∀ η : ℝ, 0 < η →
     (∫ z : Phase × Phase, |B z.1 z.2| ∂(μ.prod μ)) ≤
       K * signRstar D.row N ^ (1+d) * signW D.row N ^ 4
 
+def cut_discard_inputs : Prop := ∀ D : CutTrial, cut_discard_inputs_at D
+
+def cut_discard_at (D : CutTrial) : Prop :=
+  cut_uniform D (fun N => S11.transcostHscale D.row N * (N : ℝ)^(-(8 : ℝ)/1000))
+    fun _ N s B =>
+      let X := fun Z : Config N =>
+        pairKernelAverage (cut_small D N s) Z - pairKernelAverage (cut_Q D N s) Z
+      Integrable X (productLaw (D.F N) s N) ∧ configL1Norm (D.F N) s X ≤ B
+
 theorem cut_discard_budget_eq (row : ScalesRow) (hr : IsSignScaleRow row)
     {N : ℕ} (hN : 1 ≤ N) :
     cut_budget row N = S11.transcostHscale row N := by
@@ -44,11 +53,11 @@ theorem cut_discard_budget_eq (row : ScalesRow) (hr : IsSignScaleRow row)
 
 /-- Assemble the discard estimate from the split, the first moments of the
 short and slow terms, and the variance of the fluctuating projection. -/
-theorem cut_discard_of_inputs (hinput : cut_discard_inputs) : cut_E8b := by
-  intro D
+theorem cut_discard_at_of_inputs (D : CutTrial) (hinput : cut_discard_inputs_at D) :
+    cut_discard_at D := by
   apply Filter.Eventually.of_forall
   intro n η hη
-  obtain ⟨C,hC,H⟩ := hinput D η hη
+  obtain ⟨C,hC,H⟩ := hinput η hη
   refine ⟨4 * C, by positivity, ?_⟩
   filter_upwards [H, eventually_ge_atTop (1 : ℕ)] with N H hN
   intro s hs X
@@ -149,5 +158,9 @@ theorem cut_discard_of_inputs (hinput : cut_discard_inputs) : cut_E8b := by
   unfold cut_budget
   rw [show -(8 : ℝ) / 1000 = -(1 / 125) by norm_num, Real.rpow_neg hNp.le]
   ring
+
+
+theorem cut_discard_of_inputs (hinput : cut_discard_inputs) : cut_E8b :=
+  fun D => cut_discard_at_of_inputs D (hinput D)
 
 end RieszChaos.ProofsB
