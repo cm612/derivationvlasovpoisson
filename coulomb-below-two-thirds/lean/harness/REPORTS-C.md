@@ -3686,3 +3686,41 @@ Part B, Cut.TwoVisitMean. cut_twoVisit_mean uses explicit separate hypotheses fo
 ### 2026-12-30 15:53 UTC — Normalize the E4 two-visit estimate
 
 Part B, Cut.TwoVisitScale. cut_twoVisit_normalization records the scale arithmetic for the competing pairs. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:56 UTC — Team C status by numbered job
+
+Verified status on team-c/main. “Closed” means the actual Lean module and standard axiom audit passed here. An extracted-definition test alone does not count. Team A’s integration rebuild is separate.
+
+| Job and conjunct | Status | Exact result or remaining dependency |
+|---|---|---|
+| C1 phase regularity, measurability, bounds through order 3 | Closed | mthree_flow_uniform and mthree_flow_jets on the Vlasov frame. |
+| C1 velocity jets of position | Closed for M3 | mthree_flow_position gives O(u) at all three orders. The sharper first-order u·Id remainder and orders 2–3 of size O(u²) are open. |
+| C2 kernel, both marks, centring fields | Closed for score | mthree_point_shell_jets, mthree_flow_shell_jets, mthree_velocity_bound_actual. The additive centring term is retained off the shell. |
+| C3 base | Open at official import | mthree_base_conditional passed against extracted Mid definitions. Its only extra input is supplied by mthree_primitive_jets_actual. |
+| C3 marked, both values | Open at official import | Same status for mthree_marked_conditional, both sourceJ values. |
+| C4 spatial, mixed, uniform caps | Closed pointwise and numerical | mthree_spatial_actual and mthree_spatial_rows. Final MidSpatialM3Rows wrapper awaits the Mid import. |
+| C4 drift, including the initial term | Closed pointwise and numerical | mthree_drift_pointwise_of_velocity applied to mthree_velocity_bound_actual, plus mthree_drift_rows. Final MidDriftM3Rows wrapper awaits the Mid import. |
+| C5 inner, both values | Open at official import | mthree_inner_conditional passed the extracted test with the C3 input. |
+| C5 outer, both values | Open at official import | mthree_outer_conditional passed the extracted test with the C3 input and exact centring. |
+| C6 weighted gradient and marked derivative | Closed numerical | mthree_weighted_absorb and mthree_mark_uniform_conditional with mthree_primitive_jets_actual. The extra derivative costs 2h/r. |
+| C6 MidResidualM3Data and frozen lemma_mid | Open | Assembly written. Waiting for the six native Mid row wrappers and subsequent verification. No change to Estimates/Mid. |
+| mthree_mid_strong score, explicit formula and guard | Closed construction | mthree_correction and mthree_explicit_gate with the threshold of the certificate. |
+| Symmetry, measurability, transport differentiability, MicroIntegrable | Conditional, each | mthree_explicit_raw proves all four for MidRawCertificate. The physical version mthree_explicit_certificate takes the uniform Z, W, second-error and raw residual estimates. |
+| Little-power sup bound, first moment, residual moment | Conditional, each | Same certificate, same witness for all seven conclusions. Removing the physical inputs by MidResidualM3Data is pending. |
+| Joint C¹ | Closed for score | mthree_correction_smooth takes MidPhysicalScales for N above the guard. The gate supplies this. |
+| Locality of value and transport derivative | Closed for score | mthree_observed_eq and mthree_observed_local. The second profile may be arbitrary. The derivative needs max(h,L) strictly below the comparison horizon. |
+| General symbol with derivative bounds through order three | Open | Need the separately centred symbol version of the shell, moment and physical correction estimates and the rapid-tail reduction. |
+| S8 first switch mean | Closed | cut_switch_mean with the velocity weight. |
+| S8 derivative times force | Open | Near ball, far annuli and small-speed integral proved. The sharp derivative and final weighted integral remain. |
+| E0 | Conditional | Measurability of the predicted path and multiplier proved. cut_P_symmetric_conditional uses pair symmetry and equivariance. cut_transport_P_conditional needs joint C¹ of the integrand. |
+| E1 | Conditional | cut_repeat_star_conditional needs shell duration, mean and bad-set bounds. Team B through bfa7053b2 is merged. prediction_good_probability_row is fixed-s. Its uniform use still needs checking. |
+| E2 triangle | Open | All three geometric cases remain. |
+| E3 switch cost | Open | Needs the space-time transcost estimate and derivative contributions. |
+| E4 two visits | Conditional | Product and directional remainders proved. Need tree and triangle means h R_*^(1+d) M² and h R_*^(1+d) M Dtri for the unsigned blocks. |
+| E5 triple | Open | The triple table is not proved. |
+| E6 pair size and transport assembly | Open | Need repeated pair, tree, two-pair sign and the integrated E3–E5 errors. |
+| E7a combinatorics | Closed | cut_pow64_le gives the Young-reduced bound by twice the signed disjoint sum plus K J^32 uniformly in the label and block spaces. |
+| E7b and E7c | Open | Need signed disjoint integral from lemma_sign, forest bound on J^32 and the positive two-visit remainder. |
+| E8a | Conditional | cut_truncation_conditional takes the raw regularity, integrability and residual estimate, the 64th norm ≤ A N^(η−.03) and the initial second norm ≤ B N^.49. Loss B A^32 N^(32η−.31). |
+| E8b–d | Open | Discard, Coulomb and upper subcritical shell assembly remain. |
+| E9 | Conditional locality only | cut_history_local proves the last clause for a local formula with a strict margin. The general-symbol correction and estimates remain open. |
