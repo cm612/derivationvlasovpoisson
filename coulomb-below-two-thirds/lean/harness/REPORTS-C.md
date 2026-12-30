@@ -3550,3 +3550,7 @@ Part B, M3.CorrectionLocal. mthree_correction_local δ hf hΦ hΨ hsc hs he need
 ### 2026-12-30 15:43 UTC — Extend the correction to arbitrary profile histories
 
 Part B, M3.Observed. mthree_observed_eq recovers the explicit formula on the profile interval. mthree_observed_local gives equality of the value and transport derivative with strict margin, without any comparison regularity. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Conditional E0 measurability and smoothness of predicted pair sums
+
+Part B, Cut.CutRegularity. cut_measurable_P, cut_measurable_A and cut_smooth_P_conditional use the corresponding joint hypotheses on the integrand. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
