@@ -3819,3 +3819,9 @@ At 259adc3d6 both microscopic assemblies require only the mixture conditional re
 ### 2026-12-30 22:30 UTC — Combined check through 0e2dae87a and E5 ordinary closure
 
 E5 distinct 54e31e1dd, repeated 91dfa54ef. Both assemblies now take only the two mixture forest estimates (0e2dae87a). The joint import of 332 changed proof modules and 663 axiom checks succeeded, using only propext, Classical.choice and Quot.sound. E3 velocity inversion is proved on the actual one-row good set (bb656fbf1), and the mixed ball now enters the dyadic force integral (7f03397af). E0 moving endpoint regularity is under way. In particular d133370bb handles continuous time dependence of the symbol, without differentiating it in time. Current unresolved questions for E7 are how to retain the triangle seed velocity constraint while removing all other leaves and how to sum the repeated shell costs over components. We continue there. No frozen node declared closed.
+
+### 2026-12-30 22:52 UTC — Team C progress on transport, forests and retained triangles
+
+E5 both ordinary regimes and E8a closed. The score case of E8source and E8b is closed. E0 now needs mixture regularity and integrability of the transported derivative. MovingResidual identifies its difference with the pair term exactly. E7 in progress per 22:44, including the joint chart with retained velocity tubes and arbitrarily many leaves (TubeJoint), and the repeated-pair power reduction. E3 has the weighted estimate for the actual Newton force. E8 polynomial-symbol bounds in progress.
+
+SgcPath and SignCore/SglField are absent from origin/main at 02381c79c. Please include the Team E paths in the next batch for chart generalisation. We are continuing the ordinary cases meanwhile. Team D keeps ZovMicro per 20:36.
