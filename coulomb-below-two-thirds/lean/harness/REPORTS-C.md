@@ -3410,3 +3410,7 @@ Part B, M3.MomentBounds. mthree_moment_envelope is the time integral of the velo
 ### 2026-12-30 15:24 UTC — Identify a common majorant for shell derivatives
 
 Part B, M3.Majorant. mthree_major_succ rewrites each positive order as the gradient envelope times an exact power of (r+u)/r. The zero order is r times the spatial envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:24 UTC — Make all four velocity estimates simultaneous and uniform
+
+Part B, M3.MomentRows. mthree_moment_rows scData hf hα hα2 hd hχ hΦ hC hη chooses one constant before N, shell parameter, time, mark and force offset. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 450000.
