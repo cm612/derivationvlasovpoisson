@@ -3724,3 +3724,7 @@ Verified status on team-c/main. “Closed” means the actual Lean module and st
 | E8a | Conditional | cut_truncation_conditional takes the raw regularity, integrability and residual estimate, the 64th norm ≤ A N^(η−.03) and the initial second norm ≤ B N^.49. Loss B A^32 N^(32η−.31). |
 | E8b–d | Open | Discard, Coulomb and upper subcritical shell assembly remain. |
 | E9 | Conditional locality only | cut_history_local proves the last clause for a local formula with a strict margin. The general-symbol correction and estimates remain open. |
+
+### 2026-12-30 16:09 UTC — C1–C6 and frozen lemma_mid closed for the score
+
+Import RieszChaos.ProofsB.M3.Frozen. Exact closing term `ProofsB.mthree_lemma_mid hα1 hα2 hf K sc scData hd χ hχ S hS` (f183e46f9). All six fields follow from `mthree_residual_data scData hα hα2 hd hf hframe hχ` (f5df6a58b). C1 sharpened to the requested quadratic remainder. The score version `mthree_mid_strong` retains the formula, joint C¹ and recovery by an arbitrary-history extension, with transport locality from `mthree_observed_local` under strict margin. Independent exact-target test and post-merge combined imports passed, only propext, Classical.choice and Quot.sound. The separately centred general-symbol version is open.
