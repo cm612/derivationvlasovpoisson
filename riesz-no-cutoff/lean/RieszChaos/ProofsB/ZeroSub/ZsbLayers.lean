@@ -48,25 +48,72 @@ structure ZsbBackwardData (D : LinearisedData α T f) (g : ℝ → Phase → ℝ
     IsSeparatelyCentredKernel (vlasovMeasure g 0) (P s t)
   spectral : ∀ t ∈ profileTimeInterval T, HasSpectralResolution (A_t_R UR t)
 
-/-- D-2. The regularity constant depends on the cutoff radius. The mean-error
-constant is independent of that radius. The approximation is only used for positive N. -/
-def ZsbBackward (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ) : Prop :=
-  ∀ χ : ℝ → ℝ, SmoothCutoff χ →
-    ∃ P : ∀ R : ℝ, 0 < R → ∀ N : ℕ, 1 ≤ N → ZsbBackwardData D (F N) χ R,
-      (∀ R : ℝ, ∀ hR : 0 < R, ∀ l : ℝ, 0 < l → l < 1/8 →
+abbrev ZsbArray (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ) (χ : ℝ → ℝ) :=
+  ∀ R : ℝ, 0 < R → ∀ N : ℕ, 1 ≤ N → ZsbBackwardData D (F N) χ R
+
+/-- Shared representatives for the approximation and its limit. -/
+def ZsbRegular {D : LinearisedData α T f} {F : ℕ → ℝ → Phase → ℝ} {χ : ℝ → ℝ}
+    (P : ZsbArray D F χ) : Prop :=
+  (∀ R hR N hN, ContinuousOn
+    (fun p : (ℝ × ℝ) × (Phase × Phase) => (P R hR N hN).P p.1.1 p.1.2 p.2.1 p.2.2)
+    ((profileTimeInterval T ×ˢ profileTimeInterval T) ×ˢ Set.univ)) ∧
+  (∀ R : ℝ, ∀ hR : 0 < R, ∀ l : ℝ, 0 < l → l < 1/8 →
         ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ hN : 1 ≤ N, ∀ s ∈ profileTimeInterval T,
           ∀ t ∈ profileTimeInterval T,
           let K := (P R hR N hN).P s t
-          ContDiff ℝ 1 (Function.uncurry K) ∧ ∀ z w,
-          |K z w| + ‖fderiv ℝ (Function.uncurry K) (z,w)‖ ≤
+          let J := fun p : Phase × Phase => derivWithin
+            (fun u => (P R hR N hN).P s u p.1 p.2) (profileTimeInterval T) t
+          ContDiff ℝ 1 (Function.uncurry K) ∧ ContDiff ℝ 1 J ∧ ∀ z w,
+          DifferentiableWithinAt ℝ (fun u => (P R hR N hN).P u t z w)
+            (profileTimeInterval T) s ∧
+          DifferentiableWithinAt ℝ (fun u => (P R hR N hN).P s u z w)
+            (profileTimeInterval T) t ∧
+          |K z w| + ‖fderiv ℝ (Function.uncurry K) (z,w)‖ +
+            |J (z,w)| + ‖fderiv ℝ J (z,w)‖ ≤
             C * (F N 0 z)^(-(2*l)) * (F N 0 w)^(-(2*l))) ∧
-      ∀ d : ℝ, 0 < d → d ≤ 2 - α → d < 1/2 →
+  (∀ d : ℝ, 0 < d → d ≤ 2 - α → d < 1/2 → ∀ l : ℝ, 0 < l → l < 1/8 →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℝ, ∀ hR : 0 < R, R ≤ 1 →
+      ∀ N : ℕ, ∀ hN : 1 ≤ N, ∀ s ∈ processTimeInterval T,
+      ∀ t ∈ processTimeInterval T, s ≤ t → ∀ z w,
+      |(P R hR N hN).P s t z w| ≤ C * R^(-1+d) *
+        (F N 0 z)^(-(2*l)) * (F N 0 w)^(-(2*l))) ∧
+  ∀ d : ℝ, 0 < d → d ≤ 2 - α → d < 1/2 →
         ∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℝ, ∀ hR : 0 < R, R ≤ 1 →
           ∀ N : ℕ, ∀ hN : 1 ≤ N, ∀ s ∈ processTimeInterval T,
           ∀ t ∈ processTimeInterval T, s ≤ t →
+          let μ := vlasovMeasure (F N) 0
+          Integrable (fun p : Phase × Phase => (P R hR N hN).P s t p.1 p.2 *
+            (pulledBackKernel α (F N) D.Φ s p.1 p.2 -
+              regularisedPulledBackKernel α χ R (F N) D.Φ s p.1 p.2)) (μ.prod μ) ∧
           |kernelPairing (vlasovMeasure (F N) 0) ((P R hR N hN).P s t)
             (fun z w => pulledBackKernel α (F N) D.Φ s z w -
               regularisedPulledBackKernel α χ R (F N) D.Φ s z w)| ≤ C * R^(2*d)
+
+/-- D-2 constructs a regular family for each cutoff. -/
+def ZsbBackward (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ) : Prop :=
+  ∀ χ : ℝ → ℝ, SmoothCutoff χ → ∃ P : ZsbArray D F χ, ZsbRegular P
+
+/-- D-1. Convergence of P includes the negative of A at s = 0. -/
+def ZsbKernelLimit (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ) : Prop :=
+  ZsbKernels D F ∧
+  ∀ χ : ℝ → ℝ, SmoothCutoff χ → ∀ P : ZsbArray D F χ, ZsbRegular P →
+    ∃ Q : ∀ R : ℝ, 0 < R → ZsbBackwardData D f χ R,
+    (∀ R : ℝ, ∀ hR : 0 < R, ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ hN : 1 ≤ N,
+      ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+        let K := fun g => bKernel (regularisedPulledBackKernel α χ R g D.Φ) t
+        eLpNorm (zsbLift (F N 0) (K (F N)) - zsbLift (f 0) (K f)) 2 volume ≤ ENNReal.ofReal ε ∧
+        eLpNorm (zsbLift (F N 0) ((P R hR N hN).P s t) -
+          zsbLift (f 0) ((Q R hR).P s t)) 2 volume ≤ ENNReal.ofReal ε ∧
+        |m (A_t_R (P R hR N hN).UR t) - m (A_t_R (Q R hR).UR t)| ≤ ε) ∧
+    (∀ R : ℝ, ∀ hR : 0 < R, ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ hN : 1 ≤ N,
+      ∀ t ∈ processTimeInterval T, ∀ u ∈ processTimeInterval T,
+      let B := P R hR N hN
+      kernelHSNorm (vlasovMeasure (F N) 0) (B.P 0 t - B.P 0 u) +
+        |m (A_t_R B.UR t) - m (A_t_R B.UR u)| ≤ C * |t-u|) ∧
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ R in 𝓝[>] (0 : ℝ), ∀ hR : 0 < R,
+      ∀ t ∈ processTimeInterval T,
+      ∃ h : IsHilbertSchmidt (A_t_R (Q R hR).UR t - A_t D.Ufam t),
+        hsNorm _ h + |m (A_t_R (Q R hR).UR t) - m (A_t D.Ufam t)| ≤ ε
 
 /-- D-3. Average the row as well as the column. Unweighted pointwise row
 bounds would discard the velocity-score weight at the fixed endpoint. -/
@@ -98,8 +145,7 @@ def ZsbMicro (α T : ℝ) (F : ℕ → ℝ → Phase → ℝ)
 mixture. The cutoff is held fixed while taking the large-particle limit. -/
 def ZsbApprox (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → ℝ)
     (S : (N : ℕ) → ℝ → Config N → Config N) : Prop :=
-  ∃ χ : ℝ → ℝ, SmoothCutoff χ ∧
-    ∃ P : ∀ R : ℝ, 0 < R → ∀ N : ℕ, 1 ≤ N → ZsbBackwardData D (F N) χ R,
+  ∀ χ : ℝ → ℝ, SmoothCutoff χ → ∀ P : ZsbArray D F χ, ZsbRegular P →
     ∀ M : ℝ, 0 < M → ∀ ε : ℝ, 0 < ε → ∀ δ : ℝ≥0∞, 0 < δ →
     ∀ᶠ R in 𝓝[>] (0 : ℝ), ∀ hR : 0 < R, ∀ᶠ N : ℕ in atTop, ∀ hN : 1 ≤ N,
       initialProductLaw (F N 0) N {z |
