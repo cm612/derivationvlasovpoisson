@@ -3286,3 +3286,7 @@ Part B, M3.LocalFlow. mthree_frame_local hf hΦ hΨ hs hst ht he uses Gronwall o
 ### 2026-12-30 15:08 UTC — Differentiate weighted time integrals and integrate their jet bounds
 
 Part B, M3.IntegralJets. mthree_interval_integral_jets and mthree_interval_integral_jet_bound apply in any real Banach target and to every finite order, for uniformly dominated measurable time slices. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Exchange the time integral and weighted shell row
+
+Part B, M3.RowTon. mthree_grad_ton hf hα hχ hΦ hr hh hh1 hs hC x hw hw0 applies directly to the majorant with any nonnegative measurable weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
