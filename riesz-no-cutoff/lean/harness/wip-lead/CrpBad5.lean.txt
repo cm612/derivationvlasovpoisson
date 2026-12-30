@@ -1,0 +1,112 @@
+module
+
+public import SoftLead.CrsDefs
+public import SoftLead.CrsLayer
+public import SoftLead.CrsFlow
+public import SoftLead.CrpCov
+public import SoftLead.CrpPhys
+public import SoftLead.CrpBound
+public import SoftLead.CrpBad
+public import SoftLead.CrpBad2
+public import SoftLead.CrpBad3
+public import SoftLead.CrpBad4
+
+@[expose] public section
+namespace RieszChaos.ProofsB
+
+open MeasureTheory Set Filter Topology
+open scoped ENNReal InnerProductSpace
+
+/-- Goal 2 (with the restriction `h ≤ h0`, `h0 = 1/(L+1)` depending only on `f`). -/
+theorem crs_phys_bad {T0 : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase} {χ : ℝ → ℝ}
+    (hb : SoftProfileCoulomb T0 f) (hT0 : 0 < T0) (hΦ : SoftVlasovFrameFields T0 f Φ)
+    (hχ : SmoothCutoff χ) :
+    ∃ h0 : ℝ, 0 < h0 ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ d r h : ℝ, 0 < d → 0 < h → h ≤ h0 →
+      r ∈ softTimeInterval T0 → r + h ∈ softTimeInterval T0 →
+      ∫ p, |crsPhys χ d f Φ r h p| ≤ C ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 → C * h ≤ ρ →
+        ∫ p in (crsGood ρ)ᶜ, |crsPhys χ d f Φ r h p| ≤ C * ρ := by
+  obtain ⟨B, hB0, hBb⟩ := ecm1_score_bound hb
+  obtain ⟨L, hL0, CP, hCP0, hpair⟩ := crp_pair_bound hb hΦ
+  obtain ⟨Cd, hCd0, hdisp⟩ := crs_disp hb hΦ hT0
+  set Ctot : ℝ := 228 * B ^ 2 * CP + Cd with hCtot
+  have hCtot0 : 0 ≤ Ctot := by positivity
+  have hCdC : Cd ≤ Ctot := by
+    have : 0 ≤ 228 * B ^ 2 * CP := by positivity
+    linarith
+  refine ⟨1 / (L + 1), by positivity, Ctot, hCtot0, ?_⟩
+  intro d r h hd hh hh0 hr hrh
+  have hh1 : h ≤ 1 := hh0.trans (by
+    rw [div_le_iff₀ (by positivity)]; nlinarith)
+  have hLh : L * h ^ 2 ≤ 1 := by
+    have hhL : h * (L + 1) ≤ 1 := by
+      have := hh0
+      rw [le_div_iff₀ (by positivity)] at this
+      exact this
+    nlinarith
+  have hB : ∀ z : Phase, ‖velocityScore f r z‖ ≤ B := fun z => hBb r hr z
+  have hB' : ∀ z : Phase, ‖velocityScore f (r + h) z‖ ≤ B := fun z => hBb (r + h) hrh z
+  have hPair := fun (a b : ℝ) (ha : 0 < a) (hb' : 0 < b) => hpair r hr h hh hh1 hLh hrh a ha b hb'
+  have hdispC : ∀ z z' : Phase,
+      ‖((Φ (r + h) r z).1 - (Φ (r + h) r z').1) - ((z.1 - z'.1) + (r + h - r) • (z.2 - z'.2))‖ ≤
+        Ctot * (r + h - r) ^ 2 := by
+    intro z z'
+    have hle : r ≤ r + h := by linarith
+    exact (hdisp r (r + h) hr hrh hle z z').trans
+      (mul_le_mul_of_nonneg_right hCdC (sq_nonneg _))
+  -- Part A
+  have hmeasPhys : Measurable (crsPhys χ d f Φ r h) := by
+    have e : crsPhys χ d f Φ r h = fun p => h ^ 4 * crpG χ d f Φ r h (crp_T h p).1 (crp_T h p).2 :=
+      funext (crp_phys_eq_G χ d f Φ r h hh)
+    rw [e]
+    exact ((crp_G_measurable hb hΦ hT0 hχ hd hr hrh).comp (crp_T_measurable h)).const_mul _
+  have hA : ∫⁻ p : CrsVar, ENNReal.ofReal |crsPhys χ d f Φ r h p| ≤ ENNReal.ofReal (60 * B ^ 2 * CP) :=
+    crp_partA hb hΦ hT0 hχ hd hh hCP0 hB hB' hr hrh hPair
+  have hIntA : ∫ p, |crsPhys χ d f Φ r h p| ≤ Ctot := by
+    rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun p => abs_nonneg _)
+      hmeasPhys.abs.aestronglyMeasurable]
+    refine ENNReal.toReal_le_of_le_ofReal hCtot0 (hA.trans (ENNReal.ofReal_le_ofReal ?_))
+    have : 0 ≤ 228 * B ^ 2 * CP := by positivity
+    rw [hCtot]
+    linarith
+  refine ⟨hIntA, ?_⟩
+  -- Part B
+  intro ρ hρ _ hCρ
+  have hgood : MeasurableSet (crsGood ρ) := by
+    have c : Continuous (fun p : CrsVar => p.2.2) := continuous_snd.comp continuous_snd
+    have c2 : Continuous (fun p : CrsVar => p.2.2 + (p.1.2 - p.2.1)) :=
+      c.add ((continuous_snd.comp continuous_fst).sub (continuous_fst.comp continuous_snd))
+    have m1 : Measurable (fun p : CrsVar => ‖p.2.2‖) := (continuous_norm.comp c).measurable
+    have m2 : Measurable (fun p : CrsVar => ‖p.2.2 + (p.1.2 - p.2.1)‖) :=
+      (continuous_norm.comp c2).measurable
+    have e : crsGood ρ = {p : CrsVar | ρ < ‖p.2.2‖} ∩ {p : CrsVar | ‖p.2.2‖ < ρ⁻¹} ∩
+        {p : CrsVar | 2 * ρ < ‖p.2.2 + (p.1.2 - p.2.1)‖} := by
+      ext p
+      simp [crsGood, and_assoc]
+    rw [e]
+    exact ((measurableSet_lt measurable_const m1).inter (measurableSet_lt m1 measurable_const)).inter
+      (measurableSet_lt measurable_const m2)
+  have hS : MeasurableSet (crsGood ρ)ᶜ := hgood.compl
+  have hB2 : ∫⁻ p : CrsVar, (crsGood ρ)ᶜ.indicator (fun p => ENNReal.ofReal |crsPhys χ d f Φ r h p|) p ≤
+      ENNReal.ofReal (168 * B ^ 2 * CP * ρ) :=
+    crp_partB_lint hb hΦ hT0 hχ hd hh hρ hCP0 hB hB' hr hrh hdispC hCρ hPair
+  have hpt : ∀ p : CrsVar, ENNReal.ofReal ((crsGood ρ)ᶜ.indicator (fun p => |crsPhys χ d f Φ r h p|) p) =
+      (crsGood ρ)ᶜ.indicator (fun p => ENNReal.ofReal |crsPhys χ d f Φ r h p|) p := by
+    intro p
+    by_cases hp : p ∈ (crsGood ρ)ᶜ <;> simp [hp]
+  rw [← integral_indicator hS]
+  rw [integral_eq_lintegral_of_nonneg_ae
+    (Eventually.of_forall fun p => indicator_nonneg (fun p _ => abs_nonneg _) p)
+    (hmeasPhys.abs.indicator hS).aestronglyMeasurable]
+  refine ENNReal.toReal_le_of_le_ofReal (mul_nonneg hCtot0 hρ.le) ?_
+  have hcongr : ∫⁻ p : CrsVar, ENNReal.ofReal ((crsGood ρ)ᶜ.indicator (fun p => |crsPhys χ d f Φ r h p|) p) =
+      ∫⁻ p : CrsVar, (crsGood ρ)ᶜ.indicator (fun p => ENNReal.ofReal |crsPhys χ d f Φ r h p|) p :=
+    lintegral_congr hpt
+  rw [hcongr]
+  refine hB2.trans (ENNReal.ofReal_le_ofReal ?_)
+  have h1 : 0 ≤ (60 * B ^ 2 * CP + Cd) * ρ := mul_nonneg (add_nonneg (by positivity) hCd0) hρ.le
+  have h2 : Ctot * ρ = 168 * B ^ 2 * CP * ρ + (60 * B ^ 2 * CP + Cd) * ρ := by
+    rw [hCtot]; ring
+  linarith
+
+end RieszChaos.ProofsB
