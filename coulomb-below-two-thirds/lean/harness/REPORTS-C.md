@@ -3430,3 +3430,7 @@ Part B, M3.MomentTransfer. mthree_moment_transfer takes three pointwise dominati
 ### 2026-12-30 15:25 UTC — Show joint continuity of the transported shell integrand
 
 Part B, M3.Advected. mthree_advected_continuous hf hα hΦ hχ hr hs proves continuity before weighting and mthree_velocity_bound records the shared pointwise input. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Estimate the anisotropic launch map and its velocity restriction
+
+Part B, M3.SpatialScaleMap. SpatialScaleMap bounds the operator norms controlling the spatial increment r+u. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
