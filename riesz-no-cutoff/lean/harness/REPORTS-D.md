@@ -140,3 +140,13 @@ these hypotheses for every positive row. The local physical derivative
 estimate `zsb_phys_jet_le` separates score jets from the force bound.
 `zsb_rk_family_hasFDerivAt` uses 400000 heartbeats locally. D-5 also
 has the transported adjoint modulus and the centred pair moment.
+
+## 22:18 UTC
+
+D-2 fixed-cutoff bounds are now proved in abstract form by
+`zsr_backwardData_fixed`, with explicit constants depending only on the
+two jet and weight bounds and the time horizon. The mixture generator
+satisfies the required uniform estimates by `zsb_gen_jets`. The local
+heartbeat limits are 600000 for `zsr_fixed_jets` and 700000 for
+`zsr_backwardData_fixed`. D-6 has also reduced the stopped-field part to
+sweep estimates. The interface and the seven skeleton hypotheses stand.

@@ -27,7 +27,7 @@ theorem zsr_correction_jets (hK : GlobalKernel μ K)
     (hv : ∀ r (x : Phase × Phase), |K r x.1 x.2| ≤ A * w x.1 * w x.2)
     (hd : ∀ r (x : Phase × Phase),
       ‖fderiv ℝ (fun y : Phase × Phase => K r y.1 y.2) x‖ ≤ A * w x.1 * w x.2) :
-    let U := ‖(1 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)‖ * Real.exp (M * L)
+    let U := Real.exp (M * L)
     let C := A * L + (2 * A * A * U * W ^ 2) * L ^ 2 + (A + (2 * A * A * U * W ^ 2) * L)
     0 ≤ C ∧ ∀ s t, |t - s| ≤ L → ∀ x : Phase × Phase,
       |kpC hK G t s x.1 x.2| ≤ C * w x.1 * w x.2 ∧
@@ -35,14 +35,16 @@ theorem zsr_correction_jets (hK : GlobalKernel μ K)
       |zsrTerminalC hK G s t x| ≤ C * w x.1 * w x.2 ∧
       ‖fderiv ℝ (zsrTerminalC hK G s t) x‖ ≤ C * w x.1 * w x.2 := by
   dsimp only
-  let U := ‖(1 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)‖ * Real.exp (M * L)
+  let U := Real.exp (M * L)
   let B := 2 * A * A * U * W ^ 2
   have hU0 : 0 ≤ U := by dsimp [U]; positivity
   have hB0 : 0 ≤ B := by dsimp [B]; positivity
   have hM0 := (norm_nonneg (G 0)).trans (hM 0)
   have hU (r r' : ℝ) (hr : |r-r'| ≤ L) : ‖pr_U G r r'‖ ≤ U :=
     (pr_U_norm_le hGc hM r' r).trans
-      (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hr hM0)) (norm_nonneg _))
+      ((mul_le_mul ContinuousLinearMap.norm_id_le
+        (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hr hM0)) (Real.exp_pos _).le zero_le_one).trans_eq
+        (one_mul U))
   have hsec (r : ℝ) (z : Phase) :
       ‖kpSec hK r z‖ ≤ A * W * w z ∧ ‖kpSecL hK r z‖ ≤ A * W * w z := by
     have h := zsr_sections_le hK hw hw0 hA (fun r z y => hv r (z, y)) r z
