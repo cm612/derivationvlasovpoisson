@@ -3562,3 +3562,7 @@ Part B, Cut.CutTransport. cut_transport_P_conditional transfers integrand regula
 ### 2026-12-30 15:44 UTC — Prove conditional repeated-pair estimates for a finite shell sum
 
 Part B, Cut.CutRepeatShell. cut_repeat_shell_conditional combines shell bounds, a mean estimate and the exceptional-set contribution. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Pass conditional repeated-pair estimates to StarBound
+
+Part B, Cut.CutRepeatStar. cut_repeat_star_conditional transfers the finite-shell estimate given the shell and exceptional-set bounds. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
