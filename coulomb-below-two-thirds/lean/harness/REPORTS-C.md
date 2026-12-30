@@ -3470,3 +3470,7 @@ Part B, M3.FlowShell. mthree_flow_shell_jets hα hf hΦ hχ controls orders zero
 ### 2026-12-30 15:31 UTC — Transfer the velocity jet bound to clamped time
 
 Part B, M3.VelocityBound. mthree_velocity_bound_actual hα hf hΦ hχ applies to the literal micClamp integrand on the whole triangular averaging interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:32 UTC — Specify the conditional spatial input
+
+Part B, M3.SpatialHyp. mthree_spatial_pointwise separates the mixed position and velocity bounds from moment transfer. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
