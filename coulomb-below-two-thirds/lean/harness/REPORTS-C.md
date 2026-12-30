@@ -3422,3 +3422,7 @@ Part B, M3.MomentLift. mthree_moment_lift gives the scaled mass, column, square 
 ### 2026-12-30 15:25 UTC — Prove time integrability of the shell derivative majorant
 
 Part B, M3.MajorIntegral. mthree_major_integrable hf hΦ hC hr hh hh1 hs x y k handles every mark pair and finite derivative order. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Deduce the ten velocity moment estimates through third order
+
+Part B, M3.MomentTransfer. mthree_moment_transfer takes three pointwise dominations at successive derivative scales. The resulting constant is four times that of the envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
