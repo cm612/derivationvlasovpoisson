@@ -3,6 +3,7 @@ module
 public import RieszChaos.ProofsB.Cut.SignedUniform
 public import RieszChaos.ProofsB.Cut.SwitchAssembly
 public import RieszChaos.ProofsB.Cut.VisitAssembly
+public import RieszChaos.ProofsB.Cut.PairAssembly
 public import RieszChaos.ProofsB.Cut.TripleAssembly
 public import RieszChaos.ProofsB.Cut.TrpSixComplete
 
@@ -145,7 +146,7 @@ theorem cut_micro_mixture
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_tree)
     (h5 : cut_E1 → cut_E2 → cut_triple_incident)
-    (h6a : cut_signed_rows → cut_E1 → cut_E6a)
+    (h6a : cut_pair_tree)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
@@ -159,7 +160,8 @@ theorem cut_micro_mixture
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have triple := cut_triple_assembly (h5 h1 h2) (cut_triple_six_time_of_E1 signed h1)
-  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple (h6a signed h1)
+  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
+    (cut_pair_assembly signed h1 h6a)
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
@@ -175,7 +177,7 @@ theorem cut_micro_of_sign
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_tree)
     (h5 : cut_E1 → cut_E2 → cut_triple_incident)
-    (h6a : cut_signed_rows → cut_E1 → cut_E6a)
+    (h6a : cut_pair_tree)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
     (hsource : cut_E8source)
@@ -189,7 +191,8 @@ theorem cut_micro_of_sign
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   have triple := cut_triple_assembly (h5 h1 h2) (cut_triple_six_time_of_E1 signed h1)
-  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple (h6a signed h1)
+  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (cut_visit_assembly h4 h2) triple
+    (cut_pair_assembly signed h1 h6a)
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
