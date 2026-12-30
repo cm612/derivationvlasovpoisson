@@ -52,3 +52,24 @@ The first build is still running. The drafted skeleton uses `ZsbKernels`,
 until the gate compiles. The twenty new theorems already pushed were
 checked individually with `#print axioms` and use only the allowed three.
 No new heartbeat overrides or counterexamples.
+
+## Third cycle, 2026-12-30 21:49 UTC
+
+The initial build succeeded, including ZeroDensity and ZovZero. D-1's
+`zsk_uniform_eLpNorm` gives uniform time convergence from pointwise
+uniform convergence and a square-integrable majorant. D-2 has proved the
+backward generator equation, `zsr_backwardData` from a smooth kernel
+family, weighted kernel composition, the first phase derivative
+composition, HS and pairing estimates. The concrete generator, mixed
+time derivatives, duration estimate and weighted force tail are open.
+`zsr_kpBd_le` uses 400000 heartbeats locally. D-3 through D-6 remain
+open. The path-norm tail bound `zsb_norm_tail` is proved.
+
+Audit changes to the draft gate include shared representatives across time
+for kernel convergence and approximation, weighted duration control,
+and an explicit stopped field comparison preceding the joint CLT.
+The D-4 comparison includes the supremum over both time parameters for
+the product-law source remainder at fixed R and the terminal quadratic
+cutoff term. For arbitrary adjoint representatives, first compare on the
+f-product and transfer exceptional events by the coupling. Positivity
+of f on the whole phase space would be unjustified.
