@@ -3370,3 +3370,7 @@ Part B, M3.PointCompose. PointCompose applies the composition estimates to the v
 ### 2026-12-30 15:17 UTC — Convert the drift envelope into the required real and extended integrals
 
 Part B, M3.DriftLiftRows. DriftLiftRows transfers the drift bounds by monotonicity for the pointwise dominated gradients. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:18 UTC — Prove locality for the clamped annular impulse
+
+Part B, M3.LocalImpulse. mthree_impulse_local hf hΦ hΨ hs hL he needs agreement only on [s,s+L], even when the time window reaches the clamp. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
