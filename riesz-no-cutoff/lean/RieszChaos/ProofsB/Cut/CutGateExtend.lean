@@ -67,4 +67,22 @@ theorem cut_A_clamped_eq {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
   rw [Set.uIcc_of_le (signH_pos row hN).le] at hu
   exact cut_L_clamped_eq hχ row hN L s i j hu.1 Z
 
+theorem cut_meas_P_of_smoothCutoff {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
+    (row : ScalesRow) {N : ℕ} (hN : 1 ≤ N)
+    {L : ℝ → Fin N → Fin N → ℝ → Config N → ℝ}
+    (hL : ∀ i j, Measurable (fun p : (ℝ × Config N) × ℝ => L p.1.1 i j p.2 p.1.2)) :
+    Measurable (Function.uncurry (cutP row (cutL χ row L))) := by
+  rw [← cut_P_clamped_eq hχ row hN L]
+  exact cut_measurable_P (signH_pos row hN).le
+    (fun i j => cut_meas_L_clamped hχ row hN i j (hL i j))
+
+theorem cut_meas_A_of_smoothCutoff {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
+    (row : ScalesRow) {N : ℕ} (hN : 1 ≤ N)
+    {L : ℝ → Fin N → Fin N → ℝ → Config N → ℝ}
+    (hL : ∀ i j, Measurable (fun p : (ℝ × Config N) × ℝ => L p.1.1 i j p.2 p.1.2)) :
+    Measurable (Function.uncurry (cutA row (cutL χ row L))) := by
+  rw [← cut_A_clamped_eq hχ row hN L]
+  exact cut_measurable_A (signH_pos row hN).le
+    (fun i j => cut_meas_L_clamped hχ row hN i j (hL i j))
+
 end RieszChaos.ProofsB
