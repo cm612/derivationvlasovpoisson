@@ -52,6 +52,7 @@ public import RieszChaos.ProofsB.S2.S2StatementsProved
 public import RieszChaos.ProofsB.S2.S2QPointwise
 public import RieszChaos.ProofsB.S2.S2Shift
 public import RieszChaos.ProofsB.S3.GoodInputsS2
+public import RieszChaos.ProofsB.S3.GoodRowMain
 public import RieszChaos.ProofsB.S4.S4Statements
 public import RieszChaos.ProofsB.S4.S4GoodMeas
 public import RieszChaos.ProofsB.S5.S5Induction
