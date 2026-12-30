@@ -3314,3 +3314,7 @@ Part B, M3.WeightedAux. mthree_weighted_inv_le bounds the singular factor by r^(
 ### 2026-12-30 15:11 UTC — Prove joint measurability of both marked derivatives
 
 Part B, M3.MarkMeasurable. mthree_measurable_fderiv uses finite-dimensional difference quotients. The two velocity specializations apply also to higher derivatives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Control nested derivatives of the marked covector
+
+Part B, M3.MarkNested. MarkNested converts the iterated derivative bounds into the explicit nested form used by the rows. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
