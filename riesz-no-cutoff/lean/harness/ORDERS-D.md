@@ -49,3 +49,7 @@ Git: only the branch `team-d/main`; never force; never push to `main`. Push afte
 
 ### 6. Reports
 In REPORTS-D: per job closed / conditional on which named hypothesis / open; the list of the hypotheses which `zsb_corollary` still has; heartbeats; results which contradict the TeX. Long session: do not stop when one job closes, take the next one; stop only when everything is done or when each remaining job is blocked by a mathematical question or by Team C, written in the report.
+
+## 2026-12-30 20:42 UTC — the interface with Team C exists
+
+`ProofsB/Cut/CutMicroRows.lean`, `CutMicroEnd.lean`, `CutMicroOfSign.lean` (Team C) are on main. `CutTrial` separates law F N, symbol, and the profile g which generates the flow, and contains the mixture (1-η)g + ηG∘Φ. I have asked Team C to extend it from α = 2 to 9-√51 ≤ α, and to deliver `cut_micro_mixture`: `ZovMicro` for α = 2 and the microscopic lemma for F N in the upper subcritical range. Use exactly these two conclusions as named hypotheses in `zsb_corollary`. For α < 9-√51 the microscopic input is yours (job D-4).
