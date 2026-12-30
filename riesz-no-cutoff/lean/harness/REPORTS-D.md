@@ -120,3 +120,14 @@ uniform rate as R tends to zero. D-2 has priority. D-5 has proved the
 finite-list CLT and measurable likelihood path. D-6 has proved the
 particle projection and joint cylinder reductions and the retained
 fraction limit. All four jobs remain open. No new heartbeat overrides.
+
+## 22:12 UTC
+
+D-6 uniform projection is proved conditional only on the joint limit.
+`zst_projected_mixture` discharges the second half of `ZsbProjection`.
+The stopped field estimate remains open. D-2 now has fixed-row slice
+data, the weighted score derivative, smooth centring and terminal
+derivative estimates. `zsr_correction_jets` uses 400000 heartbeats
+locally. D-5 has reduced the path limit to a covariance modulus and the
+stopped grid and modulus bounds. The seven inputs of the skeleton have
+not changed.
