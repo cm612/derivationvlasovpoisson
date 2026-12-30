@@ -157,16 +157,22 @@ noncomputable def exactCoulombLeadingFirstPath
     ⟨fun t => exactCoulombLeadingScaledAt D N t.1 Z, h⟩
   else 0
 
-/-- The second leading process as a genuine continuous path on `[0,M]`,
-with the zero continuous map as total fallback. -/
+/-- The second leading process as a genuine continuous path on `[0,M]`.
+The formula evaluates the operator data at the times `u / ℓ_N ≤ M / ℓ_N`; the
+data are meaningful only on `[0,T0]`.  As in `softSecondPathWithin`, the zero
+path is therefore used when `0 < ℓ_N` and `M / ℓ_N ≤ T0` do not both hold.
+This condition depends on `N` only and holds for all large `N`, so the limit is
+not affected.  Without it the path would not be measurable in `Z` for the
+finitely many small `N`, since the kernels are arbitrary outside `[0,T0]`. -/
 noncomputable def exactCoulombLeadingSecondPath
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (D : ExactCoulombSetup σ T0 χ f) {M : ℝ} {N : ℕ} (Z : Config N) :
     C(softTimeInterval M, ℝ) := by
   classical
-  exact if h : Continuous (fun u : softTimeInterval M =>
-      exactCoulombLeadingInitialLayerAt D N u.1 Z) then
-    ⟨fun u => exactCoulombLeadingInitialLayerAt D N u.1 Z, h⟩
+  exact if h : (0 < softLogScale σ N ∧ M / softLogScale σ N ≤ T0) ∧
+      Continuous (fun u : softTimeInterval M =>
+        exactCoulombLeadingInitialLayerAt D N u.1 Z) then
+    ⟨fun u => exactCoulombLeadingInitialLayerAt D N u.1 Z, h.2⟩
   else 0
 
 /-- The joint pair of the two leading processes in
@@ -193,6 +199,7 @@ lemma exactCoulombLeadingFirstPath_eq_of_continuous
 lemma exactCoulombLeadingSecondPath_eq_of_continuous
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (D : ExactCoulombSetup σ T0 χ f) {M : ℝ} {N : ℕ} {Z : Config N}
+    (hgood : 0 < softLogScale σ N ∧ M / softLogScale σ N ≤ T0)
     (hcont : Continuous (fun u : softTimeInterval M =>
       exactCoulombLeadingInitialLayerAt D N u.1 Z)) :
     exactCoulombLeadingSecondPath D (M := M) (N := N) Z =
@@ -200,7 +207,17 @@ lemma exactCoulombLeadingSecondPath_eq_of_continuous
         exactCoulombLeadingInitialLayerAt D N u.1 Z, hcont⟩ := by
   classical
   unfold exactCoulombLeadingSecondPath
-  rw [dite_eq_left hcont]
+  rw [dite_eq_left ⟨hgood, hcont⟩]
+
+/-- Outside the regime `0 < ℓ_N`, `M / ℓ_N ≤ T0` the second path is zero. -/
+lemma exactCoulombLeadingSecondPath_eq_zero_of_not_good
+    {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    (D : ExactCoulombSetup σ T0 χ f) {M : ℝ} {N : ℕ}
+    (hgood : ¬ (0 < softLogScale σ N ∧ M / softLogScale σ N ≤ T0)) (Z : Config N) :
+    exactCoulombLeadingSecondPath D (M := M) (N := N) Z = 0 := by
+  classical
+  unfold exactCoulombLeadingSecondPath
+  rw [dite_eq_right fun h => hgood h.1]
 
 lemma exactCoulombLeadingFirstPath_eq_zero_of_not_continuous
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
@@ -220,7 +237,7 @@ lemma exactCoulombLeadingSecondPath_eq_zero_of_not_continuous
     exactCoulombLeadingSecondPath D (M := M) (N := N) Z = 0 := by
   classical
   unfold exactCoulombLeadingSecondPath
-  rw [dite_eq_right hcont]
+  rw [dite_eq_right fun h => hcont h.2]
 
 @[simp] lemma exactCoulombLeadingJointPath_fst
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}

@@ -1,0 +1,103 @@
+module
+
+public import SoftLead.IncPath
+public import SoftLead.LmdC
+
+@[expose] public section
+open MeasureTheory Set Filter Topology
+open scoped ENNReal NNReal
+namespace RieszChaos.ProofsB
+
+open RieszChaos
+
+lemma incProb {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    (D : ExactCoulombSetup σ T0 χ f) : ∀ n : ℕ, IsProbabilityMeasure (productLaw f 0 n) := by
+  intro n
+  haveI : IsProbabilityMeasure (vlasovMeasure f 0) := E4Inc.e4_prob0 D
+  haveI : IsProbabilityMeasure (oneParticleMeasure (f 0)) :=
+    (inferInstance : IsProbabilityMeasure (vlasovMeasure f 0))
+  unfold productLaw productMeasure
+  infer_instance
+
+lemma incSqRatio {ℓ : ℝ} (hℓ : 1 ≤ ℓ) : (1 + ℓ) ^ 2 / ℓ ^ 2 ≤ 4 := by
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
+
+/-- Scaled pair increment: the fourth moment of `(B_b - B_a)/√ℓ`. -/
+lemma incScaledPair {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    (D : ExactCoulombSetup σ T0 χ f) {n : ℕ} {C : ℝ} (hC0 : 0 ≤ C)
+    (hℓ : 1 ≤ softLogScale σ n)
+    (hC4 : ∀ t t' : ℝ, 0 ≤ t → t ≤ t' → t' ≤ T0 →
+      Integrable (fun Z : Config n => (exactCoulombLeadingBN D n t' Z - exactCoulombLeadingBN D n t Z) ^ 4)
+          (productLaw f 0 n) ∧
+        ∫ Z : Config n, (exactCoulombLeadingBN D n t' Z - exactCoulombLeadingBN D n t Z) ^ 4
+            ∂(productLaw f 0 n)
+          ≤ C * (1 + softLogScale σ n) ^ 2 * (t' - t) ^ 2)
+    {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T0) :
+    Integrable (fun Z : Config n =>
+        (exactCoulombLeadingBN D n b Z / Real.sqrt (softLogScale σ n)
+          - exactCoulombLeadingBN D n a Z / Real.sqrt (softLogScale σ n)) ^ 4)
+        (productLaw f 0 n) ∧
+      ∫ Z : Config n, (exactCoulombLeadingBN D n b Z / Real.sqrt (softLogScale σ n)
+          - exactCoulombLeadingBN D n a Z / Real.sqrt (softLogScale σ n)) ^ 4
+          ∂(productLaw f 0 n)
+        ≤ 4 * C * (b - a) ^ 2 := by
+  have hℓpos : 0 < softLogScale σ n := by linarith
+  have hsq : (Real.sqrt (softLogScale σ n)) ^ 4 = (softLogScale σ n) ^ 2 := by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt hℓpos.le]
+  have hfun : (fun Z : Config n =>
+      (exactCoulombLeadingBN D n b Z / Real.sqrt (softLogScale σ n)
+        - exactCoulombLeadingBN D n a Z / Real.sqrt (softLogScale σ n)) ^ 4)
+      = fun Z : Config n =>
+        (1 / (softLogScale σ n) ^ 2) *
+          (exactCoulombLeadingBN D n b Z - exactCoulombLeadingBN D n a Z) ^ 4 := by
+    funext Z
+    rw [← sub_div, div_pow, hsq]
+    ring
+  obtain ⟨hi, hle⟩ := hC4 a b ha hab hb
+  rw [hfun]
+  refine ⟨hi.const_mul _, ?_⟩
+  rw [integral_const_mul]
+  have hpos : 0 ≤ 1 / (softLogScale σ n) ^ 2 := by positivity
+  calc 1 / (softLogScale σ n) ^ 2 *
+        ∫ Z : Config n, (exactCoulombLeadingBN D n b Z - exactCoulombLeadingBN D n a Z) ^ 4
+          ∂(productLaw f 0 n)
+      ≤ 1 / (softLogScale σ n) ^ 2 * (C * (1 + softLogScale σ n) ^ 2 * (b - a) ^ 2) :=
+        mul_le_mul_of_nonneg_left hle hpos
+    _ = (C * (b - a) ^ 2) * ((1 + softLogScale σ n) ^ 2 / (softLogScale σ n) ^ 2) := by ring
+    _ ≤ (C * (b - a) ^ 2) * 4 :=
+        mul_le_mul_of_nonneg_left (incSqRatio hℓ) (mul_nonneg hC0 (sq_nonneg _))
+    _ = 4 * C * (b - a) ^ 2 := by ring
+
+/-- Unscaled pair increment at the rescaled times `s/ℓ ≤ t/ℓ`. -/
+lemma incUnscaledPair {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
+    (D : ExactCoulombSetup σ T0 χ f) {n : ℕ} {C : ℝ} (hC0 : 0 ≤ C)
+    (hℓ : 1 ≤ softLogScale σ n)
+    (hC4 : ∀ t t' : ℝ, 0 ≤ t → t ≤ t' → t' ≤ T0 →
+      Integrable (fun Z : Config n => (exactCoulombLeadingBN D n t' Z - exactCoulombLeadingBN D n t Z) ^ 4)
+          (productLaw f 0 n) ∧
+        ∫ Z : Config n, (exactCoulombLeadingBN D n t' Z - exactCoulombLeadingBN D n t Z) ^ 4
+            ∂(productLaw f 0 n)
+          ≤ C * (1 + softLogScale σ n) ^ 2 * (t' - t) ^ 2)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (htb : t / softLogScale σ n ≤ T0) :
+    Integrable (fun Z : Config n =>
+        (exactCoulombLeadingBN D n (t / softLogScale σ n) Z
+          - exactCoulombLeadingBN D n (s / softLogScale σ n) Z) ^ 4)
+        (productLaw f 0 n) ∧
+      ∫ Z : Config n, (exactCoulombLeadingBN D n (t / softLogScale σ n) Z
+          - exactCoulombLeadingBN D n (s / softLogScale σ n) Z) ^ 4 ∂(productLaw f 0 n)
+        ≤ 4 * C * (t - s) ^ 2 := by
+  have hℓpos : 0 < softLogScale σ n := by linarith
+  have ha : 0 ≤ s / softLogScale σ n := div_nonneg hs hℓpos.le
+  have hab : s / softLogScale σ n ≤ t / softLogScale σ n :=
+    div_le_div_of_nonneg_right hst hℓpos.le
+  obtain ⟨hi, hle⟩ := hC4 (s / softLogScale σ n) (t / softLogScale σ n) ha hab htb
+  refine ⟨hi, hle.trans (le_of_eq_of_le ?_ ?_)⟩
+  · have e : C * (1 + softLogScale σ n) ^ 2 * (t / softLogScale σ n - s / softLogScale σ n) ^ 2
+        = (C * (t - s) ^ 2) * ((1 + softLogScale σ n) ^ 2 / (softLogScale σ n) ^ 2) := by
+      rw [← sub_div, div_pow]
+      ring
+    exact e
+  · sorry
+
+end RieszChaos.ProofsB
