@@ -150,3 +150,20 @@ satisfies the required uniform estimates by `zsb_gen_jets`. The local
 heartbeat limits are 600000 for `zsr_fixed_jets` and 700000 for
 `zsr_backwardData_fixed`. D-6 has also reduced the stopped-field part to
 sweep estimates. The interface and the seven skeleton hypotheses stand.
+
+## 22:26 UTC
+
+D-2. `zsb_array` and `zsb_array_fixed` close the first two clauses of
+`ZsbRegular` for one common choice of the array. `zsb_regular_of_small`
+leaves the duration and mean estimates. No interface change.
+`zsb_tail_phase` proves the weighted force tail of order R^(1+d)
+and `zsb_diff_field` bounds the centring error. The pointwise backward
+equation, the weighted Grönwall step and the arclength bound for the
+symmetric source have compiled. Local heartbeat limits are 700000 for
+`zsr_duration_gronwall` and `zsr_arclength_rpow`, 750000 for `zsr_seed`.
+
+D-5. The tightness and limiting Gaussian grid results reduce the CLT to
+`ZscCovarianceModulus` and `ZscStoppedGridPolynomial`. D-6 has the
+weighted singular convolution and flat Dyson estimates. D-1 and all four
+final statements remain open. The seven skeleton hypotheses stand.
+Team C's main still has the threshold argument on `cut_upper_family`.
