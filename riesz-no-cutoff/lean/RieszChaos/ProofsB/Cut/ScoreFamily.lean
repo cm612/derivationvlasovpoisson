@@ -56,7 +56,7 @@ def cut_upper_family : Prop :=
     (_hF : cut_score_family α T F)
     (χ : ℝ → ℝ) (_hχ : SmoothCutoff χ)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (_hS : ∀ N, IsRieszParticleFlow α (S N)) (_hge : shortProofThreshold ≤ α),
+    (_hS : ∀ N, IsRieszParticleFlow α (S N)),
     ∃ P : (N : ℕ) → ℝ → ConfigObservable N,
       (∀ N R, 0 < R → SmoothSymmetricCorrection T (S N) (P N R)) ∧
       (∀ N R s, 0 < R → s ∈ Set.Icc (0 : ℝ) T →
@@ -74,7 +74,7 @@ def cut_E8d : Prop :=
     (_hF : cut_score_family α T F)
     (χ : ℝ → ℝ) (_hχ : SmoothCutoff χ)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (_hS : ∀ N, IsRieszParticleFlow α (S N)) (_hge : shortProofThreshold ≤ α),
+    (_hS : ∀ N, IsRieszParticleFlow α (S N)),
     ∃ P : (N : ℕ) → ℝ → ConfigObservable N,
       (∀ N R, 0 < R → SmoothSymmetricCorrection T (S N) (P N R)) ∧
       (∀ N R s, 0 < R → s ∈ Set.Icc (0 : ℝ) T →
@@ -98,8 +98,8 @@ theorem cut_score_limits (hc : cut_E8c) (hd : cut_E8d) :
     refine ⟨C,hC,H.mono fun N hN => sSup_le ?_⟩
     rintro _ ⟨t,rfl⟩
     exact ENNReal.ofReal_le_ofReal (hN t t.property)
-  · intro α T F hα hmax hF χ hχ S hS hge
-    obtain ⟨P,hreg,hi,B,hB,H⟩ := hd hα hmax hF χ hχ S hS hge
+  · intro α T F hα hmax hF χ hχ S hS
+    obtain ⟨P,hreg,hi,B,hB,H⟩ := hd hα hmax hF χ hχ S hS
     refine ⟨P,hreg,hi,?_⟩
     have ht := ENNReal.tendsto_ofReal hB
     rw [ENNReal.ofReal_zero] at ht

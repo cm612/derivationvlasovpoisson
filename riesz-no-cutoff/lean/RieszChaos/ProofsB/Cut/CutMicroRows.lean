@@ -92,7 +92,7 @@ structure CutTrial where
      ((StrongProfile α T g ∧ ∀ N, a N = velocityScore g) ∨
       (α = 2 ∧ UniformPolynomialLogDerivativeBounds T g ∧
         ∃ A, UniformPolynomialSymbolBounds T A ∧ ∀ N, a N = A))) ∨
-    (shortProofThreshold ≤ α ∧ CutMixture α T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))
+    (CutMixture α T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))
 
 noncomputable def cut_raw (D : CutTrial) (n N : ℕ) (s : ℝ) (i j : Fin N) :=
   cutPredictedSymbol (fun t => D.a N (flowClamp D.T t)) D.χ D.row D.flow n s i j
