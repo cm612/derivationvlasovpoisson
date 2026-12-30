@@ -68,3 +68,17 @@ Added the hypothesis `hq_meas` (measurability of the reference product density).
 
 ## 2026-12-26: physical fourth-moment single-proof module-size exception
 `ProofsB/M2FourthPair/PhysIncrement.lean` is 561 lines and contains `truncatedQuadraticFourthMomentIncrement_proved`. The long physical increment proof was preserved verbatim; its compatibility predicate was moved to `PhysIncrementPredicate.lean`. All other fourth-moment modules, including the declaration-boundary splits `PairMomentsCore/Fourth` and `RowBoundsCore/Aux`, are below 450 lines. Heartbeat overrides remain declaration-local and below 800000.
+
+## 2026-12-30: definitions and headline statements in separate files (orchestrator)
+To insert proofs which themselves use the definitions, six files were split without any change of a statement: `Setting/Profile`, `Estimates/Mid`, `Estimates/Micro`, `Information/Fixed`, `Information/ShortDense`, `Information/VariantPower`. The definitions and elementary lemmas are now in the file with suffix `Defs`, the headline theorems in the old file, which imports the proof. Proof files import only the `Defs` files. Check: all declarations outside `ProofsB` have the same text as at `be115988`, except for the proofs inserted.
+
+## 2026-12-30: conventions not respected in files of the dots (cleanup list, no effect on correctness)
+69 files of dot W2, 48 of dot P and 23 of dot W1 use `maxHeartbeats` above 800000 (at most 1600000); nearly all files of dot P set `maxHeartbeats` and `backward.isDefEq.respectTransparency` for the whole file.
+
+## 2026-12-30 16:10 UTC: integration of all teams; full build and axiom audit; 11 statements proved with `sorry`
+Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. The proofs staged by Team C for `theorem_process`, `theorem_main_tv`, `theorem_main_contiguity`, `theorem_main_dichotomy`, the time-shift remarks and the necessity statement are inserted in `Main/TheoremProcess.lean` and `Main/TheoremMain.lean`; statements unchanged.
+- Build: root and the 631 modules which it does not reach, 25357 jobs, no failure.
+- Audit over all 3400 modules: no declared axiom; only `propext`, `Classical.choice`, `Quot.sound`. The 3717 declarations outside `ProofsB` of the previous version of `main` are present with the same text.
+- Direct `sorry` (11): `lemma_sign`, `lemma_mid`, `lemma_micro_symbol`, `lemma_micro_coulomb`, `lemma_micro_subcritical`, `exactCoulomb_leading_limits`, `theorem_soft`, `corollary_zero_{contiguity,overlap,process,tv}`.
+- These depend on them (13): `theorem_main` and its three parts, `theorem_process`, `theorem_overlap`, `remark_timeShift` and its four parts, `corollary_zero`, `corollary_zero_subcritical`. The first eleven use only `lemma_micro_subcritical`.
+- The axiom audit must be run in parts: one Lean process cannot map all modules (`vm.max_map_count`).

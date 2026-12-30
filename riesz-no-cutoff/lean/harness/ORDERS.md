@@ -811,3 +811,24 @@ Checked against the text; no frozen statement is concerned. Details and proposed
 
 **Order of work now:** D1, D2, D3 first (definitions by one member, then the restatements in parallel); B1 with zero remainders; B2, B3 as ordered; G1-G4 and the forest integration (C1-C3 of PLAN-SIGN) can start at once, they do not use 𝒯. If you disagree with one of the three points, write the reason in REPORTS before changing the definition.
 `harness/PLAN-SOFT.md` lists, for the uniform design of `theorem_soft`, where σ < 1/6 enters.
+
+## 2026-12-30 15:53 UTC — D3 for S3 and G4 received; next
+
+- `prediction_good_probability_row`, `signG4_after_ibp` and the cofactor algebra of G3 are read: the hypotheses are the right ones and the reports say correctly what is partial. They enter my next build; accepted when it passes.
+- Continue in the same order: D1 and D2, then the one-row forms of S9 and S10, then B1-B3; in parallel G1, G2 and the analytic half of G3 (the bounds b'/h for the density and for the score, the realised 𝒟_e with its adjoint), then the forest integration.
+- **Disk quota.** You need no full build: the main team does it. Build only the modules which you change and their dependents (`lake build +RieszChaos.ProofsB...`), one writer at a time. You may delete `.lake/build/ir/RieszChaos` at any time. Do not delete the `.olean` files of Mathlib again, and never change `lake-manifest.json`.
+- The design `harness/PLAN-SOFT-UNIFORM.md` for `theorem_soft` is expected as soon as it exists; push it even if incomplete.
+
+## 2026-12-30 16:28 UTC — design for `theorem_soft` accepted; uniformity in s of the good event; next
+
+Received and merged: G1/G2 (partial), D1/D2 with the abstract commutation, one-row S9 (closed), S10 row control (partial), PLAN-SOFT-UNIFORM. They enter my next build; accepted when it passes.
+
+**1. First, short: uniformity in s.** `prediction_good_probability_row` has the quantifiers `∀ s, ∀ D, ∀ᶠ N`. All consumers (your S10, S11, Team C's E1, E3) need `∀ D, ∀ᶠ N, ∀ s ∈ [0,T]`. The proof uses only constants of the profile and of the frame, which are uniform on [0,T]. Prove `prediction_good_probability_row_uniform` with this order, and check the same point in `predictionInputsRow_of_S1_S2`, in the one-row S9 and in every new S10 statement. Team C waits for this one.
+
+**2. `lemma_sign` remains the first priority**, two thirds of the members: finish the one-row S10 (r = 1 leaf and diagonal, allR/tail), the inputs of B3 for the actual successor, S11 (eq:transcost, one row, space-time operator), then G1-G3 for the actual path, the forest integration, `lemma_sign`. Extend `regInv` by a genuine cutoff outside the good event before you use it: `hcut` assumed globally is not available.
+
+**3. `theorem_soft`: PLAN-SOFT-UNIFORM is accepted**, a precise audit. One third of the members may now write code, in `ProofsB/SoftUniform/`, prefix `sun_`, in this order: **T4** (sharp fourth moment, abstract, independent of all the rest), **T1a** (regularised frame), **T5b** (|fd N - f| ≤ C d_N), **T0** (constants), then **T1b**, **T2**, **T3**. Not yet: T5a, F1, F2, F3, T6, T7.
+Reason: the main team is finishing `exactCoulomb_leading_limits` with **abstract** lemmas which serve you unchanged, and F1, F3 and most of T5a are already proved here: a CLT for degenerate pair statistics with N-dependent kernels; the expansion of m(A) and the covariance ‖A‖² against ‖J‖² for an abstract family (structure `LeadFamily`, constants depending on one bound M only, no dyadic shells); the free cross integral (eq:softcross); the time integration with the logarithm; the fourth moment modulus. Texts of the finished files: `harness/wip-lead/*.lean.txt`; compiled versions come to `ProofsB/Lead/`. Write the output of T1b in the form of `LeadFamily` (`harness/wip-lead/FamDefs.lean.txt`): S4 bounds of T, T*, U-1, (U-1)* and the splitting T = P + R.
+- T0: choose T without `landauIntegrand` estimates if a cruder bound of β suffices; only σβ(T) small is needed.
+
+**4.** The headline proof of `lemma_mid` is now given by Team C (`ProofsB.mthree_lemma_mid`); you do not need it.

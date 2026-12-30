@@ -41,7 +41,7 @@ namespace RieszChaos
 compactly supported example of TeX 2058–2061 satisfy `FlatProfile`. -/
 theorem exists_flatProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
     ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ FlatProfile α T f := by
-  exact ProofsB.exists_flatProfile_of_exists_strongProfile α hα1 hα2 (exists_strongProfile α hα1 hα2)
+  exact I1.exists_flatProfile_of_exists_strongProfile α hα1 hα2 (exists_strongProfile α hα1 hα2)
 
 /-- **Open existence node (flat linearised data).** For
 `1 < α ≤ maxSubcriticalAlpha`, the zero-density approximation argument gives

@@ -1,0 +1,5 @@
+module
+
+public import SoftLead.LmdC
+
+#print axioms RieszChaos.ProofsB.lead_modulus_fourth
