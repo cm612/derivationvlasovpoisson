@@ -165,6 +165,8 @@ theorem zsc_adjoint_modulus_mixture {α T : ℝ} {f : ℝ → Phase → ℝ}
   rw [tvDistPaper_comm]
   exact (add_le_add (hR n) hn.le).trans_eq (ENNReal.add_halves _)
 
+#print axioms varSup_process_sum_sq
+#print axioms zsc_adjoint_sample_continuous
 #print axioms zsc_adjoint_moment
 #print axioms zsc_adjoint_modulus
 #print axioms zsc_adjoint_modulus_mixture

@@ -261,6 +261,8 @@ theorem zsc_scalar_limit
   intro t
   exact hSae' t
 
+#print axioms abs_add_pow_four_le
+#print axioms rpow_half_pow_four
 #print axioms zsc_scalar_limit
 
 end RieszChaos.ProofsB

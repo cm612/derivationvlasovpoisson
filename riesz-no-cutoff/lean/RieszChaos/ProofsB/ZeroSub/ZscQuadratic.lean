@@ -121,6 +121,7 @@ theorem zsc_quad_modulus (H : ZsbFamily α T f F (rieszField α f))
           integral_zero]
         positivity
 
+#print axioms zsc_pair_neg
 #print axioms zsc_quad
 #print axioms zsc_quad_modulus
 
