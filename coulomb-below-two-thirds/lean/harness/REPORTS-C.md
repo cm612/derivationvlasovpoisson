@@ -3414,3 +3414,7 @@ Part B, M3.Majorant. mthree_major_succ rewrites each positive order as the gradi
 ### 2026-12-30 15:24 UTC — Make all four velocity estimates simultaneous and uniform
 
 Part B, M3.MomentRows. mthree_moment_rows scData hf hα hα2 hd hχ hΦ hC hη chooses one constant before N, shell parameter, time, mark and force offset. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 450000.
+
+### 2026-12-30 15:25 UTC — Transfer the common envelope estimates to dominated functions
+
+Part B, M3.MomentLift. mthree_moment_lift gives the scaled mass, column, square and weighted inequalities. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
