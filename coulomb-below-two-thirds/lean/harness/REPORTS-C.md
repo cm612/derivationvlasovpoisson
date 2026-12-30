@@ -3326,3 +3326,7 @@ Part B, M3.IntegralPrimitive. mthree_triangular_integral_jets and mthree_drift_i
 ### 2026-12-30 15:12 UTC — Make the square row uniform through the Coulomb endpoint
 
 Part B, M3.RowSquare. mthree_grad_l2 hf hα hχ hΦ hK puts the horizon and constant before d and allows 0 ≤ d ≤ 2−α. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:12 UTC — Preserve joint regularity and local values under both cutoff choices
+
+Part B, M3.JointCutoff. mthree_cutoff_smooth and mthree_cutoff_congr use the actual joint or separate N9 truncation for both choices of the scale comparison. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
