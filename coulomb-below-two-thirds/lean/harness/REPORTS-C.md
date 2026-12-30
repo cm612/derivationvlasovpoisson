@@ -3594,3 +3594,7 @@ Part B, Cut.SwitchSum. cut_switch_sum combines the near estimate with the finite
 ### 2026-12-30 15:46 UTC — Transfer the weighted first switch mean to the Vlasov law
 
 Part B, Cut.SwitchMean. cut_switch_mean retains the factor involving the velocity of the fixed mark. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:47 UTC — Construct the conditional explicit midpoint certificate
+
+Part B, M3.ExplicitCertificate. mthree_explicit_certificate retains the common guard and exact correction. Inputs are the Z, T, E₂ and remaining raw residual estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
