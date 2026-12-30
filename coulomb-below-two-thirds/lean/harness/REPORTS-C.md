@@ -3646,3 +3646,7 @@ Part B, Cut.TwoVisitGrouping. cut_twoVisit_group separates the competing marks i
 ### 2026-12-30 15:49 UTC — Count the competing labels in the two-visit sum
 
 Part B, Cut.TwoVisitCount. cut_twoVisit_count records the multiplicities needed for E4. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Split the two-visit block into nonnegative pieces
+
+Part B, Cut.TwoVisitBlock. cut_twoVisit_block_split and cut_twoVisit_block_ofReal pass the decomposition to nonnegative integrands. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
