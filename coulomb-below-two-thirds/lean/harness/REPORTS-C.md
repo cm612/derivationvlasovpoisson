@@ -3294,3 +3294,7 @@ Part B, M3.RowTon. mthree_grad_ton hf hα hχ hΦ hr hh hh1 hs hC x hw hw0 appli
 ### 2026-12-30 15:08 UTC — Make the shell gradient row mass uniform down to zero deficit
 
 Part B, M3.RowMass. mthree_grad_l1 hf hα hχ hΦ hC gives one constant before d for every d ≤ 2−α, with row size h² r^d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Bound the instantaneous drift contribution in both directions
+
+Part B, M3.DriftZero. mthree_grad_zero_row hf hΦ hC and mthree_grad_zero_column hf hΦ hC give L¹ scale r^(1+d) and squared scale r^(−1+2d), uniformly in d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
