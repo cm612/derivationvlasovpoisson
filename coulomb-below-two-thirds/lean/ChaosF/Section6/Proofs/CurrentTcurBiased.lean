@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CurrentBias
 public import ChaosF.Section6.Proofs.CurrentWeightedFibre
 
@@ -65,7 +66,7 @@ theorem current_tcur_biased {F : Pred} {N : ℕ} (L : Restart N)
     have hAm : Measurable A := hgm.stronglyMeasurable.integral_prod_right'.measurable
     have hEcont : ContinuousOn E₀ (Icc L.I.a t) := by
       let c := fun u=>RepulsiveChaos.tpClamp F.E.T u
-      have hc := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive c (RepulsiveChaos.tpClamp_continuous _)
+      have hc := dns_reference_clamped_field hF.env.data c (RepulsiveChaos.tpClamp_continuous _)
         (fun u=>by
           have hu := RepulsiveChaos.tpClamp_mem hF.env.data.T_pos.le u
           exact ⟨by linarith [hu.1,hF.env.data.pad_pos],by linarith [hu.2,hF.env.data.pad_pos]⟩)

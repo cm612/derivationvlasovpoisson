@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureMatrixConfidence
 
 @[expose] public section
@@ -49,7 +50,7 @@ theorem future_matrix_event_rows (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T)
   let L := D*logScale N^10
   let μ := markLaw E.f t₀
   have ht₀W : t₀∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   have hdata : FutureMatrixData μ J B (q/d^3) (L*m/N) (L/N) (L*B₀/N) (L*m*B₀/N) (L*m*B₀^2/N) :=
     hData E hE hET N (by omega) h2 t₀ ht₀ r hr hm
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)

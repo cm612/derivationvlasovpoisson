@@ -67,7 +67,7 @@ theorem hte_E6 (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (χ : ℝ → �
     have hpt : ∀ u ∈ Icc L.I.a L.I.b, ‖ChaosF.E F.E.f u (F.path L.I.a (Z L.I.a) i u).1 -
           ChaosF.E F.E.f u (F.path L.I.a Zh i u).1‖ ≤ Cf * ((1 + Real.exp (max 1 Cf)) * scRf N) := by
       intro u hu
-      have hl := ll_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1 (F.path L.I.a Zh i u).1
+      have hl := dns_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1 (F.path L.I.a Zh i u).1
       have hd1 : ∀ k : Fin N, ‖((Zh k).1 - scRf N • ξ k) - (Zh k).1‖ ≤ scRf N := fun k => by
         rw [sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_of_nonneg hR0]
         exact mul_le_of_le_one_right hR0 (hξ k)

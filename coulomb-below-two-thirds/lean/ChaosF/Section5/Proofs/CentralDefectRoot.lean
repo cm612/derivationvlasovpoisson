@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDefectPieceInput
 public import ChaosF.Section5.Proofs.VisitRows
 public import ChaosF.Section5.Proofs.CentralEdges
@@ -77,8 +78,8 @@ theorem central_defect_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : �
   have hlam : 0≤lam := by unfold lam; positivity
   have hL : 0≤L := by unfold L; positivity
   have htime : I.b∈Icc 0 T := ⟨ht.start.trans ht.order,ht.stop⟩
-  have htW := RepulsiveChaos.stop_padded hE.data.toRepulsive (hET.symm ▸ htime)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b htW).1
+  have htW := dns_stop_padded hE.data.toDensData (hET.symm ▸ htime)
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b htW).1
   obtain ⟨hell,hU,hκ,htc,hI0⟩ := central_piece_scales hN hQ hcentral E A I.b
   have hU2 : Q.U N≤2 := by
     have hs := (central_edge_scales hN hQ hcentral).1

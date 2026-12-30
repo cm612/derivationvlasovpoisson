@@ -9,7 +9,7 @@ open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem coarse_phase_box_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (x v : Pos) (r u : ℝ) (hr : 0 ≤ r) (hu : 0 ≤ u) :
     RepulsiveChaos.markLaw f t {z | ‖x-z.1‖ ≤ r ∧ ‖v-z.2‖ ≤ u} ≤
       ENNReal.ofReal (C*RepulsiveChaos.spatialBallConstant^2*r^3*u^3) := by
@@ -37,7 +37,7 @@ theorem coarse_phase_box_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
       ring
 
 theorem coarse_transported_box_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s t : ℝ} (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad)
     (μ : Measure Phase) (K : ℝ) (hK : 0 ≤ K)
     (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s)

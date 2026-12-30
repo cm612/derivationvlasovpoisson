@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.RegBasicRef
 public import ChaosF.Section7.Proofs.SignedClassOccupation
 public import ChaosF.Section7.Proofs.SignedSpeedClasses
@@ -11,7 +12,7 @@ open scoped ENNReal
 
 /-- The forward nominal velocity box for two coarse marks. -/
 theorem signed_reference_speed {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {a h : ℝ} (ha : a∈paddedWindow T pad)
     (hW : Icc a (a+h) ⊆ paddedWindow T pad) (z : Phase) (t : ℝ) (ht : t∈Icc a (a+h)) :
     ‖(φ t a z).2-z.2‖ ≤ Cf*h := by
@@ -32,7 +33,7 @@ theorem signed_reference_speed {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 is bounded by dyadic speed tests on the nominal interval. The bound is
 uniform in the endpoint of the actual step. -/
 theorem signed_reference_class_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {a b h R r : ℝ}
     (ha : a∈paddedWindow T pad) (hW : Icc a (a+h) ⊆ paddedWindow T pad)
     (hab : a ≤ b) (hlen : b ≤ a+h) (hh : 0 < h) (hr : 0 < r)
@@ -56,7 +57,7 @@ theorem signed_reference_class_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase
       (hφ.deriv a ha t (hW ht) z)).sub ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t
       (hφ.deriv a ha t (hW ht) w))
   have hE (t) (ht : t∈Icc a (a+h)) : ‖E t‖ ≤ Cf*‖X t‖ :=
-    RepulsiveChaos.repulsive_field_lipschitz hf.toRepulsive (hW ht) _ _
+    dns_repulsive_field_lipschitz hf (hW ht) _ _
   have hvel (z' : Phase) (hz' : ‖z'.2‖ ≤ R) (t : ℝ) (ht : t∈Icc a (a+h)) :
       ‖(φ t a z').2‖ ≤ R+Cf*h := by
     have htri := norm_add_le ((φ t a z').2-z'.2) z'.2

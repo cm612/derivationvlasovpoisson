@@ -41,7 +41,7 @@ private theorem arr_weighted_two_ball_scalar {r R Δ : ℝ}
 theorem arr_weighted_two_ball {T pad Cf cf : ℝ} :
     ∃ B u₀ : ℝ, 0 ≤ B ∧ 0 < u₀ ∧
       ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
           s ∈ paddedWindow T pad → 0 < s-t → s-t ≤ u₀ →
           ∀ x y : Pos, ∀ r R : ℝ, 0 < r → 0 < R →

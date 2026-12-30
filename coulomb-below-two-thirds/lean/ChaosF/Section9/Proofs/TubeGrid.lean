@@ -39,7 +39,7 @@ lemma s9TubeGrid_card (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (N m
   simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_coe,Fintype.card_fin] at h
   simpa only [Fintype.card_coe] using (le_trans (Nat.le_add_right G.card _) h)
 
-lemma tube_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tube_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {H K : ℝ} (hK : 0 < K)
     (hH1 : 3 * H ≤ 1) (hHpad : 3 * H < pad) (hHg : max 1 Cf * (3 * H) ≤ 1 / 21)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagMean
 public import ChaosF.Section5.Proofs.CentralDiagPairApply
 public import ChaosF.Section5.Proofs.VisitGramOmit
@@ -45,7 +46,7 @@ theorem central_diag_weight (Bs : ℕ→ℝ) (T pad Cf cf A CM : ℝ) (hA : 1≤
   have hU : 0<Q.U N := by unfold Piece.U charge; positivity
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1,hET],by linarith [ht.2,hET]⟩
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   obtain ⟨hWm,hWdata⟩ := hw E hE hET N (by omega) hN t ht Q.r Q.v₀ Q.v hr hQ.high hv₀ hv₀v hv hvτ
   have hWm' : Measurable (Function.uncurry W) := by
     change Measurable (Function.uncurry (fun x y=>Q.I E N A t x y))
@@ -134,7 +135,7 @@ theorem central_diag_event (Bs : ℕ→ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0<a
   have hq : 0<charge N := by unfold charge; positivity
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1,hET,hE.data.pad_pos],by linarith [ht.2,hET,hE.data.pad_pos]⟩
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let W := Q.I E N A t
   let K := centralDiagWeight Q E N A Cf CM t
   obtain ⟨hWm,hWb,hWs,hWr,hKm,hKb,hKs,hKr⟩ := hw E hE hET N (by omega) hN t ht Q hQ hcentral

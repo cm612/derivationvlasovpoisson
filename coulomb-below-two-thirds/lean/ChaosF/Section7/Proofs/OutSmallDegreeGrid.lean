@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutSmallDegreeMean
 public import ChaosF.Section4.Proofs.CappedGrid
 
@@ -38,7 +39,7 @@ theorem out_small_degree_grid (T pad Cf cf : ℝ) :
   intro E hE hET N hN hN2 I hIs hd ht b y hy u hu
   let μ := RepulsiveChaos.markLaw E.f (I.from' b)
   have htE : I.InTime E.T := hET.symm ▸ ht
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData _
     (miss_padded hE htE (miss_from_mem htE b))).1
   obtain ⟨hh, hh1, hd₀, _, _⟩ := miss_step_scales I hN2 hIs
   have hsm : (1 + Cf) * I.h ≤ 1 / 2 := (hsmall N (by omega) hN2 I hIs).1.trans (by norm_num)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TubeHit
 
 @[expose] public section
@@ -12,7 +13,7 @@ set_option maxHeartbeats 500000 in
 the single-tube bound uses the slowed time interval, not a full-length
 affine encounter for the fast centres. -/
 theorem tube_count_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t∈Set.Icc 0 T, ∀ h r : ℝ, (N:ℝ)^(-1:ℝ) ≤ r → r ≤ h → h ≤ 1 →
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t∈Set.Icc 0 T, ∀ h r : ℝ, (N:ℝ)^(-1:ℝ) ≤ r → r ≤ h → h ≤ 1 →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z∈G, ∃ D : Finset (Fin N), (D.card:ℝ) ≤ C*logScale N^m*likelihoodScale N ∧
         ∀ x v : Pos, ‖x‖ ≤ 2*N^3 → ‖v‖ ≤ 2*N^3 → ∀ u₀∈Set.Icc (-1:ℝ) 1, ∀ l∈Set.Icc 0 (10*h*logScale N^2/(logScale N^2+‖v‖)),
           ((Dᶜ.filter fun j => ‖(Z j).2‖ ≤ logScale N^2 ∧ ∃ u∈Set.Icc u₀ (u₀+l), ‖(x+(u-u₀)•v)-((Z j).1+u•(Z j).2)‖ ≤ 20*r).card:ℝ) ≤ C*logScale N^m*(1+N*h*r^2) := by
@@ -32,8 +33,8 @@ theorem tube_count_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
   have hL : 1 ≤ logScale N := by obtain ⟨_,_,_,_,_,_,_,_,_,_,_,hL,_⟩ := coarse_scale_bounds N hN; exact hL
   have hL2 : 1 ≤ logScale N^2 := one_le_pow₀ hL
   let μ := RepulsiveChaos.markLaw f t
-  have ht' := RepulsiveChaos.stop_padded hf.toRepulsive ht
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht').1
+  have ht' := dns_stop_padded hf.toDensData ht
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t ht').1
   let q := M*h*logScale N^2*r^2
   have hq : 0 ≤ q := by unfold q; positivity
   obtain ⟨G,hG,hZ⟩ := tube_selection ((fun _ => 0,fun _ => 0),0) μ N hN a ha 98

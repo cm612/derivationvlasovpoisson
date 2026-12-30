@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefAbsMoment
 public import ChaosF.Section5.Proofs.CoefAbsBound
 public import ChaosF.Section5.Proofs.CoefBudgetEvents
@@ -57,7 +58,7 @@ theorem coef_envelope_events (T pad Cf cf a CM : ℝ) (hp : 0 < pad) (hCf : 0 < 
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1],by linarith [ht.2]⟩
   have hcW : t-h∈paddedWindow E.T pad := ⟨by linarith [ht.1],by linarith [ht.2,hh]⟩
   let μ := RepulsiveChaos.markLaw E.f t
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let R := c*(charge N*(2/(E.ε N)^2*h)+2*Cf*charge N*h)
   have hR0 : 0 ≤ R := by unfold R; positivity
   have hUb (x y : Phase) : 0 ≤ U x y ∧ U x y ≤ R := by

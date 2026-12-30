@@ -151,7 +151,7 @@ lemma gf_expo_m : eH + 2 * eb + 4 * eU = eRhoM - 1 := by
   unfold eRhoM; ring
 
 /-- Mass bound of the secondary edges, in the form `N^(ρ-1)` with `ρ = eRhoS + 10⁻⁴`. -/
-lemma gf_mass_s (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gf_mass_s (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ t₀ ∈ Icc 0 T, ∀ z : Phase,
       markLaw f t₀ {y | (z, y) ∈ gt_RDs φ N t₀} ≤ ENNReal.ofReal ((N : ℝ) ^ (eRhoS + 1 / 10000 - 1)) := by
@@ -173,7 +173,7 @@ lemma gf_mass_s (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → 
     _ = (N : ℝ) ^ (eRhoS - 1) * (N : ℝ) ^ (1 / 10000 : ℝ) := by ring
 
 /-- Mass bound of the medium direct edges, with `ρ = eRhoM + 10⁻⁴`. -/
-lemma gf_mass_m (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gf_mass_m (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ t₀ ∈ Icc 0 T, ∀ z : Phase,
       markLaw f t₀ {y | (z, y) ∈ gt_RDm φ N t₀} ≤ ENNReal.ofReal ((N : ℝ) ^ (eRhoM + 1 / 10000 - 1)) := by

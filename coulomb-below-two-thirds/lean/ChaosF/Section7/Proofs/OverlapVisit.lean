@@ -25,7 +25,7 @@ theorem overlap_visit_proof (T pad Cf cf : ℝ) :
   have hC3 : 324*D ≤ C := by dsimp [C]; linarith [abs_nonneg Cf]
   refine ⟨C,hC0,?_⟩
   intro E hE hET s a b ha hab hb hshort hs z₁ z₂ v w y hv hy hvw hw₁
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   have hφ := hE.flow
   have hCf : 0 < Cf := hf.C_pos
   have hpad : 0 < pad := hf.pad_pos
@@ -35,12 +35,12 @@ theorem overlap_visit_proof (T pad Cf cf : ℝ) :
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hs' : s ∈ Icc a b := by rcases hs with rfl | rfl <;> constructor <;> linarith
   have hsI := hI hs'
-  obtain ⟨φD, hφD, hDflow⟩ := RepulsiveChaos.referenceFlow_exists hf
+  obtain ⟨φD, hφD, hDflow⟩ := dns_referenceFlow_exists hf
   have hm (t : ℝ) (ht : t ∈ paddedWindow E.T pad) (q : ℝ)
       (hq : q ∈ paddedWindow E.T pad) : (markLaw E.f t).map (E.φ q t) = markLaw E.f q := by
     rw [ChaosF.Proofs.lk_ct_eq_reference hf hφ hφD hq ht]
     exact (hDflow q hq t ht).2
-  haveI : IsProbabilityMeasure (markLaw E.f s) := (markLaw_facts hf s hsI).1
+  haveI : IsProbabilityMeasure (markLaw E.f s) := (dns_markLaw_facts hf.toDensData s hsI).1
   let L := b-a
   have hL0 : 0 < L := sub_pos.mpr hab
   have hL1 : L ≤ 1 := by

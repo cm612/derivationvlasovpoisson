@@ -42,7 +42,7 @@ lemma dpb1_ref_comp (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) 
   exact hD.flow.comp (D.t₀ + b) hb' (D.t₀ + a) ha' D.t₀ h0 z
 
 /-- The relative velocity at time `τ` of a partner and a recipient (the chain of `dpla_hit`). -/
-lemma dpb1_vel (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
+lemma dpb1_vel (hC : BaseData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (H : Entries N) (hyp : rb_Hyp D H D.tf) (i j : Fin N) (τ W : ℝ) (hτ0 : 0 ≤ τ) (hτtf : τ ≤ D.tf)
     (hie : τ ≤ H.entry D i) (hje : τ ≤ H.entry D j) (hik : D.kind i ≠ Cls.secondary)
     (hjk : D.kind j ≠ Cls.secondary) (hvel : ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ ≤ W) :
@@ -64,7 +64,7 @@ lemma dpb1_vel (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T p
 /-- **Hit of a partner by the restarted test of its recipient** (`dpb1_hit`). The restart bounds `hrr` are
 `rr_restart` at horizon `w`; `Q` bounds the error scales `H.eHat` of the two labels at time `w`, and
 `3 (δ₀ + Amax) ≤ Q`; `G` bounds `2 Cf w`. -/
-lemma dpb1_hit (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
+lemma dpb1_hit (hC : BaseData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (H : Entries N) (hyp : rb_Hyp D H D.tf)
     (hrr : ∀ k : Fin N, k ∉ D.O → ‖D.γ 0 k‖ ≤ N → ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → t ≤ H.entry D k →
       ∀ s ∈ Icc 0 t, ∃ z : Phase, ref D.φ D.t₀ s z = D.γ s k ∧ ∀ u ∈ Icc s t,

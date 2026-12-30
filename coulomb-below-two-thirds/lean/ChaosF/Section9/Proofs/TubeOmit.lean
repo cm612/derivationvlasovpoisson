@@ -10,7 +10,7 @@ open ChaosF S3 VisitTest
 /-- The longer reference catalogue, with its small-mass estimate as input.
 The deletion budget is independent of the polynomial degree and the mass
 constant; the latter affects only the threshold in N. -/
-theorem tube_omit {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem tube_omit {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {H a Cv : ℝ} (ha : 0 < a) (hCv : 0 < Cv) {N m : ℕ} (hN : 2 ≤ N)
     (hH1 : 3*H ≤ 1) (hHpad : 3*H < pad) (hHg : max 1 Cf*(3*H) ≤ 1/21) (hH0 : 0 ≤ H)

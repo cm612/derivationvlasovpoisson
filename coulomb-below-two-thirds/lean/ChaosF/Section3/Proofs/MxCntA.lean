@@ -17,7 +17,7 @@ namespace Proofs
 open ChaosF S3 MeasureTheory Set Classical Filter Topology
 
 /-- A priori bound for the backward flow `φ t₀ τ p` on the segment `[t₀, τ]` of length at most `1`. -/
-lemma mx_back_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma mx_back_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) (t₀ τ : ℝ) (p : Phase)
     (h0 : t₀ ∈ paddedWindow T pad) (hτ : τ ∈ paddedWindow T pad) (hle : t₀ ≤ τ) (_hu : τ - t₀ ≤ 1) :
     ‖(φ t₀ τ p).1‖ ≤ ‖p.1‖ + (‖p.2‖ + Cf * (τ - t₀)) * (τ - t₀) ∧

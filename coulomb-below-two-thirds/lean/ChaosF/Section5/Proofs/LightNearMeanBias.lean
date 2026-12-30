@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightPairSplit
 public import ChaosF.Section5.Proofs.LightNearBounds
 public import ChaosF.Section5.Proofs.LightFastMean
@@ -59,7 +60,7 @@ theorem light_near_bias_raw {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env} {
   have hc : 0<c := zero_lt_one.trans_le (le_max_left _ _)
   have hbW : I.b∈paddedWindow E.T pad := ⟨by linarith [ht'.start,ht'.order,hE.data.pad_pos],by linarith [ht'.stop,hE.data.pad_pos]⟩
   have hcW : I.b-I.h∈paddedWindow E.T pad := ⟨by linarith [hE.data.pad_pos,ht'.start,ht'.order],by linarith [ht'.stop,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hbW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hbW).1
   have ht0 := (coef_large_scales N h2).1
   let A := fun w=>M z (lightNearRaw χ E I back z w)
   let U := fun w=>lightClip (2*tStar N) (A w)

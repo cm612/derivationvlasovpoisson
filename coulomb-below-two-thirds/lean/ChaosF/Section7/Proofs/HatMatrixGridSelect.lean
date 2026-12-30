@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatMatrixProbeBoundsMono
 public import ChaosF.Section7.Proofs.MatrixGridSelect
 
@@ -67,7 +68,7 @@ theorem hat_matrix_grid_select_event (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T 
   obtain ⟨ht,hth,_,_,_,_⟩ := pth_prop_time hF.two L hL.level
   have hh := ht.trans_le hth
   let μ₀ := RepulsiveChaos.markLaw F.E.f L.I.a
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive L.I.a
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData L.I.a
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨_,hT,_⟩ := matrix_theta_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ₀) rfl
   obtain ⟨_,hBK,_,_⟩ := matrix_step_kernel_facts L back P Bs T pad Cf cf _ hF hL hpad (μ:=μ₀) rfl

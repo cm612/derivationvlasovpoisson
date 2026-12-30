@@ -13,7 +13,7 @@ open S3 (Block)
 open MeasureTheory Set
 
 theorem lngB_velocity_integral {N : ℕ} (hN : 2 ≤ N) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
+    (hf : BaseData T pad Cf cf f) (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
     (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     let g := fun v => charge N • ∑ i ∈ Finset.univ.erase j,
       coreForce D.ζ D.ε ((D.γ v j).1 - (D.γ v i).1) - ChaosF.E f (D.t₀ + v) (D.bar v j).1

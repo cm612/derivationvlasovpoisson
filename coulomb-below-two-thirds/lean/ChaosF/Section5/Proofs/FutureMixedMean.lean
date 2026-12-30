@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureMixedBin
 
 @[expose] public section
@@ -28,7 +29,7 @@ theorem future_mixed_bin_mean (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) (hcf :
   have hW' (t : ℝ) (ht : t∈Icc (-(2*τ)) (2*τ)) : t₀+t∈paddedWindow E.T pad := by
     rw [hET]; exact ⟨by linarith [(hW t ht).1],by linarith [(hW t ht).2]⟩
   let μ := markLaw E.f t₀
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   let w := fun y : Phase=>max (d/h) ‖x.2-y.2‖
   let K := futureMatrixKernel E t₀ h d q
   let V := futureOneKernel E t₀ (2*τ) (2*r) (4*b) false true

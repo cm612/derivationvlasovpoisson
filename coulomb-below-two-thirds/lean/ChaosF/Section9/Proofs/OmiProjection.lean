@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.FrameDefs
 public import ChaosF.Section2.Proofs.ExtKernel
 public import RepulsiveChaos.Likelihood.Identity
@@ -91,18 +92,18 @@ lemma omi_core_bound {ζ : ℝ → ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < 
 
 /-- Express the force mean as a convolution with the translated spatial density. -/
 lemma omi_forceMean_shifted {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M) (x : Pos) :
     forceMean K f t x = ∫ y, CoulombCutoff.spatialDensity f t (x - y) • K y := by
   have hint : Integrable (fun z : Phase => f t z • K (x - z.1)) (volume : Measure Phase) := by
-    refine Integrable.mono' ((phase_probability_integrable hf ht).norm.mul_const M)
-      (((dens_contDiff hf ht).continuous.aestronglyMeasurable).smul
+    refine Integrable.mono' ((dns_phase_probability_integrable hf.toDensData ht).norm.mul_const M)
+      (((dns_dens_contDiff hf.toDensData ht).continuous.aestronglyMeasurable).smul
         (hKm.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable)
       (Filter.Eventually.of_forall fun z => ?_)
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_left (hKb _) (norm_nonneg _)
   unfold forceMean
-  rw [mark_integral_eq_vec hf ht]
+  rw [dns_mark_integral_eq_vec hf.toDensData ht]
   rw [Measure.volume_eq_prod] at hint ⊢
   rw [integral_prod _ hint]
   have hspatial : (fun y : Pos => ∫ v : Pos, f t (y, v) • K (x - y)) =
@@ -116,7 +117,7 @@ lemma omi_forceMean_shifted {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- A bounded integrable kernel has a force mean bounded by its spatial `L¹` norm. -/
 lemma omi_forceMean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) (hKi : Integrable K) {M : ℝ}
     (hKb : ∀ x, ‖K x‖ ≤ M) (x : Pos) :
     ‖forceMean K f t x‖ ≤ (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * ∫ y, ‖K y‖ := by
@@ -124,19 +125,19 @@ lemma omi_forceMean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   rw [omi_forceMean_shifted hf ht K hKm hKb x, ← integral_const_mul]
   refine norm_integral_le_of_norm_le (hKi.norm.const_mul D) (Filter.Eventually.of_forall fun y => ?_)
   rw [norm_smul]
-  exact mul_le_mul_of_nonneg_right (rho_bound' hf ht (x - y)) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (dns_rho_bound' hf.toDensData ht (x - y)) (norm_nonneg _)
 
 /-- The mean over the marks of a nonnegative kernel, shifted by `x`, is at most `D` times its integral. -/
 lemma omi_shift_mean_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (g : Pos → ℝ) (hg0 : ∀ y, 0 ≤ g y) (hgi : Integrable g) (hgm : Measurable g) {M : ℝ}
     (hgb : ∀ y, g y ≤ M) (x : Pos) :
     ∫ a : Phase, g (x - a.1) ∂(markLaw f t) ≤ (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * ∫ y, g y := by
-  have hd := DensData.of_repulsive hf
+  have hd := hf.toDensData
   have hk : Measurable (fun a : Phase => g (x - a.1)) := hgm.comp (measurable_const.sub measurable_fst)
   have hint : Integrable (fun a : Phase => f t a * g (x - a.1)) (volume : Measure Phase) := by
-    refine Integrable.mono' ((phase_probability_integrable hf ht).norm.mul_const M)
-      ((dens_contDiff hf ht).continuous.aestronglyMeasurable.mul hk.aestronglyMeasurable)
+    refine Integrable.mono' ((dns_phase_probability_integrable hf.toDensData ht).norm.mul_const M)
+      ((dns_dens_contDiff hf.toDensData ht).continuous.aestronglyMeasurable.mul hk.aestronglyMeasurable)
       (Filter.Eventually.of_forall fun a => ?_)
     rw [norm_mul, Real.norm_of_nonneg (hg0 _)]
     exact mul_le_mul_of_nonneg_left (hgb _) (norm_nonneg _)
@@ -144,7 +145,7 @@ lemma omi_shift_mean_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   rw [Measure.volume_eq_prod] at hint ⊢
   rw [integral_prod _ hint]
   have hρ (y : Pos) : CoulombCutoff.spatialDensity f t y ≤ |Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖)) :=
-    (le_abs_self _).trans (by rw [← Real.norm_eq_abs]; exact rho_bound' hf ht y)
+    (le_abs_self _).trans (by rw [← Real.norm_eq_abs]; exact dns_rho_bound' hf.toDensData ht y)
   have hρ0 (y : Pos) : 0 ≤ CoulombCutoff.spatialDensity f t y :=
     integral_nonneg fun v => (hd.positive t ht (y, v)).le
   have hgi' : Integrable (fun y : Pos => (|Cf| * ∫ v : Pos, Real.exp (-(cf * ‖v‖))) * g (x - y)) :=
@@ -170,10 +171,10 @@ theorem omi_near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
   have hC : 0 < C := by dsimp [C]; positivity
   refine ⟨C, hC, 2, ?_⟩
   intro E hE hT N _ hN t ht z z'
-  have hf : RepulsiveData T pad Cf cf E.f := by
+  have hf : BaseData T pad Cf cf E.f := by
     rw [← hT]
-    exact hE.data.toRepulsive
-  have hd : DensData T pad Cf cf E.f := DensData.of_repulsive hf
+    exact hE.data
+  have hd : DensData T pad Cf cf E.f := hf.toDensData
   have hs : VelData T pad |Cf| E.s := by
     rw [← hT]
     exact hE.vel.mono (le_abs_self Cf)

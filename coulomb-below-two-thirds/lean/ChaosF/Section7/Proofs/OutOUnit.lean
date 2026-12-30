@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtCost
 public import ChaosF.Section7.Proofs.ArrExtFibre
 public import ChaosF.Section7.Proofs.ArrExtRow
@@ -71,7 +72,7 @@ theorem out_o_unit_price (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf 
   have hwin (t : ℝ) (ht : t ∈ Icc F.α F.θ) : t ∈ paddedWindow F.E.T pad := by
     have hpad := h.env.data.pad_pos
     exact ⟨by linarith [ht.1,h.ok.start], by linarith [ht.2,h.ok.stop]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s (hwin s h.mem)).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s (hwin s h.mem)).1
   have hflow := (coarse_reference_transport h.env.data h.env.flow (hwin s h.mem)
     (hwin F.α ⟨le_rfl,h.ok.order⟩)).1
   have hspeed : MeasurableSet {w : Fin 2 → Phase | arr_rep_speed F L b (n:=0) (8*logScale N^2) w} :=

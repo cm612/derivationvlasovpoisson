@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.RatioVelocity
 public import ChaosF.Section4.Proofs.PairFarIntegral
 public import ChaosF.Section4.StepDefs
@@ -38,7 +39,7 @@ theorem pair_reference_geometry {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : �
     ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt v (hE.flow.deriv s (hwin s hs) v (hwin v hv) z)).sub
       ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt v (hE.flow.deriv s (hwin s hs) v (hwin v hv) z'))
   have hF (v : ℝ) (hv : v∈Icc I.a I.b) : ‖F v‖≤Cf*‖X v‖ :=
-    (RepulsiveChaos.reference_field_lip hE.data.toRepulsive v (hwin v hv)).norm_sub_le _ _
+    (dns_reference_field_lip hE.data v (hwin v hv)).norm_sub_le _ _
   have hV0 : V s=z.2-z'.2 := by unfold V Step.path s; rw [hE.flow.self _ (hwin s hs),hE.flow.self _ (hwin s hs)]
   have hXc : ContinuousOn X (Icc I.a I.b) := fun t ht=>(hXd t ht).continuousAt.continuousWithinAt
   have hVc : ContinuousOn V (Icc I.a I.b) := fun t ht=>(hVd t ht).continuousAt.continuousWithinAt

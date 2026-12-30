@@ -28,7 +28,7 @@ theorem tube_event_meas (N : ℕ) (h r : ℝ) (g : TubeIndex) : MeasurableSet (t
   exact HM
 
 theorem tube_event_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
     (N : ℕ) (hN : 2 ≤ N) (h r : ℝ) (hr : 0 < r) (hrh : r ≤ h)
     (g : TubeIndex) :
     (RepulsiveChaos.markLaw f t) (tubeEvent N h r g) ≤ ENNReal.ofReal (1000000*coarseMassK C c*h*logScale N^2*r^2) := by

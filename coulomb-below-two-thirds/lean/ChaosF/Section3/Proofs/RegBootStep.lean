@@ -133,7 +133,7 @@ lemma rbs_meas_gt (D : Block N) (hD : D.Physical T pad f) (hN : 2 ≤ N) (p : Pr
 
 /-- **Item 3 (`rb_step`)**: the velocity bound of a nonsecondary label before its entry. -/
 theorem rb_step (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ m₁ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
       D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → D.ForceTests f (CR * logScale N ^ m₁) CR →
       ∀ H : Entries N, H.IsHistory D → ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ j : Fin N, D.kind j ≠ Cls.secondary →
         ∀ u : ℝ, u ∈ Icc 0 t → u ≤ H.entry D j →

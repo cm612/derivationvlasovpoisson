@@ -48,14 +48,14 @@ namespace S4
 
 /-- **Speed tails** at a fixed time: `∑_{|V_i| > L²} (1+|V_i|) ≤ C p` (hence at most `C p/U` labels have speed above `U ≥ L²`). -/
 theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
         ∑ i ∈ Finset.univ.filter (fun i => logScale N ^ 2 < ‖(Z i).2‖), (1 + ‖(Z i).2‖) ≤ C * likelihoodScale N :=
   ChaosF.Proofs.speed_tail_proof T pad Cf cf a ha
 
 /-- **Free groups** (L3193-3205): all but `p` labels lie in components of bounded size of the graph of flights within `50 d`; the forest count.  `N h d² ≤ N^{-c₀}`. -/
 theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
-    ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
+    ∃ m₁ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
         ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N := by
   obtain ⟨m₁, N₀, h0⟩ := ChaosF.Proofs.free_groups_proof T pad Cf cf a c₀ ha hc₀
@@ -76,7 +76,7 @@ theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
 
 /-- **Tube counts** (L3207-3226): after `O_L(p)` deletions every short affine path meets `O_L(1 + N h r²)` slow flights. -/
 theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, (N : ℝ) ^ (-1 : ℝ) ≤ r → r ≤ h → h ≤ 1 →
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, (N : ℝ) ^ (-1 : ℝ) ≤ r → r ≤ h → h ≤ 1 →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∀ x v : Pos, ‖x‖ ≤ 2 * N ^ 3 → ‖v‖ ≤ 2 * N ^ 3 → ∀ u₀ ∈ Icc (-1 : ℝ) 1, ∀ l ∈ Icc 0 (10 * h * logScale N ^ 2 / (logScale N ^ 2 + ‖v‖)),
           ((Dᶜ.filter fun j => ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc u₀ (u₀ + l), ‖(x + (u - u₀) • v) - ((Z j).1 + u • (Z j).2)‖ ≤ 20 * r).card : ℝ) ≤ C * logScale N ^ m * (1 + N * h * r ^ 2) :=
@@ -84,7 +84,7 @@ theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
 
 /-- **`C:far`** (L3184-3192): the truncated force rows are bounded, at a fixed time. -/
 theorem far_row (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i, ∑ j ∈ Finset.univ.erase i, charge N / max d ‖(Z i).1 - (Z j).1‖ ^ 2 ≤ C :=
   ChaosF.Proofs.far_row_proof T pad Cf cf a ha
 

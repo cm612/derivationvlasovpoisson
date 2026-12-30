@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PriceColourGood
 public import ChaosF.Section4.Proofs.PriceFinish
 public import ChaosF.Section4.Proofs.PriceFinalScalars
@@ -55,7 +56,7 @@ theorem price_times_impulse_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T 
   let μ := RepulsiveChaos.markLaw E.f (I.from' back)
   let ν := productLaw E.f (I.from' back) N
   have hs := miss_padded hE ht' (miss_from_mem ht' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   have hν : ν=Measure.pi (fun _ : Fin N => μ) := rfl
   letI : IsProbabilityMeasure ν := hν ▸ inferInstance
   have hn : (0:ℝ)<N := by exact_mod_cast (show 0<N by omega)

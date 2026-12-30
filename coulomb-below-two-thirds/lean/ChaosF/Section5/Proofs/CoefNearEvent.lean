@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefCappedRows
 public import ChaosF.Section5.Proofs.CoefNearMoments
 public import ChaosF.Section5.Proofs.CoefClassScales
@@ -55,7 +56,7 @@ theorem coef_near_event (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a 
   have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht.1],by linarith [ht.2]⟩
   have hcW : t-h∈paddedWindow E.T pad := ⟨by linarith [ht.1],by linarith [ht.2,hh]⟩
   let μ := RepulsiveChaos.markLaw E.f t
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let m₁ := A*q*h*d
   let m₂ := D*L^3*q^2*h
   have hm₁0 : 0 ≤ m₁ := by unfold m₁; positivity

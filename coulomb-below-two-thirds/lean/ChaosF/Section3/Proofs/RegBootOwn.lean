@@ -170,7 +170,7 @@ lemma rb_piece_int {f : ℝ → Phase → ℝ} (D : Block N) (hD : D.Physical T 
   exact (intervalIntegrable_iff_integrableOn_Icc_of_le hu0).2 h2
 
 /-- The relative velocity change of two nonsecondary labels, up to time `v ≤ tf`: at most `8 sc(d_E) + 4 C sc(H)`. -/
-lemma rb_pair_vel {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : ChaosData T pad Cf cf f) (hN1 : 1 ≤ N) (D : Block N)
+lemma rb_pair_vel {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : BaseData T pad Cf cf f) (hN1 : 1 ≤ N) (D : Block N)
     (H : Entries N) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad) {v : ℝ} (hv : v ∈ Icc 0 D.tf)
     {i j : Fin N} (hi : D.kind i ≠ Cls.secondary) (hvi : v ≤ H.entry D i) (hvj : v ≤ H.entry D j)
     (hj : D.kind j ≠ Cls.secondary) :
@@ -192,7 +192,7 @@ lemma rb_pair_vel {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : ChaosData T pa
 
 /-- **One partner of the group** (`rb_pair`): the restricted impulse of `i ∈ grp j` on `[0,u]` is at most
 `16π N^(-10η) D_g`, where the level `g` of `j` satisfies `N^(eU - gP)` as the relative speed bound. -/
-lemma rb_pair {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : ChaosData T pad Cf cf f) {D : Block N} (hD : D.Physical T pad f)
+lemma rb_pair {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : BaseData T pad Cf cf f) {D : Block N} (hD : D.Physical T pad f)
     (hpad : D.tf < pad) (hN : 2 ≤ N) (H : Entries N) (hH : H.IsHistory D) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (hsm : 8 * sc (eD EStar) N + 4 * max Cf 0 * sc eH N ≤ 1 / 2 * sc (eU - EStar * eP) N)
     {i j : Fin N} (hij : i ≠ j) (hgrp : i ∈ D.grp j) (hjk : D.kind j ≠ Cls.secondary)
@@ -265,7 +265,7 @@ lemma rb_pair {Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : ChaosData T pad Cf
 /-- **Item 2 (`rb_own`)**: the impulse of the other labels of the group of a nonsecondary `j`, within the force cut
 `sc eb N`, on `[0,u]`, is at most `N^(-c) (δ₀ j + 𝒜_j(u))`, with `c = 5η`; the constant is uniform in `K` and `CR`. -/
 theorem rb_own (T pad Cf cf : ℝ) : ∃ c : ℝ, 0 < c ∧ ∀ m₀ : ℕ, ∀ CR K : ℝ, 0 < CR → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
       D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → ∀ H : Entries N, H.IsHistory D →
       ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ j : Fin N, D.kind j ≠ Cls.secondary → ∀ u : ℝ, u ∈ Icc 0 t → u ≤ H.entry D j →
         ∫ v in (0 : ℝ)..u, ∑ i ∈ (D.grp j).filter (fun i => i ≠ j ∧ D.r v i j ≤ sc eb N), D.F v i j ≤

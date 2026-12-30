@@ -70,7 +70,7 @@ lemma ld_D0_bounds {X ε D' : ℝ} (hX : 1 ≤ X) (hε0 : 0 < ε) (hε1 : 1000 *
 
 /-- The grid choice for one test: a grid test `σ` of `vc_Gam` at exponent `ld_m' m`, with the relation
 `ld_Rel`, the `Hit` transfer, the `Ok` property and the ratio bound for the doubled test. -/
-lemma ld_choice {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ld_choice {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K D' : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -119,7 +119,7 @@ lemma ld_sum_affine (s t : Finset VisitTest) (c d : ℝ) (f : VisitTest → Visi
 `Λ₁, Λ₂` of doubled grid tests at the rounded separation `D₀`, with no larger cardinalities, all `Ok` at exponent
 `ld_m' m + 2`, with the double sum of the sharp means at most `1024 A₀ + A₀² N^{-9}`, and with every two-visit
 configuration for `(L₁, L₂, D', K)` one for `(Λ₁, Λ₂, D₀, K+1)`. -/
-theorem ld_dom {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem ld_dom {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)

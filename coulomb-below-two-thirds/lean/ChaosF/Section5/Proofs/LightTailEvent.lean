@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightBoundedRows
 public import ChaosF.Section5.Proofs.LightTailRates
 
@@ -31,7 +32,7 @@ theorem light_tail_event (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a
   have hbW : I.b∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
   have ht' : I.InTime E.T := hET.symm ▸ ht
   let μ := RepulsiveChaos.markLaw E.f I.b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hbW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hbW).1
   let K := outForce χ E.ζ (E.ε N) 4
   let U := lightKernelImpulse K E I back
   have hK0 := pointwise_core_cont hE.cut hε

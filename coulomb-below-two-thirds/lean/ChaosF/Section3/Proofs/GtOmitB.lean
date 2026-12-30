@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.GtOmitA
 public import ChaosF.Section3.Proofs.GtOmitBMean
 
@@ -71,7 +72,7 @@ lemma ggb_pattern {N : ℕ} (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) 
 theorem gg_omit_pair_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (m₀ : ℕ) (e ρ₁ ρ₂ : ℝ)
     (he : e + ρ₁ + ρ₂ < 0) :
     ∃ b : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ C₀ : ℝ, 0 < C₀ → ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ Rc D : Set (Phase × Phase), MeasurableSet Rc → MeasurableSet D →
         (∀ z z', (z, z') ∈ D → (z', z) ∈ D) → (∀ z z', (z, z') ∈ D → Linked φ N t₀ z z') →
@@ -125,7 +126,7 @@ theorem gg_omit_pair_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (m₀
     obtain ⟨g', hg', x1, x2, x3, x4, x5, x6, x7, x8, hK'⟩ := hgrid' g h1 h2 h3 h4 h5 h6 h7 h8
     exact ⟨g', hg', x1, x2, x3, x4, x5, x6, x7, x8, fun K hK0 => (hK' K hK0).1⟩
   obtain ⟨hprob, hprodEq⟩ :=
-    RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht₀)
+    dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht₀)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) := hprob
   set F : Finset GTest := Γ.filter fun σ => GtOk N σ ∧ (N : ℝ) * gt_mq σ ≤ 128 * C₀ * (N : ℝ) ^ e with hF
   have hFmem : ∀ σ ∈ F, GtOk N σ ∧ (N : ℝ) * gt_mq σ ≤ 128 * C₀ * (N : ℝ) ^ e :=
@@ -400,7 +401,7 @@ theorem gg_omit_pair_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hp : 0 < pad) (m₀
 theorem gg_omit_pair (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ : ℕ) (e ρ₁ ρ₂ : ℝ)
     (he : e + ρ₁ + ρ₂ < 0) :
     ∃ b : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ C₀ : ℝ, 0 < C₀ → ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ Rc D : Set (Phase × Phase), MeasurableSet Rc → MeasurableSet D →
         (∀ z z', (z, z') ∈ D → (z', z) ∈ D) → (∀ z z', (z, z') ∈ D → Linked φ N t₀ z z') →

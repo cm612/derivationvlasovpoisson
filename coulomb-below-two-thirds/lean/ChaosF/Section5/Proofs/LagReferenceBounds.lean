@@ -11,7 +11,7 @@ derivatives of the reference position gains the full lag scale v.
 The constants are independent of both launch marks. -/
 theorem lagReference_bounds (C : ℝ) (hC : 0≤C) :
     ∃ B : ℝ, 0≤B ∧ ∀ {T pad c : ℝ} {f : ℝ → Phase → ℝ}
-      {φ : ℝ → ℝ → Phase → Phase}, ChaosData T pad C c f →
+      {φ : ℝ → ℝ → Phase → Phase}, BaseData T pad C c f →
       ReferenceFlow T pad f φ → ∀ {t v h : ℝ}, 0<v → v≤1 → 0≤h → h≤v →
       t∈paddedWindow T pad → (∀ σ∈Icc (0:ℝ) 1,t+v*σ∈Icc (-pad/2) (T+pad/2)) →
       ∀ z : Phase, ∀ u∈Icc (0:ℝ) v,

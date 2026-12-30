@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.VisitWeightMain
 public import RepulsiveChaos.Likelihood.PrimitiveProof
 public import ChaosF.Gen.EnvVel
@@ -87,7 +88,7 @@ theorem piece_lag_centring {E : Env} {pad C c t τ : ℝ} (hE : E.Good pad C c)
   let ν := volume.restrict J
   let μ := markLaw E.f t
   letI : IsFiniteMeasure ν := visit_restrict_finite v₀ v
-  letI : IsProbabilityMeasure μ := (markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let G := fun p : (Phase×Phase)×ℝ =>
     w (tpClamp τ p.2)*centredS E.s E.f K (t+tpClamp τ p.2)
       (E.φ (t+tpClamp τ p.2) t p.1.1) (E.φ (t+tpClamp τ p.2) t p.1.2)

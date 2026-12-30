@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailSecond
 
 /-! # Measurability and replacement bounds for the time-weighted tail -/
@@ -84,7 +85,7 @@ theorem out_o_tail_meas (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
   let s := I.from' b
   let μ := RepulsiveChaos.markLaw E.f s
   have hs := miss_padded hE ht (miss_from_mem ht b)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
   have hn₀ : (0 : ℝ) < N := by exact_mod_cast (show 0<N by omega)
   have hq : 0 < charge N := inv_pos.mpr hn₀
   have hd : 0 < d := hq.trans_le hqd

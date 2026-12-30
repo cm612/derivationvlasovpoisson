@@ -1,4 +1,6 @@
 module
+public import ChaosF.Gen.DensBasicF
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Setting.Basic
 public import RepulsiveChaos.Likelihood.Identity
 public import CoulombCutoff.Infra.Potential.LocalIntegrability
@@ -12,18 +14,18 @@ open RepulsiveChaos
 /-- The checked Part D forceMean_shifted argument, using only its actual
 Identity dependencies rather than importing the whole restart graph. -/
 theorem cur_forceMean_shifted {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) (M : ℝ) (hM : ∀ x,‖K x‖ ≤ M) (x : Pos) :
     forceMean K f t x = ∫ y,spatialDensity f t (x-y) • K y := by
   have hint : Integrable (fun z : Phase => f t z • K (x - z.1)) (volume : Measure Phase) := by
-    refine Integrable.mono' ((phase_probability_integrable hf ht).norm.mul_const M)
-      ((((dens_contDiff hf ht).continuous).aestronglyMeasurable).smul
+    refine Integrable.mono' ((dns_phase_probability_integrable hf.toDensData ht).norm.mul_const M)
+      ((((dns_dens_contDiff hf.toDensData ht).continuous).aestronglyMeasurable).smul
         ((hKm.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable))
       (Filter.Eventually.of_forall fun z => ?_)
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_left (hM _) (norm_nonneg _)
   unfold forceMean
-  rw [mark_integral_eq_vec hf ht,Measure.volume_eq_prod,integral_prod _ (by rwa [Measure.volume_eq_prod] at hint)]
+  rw [dns_mark_integral_eq_vec hf.toDensData ht,Measure.volume_eq_prod,integral_prod _ (by rwa [Measure.volume_eq_prod] at hint)]
   have he : (fun y : Pos => ∫ v : Pos, f t (y,v) • K (x-y)) =
       fun y => spatialDensity f t y • K (x-y) := by
     funext y
@@ -36,7 +38,7 @@ theorem cur_forceMean_shifted {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
 at the centre using the zeroth moment, and integrate the first moment.
 The constant does not use a uniform bound on the force at the origin. -/
 theorem cur_forceMean_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveChaos.RepulsiveData T pad C c f) {t : ℝ}
+    (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ RepulsiveChaos.paddedWindow T pad)
     (K : Pos → Pos) (hKc : Continuous K) (hodd : ∀ x, K (-x) = -K x)
     (M : ℝ) (hM : ∀ x, ‖K x‖ ≤ M)
@@ -66,13 +68,13 @@ theorem cur_forceMean_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     rw [integral_neg] at hn
     have h2 : (2:ℝ) • ∫ y,K y = 0 := by rw [two_smul]; nth_rewrite 1 [← hn]; simp
     exact (smul_eq_zero.mp h2).resolve_left (by norm_num)
-  have hρm := RepulsiveChaos.rho_measurable hf ht
+  have hρm := dns_rho_measurable hf.toDensData ht
   have hI : Integrable (fun y => ρ (x-y) • K y) := by
     refine (hKI.norm.const_mul L).mono'
       ((hρm.comp (measurable_const.sub measurable_id)).aestronglyMeasurable.smul hKc.aestronglyMeasurable) ?_
     filter_upwards [] with y
     rw [norm_smul]
-    exact mul_le_mul_of_nonneg_right (RepulsiveChaos.rho_bound' hf ht _) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (dns_rho_bound' hf.toDensData ht _) (norm_nonneg _)
   have he : RepulsiveChaos.forceMean K f t x = ∫ y, (ρ (x-y) - ρ x) • K y := by
     rw [cur_forceMean_shifted hf ht K hKc.measurable M hM x]
     simp_rw [sub_smul]
@@ -89,7 +91,7 @@ theorem cur_forceMean_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
   · by_cases hy0 : y=0
     · subst y; simp
     · rw [norm_smul]
-      have hρ := RepulsiveChaos.rho_lip' hf ht (x-y) x
+      have hρ := dns_rho_lip' hf.toDensData ht (x-y) x
       have hh : ‖ρ (x-y)-ρ x‖ ≤ L*‖y‖ := by simpa [ρ,L] using hρ
       have hp := norm_pos_iff.mpr hy0
       calc

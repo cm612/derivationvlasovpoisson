@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.SharpGroup
 public import ChaosF.Section3.Proofs.GroupVisitFinal
 public import ChaosF.Section3.Proofs.ListDom
@@ -197,7 +198,7 @@ lemma lm_fac (C N : ℝ) (Λ₁ Λ₂ : Finset VisitTest) (ms : VisitTest → Vi
 
 /-- **Mean bound for the configurations of two lists (`lm_mean`).** -/
 theorem lm_mean (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c₁) (m1 m₀ : ℕ) :
-    ∃ C₂ : ℝ, 0 < C₂ ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C₂ : ℝ, 0 < C₂ ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ Λ₁ Λ₂ : Finset VisitTest, ∀ D₀ : ℝ, 0 < D₀ →
       (∀ τ ∈ Λ₁ ∪ Λ₂, τ.Ok φ t₀ N m1 ∧ τ.B / τ.U ≤ D₀ / 8) →
@@ -211,7 +212,7 @@ theorem lm_mean (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c₁) (m1 m
     by positivity, max N₁ N₂, ?_⟩
   intro f hf φ hφ N hN hN2 t₀ ht Λ₁ Λ₂ D₀ hD₀ hL
   haveI hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).1
   have hNa : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hNb : N₂ ≤ N := le_trans (le_max_right _ _) hN
   have hone := hs1 f hf φ hφ N hNa hN2 t₀ ht

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.StepDefs
 public import RepulsiveChaos.Step.Rest.SpeedTailProduct
 
@@ -9,7 +10,7 @@ open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem speed_tail_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
         ∑ i  ∈  Finset.univ.filter (fun i => logScale N ^ 2  <  ‖(Z i).2‖), (1 + ‖(Z i).2‖)  ≤  C * likelihoodScale N := by
   by_cases hCf : 0 < Cf
@@ -47,10 +48,10 @@ theorem speed_tail_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
     exact (Real.exp_le_exp.mpr hle).trans_eq (by unfold L logScale RepulsiveChaos.logScale; rw [Real.exp_neg,Real.exp_log (by positivity)])
   let w := fun z : Phase => Real.exp (cf/4*(if R < ‖z.2‖ then ‖z.2‖ else 0))
   let W := fun Z : Config N => ∏ i : Fin N,w (Z i)
-  have hmoment := RepulsiveChaos.StepRest.speed_tail_moment hf.toRepulsive t ht R
+  have hmoment := dns_speed_tail_moment hf.toDensData t ht R
   have hw : Integrable w (RepulsiveChaos.oneLaw f t) := hmoment.1
   have hI : (∫ z,w z ∂RepulsiveChaos.oneLaw f t) ≤ 1+K*Real.exp (-(cf/4)*R) := hmoment.2
-  haveI := RepulsiveChaos.oneLaw_finite hf.toRepulsive (RepulsiveChaos.stop_padded hf.toRepulsive ht)
+  haveI := dns_oneLaw_finite hf.toDensData (dns_stop_padded hf.toDensData ht)
   haveI : IsFiniteMeasure (productLaw f t N) := by
     change IsFiniteMeasure (Measure.pi fun _ : Fin N => RepulsiveChaos.oneLaw f t)
     infer_instance

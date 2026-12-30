@@ -13,7 +13,7 @@ open scoped ENNReal
 double occupation has mass proportional to the smaller radius cubed
 times the larger radius squared. No speed box is needed here. -/
 theorem signed_two_ball_rectangle {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b h h' : ℝ} (ha : a ∈ paddedWindow T pad)
     (hw₁ : ∀ s ∈ Icc (0:ℝ) h, b-s ∈ paddedWindow T pad)
     (hw₂ : ∀ t ∈ Icc (0:ℝ) h', b+t ∈ paddedWindow T pad)

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.Defs
 public import ChaosF.Section5.Proofs.SpatialDensityJets
 public import CoulombCutoff.Infra.Potential.SupBound
 public import CoulombCutoff.Infra.VP.Apriori.Frame
@@ -63,7 +64,7 @@ noncomputable def clampedDensity (T pad : ℝ) (f : ℝ → Phase → ℝ) (t : 
 /-- Spatial jets through order three of the integrated density, jointly
 continuous in the clamped time and x. All four jets retain the same
 exponential spatial envelope. -/
-theorem clampedDensity_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) :
+theorem clampedDensity_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) :
     let ρ := clampedDensity T pad f
     let D := C*(∫ v : Pos,Real.exp (-(c*‖v‖)))
     Jet2 ρ ∧ Jet2 (fun t=>fderiv ℝ (ρ t)) ∧

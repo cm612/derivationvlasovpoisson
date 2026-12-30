@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section3.Proofs.VisitOne
 public import RepulsiveChaos.Likelihood.PrimitiveProof
@@ -59,7 +60,7 @@ lemma visitG_mean {E : Env} {pad Cf cf t τ : ℝ} (hE : E.Good pad Cf cf)
   have hwin (u' : ℝ) (hu' : u' ∈ Icc 0 τ) : t+u' ∈ paddedWindow E.T pad :=
     ⟨by linarith [ht.1,hu'.1],by linarith [ht.2,hu'.2]⟩
   let μ := RepulsiveChaos.markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let S := {z' : Phase | ‖(ref E.φ t s z').1 - (ref E.φ t s z).1‖ ≤ A*r}
   have hm : MeasurableSet S := measurableSet_le
     (((sp_cont E.T pad E.f E.φ hE.flow (t+s) t (hwin s hs) htW).measurable.fst.sub measurable_const).norm) measurable_const

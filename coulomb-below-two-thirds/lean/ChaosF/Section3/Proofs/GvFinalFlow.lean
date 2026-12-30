@@ -50,7 +50,7 @@ lemma gz_symm_coe (T pad : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ �
     _ = φ t₀ (t₀ + s) z := e.symm_apply_apply _
 
 /-- The edge map `e` at time `s` and its inverse are near-free, with the constant of `gn_flow`. -/
-lemma gz_edge_facts (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gz_edge_facts (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (Cfl H₀ : ℝ)
     (hflow : ∀ H : ℝ, 0 < H → H ≤ H₀ → ∀ t₀ ∈ Icc 0 T, ∀ u ∈ Icc 0 (3 * H), ∀ u' ∈ Icc 0 (3 * H),
         NearFree H (u' - u) Cfl (fun z => φ (t₀ + u') (t₀ + u) z))
@@ -69,7 +69,7 @@ lemma gz_edge_facts (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosD
     exact h2
 
 /-- The flow equivalences of a family of mesh times: `E k` is the reference flow `φ (t₀ + s k) t₀`. -/
-lemma gz_flows_exist (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gz_flows_exist (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (ι : Type) (s : ι → ℝ) (H : ℝ) (hs : ∀ k, s k ∈ Icc 0 (3 * H)) (hH : 3 * H ≤ pad / 2) :
     ∃ E : ι → (Phase ≃ᵐ Phase), (∀ k, ⇑(E k) = φ (t₀ + s k) t₀) ∧ ∀ k, MeasurePreserving (E k) volume volume := by

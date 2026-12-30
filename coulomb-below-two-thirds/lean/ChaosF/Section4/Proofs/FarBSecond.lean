@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FarBMean
 public import ChaosF.Section6.Proofs.CoarseSecondRows
 
@@ -90,7 +91,7 @@ theorem far_B_second {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
   have he : I.a+τ=I.b := by unfold τ; ring
   have hwin : Icc I.a (I.a+τ) ⊆ paddedWindow E.T pad := by rw [he]; exact miss_padded hE ht
   have hs := miss_padded hE ht (miss_from_mem ht back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   have hsmall' : Cf*τ^2≤1/4 := (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hτ0 hτh _) hE.data.C_pos.le).trans hsmall
   obtain ⟨L,hL,_,hsec⟩ := coarse_kernel_second hE.data hE.flow hs hτ hτ1 hwin hsmall' μ 1 one_pos.le (by simp [μ]) z R hR hR1
   rw [he] at hsec

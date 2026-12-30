@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpBounds
 public import ChaosF.Section4.Proofs.TrpRowsA
 public import ChaosF.Gen.EnvVel
@@ -95,7 +96,7 @@ theorem trp_V_mean {N : ℕ} {I : Step N} {E : Env} {pad Cf cf T CK : ℝ} {χ :
     (z : Phase) :
     ∫ z', trpV I E χ K back g z z' ∂(RepulsiveChaos.markLaw E.f (I.from' back)) ≤ I.h * (CM * I.h) := by
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE ht (miss_from_mem ht back))).1
+    (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE ht (miss_from_mem ht back))).1
   have hh : 0 ≤ I.h := by rw [hH.inner.1]; unfold scH powScale; positivity
   have hM' := trpM_meas (I := I) (E := E) (χ := χ) (K := K) (g := g) hE ht hχ back hH.meas
   have hR1 : Measurable fun q : Phase × ℝ => trpM I E χ K back g q.2 z q.1 :=

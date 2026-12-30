@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MktThirdMass
 public import ChaosF.Section7.Proofs.MktMass
 public import ChaosF.Section7.Proofs.MktVel
@@ -57,7 +58,7 @@ theorem mkt_fibre_launch (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf 
   have hsp : s ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [hS.ok.start, hs.1], by linarith [hS.ok.stop, hsθ.2]⟩
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive s hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData s hsp).1
   -- speeds
   obtain ⟨lo, hlo⟩ : ∃ lo : ℝ, lo = scBf N / 8 := ⟨_, rfl⟩
   have hlo0 : 0 < lo := by rw [hlo]; linarith

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtDefs
 public import ChaosF.Section2.Proofs.ImpNorms
 
@@ -39,7 +40,7 @@ theorem arr_ext_replace (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
   let μ := RepulsiveChaos.markLaw E.f (I.from' b)
   let ν := (volume : Measure ℝ).restrict (Ioc I.a I.b)
   let G (u : ℝ) (x : Phase) := ‖arr_ext_g E I b χ z u x‖
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ hs).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData _ hs).1
   haveI : IsFiniteMeasure ν := by dsimp [ν]; infer_instance
   have hGm : AEMeasurable (Function.uncurry G) (ν.prod μ) :=
     (im_aemeas (q := charge N) (d := dPlus I.h N) hχ hE.cut hε hE.flow hs

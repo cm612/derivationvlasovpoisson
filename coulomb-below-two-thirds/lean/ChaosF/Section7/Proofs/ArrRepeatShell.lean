@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrRepeatOccupation
 
 /-! # The dyadic weighted occupation bound for one repeated mark -/
@@ -26,7 +27,7 @@ private lemma arr_repeat_radius_product {r v : ℝ} (hr : 0 ≤ r) (hv : 0 ≤ v
       _ = _ := by ring
 
 theorem arr_repeat_shell {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {s α a b θ : ℝ} (hs : s ∈ paddedWindow T pad)
     (hα : α ≤ a) (hab : a ≤ b) (hb : b ≤ θ) (hw : Icc α θ ⊆ paddedWindow T pad)
     (hsmall : Cf * (θ-α)^2 ≤ 1/4) (x y : Phase) (q τ R : ℝ) (hq : 0 ≤ q)
@@ -37,7 +38,7 @@ theorem arr_repeat_shell {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
       ENNReal.ofReal ((G.card : ℝ)*J.card*
         (2^24*(coarseMassK Cf cf+4096*Cf*RepulsiveChaos.spatialBallConstant^2))*q^2*τ*(b-a)/R) := by
   let μ := RepulsiveChaos.markLaw f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   have hμ : μ ≤ ENNReal.ofReal 1 • RepulsiveChaos.markLaw f s := by simp [μ]
   let C := coarseMassK Cf cf+4096*Cf*RepulsiveChaos.spatialBallConstant^2
   have hC : 0 ≤ C := add_nonneg (coarseMassK_nonneg Cf cf hf.C_pos.le) (by

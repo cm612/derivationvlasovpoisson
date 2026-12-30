@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrVisitMean
 
 /-! # A two-label mean with restricted receiver positions -/
@@ -12,7 +13,7 @@ open Set S6 MeasureTheory Filter
 open scoped ENNReal Topology
 
 theorem arr_visit_first_mark_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (h : ChaosData T pad Cf cf f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
+    (h : BaseData T pad Cf cf f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
     (x : Pos) {H : ℝ} (hH : 0 ≤ H) :
     RepulsiveChaos.markLaw f s {w | ‖w.1-x‖ ≤ H} ≤
       ENNReal.ofReal (coarseMassK Cf cf * H^3) := by
@@ -21,7 +22,7 @@ theorem arr_visit_first_mark_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ
         ENNReal.ofReal (coarseMassK Cf cf * r^3) := by
     rw [show {w : Phase | ‖w.1-x‖ ≤ r} = {w | ‖x-w.1‖ ≤ r} from by
       ext w; simp only [mem_setOf_eq, norm_sub_rev x w.1]]
-    exact RepulsiveChaos.repulsive_position_mass h.toRepulsive hs x r hr
+    exact dns_repulsive_position_mass h.toDensData hs x r hr
   rcases hH.eq_or_lt with rfl | hp
   · have hlim : Tendsto (fun r : ℝ => ENNReal.ofReal (coarseMassK Cf cf*r^3))
         (𝓝[>] (0:ℝ)) (𝓝 (ENNReal.ofReal (coarseMassK Cf cf*0^3))) :=

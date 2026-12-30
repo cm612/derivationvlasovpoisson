@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrDirectFar
 
 /-! # Joint geometry of a past shell and a translated visit -/
@@ -159,7 +160,7 @@ theorem out_o_hat_direct_cover (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad 
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hαb, ht.1], by linarith [hS.ok.stop]⟩
   let μ := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hS.env.data.toDensData s hs).1
   let V : Set (Fin 2 → Phase) := {w | stg_farQ (N := N) F s L.I.b t₂ (32 * scRf N) (4*u) N w}
   have hVm : MeasurableSet V := stg_farQ_meas hS.env.flow hs _ _ _ _ hwin
   have hmass : (Measure.pi fun _ : Fin 2 => μ) V ≤ ENNReal.ofReal (64000000 * Cm * y * scRf N^2 * u^3) := by

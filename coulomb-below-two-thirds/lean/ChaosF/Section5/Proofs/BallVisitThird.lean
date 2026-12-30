@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.BallVisitTripleApply
 public import ChaosF.Section5.Proofs.BallVisitEdgeEnvelope
 public import ChaosF.Section5.Proofs.BallVisitFirstTwo
@@ -66,9 +67,9 @@ theorem ball_visit_third (Bs : ℕ→ℝ) (T pad Cf cf a A CM C' : ℝ) (m' : �
   have hm : 0<Q.m N := by unfold Piece.m; positivity
   have hQm : Q.m N/N=scTau N*Q.r^2 := by unfold Piece.m; field_simp
   have htT : I.b∈Icc 0 T := ⟨ht.start.trans ht.order,ht.stop⟩
-  have htW := RepulsiveChaos.stop_padded hE.data.toRepulsive (hET.symm ▸ htT)
+  have htW := dns_stop_padded hE.data.toDensData (hET.symm ▸ htT)
   let μ := markLaw E.f I.b
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b htW).1
   let W := Q.I E N A I.b
   let B := ballVisitEnvelope E N Cf CM I.b Q.ell
   let b := Cb*L^3*charge N^2*scH N/Q.ell^2

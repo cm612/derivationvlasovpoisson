@@ -37,9 +37,9 @@ lemma vp_sc_small (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ 
   exact this
 
 /-- The field `E f t` is bounded by `Cf` on the padded window. -/
-lemma vp_E_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_E_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (t : ℝ) (ht : t ∈ paddedWindow T pad) (x : Pos) : ‖RepulsiveChaos.E f t x‖ ≤ Cf := by
-  have h := hf.field_score_derivatives t ht (x, 0) 0 (by norm_num)
+  have h := hf.field_derivatives t ht (x, 0) 0 (by norm_num)
   simp only [norm_iteratedFDeriv_zero] at h
   have := norm_nonneg (score f t (x, 0))
   exact le_trans (by linarith) h
@@ -168,7 +168,7 @@ lemma vp_marg (Cf c M : ℝ) (hCf : 0 ≤ Cf) (g : Phase → ℝ)
     _ = ENNReal.ofReal (Cf * M) * volume A := mul_comm _ _
 
 /-- The reference flow pushes the one-mark law: the mass of `ref s ⁻¹' S` is the law at time `t₀ + s`. -/
-lemma vp_ref_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_ref_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (s : ℝ) (hs : t₀ + s ∈ Icc (-pad / 2) (T + pad / 2))
     (S : Set Phase) (hS : MeasurableSet S) :
@@ -185,7 +185,7 @@ lemma vp_ref_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
   rfl
 
 /-- Lipschitz property of the position map at time `l` of the flow started at `(x, v)` at time `e`. -/
-lemma vp_bl_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_bl_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (e l : ℝ)
     (he : e ∈ paddedWindow T pad) (hel : e ≤ l)
     (hW : ∀ w ∈ Icc e l, w ∈ paddedWindow T pad)
@@ -230,7 +230,7 @@ lemma vp_bl_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData 
   exact key1.trans hprod
 
 /-- Lipschitz property of the velocity map at time `l` of the flow started at `(x, v)` at time `e`. -/
-lemma vp_bl_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_bl_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (e l : ℝ)
     (he : e ∈ paddedWindow T pad) (hel : e ≤ l)
     (hW : ∀ w ∈ Icc e l, w ∈ paddedWindow T pad)
@@ -280,7 +280,7 @@ lemma vp_norm_split {E : Type*} [NormedAddCommGroup E] (X Y : E) : ‖X‖ ≤ �
   exact h
 
 /-- Fibre bound, velocity at the earlier time `e`, position at the later time `l`. -/
-lemma vp_fiber_vp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_fiber_vp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (e l : ℝ)
     (he : e ∈ paddedWindow T pad) (hl : l ∈ paddedWindow T pad) (hel : e ≤ l)
     (hW : ∀ w ∈ Icc e l, w ∈ paddedWindow T pad)
@@ -324,7 +324,7 @@ lemma vp_fiber_vp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
         rw [vp_vol_ball ce ρ1 hρ1, mul_comm]
 
 /-- Fibre bound, position at the earlier time `e`, velocity at the later time `l`. -/
-lemma vp_fiber_pv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_fiber_pv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (e l : ℝ)
     (he : e ∈ paddedWindow T pad) (hl : l ∈ paddedWindow T pad) (hel : e ≤ l)
     (hW : ∀ w ∈ Icc e l, w ∈ paddedWindow T pad)
@@ -368,7 +368,7 @@ lemma vp_fiber_pv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
         rw [vp_vol_ball cl ρ2 hρ2, mul_comm]
 
 /-- Comparison of two characteristics from the time `u` to `s`. -/
-lemma vp_compare_char (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_compare_char (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ)
     (ht₀ : t₀ ∈ paddedWindow T pad) (z z' : Phase) (u s P Q : ℝ) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hus : u ≤ s) (hsm : max 1 Cf * (s - u) ≤ 1 / 21)
@@ -418,7 +418,7 @@ lemma vp_compare_char (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : Chao
     linarith [key.2]
 
 /-- Comparison of a characteristic with a straight line from the time `u` to `s`. -/
-lemma vp_compare_straight (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_compare_straight (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ)
     (ht₀ : t₀ ∈ paddedWindow T pad) (z : Phase) (p1 p2 : Pos) (u s P Q : ℝ)
     (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hus : u ≤ s)
@@ -470,7 +470,7 @@ lemma vp_compare_straight (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : 
   linarith
 
 /-- The density bound with the decay in the velocity. -/
-lemma vp_dens_exp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_dens_exp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (t : ℝ) (ht : t ∈ paddedWindow T pad) (z : Phase) :
     f t z ≤ Cf * Real.exp (-cf * ‖z.2‖) := by
   have hb := hf.density_derivatives t ht z 0 (Nat.zero_le _)
@@ -484,7 +484,7 @@ lemma vp_dens_exp (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
   linarith
 
 /-- The mass of a box of radii `ρ1, ρ2` around a fixed phase point, at a time of the reference flow. -/
-lemma vp_box_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_box_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (s : ℝ) (hs : t₀ + s ∈ Icc (-pad / 2) (T + pad / 2))
     (c : Phase) (ρ1 ρ2 : ℝ) (h1 : 0 ≤ ρ1) (h2 : 0 ≤ ρ2) :
@@ -509,7 +509,7 @@ lemma vp_box_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
     _ = ENNReal.ofReal (Cf * (sp_C0 * ρ1 ^ 3) * (sp_C0 * ρ2 ^ 3)) := by ring_nf
 
 /-- The velocity-free bound: the mass of the position ball of radius `ρ1` around `c`. -/
-lemma vp_box_marg (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_box_marg (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (s : ℝ) (hs : t₀ + s ∈ Icc (-pad / 2) (T + pad / 2))
     (c : Pos) (ρ1 : ℝ) (h1 : 0 ≤ ρ1) (M : ℝ) (hM0 : 0 ≤ M)
@@ -664,7 +664,7 @@ lemma vp_mesh_count (x : ℝ) (hx : 1 ≤ x) : ((⌈x⌉₊ + 1 : ℕ) : ℝ) �
   linarith
 
 /-- Covering of the one-visit set by the boxes at the grid points. -/
-lemma vp_test_cover (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_test_cover (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (hpad : 0 < pad) (hT : 0 < T) (H : ℝ) (hH4 : 4 * H ≤ pad / 2) (hH1 : H ≤ 1 / 21)
     (K : ℝ) (hK : 0 < K) (τ : VisitTest)
@@ -756,7 +756,7 @@ lemma vp_test_cover (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosD
       linarith [c1]
 
 /-- The grid point of a visit: a grid time in `[u, u + σ]` at which the box is hit. -/
-lemma vp_hit_grid (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_hit_grid (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (hpad : 0 < pad) (hT : 0 < T) (H : ℝ) (hH4 : 4 * H ≤ pad / 2) (hH1 : H ≤ 1 / 21)
     (K : ℝ) (hK : 0 < K) (τ : VisitTest)
@@ -855,7 +855,7 @@ noncomputable def vp_Cbox (K Cf M : ℝ) : ℝ := 8 * Cf * sp_C0 * (sp_C0 * (K +
 noncomputable def vp_C1 (K Cf M : ℝ) : ℝ := 3 * vp_Cbox K Cf M / vp_c K Cf
 
 /-- One box of the cover has mass `C B^3 min(1, U^3)`. -/
-lemma vp_box_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_box_bound (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (s : ℝ) (hs : t₀ + s ∈ Icc (-pad / 2) (T + pad / 2))
     (K M : ℝ) (hK : 0 ≤ K) (hM0 : 0 ≤ M)
@@ -908,7 +908,7 @@ lemma vp_grid_bound (start len σ : ℝ) (j : ℕ) (hσ : 0 < σ) (hlen : 0 ≤ 
   linarith
 
 /-- The one-visit bound for one test. -/
-lemma vp_one_visit_test (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_one_visit_test (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (hpad : 0 < pad) (hT : 0 < T) (H : ℝ) (hH4 : 4 * H ≤ pad / 2) (hH1 : H ≤ 1 / 21)
     (K : ℝ) (hK : 0 < K) (M : ℝ) (hM0 : 0 ≤ M)

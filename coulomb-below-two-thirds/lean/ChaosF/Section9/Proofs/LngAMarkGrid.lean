@@ -157,7 +157,7 @@ lemma lngA_mk_set_sub (β : ℝ) (N : ℕ) (k : ℝ) (σ : gmk_Idx) (hH : 0 < (l
   exact h2
 
 /-- The one-mark mass of the test `σ`. -/
-lemma lngA_mk_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f) (t₀ : ℝ)
+lemma lngA_mk_mass (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f) (t₀ : ℝ)
     (ht₀ : t₀ ∈ Icc 0 T) (β : ℝ) (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (σ : gmk_Idx) :
     markLaw f t₀ (lngA_mk_set β N k σ) ≤ ENNReal.ofReal (lngA_mk_q Cf cf β N k σ) := by
   have hl : (0 : ℝ) < 2 ^ σ.1.1 * sc xr N := by

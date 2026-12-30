@@ -41,17 +41,19 @@ namespace Env
 variable (E : Env) {N : ℕ}
 
 structure Good (pad Cf cf : ℝ) : Prop where
-  data : ChaosData E.T pad Cf cf E.f
+  data : BaseData E.T pad Cf cf E.f
   flow : ReferenceFlow E.T pad E.f E.φ
   cut : Cutoff E.ζ
   beta : BetaRange E.β
   /-- `ζ` is fixed in the text; the constants depend on it through this bound (`Cutoff.exists_bound`). -/
   core : CutoffBound Cf E.ζ
   pot : PotData E.T pad Cf E.h E.s
+  /-- `log f` is Lipschitz in the position. -/
+  logx : LogLipX E.T Cf E.f
 
 /-- The base data of a good environment (the bounds of the score are not needed; see `BaseData`). -/
 theorem Good.base {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : BaseData E.T pad Cf cf E.f :=
-  hE.data.toBaseData
+  hE.data
 
 /-- The density data of a good environment. -/
 theorem Good.dens {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) : DensData E.T pad Cf cf E.f :=

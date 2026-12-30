@@ -30,7 +30,7 @@ theorem current_receiver_speed {F : Pred} {N : ℕ} (L : Restart N)
     (ContinuousLinearMap.fst ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t (hF.env.flow.deriv s hs t (hwin t ht) z)
   have hCf := hF.env.data.C_pos.le
   have hE (t : ℝ) (ht : t∈I) : ‖ChaosF.E F.E.f t (X t)‖≤Cf := by
-    have H := hF.env.data.field_score_derivatives t (hwin t ht) (X t,0) 0 (by omega)
+    have H := hF.env.data.field_derivatives t (hwin t ht) (X t,0) 0 (by omega)
     simp only [norm_iteratedFDeriv_zero] at H
     linarith [norm_nonneg (score F.E.f t (X t,0))]
   have hvs : V s=z.2 := by

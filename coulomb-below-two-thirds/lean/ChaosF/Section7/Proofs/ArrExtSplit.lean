@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtPair
 public import ChaosF.Section7.Proofs.ArrExtBias
 public import ChaosF.Section7.Proofs.TwoVisitSide
@@ -117,7 +118,7 @@ theorem arr_ext_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (P : Prof) (Bs 
     hok.suffix.trans (hok.stop.trans h.ok.stop),hok.len⟩
   have hs := miss_from_mem ht b
   have hpad := miss_padded h.env ht
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s (hpad hs)).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s (hpad hs)).1
   obtain ⟨_,_,_,hqd,_,_,hscale,_⟩ := arr_ext_scales L h.two ⟨A,hok⟩
   have hNp : 0 < (N:ℝ) := by exact_mod_cast (show 0 < N by omega)
   have hd₀ : 0 < d := (inv_pos.mpr hNp).trans_le hqd

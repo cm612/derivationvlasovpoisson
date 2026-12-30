@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurShiftFrozenDeriv
 public import ChaosF.Section6.Proofs.XvalMeas
 public import ChaosF.Section7.Proofs.ArrProbeFineMeas
@@ -27,7 +28,7 @@ theorem cur_frozen_meas {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs : �
       funext fun x=>xt_out_factor _ _ _ _ _
     rw [he]
     exact (continuous_const.sub (hχ.smooth.continuous.comp (continuous_norm.div_const _))).smul (pi_core_continuous hF.env.cut hε)
-  have hE := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive k
+  have hE := dns_reference_clamped_field hF.env.data k
     (RepulsiveChaos.tpClamp_continuous _) (fun u=>hwin _ (RepulsiveChaos.tpClamp_mem hF.env.data.T_pos.le u))
   let g := fun p : Config N×ℝ=>(t-p.2) • (charge N • ∑ l∈(Finset.univ.erase i).erase j,K ((path p i).1-(path p l).1) -
     ChaosF.E F.E.f (k p.2) (path p i).1)

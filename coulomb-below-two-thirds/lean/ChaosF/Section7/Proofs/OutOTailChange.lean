@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailMeas
 public import ChaosF.Section2.Proofs.ImpNorms
 
@@ -15,7 +16,7 @@ noncomputable def out_o_diff {N : ℕ} (E : Env) (I : Step N) (b : Bool) (χ : �
   out_o_tail_Z E I b χ r w J Z x - out_o_tail_Z E I b χ d w J Z x
 
 private lemma out_o_diff_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε r d : ℝ}
     (hε : 0 < ε) (hr : 0 < r) (hrd : r ≤ d) (x : Pos) :
     (∫ w : Phase, ‖outForce χ ζ ε r (x-w.1) - outForce χ ζ ε d (x-w.1)‖
@@ -31,7 +32,7 @@ private lemma out_o_diff_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   let B := RepulsiveChaos.rhoBound Cf cf
   have hB : 0 ≤ B := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hρ y : 0 ≤ ρ y ∧ ρ y ≤ B :=
-    ⟨RepulsiveChaos.spatial_nonneg hf.toRepulsive ht y, RepulsiveChaos.spatial_le hf.toRepulsive ht y⟩
+    ⟨dns_spatial_nonneg hf.toDensData ht y, dns_spatial_le hf.toDensData ht y⟩
   let H (v : Pos) := if ‖v‖ ≤ d/2 then (‖v‖ ^ 2)⁻¹ else 0
   have hpoint (v : Pos) : g v ≤ H v := by
     unfold g H
@@ -110,7 +111,7 @@ theorem out_o_tail_change (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf c
   let s := I.from' b
   let μ := RepulsiveChaos.markLaw E.f s
   have hs := miss_padded hE hI (miss_from_mem hI b)
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs).1
   have hn₀ : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hq : 0 < charge N := inv_pos.mpr hn₀
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos hn₀ _

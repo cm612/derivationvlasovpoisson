@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.CappedGrid
 public import ChaosF.Section4.Proofs.CappedSelection
 public import ChaosF.Section4.Proofs.CappedTail
@@ -38,7 +39,7 @@ theorem capped_kernel_rows_proof (T pad Cf cf a : ℝ) (ha : 0<a) :
   have hs' := miss_padded hE ht' (miss_from_mem ht' back)
   have hsm : (1+Cf)*I.h≤1/2 := (hsmall N (by omega) hN2 I hI).1.trans (by norm_num)
   let μ := RepulsiveChaos.markLaw E.f (I.from' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs').1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs').1
   let W := fun g : TubeIndex => cappedB I E back (tubeIntercept N g,tubeVelocity N g)
   let M := K*logScale N*charge N
   have hL : 1≤logScale N := by obtain ⟨_,_,_,_,_,_,_,_,_,_,_,hL,_⟩ := coarse_scale_bounds N hN2; exact hL

@@ -11,7 +11,7 @@ open scoped NNReal
 /-- Identify the rescaled solution with the actual characteristic on the
 padded time window, with no bound on its launch mark or absolute velocity. -/
 theorem lagReference_match {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    {φ : ℝ → ℝ → Phase → Phase} (hf : ChaosData T pad C c f)
+    {φ : ℝ → ℝ → Phase → Phase} (hf : BaseData T pad C c f)
     (hφ : ReferenceFlow T pad f φ) {t v : ℝ} (hv : 0<v) (hv1 : v≤1)
     (ht : t∈paddedWindow T pad) (hwin : ∀ σ∈Icc (0:ℝ) 1,t+v*σ∈Icc (-pad/2) (T+pad/2))
     {ψ : ℝ → ℝ → Phase → Phase}

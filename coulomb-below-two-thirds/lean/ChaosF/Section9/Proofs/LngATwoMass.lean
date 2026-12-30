@@ -40,7 +40,7 @@ private lemma lngA_two_path {φ : ℝ → ℝ → Phase → Phase} {t₀ H : ℝ
   · exact Or.inr ⟨z.1, z.2, h, hBU⟩
 
 theorem lngA_two_mass (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ K : ℝ, 1 ≤ K →
       ∀ m : ℕ, ∀ τ τ' : VisitTest,

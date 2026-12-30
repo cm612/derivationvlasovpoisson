@@ -14,7 +14,7 @@ open S9 (xr lp_absorb)
 open Set
 
 theorem lngB_ext_velocity (T pad Cf cf : ℝ) (hp : 0 < pad) (hc : 0 < Cf) :
-    ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ f, ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, 2 ≤ N → ∀ f, BaseData T pad Cf cf f →
       ∀ D : Block N, D.Physical T pad f → ∀ H : Entries N, H.IsHistory D →
       ∀ (C c : ℝ) (m : ℕ), H.RegularBounds D f C c m →
       ∀ i ∉ H.before D H.len, ∀ u ∈ Icc 0 D.tf,

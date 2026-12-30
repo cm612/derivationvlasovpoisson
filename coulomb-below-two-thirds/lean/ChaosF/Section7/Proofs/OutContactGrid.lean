@@ -51,7 +51,7 @@ theorem out_contact_grid (T pad Cf cf a R A : ℝ) (ha : 0<a) (hR : 50 ≤ R) (h
     rw [hh,hd]
     exact id
   intro E hE he N hn hN I hh hd ht b
-  have hf : ChaosData T pad Cf cf E.f := he ▸ hE.data
+  have hf : BaseData T pad Cf cf E.f := he ▸ hE.data
   have ht' := (price_step_ends ht b).1
   obtain ⟨hdN,hRh,hh1,h50,_⟩ := hsc N (by omega) hN I.h hh
   rw [← hd] at hdN hRh h50

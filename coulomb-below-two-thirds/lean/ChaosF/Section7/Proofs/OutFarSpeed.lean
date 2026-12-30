@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.FrameDefs
 public import RepulsiveChaos.Infra.Flow.Reference
 
@@ -66,7 +67,7 @@ theorem out_speed_good (T pad Cf cf a : ℝ) (ha : 0 < a) :
   let μ := RepulsiveChaos.markLaw E.f t
   have ht' : t ∈ paddedWindow E.T pad :=
     out_padded hE.data.pad_pos (by simpa only [hT] using ht)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t ht').1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t ht').1
   have hμ : μ V ≤ ENNReal.ofReal (B * Real.exp (-κ * R)) := by
     change (volume.withDensity fun z => ENNReal.ofReal (E.f t z)) V ≤ _
     rw [withDensity_apply _ hV]

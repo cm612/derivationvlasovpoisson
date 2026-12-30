@@ -12,7 +12,7 @@ open ChaosF S3 MeasureTheory Set Classical
 
 variable {T pad : ℝ} {f : ℝ → Phase → ℝ}
 
-lemma omi_regular_weight_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma omi_regular_weight_pair {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin n) (hi : u ≤ H.entry D i) (hj : j ∈ H.partners D u i)
@@ -50,7 +50,7 @@ lemma omi_regular_weight_int {n : ℕ} (D : Block n) (hD : D.Physical T pad f)
   simp only [Finset.sum_apply, ite_mul, zero_mul]
   rw [Finset.sum_ite_mem, Finset.univ_inter]
 
-lemma omi_regular_weight {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma omi_regular_weight {Cf cf K CR : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (R : RefTests D.φ D.t₀ D.β D.k (D.γ 0) D.m₀ K CR D.O)

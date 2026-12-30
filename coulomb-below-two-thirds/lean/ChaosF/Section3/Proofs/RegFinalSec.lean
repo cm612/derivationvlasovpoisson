@@ -100,7 +100,7 @@ lemma rfs_small (N : ℕ) (hN : 1 ≤ N) : (N:ℝ) ^ (-10:ℝ) ≤ sc eH N := by
   unfold sc
   exact Real.rpow_le_rpow_of_exponent_le h1 (by norm_num [eH, eta])
 
-lemma rfs_g_bound (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
+lemma rfs_g_bound (hC : BaseData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (j : Fin N) {s : ℝ} (hs : s ∈ Icc 0 D.tf) : ‖rsa_g D f j s‖ ≤ Cf := by
   unfold rsa_g
   exact rg_E_bound hC (rg_shift_mem D hD hpad hs) (D.bar s j)
@@ -192,7 +192,7 @@ lemma rfs_sqrt_le (β : ℝ) (hβ : BetaRange β) (N : ℕ) (hN : 1 ≤ N) :
 
 /-- **The secondary clause**: a secondary label whose velocity has left the guard satisfies `sc eds ≤ C Y'`. -/
 theorem rf_sec (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ m₁ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       D.ForceTests f (CR * logScale N ^ m₁) CR → ∀ H : Entries N, H.IsHistory D → rb_Hyp D H D.tf →
         ∀ u ∈ Icc 0 D.tf, ∀ j, u ≤ H.entry D j → D.kind j = Cls.secondary →

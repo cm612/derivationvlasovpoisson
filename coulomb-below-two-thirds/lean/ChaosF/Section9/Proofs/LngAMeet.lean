@@ -12,7 +12,7 @@ namespace ChaosF.Proofs
 open S3 S9 MeasureTheory Set Classical
 open scoped ENNReal
 
-theorem lngA_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+theorem lngA_meet_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : 1 ≤ N)
     (hs : sc xT N ≤ pad / 6) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (r V : ℝ) (hr : 0 < r)
     (hrs : r ≤ V * sc xT N) (z' : Phase) :
@@ -130,7 +130,7 @@ private lemma lngA_meet_scale_le {N : ℕ} (hN : 1 ≤ N) {M a b : ℝ}
 /-- The cost of the distinguished secondary encounter edge. -/
 theorem lngA_secondary_cost (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 1 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
       markLaw f t₀ {z | ∃ u ∈ Icc 0 (2 * sc xT N),

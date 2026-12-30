@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- Second moments of full inverse-square and inverse-cube temporal
 reference kernels from the two-time occupation bound. -/
 theorem coarse_kernel_second {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/4)
     (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)

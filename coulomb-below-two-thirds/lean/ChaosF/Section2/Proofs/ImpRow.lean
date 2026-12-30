@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpBias
 public import ChaosF.Section2.Proofs.ImpInst
 
@@ -46,7 +47,7 @@ lemma ir_int_kernel {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff 
   exact mul_le_mul_of_nonneg_left (xt_out_le hχ hζ hε hd _).2 (abs_nonneg _)
 
 /-- The field term `(N-1)⁻¹ E_u(φ_u z)` is interval integrable in time. -/
-lemma ir_E_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ir_E_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     (N : ℕ) (z : Phase) :
@@ -63,7 +64,7 @@ lemma ir_E_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
 /-- **Row identity, first family.** The time integral over `[c,e]` of `outRow` is the sum over the sources of the
 centred kernel `ii_Y` (with `S = univ`), plus `|S.erase i|` times the bias `D_i`. -/
 lemma ir_row_first {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (N : ℕ) (Z : Config N) (S : Finset (Fin N)) (i : Fin N) :
@@ -119,7 +120,7 @@ lemma ir_S_meas {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → 
 /-- **Row identity, second family.** The time integral of `outRowTerminal` (exact centring) is the sum over the
 sources of the centred kernel `ii_Y` of `ic_W` with the restriction set `ir_Sℓ`. -/
 lemma ir_row_second {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a b c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hb : b ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad)
     (he : e ∈ paddedWindow T pad) {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (ℓ : ℝ) (N : ℕ) (Z : Config N)
@@ -128,7 +129,7 @@ lemma ir_row_second {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff 
       ∑ k ∈ S.erase i, ii_Y (RepulsiveChaos.markLaw f a)
         (ic_W χ ζ ε d (charge N) φ a c e (ir_Sℓ (φ := φ) a b ℓ)) (Z i) (Z k) := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hS : uIoc c e ⊆ paddedWindow T pad := (Set.uIoc_subset_uIcc).trans (ib_uIcc_sub hc he)
   have hSm := ir_S_meas hφ ha hb ℓ
   set U : ℝ → Phase → Phase → Pos := fun u z z' =>

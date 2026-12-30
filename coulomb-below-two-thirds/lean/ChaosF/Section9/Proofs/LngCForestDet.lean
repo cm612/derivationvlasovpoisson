@@ -18,7 +18,7 @@ open scoped BigOperators
 
 /-- A deterministic forest construction yields a witness event for two finite grids. -/
 theorem lngC_fdet {N n : ℕ} {H pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hN : 2 ≤ N) (P : Pm) (D : Block N) (hf : ChaosData H pad Cf cf f)
+    (hN : 2 ≤ N) (P : Pm) (D : Block N) (hf : BaseData H pad Cf cf f)
     (hφ : ReferenceFlow H pad f D.φ) (ht : D.t₀ ∈ Icc 0 H) (hH1 : 3 * sc xT N ≤ 1) (hHpad : 3 * sc xT N < pad)
     (hHg : max 1 Cf * (3 * sc xT N) ≤ 1 / 21) (hLv : 1 ≤ P.Lv N)
     (K : ℝ) (hK : P.Lv N ≤ K) (ν : Measure Phase)

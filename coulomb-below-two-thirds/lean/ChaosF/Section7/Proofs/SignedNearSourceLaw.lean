@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedNearKernel
 public import ChaosF.Section7.Proofs.SignedPairSecond
 public import ChaosF.Section7.Proofs.SignedFixedKernelMeas
@@ -54,7 +55,7 @@ theorem signed_near_source_law_uniform (T pad Cf cf : ℝ) :
     ((measurable_const.min (measurable_const.div continuous_norm.measurable)).smul
       (measurable_id : Measurable (id : Phase → Phase))).comp hXm
   have hy (w) : ‖Y w‖ = min p ‖X w‖ := signed_rproj_norm p hp.le (X w)
-  haveI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive L.I.a ha).1
+  haveI : IsProbabilityMeasure ν := (dns_markLaw_facts h.env.data.toDensData L.I.a ha).1
   have hD (w) : ‖X w‖ ≤ 16*charge N*L.I.h/(rr L)^2 := by
     have hpos : 0 < L.I.h := hd.trans_le hdh
     let A := fun _ : ℝ => charge N*(16/(rr L)^2)

@@ -57,7 +57,7 @@ lemma gh_pow_large (c M : ℝ) (hc : 0 < c) : ∃ N₁ : ℕ, ∀ N : ℕ, N₁ 
 
 /-- The reference maps composed with a near-free map are near-free, at the scale `H` of the flow. -/
 lemma gh_ref_near (T pad Cf cf : ℝ) (hpad : 0 < pad) :
-    ∃ C₁ H₀ : ℝ, 0 ≤ C₁ ∧ 0 < H₀ ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C₁ H₀ : ℝ, 0 ≤ C₁ ∧ 0 < H₀ ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ H : ℝ, 0 < H → H ≤ H₀ → H ≤ 1 → ∀ t₀ ∈ Icc 0 T, ∀ s ∈ Icc 0 (3 * H), ∀ C₀ : ℝ, 0 ≤ C₀ →
       ∀ G : Phase → Phase, NearFree H 0 C₀ G → NearFree H s (ghC C₀ C₁) (fun z => ref φ t₀ s (G z)) := by
@@ -129,7 +129,7 @@ lemma gh_sigma_le (K Cf : ℝ) (hK : 0 < K) (hCf : 0 < Cf) (τ : VisitTest) (hB 
 
 /-- **The velocity bound** (`gt_hit_vel`): one visit together with a velocity in a ball. -/
 theorem gt_hit_vel (T pad Cf cf K C₀ : ℝ) (hK : 0 < K) (hC₀ : 0 ≤ C₀) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ τ : VisitTest, τ.Ok φ t₀ N m →
       ∀ G₁ G₂ : Phase → Phase, NearFree (sc eH N) 0 C₀ G₁ → NearFree (sc eH N) 0 C₀ G₂ →
       ∀ (v : Pos) (R : ℝ), 0 < R →
@@ -220,7 +220,7 @@ theorem gt_hit_vel (T pad Cf cf K C₀ : ℝ) (hK : 0 < K) (hC₀ : 0 ≤ C₀) 
 /-- **The two-visit bound** (`gt_hit₂`): for two tests and two near-free images, the volume of the set of
 `ζ` with a two-visit at separation `D'` is at most `C` times `mean₂`. -/
 theorem gt_hit₂ (T pad Cf cf K c₁ C₀ : ℝ) (hK : 0 < K) (hc₁ : 0 < c₁) (hC₀ : 0 ≤ C₀) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ τ τ' : VisitTest, τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m →
       ∀ D' : ℝ, sc (2 * eH) N * (N : ℝ) ^ c₁ ≤ D' → ∀ G₁ G₂ : Phase → Phase,
         NearFree (sc eH N) 0 C₀ G₁ → NearFree (sc eH N) 0 C₀ G₂ →

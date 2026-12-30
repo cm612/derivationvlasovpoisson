@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutSmallDegreeMean
 public import ChaosF.Section7.Proofs.OutSmallRow
 public import ChaosF.Section7.Proofs.ArrVisitMean
@@ -66,7 +67,7 @@ theorem out_small_slow (T pad Cf cf : ℝ) :
   have hL : 0 ≤ logScale N := zero_le_one.trans (st_logScale_one hN)
   let μ := RepulsiveChaos.markLaw E.f (I.from' b)
   have hs := miss_padded hE htE (miss_from_mem htE b)
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData _ hs).1
   let ν := Measure.pi (fun _ : Fin 2 => μ)
   let v (y : ℝ) := 8 * u₀ * ε / y
   let P (y : ℝ) (x w : Phase) := I.pr E b x w ≤ y ∧ ‖x.2 - w.2‖ ≤ v y

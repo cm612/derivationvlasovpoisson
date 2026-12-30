@@ -28,7 +28,7 @@ lemma gg_exp_half_le : Real.exp (1 / 2) ≤ 2 := by
   nlinarith
 
 /-- The reference map is `2`-Lipschitz in the launch phase on `[0, 3H]` when `max(1,C_f) 3H ≤ 1/2`. -/
-lemma gg_ref_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gg_ref_lip (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (H : ℝ) (hH : H ≤ pad / 8) (hK : max 1 Cf * (3 * H) ≤ 1 / 2) (u : ℝ) (hu0 : 0 ≤ u) (hu : u ≤ 3 * H)
     (z z' : Phase) :
@@ -172,7 +172,7 @@ set_option maxHeartbeats 400000 in
 (mass parameters between `N^{-m}` and `N^m`) are dominated by a family `Γ` of at most `(2N)^{C_g}` tests
 (and the velocity balls by `Δ`), uniformly in `K ≥ 0`. -/
 theorem gg_grid (T pad Cf cf : ℝ) (hpad : 0 < pad) (m : ℕ) :
-    ∃ Cg : ℕ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ Cg : ℕ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ Γ : Finset GTest, ∃ Δ : Finset (Pos × ℝ), Γ.card ≤ (2 * N) ^ Cg ∧ Δ.card ≤ (2 * N) ^ Cg ∧
         ∀ g : GTest, ‖g.z.1‖ ≤ (N : ℝ) ^ m → ‖g.z.2‖ ≤ (N : ℝ) ^ m → 0 ≤ g.s → 0 ≤ g.l →

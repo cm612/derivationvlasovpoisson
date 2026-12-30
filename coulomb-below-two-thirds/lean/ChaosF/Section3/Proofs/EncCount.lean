@@ -32,7 +32,7 @@ encounter rule is at most `48 (L₂ + 2L)` times the sparse integral at the radi
 theorem ec_count {L L2 : ℝ} (hL0 : 0 ≤ L) (hL20 : 0 ≤ L2) (hL : ∀ x, ‖fderiv ℝ ec_theta x‖ ≤ L)
     (hL2 : ∀ x y, ‖fderiv ℝ ec_theta x - fderiv ℝ ec_theta y‖ ≤ L2 * ‖x - y‖)
     {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100)
     (hN1 : 10 * sc ehe N ≤ sc eH N * sc eWr N / 100)
     {cA C₁ : ℝ} {mA : ℕ} (hA : D.par.Admissible N cA C₁ mA) (hL3 : 3 ≤ logScale N ^ 2)
@@ -294,7 +294,7 @@ theorem encounter_entries_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf :
   have hNW : N₁W ≤ N := by omega
   have hN4 : 4 ≤ N := by omega
   have hPhys := hD.physical
-  have hC : ChaosData T pad Cf cf f := hD.data
+  have hC : BaseData T pad Cf cf f := hD.data
   have hpadpos : 0 < pad := hC.pad_pos
   have hpad : D.tf < pad := lt_of_le_of_lt hPhys.range.2 (hN₁pad N hNpad hpadpos)
   have hlik : 0 < likelihoodScale N := by unfold likelihoodScale; positivity

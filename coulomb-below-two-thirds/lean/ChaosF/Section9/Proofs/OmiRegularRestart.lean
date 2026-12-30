@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 open S3 Set
 
 theorem omi_regular_restart (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ,
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ,
       N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad → ∀ H : Entries N,
       H.IsHistory D → ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ i : Fin N, i ∉ D.O →
       ‖D.γ 0 i‖ ≤ N → t ≤ H.entry D i → ∀ s ∈ Icc 0 t, ∃ z : Phase,

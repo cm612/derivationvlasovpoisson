@@ -25,7 +25,7 @@ lemma lngA_meanSharp_nonneg {D' : ℝ} (hD : 0 < D') (τ τ' : VisitTest)
   exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hU hU') (sq_nonneg _)) (sq_nonneg _)) hpos
 
 theorem lngA_two_union (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ K : ℝ, 1 ≤ K → ∀ m : ℕ,
       ∀ D' : ℝ, 0 < D' → ∀ A B : Finset VisitTest,

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrTubeRequest
 public import ChaosF.Section6.Proofs.CoarseKernelBounds
 
@@ -27,7 +28,7 @@ theorem arr_ext_tshift {N : ℕ} (F : Pred) (s : ℝ) {pad Cf cf : ℝ}
   have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by have := h.pop; omega)
   have hR : 0 < R := Real.rpow_pos_of_pos hn _
   have hwin (t : ℝ) (ht : t ∈ I) : t ∈ paddedWindow F.E.T pad :=
-    RepulsiveChaos.stop_padded h.env.data.toRepulsive (h.in_time ht)
+    dns_stop_padded h.env.data.toDensData (h.in_time ht)
   have hφ (z : Phase) : ContinuousOn (fun t => F.E.φ t s z) I := fun t ht =>
     (h.env.flow.deriv s (hwin s h.time) t (hwin t ht) z).continuousAt.continuousWithinAt
   have hKi (z : Phase) : IntegrableOn (K z) I := by

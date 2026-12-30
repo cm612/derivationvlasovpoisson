@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MltSFib
 public import ChaosF.Section7.Proofs.TclStar
 public import ChaosF.Section6.Proofs.PairCapScales
@@ -104,7 +105,7 @@ theorem mlt_chg_degree (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf Ct
   have hsW : s ∈ paddedWindow F.E.T pad := by
     have hp := hF.env.data.pad_pos
     exact ⟨by linarith [hF.ok.start, hF.mem.1], by linarith [hF.ok.stop, hF.mem.2]⟩
-  have := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s hsW).1
+  have := (dns_markLaw_facts hF.env.data.toDensData s hsW).1
   obtain ⟨G, hG, hGgood⟩ := hstar N (by exact_mod_cast hN1) F.E.f s E hEm hfibN inferInstance
   refine ⟨G, hG, fun Z hZ => ?_⟩
   obtain ⟨O, hOc, hO⟩ := hGgood Z hZ

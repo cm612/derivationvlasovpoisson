@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngACentreUnion
 public import ChaosF.Section9.Proofs.LngACentreGrid
 
@@ -18,7 +19,7 @@ open S3 S9 VisitTest MeasureTheory Set Classical
 open scoped ENNReal
 
 theorem lngA_centre_visit (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
         (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → CentreVisit P D := by
   by_cases hpos : 0 < pad ∧ 0 < Cf ∧ 0 < cf
@@ -48,7 +49,7 @@ theorem lngA_centre_visit (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ 
       ‖Sparse.mark H 0 0 z - c‖ ≤ (K+1)*V}
   let R := lngA_srel (α := Phase) φ t₀ H (K+1)
   let ν := RepulsiveChaos.markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   have hΔ := lngA_centre_card N m hN
   obtain ⟨G,hG,hcount⟩ := h₁ N (by omega) hN ν hν _ Γ
     (lngA_source_card Δ φ t₀ N m hN hΔ) A R

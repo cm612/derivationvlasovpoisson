@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CoarseKRMean
 public import ChaosF.Section6.Proofs.CoarseLawContrast
 public import ChaosF.Section6.Proofs.CoarsePsiMean
@@ -45,7 +46,7 @@ theorem coarseDisp_bias_point {F : Pred} {N : ℕ} (s t : ℝ) (P : Prof) (Bs : 
   have hwin (u : ℝ) (hu : u ∈ F.hor N) : u ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [h.env.data.pad_pos,h.ok.start,hu.1],by linarith [h.env.data.pad_pos,h.ok.stop,h.ok.order,hu.2]⟩
   have hα : F.α ∈ F.hor N := ⟨le_rfl,by linarith⟩
-  haveI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  haveI : IsProbabilityMeasure ν := (dns_markLaw_facts h.env.data.toDensData s hs).1
   obtain ⟨hflow,hmap⟩ := coarse_reference_transport h.env.data h.env.flow hs (hwin _ ht)
   have hfα := (coarse_reference_transport h.env.data h.env.flow hs (hwin _ hα)).1
   have hGm : Measurable G := h.ok.trunc.smooth.continuous.measurable.comp (measurable_const.sub hflow.measurable.fst)
@@ -74,9 +75,9 @@ theorem coarseDisp_bias_point {F : Pred} {N : ℕ} (s t : ℝ) (P : Prof) (Bs : 
     have hm : Measurable (fun z' : Phase => ‖F.KR (x-z'.1)‖) := (h.ok.trunc.smooth.continuous.measurable.comp (measurable_const.sub measurable_fst)).norm
     have hh := integral_map (μ:=ν) hflow.measurable.aemeasurable (f:=fun y : Phase => ‖F.KR (x-y.1)‖) (by rw [hmap]; exact hm.aestronglyMeasurable)
     rw [hmap] at hh
-    exact hh.symm.le.trans (coarseKR_abs h.ok.trunc hR h.env.data.toRepulsive (hwin _ ht) x)
+    exact hh.symm.le.trans (coarseKR_abs h.ok.trunc hR h.env.data (hwin _ ht) x)
   have hcontrast := coarse_law_contrast μ ν (D*R) (mul_nonneg hD hR.le) hDsmall hlo hhi G hGν
-  have hKRbias := coarseKR_bias h.ok.trunc hR h.env.data.toRepulsive (hwin _ ht) x
+  have hKRbias := coarseKR_bias h.ok.trunc hR h.env.data (hwin _ ht) x
   have hGcomp : ‖(∫ y,G y ∂μ)-ChaosF.E F.E.f t x‖ ≤ (3*D*B*(4*Real.pi*M+1)+(B+1)*M*4*Real.pi)*R := by
     rw [←hGme] at hKRbias
     have hh := (norm_sub_le_norm_sub_add_norm_sub (∫ y,G y ∂μ) (∫ y,G y ∂ν) (ChaosF.E F.E.f t x))

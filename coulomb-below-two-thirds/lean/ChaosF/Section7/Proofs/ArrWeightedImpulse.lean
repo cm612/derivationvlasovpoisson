@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedUpdate
 public import ChaosF.Section7.Proofs.ArrWeightedSum
 public import ChaosF.Section7.Proofs.ArrWeightedReceiver
@@ -35,7 +36,7 @@ theorem arr_weighted_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
     ⟨by linarith [he.data.pad_pos,hs₀.1],by linarith [he.data.pad_pos,hs₀.2]⟩
   let μ := RepulsiveChaos.markLaw E.f s
   let ν := Measure.pi (fun _ : Fin N => μ)
-  obtain ⟨hprob,hprod⟩ := RepulsiveChaos.markLaw_facts he.data.toRepulsive s hs'
+  obtain ⟨hprob,hprod⟩ := dns_markLaw_facts he.data.toDensData s hs'
   have : IsProbabilityMeasure μ := hprob
   have hν : productLaw E.f s N = ν := hprod N
   let g := fun i (u : ℝ) (z : Phase) =>

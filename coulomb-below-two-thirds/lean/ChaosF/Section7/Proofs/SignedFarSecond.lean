@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedKernelImpulseBound
 public import ChaosF.Section2.Proofs.ImpNorms
 
@@ -49,7 +50,7 @@ theorem signed_far_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ
     rw [abs_of_nonneg (sub_nonneg.mpr hce)]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sub_nonneg.mpr hce) hlen 2) hconst
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   set μ := RepulsiveChaos.markLaw f a with hμ
   have hS : uIoc c e ⊆ paddedWindow F.E.T pad := im_uIoc_sub hc he
   haveI : IsFiniteMeasure (volume.restrict (uIoc c e)) :=

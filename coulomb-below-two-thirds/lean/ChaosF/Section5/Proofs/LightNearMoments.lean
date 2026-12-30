@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightNearCover
 
 @[expose] public section
@@ -25,7 +26,7 @@ theorem light_near_component_moments {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E
   have hc : 0 ≤ c := zero_le_one.trans (le_max_left _ _)
   have hb : I.b∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
   have hcW : I.b-I.h∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order],by linarith [ht.stop,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hb).1
   let V := fun y=>c*coefNearAbs χ E N I.h (4*I.h) I.b z y
   let W := fun y=>c*coefAbsImpulse E N Cf I.h I.b z y
   have hV (y : Phase) := coef_near_abs_le (d:=4*I.h) hχ hE hε hh' (by positivity) hb hcW z y

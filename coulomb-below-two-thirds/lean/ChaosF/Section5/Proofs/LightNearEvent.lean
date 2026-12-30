@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightNearMoments
 public import ChaosF.Section5.Proofs.FutureEndpointTests
 
@@ -41,7 +42,7 @@ theorem light_near_event (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a
   have hbW : I.b∈paddedWindow E.T pad := ⟨by linarith [hb.1],by linarith [hb.2]⟩
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
   let μ := RepulsiveChaos.markLaw E.f I.b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hbW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hbW).1
   let U := lightNearClipped χ E I back M
   have hUm : Measurable (Function.uncurry U) := light_near_clipped_meas hχ hE I htE hε h2 back M hM
   have hMom := light_near_component_moments hχ hE h2 I hI htE hε hpad' back M hM C₀ hC₀

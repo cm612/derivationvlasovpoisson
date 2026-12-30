@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtCost
 public import ChaosF.Section7.Proofs.ArrExtFibre
 public import ChaosF.Section7.Proofs.ArrExtMatrix
@@ -109,7 +110,7 @@ theorem arr_ext_mass (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf D : 
   have hw (t : ℝ) (ht : t ∈ Icc F.α F.θ) : t ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [ht.1,h.ok.start], by linarith [ht.2,h.ok.stop]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s (hw s h.mem)).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s (hw s h.mem)).1
   have hpad := (hPad F N s (by omega) h).1
   have hα := hw F.α ⟨le_rfl, h.ok.order⟩
   have hflow := (coarse_reference_transport h.env.data h.env.flow (hw s h.mem) hα).1

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixLocalFinal
 public import ChaosF.Section7.Proofs.ArrTubesTest
 
@@ -57,7 +58,7 @@ theorem matrix_local_data {N : ℕ} (F : Pred) (L : Restart N) (back : Bool) (Z 
   have hq : 0≤charge N := by unfold charge; positivity
   have hRdir : 0<scRdir N := by unfold scRdir scRf powScale; positivity
   let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData (L.I.from' back)
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨_,hT,_⟩ := matrix_theta_facts (L.I.from' back) P Bs T pad Cf cf hF hpad (μ:=μ) rfl
   obtain ⟨_,hBK,_,_⟩ := matrix_step_kernel_facts L back P Bs T pad Cf cf ΛL hF hL hpad (μ:=μ) rfl

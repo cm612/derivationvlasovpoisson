@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedDepth
 public import ChaosF.Section7.Proofs.ArrWeightedSup
 
@@ -34,12 +35,12 @@ theorem arr_weighted_receiver (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad 
   have hd : 0 < d := hq.trans_le hqd
   have hpad : Icc a b ⊆ paddedWindow E.T pad := by
     intro u hu
-    have hp := hE.data.toRepulsive.pad_pos
+    have hp := hE.data.pad_pos
     exact ⟨by linarith [hu.1],by linarith [hu.2]⟩
   have ha' := hpad (left_mem_Icc.mpr hab)
   have hb' := hpad (right_mem_Icc.mpr hab)
   have hs' := hpad hs
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s hs').1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s hs').1
   obtain ⟨g',hgm,hcap,hagree⟩ :=
     arr_weighted_source_clamped hE.flow hχ hE.cut hε hd hq.le hs' ha' hb' hab x hx
   let M := charge N * (16/d^2)

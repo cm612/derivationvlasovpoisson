@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngASingle
 public import ChaosF.Section9.Proofs.LngASecondary
 
@@ -14,7 +15,7 @@ open scoped ENNReal
 
 theorem lngA_joint (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hk : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∃ Cs : ℝ, 1 ≤ Cs ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ,
-      ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → 2 * sc xT N < pad → ∀ t₀ ∈ Icc 0 T,
       ∀ (α : Type) (Γ : Finset α), Γ.card + 1 ≤ (2 * N) ^ (40*m + 62) →
       ∀ A : Finset α → Set Phase, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
@@ -33,7 +34,7 @@ theorem lngA_joint (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) 
   refine ⟨C,hC₁.trans_le (le_max_left _ _),max 1 Cs,le_max_left _ _,Ns+N₁+N₂+N₃,?_⟩
   intro f hf φ hφ N hn hN hpad t₀ ht α Γ hΓ A
   let ν := RepulsiveChaos.markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)
   let B := lngA_B m₀ N
   let M := lngA_M φ N t₀
   let W₂ (σ : Finset α) : Set (Fin 2 → Phase) := {y | y 0 ∈ A σ ∧ (y 0, y 1) ∈ M}

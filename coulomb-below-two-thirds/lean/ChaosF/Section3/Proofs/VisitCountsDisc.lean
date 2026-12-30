@@ -26,7 +26,7 @@ lemma vc_ref_zero (T pad : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ �
   exact hφ.self t₀ ht z
 
 /-- Two reference paths from initial data `z`, `z'` at distance `δ0` stay within `2 δ0` on `[0, 3H]`. -/
-lemma vc_ref_close (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vc_ref_close (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ H : ℝ)
     (ht : t₀ ∈ paddedWindow T pad) (hH : 0 ≤ H)
     (hwin : ∀ v ∈ Icc (0 : ℝ) (3 * H), t₀ + v ∈ paddedWindow T pad)
@@ -260,7 +260,7 @@ lemma vc_grid_params {N m : ℕ} (hN : 2 ≤ N) (start len B U top : ℝ)
   · linarith
 
 /-- The reference-type test `τ` is dominated by a grid test of `vc_Gam`. -/
-lemma vc_disc_A {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma vc_disc_A {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -415,7 +415,7 @@ lemma vc_snd_le {a b : Phase} {δ : ℝ} (h : ‖a - b‖ ≤ δ) : ‖a.2 - b.2
   linarith
 
 /-- The straight-path type: the grid test `vc_testB` dominates `τ`. -/
-lemma vc_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma vc_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -576,7 +576,7 @@ lemma vc_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
 
 
 /-- Every `Ok` test is dominated by a grid test of `vc_Gam`. -/
-lemma vc_disc_all {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma vc_disc_all {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)

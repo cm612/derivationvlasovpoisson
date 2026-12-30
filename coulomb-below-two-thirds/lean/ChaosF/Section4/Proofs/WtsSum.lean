@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.WtsKern
 public import ChaosF.Section4.Proofs.PrcMeas
 public import ChaosF.Section6.Proofs.CoarseLawTransport
@@ -46,7 +47,7 @@ lemma wts_sum_lt_add (S : Finset (Fin N)) (g : Fin N → Fin N → ℝ) :
   simp only [h1, sum_add_distrib]
   rw [h2]
 
-theorem wts_pairSum {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+theorem wts_pairSum {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : BaseData T pad Cf cf f)
     (hs : VelData T pad Cs s) {K : Pos → Pos}
     (hK : Measurable K) (hodd : ∀ x, K (-x) = -K x) {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M)
     {u : ℝ} (hu : u ∈ paddedWindow T pad) (S : Finset (Fin N)) (Z : Config N) :
@@ -63,13 +64,13 @@ theorem wts_pairSum {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ 
   exact wts_sum_lt_add S (fun i j => wts_h s f K u (Z i) (Z j))
 
 /-- The mean field of a bounded continuous kernel is continuous along a continuous path. -/
-theorem wts_mean_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem wts_mean_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K) {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M)
     {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {x : ℝ → Pos} (hx : ContinuousOn x (Icc a b)) :
     ContinuousOn (fun u => forceMean K f u (x u)) (Icc a b) := by
   have ha : a ∈ paddedWindow T pad := hsub (left_mem_Icc.mpr hab)
   set μ := markLaw f a with hμ
-  haveI : IsProbabilityMeasure μ := (markLaw_facts hf.toRepulsive a ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   let φ' : ℝ → Phase → Phase := fun u w => φ (projIcc a b hab u) a w
   have hφ' : Continuous fun q : ℝ × Phase => φ' q.1 q.2 := by
     have h1 : Continuous fun q : ℝ × Phase => (((projIcc a b hab q.1 : ℝ)), a, q.2) :=
@@ -92,7 +93,7 @@ theorem wts_mean_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chao
   simp only [φ', projIcc_of_mem hab hu]
 
 /-- The second term of the projection is continuous along a continuous path. -/
-theorem wts_velMean_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+theorem wts_velMean_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : BaseData T pad Cf cf f)
     (hs : VelData T pad Cs s) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K)
     {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {x : ℝ → Pos}
     (hx : ContinuousOn x (Icc a b)) :
@@ -110,7 +111,7 @@ theorem wts_velMean_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s :
   ring
 
 /-- Continuity of `wts_h` along two continuous paths. -/
-theorem wts_h_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : ChaosData T pad Cf cf f)
+theorem wts_h_cont {T pad Cf cf Cs : ℝ} {f : ℝ → Phase → ℝ} {s : ℝ → Phase → Pos} (hf : BaseData T pad Cf cf f)
     (hs : VelData T pad Cs s) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {K : Pos → Pos} (hK : Continuous K)
     {M : ℝ} (hKb : ∀ x, ‖K x‖ ≤ M) {a b : ℝ} (hab : a ≤ b) (hsub : Icc a b ⊆ paddedWindow T pad) {z z' : ℝ → Phase}
     (hz : ContinuousOn z (Icc a b)) (hz' : ContinuousOn z' (Icc a b)) :

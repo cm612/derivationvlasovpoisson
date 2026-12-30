@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.CanonLargeRows
 public import ChaosF.Section5.Proofs.CanonSmallMoments
@@ -74,7 +75,7 @@ theorem canon_small_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ �
     rw [← mul_assoc,he,one_mul]
     exact (add_le_add ((hF false).2.2 z).2 ((hF true).2.2 z).2).trans_eq (by ring)
   have htW : t∈paddedWindow E.T pad := by rw [hT]; exact ⟨by linarith [ht.1,hE.data.pad_pos],by linarith [ht.2,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure (markLaw E.f t) := (markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure (markLaw E.f t) := (dns_markLaw_facts hE.data.toDensData t htW).1
   obtain ⟨D,G,hGm,hGp,hRows⟩ := hO N (by omega) h2 (markLaw E.f t) U hUm hUb hUr
   refine ⟨G,⟨hGm,?_⟩,?_⟩
   · change (Measure.pi fun _ : Fin N=>markLaw E.f t) Gᶜ≤_

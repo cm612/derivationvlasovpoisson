@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.OffsetDensity
 
 @[expose] public section
@@ -60,7 +61,7 @@ theorem coarse_laws (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ
     gcongr
   rcases hμ with rfl|rfl
   · exact ⟨hprob,hhatlo,hhathi,hhathi.trans (hsmul _ _ hle)⟩
-  · have hp := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  · have hp := (dns_markLaw_facts h.env.data.toDensData s hs).1
     have hlo : ENNReal.ofReal (1-C*scRf N) • RepulsiveChaos.markLaw F.E.f s ≤ RepulsiveChaos.markLaw F.E.f s := by
       simpa only [one_smul] using hsmul _ _ hminus
     have hhi : RepulsiveChaos.markLaw F.E.f s ≤ ENNReal.ofReal (1+C*scRf N) • RepulsiveChaos.markLaw F.E.f s := by

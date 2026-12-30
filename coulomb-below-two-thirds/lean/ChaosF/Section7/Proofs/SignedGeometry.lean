@@ -98,7 +98,7 @@ theorem signed_shift_relative {N : ℕ} (F : Pred) {s pad Cf cf : ℝ} {Bs : ℕ
       rw [sub_self,norm_zero]
       positivity
     have hprod : scTau N*(scRf N/scTau N) = scRf N := by field_simp
-    have ⟨hv,hx'⟩ := visit_flow_relative hE.data.toRepulsive hE.flow hs' hwin hs
+    have ⟨hv,hx'⟩ := visit_flow_relative hE.data hE.flow hs' hwin hs
       hF.length hτ.le (div_pos hR hτ) hprod.ge hsmall (shift Z ξ k) (Z k) hpos hvel t ht
     refine ⟨?_,hv⟩
     have ht' : |t-s| ≤ scTau N := by

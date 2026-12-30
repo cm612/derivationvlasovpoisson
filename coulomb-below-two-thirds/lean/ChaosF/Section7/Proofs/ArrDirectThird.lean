@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrDirectFactor
 public import ChaosF.Section7.Proofs.ArrDirectTw
 
@@ -59,7 +60,7 @@ theorem arr_direct_third (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1], by linarith [h.ok.stop,h.mem.2]⟩
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hlog := (st_logScale_one h.two).trans' zero_le_one
   have hN : 0 < N := (by decide : 0 < 2).trans_le h.two
   refine ⟨by positivity, fun t ht => ?_⟩

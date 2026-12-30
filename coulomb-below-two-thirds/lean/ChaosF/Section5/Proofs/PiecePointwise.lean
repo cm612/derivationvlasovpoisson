@@ -63,7 +63,7 @@ theorem piece_raw_pointwise {T pad Cs : ℝ} {vel : ℝ → Phase → Pos} (hV :
 
 /-- Add the two exact centring projections (and their mean) to the raw majorant. -/
 theorem piece_centred_pointwise {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {vel : ℝ → Phase → Pos}
-    (hf : ChaosData T pad C c f) (hV : VelData T pad Cs vel) {s : ℝ} (hs : s ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) (hV : VelData T pad Cs vel) {s : ℝ} (hs : s ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) (hKodd : ∀ x,K (-x) = -K x)
     (r ell B M : ℝ) (hr : 0 ≤ r) (he : 0 ≤ ell) (hB : 0 ≤ B) (hM0 : 0 ≤ M)
     (hK : ∀ x, ‖K x‖ ≤ B) (hSupp : ∀ x,2*r < ‖x‖ → K x=0)
@@ -105,7 +105,7 @@ theorem piece_centred_pointwise {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- The mean of the centring projection is bounded by the pointwise projection bound (probability measure). -/
 theorem piece_projMean_bound {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {vel : ℝ → Phase → Pos}
-    (hf : ChaosData T pad C c f) (hV : VelData T pad Cs vel) {s : ℝ} (hs : s ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) (hV : VelData T pad Cs vel) {s : ℝ} (hs : s ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) (r B : ℝ) (hr : 0 ≤ r) (hB : 0 ≤ B)
     (hK : ∀ x, ‖K x‖ ≤ B) (hSupp : ∀ x, 2*r < ‖x‖ → K x = 0) :
     ‖projMeanS vel f K s‖ ≤ 16*Cs*(B*(C*(∫ v : Pos, Real.exp (-(c*‖v‖)))*sp_C0*r^3)) := by

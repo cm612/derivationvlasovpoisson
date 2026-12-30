@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtInst
 
 /-! # Part F, Section 9: instantaneous absolute rows at two cutoffs (L11192–11208) -/
@@ -12,7 +13,7 @@ open MeasureTheory Set Classical
 open scoped ENNReal
 
 /-- Absolute row concentration at cutoff `D`, with threshold set by a smaller scale `d`. -/
-theorem omi_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem omi_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d D : ℝ} (hε : 0 < ε) (hd : 0 < d) (hdD : d ≤ D) (hD1 : D ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {a L : ℝ} (ha : 0 ≤ a) (hL : 0 ≤ L)
@@ -26,7 +27,7 @@ theorem omi_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chao
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
   have hD : 0 < D := hd.trans_le hdD
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   set μ := RepulsiveChaos.markLaw f t with hμ
   have hNpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
   have hq : charge (n + 1) = ((n + 1 : ℕ) : ℝ)⁻¹ := rfl

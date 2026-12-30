@@ -12,7 +12,7 @@ open scoped ENNReal
 probability gains the velocity volume when the relative speed is small,
 and only the spatial marginal is used at larger speeds. -/
 theorem signed_tube_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {s a b y u : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad)
     (hsmall : Cf*(b-a)^2 ≤ 1/4) (hy : 0 < y) (hu : 0 < u) (hyu : y ≤ (b-a)*u)
@@ -59,7 +59,7 @@ theorem signed_tube_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
     rw [he]
     rcases le_total (u^3) 1 with hv | hv
     · have htr := (coarse_reference_transport hf hφ hs (hab ht)).2
-      have hbox := visit_phase_box hf.toRepulsive hφ hs (hab ht) htr
+      have hbox := visit_phase_box hf hφ hs (hab ht) htr
         (φ t s z).1 (φ t s z).2 (3*y) (2*u) (by positivity) (by positivity)
       refine (hμ _).trans ?_
       rw [Measure.smul_apply]
@@ -89,7 +89,7 @@ theorem signed_tube_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
   have hocc : ENNReal.ofReal (y/u) * μ B ≤ ∫⁻ t in Icc a b, μ ((fun w => (w,t)) ⁻¹' A) :=
     visit_occupation_mass μ (volume.restrict (Icc a b)) A hAm B _ (fun w hw => by
       obtain ⟨t,ht,htx,htv⟩ := hw
-      have hv := visit_flow_occupation hf.toRepulsive hφ hs hab le_rfl hl.le hu hyu hsmall z w ht htx htv
+      have hv := visit_flow_occupation hf hφ hs hab le_rfl hl.le hu hyu hsmall z w ht htx htv
       have hwin := visit_window_volume a b t (y/u) ht hδ.le ((div_le_iff₀ hu).mpr hyu)
       refine hwin.trans ?_
       rw [Measure.restrict_apply' measurableSet_Icc]

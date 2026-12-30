@@ -141,7 +141,7 @@ theorem run_block_piece (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (K γ 
     omega
   have hNe : N₁e ≤ N := by omega
   have hNgrid : N₁g ≤ N := by omega
-  have hdata : ChaosData E.T pad Cf cf E.f := hE.data
+  have hdata : BaseData E.T pad Cf cf E.f := hE.data
   have hflow : ReferenceFlow E.T pad E.f E.φ := hE.flow
   have hβ : BetaRange E.β := hE.beta
   have hT0 : 0 < E.T := hE.data.T_pos

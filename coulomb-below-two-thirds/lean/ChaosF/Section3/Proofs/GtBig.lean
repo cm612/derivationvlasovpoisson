@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.GtEdgeCost
 public import ChaosF.Section4.Proofs.FreeForestTail
 
@@ -23,7 +24,7 @@ set_option maxHeartbeats 400000 in
 /-- Labels in groups with more than `100` members are at most `p`, outside probability
 `exp(-(a+1)p)`. -/
 theorem gg_big (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
     ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
         ((univ.filter fun i => 100 < (group φ t₀ Z i).card).card : ℝ) ≤ likelihoodScale N := by
@@ -44,9 +45,9 @@ theorem gg_big (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ N₀ : ℕ, ∀ f : ℝ 
     have h1 := sp_small_sc pad hpad N (by omega) (hN2 N (by omega))
     linarith
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).1
   have hprodN : RepulsiveChaos.productLaw f t₀ N =
-      Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).2 N
+      Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) := (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).2 N
   have hmean : ∀ x : Phase, RepulsiveChaos.markLaw f t₀ {y | Linked φ N t₀ x y} ≤
       ENNReal.ofReal ((N : ℝ) ^ (-(31 / 30 : ℝ))) := by
     intro x

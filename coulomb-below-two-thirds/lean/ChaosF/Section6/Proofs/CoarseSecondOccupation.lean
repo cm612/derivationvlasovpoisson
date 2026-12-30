@@ -59,7 +59,7 @@ theorem coarse_occupation_second {Ω : Type*} [MeasurableSpace Ω] (μ : Measure
     _ = _ := by rw [lintegral_const]; unfold νI; rw [Measure.restrict_apply MeasurableSet.univ,univ_inter]
 
 theorem coarse_ref_occupation_second {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 ≤ τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/4)
     (μ : Measure Phase) [SigmaFinite μ] (K : ℝ) (hK : 0 ≤ K)

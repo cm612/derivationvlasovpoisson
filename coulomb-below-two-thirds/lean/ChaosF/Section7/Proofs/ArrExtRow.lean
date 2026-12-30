@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtTilt
 public import ChaosF.Section7.Proofs.ArrExtCube
 public import ChaosF.Section7.Proofs.ArrRepeatDefs
@@ -163,7 +164,7 @@ theorem arr_ext_row (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hwin (t : ℝ) (ht : t ∈ Icc F.α F.θ) : t ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,ht.1], by linarith [h.ok.stop,ht.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s (hwin s h.mem)).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s (hwin s h.mem)).1
   have hν : ν univ ≤ ENNReal.ofReal ((N : ℝ)^3) := arr_ext_tilt_total h.two μ v
   letI : IsFiniteMeasure ν := ⟨hν.trans_lt ENNReal.ofReal_lt_top⟩
   have hμ₀ : μ univ ≤ ENNReal.ofReal ((N : ℝ)^3) := by

@@ -20,7 +20,7 @@ open ChaosF S3 VisitTest
 
 /-- The mesh cover of one meeting criterion: finitely many mesh times `σ k ∈ [0, 3H]` (`k ≤ n`), at each of which the
 difference of the two reference paths lies in the box of radii `11 r`, `21 V`, and the number of mesh times is `O(H V/r + 1)`. -/
-lemma gl_mesh_cover (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gl_mesh_cover (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : 1 ≤ N)
     (hs : sc eH N ≤ pad / 6) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (r V : ℝ) (hr : 0 < r) (hVpos : 0 < V) (hV1 : V ≤ 1)
     (hrs : r ≤ V * sc eH N) :
@@ -115,7 +115,7 @@ lemma gl_mem_box (a b : Phase) (ρ₁ ρ₂ : ℝ) (h1 : ‖a.1 - b.1‖ ≤ ρ�
 finitely many boxes `closedBall ρ₁ k ×ˢ closedBall ρ₂ k` of the reference differences at mesh times `s k ∈ [0, 3H]`, and the
 sum of the `ρ₁³ ρ₂³` is `O(N^{-1-2c})`, `c = 1/50`. -/
 theorem gl_cover (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ (ι : Type) (_ : Fintype ι) (s ρ₁ ρ₂ : ι → ℝ),
         (∀ k, s k ∈ Icc 0 (3 * sc eH N)) ∧ (∀ k, 0 ≤ ρ₁ k) ∧ (∀ k, 0 ≤ ρ₂ k) ∧
         (∀ z z' : Phase, Linked φ N t₀ z z' → ∃ k, ref φ t₀ (s k) z - ref φ t₀ (s k) z' ∈

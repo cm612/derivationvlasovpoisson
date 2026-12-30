@@ -14,7 +14,7 @@ open MeasureTheory Set
 open RepulsiveChaos (rhoBound markLaw)
 
 theorem omi_abs_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {T pad : ℝ} {f : ℝ → Phase → ℝ}, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ {T pad : ℝ} {f : ℝ → Phase → ℝ}, BaseData T pad Cf cf f →
       ∀ {t : ℝ}, t ∈ paddedWindow T pad → ∀ {ζ : ℝ → ℝ}, Cutoff ζ →
       ∀ {ε d D : ℝ}, 0 < ε → 0 < d → 2 * d ≤ D → D ≤ 1 → ∀ {N : ℕ}, 2 ≤ N →
       1 ≤ likelihoodScale N → d ^ 3 ≤ likelihoodScale N * charge N →

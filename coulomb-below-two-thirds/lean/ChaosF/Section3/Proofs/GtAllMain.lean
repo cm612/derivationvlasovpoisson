@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.GtAll
 public import ChaosF.Section3.Proofs.GtMass
 public import ChaosF.Section3.Proofs.GtGrid
@@ -38,7 +39,7 @@ lemma gt_short_thr (N : ℕ) (hN : 1 ≤ N)
   exact key
 
 lemma gg_all_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hpad : 0 < pad) (hcf : 0 < cf) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ Ca : ℝ, 0 < Ca ∧ ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
@@ -89,7 +90,7 @@ lemma gg_all_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hpad : 0 < pad) (hcf : 0 < 
     exact ⟨g', hg', x1, x2, x3, x4, x5, x6, x7, x8, fun K hK0 => (hK K hK0).1⟩
   -- the measure
   obtain ⟨hprob, hprodEq⟩ :=
-    RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht₀)
+    dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht₀)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) := hprob
   have hprod := hprodEq N
   -- the mass bound on the grid
@@ -179,7 +180,7 @@ lemma gg_all_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hpad : 0 < pad) (hcf : 0 < 
       have hSN := gt_short_thr N hN1 (hSabs N hNS)
       exact gg_fields φ t₀ Z O₀ O' C₁ (4 * (Cg : ℝ) + 4) hC₁.le hCb.le hN40 hO₀ hor hsp hTN hSN hlip
 
-theorem gg_all (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ Ca : ℝ, 0 < Ca ∧ ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+theorem gg_all (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ Ca : ℝ, 0 < Ca ∧ ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧

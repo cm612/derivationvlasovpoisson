@@ -23,7 +23,7 @@ private lemma lngB_norm_compare (x y : Pos) : ‖x‖ ≤ ‖y‖ + ‖x - y‖ 
     _ ≤ _ := norm_add_le _ _
 
 theorem lngB_separated {N : ℕ} (hN : 2 ≤ N) {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
+    (hf : BaseData T pad Cf cf f) (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
     {a b U : ℝ} (hU : 0 < U) (hscale : a + Cf * D.tf ≤ U) (i j : Fin N) {t : ℝ}
     (ht : t ∈ Icc 0 D.tf)
     (hi : ∀ u ∈ Icc 0 t, ‖(D.γ u i).2 - (D.bar u i).2‖ ≤ a)

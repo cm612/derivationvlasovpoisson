@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOUnit
 public import ChaosF.Section7.Proofs.ArrExtReduce
 public import ChaosF.Section7.Proofs.ArrExtTest
@@ -40,7 +41,7 @@ private theorem out_o_unit_palette (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T 
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1], by linarith [h.ok.stop,h.mem.2]⟩
   letI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' b)) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive _ hs).1
+    (dns_markLaw_facts h.env.data.toDensData _ hs).1
   letI : IsProbabilityMeasure μ := by
     change IsProbabilityMeasure (Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw F.E.f (L.I.from' b)))
     infer_instance

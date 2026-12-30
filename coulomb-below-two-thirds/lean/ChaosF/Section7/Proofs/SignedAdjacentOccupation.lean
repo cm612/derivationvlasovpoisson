@@ -11,7 +11,7 @@ open scoped ENNReal
 are allowed for the two occupations, which is needed when the source
 is not immediately adjacent to the receiving vertex in the tree. -/
 theorem signed_adjacent_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b c d : ℝ} (ha : a ∈ paddedWindow T pad) (hbc : b ≤ c) (hcd : c ≤ d)
     (hW : Icc b d ⊆ paddedWindow T pad) (hsmall : Cf*(d-b)^2 ≤ 1/4)
     (μ : Measure Phase) [SFinite μ] (K : ℝ) (hK : 0 ≤ K)

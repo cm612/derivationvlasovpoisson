@@ -23,7 +23,7 @@ def fo_E (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) (N : ℕ) (K g : �
     ∃ j, ∃ τ ∈ σ, ∃ u, τ.Hit φ t₀ K u (y j)}
 
 theorem fo_mean : ∃ κ : ℝ, 0 < κ ∧ ∀ (T pad Cf cf K K₁ : ℝ), 0 < K → 0 < K₁ → ∀ m' m₀ : ℕ,
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ β : ℝ, BetaRange β → ∀ g ∈ Icc cStar EStar, ∀ U₂ k Λ : ℝ,
       0 < U₂ → 0 ≤ k → 0 ≤ Λ → ∀ σ : Finset VisitTest,

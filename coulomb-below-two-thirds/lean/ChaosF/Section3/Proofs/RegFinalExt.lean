@@ -260,7 +260,7 @@ lemma rfe_ind (g : ℝ → ℝ) {t e : ℝ} (ht : 0 ≤ t) (he : 0 ≤ e) :
 /-- **The exterior clause (`groups:ext`)**: the exterior impulse `E_𝓑(t) + E_𝓤(n,t)` is at most `C (k sc eH + Y)`, for
 every history, uniformly in the datum. -/
 theorem rf_ext (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ m₁ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       D.ForceTests f (CR * logScale N ^ m₁) CR → ∀ H : Entries N, H.IsHistory D → rb_Hyp D H D.tf →
         ∀ (n : ℕ) (t : ℝ), H.Current D n t → ((H.before D n).card : ℝ) ≤ D.k →

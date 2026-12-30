@@ -77,7 +77,7 @@ theorem hat_tests_sparse_core (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ)
     (by exact_mod_cast (show 1 ≤ N from le_trans (by decide) h.two)) (by norm_num [eta])
   have hΛ : 0 ≤ Λ := by unfold Λ; positivity
   obtain ⟨G,hG,hG'⟩ := hcoarse F N s (by omega) h
-  have hfData : ChaosData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
+  have hfData : BaseData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
   have hsT : s ∈ Icc 0 T := by rw [← h.time]; exact ⟨h.ok.start.trans h.mem.1,h.mem.2.trans h.ok.stop⟩
   obtain ⟨J,hJ,hJ'⟩ := hlight F.E.f hfData N (by omega) h.two s hsT
   obtain ⟨hhat,hprob,hdenpos,_,_,_,hunit⟩ := hden F N s (by omega) h

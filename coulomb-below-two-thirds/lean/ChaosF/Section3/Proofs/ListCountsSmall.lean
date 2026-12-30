@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.ListCounts
 
 /-! # The list counts with a small omitted set
@@ -18,7 +19,7 @@ open ChaosF S3 VisitTest
 
 theorem list_counts_small (T pad Cf cf a δ : ℝ) (ha : 0 < a) (hδ : 0 < δ) :
     ∀ K κ c₁ : ℝ, 0 < K → 0 < κ → κ ≤ 1 → 0 < c₁ → ∀ m m₀ : ℕ, ∃ C : ℝ, 0 < C ∧
-      ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
+      ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase,
         ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
           ∃ O : Finset (Fin N), (O.card : ℝ) ≤ δ * likelihoodScale N ∧ ListOK φ t₀ Z O m m₀ K κ c₁ C := by
@@ -52,10 +53,10 @@ theorem list_counts_small (T pad Cf cf a δ : ℝ) (ha : 0 < a) (hδ : 0 < δ) :
     apply mul_pos (pow_pos hNr 3)
     exact pow_pos (pow_pos hNr _) 3
   have hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).1
   have hprodEq : RepulsiveChaos.productLaw f t₀ N =
       Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).2 N
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).2 N
   obtain ⟨hH1, hHpad, hHg0, hH0⟩ := hNT N hN_T hN2 hf.pad_pos
   have hmx : max 1 (max Cf 1) = max 1 Cf := by rw [max_comm Cf 1, ← max_assoc, max_self]
   have hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21 := by rw [← hmx]; exact hHg0

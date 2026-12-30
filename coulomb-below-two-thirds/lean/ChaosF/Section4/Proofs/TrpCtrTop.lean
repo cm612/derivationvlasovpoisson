@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpCtr
 public import ChaosF.Section4.Proofs.TrpCtrU
 public import ChaosF.Section4.Proofs.TrpCtrV
@@ -119,7 +120,7 @@ theorem trp_centred_stmt (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
     exact ⟨G, hG, fun Z hZG => ⟨(hZ Z hZG).1, (hZ Z hZG).2.1⟩⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.productLaw E.f (I.from' back) N) := by
     change IsProbabilityMeasure (Measure.pi fun _ : Fin N => RepulsiveChaos.markLaw E.f (I.from' back))
-    haveI := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I htE back)).1
+    haveI := (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I htE back)).1
     infer_instance
   obtain ⟨Gev, hGev, hZev⟩ := ctr_event I E χ K back g a η₁ (20000 * eta) (100315 * eta)
     ((N : ℝ) ^ (100315 * eta + η₁)) (C3 * logScale N ^ m3 * I.h)

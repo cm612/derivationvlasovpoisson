@@ -10,7 +10,7 @@ increment, satisfy the uniform derivative bounds used in the shell
 chain estimate. The norm on the pair is the product max norm. -/
 theorem piece_path_jets (C : ℝ) (hC : 0≤C) :
     ∃ L : ℝ, 1≤L ∧ ∀ {T pad c : ℝ} {f : ℝ → Phase → ℝ}
-      {φ : ℝ → ℝ → Phase → Phase}, ChaosData T pad C c f →
+      {φ : ℝ → ℝ → Phase → Phase}, BaseData T pad C c f →
       RepulsiveChaos.ReferenceFlow T pad f φ → ∀ {t v h : ℝ}, 0<v → v≤1 → 0≤h → h≤v →
       t∈RepulsiveChaos.paddedWindow T pad →
       (∀ σ∈Icc (0:ℝ) 1,t+v*σ∈Icc (-pad/2) (T+pad/2)) →

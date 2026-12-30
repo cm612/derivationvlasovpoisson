@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpEncSum
 public import ChaosF.Section6.Proofs.PairCapKernel
 
@@ -51,7 +52,7 @@ theorem coef_core_dyadic {ζ : ℝ→ℝ} (hζ : Cutoff ζ) {ε : ℝ} (hε : 0<
 
 /-- Conditional second moment of the nonnegative time-integrated
 dyadic majorant. The issuing mark may be arbitrary. -/
-theorem coef_dyadic_second {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad Cf cf f)
+theorem coef_dyadic_second {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0≤B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -67,7 +68,7 @@ theorem coef_dyadic_second {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : Cha
   obtain ⟨K,hK1,hK2,hK3⟩ := ie_K_exists hε hε1
   refine ⟨K,hK1,hK2,hK3,?_⟩
   intro z
-  haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) := (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (Ioc c e)) := ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hAm : Measurable (fun p : ℝ×Phase=>iq_Ac K φ a c e z p.2 p.1) := iq_Ac_meas (K:=K) hφ ha hc he hce.le z
   have hAM : ∀ (u : ℝ) (z' : Phase),iq_Ac K φ a c e z z' u≤∑ k∈range K,(4:ℝ)^(k+1) := fun u z'=>iq_Ac_le K φ a c e z z' u

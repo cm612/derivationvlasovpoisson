@@ -73,7 +73,7 @@ lemma gz_real_ineq (N Cf Cn X C0 CL : ℝ) (n : ℕ) (hN : 1 ≤ N) (hCf : 0 ≤
 /-- **The tree bound for the flows.** For the flow maps `E` of a cover of the links, the linked tree configurations
 inside `Hset` have the measure bound of `gm_tree_bound`, with the fibre bound `M = ofReal (Cn X)` supplied for every
 choice of flows `E`. -/
-lemma gz_tree_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gz_tree_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (N : ℕ) (hN : 2 ≤ N) (H₀ : ℝ) (hNpad : 3 * sc eH N < pad) (hNpad2 : 3 * sc eH N ≤ pad / 2)
     (n : ℕ) (parent : Fin n → Fin (n + 1)) (hpar : ∀ u : Fin n, (parent u).val < u.val + 1)
@@ -130,7 +130,7 @@ lemma gz_tree_main (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
           (N : ℝ) ^ (-(1 / 50 : ℝ) * (n : ℝ))) := ENNReal.ofReal_le_ofReal hreal
 
 /-- The vertices of the tree for the flows `E κ` are near-free in the root, with the uniform constant `Cu`. -/
-lemma gz_fibre (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gz_fibre (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (N : ℕ) (hNpad : 3 * sc eH N < pad) (H₀ Cfl : ℝ)
     (hflow : ∀ H : ℝ, 0 < H → H ≤ H₀ → ∀ t₀ ∈ Icc 0 T, ∀ u ∈ Icc 0 (3 * H), ∀ u' ∈ Icc 0 (3 * H),

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixRadiusGrid
 
 @[expose] public section
@@ -45,7 +46,7 @@ theorem matrix_triple_coarse_mean {N : ℕ} (F : Pred) (L : Restart N) (back : B
       ENNReal.ofReal ((16*coarseMassK Cf cf*(8000+400*(1+Cf)))*scTau N*scRf N^2*logScale N^2) *
       ENNReal.ofReal ((32*coarseMassK Cf cf+1)*charge N*scTau N^2*logScale N) := by
   intro s μ
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   let A := matrixCoarseWeight F N s Cf
   let B := matrixTheta F N s
@@ -104,7 +105,7 @@ theorem matrix_triple_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ) (
   intro F N L back Λ hN hF hL hpad z hz k hk μ U
   let s := L.I.from' back
   let μ₀ := RepulsiveChaos.markLaw F.E.f s
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData s
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   obtain ⟨hBm,hB₀,hBmean⟩ := matrix_theta_facts s P Bs T pad Cf cf hF hpad (μ:=μ₀) rfl
   have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by have := hF.two; omega)

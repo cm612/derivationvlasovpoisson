@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureMatrixIntegrate
 
 @[expose] public section
@@ -23,13 +24,13 @@ theorem future_matrix_pointwise_moments {E : Env} {T pad Cf cf t₀ h d d₀ C�
     let A := fun p : ℝ×Phase=>futureMatrixIntegrand E t₀ h d x p.2 p.1
     (∫ y,A (t,y) ∂markLaw E.f t₀)≤1+8*C₂*K ∧
     (∫ y,A (t,y)*A (s,y) ∂markLaw E.f t₀)≤64*C₂*((K:ℝ)+1)^2*((d+|t-s|)^3)⁻¹ := by
-  have hf : ChaosData T pad Cf cf E.f := by rw [← hET]; exact hE.data
+  have hf : BaseData T pad Cf cf E.f := by rw [← hET]; exact hE.data
   have hφ : ReferenceFlow T pad E.f E.φ := by rw [← hET]; exact hE.flow
   have ht₀W : t₀∈paddedWindow E.T pad := by rw [hET]; exact ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
   have hW' (t : ℝ) (ht : t∈Icc 0 h) : t₀-t∈paddedWindow E.T pad := by
     rw [hET]; exact ⟨by linarith [(hW t ht).1],by linarith [(hW t ht).2]⟩
   let μ := markLaw E.f t₀
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t₀ ht₀W).1
   let A := fun p : ℝ×Phase=>futureMatrixIntegrand E t₀ h d x p.2 p.1
   have hpre (t : ℝ) (ht : t∈Ioc 0 h) (R : ℝ) (hR : 0<R) :
       (μ {z : Phase | ‖(ref E.φ t₀ (-t) x).1-(ref E.φ t₀ (-t) z).1‖≤R}).toReal≤C₂*R^3 := by

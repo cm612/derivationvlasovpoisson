@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedCentredKernelLaw
 public import ChaosF.Section7.Proofs.SignedFarSecond
 public import ChaosF.Section7.Proofs.SignedDensityMoment
@@ -33,7 +34,7 @@ theorem signed_actual_far_event {n : ℕ} {F : Pred} (L : Restart (n+1)) (χ : �
   let b := 16*charge (n+1)*L.I.h/d^2
   let V := K*(charge (n+1))^2*(RepulsiveChaos.rhoBound Cf cf*(3*RepulsiveChaos.ballVol*(d/4)⁻¹))*L.I.h^2
   let μ₀ := RepulsiveChaos.markLaw F.E.f L.I.a
-  haveI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive L.I.a ha).1
+  haveI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts h.env.data.toDensData L.I.a ha).1
   have hI : Icc L.I.a L.I.b ⊆ paddedWindow F.E.T pad := fun t ht =>
     ⟨ha.1.trans_le ht.1,lt_of_le_of_lt ht.2 hb.2⟩
   have hBm : Measurable B := xt_out_meas hχ h.env.cut hε d

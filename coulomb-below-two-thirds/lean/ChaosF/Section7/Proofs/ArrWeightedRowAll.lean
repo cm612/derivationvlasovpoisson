@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedRowShort
 public import ChaosF.Section7.Proofs.ArrWeightedSource
 
@@ -88,7 +89,7 @@ theorem arr_weighted_row_all (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ 1 →
@@ -101,7 +102,7 @@ theorem arr_weighted_row_all (T pad Cf cf : ℝ) :
   refine ⟨(2:ℝ)^K*C, mul_pos (by positivity) hC, ?_⟩
   intro χ ζ hχ hζ f φ hf hφ ε d q hε hd hd₁ hq a c e ha hc he hce hlen x hx
   let μ := RepulsiveChaos.markLaw f a
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   let R (l r : ℝ) :=
     ∫ z, ‖∫ t in l..r, q • outForce χ ζ ε d (x t - (φ t a z).1)‖^2 ∂μ
   let A := C*q^2*(1+|Real.log d|)^3

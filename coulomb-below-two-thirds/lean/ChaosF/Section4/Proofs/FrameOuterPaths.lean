@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FrameOuterTest
 public import ChaosF.Section4.Proofs.FrameSliceTransfer
 public import ChaosF.Section4.Proofs.TestedProb
@@ -15,7 +16,7 @@ open ChaosF.BarrierProofs
 configurations, with time clamped solely outside the physical
 interval. -/
 theorem frame_likelihood_joint {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : ChaosData T pad C c f) {K : Pos→Pos} (hK : General.FlowKernel K)
+    (hf : BaseData T pad C c f) {K : Pos→Pos} (hK : General.FlowKernel K)
     (N : ℕ) (hN : 1≤N) :
     Measurable (fun p : ℝ×Config N=>General.likelihood K f (RepulsiveChaos.tpClamp T p.1) p.2) := by
   have hfl := bf_flow_general K hK N hN
@@ -24,11 +25,11 @@ theorem frame_likelihood_joint {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
   let cl := RepulsiveChaos.tpClamp T
   have hcl : Continuous cl := RepulsiveChaos.tpClamp_continuous T
   have hclW (u : ℝ) : cl u∈paddedWindow T pad :=
-    RepulsiveChaos.stop_padded hf.toRepulsive (RepulsiveChaos.tpClamp_mem hf.T_pos.le u)
+    dns_stop_padded hf.toDensData (RepulsiveChaos.tpClamp_mem hf.T_pos.le u)
   have hfc : Continuous (fun p : ℝ×Phase=>f (cl p.1) p.2) :=
     hf.smooth.continuousOn.comp_continuous ((hcl.comp continuous_fst).prodMk continuous_snd)
       (fun p=>⟨hclW _,mem_univ _⟩)
-  have hf0 : Measurable (f 0) := (lk_sp_slice_cont hf (t:=0) ⟨by linarith [hf.pad_pos],by linarith [hf.pad_pos,hf.T_pos]⟩).measurable
+  have hf0 : Measurable (f 0) := (dns_slice_cont hf (t:=0) ⟨by linarith [hf.pad_pos],by linarith [hf.pad_pos,hf.T_pos]⟩).measurable
   let Y := fun p : ℝ×Config N=>General.flow K (cl p.1) p.2
   have hYm : Measurable Y := hfl.2.2.2.1.comp ((hcl.measurable.comp measurable_fst).prodMk measurable_snd)
   have he (p : ℝ×Config N) :
@@ -64,7 +65,7 @@ theorem frame_flow_time_cont {K : Pos→Pos} {N : ℕ} (Z : Config N) :
 /-- A continuous bounded odd score kernel evaluated on a general
 flow is jointly measurable, and time-continuous on the interval. -/
 theorem frame_score_paths {T pad Cf cf Cs : ℝ} {f : ℝ→Phase→ℝ} {s : ℝ→Phase→Pos}
-    (hf : ChaosData T pad Cf cf f) (hs : VelData T pad Cs s) (N : ℕ) (hN : 1≤N)
+    (hf : BaseData T pad Cf cf f) (hs : VelData T pad Cs s) (N : ℕ) (hN : 1≤N)
     (P K : Pos→Pos) (hP : General.FlowKernel P)
     (hK : Continuous K) (hKo : ∀ x,K (-x)= -K x)
     (B : ℝ) (hB : 0≤B) (hcap : ∀ x,‖K x‖≤B) :

@@ -99,7 +99,7 @@ lemma mxob_scale {U hh bb A0 w : ℝ} (hU : 0 < U) (hhh : 0 < hh) (hbb : 0 < bb)
 /-! ### The sources -/
 
 /-- The reference paths of the sources are a family without jumps. -/
-lemma mxob_src {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) (D : Block N)
+lemma mxob_src {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) (D : Block N)
     (hD : D.Physical T pad f) (hpad : D.tf < pad) (t : ℝ) (ht : t ≤ D.tf) (S : Finset (Fin N)) :
     mx_Src t S ∅ (fun j u => (D.bar (max u 0) j).1) (fun j u => (D.bar (max u 0) j).2)
       (fun j u => (D.bar u j).2) (fun j u => E f (D.t₀ + u) (D.bar u j).1) := by

@@ -61,7 +61,7 @@ lemma lngB_pos_le (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
   exact (mul_comm A u) ▸ key
 
 lemma lngB_bar_vel_change {Cf cf : ℝ} (D : Block N) (hD : S9.Physical D T pad f) (hpad : D.tf < pad)
-    (hC : ChaosData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
+    (hC : BaseData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     ‖(D.bar u j).2 - (D.bar 0 j).2‖ ≤ Cf * u := by
   have hder : ∀ x ∈ Icc 0 u, HasDerivWithinAt (fun y => (D.bar y j).2) (E f (D.t₀ + x) (D.bar x j).1)
       (Icc 0 u) x := by

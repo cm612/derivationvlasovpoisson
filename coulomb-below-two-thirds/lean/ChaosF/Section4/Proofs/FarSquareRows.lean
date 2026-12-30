@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FarSquareTest
 
 @[expose] public section
@@ -38,7 +39,7 @@ theorem far_square_rows_proof (T pad Cf cf a : ℝ) (ha : 0<a) (C' : ℝ) (m' : 
   have hsmall : Cf*I.h^2≤1/4 := (hN₀ N hN hN2 I hIs).2.trans (by norm_num)
   let μ := RepulsiveChaos.markLaw E.f (I.from' back)
   have hs := miss_padded hE ht' (miss_from_mem ht' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   let f := I.Bker E back R
   let B := charge N/R^3
   let M₁ := K₁*logScale N*charge N

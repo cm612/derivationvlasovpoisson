@@ -23,7 +23,7 @@ private lemma lngA_part_restart_deriv {N : ℕ} {T pad : ℝ} {f : ℝ → Phase
   simpa [Function.comp_def] using hh.scomp v hadd
 
 lemma lngA_part_restart_vel {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (D : S3.Block N) (hD : S9.Physical D T pad f) (hf : ChaosData T pad Cf cf f)
+    (D : S3.Block N) (hD : S9.Physical D T pad f) (hf : BaseData T pad Cf cf f)
     (hpad : D.tf < pad) (ht : D.tf ≤ 1) (i : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     {A : ℝ} (hA : 0 ≤ A) (hdev : ∀ v ∈ Icc 0 u, ‖(D.γ v i).2 - (D.bar v i).2‖ ≤ A)
     {s : ℝ} (hs : s ∈ Icc 0 u) (v : ℝ) (hv : v ∈ Icc s u) :
@@ -58,7 +58,7 @@ lemma lngA_part_restart_vel {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase →
 
 theorem lngA_part_restart (T pad Cf cf : ℝ) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ {N : ℕ} {f : ℝ → Phase → ℝ} (D : S3.Block N),
-      S9.Physical D T pad f → ChaosData T pad Cf cf f → D.tf < pad → D.tf ≤ 1 →
+      S9.Physical D T pad f → BaseData T pad Cf cf f → D.tf < pad → D.tf ≤ 1 →
       ∀ i : Fin N, ∀ u ∈ Icc 0 D.tf, ∀ A : ℝ, 0 ≤ A →
       (∀ v ∈ Icc 0 u, ‖(D.γ v i).2 - (D.bar v i).2‖ ≤ A) →
       ∀ s ∈ Icc 0 u, let z := D.φ (D.t₀+u) (D.t₀+s) (D.γ s i)

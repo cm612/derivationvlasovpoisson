@@ -39,16 +39,16 @@ lemma gd_sc_mul (a b K : ℝ) (hab : a < b) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ 
   have := mul_le_mul_of_nonneg_left (hN₀ N hN) hpa.le
   linarith [mul_comm K (sc a N)]
 
-lemma gd_field_le (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gd_field_le (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (s : ℝ) (hs : s ∈ paddedWindow T pad) (x : Pos) :
     ‖RepulsiveChaos.E f s x‖ ≤ Cf := by
-  have h := hf.field_score_derivatives s hs (x, 0) 0 (by norm_num)
+  have h := hf.field_derivatives s hs (x, 0) 0 (by norm_num)
   simp only [norm_iteratedFDeriv_zero] at h
   have h2 := norm_nonneg (RepulsiveChaos.score f s (x, 0))
   linarith
 
 /-- Along the reference flow, the velocity moves by at most `Cf u` on `[0,u]`. -/
-lemma gd_vel_drift (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gd_vel_drift (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (z : Phase) (u : ℝ) (hu0 : 0 ≤ u) (hu : u ≤ pad / 2) :
     ‖(ref φ t₀ u z).2 - z.2‖ ≤ Cf * u := by
@@ -68,7 +68,7 @@ lemma gd_vel_drift (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
   simpa using key
 
 /-- Positions and velocities of a `Meet` pair: the velocities differ by at most `20 V` plus drift. -/
-lemma gd_meet_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gd_meet_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (N : ℕ) (hN : 2 ≤ N) (hH : 2 * sc eH N ≤ pad / 2) (r V : ℝ) (z z' : Phase)
     (hm : Meet φ N t₀ r V z z') : ‖z.2 - z'.2‖ ≤ 20 * V + 4 * Cf * sc eH N := by
@@ -115,7 +115,7 @@ lemma gd_N0 (T pad Cf : ℝ) (hpad : 0 < pad) (hCf : 0 ≤ Cf) :
   linarith
 
 /-- The velocities of two marks which are linked, or joined by `gt_RC`, differ by at most `25 sc eU N`. -/
-theorem gg_link_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+theorem gg_link_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) :
     ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ t₀ ∈ Icc 0 T, ∀ N : ℕ, N₀ ≤ N → ∀ z z' : Phase,
       (Linked φ N t₀ z z' → ‖z.2 - z'.2‖ ≤ 25 * sc eU N) ∧
@@ -175,7 +175,7 @@ lemma gd_group_path {N : ℕ} (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ
 
 /-- Two labels of one group of at most `m₀` labels, the first one joined by `gt_RC` to a third:
 their velocities differ by at most `25 (m₀+1) sc eU N`. -/
-theorem gg_group_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+theorem gg_group_vel (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) :
     ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ t₀ ∈ Icc 0 T, ∀ N : ℕ, N₀ ≤ N → ∀ (Z : Config N) (i j k : Fin N) (m₀ : ℕ),
       j ∈ group φ t₀ Z i → (group φ t₀ Z i).card ≤ m₀ → (Z j, Z k) ∈ gt_RC φ N t₀ →

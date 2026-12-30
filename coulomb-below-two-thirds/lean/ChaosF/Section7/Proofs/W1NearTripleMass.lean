@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.W1NearTupleMass
 
 @[expose] public section
@@ -33,7 +34,7 @@ theorem w1_near_triple_mass (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad Cf cf
     ⟨by linarith [hF.ok.start,hF.env.data.pad_pos,ht.1],by linarith [hF.ok.order,hF.ok.stop,hF.env.data.pad_pos,hτpad,ht.2]⟩
   have hs : s∈paddedWindow F.E.T pad := hW s ⟨hF.mem.1,by linarith [hF.mem.2,hF.ok.length]⟩
   have habW : Icc a b⊆paddedWindow F.E.T pad := fun t ht=>hW t ⟨ha.trans ht.1,ht.2.trans hb⟩
-  haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive s hs).1
+  haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) := (dns_markLaw_facts hF.env.data.toDensData s hs).1
   let p := w1NearPast F s F.α (F.α+scTau N) (20*scRf N) (8*logScale N^2)
   let r := w1NearPast F s a b v w
   have hp : MeasurableSet {x : Phase×Phase | p x.1 x.2} := mkt_visit_meas hF.env.flow hs _ _ _ _ hW

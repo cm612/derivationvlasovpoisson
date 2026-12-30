@@ -1,4 +1,6 @@
 module
+public import ChaosF.Section4.Proofs.BaseLik
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FrameOuterLayer
 public import ChaosF.Gen.EnvVel
 public import ChaosF.Gen.KernelTime
@@ -30,7 +32,7 @@ theorem frame_outer_exceptional {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : En
   have hn0 : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hp : 0<p := Real.rpow_pos_of_pos hn0 _
   have hK : General.FlowKernel (E.K N) := tested_core_flowKernel E.ζ hE.cut (Real.rpow_pos_of_pos hn0 _)
-  have hstop := stopTime_facts_proof hK (mul_pos hB hp) hE.data hn
+  have hstop := bl_stop_facts hK (mul_pos hB hp) hE.data hn
   have hsm : Measurable σ := hstop.1
   let cl := RepulsiveChaos.tpClamp E.T
   have hLm : Measurable (fun a : ℝ×Config N=>L (cl a.1) a.2) := frame_likelihood_joint hE.data hK N hn
@@ -53,8 +55,8 @@ theorem frame_outer_exceptional {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : En
     exact (measure_mono hs).trans (frame_layer_union hK hE.data hn ht hB hp hC hcount
       (scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) t) (fun i=>htail i t ht))
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f 0) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive 0
-      (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨le_rfl,hE.data.T_pos.le⟩)).1
+    (dns_markLaw_facts hE.data.toDensData 0
+      (dns_stop_padded hE.data.toDensData ⟨le_rfl,hE.data.T_pos.le⟩)).1
   haveI : IsProbabilityMeasure (productLaw E.f 0 N) := by
     change IsProbabilityMeasure (Measure.pi (fun _ : Fin N=>RepulsiveChaos.markLaw E.f 0))
     infer_instance

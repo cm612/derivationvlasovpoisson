@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.TubeOmit
 public import ChaosF.Section9.LongDefs
 
@@ -25,7 +26,7 @@ lemma tube_xT_small (ε : ℝ) (hε : 0 < ε) :
 /-- Section 9 longer-horizon uniform visit counts; the log-four bound with
 a data-dependent constant becomes log-five with coefficient one eventually. -/
 theorem tube_counts_proof (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∃ mc N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
+    ∃ Ca : ℝ, 0 < Ca ∧ ∃ mc N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ Er : Finset (Fin N), (Er.card : ℝ) ≤ Ca * likelihoodScale N ∧
         ∀ P : Pm, P.m = m → P.mc = mc → 1 ≤ P.C → TubeCounts P φ t₀ Z Er (fun _ => True) 1 := by
   refine ⟨2*a+2,by linarith,5,?_⟩
@@ -66,8 +67,8 @@ theorem tube_counts_proof (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
     have hdm : ((81*m+163:ℕ):ℝ) ≤ logScale N := (le_max_left _ _).trans hd
     have hdC : 9+16384*Cv ≤ logScale N := (le_max_right _ _).trans hd
     haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-      (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).1
-    have hprodEq := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)).2 N
+      (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).1
+    have hprodEq := (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)).2 N
     have hmass (τ : VisitTest) (hτ : TubeGridOk φ t₀ H τ) :
         RepulsiveChaos.markLaw f t₀ {z | ∃ u, τ.Hit φ t₀ 17 u z} ≤ ENNReal.ofReal (Cv*τ.mean) := by
       apply (vp_one_visit_test T pad Cf cf f hf φ hφ t₀ ht hpad hT H (by linarith) hH1

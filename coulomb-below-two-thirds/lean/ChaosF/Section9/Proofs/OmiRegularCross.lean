@@ -20,7 +20,7 @@ lemma omi_regular_cross_hyp {N : ℕ} {D : Block N} {H : Entries N}
 
 theorem omi_regular_cross (T pad Cf cf : ℝ) (m₀ : ℕ) (CR : ℝ) (hCR : 0 < CR)
     (K : ℝ) (hK : 0 < K) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad → D.m₀ = m₀ →
       RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       ∀ H : Entries N, H.IsHistory D → ∀ i : Fin N, i ∉ D.O →

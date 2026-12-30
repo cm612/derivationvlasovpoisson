@@ -13,7 +13,7 @@ regularized-speed cap turns the cube of the occupation length into an
 inverse-cube instantaneous velocity weight. The logarithmic singularity is
 integrated against the phase density at the same time. -/
 theorem coarse_ref_occupation_fourth {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/8)
     (μ : Measure Phase) [SigmaFinite μ] (K : ℝ) (hK : 0 ≤ K)
@@ -126,7 +126,7 @@ theorem coarse_ref_occupation_fourth {T pad C c : ℝ} {f : ℝ → Phase → �
       ring
 
 theorem coarse_ref_occupation_fourth_uniform {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/8)
     (μ : Measure Phase) [SigmaFinite μ] (K : ℝ) (hK : 0 ≤ K)

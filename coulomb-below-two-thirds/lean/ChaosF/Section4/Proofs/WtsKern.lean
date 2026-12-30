@@ -161,7 +161,7 @@ theorem wts_variance {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : �
   have hGb (w : Pos) : ‖G w‖ ≤ (2 / y ^ 2) ^ 2 := by
     rw [norm_smul, he, mul_one, Real.norm_of_nonneg (by positivity)]
     exact pow_le_pow_left₀ (norm_nonneg _) (hk.F_cap w) 2
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   have hsh := cur_forceMean_shifted hf hu G hGm _ hGb x
   have hlhs : forceMean G E.f u x = (∫ z, ‖wts_F E χ N y (x - z.1)‖ ^ 2 ∂markLaw E.f u) • e := by
     unfold forceMean
@@ -173,7 +173,7 @@ theorem wts_variance {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : �
   refine (norm_integral_le_of_norm_le (hmi.const_mul (wts_M Cf cf * 4)) (Filter.Eventually.of_forall fun w => ?_)).trans
     (le_of_eq ?_)
   · rw [norm_smul]
-    have h1 := rho_bound' hf hu (x - w)
+    have h1 := dns_rho_bound' hf.toDensData hu (x - w)
     have h2 : ‖G w‖ ≤ 4 * ((max y ‖w‖) ^ 4)⁻¹ := by
       rw [norm_smul, he, mul_one, Real.norm_of_nonneg (by positivity)]
       refine (pow_le_pow_left₀ (norm_nonneg _) (hk.F_max w) 2).trans (le_of_eq ?_)
@@ -189,7 +189,7 @@ theorem wts_mean_lip {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : �
     (hk : wts_KernFacts E χ N y) (hε : 0 < E.ε N) (hτ : 0 < scTau N) {u : ℝ} (hu : u ∈ paddedWindow E.T pad) (x x' : Pos) :
     ‖forceMean (nearK E χ N) E.f u x - forceMean (nearK E χ N) E.f u x'‖ ≤
       wts_M Cf cf * (2 * (3 * ballVol * (2 * scTau N))) * ‖x - x'‖ := by
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   set R := 2 * scTau N with hR
   have hR0 : 0 < R := by positivity
   have hcap (w : Pos) : ‖nearK E χ N w‖ ≤ 2 / (E.ε N) ^ 2 :=
@@ -214,13 +214,13 @@ theorem wts_mean_lip {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : �
   have hKint : Integrable (fun w => ‖nearK E χ N w‖) :=
     ((integrable_inv_sq_ball R).const_mul 2).mono' hk.R_cont.norm.aestronglyMeasurable
       (Filter.Eventually.of_forall fun w => by rw [norm_norm]; exact hdom w)
-  have hρm := rho_measurable hf hu
+  have hρm := dns_rho_measurable hf.toDensData hu
   have hI (a : Pos) : Integrable (fun w => CoulombCutoff.spatialDensity E.f u (a - w) • nearK E χ N w) := by
     refine (hKint.const_mul (wts_M Cf cf)).mono'
       ((hρm.comp (measurable_const.sub measurable_id)).aestronglyMeasurable.smul hk.R_cont.aestronglyMeasurable)
       (Filter.Eventually.of_forall fun w => ?_)
     rw [norm_smul]
-    exact mul_le_mul_of_nonneg_right (rho_bound' hf hu _) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (dns_rho_bound' hf.toDensData hu _) (norm_nonneg _)
   rw [cur_forceMean_shifted hf hu _ hk.R_cont.measurable _ hcap x, cur_forceMean_shifted hf hu _ hk.R_cont.measurable _ hcap x']
   change ‖(∫ w, CoulombCutoff.spatialDensity E.f u (x - w) • nearK E χ N w) - ∫ w, CoulombCutoff.spatialDensity E.f u (x' - w) • nearK E χ N w‖ ≤ _
   rw [← integral_sub (hI x) (hI x')]
@@ -228,7 +228,7 @@ theorem wts_mean_lip {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ : �
   refine (norm_integral_le_of_norm_le (((integrable_inv_sq_ball R).const_mul 2).const_mul (wts_M Cf cf * ‖x - x'‖))
     (Filter.Eventually.of_forall fun w => ?_)).trans (le_of_eq ?_)
   · rw [← sub_smul, norm_smul]
-    have h1 := rho_lip' hf hu (x - w) (x' - w)
+    have h1 := dns_rho_lip' hf.toDensData hu (x - w) (x' - w)
     rw [sub_sub_sub_cancel_right] at h1
     exact mul_le_mul h1 (hdom w) (norm_nonneg _) (mul_nonneg (wts_M_nonneg _ _) (norm_nonneg _))
   · rw [integral_const_mul, integral_const_mul, hint]

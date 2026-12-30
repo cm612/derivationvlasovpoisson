@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.PieceCentring
 public import ChaosF.Section3.Proofs.VisitOne
 
@@ -10,7 +11,7 @@ open scoped ENNReal
 /-- A bounded shell kernel with support in radius 2r has convolution
 sup norm bounded by the velocity-integrated spatial ball mass. -/
 theorem piece_forceMean_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {s : ℝ} (hs : s ∈ paddedWindow T pad)
     (K : Pos → Pos) (hKm : Measurable K) (R B M : ℝ)
     (hR : 0 ≤ R) (hB : 0 ≤ B) (hM0 : 0 ≤ M)
     (hK : ∀ x, ‖K x‖ ≤ B) (hSupp : ∀ x, R < ‖x‖ → K x=0)
@@ -18,7 +19,7 @@ theorem piece_forceMean_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     (x : Pos) :
     ‖forceMean K f s x‖ ≤ B*(C*M*sp_C0*R^3) := by
   let μ := markLaw f s
-  letI : IsProbabilityMeasure μ := (markLaw_facts hf.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   let S := Metric.closedBall x R ×ˢ (univ : Set Pos)
   have hm : MeasurableSet S := measurableSet_closedBall.prod MeasurableSet.univ
   have hC : 0 ≤ C := hf.C_pos.le

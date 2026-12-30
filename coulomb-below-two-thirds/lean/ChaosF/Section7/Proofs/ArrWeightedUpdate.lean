@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedReplace
 public import ChaosF.Section7.Proofs.ArrWeightedRowAll
 public import ChaosF.Section4.FrameDefs
@@ -45,7 +46,7 @@ theorem arr_weighted_update (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
     change -pad < u ∧ u < E.T + pad
     constructor <;> linarith [he.data.pad_pos, hu.1, hu.2]
   have hsW := hW hs
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts he.data.toRepulsive s hsW).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts he.data.toDensData s hsW).1
   have hq : 0 ≤ charge N := by unfold charge; positivity
   have hε : 0 < E.ε N := by unfold Env.ε coreRadius; positivity
   let B (i : Fin n) (z : Phase) (u : ℝ) := 1 / (d + ‖x i u - (E.φ u s z).1‖)^2

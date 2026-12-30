@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpMeanKerB
 
 /-! # `trp_mean_stmt`, helpers for the mean bounds (prefix `trpc_`): the second-mark integrals of the
@@ -15,7 +16,7 @@ theorem trpg_zint_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf c
       ≤ |charge N| * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1)
         + ((N : ℝ) - 1)⁻¹ * Cf := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   obtain ⟨ha, hb, -, -⟩ := price_step_ends ht back
   have hφ := ro_joint hE.flow hE.data.pad_pos ha hb
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
@@ -58,7 +59,7 @@ theorem trpg_J_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) 
       ≤ (|charge N| * |RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1|
           + ((N : ℝ) - 1)⁻¹ * Cf) * I.h := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   have hCf : 0 ≤ Cf := (norm_nonneg _).trans (ro_E_bound hE.data (trp_ro_padded hE I ht back 0) 0)
   have h2 : (2 : ℝ) ≤ N := by exact_mod_cast hN2
   have hK0 : 0 ≤ |charge N| * |RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1|
@@ -133,7 +134,7 @@ theorem trpc_Yf_mean {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf c
       ≤ |3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf| * |charge N|
         * (Step.dFlat N + |charge N|) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   obtain ⟨ha, hb, -, -⟩ := price_step_ends ht back
   have hφ := ro_joint hE.flow hE.data.pad_pos ha hb
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _
@@ -198,7 +199,7 @@ theorem trpc_pk_mean_le {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad C
       ≤ |3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf| * |charge N|
         * (Step.dFlat N + |charge N|) * I.h := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   obtain ⟨ha, hb, -, hlen⟩ := price_step_ends ht back
   have hφ := ro_joint hE.flow hE.data.pad_pos ha hb
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _

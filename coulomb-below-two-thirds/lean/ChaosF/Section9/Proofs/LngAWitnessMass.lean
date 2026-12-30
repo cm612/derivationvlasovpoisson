@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAWitnessScale
 public import ChaosF.Section9.Proofs.LngAWitnessRaw
 public import Mathlib.MeasureTheory.Measure.Real
@@ -14,7 +15,7 @@ open S3 S9 MeasureTheory Set
 open scoped ENNReal
 
 lemma lngA_witness_mass (T pad Cf cf : ℝ) (m₀ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → sc xT N ≤ pad/6 →
       ∀ t₀ ∈ Icc 0 T, ∀ K : ℝ, 1 ≤ K → ∀ S : Set Phase,
         let ν := RepulsiveChaos.markLaw f t₀
@@ -35,7 +36,7 @@ lemma lngA_witness_mass (T pad Cf cf : ℝ) (m₀ : ℕ) :
   let B := lngA_B m₀ N
   let M := lngA_M φ N t₀
   have hwin : t₀ ∈ paddedWindow T pad := ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
-  let _ : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ hwin).1
+  let _ : IsProbabilityMeasure ν := (dns_markLaw_facts hf.toDensData t₀ hwin).1
   have hB : MeasurableSet B := lngA_box_measurable _ _
   have hM : MeasurableSet M := lngA_meet_measurable T pad f φ hφ hf.pad_pos hf.T_pos t₀ ht N hH _ _
   have hBcost (z : Phase) : ν {y | (z, y) ∈ B} ≤ ENNReal.ofReal (b / N) := by

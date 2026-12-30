@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.BallVisitIncidence
 public import ChaosF.Section5.Proofs.VisitGramOmit
 public import ChaosF.Section5.Proofs.VisitWeightMain
@@ -60,9 +61,9 @@ theorem ball_visit_first_two (Bs : ℕ→ℝ) (T pad Cf cf a A C' : ℝ) (m' : �
   have hτ : 0<scTau N := Real.rpow_pos_of_pos hn _
   have hm : 0<Q.m N := by unfold Piece.m; positivity
   have hM : Q.m N/N=scTau N*Q.r^2 := by unfold Piece.m; field_simp
-  have htW : t∈paddedWindow E.T pad := RepulsiveChaos.stop_padded hE.data.toRepulsive (hET.symm ▸ ht)
+  have htW : t∈paddedWindow E.T pad := dns_stop_padded hE.data.toDensData (hET.symm ▸ ht)
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let W := Q.I E N A t
   obtain ⟨hWm,hWdata⟩ := hw E hE hET N (by omega) hN t ht Q.r Q.v₀ Q.v hr hQ.high hv₀ hv₀v hv hvτ
   have hWm' : Measurable (Function.uncurry W) := by

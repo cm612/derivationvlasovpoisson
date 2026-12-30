@@ -11,7 +11,7 @@ open scoped ENNReal
 not a uniform bound for the whole horizon. This is the overlapping
 portion of the repeated-source restoration edge. -/
 theorem signed_cube_interval_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b c : ℝ} (ha : a ∈ paddedWindow T pad) (hbc : b ≤ c)
     (hW : Icc b c ⊆ paddedWindow T pad)
     (R Q : ℝ) (hQ : 0 ≤ Q) (hR : 0 < R) (hR₁ : R ≤ 1) (l : ℕ)

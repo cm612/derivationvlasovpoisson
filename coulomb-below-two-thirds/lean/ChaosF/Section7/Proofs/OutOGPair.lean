@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutODrow
 public import ChaosF.Section7.Proofs.OutORepeatShift
 
@@ -43,7 +44,7 @@ theorem out_o_G_majorant {N : ℕ} {F : Pred} {L : Restart N} {b : Bool} {pad Cf
     exact Real.rpow_le_rpow_of_exponent_le hN (by norm_num [eta])
   have hsub : I ⊆ Icc F.α F.θ := Icc_subset_Icc hstart hend
   have hwin (t : ℝ) (ht : t ∈ Icc F.α F.θ) : t ∈ paddedWindow F.E.T pad :=
-    RepulsiveChaos.stop_padded h.env.data.toRepulsive (h.in_time ht)
+    dns_stop_padded h.env.data.toDensData (h.in_time ht)
   have hφ (v : Phase) : ContinuousOn (fun t => F.E.φ t s v) I := fun t ht =>
     (h.env.flow.deriv _ (hwin s h.time) t (hwin t (hsub ht)) v).continuousAt.continuousWithinAt
   have hd : ContinuousOn d I := ((hφ x).sub (hφ z)).fst.norm

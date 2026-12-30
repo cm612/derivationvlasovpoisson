@@ -142,7 +142,7 @@ lemma rb_continue (D : Block N) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad :
 
 /-- **Item 4 (`rb_all`)**: the bootstrap hypothesis holds on the whole block, for `N` large, uniformly in the datum. -/
 theorem rb_all (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ m₁ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       D.ForceTests f (CR * logScale N ^ m₁) CR → ∀ H : Entries N, H.IsHistory D → rb_Hyp D H D.tf := by
   obtain ⟨K, hK, hS⟩ := rb_step T pad Cf cf
@@ -241,7 +241,7 @@ lemma rb_shift (D : Block N) (hD : D.Physical T pad f) (hN : 2 ≤ N) (hpad : D.
 
 /-- **Item 5 (`rb_clauses`)**: the six clauses of `RegularBounds`, with one `K`, and constants `C`, `c` depending on `m₀`, `m₁`, `CR`. -/
 theorem rb_clauses (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ m₁ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       D.ForceTests f (CR * logScale N ^ m₁) CR → ∀ H : Entries N, H.IsHistory D → rb_six D H f C c := by
   obtain ⟨K1, hK1, hA⟩ := rb_all T pad Cf cf

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.CappedMean
 public import ChaosF.Section4.Proofs.TubeHit
 
@@ -28,7 +29,7 @@ theorem capped_reference_lip {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
   have hDnorm (t : ℝ) (ht₁ : t∈Set.Icc I.a I.b) :
       ‖((I.path E back t z).2-(I.path E back t z').2,
         RepulsiveChaos.E E.f t (I.path E back t z).1-RepulsiveChaos.E E.f t (I.path E back t z').1)‖ ≤ (1+Cf)*M := by
-    have hF := (RepulsiveChaos.reference_field_lip hE.data.toRepulsive t (hwin ht₁)).dist_le_mul (I.path E back t z).1 (I.path E back t z').1
+    have hF := (dns_reference_field_lip hE.data t (hwin ht₁)).dist_le_mul (I.path E back t z).1 (I.path E back t z').1
     rw [dist_eq_norm,dist_eq_norm] at hF
     have h1 : ‖(I.path E back t z).1-(I.path E back t z').1‖≤M := (norm_fst_le (X t)).trans (hM t ht₁)
     have h2 : ‖(I.path E back t z).2-(I.path E back t z').2‖≤M := (norm_snd_le (X t)).trans (hM t ht₁)

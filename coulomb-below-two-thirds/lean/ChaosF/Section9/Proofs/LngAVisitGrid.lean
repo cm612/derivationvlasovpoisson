@@ -69,7 +69,7 @@ private lemma lngA_mem_grid_B {φ : ℝ → ℝ → Phase → Phase} {t₀ H : �
   unfold lngA_long_grid
   exact Finset.mem_filter.2 ⟨Finset.mem_union_right _ (Finset.mem_image.2 ⟨(z, s, e, B, U), hP, rfl⟩), hOk⟩
 
-private lemma lngA_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+private lemma lngA_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ H : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * H ≤ 1) (hHpad : 3 * H < pad) (hHg : max 1 Cf * (3 * H) ≤ 1 / 21)
@@ -366,7 +366,7 @@ private lemma lngA_disc_line {φ : ℝ → ℝ → Phase → Phase} {t₀ H : �
       linarith
 
 /-- Every admissible test is dominated by a grid test at the same visit time. -/
-lemma lngA_long_grid_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_long_grid_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ H : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * H ≤ 1) (hHpad : 3 * H < pad) (hHg : max 1 Cf * (3 * H) ≤ 1 / 21)
@@ -419,7 +419,7 @@ lemma lngA_grid_ok_facts {φ : ℝ → ℝ → Phase → Phase} {t₀ H : ℝ} {
   have hU := hlo.trans_le (hτ.poly τ.U (by simp)).1
   exact ⟨(div_pos hB hU).le.trans hτ.mesh, hU, hB⟩
 
-lemma lngA_long_grid_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_long_grid_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {N : ℕ} (hN : 2 ≤ N) (P : S9.Pm) (D : Block N) (hφ : ReferenceFlow T pad f D.φ)
     (ht : D.t₀ ∈ Icc 0 T)
     (hH1 : 3 * sc S9.xT N ≤ 1) (hHpad : 3 * sc S9.xT N < pad)

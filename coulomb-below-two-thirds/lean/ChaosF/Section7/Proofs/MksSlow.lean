@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MksClauses
 public import ChaosF.Section7.Proofs.MksSlowClass
 public import ChaosF.Section7.Proofs.TasmForest
@@ -44,7 +45,7 @@ theorem mks_slow (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : �
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   have hpN : IsProbabilityMeasure (productLaw F.E.f (L.I.from' back) N) := by
     change IsProbabilityMeasure (Measure.pi fun _ : Fin N => RepulsiveChaos.markLaw F.E.f (L.I.from' back))
     infer_instance

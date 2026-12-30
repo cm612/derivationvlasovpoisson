@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureMatrixDyadic
 public import ChaosF.Section5.Proofs.FutureOneMean
 
@@ -25,11 +26,11 @@ theorem future_matrix_ball (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 0<
   intro E hE hET t₀ ht₀ t s ht hs hts x Y R d hd hdY hdR
   have hY : 0<Y := (by positivity : 0<d/4).trans_le hdY
   have hR : 0<R := (by positivity : 0<d/4).trans_le hdR
-  have hf : ChaosData T pad Cf cf E.f := by rw [← hET]; exact hE.data
+  have hf : BaseData T pad Cf cf E.f := by rw [← hET]; exact hE.data
   have hφ : ReferenceFlow T pad E.f E.φ := by rw [← hET]; exact hE.flow
   have ht₀W : t₀∈paddedWindow T pad := ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
   let μ := markLaw E.f t₀
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t₀ ht₀W).1
   have ht' : t₀+t∈Icc (-pad/2) (T+pad/2) := ⟨by linarith [ht.1],ht.2.le⟩
   have hs' : t₀+s∈Icc (-pad/2) (T+pad/2) := ⟨by linarith [hs.1],hs.2.le⟩
   let J := {z : Phase | ‖(ref E.φ t₀ t x).1-(ref E.φ t₀ t z).1‖≤Y ∧

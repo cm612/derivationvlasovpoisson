@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.SignedPhaseBox
 public import ChaosF.Section7.OuterDefs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -74,14 +75,14 @@ theorem signed_outer_box_scales (a C b : ℝ) (ha : 0 < a) (hC : 0 ≤ C) (hb : 
 both hold at the required outer-step scales. -/
 theorem signed_outer_box_good (T pad Cf cf K a : ℝ)
     (hCf : 0 < Cf) (hcf : 0 < cf) (hK : 0 ≤ K) (ha : 0 < a) :
-    ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ}, ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ}, BaseData T pad Cf cf f →
       ∀ s∈Icc 0 T, ∀ (μ : Measure Phase) [IsProbabilityMeasure μ],
       μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s →
       ∀ (N : ℕ), N₀ ≤ N → 1 ≤ N →
       let Q := Metric.closedBall (0:Phase) (N:ℝ)
       let G := {Z : Config N | ∀ i, ‖Z i‖ ≤ (N:ℝ)}
       SampleGood a 1 (Measure.pi fun _ : Fin N => μ) G ∧ (N:ℝ)*scGam N*μ.real Qᶜ ≤ 1 := by
-  obtain ⟨B,hB,hTail⟩ := RepulsiveChaos.stop_mark_tail T pad Cf cf hCf hcf
+  obtain ⟨B,hB,hTail⟩ := dns_stop_mark_tail T pad Cf cf hCf hcf
   obtain ⟨B',hB',hBox'⟩ := signed_phase_box T pad Cf cf hCf hcf
   let C := K*(B+B')
   obtain ⟨N₀,hN₀⟩ := signed_outer_box_scales a C (cf/2) ha (by unfold C; positivity) (by positivity)
@@ -106,7 +107,7 @@ theorem signed_outer_box_good (T pad Cf cf K a : ℝ)
         _ ≤ ENNReal.ofReal (K*(B*Real.exp (-(cf/2)*(N:ℝ)))) := by
           rw [Measure.smul_apply,ENNReal.ofReal_mul hK]
           apply mul_le_mul_of_nonneg_left _ bot_le
-          have ht := hTail f hf.toRepulsive s hs (N:ℝ)
+          have ht := hTail f hf.toDensData s hs (N:ℝ)
           have hQ : Qᶜ={z : Phase | (N:ℝ)<‖z‖} := by
             ext z
             simp [Q,Metric.mem_closedBall,dist_zero_right,not_le]

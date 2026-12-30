@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatErrB
 public import ChaosF.Section7.Proofs.ErrLeDvv
 public import ChaosF.Section4.Proofs.PointwiseContinuity
@@ -44,7 +45,7 @@ theorem hte_mean {N : ℕ} (F : Pred) (L : Restart N) (Z : ℝ → Config N) {pa
         ChaosF.E F.E.f u (F.path (L.I.from' back) (Z (L.I.from' back)) i u).1‖ ≤
       Cf * (2 * L.I.h * dvv F L Z i) := by
     intro u hu
-    have hlip := ll_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1
+    have hlip := dns_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1
       (F.path (L.I.from' back) (Z (L.I.from' back)) i u).1
     have hx : ‖(F.path L.I.a (Z L.I.a) i u).1 - (F.path (L.I.from' back) (Z (L.I.from' back)) i u).1‖ ≤
         2 * L.I.h * dvv F L Z i := by

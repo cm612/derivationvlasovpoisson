@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtNorms
 public import ChaosF.Section9.Proofs.OmiProjection
 
@@ -47,7 +48,7 @@ lemma omi_abs_diff_nonneg {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) {ε d D 
 
 /-- Subtracting two absolute-row means leaves at most the mass of the larger near field. -/
 theorem omi_abs_mean_diff {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {ε d D q : ℝ} (hε : 0 < ε) (hd : 0 < d)
     (hdD : 2 * d ≤ D) (hq : 0 ≤ q) (x : Pos) :
     (∫ w : Phase, q * ‖outForce χ ζ ε d (x - w.1)‖ ∂markLaw f t) -
@@ -55,7 +56,7 @@ theorem omi_abs_mean_diff {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : C
       q * (rhoBound Cf cf * (12 * Real.pi * (D / 4))) := by
   let μ := markLaw f t
   let K := radialForce χ (coreForce ζ ε) (D / 4)
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t ht).1
   have hD : 0 < D := by linarith
   have hKm : Measurable K :=
     (hχ.smooth.continuous.measurable.comp (measurable_norm.div_const (D / 4))).smul
@@ -83,10 +84,10 @@ theorem omi_abs_mean_diff {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : C
       _ ≤ ∫ y : Pos, rhoBound Cf cf * ‖K y‖ := by
         apply MeasureTheory.integral_mono_of_nonneg
         · exact Filter.Eventually.of_forall fun y =>
-            mul_nonneg (spatial_nonneg hf.toRepulsive ht (x - y)) (norm_nonneg _)
+            mul_nonneg (dns_spatial_nonneg hf.toDensData ht (x - y)) (norm_nonneg _)
         · exact hKL.1.norm.const_mul _
         · exact Filter.Eventually.of_forall fun y =>
-            mul_le_mul_of_nonneg_right (spatial_le hf.toRepulsive ht (x - y)) (norm_nonneg _)
+            mul_le_mul_of_nonneg_right (dns_spatial_le hf.toDensData ht (x - y)) (norm_nonneg _)
       _ = rhoBound Cf cf * ∫ y : Pos, ‖K y‖ := integral_const_mul _ _
       _ ≤ _ := mul_le_mul_of_nonneg_left hKL.2 hrho
   rw [← integral_sub ((xt_int_out_norm hχ hζ hε hd μ x).const_mul q)

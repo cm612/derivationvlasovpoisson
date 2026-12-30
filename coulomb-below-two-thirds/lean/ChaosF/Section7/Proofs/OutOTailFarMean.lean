@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailFar
 
 /-! # Receiver-averaged excess at the far exterior cutoff -/
@@ -90,7 +91,7 @@ theorem out_o_tail_far_mean (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
     exact (h.trans_eq he).trans hsq
   let ν := productLaw E.f (L.I.from' b) N
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE ht (miss_from_mem ht b))).1
+    (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE ht (miss_from_mem ht b))).1
   have : IsProbabilityMeasure ν :=
     inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin N => μ))
   let A (Z : Config N) (x : Phase) := ‖out_o_tail_Z E L.I b χ d w J Z x‖

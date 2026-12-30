@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpNearComb
 public import ChaosF.Section2.Proofs.ImpWeight
 
@@ -45,7 +46,7 @@ lemma in_U_symm (φ : ℝ → ℝ → Phase → Phase) (a c e h y q : ℝ) (z z'
   simp_rw [in_g_swap φ a c e y z z']
 
 /-- The time integrand of `in_U` is integrable in the time variable. -/
-lemma in_int_u {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma in_int_u {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {y q : ℝ} (hq : 0 ≤ q) (hy : 0 < y) (z z' : Phase) :
@@ -93,7 +94,7 @@ lemma in_sum_den {d r h q : ℝ} (hd : 0 < d) (hq : 0 ≤ q) (hh : 0 < h) (J : �
 dyadic scales `y_j = in_y d j` (`j ≤ J`), and the removed set `R`, give for every row `i ∉ R` the bound
 `Σ_{k≠i} ∫_{(c,e]} q |K^near(X_u Z_i - X_u Z_k)| du ≤ 4 C L^K h (r + 22 q/d²)`. -/
 theorem in_near {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ} (hCf : 0 < Cf)
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {θ A C : ℝ} {K N₀ : ℕ} (hC : 0 < C)
     (hom : in_OmitProp θ A (64 * RepulsiveChaos.rhoBound Cf cf * RepulsiveChaos.ballVol + 1) C K N₀)
@@ -111,7 +112,7 @@ theorem in_near {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) 
             outForce χ ζ ε r ((φ u a (Z i)).1 - (φ u a (Z k)).1)‖
           ≤ 4 * (C * RepulsiveChaos.logScale N ^ K) * (h * (r + 22 * q / d ^ 2)) := by
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hN2 : (2 : ℝ) ≤ N := by exact_mod_cast hN
   have hL : (0 : ℝ) < RepulsiveChaos.logScale N := by
     unfold RepulsiveChaos.logScale

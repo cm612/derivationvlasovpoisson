@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpParam
 
 /-! # Part F, Section 2: uniform constants for the impulse bounds (file ImpUnif)
@@ -17,7 +18,7 @@ open scoped ENNReal
 
 /-- The row second moment of `ie_row_sq`, with the explicit constant `2 (1 + 18432 B)`. -/
 theorem iu_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -32,7 +33,7 @@ theorem iu_row_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ
   intro ε d q hε hd hd1 hq a c e ha hc he hce hl hl1 hdl z
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (Ioc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hce' : c ≤ e := hce.le
@@ -89,7 +90,7 @@ theorem ip_uniform {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ
     {θ δd δh : ℝ} (hexp : ExteriorExponents θ δd δh)
     {A : ℝ} (hA1 : 1 ≤ A) (hA6 : 6 ^ θ / θ ≤ A)
     {Kg : ℝ} (hKg : 0 ≤ Kg) (hKP : XsMeanProp Kg) :
-    ∃ Λr Λs : ℝ, ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+    ∃ Λr Λs : ℝ, ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
       (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (ε : ℝ) (hε : 0 < ε)
       (S : Set (Phase × Phase)) (hS : MeasurableSet S) (hsym : ∀ p : Phase × Phase, p ∈ S ↔ p.swap ∈ S)
       (N : ℕ), N₀ ≤ N → ∀ {a c e : ℝ},
@@ -110,7 +111,7 @@ theorem ip_uniform {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ
   have hδh : 0 < δh := hexp.h_pos
   have hθ1 : θ ≤ 1 := by linarith [hexp.pp]
   have hA0 : 0 < A := by linarith
-  obtain ⟨B, u₀, hB0, hu0, hTM⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B, u₀, hB0, hu0, hTM⟩ := dns_two_time_mass T pad Cf cf
   obtain ⟨Cs, hCsdef⟩ : ∃ Cs : ℝ, Cs = 2 * (1 + 18432 * B) := ⟨_, rfl⟩
   have hCs0 : 0 ≤ Cs := by rw [hCsdef]; positivity
   obtain ⟨Ce, hCe0, hCe⟩ := ip_exp_decay hθ hA0 hδd.le
@@ -148,7 +149,7 @@ theorem ip_uniform {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ
       CoulombCutoff.initialMeasure (f t)
         {w' | ‖w.1 - w'.1‖ ≤ y ∧ ‖(φ s t w).1 - (φ s t w').1‖ ≤ r} ≤
         ENNReal.ofReal (B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (s - t) ^ 3)) :=
-    fun t s w y r ht hs hst hsu hy hr => hTM f hf.toRepulsive φ hφ
+    fun t s w y r ht hs hst hsu hy hr => hTM f hf φ hφ
       (fun t ht s hs => im_map hf hφ hs ht) t ht s hs hst hsu w y r hy hr
   have hN2 : 2 ≤ N := le_trans (le_max_right _ _) hN
   have hN1' : N₁ ≤ N := le_trans (le_max_left _ _) hN

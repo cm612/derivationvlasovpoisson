@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtMeas
 public import ChaosF.Section7.Proofs.ArrExtReplace
 public import ChaosF.Section7.Proofs.ArrWeightedReplace
@@ -28,7 +29,7 @@ theorem arr_ext_change (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf :
     have hp := he.data.pad_pos
     exact ⟨by linarith [ht.start, hu.1], by linarith [ht.stop, hu.2]⟩
   have hs : s ∈ paddedWindow E.T pad := hW (by cases b <;> simp [s, Step.from', ht.order])
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts he.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts he.data.toDensData s hs).1
   have hn₀ : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos hn₀ _
   have hd : 0 < dPlus I.h N := Real.rpow_pos_of_pos (mul_pos hn₀ hh) _

@@ -13,7 +13,7 @@ noncomputable def signedBoxedTest (U X : Set Phase) : Set Phase := U ∩ X
 geometry is needed only on that box; its product-law moment still
 uses the original measure of the sources. -/
 theorem signed_boxed_replacement_class {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {s a b y u : ℝ}
     (hs : s ∈ paddedWindow T pad) (hab : Icc a b ⊆ paddedWindow T pad) (hle : a ≤ b)
     (hsmall : Cf*(b-a)^2 ≤ 1/4) (hy : 0 < y) (hu : 0 < u) (hyu : y ≤ (b-a)*u)
@@ -77,7 +77,7 @@ theorem signed_boxed_replacement_class {T pad Cf cf : ℝ} {f : ℝ → Phase �
   refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun i _ _ => hπ i)
   intro i hi
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
-  exact ⟨signed_tube_hit_subset_test hf.toRepulsive hφ hs hab hle hy hu hyu hsmall (x i)
+  exact ⟨signed_tube_hit_subset_test hf hφ hs hab hle hy hu hyu hsmall (x i)
     (Finset.mem_filter.mp hi).2,hz⟩
 
 end ChaosF.S7

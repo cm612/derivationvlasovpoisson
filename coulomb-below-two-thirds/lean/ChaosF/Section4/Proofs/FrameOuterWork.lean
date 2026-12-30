@@ -1,4 +1,5 @@
 module
+public import ChaosF.Section4.Proofs.BaseLik
 public import ChaosF.Section4.Proofs.FrameOuterExceptional
 public import RepulsiveChaos.Likelihood.Outer.ExteriorIntegralTools
 public import ChaosF.Gen.EnvVel
@@ -27,10 +28,10 @@ theorem frame_outer_integral {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env}
   have hn0 : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hp : 0<p := Real.rpow_pos_of_pos hn0 _
   have hK : General.FlowKernel (E.K N) := tested_core_flowKernel E.ζ hE.cut (Real.rpow_pos_of_pos hn0 _)
-  have hstop := stopTime_facts_proof hK (mul_pos hB hp) hE.data hn
+  have hstop := bl_stop_facts hK (mul_pos hB hp) hE.data hn
   have hsub : Icc 0 t⊆Icc 0 E.T := fun u hu=>⟨hu.1,hu.2.trans (ht.2.trans (hstop.2.1 Z).2)⟩
   have hQc : ContinuousOn Q (Icc 0 E.T) := (frame_outer_score_paths hχ hE N hN).2.1 Z
-  have hLc : ContinuousOn L (Icc 0 E.T) := lk_sp_cont hK hE.data hn Z
+  have hLc : ContinuousOn L (Icc 0 E.T) := bl_lk_cont hK hE.data hn Z
   let H := fun u=>4*C*(p+max 0 (L u))
   have hHc : ContinuousOn H (Icc 0 E.T) :=
     continuousOn_const.mul (continuousOn_const.add (ContinuousOn.sup continuousOn_const hLc))

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.MidDefs
 public import ChaosF.Section5.Proofs.VisitGramCompare
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
@@ -36,7 +37,7 @@ theorem visit_rows_proof (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a)
     have ht' : t∈Icc 0 E.T := by rwa [hT]
     have htW : t∈paddedWindow E.T pad := ⟨by linarith [ht'.1],by linarith [ht'.2]⟩
     let μ := markLaw E.f t
-    letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+    letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
     let W := Q.I E N B t
     have ⟨hWm,hWdata⟩ := hw E hE hT N (by omega) h2 t ht Q.r Q.v₀ Q.v hr hQ.high hv₀ hv₀v hv hvτ
     have hWm' : Measurable (Function.uncurry W) := by

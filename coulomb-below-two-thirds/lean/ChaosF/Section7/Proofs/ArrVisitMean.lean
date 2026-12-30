@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrProbeSets
 public import ChaosF.Section7.Proofs.ArrProbeWindow
 public import ChaosF.Section7.Proofs.PthWorkScales
@@ -98,7 +99,7 @@ theorem arr_visit_mean_restrict (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pa
     nlinarith
   let μ := RepulsiveChaos.markLaw F.E.f s
   have hs := hw s (hwin h.mem)
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
   let p := fun w₀ w₁ : Phase =>
     ‖(F.E.φ F.α s w₀ - F.E.φ F.α s w₁).2‖ ≤ 4*U ∧
       scBf N / 4 ≤ ‖(F.E.φ F.α s w₀ - F.E.φ F.α s w₁).2‖ ∧
@@ -164,7 +165,7 @@ theorem arr_visit_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : 
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1],by linarith [h.ok.stop,h.mem.2]⟩
-  haveI := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  haveI := (dns_markLaw_facts h.env.data.toDensData s hs).1
   simpa only [mem_univ,true_and,measure_univ,mul_one] using
     hh F N s b T' hN h U hU univ MeasurableSet.univ
 

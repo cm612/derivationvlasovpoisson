@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.GtMarksField
 public import ChaosF.Section3.Proofs.GtAllMain
 
@@ -73,7 +74,7 @@ lemma gmk_hsum (Cf cf β : ℝ) (N : ℕ) (k : ℝ) (hN2 : 2 ≤ N) (hCf : 0 ≤
 
 /-- The main assembly for positive constants. -/
 lemma gmk_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hcf : 0 < cf) (hCf : 0 ≤ Cf) (C₁ : ℝ) (hC₁ : 1 ≤ C₁) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
       ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧
@@ -110,7 +111,7 @@ lemma gmk_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hcf : 0 < cf) (hCf : 0 ≤ Cf)
     rw [div_le_iff₀ (by norm_num)]
     nlinarith [hX]
   obtain ⟨hprob, hprodEq⟩ :=
-    RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht₀)
+    dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht₀)
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) := hprob
   have hprod := hprodEq N
   set qs : ℝ := |Cf| * gt_Ik cf * (Real.exp (-(cf / 2) * (logScale N) ^ 2) +
@@ -187,7 +188,7 @@ lemma gmk_pos (T pad Cf cf a : ℝ) (ha : 0 < a) (hcf : 0 < cf) (hCf : 0 ≤ Cf)
         (O₀ ∪ univ.filter fun j => j ∉ O₀ ∧ Z j ∈ gt_speedBad N) O' hOO' hsp hcnt V hV n hn c
 
 theorem gg_marks (T pad Cf cf a : ℝ) (ha : 0 < a) : ∃ Ca : ℝ, 0 < Ca ∧ ∀ C₁ : ℝ, 1 ≤ C₁ →
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
       ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧

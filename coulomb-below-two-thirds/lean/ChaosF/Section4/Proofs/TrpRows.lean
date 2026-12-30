@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpRowsS
 public import ChaosF.Section4.Proofs.TrpExtA
 
@@ -180,7 +181,7 @@ theorem trp_tests (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a CK :
   have hCMp : 0 < CM * |charge N| * (E.ε N) ^ (-(1 / 10000 : ℝ)) :=
     mul_pos (mul_pos hCM hq) (Real.rpow_pos_of_pos hε0 _)
   have hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE ht (miss_from_mem ht back))).1
+    (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE ht (miss_from_mem ht back))).1
   have hmean := trp_V_mean hE ht hχ hH _ MB hCMv hMB hMm
   have hm0 : 0 < I.h * ((CM * |charge N| * (E.ε N) ^ (-(1 / 10000 : ℝ))) * I.h) :=
     mul_pos hh0 (mul_pos hCMp hh0)

@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 open MeasureTheory Set
 open scoped ENNReal
 
-theorem lngA_centre_union {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lngA_centre_union {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {H K V R : ℝ} (hh : 0 < H) (hk : 1 ≤ K) (hr : 0 ≤ R) (hrv : R ≤ 2 * V)
     (Cen W : Finset Phase) (hw : W.card ≤ Cen.card) :

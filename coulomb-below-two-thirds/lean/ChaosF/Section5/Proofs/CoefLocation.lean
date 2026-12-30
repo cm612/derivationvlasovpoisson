@@ -20,9 +20,9 @@ theorem coef_endpoint_displacement {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad 
   have hV (t : ℝ) (ht : t∈Icc (b-h) b) : HasDerivAt V (ChaosF.E E.f t (X t)) t :=
     (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt t (hE.flow.deriv b hbp t (hW ht) z)
   have hF (t : ℝ) (ht : t∈Icc (b-h) b) : ‖ChaosF.E E.f t (X t)‖≤Cf := by
-    have he := hE.data.field_score_derivatives t (hW ht) (E.φ t b z) 0 (by omega)
-    rw [norm_iteratedFDeriv_zero,norm_iteratedFDeriv_zero] at he
-    exact (le_add_of_nonneg_right (norm_nonneg _)).trans he
+    have he := hE.data.field_derivatives t (hW ht) (E.φ t b z) 0 (by omega)
+    rw [norm_iteratedFDeriv_zero] at he
+    exact he
   have hb : b∈Icc (b-h) b := ⟨by linarith,le_rfl⟩
   have hVb : V b=z.2 := by unfold V; rw [hE.flow.self b hbp]
   have hXb : X b=z.1 := by unfold X; rw [hE.flow.self b hbp]

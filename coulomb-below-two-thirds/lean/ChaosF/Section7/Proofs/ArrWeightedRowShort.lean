@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedRow
 public import ChaosF.Section7.Proofs.ArrWeightedTime
 public import ChaosF.Section2.Proofs.ExtRow
@@ -13,7 +14,7 @@ namespace ChaosF.Proofs
 open MeasureTheory Set
 
 private theorem arr_weighted_row_short_time {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    {φ : ℝ → ℝ → Phase → Phase} (hf : ChaosData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
+    {φ : ℝ → ℝ → Phase → Phase} (hf : BaseData T pad Cf cf f) (hφ : ReferenceFlow T pad f φ)
     {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q)
     {a c e : ℝ} (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad)
@@ -35,7 +36,7 @@ private theorem arr_weighted_row_short_time {T pad Cf cf : ℝ} {f : ℝ → Pha
   let E := fun u (z : Phase) => q • outForce χ ζ ε d (x u - (φ (τ u) a z).1)
   let F := fun u z => ‖E u z‖
   let μ := RepulsiveChaos.markLaw f a
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   have hX : Continuous (fun p : ℝ × Phase => x p.1) := hx.comp continuous_fst
   have hdiff : Measurable (fun p : ℝ × Phase => x p.1 - (φ (τ p.1) a p.2).1) :=
     (hX.sub (continuous_fst.comp hJ)).measurable
@@ -86,7 +87,7 @@ theorem arr_weighted_row_short (T pad Cf cf : ℝ) :
     ∃ C u₀ : ℝ, 0 < C ∧ 0 < u₀ ∧
       ∀ {χ ζ : ℝ → ℝ}, RadialCutoff χ → Cutoff ζ →
         ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase},
-        ChaosData T pad Cf cf f → ReferenceFlow T pad f φ →
+        BaseData T pad Cf cf f → ReferenceFlow T pad f φ →
         ∀ {ε d q : ℝ}, 0 < ε → 0 < d → d ≤ 1 → 0 ≤ q →
         ∀ {a c e : ℝ}, a ∈ paddedWindow T pad → c ∈ paddedWindow T pad →
           e ∈ paddedWindow T pad → c ≤ e → e-c ≤ u₀ → e-c ≤ 1 →

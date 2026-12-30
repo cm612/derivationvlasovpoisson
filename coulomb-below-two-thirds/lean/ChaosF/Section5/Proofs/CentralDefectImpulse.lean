@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightKernelImpulse
 
 @[expose] public section
@@ -24,7 +25,7 @@ theorem central_end_impulse_meas {E : Env} {pad Cf cf : ℝ}
       ((hcl.comp continuous_snd).prodMk (continuous_const.prodMk continuous_fst.snd))
       (fun p=>⟨hclW _,hb,mem_univ _⟩)
   have hK := pointwise_core_cont hE.cut hε
-  have hfield := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive cl hcl hclW
+  have hfield := dns_reference_clamped_field hE.data cl hcl hclW
   let F := fun p : (Phase×Phase)×ℝ=>charge N • E.K N ((E.φ (cl p.2) I.b p.1.1).1-(E.φ (cl p.2) I.b p.1.2).1)-
       ((N:ℝ)-1)⁻¹ • ChaosF.E E.f (cl p.2) (E.φ (cl p.2) I.b p.1.1).1
   have hField : Continuous (fun p : (Phase×Phase)×ℝ=>ChaosF.E E.f (cl p.2) (E.φ (cl p.2) I.b p.1.1).1) :=

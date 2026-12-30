@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.RatioSupport
 public import ChaosF.Section4.Proofs.MissContinuous
 
@@ -50,7 +51,7 @@ theorem ratio_ref_field_cont {N : ℕ} (I : Step N) (E : Env) (Z : ℝ → Confi
   let k := fun t : ℝ => max I.a (min t I.b)
   have hkc : Continuous k := continuous_const.max (continuous_id.min continuous_const)
   have hkm (t : ℝ) : k t∈Icc I.a I.b := ⟨le_max_left _ _,max_le ht.order (min_le_right _ _)⟩
-  have hclamp := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k hkc (fun t => miss_padded hE ht (hkm t))
+  have hclamp := dns_reference_clamped_field hE.data k hkc (fun t => miss_padded hE ht (hkm t))
   have hc := hclamp.comp_continuousOn (continuousOn_id.prodMk (miss_ref_cont I E Z hE ht back i).fst)
   apply hc.congr
   intro t ht₁

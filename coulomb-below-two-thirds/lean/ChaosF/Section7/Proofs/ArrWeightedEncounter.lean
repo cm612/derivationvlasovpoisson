@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpEncSum
 public import ChaosF.Section7.Proofs.ArrWeightedTwoBall
 
@@ -23,7 +24,7 @@ private lemma arr_weighted_R_cont {T pad : ℝ} {f : ℝ → Phase → ℝ}
   (continuous_const.sub (continuous_fst.comp (im_slice_cont hφ ha hu))).norm
 
 /-- The real-valued pair estimate: `E[1{R_u ≤ y} 1{R_v ≤ r}] ≤ B · min(y³, r³, y³r³/(v-u)³)`. -/
-lemma arr_weighted_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -36,7 +37,7 @@ lemma arr_weighted_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf
         ∂(RepulsiveChaos.markLaw f a) ≤
       B * min (min (y ^ 3) (r ^ 3)) (y ^ 3 * r ^ 3 / (v - u) ^ 3) := by
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hset : MeasurableSet {z' : Phase | arr_weighted_R φ a x z' u ≤ y ∧ arr_weighted_R φ a x z' v ≤ r} :=
     (measurableSet_le (arr_weighted_R_cont hφ ha hu x).measurable measurable_const).inter
       (measurableSet_le (arr_weighted_R_cont hφ ha hv x).measurable measurable_const)
@@ -56,7 +57,7 @@ lemma arr_weighted_pair_real {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf
 
 
 /-- A pair term of the double sum, bounded by the `y²r²/s` form of the two-time estimate. -/
-lemma arr_weighted_term_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_term_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -162,7 +163,7 @@ lemma arr_weighted_term_int {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ 
   exact mul_le_mul h1' h2' h2 (by positivity)
 
 /-- The dyadic termwise bound `16 B (2^k + 2^j)`. -/
-lemma arr_weighted_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -202,7 +203,7 @@ lemma arr_weighted_term_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : 
     _ = 16 * B * ((2 : ℝ) ^ k + (2 : ℝ) ^ j) := by ring
 
 /-- The sum of the termwise bounds of `(a)`: `K² · 16 B / (v - u)`. -/
-lemma arr_weighted_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -214,7 +215,7 @@ lemma arr_weighted_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
     ∫ z', arr_weighted_A K φ a x z' u * arr_weighted_A K φ a x z' v ∂(RepulsiveChaos.markLaw f a) ≤
       (K : ℝ) ^ 2 * (16 * B / (v - u)) := by
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have h := arr_weighted_EA_gen (φ := φ) (a := a) (u := u) (v := v) (RepulsiveChaos.markLaw f a) x K (fun _ _ => 16 * B / (v - u))
     (fun k j => arr_weighted_term_a hf hφ hB H2 ha hu hv huv hvu x k j)
     (fun k j => arr_weighted_term_int hφ _ ha hu hv x k j)
@@ -223,7 +224,7 @@ lemma arr_weighted_EA_a {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
   ring
 
 /-- The sum of the dyadic termwise bounds: `≤ 32 B K² 2^K`. -/
-lemma arr_weighted_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -235,7 +236,7 @@ lemma arr_weighted_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
     ∫ z', arr_weighted_A K φ a x z' u * arr_weighted_A K φ a x z' v ∂(RepulsiveChaos.markLaw f a) ≤
       32 * B * (K : ℝ) ^ 2 * (2 : ℝ) ^ K := by
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have h := arr_weighted_EA_gen (φ := φ) (a := a) (u := u) (v := v) (RepulsiveChaos.markLaw f a) x K
     (fun k j => 16 * B * ((2 : ℝ) ^ k + (2 : ℝ) ^ j))
     (fun k j => arr_weighted_term_b hf hφ hB H2 ha hu hv huv hvu x k j)
@@ -256,7 +257,7 @@ lemma arr_weighted_EA_b {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
 
 
 /-- The encounter bound for an ordered pair `u < v`, in the kernel form `1{v-u<d} 256 B K²/d + 16 B K² 1{d ≤ v-u}/(v-u)`. -/
-lemma arr_weighted_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →
@@ -281,7 +282,7 @@ lemma arr_weighted_pair_lt {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf :
     linarith
 
 /-- The pair bound for any two distinct times of `(c,e]` (both orders). -/
-lemma arr_weighted_pair_gb {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma arr_weighted_pair_gb {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ a t s : ℝ, a ∈ paddedWindow T pad → t ∈ paddedWindow T pad →
       s ∈ paddedWindow T pad → 0 < s - t → s - t ≤ u₀ →

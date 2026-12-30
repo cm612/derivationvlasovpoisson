@@ -237,6 +237,16 @@ theorem ChaosData.logLipX (T pad C c : ℝ) :
     ∃ C1 : ℝ, 0 < C1 ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C c f → LogLipX T C1 f :=
   ChaosF.Proofs.log_lip_x T pad C c
 
+theorem LogLipX.mono {T C C' : ℝ} {f : ℝ → Phase → ℝ} (h : LogLipX T C f) (hC : C ≤ C') : LogLipX T C' f :=
+  fun t ht x x' v => (h t ht x x' v).trans (mul_le_mul_of_nonneg_right hC (norm_nonneg _))
+
+/-- A positive constant for all data with `LogLipX T C`. -/
+theorem logLipX_const (T C : ℝ) : ∃ C1 : ℝ, 0 < C1 ∧ ∀ f : ℝ → Phase → ℝ, LogLipX T C f → LogLipX T C1 f :=
+  ⟨max C 1, lt_max_of_lt_right one_pos, fun _ h => h.mono (le_max_left _ _)⟩
+
+/-- Used by conversions of proofs written for `ChaosData`. -/
+theorem BaseData.toBaseData {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (h : BaseData T pad C c f) : BaseData T pad C c f := h
+
 /-! ## Elementary facts of a velocity field -/
 
 namespace VelData

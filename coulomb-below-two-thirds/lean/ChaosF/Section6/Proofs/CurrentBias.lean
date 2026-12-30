@@ -40,7 +40,7 @@ theorem current_leave_two_bias {F : Pred} {N : ℕ} (L : Restart N)
   -- Nonnegativity also follows from the actual norm inequality and q>0.
   have hM' : 0≤ M := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans hA') (inv_pos.mpr hNpos)
   have hE : ‖E₀‖≤ Cf := by
-    have hh := hF.env.data.field_score_derivatives t ht' ((F.E.φ t L.I.a z).1,0) 0 (by omega)
+    have hh := hF.env.data.field_derivatives t ht' ((F.E.φ t L.I.a z).1,0) 0 (by omega)
     simp only [norm_iteratedFDeriv_zero] at hh
     change ‖ChaosF.E F.E.f t (F.E.φ t L.I.a z).1‖≤Cf
     linarith [norm_nonneg (score F.E.f t ((F.E.φ t L.I.a z).1,0))]

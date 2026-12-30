@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.SpeedTail
 public import ChaosF.Section5.Proofs.LightFarTruncation
 
@@ -11,7 +12,7 @@ open scoped ENNReal
 ten suffices both for the shell centring and the near clipping
 bias. This is a deterministic bound under the reference law. -/
 theorem light_fast_mass (T pad Cf cf : ℝ) (hCf : 0<Cf) (hcf : 0<cf) :
-    ∃ K : ℝ,0≤K ∧ ∃ N₀ : ℕ,∀ f : ℝ→Phase→ℝ,ChaosData T pad Cf cf f→
+    ∃ K : ℝ,0≤K ∧ ∃ N₀ : ℕ,∀ f : ℝ→Phase→ℝ,BaseData T pad Cf cf f→
       ∀ N≥N₀,2≤N→∀ b∈Icc 0 T,
         (RepulsiveChaos.markLaw f b).real {z : Phase|logScale N^2<‖z.2‖}≤K*(N:ℝ)^(-10:ℝ) := by
   let K := Cf*((∫ x : Pos,Real.exp (-cf*‖x‖))*∫ v : Pos,Real.exp (-(cf/2)*‖v‖))
@@ -21,7 +22,7 @@ theorem light_fast_mass (T pad Cf cf : ℝ) (hCf : 0<Cf) (hcf : 0<cf) :
   refine ⟨K,hK,N₀,?_⟩
   intro f hf N hN h2 b hb
   let μ := RepulsiveChaos.markLaw f b
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive b (RepulsiveChaos.stop_padded hf.toRepulsive hb)).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData b (dns_stop_padded hf.toDensData hb)).1
   have hNR : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   let L := logScale N
   have hL : max 1 (40/cf)≤L := by
@@ -36,7 +37,7 @@ theorem light_fast_mass (T pad Cf cf : ℝ) (hCf : 0<Cf) (hcf : 0<cf) :
   let S := {z : Phase|L^2<‖z.2‖}
   have hS : MeasurableSet S := measurableSet_lt measurable_const continuous_snd.norm.measurable
   let w := fun z : Phase=>Real.exp (cf/4*(if L^2<‖z.2‖ then ‖z.2‖ else 0))
-  have hm := RepulsiveChaos.StepRest.speed_tail_moment hf.toRepulsive b hb (L^2)
+  have hm := dns_speed_tail_moment hf.toDensData b hb (L^2)
   have hwi : Integrable w μ := hm.1
   have hw : (∫ z,w z ∂μ)≤1+K*Real.exp (-(cf/4)*L^2) := hm.2
   have hpoint (z : Phase) : 1+S.indicator (fun _=> (1:ℝ)) z≤w z := by

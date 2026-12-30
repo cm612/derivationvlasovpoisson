@@ -18,7 +18,7 @@ theorem wts_mean_bounds {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ 
     ‖forceMean (wts_P E χ N y) E.f u x‖ ≤ 16 * Real.pi * wts_M Cf cf * y ^ 2 ∧
     ‖forceMean (wts_F E χ N y) E.f u x‖ ≤ 16 * Real.pi * wts_M Cf cf * (scTau N ^ 2 + y ^ 2) ∧
     forceMean (nearK E χ N) E.f u x = forceMean (wts_P E χ N y) E.f u x + forceMean (wts_F E χ N y) E.f u x := by
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   have key (K : Pos → Pos) (hKc : Continuous K) (hKo : ∀ x, K (-x) = -K x) (hKle : ∀ x, ‖K x‖ ≤ 2 / (max (E.ε N) ‖x‖) ^ 2)
       (R : ℝ) (hR : 0 < R) (hsupp : ∀ x, R ≤ ‖x‖ → K x = 0) :
       ‖forceMean K E.f u x‖ ≤ 4 * Real.pi * wts_M Cf cf * R ^ 2 := by
@@ -36,7 +36,7 @@ theorem wts_mean_bounds {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) {χ 
   have h2 := key _ hk.R_cont hk.R_odd hk.R_le (2 * scTau N) (by positivity) hk.R_supp
   have hb (K : Pos → Pos) (hKc : Continuous K) (hKle : ∀ x, ‖K x‖ ≤ 2 / (max (E.ε N) ‖x‖) ^ 2) :
       Integrable (fun z : Phase => K (x - z.1)) (markLaw E.f u) := by
-    haveI := (markLaw_facts hf u hu).1
+    haveI := (dns_markLaw_facts hf.toDensData u hu).1
     refine Integrable.of_bound (hKc.measurable.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable (2 / (E.ε N) ^ 2)
       (Filter.Eventually.of_forall fun z => (hKle _).trans ?_)
     gcongr

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.PairCapGeometry
 public import Mathlib.MeasureTheory.Integral.Prod
 
@@ -87,7 +88,7 @@ theorem xv_acc_meas {F : Pred} {N : ℕ} (s : ℝ) (i j : Fin N) (P : Prof) (Bs 
   have hp := h.env.data.pad_pos
   have ht := h.env.data.T_pos
   have hwin (u : ℝ) (hu : u  ∈  Icc 0 F.E.T) : u ∈ paddedWindow F.E.T pad := ⟨by linarith [hu.1],by linarith [hu.2]⟩
-  have hEc := RepulsiveChaos.reference_clamped_field h.env.data.toRepulsive (RepulsiveChaos.tpClamp F.E.T)
+  have hEc := dns_reference_clamped_field h.env.data (RepulsiveChaos.tpClamp F.E.T)
     (RepulsiveChaos.tpClamp_continuous _) (fun u => hwin _ (RepulsiveChaos.tpClamp_mem ht.le u))
   have hpath (k : Fin N) := xv_path_meas s k P Bs T pad Cf cf h
   unfold xvAcc

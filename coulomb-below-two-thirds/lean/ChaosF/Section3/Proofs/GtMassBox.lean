@@ -82,7 +82,7 @@ noncomputable def gm_J (c : ℝ) : ℝ≥0∞ := ∫⁻ w : Pos, ENNReal.ofReal 
 lemma gm_J_ne_top (c : ℝ) (hc : 0 < c) : gm_J c ≠ ⊤ := (gm_exp_int c hc).ne
 
 /-- The density of the one-mark law is bounded by an exponential in the velocity. -/
-lemma gm_dens_decay (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_dens_decay (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (t : ℝ) (ht : t ∈ paddedWindow T pad) (z : Phase) :
     f t z ≤ Cf * Real.exp (-cf * ‖z.2‖) := by
   have hb := hf.density_derivatives t ht z 0 (Nat.zero_le _)
@@ -108,7 +108,7 @@ lemma gm_scaled (Cf cf : ℝ) (hCf : 0 ≤ Cf) :
   rw [ENNReal.ofReal_mul hCf]
 
 /-- The box with the velocity marginal controlled by the decay: mass `≤ C ρ₁³`. -/
-lemma gm_box_decay (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_box_decay (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (v : ℝ) (hv : t₀ + v ∈ Icc (-pad / 2) (T + pad / 2)) (z' : Phase) (ρ1 ρ2 : ℝ) (h1 : 0 ≤ ρ1) :
     CoulombCutoff.initialMeasure (f t₀)
@@ -170,7 +170,7 @@ lemma gm_box_decay (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
 noncomputable def gm_Cb (Cf cf : ℝ) : ℝ := Cf * sp_C0 * sp_C0 + Cf * sp_C0 * (gm_J cf).toReal
 
 /-- The box bound with the velocity radius capped at `1`: mass `≤ C ρ₁³ min(1,ρ₂)³`. -/
-lemma gm_box_min (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_box_min (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T)
     (v : ℝ) (hv : t₀ + v ∈ Icc (-pad / 2) (T + pad / 2)) (z' : Phase) (ρ1 ρ2 : ℝ)
     (h1 : 0 ≤ ρ1) (h2 : 0 ≤ ρ2) :
@@ -307,7 +307,7 @@ lemma gm_mesh_index (s l δ u : ℝ) (hs : 0 ≤ s) (hδ : 0 < δ) (hu : u ∈ I
     linarith
 
 /-- A hit at a time `u` gives, at the next mesh point, a position and velocity box about `z0`. -/
-lemma gm_hit_mesh (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma gm_hit_mesh (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (H : ℝ) (hHp : H ≤ pad / 8)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (z0 y : Phase) (s l B V δ u : ℝ) (hs : 0 ≤ s) (hl : 0 ≤ l)
     (hsl : s + l ≤ 3 * H) (hB : 0 < B) (hV : 0 < V) (hrV : B / 10 ≤ V) (hδ : 0 < δ)

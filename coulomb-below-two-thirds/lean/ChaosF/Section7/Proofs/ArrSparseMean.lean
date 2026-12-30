@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrSparseSections
 public import ChaosF.Section7.Proofs.ArrTubeMass
 
@@ -53,7 +54,7 @@ theorem arr_sparse_mean (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hs : s ∈ paddedWindow F.E.T pad := by
     have hp := h.env.data.pad_pos
     exact ⟨by linarith [h.ok.start,h.mem.1],by linarith [h.ok.stop,h.mem.2]⟩
-  have : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+  have : IsProbabilityMeasure μ := (dns_markLaw_facts h.env.data.toDensData s hs).1
   let A := D * l ^ 2 * scTau N * r ^ 2
   let B := D * l ^ 2 * scTau N * y ^ 2 * min 1 (u ^ 4)
   have hA : 0 ≤ A := by dsimp [A]; positivity

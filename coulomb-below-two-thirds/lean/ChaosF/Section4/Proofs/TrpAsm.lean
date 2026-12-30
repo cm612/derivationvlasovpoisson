@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpTop
 public import ChaosF.Section4.Proofs.MissPath
 public import ChaosF.Section4.Proofs.CappedMean
@@ -42,7 +43,7 @@ theorem trpM_meas (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCutof
     refine (hE.vel.cont).comp_continuous
       (f := fun x : ℝ × Phase × Phase => (k x.1, p x))
       ((show Continuous fun x : ℝ × Phase × Phase => k x.1 from hkc.comp continuous_fst).prodMk hp) fun x => ⟨?_, trivial⟩
-    exact RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back x.1).2
+    exact dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back x.1).2
   have hdx : Continuous (fun x : ℝ × Phase × Phase =>
       (I.path E back (k x.1) x.2.1).1 - (I.path E back (k x.1) x.2.2).1) := hp1.fst.sub hp2.fst
   have hA : Measurable (fun x : ℝ × Phase × Phase => (g x.2.1 x.2.2 * (charge N *
@@ -72,7 +73,7 @@ theorem trpM_bounded (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hχ : RadialCu
   set τ := ro_cl (I.from' back) (I.to' back) t
   set x := I.path E back τ z
   set y := I.path E back τ z'
-  have hτ : τ ∈ paddedWindow E.T pad := RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back t).2
+  have hτ : τ ∈ paddedWindow E.T pad := dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back t).2
   have hs : ‖E.s τ x - E.s τ y‖ ≤ 2 * Cf := by
     refine (norm_sub_le _ _).trans ?_
     linarith [hE.vel.norm_le hτ x,
@@ -309,8 +310,8 @@ theorem triple_sum_test_of (hχ : RadialCutoff χ) (T pad Cf cf a CK : ℝ) (ha 
     have hMm := trpM_meas (K := K) hE ht' hχ back hgm
     have ha' := (price_step_ends ht' back).1
     haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-      (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _
-        (RepulsiveChaos.stop_padded hE.data.toRepulsive ha')).1
+      (dns_markLaw_facts hE.data.toDensData _
+        (dns_stop_padded hE.data.toDensData ha')).1
     set μ := RepulsiveChaos.markLaw E.f (I.from' back) with hμ
     unfold trpFull trpCentredSum trpMeanSum trpT
     rw [← sum_add_distrib]

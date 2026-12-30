@@ -50,7 +50,7 @@ theorem cur_receiver_bker_event (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
   let U := fun z z' : Phase=>(1/L.I.h)*∫ t in Icc L.I.a L.I.b,K ((F.E.φ t L.I.a z).1-(F.E.φ t L.I.a z').1)
   obtain ⟨hUm,hUs,hUb,hUr⟩ := cur_receiver_average L P Bs T pad Cf cf Λ hF hL hh μ (1+D)
     (by positivity) hμ K hKm hKb hKs (M*r^(11/4:ℝ)) (by positivity)
-    (fun t ht x=>cur_receiver_cube_mass hF.env.data.toRepulsive (hwin t ht) r hrpos hr1 x)
+    (fun t ht x=>cur_receiver_cube_mass hF.env.data (hwin t ht) r hrpos hr1 x)
   have hsmall : (1+D)*(M*r^(11/4:ℝ))≤1/(N:ℝ) := by
     have H := hm N (by omega)
     rw [pow_zero,mul_one] at H

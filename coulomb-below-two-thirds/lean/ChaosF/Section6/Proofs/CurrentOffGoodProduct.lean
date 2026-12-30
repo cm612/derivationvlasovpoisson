@@ -26,7 +26,7 @@ theorem current_offgood_product (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ) (T pad C
   obtain ⟨hHprob,hOprob,hOunit,hpos⟩ := hdens F N s hN hS
   have hD : ∀ z,0 < F.hatDens N s z := fun z=>(hpos z).1
   obtain ⟨G,hGm,hGQ,Gh,hGh,hGhb,hGin⟩ := hQ
-  have hd : ChaosData T pad Cf cf F.E.f := by rw [←hS.time]; exact hS.env.data
+  have hd : BaseData T pad Cf cf F.E.f := by rw [←hS.time]; exact hS.env.data
   have hθT : F.θ≤T := by have h:=hS.ok.stop; rwa [hS.time] at h
   have hsI : s∈Icc (0:ℝ) T := ⟨hS.ok.start.trans hS.mem.1,hS.mem.2.trans hθT⟩
   have hpad := hd.pad_pos

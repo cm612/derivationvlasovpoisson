@@ -283,7 +283,7 @@ theorem dps_window (φ : ℝ → ℝ → Phase → Phase) (t₀ K C : ℝ) (Z : 
 /-- W2: one partner `i` of the recipient `j` is hit by the restarted cell test of `j`, at a time `u` of the cell
 `[st, st + ℓ]` with `u ≤ uj`. The restart of `j` (`rr_restart`) is the hypothesis `hz`; the numerical budgets
 `hBn` (position) and `hKn` (velocity) are proved in the set-up of `dp_short`. -/
-theorem dps_hit_one {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hCh : ChaosData T pad Cf cf f) (D : Block N)
+theorem dps_hit_one {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hCh : BaseData T pad Cf cf f) (D : Block N)
     (hD : D.Physical T pad f) (hpad : D.tf < pad) (hN : 2 ≤ N) (H : Entries N) (hH : H.IsHistory D)
     (uj : ℝ) (hyp : rb_Hyp D H uj) (huj : uj ∈ Icc 0 D.tf) (j : Fin N) (hjk : D.kind j ≠ Cls.secondary)
     (hje : uj ≤ H.entry D j) (z : Phase) (st ℓ B Ut K u : ℝ) (i : Fin N)

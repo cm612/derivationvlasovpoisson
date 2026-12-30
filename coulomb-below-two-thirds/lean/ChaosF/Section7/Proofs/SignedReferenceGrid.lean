@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicF
 public import ChaosF.Section7.Proofs.SignedTubeGrid
 public import RepulsiveChaos.Restart.Shell.Taylor.FlowLip
 
@@ -11,7 +12,7 @@ open Set
 the enlargement on the flow is a fixed factor, not an additional
 inverse power of the small radii. -/
 theorem signed_reference_tube_grid {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveChaos.RepulsiveData T pad C c f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {a h δ X V : ℝ}
     (ha : a ∈ paddedWindow T pad) (hh₀ : 0 ≤ h) (hh₁ : h ≤ 1)
     (hcov : Icc a (a+h) ⊆ paddedWindow T pad)
@@ -24,7 +25,7 @@ theorem signed_reference_tube_grid {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     (fun t z => φ t a z) (Icc a (a+h)) _ z hX hV
   intro t ht z w
   have hLag : t-a ∈ Icc (0:ℝ) h := ⟨sub_nonneg.mpr ht.1,by linarith [ht.2]⟩
-  have he := RepulsiveChaos.shell_flow_lip hf hφ ha hcov hh₀ z w (t-a) hLag
+  have he := dns_shell_flow_lip hf hφ ha hcov hh₀ z w (t-a) hLag
   rw [show a+(t-a)=t by ring] at he
   refine he.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (norm_nonneg _))
   have hC : 0 ≤ 1+C := by linarith [hf.C_pos]

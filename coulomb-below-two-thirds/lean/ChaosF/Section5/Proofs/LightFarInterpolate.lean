@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightFarShellEvent
 public import ChaosF.Section5.Proofs.LightFarShellLip
 
@@ -28,7 +29,7 @@ theorem light_far_slow_interpolate {χ : ℝ→ℝ} (hχ : RadialCutoff χ)
         (∑ j : Fin N,(A' (w j)-∫ z,A' z ∂μ))‖≤
         2*D*(1+logScale N^2+Cf)*lightMesh N/y^3 := by
   intro y μ A
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData b hb).1
   have hq : 0<charge N := by unfold charge; positivity
   have hNR : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
   have hCf := hE.data.C_pos

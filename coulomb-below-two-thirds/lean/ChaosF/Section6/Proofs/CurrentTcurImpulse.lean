@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CurrentTcurExtension
 public import ChaosF.Section6.Proofs.CurrentInputs
 public import ChaosF.Section6.Proofs.PiAdd
@@ -43,7 +44,7 @@ theorem current_tcur_impulse_deriv {N : ℕ} (F : Pred) (L : Restart N)
   have hcl : Continuous cl := continuous_const.max (continuous_id.min continuous_const)
   have hclm (t : ℝ) : cl t∈Icc s b := ⟨le_max_left _ _,max_le hsb (min_le_right _ _)⟩
   have hcle (t : ℝ) (ht : t∈Icc s b) : cl t=t := by unfold cl; rw [min_eq_left ht.2,max_eq_right ht.1]
-  have hField := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive cl hcl
+  have hField := dns_reference_clamped_field hE.data cl hcl
     (fun t=>hwin (hclm t))
   have hEc : ContinuousOn (fun t=>ChaosF.E F.E.f t (F.path L.I.a Zh i t).1) (Icc s b) := by
     have h := hField.comp_continuousOn (continuousOn_id.prodMk (hpath i).fst)

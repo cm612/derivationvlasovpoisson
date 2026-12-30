@@ -345,7 +345,7 @@ open scoped ENNReal
 
 theorem exterior_instantaneous_proof (χ ζ : ℝ → ℝ) (hχ : RadialCutoff χ) (hζ : Cutoff ζ) (δd δh : ℝ)
     (hexp : ExteriorExponents (100315 * eta) δd δh) (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t ∈ Icc 0 T, ∀ S : Finset (Fin N), ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
         let d := (N : ℝ) ^ (-δd)
         let Y := outRow (outForce χ ζ (coreRadius β N) d) f t Z S

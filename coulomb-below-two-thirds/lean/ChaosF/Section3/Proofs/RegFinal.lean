@@ -46,7 +46,7 @@ lemma rfin_Y_nonneg (D : Block N) (H : Entries N) {t : ℝ} (ht : 0 ≤ t) : 0 �
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => rg_F_nonneg D u i j
 
 /-- **The bounds for the regular particles** (L1766-1947): the clauses of `Entries.RegularBounds`, for every history. -/
-theorem regular_bounds_proof (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+theorem regular_bounds_proof (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.Physical T pad f → D.m₀ = m₀ → likelihoodScale N ≤ D.k → D.k ≤ CR * likelihoodScale N →
         RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → D.ForceTests f (CR * logScale N ^ m₁) CR →
           ∀ H : Entries N, H.IsHistory D → H.RegularBounds D f C c m := by
@@ -61,7 +61,7 @@ theorem regular_bounds_proof (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ (m
   obtain ⟨C3, hC3, N3, hE'⟩ := hE m₀ m₁ CR hCR
   obtain ⟨C4, hC4, N4, hS'⟩ := hS m₀ m₁ CR hCR
   obtain ⟨N5, hAl'⟩ := hAl m₀ m₁ CR hCR
-  -- the displacement of the pad: `2 sc eH N < pad/2` for large `N` (when `pad > 0`, which `ChaosData` gives)
+  -- the displacement of the pad: `2 sc eH N < pad/2` for large `N` (when `pad > 0`, which `BaseData` gives)
   obtain ⟨N6, hN6⟩ : ∃ N6 : ℕ, ∀ N : ℕ, N6 ≤ N → 0 < pad → 2 * sc eH N ≤ pad / 2 := by
     by_cases hp : 0 < pad
     · obtain ⟨N6, h⟩ := rg_pow_small eH 0 2 (pad / 2) (by norm_num [eH, eta]) (by norm_num) (by linarith)

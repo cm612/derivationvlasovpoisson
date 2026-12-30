@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpAbs
 public import ChaosF.Section2.Proofs.ImpCen
 
@@ -263,7 +264,7 @@ noncomputable def ii_W (V₀ q l : ℝ) : ℝ := V₀ + q ^ 2 * l ^ 2
 
 /-- The instance of the abstract bound for the centred impulse kernel `ic_Y` (`μ = markLaw f a`), for a symmetric set
 `S`, given any bound `V₀` on the row `L²` norms of `im_UI`.  Constants: `B = 2 ii_Bq`, `M = 2 ii_Mq`, `v = 4 ii_W`. -/
-theorem ii_instance_gen {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem ii_instance_gen {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q a c e : ℝ} (hε : 0 < ε) (hd : 0 < d)
     (hq : 0 < q) (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad)
@@ -286,7 +287,7 @@ theorem ii_instance_gen {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
                 2 * ii_Bq q d |e - c| * Q)) ^ 2) +
               Real.exp (-Q) * (3 * ((N : ℝ) * ((N : ℝ) * (2 * ii_Bq q d |e - c|)) ^ 2))) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hel : 0 < e - c := by linarith
   have hl : 0 < |e - c| := abs_pos.2 (ne_of_gt hel)
   have hq0 : 0 ≤ q := hq.le

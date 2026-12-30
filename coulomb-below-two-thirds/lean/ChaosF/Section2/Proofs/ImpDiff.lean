@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpDet
 
 /-! # Part F, Section 2: differences of the rows of the two cut-offs (file ImpDiff)
@@ -70,7 +71,7 @@ lemma rd_term_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff 
 /-- The difference of two cut-off rows at the clamped time, integrated over `uIoc a b`, is bounded by the
 sum over the sources of the integrals of `charge N * ‖K_d - K_r‖` at the unclamped time. -/
 theorem rd_rows {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
     {ε d r : ℝ} (hε : 0 < ε) (hd : 0 < d) (hr : 0 < r) {N : ℕ} (Z : Config N) (S : Finset (Fin N)) (i : Fin N) :
     ∫ u in uIoc a b, ‖outRow (outForce χ ζ ε d) f (ro_cl a b u) (fun j => φ (ro_cl a b u) a (Z j)) S i
@@ -180,7 +181,7 @@ lemma rdU_bound {N : ℕ} (ℓ : ℝ) (φ : ℝ → ℝ → Phase → Phase) (a 
 
 /-- The difference of two cut-off rows at the terminal restriction, integrated over `uIoc a b`. -/
 theorem rd_term {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b ℓ : ℝ} (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
     {ε d r : ℝ} (hε : 0 < ε) (hd : 0 < d) (hr : 0 < r) {N : ℕ} (hN : 0 < N) (Z : Config N)
     (S : Finset (Fin N)) (i : Fin N) {Cn : ℝ} (hCn0 : 0 ≤ Cn)
@@ -193,7 +194,7 @@ theorem rd_term {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) 
           - outForce χ ζ ε r ((φ u a (Z i)).1 - (φ u a (Z k)).1)‖) + Cn * r * |b - a| := by
   have hpad := hf.pad_pos
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a (iv_mem hpad ha)).1
+    (dns_markLaw_facts hf.toDensData a (iv_mem hpad ha)).1
   have hcb : Continuous (fun z => φ b a z) := ir_cont_z hφ (iv_mem hpad ha) (iv_mem hpad hb)
   have hcur : ∀ u, Continuous (fun z => φ (ro_cl a b u) a z) := fun u =>
     ir_cont_z hφ (iv_mem hpad ha) (iv_mem hpad (ro_mem_Icc ha hb u))

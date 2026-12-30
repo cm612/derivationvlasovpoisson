@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CoarseDispKernel
 public import ChaosF.Gen.EnvVel
 public import ChaosF.Section6.Proofs.VelBridge
@@ -18,7 +19,7 @@ theorem coarseField_continuousOn {F : Pred} {N : ℕ} (s : ℝ) (P : Prof) (Bs :
   obtain ⟨k,hkc,hki,hke,hc⟩ := coarse_kernel_path_meas s P Bs T pad Cf cf h hpad
   have hwin (u : ℝ) : k u ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [h.env.data.pad_pos,h.ok.start,(hki u).1],by linarith [h.env.data.pad_pos,h.ok.stop,h.ok.order,(hki u).2]⟩
-  have hfield := RepulsiveChaos.reference_clamped_field h.env.data.toRepulsive k hkc hwin
+  have hfield := dns_reference_clamped_field h.env.data k hkc hwin
   have hp : Continuous (fun u => F.E.φ (k u) s z) := hc.comp (continuous_const.prodMk continuous_id)
   have hmain := hfield.comp (continuous_id.prodMk hp.fst)
   refine hmain.continuousOn.congr ?_

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpBoundsK2
 public import ChaosF.Section4.Proofs.PrcProbB
 public import ChaosF.Section4.Proofs.TrpKer
@@ -76,7 +77,7 @@ lemma trp_pt_bound {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
           ‖(I.path E back s z).2 - (I.path E back s w).2‖ /
             max (trpRs E N) ‖(I.path E back s z).1 - (I.path E back s w).1‖ else 0)) := by
   have hsP : s ∈ paddedWindow E.T pad := by
-    rw [← hs]; exact RepulsiveChaos.stop_padded hE.data.toRepulsive (trp_clamp_mem ht back t).2
+    rw [← hs]; exact dns_stop_padded hE.data.toDensData (trp_clamp_mem ht back t).2
   have hr : 0 < trpRs E N := mul_pos hε (prc_powScale_pos _ hN1)
   have hrε : trpRs E N ≤ E.ε N :=
     mul_le_of_le_one_right hε.le (prc_powScale_le_one hN1 (j := -10350) (by norm_num))

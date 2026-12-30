@@ -155,7 +155,7 @@ lemma rw_real_sec {C₁ M₀ w E P5 X : ℝ} (hC : 0 ≤ C₁) (hM : 0 ≤ M₀)
 
 /-- **Item 6 (`rx_whole`)**: the impulse of the regular partners of `i` on `[0,u]`, for `u ≤ t` before the entry of `i`. -/
 theorem rx_whole (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f → D.tf < pad →
       D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → ∀ H : Entries N, H.IsHistory D →
       ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ i : Fin N, ∀ u : ℝ, u ∈ Icc 0 t → u ≤ H.entry D i →
         (D.kind i ≠ Cls.secondary → H.crossI D 0 u i ≤ sc (-c) N * (D.δ₀ i + H.Amax D u i)) ∧

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpAll
 
 /-! # Part F, Section 2: the clamped time, row bounds and the near-field mass (file ImpRows)
@@ -63,7 +64,7 @@ lemma ro_phi_cont {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ �
   (ro_joint hφ hpad ha hb).comp (Continuous.prodMk continuous_id continuous_const)
 
 /-- The mean field along the clamped time is continuous. -/
-lemma ro_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ro_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a b : ℝ}
     (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T) (z : Phase) :
     Continuous (fun u => E f (ro_cl a b u) (φ (ro_cl a b u) a z).1) := by
@@ -72,11 +73,11 @@ lemma ro_E_cont {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
   exact h
 
 /-- The mean field is bounded by `Cf` on the padded window. -/
-lemma ro_E_bound {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma ro_E_bound {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (x : Pos) : ‖E f t x‖ ≤ Cf := by
-  have h := hf.field_score_derivatives t ht (x, 0) 0 (by norm_num)
+  have h := hf.field_derivatives t ht (x, 0) 0 (by norm_num)
   simp only [norm_iteratedFDeriv_zero] at h
-  exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) h
+  exact h
 
 /-- The row of the exterior force is bounded by `16 N² + 2 Cf` on the clamped time, for `N⁻¹ ≤ d`. -/
 lemma ro_row_arith {N : ℕ} (hN : 2 ≤ N) {d Cf : ℝ} (hd : 0 < d) (hdN : (N : ℝ)⁻¹ ≤ d) (hCf : 0 ≤ Cf) :
@@ -134,7 +135,7 @@ lemma ro_pow5 {N : ℕ} (hN : 1 ≤ N) {Cf : ℝ} (hCf : 0 ≤ Cf) (hbig : 32 + 
 
 /-- Measurability in the clamped time of the row of the exterior force. -/
 lemma ro_row_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
     {ε d : ℝ} (hε : 0 < ε) {N : ℕ} (Z : Fin N → Phase) (S : Finset (Fin N)) (i : Fin N) :
     Measurable (fun u => outRow (outForce χ ζ ε d) f (ro_cl a b u) (fun j => φ (ro_cl a b u) a (Z j)) S i) := by
@@ -151,7 +152,7 @@ lemma ro_row_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ
 
 /-- Joint measurability of the terminal kernel in `(u, z')`. -/
 lemma ro_term_F_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
     {ε d ℓ : ℝ} (hε : 0 < ε) {N : ℕ} (z : Phase) :
     Measurable (fun p : ℝ × Phase => if ℓ < ‖(φ b a z).1 - (φ b a p.2).1‖ then
@@ -172,13 +173,13 @@ lemma ro_term_F_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff
 
 /-- Measurability in the clamped time of the terminal row. -/
 lemma ro_term_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T) (hb : b ∈ Icc (0 : ℝ) T)
     {ε d ℓ : ℝ} (hε : 0 < ε) {N : ℕ} (Z : Fin N → Phase) (S : Finset (Fin N)) (i : Fin N) :
     Measurable (fun u => outRowTerminal (outForce χ ζ ε d) f φ a b ℓ (ro_cl a b u) Z S i) := by
   have hpad := hf.pad_pos
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a (iv_mem hpad ha)).1
+    (dns_markLaw_facts hf.toDensData a (iv_mem hpad ha)).1
   have hF := ro_term_F_meas hχ hζ hf hφ ha hb (d := d) (ℓ := ℓ) hε (N := N) (Z i)
   have hint : Measurable (fun u => ∫ z', (if ℓ < ‖(φ b a (Z i)).1 - (φ b a z').1‖ then
       (charge N • outForce χ ζ ε d ((φ (ro_cl a b u) a (Z i)).1 - (φ (ro_cl a b u) a z').1)) else 0)
@@ -214,7 +215,7 @@ lemma ro_ite_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
 
 /-- The row of the exterior force is bounded by `N^5` on the clamped time. -/
 lemma ro_row_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) {N : ℕ} (hN : 2 ≤ N)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) {N : ℕ} (hN : 2 ≤ N)
     (hdN : (N : ℝ)⁻¹ ≤ d) (hbig : 32 + 2 * Cf ≤ (N : ℝ)) (u : ℝ) (Z : Fin N → Phase) (S : Finset (Fin N))
     (i : Fin N) (hu : u ∈ paddedWindow T pad) :
     ‖outRow (outForce χ ζ ε d) f u (fun j => Z j) S i‖ ≤ (N : ℝ) ^ 5 := by
@@ -259,14 +260,14 @@ lemma ro_row_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
 
 /-- The terminal row is bounded by `N^5` on the clamped time. -/
 lemma imp_term_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T)
     {ε d ℓ : ℝ} (hε : 0 < ε) (hd : 0 < d) {N : ℕ} (hN : 2 ≤ N)
     (hdN : (N : ℝ)⁻¹ ≤ d) (hbig : 32 + 2 * Cf ≤ (N : ℝ)) (u : ℝ) (Z : Fin N → Phase) (S : Finset (Fin N))
     (i : Fin N) :
     ‖outRowTerminal (outForce χ ζ ε d) f φ a b ℓ u Z S i‖ ≤ (N : ℝ) ^ 5 := by
   have hpad := hf.pad_pos
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a (iv_mem hpad ha)).1
+    (dns_markLaw_facts hf.toDensData a (iv_mem hpad ha)).1
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   set B : ℝ := (N : ℝ)⁻¹ * (16 / d ^ 2) with hB
   have hB0 : 0 ≤ B := by rw [hB]; positivity
@@ -319,7 +320,7 @@ lemma ro_alg (y ρ B : ℝ) (hy : 0 < y) : 2 * ((y ^ 2)⁻¹ * (ρ * (4 * y) ^ 3
 /-- Near-field mass: the difference of two cut-off kernels, integrated against the mark law of `a`
 and transported to `u`, is at most `C r`. The constant depends only on the data `Cf`, `cf`. -/
 theorem ro_near {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    ∃ C : ℝ, 0 < C ∧ ∀ {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
       {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ},
       a ∈ paddedWindow T pad → u ∈ paddedWindow T pad → ∀ {ε d r : ℝ}, 0 < ε → 0 < d → d ≤ r →
       ε ≤ d / 16 → ε ≤ r / 16 → ∀ x : Pos,
@@ -333,7 +334,7 @@ theorem ro_near {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ : 
   intro f hf φ hφ a u ha hu ε d r hε hd hdr hεd hεr x
   have hpad := hf.pad_pos
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f u) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive u hu).1
+    (dns_markLaw_facts hf.toDensData u hu).1
   have hr : 0 < r := lt_of_lt_of_le hd hdr
   obtain ⟨hJ1, hJ2⟩ := iu_J hd hdr
   set J := ⌈Real.logb 2 (r / d)⌉₊ with hJdef
@@ -396,7 +397,7 @@ theorem ro_near {T pad Cf cf : ℝ} (hCf : 0 < Cf) {χ ζ : ℝ → ℝ} (hχ : 
 /-- The rows of the exterior force at the clamped time are measurable and bounded by `N^5`, with a
 threshold `N₀` uniform in the flow, the field and the cut-off exponent `β`. -/
 theorem ro_rows {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ} :
-    ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
       {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {β : ℝ}, BetaRange β →
       ∀ {N : ℕ}, N₀ ≤ N → 2 ≤ N → ∀ {a b : ℝ}, a ∈ Icc (0 : ℝ) T → b ∈ Icc (0 : ℝ) T →
       ∀ {d : ℝ}, (N : ℝ)⁻¹ ≤ d → d ≤ 1 → coreRadius β N ≤ d / 16 →

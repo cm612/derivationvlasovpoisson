@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefClassDefs
 public import ChaosF.Section5.Proofs.CoefClassScales
 
@@ -22,7 +23,7 @@ theorem coef_class_cont {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hk : Continuous k := continuous_const.max (continuous_id.min continuous_const)
   have hkw (u : ℝ) : k u∈Icc (I.b-I.h) I.b := ⟨le_max_left _ _,max_le (by linarith) (min_le_right _ _)⟩
   have heq (u : ℝ) (hu : u∈Icc (I.b-I.h) I.b) : k u=u := by unfold k; rw [min_eq_left hu.2,max_eq_right hu.1]
-  have hField := RepulsiveChaos.reference_clamped_field hE.data.toRepulsive k hk (fun u=>hW (hkw u))
+  have hField := dns_reference_clamped_field hE.data k hk (fun u=>hW (hkw u))
   have hcfield : ContinuousOn (fun u=>ChaosF.E E.f u (E.φ u I.b x).1) (Icc (I.b-I.h) I.b) := by
     refine (hField.continuousOn.comp (continuous_id.continuousOn.prodMk (hC x).fst) (mapsTo_univ _ _)).congr ?_
     intro u hu; simp only [Function.comp_apply,id_eq,heq u hu]
@@ -72,8 +73,8 @@ theorem coef_class_pair {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env} {pad 
   have hFbound (u : ℝ) (hu : u∈Icc (I.b-I.h) I.b) :
     ‖F Kout u‖ ≤ charge N*‖Kout ((E.φ u I.b x).1-(E.φ u I.b y).1)‖+2*Cf*charge N := by
     have hfield : ‖ChaosF.E E.f u (E.φ u I.b x).1‖ ≤ Cf := by
-      have he := hE.data.field_score_derivatives u ((ordConnected_Ioo).out hcW hb hu) (E.φ u I.b x) 0 (by omega)
-      simpa only [norm_iteratedFDeriv_zero] using (le_trans (le_add_of_nonneg_right (norm_nonneg _)) he)
+      have he := hE.data.field_derivatives u ((ordConnected_Ioo).out hcW hb hu) (E.φ u I.b x) 0 (by omega)
+      simpa only [norm_iteratedFDeriv_zero] using he
     unfold F
     refine (norm_sub_le _ _).trans ?_
     rw [norm_smul,norm_smul,Real.norm_of_nonneg hq,Real.norm_of_nonneg (inv_nonneg.mpr (sub_nonneg.mpr hn.le))]

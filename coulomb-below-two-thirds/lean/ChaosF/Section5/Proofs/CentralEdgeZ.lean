@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.BallVisitEdgeEnvelope
 public import ChaosF.Section5.Proofs.CoefEnvelopeEvent
 
@@ -72,10 +73,10 @@ theorem central_z_envelope (T pad Cf cf CM : ℝ) (hpad : 0<pad) (hCf : 0<Cf) :
     change min 1 ((c*U x y)^2/(ell*tc))=min 1 ((c*U y x)^2/(ell*tc))
     rw [(hU x y).2]
   · intro x
-    have hbW : I.b∈paddedWindow E.T pad := RepulsiveChaos.stop_padded hE.data.toRepulsive (hET.symm ▸ htT)
+    have hbW : I.b∈paddedWindow E.T pad := dns_stop_padded hE.data.toDensData (hET.symm ▸ htT)
     have haW : I.b-scH N∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order],by linarith [ht.stop,hE.data.pad_pos,hET]⟩
     let μ := markLaw E.f I.b
-    haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hbW).1
+    haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hbW).1
     have hUi : Integrable (fun y=>U x y^2) μ := by
       have hmeas : Measurable (U x) := by
         change Measurable (Function.uncurry U) at hUm

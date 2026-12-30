@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.FrozenMeanFieldIntegral
 public import ChaosF.Section6.Proofs.FrozenMeanConcreteJets
 public import ChaosF.Section6.Proofs.FrozenMeanTimeJets
@@ -44,7 +45,7 @@ theorem frozen_concrete_field_integrals {F : Pred} {N : ℕ} (s t : ℝ) (z : Ph
   obtain ⟨hXj,_,_⟩ := frozen_left_path_time_meas s P Bs T pad Cf cf h z 0
   have hWin (u : ℝ) (hu : u∈Icc 0 F.E.T) : u∈paddedWindow F.E.T pad :=
     ⟨by linarith [h.env.data.pad_pos,hu.1],by linarith [h.env.data.pad_pos,hu.2]⟩
-  have hEJ := RepulsiveChaos.reference_clamped_field h.env.data.toRepulsive (RepulsiveChaos.tpClamp F.E.T)
+  have hEJ := dns_reference_clamped_field h.env.data (RepulsiveChaos.tpClamp F.E.T)
     (RepulsiveChaos.tpClamp_continuous _) (fun u => hWin _ (RepulsiveChaos.tpClamp_mem h.env.data.T_pos.le u))
   have hJoint : Continuous (Function.uncurry E₀) :=
     hEJ.comp (continuous_fst.prodMk hXj)
