@@ -22,6 +22,9 @@ structure ZstExperiment {α T : ℝ} {f : ℝ → Phase → ℝ} {F : ℕ → �
   hS : ∀ n, IsRieszParticleFlow α (S n)
   D : LinearisedData α T f
   W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0))
+  back : ∀ n (t : processTimeInterval T),
+    MeasurePreserving (backwardCharacteristic D.Φ t) (vlasovMeasure (F n) t)
+      (vlasovMeasure (F n) 0)
   res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T, HasSpectralResolution (A_t D.Ufam t)
 
 namespace ZstExperiment
@@ -115,11 +118,14 @@ theorem zst_experiment_of_joint {α T : ℝ} {f : ℝ → Phase → ℝ} {F : �
     (hf : FlatProfile α T f) (H : ZsbFamily α T f F (rieszField α f))
     (S : (N : ℕ) → ℝ → Config N → Config N) (hS : ∀ N, IsRieszParticleFlow α (S N))
     (D : LinearisedData α T f) (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
+    (hback : ∀ n (t : processTimeInterval T),
+      MeasurePreserving (backwardCharacteristic D.Φ t) (vlasovMeasure (F n) t)
+        (vlasovMeasure (F n) 0))
     (hj : ZsbJoint hf H S hS D W) :
     ∃ res : ∀ t : ℝ, t ∈ profileTimeInterval T → HasSpectralResolution (A_t D.Ufam t),
-      (⟨S, hS, D, W, res⟩ : ZstExperiment hf H).Joint := by
+      (⟨S, hS, D, W, hback, res⟩ : ZstExperiment hf H).Joint := by
   obtain ⟨res, hj⟩ := hj
-  let P : ZstExperiment hf H := ⟨S, hS, D, W, res⟩
+  let P : ZstExperiment hf H := ⟨S, hS, D, W, hback, res⟩
   refine ⟨res, ?_⟩
   change P.Joint
   letI := W.mΩ
