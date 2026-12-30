@@ -1,6 +1,9 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SignedUniform
+public import RieszChaos.ProofsB.Cut.SwitchAssembly
+public import RieszChaos.ProofsB.Cut.TripleAssembly
+public import RieszChaos.ProofsB.Cut.TrpSixComplete
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -138,9 +141,9 @@ theorem cut_micro_mixture
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (h0 : cut_E0) (h1 : cut_E1) (h2 : cut_E2)
-    (h3 : cut_transcost_input → cut_E3)
+    (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_E2 → cut_E4)
-    (h5 : cut_signed_rows → cut_E1 → cut_E2 → cut_E5)
+    (h5 : cut_E1 → cut_E2 → cut_triple_incident)
     (h6a : cut_signed_rows → cut_E1 → cut_E6a)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
@@ -154,7 +157,8 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have raw := h6b transport h0 (h3 htrans) (h4 h2) (h5 signed h1 h2) (h6a signed h1)
+  have triple := cut_triple_assembly (h5 h1 h2) (cut_triple_six_time_of_E1 signed h1)
+  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (h4 h2) triple (h6a signed h1)
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   exact cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
 
@@ -167,9 +171,9 @@ theorem cut_micro_of_sign
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid)
     (h0 : cut_E0) (h1 : cut_E1) (h2 : cut_E2)
-    (h3 : cut_transcost_input → cut_E3)
+    (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_E2 → cut_E4)
-    (h5 : cut_signed_rows → cut_E1 → cut_E2 → cut_E5)
+    (h5 : cut_E1 → cut_E2 → cut_triple_incident)
     (h6a : cut_signed_rows → cut_E1 → cut_E6a)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h7 : cut_signed_rows → cut_E1 → cut_E2 → cut_E7)
@@ -183,7 +187,8 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have raw := h6b transport h0 (h3 htrans) (h4 h2) (h5 signed h1 h2) (h6a signed h1)
+  have triple := cut_triple_assembly (h5 h1 h2) (cut_triple_six_time_of_E1 signed h1)
+  have raw := h6b transport h0 (cut_switch_assembly (h3 htrans)) (h4 h2) triple (h6a signed h1)
   have clipped := cut_clip_assembly h0 raw (h7 signed h1 h2) hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (h8c h0 clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
