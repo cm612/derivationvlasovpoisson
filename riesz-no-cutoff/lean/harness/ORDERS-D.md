@@ -2,7 +2,7 @@
 
 Team D reads this file at the start of every cycle and before every push. Reports: `riesz-no-cutoff/lean/harness/REPORTS-D.md`, on the branch `team-d/main`.
 
-## 2026-12-30 20:50 UTC — allocation: Corollary `cor:zero` (densities with zeros)
+## 2026-12-30 20:36 UTC — allocation: Corollary `cor:zero` (densities with zeros)
 
 **Goal.** The four open statements of `RieszChaos/Variants/ZeroDensity.lean`: `corollary_zero_tv`, `corollary_zero_contiguity`, `corollary_zero_process`, `corollary_zero_overlap`. Reference: `riesz-no-cutoff/Coulomb-subcritical-rev1.tex` L2045–2160 (statement and proof). `Riesz.tex` is not in scope. Nobody else works on these statements. Paths below are relative to `riesz-no-cutoff/lean/RieszChaos`.
 

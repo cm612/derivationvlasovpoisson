@@ -325,6 +325,6 @@ When a writer finishes: E8a and E8b (analytic part), then E8c and E8d, then E9. 
 
 **5. Report** (`REPORTS-C.md`, last entry of the session): the table C / E0–E9 as before (closed / conditional on which named hypothesis / open), and the list of the hypotheses which `cut_micro_of_sign` still has.
 
-## 2026-12-30 20:50 UTC — the reserve job `ZovMicro` goes to the new Team D
+## 2026-12-30 20:36 UTC — the reserve job `ZovMicro` goes to the new Team D
 
 A new Team D takes all of `corollary_zero` (`riesz-no-cutoff/lean/harness/ORDERS-D.md`), including `ZovMicro`: strike it from your list, and do not create files in `ProofsB/Zero/` or `ProofsB/ZeroSub/`. If you have already begun it, say so in REPORTS-C and push it: I hand it over. Everything else in the order of 20:05 stands. Team D uses your `cut_micro_of_sign` for the family F_N = (1-η_N) f + η_N g: keep density, symbol and generating field separated, and the bounds of the score as explicit parameters which enter polynomially.
