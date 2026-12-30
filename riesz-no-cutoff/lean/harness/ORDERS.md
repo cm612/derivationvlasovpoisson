@@ -949,3 +949,10 @@ You may import `Cut/CutMicroRows` and `Cut/TrialTransfer` (they import nothing o
 ## 2026-12-30 20:57 UTC — T5b goes to the main team; your member is free for `lemma_sign`
 
 We now prove the flow and score comparisons ourselves by a shorter route: along the characteristics of `fd N` one has d/dt log(fd N) = 0 and d/dt log f = (E^N − E)·∇_v log f = O(d), so no bound of ∇_x log f₀ is needed. Stop T5b, unless it is already complete: in that case push it at once and say so in REPORTS.md. All members then work on S11, `eq:transcost`, G1–G3, the forest integration and `lemma_sign`, in the general form ordered in the previous entry.
+
+## 2026-12-30 21:06 UTC — a new Team E takes `lemma_sign`; Team B keeps S10, S11 and `eq:transcost`
+
+T5b flow and field comparison, the weighted C¹ comparison and the cleaning of duplicate names are received: very useful, they end one of our jobs.
+1. **`lemma_sign` goes to a new Team E** (ORDERS-E.md): forest integration, C3, G1–G3, the final assembly, in the general form. If members have unpushed work on these items, push what compiles **within the hour** and write in REPORTS.md which files are only partial; then stop on them.
+2. **All your members now work on `eq:transcost`**: unconditional LT fields, B3 and B4 for the actual paths, `trpred`, `row_mean`, uniform `S11Input`, B6. Target: `cut_transport_at D` (`ProofsB/Cut/TrialTransfer.lean`), first for the score, then for every `D : CutTrial`. The order of 20:50 on a general symbol and density stays valid for this part.
+3. Team E pushes in its first hour a structure `SgcPath` (`ProofsB/SignCore/SgcDefs.lean`): the facts on the generating profile without positivity or score. Use it as hypothesis for new statements of S10 and S11; it will be on main as soon as I have checked it. Until then `BaseProfile` is acceptable if the proof uses only `hT`, `toC2`, `schwartz`, `field_boundedLipschitz` and the mass.
