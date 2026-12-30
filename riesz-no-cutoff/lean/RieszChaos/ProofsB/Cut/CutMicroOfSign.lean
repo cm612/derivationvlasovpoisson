@@ -7,12 +7,17 @@ public import RieszChaos.ProofsB.Cut.PairAssembly
 public import RieszChaos.ProofsB.Cut.TreeCases
 public import RieszChaos.ProofsB.Cut.VisitCases
 public import RieszChaos.ProofsB.Cut.RepCases
+public import RieszChaos.ProofsB.Cut.TriAll
 public import RieszChaos.ProofsB.Cut.TrpE5
 
 @[expose] public section
 namespace RieszChaos.ProofsB
 open Filter MeasureTheory Set
 open scoped Topology InnerProduct InnerProductSpace ENNReal
+
+def cut_E2_mixture : Prop :=
+  ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
+    (∀ N, D.a N = velocityScore (D.F N)) → cut_tri_restriction_input D
 
 def cut_coulomb : Prop :=
   ∀ {T : ℝ} {f : ℝ → Phase → ℝ}
@@ -144,7 +149,7 @@ theorem cut_micro_mixture
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
-    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2)
+    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
     (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
@@ -161,6 +166,7 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
+  have h2 := cut_tri_E2_of_mixture_conditional h2
   have h1 := cut_repeat_cases.mpr h1
   have h4 := cut_visit_cases h4
   have h6a := cut_tree_cases.mpr h6a
@@ -178,7 +184,7 @@ theorem cut_micro_of_sign
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid)
-    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2)
+    (h0 : cut_E0) (h1 : cut_E1_mixture) (h2 : cut_E2_mixture)
     (h3 : cut_transcost_input → cut_switch_edge_input)
     (h4 : cut_visit_mixture)
     (h5d : cut_triple_distinct_forest) (h5r : cut_triple_repeated_forest)
@@ -195,6 +201,7 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
+  have h2 := cut_tri_E2_of_mixture_conditional h2
   have h1 := cut_repeat_cases.mpr h1
   have h4 := cut_visit_cases h4
   have h6a := cut_tree_cases.mpr h6a
