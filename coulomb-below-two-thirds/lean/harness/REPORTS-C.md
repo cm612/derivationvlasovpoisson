@@ -3763,3 +3763,9 @@ Combined import of all 164 modules and 301 declaration audits passed after the m
 | E8b | Closed arithmetic | cut_discard_scale proves all three powers for both rows with .008 margin. Analytic projection and small-speed bounds open. |
 | E8c–d | Open | Coulomb and upper subcritical assembly. |
 | E9 | Conditional locality only | cut_history_local gives the last clause for history-based corrections with strict margin. General symbol estimates and rapid-tail reduction remain open. |
+
+### 2026-12-30 20:38 UTC — Skeleton and handover of the varying-density case
+
+First push was already current at a2484bb23. Merged main. Cut/CutMicroRows, CutMicroEnd and CutMicroOfSign at 55b51b755 compile. Independent audit checked the frozen signatures and the six E5 powers. The corrected testedVariationTs uses the start-time derivative. Only propext, Classical.choice and Quot.sound. The theorem is conditional. The score-only inputs cannot be applied directly to another symbol. The transfers to cut_signed_rows and cut_transport_rows are explicit obligations. The E5 and E7 proofs need joint forest versions of the isolated E1 and E2 bounds. Symbol midpoint locality asks for h/4 to retain a strict margin at the upper endpoint.
+
+20:36 handover to D. No files in Zero or ZeroSub were changed. The only mixture work is the CutMixture alternative of CutTrial. The law, symbol and generating flow are separate, and this alternative accepts a varying score and a flat generating profile. Polynomial parameter estimates and assembly for the family remain to be supplied. D can reuse the estimate for cut_clipped through cut_E8a.
