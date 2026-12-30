@@ -73,3 +73,27 @@ the product-law source remainder at fixed R and the terminal quadratic
 cutoff term. For arbitrary adjoint representatives, first compare on the
 f-product and transfer exceptional events by the coupling. Positivity
 of f on the whole phase space would be unjustified.
+
+## First gate ready, 2026-12-30 21:52 UTC
+
+`zsb_family` and `zsb_corollary` compile. Both print exactly propext,
+Classical.choice and Quot.sound. The family includes uniform decay of all
+orders, score and derivative bounds, transport by the field of f, C¹
+control of the field discrepancy and TV coupling. Row zero requires no
+positivity. The corollary proves the frozen combined conclusion under
+the following eight hypotheses in addition to the frozen data.
+
+| Layer | Status and remaining input |
+|---|---|
+| D-1 | Open, `ZsbKernelLimit`. The change of measure for HS kernels and the uniform lifted convergence criterion, including zero pairs, are proved. Concrete convergence and spectral limits remain. |
+| D-2 | Open, `ZsbBackward`. The previous operator and phase derivative reductions apply. |
+| D-3 | Open, `ZsbShells`. A weighted integrated shell bound is needed. |
+| D-4 | Open, `ZsbPairs`. The additional source is proved O(1/N) in product L¹ by `zsb_extra_L1`. The lower microscopic input and stopped comparison remain. |
+| D-5 | Open, `ZsbCLT`. Contiguity is proved conditional on the joint limit, via the empty test list. |
+| D-6 | Open, `ZsbProjection`. Projection and stopped fields remain. Removing the stop from the residual, projecting the empirical path, and transferring all three subcritical statements to f are proved. |
+| Coulomb | Conditional only on `ZsbCutCoulomb`, the first conjunct of `cut_micro_mixture`. |
+| Upper microscopic | Conditional only on `cut_upper_family`, its second conjunct. |
+
+`zsb_cut_mixture` and `zsb_cut_score` supply the required Team D inputs
+to these two conclusions. No additional heartbeat overrides or
+counterexamples. The frozen files are unchanged.
