@@ -25,4 +25,18 @@ theorem cut_swc_tail_scales (r : ScalesRow) (hr : IsSignScaleRow r) {N : ℕ} (h
   constructor <;> apply Real.rpow_le_rpow_of_exponent_le hx <;> rcases hr with rfl | rfl <;>
     norm_num [scalesRowSubcritical,scalesRowCoulomb]
 
+/-- The polynomial switch tail already includes the raw amplitude envelope. -/
+theorem cut_swc_polynomial_tail_scale (r : ScalesRow) (hr : IsSignScaleRow r) {N : ℕ}
+    (hN : 1 ≤ N) :
+    signm r N / signB r N * (N : ℝ)^(-6:ℝ) ≤
+      signRstar r N^(1+(r.d:ℝ))*(signB r N/(N:ℝ)) := by
+  have hx : (1:ℝ) ≤ N := by exact_mod_cast hN
+  have hx' : 0 < (N:ℝ) := zero_lt_one.trans_le hx
+  unfold signm signB signRstar lengthScale
+  rw [← Real.rpow_sub hx', ← Real.rpow_add hx', ← Real.rpow_mul hx'.le,
+    show (N:ℝ) ^ (-(r.b:ℝ)) / (N:ℝ) = (N:ℝ) ^ (-(r.b:ℝ)-1) by
+      rw [Real.rpow_sub hx', Real.rpow_one], ← Real.rpow_add hx']
+  apply Real.rpow_le_rpow_of_exponent_le hx
+  rcases hr with rfl | rfl <;> norm_num [scalesRowSubcritical,scalesRowCoulomb]
+
 end RieszChaos.ProofsB
