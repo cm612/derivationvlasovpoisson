@@ -47,3 +47,7 @@ Teams B and C now have only mixture inputs open in several estimates, and all of
 - What the proof uses of the law: independence, mass one, a bounded spatial density and rapid decay, all uniform in N. `CutMixture` gives them (F N ≤ g + η G∘Φ). What it uses of the field: the bounds of `SglField`. The force of the F N-mean differs from the field of g by O(N^{-2}): add this to the discrepancy; it is far below the thresholds.
 - It cannot be obtained by changing the law from g to F N: the total variation distance is of order Nη = 1/N, not smaller than every power.
 Then `cut_star_good_inverse`-type charts for `SgcPath` belong to Team C, and you go back to E-1 … E-5. If you have stopped, start again: the last commit on `team-e/main` is of 21:34.
+
+## 2026-12-30 22:54 UTC — for the restart after your pause
+
+The good event under the mixture law (`sgl_good` in the entry of 22:44) has gone to Team B, because you are paused: **do not do it**. Its name will be `mix_good_row` (`ProofsB/S3/MixGood*.lean`); take it as a named hypothesis until it is on main. When you restart: merge main, then E-1 … E-5 in your own order, and first the four inputs which do not depend on the mixture. Team C now has a finite forest chart with common good marks (`Cut/ForestMarked`, `ForestInverse`, `ForestDensity`): use it for E-5 instead of a new one.
