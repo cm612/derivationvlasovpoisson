@@ -3366,3 +3366,7 @@ Part B, M3.DriftRows. mthree_drift_rows hf hα hχ hΦ hC bounds the first two s
 ### 2026-12-30 15:17 UTC — Transport the shell force and score jet bounds through phase maps
 
 Part B, M3.PointCompose. PointCompose applies the composition estimates to the velocity score, the shell force and the centring field. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:17 UTC — Convert the drift envelope into the required real and extended integrals
+
+Part B, M3.DriftLiftRows. DriftLiftRows transfers the drift bounds by monotonicity for the pointwise dominated gradients. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
