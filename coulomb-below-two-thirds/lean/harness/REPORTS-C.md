@@ -3262,3 +3262,7 @@ At d06125046 the two wip-c texts match the staged proofs byte for byte. Keep the
 ### 2026-12-30 15:06 UTC — Prove joint regularity of the translated midpoint correction
 
 Part B, M3.JointShift. mthree_joint_shift hp hA works for any jointly C¹ primitive and vector shift on the profile strip. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:06 UTC — Control both marked velocity derivatives through order three
+
+Part B, M3.MarkVelocity. mthree_marked_velocity_jets hq sourceJ w bounds each restricted jet by the next joint jet, also for mixed marks. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
