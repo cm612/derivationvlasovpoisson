@@ -3446,3 +3446,7 @@ Part B, M3.SpatialScale. mthree_spatial_scale_jets bounds the rescaled phase jet
 ### 2026-12-30 15:25 UTC — Convert each integrated jet to the common moment envelope
 
 Part B, M3.MajorTime. mthree_major_scale hf hΦ hC hr hrh hh1 hs x y k costs (2h/r)^k for order k+1, uniformly through u=0. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Integrate uniformly controlled derivatives of the flow
+
+Part B, M3.FlowIntegral. mthree_flow_integral_norm transports uniform derivative bounds through a time integral. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
