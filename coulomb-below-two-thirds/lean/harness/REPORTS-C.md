@@ -3278,3 +3278,7 @@ Part B, M3.KernelFieldJets. mthree_field_jets_base hf hχ gains the full shell v
 ### 2026-12-30 15:07 UTC — Bound the velocity score and its first three derivatives
 
 Part B, M3.KernelScoreJets. mthree_score_jets hf uses the strong logarithmic derivatives, including the order-zero score itself. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Prove forward locality for two Vlasov frames
+
+Part B, M3.LocalFlow. mthree_frame_local hf hΦ hΨ hs hst ht he uses Gronwall on [s,t] only. It needs no agreement of the profiles outside this interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
