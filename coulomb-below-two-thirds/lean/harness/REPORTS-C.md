@@ -3338,3 +3338,7 @@ Part B, M3.WeightedSlice. mthree_weighted_slice preserves r+u at fixed u and req
 ### 2026-12-30 15:13 UTC — Bound integrated weighted rows uniformly at zero deficit
 
 Part B, M3.Weighted. mthree_weighted hf hα hα2 hθ hθ1 hχ hΦ permits any 0<θ<1 and costs r^(−θ) uniformly before d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:14 UTC — Absorb the fractional loss uniformly on the scale family
+
+Part B, M3.WeightedAbsorb. mthree_weighted_absorb chooses θ after η using the uniform power lower bound, giving r^(−θ) ≤ N^η. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
