@@ -177,3 +177,13 @@ D-5 now reduces to `ZscCovarianceModulus` and
 `ZscPairGridApproximation`. Bounded recentered tensor transfer is proved.
 D-6 has the first projection change and Dyson projection. No change of
 the hypotheses of `zsb_corollary`.
+
+## 22:36 UTC
+
+D-2. `zsb_small` proves the mean error of order R^(2d) from duration.
+The change of variables and the mean estimate use default heartbeats.
+`zsr_seed_weighted` uses 700000 locally. The duration assembly is in check.
+D-1. `zsb_generator_kernels` proves all the regularised-generator
+clauses including the common-space convergence at zeros. The spectrum
+of the limiting covariance still needs its Hilbert–Schmidt estimate.
+The propagator bounds and gap now require only 0 < T and linearised data.
