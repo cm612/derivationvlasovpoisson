@@ -3518,3 +3518,7 @@ Part B, M3.VelocityPrimitive. mthree_primitive_jets_actual hα hf hΦ hχ provid
 ### 2026-12-30 15:38 UTC — Derive the conditional drift input from the velocity bound
 
 Part B, M3.IntegralDrift. mthree_drift_pointwise_of_velocity hb hα hΦ hχ hC hv retains the initial kernel term in the h⁻¹ average. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:39 UTC — Keep the explicit correction in the conditional N9 theorem
+
+Part B, M3.ExplicitRaw. mthree_explicit_raw hf hframe K sc scData χ S hS raw proves all seven estimates for the same truncated observable as a function of the raw certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
