@@ -3382,3 +3382,7 @@ Part B, M3.PointBilinear. mthree_inner_jets transfers the pointwise derivative b
 ### 2026-12-30 15:19 UTC — Prove the two-visit spatial square bound directly
 
 Part B, M3.SpatialSquare. mthree_spatial_l2 hf hα hχ hΦ hK controls the integrated spatial envelope by C² h r^(−2+2d) in square mean without dividing by the time window. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:20 UTC — Control the linearised shell along smooth phase maps
+
+Part B, M3.PointShell. mthree_linearised_shell_jets combines the advected force difference, score and centring field with one constant for all orders through three. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
