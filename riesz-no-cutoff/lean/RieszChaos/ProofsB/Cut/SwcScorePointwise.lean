@@ -28,7 +28,7 @@ theorem cut_swc_score_pointwise (D : CutTrial) (hf : StrongProfile D.α D.T D.g)
       (∫⁻ Z, ENNReal.ofReal (cut_swc_edge D n s i j e u Z) ∂productLaw (D.F N) s N) ≤
         ENNReal.ofReal (C*(N : ℝ)^η*(L+Q*(a+u)^(-1+d))) := by
   obtain ⟨A,B,hA,hB,Hgood⟩ := cut_swc_weighted_good_edge D hf.toBaseProfile hF ha
-  obtain ⟨C,hC,HC⟩ := cut_swc_retained_full D hf hF hη
+  obtain ⟨C,hC,HC⟩ := cut_swc_retained_full D hf.toBaseProfile hF hη
   obtain ⟨E,hE,HE⟩ := cut_swc_rare_ordinary D hf.toBaseProfile hF ha (by norm_num : 0 < (1/20:ℝ)) 6
   let M := A*C+2*B*C+E
   refine ⟨M,by dsimp [M]; positivity,?_⟩
