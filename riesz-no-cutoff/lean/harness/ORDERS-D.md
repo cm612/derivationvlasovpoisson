@@ -57,3 +57,12 @@ In REPORTS-D: per job closed / conditional on which named hypothesis / open; the
 ## 2026-12-30 21:06 UTC — `cut_micro_mixture` exists; who provides its inputs
 
 `ProofsB/Cut/CutMicroOfSign.lean`: `cut_micro_mixture` and `cut_zov` (`ZovMicro`, α = 2), `cut_upper_family` (9-√51 ≤ α), for a family with `CutMixture α T g Φ F` (`CutMicroRows.lean`). Take these conclusions as named hypotheses in `zsb_corollary`, and prove that `zlgF` with `zovEta` satisfies `CutMixture`. Their remaining inputs are not yours: signed estimate for F N: Team E; transport estimate: Team B; the rest: Team C.
+
+## 2026-12-30 22:04 UTC — two inputs disappear; the chief orchestrator's writers take D-4
+
+The skeleton is good: the definitions were read, no objection. Your first six commits are on main, the later ones follow with the next batch. New allocation:
+1. **The microscopic lemma for α < 9-√51 is no longer needed as a separate proof.** The scale row of Team C has `d = 0.073` and uses only `d ≤ 2-α`, so its construction holds for all 1 < α ≤ 1.927. Team C removes the hypothesis `shortProofThreshold ≤ α` from `cut_upper_family`. Then `zsb_upper` gives `ZsbMicro` in the whole range.
+2. **D-3 (`ZsbShells`) is cancelled**, with the prefix `Zsi`: it served only the short proof. Do not work on it.
+3. **D-4 is taken by the chief orchestrator's own writers**: the implication from `ZsbBackward D F` and `ZsbMicro α T F S` to `ZsbApprox D F S`. Prefix `Zsp`, files in `ProofsB/ZeroSub/`. They use your `ZsbSource`, `ZsbCentre`, `ZsbRemove`. If you have unpushed work for D-4, push it now and say so in REPORTS-D.
+4. In `ZsbSkeleton` change `ZsbPairs` to `ZsbBackward D F → ZsbMicro α T F S → ZsbApprox D F S`, and take `cut_upper_family` without lower bound as the only microscopic input of the subcritical part (until Team C's commit is on main: a named hypothesis of the same form).
+5. Your jobs are now D-1, D-2, D-5, D-6, i.e. `ZsbKernelLimit`, `ZsbBackward`, `ZsbCLT`, `ZsbProjection`, and then the four frozen theorems. **D-2 first**: it is an input of all the others. The definition of `ZsbRegular` is now an interface with our D-4: changes of it are to be announced in REPORTS-D.
