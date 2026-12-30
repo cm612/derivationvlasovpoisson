@@ -3658,3 +3658,7 @@ Part B, Cut.SwitchPower. cut_switch_shell_power combines the dyadic estimate wit
 ### 2026-12-30 15:50 UTC — Bound the velocity weight on switch support
 
 Part B, Cut.SwitchSpeed. cut_switch_speed_weight uses the scale row and the geometric support restriction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Prove joint measurability of the predicted symbol
+
+Part B, Cut.CutSymbolMeas. cut_meas_predictedSymbol uses the measurable predicted paths for a general symbol. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
