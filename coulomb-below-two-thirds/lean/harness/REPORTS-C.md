@@ -3614,3 +3614,7 @@ Part B, Cut.CutPathMeas. cut_meas_predictedPath propagates joint measurability t
 ### 2026-12-30 15:48 UTC — Prove the insertion identity for ordered disjoint blocks
 
 Part B, Cut.Packing. cut_pack_insert counts each position of the new block and leaves the signed packing on its complement. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Charge each intersecting pair to a common label
+
+Part B, Cut.BlockMass. cut_pair_charge bounds the double sum by J, and cut_neighbours_le gives the 3√J bound for a single block. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
