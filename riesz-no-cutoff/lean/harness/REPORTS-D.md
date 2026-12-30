@@ -228,3 +228,11 @@ for the same array (including measurable HS reference representatives).
 There is no further stochastic grid hypothesis. Local limit 600000 in
 `ZscCanonicalPairs`. D-1 `zsb_defect_ordered` derives the full two-time
 covariance bound from an HS estimate on the integrated generator.
+
+## 22:47 UTC — limiting covariance proved
+
+`zsb_flat_hs`, `zsb_flat_covariance` and `zsb_kernels` now compile for
+1 < α < 2. This discharges the covariance and spectral hypotheses for
+the original f, including at zeros. D-5 needs only the reference kernel
+comparison from D-1. Remaining D-1 work is regularised propagation,
+its scalar traces and removing the cutoff.
