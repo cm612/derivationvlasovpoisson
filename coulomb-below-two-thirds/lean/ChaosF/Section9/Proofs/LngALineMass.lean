@@ -12,7 +12,7 @@ namespace ChaosF.Proofs
 open S3 S9 MeasureTheory Set
 open scoped ENNReal
 
-lemma lngA_line_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_line_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T) (z c : Phase) (H r V : ℝ)
     (hH : 0 ≤ H) (hr : 0 < r) (hV : 0 ≤ V) (hR : r ≤ H*V) :
     (RepulsiveChaos.markLaw f t₀ (lngA_line z c H r V)).toReal ≤

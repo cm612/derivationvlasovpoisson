@@ -127,14 +127,14 @@ theorem avg_shell_moments (T pad C c : ℝ) :
           min 1 (r+‖(E.φ (t+u) t z).2-(E.φ (t+u) t z').2‖) else 0))≤Cv*r := by
       rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hτ.le]
       exact hV E hE hT N (by omega) h2 t ht r hr (by linarith) z z'
-    obtain ⟨hm,hs,hz,hpt0,hrow0,_⟩ := gen_pc_piece_bounds (DensData.of_repulsive hrep)
+    obtain ⟨hm,hs,hz,hpt0,hrow0,_⟩ := gen_pc_piece_bounds hrep.toDensData
       (avg_vel_half hE.vel hsub) hPc hPo hPb hPs hflow hmap htW hcov
       hτ hτ1 hr hrτ hCv hv N (by omega) hw hw1
     have hpt : ∀ z z', |gen_pcI E.s E.f E.φ P t τ w z z'| ≤ M/r := fun z z' =>
       (hpt0 z z').trans (div_le_div_of_nonneg_right hM0 hr.le)
     have hrow : ∀ z, ∫ z', |gen_pcI E.s E.f E.φ P t τ w z z'| ∂(markLaw E.f t) ≤ M*τ*r := fun z =>
       (hrow0 z).trans (by nlinarith [mul_le_mul_of_nonneg_right hM0 (mul_nonneg hτ.le hr.le)])
-    haveI : IsProbabilityMeasure (markLaw E.f t) := (markLaw_facts hrep t htW).1
+    haveI : IsProbabilityMeasure (markLaw E.f t) := (dns_markLaw_facts hrep.toDensData t htW).1
     have hEq : gen_pcI E.s E.f E.φ K t τ w = fun z z'=>B*gen_pcI E.s E.f E.φ P t τ w z z' := by
       funext z z'
       rw [← mid_pcI_scale]

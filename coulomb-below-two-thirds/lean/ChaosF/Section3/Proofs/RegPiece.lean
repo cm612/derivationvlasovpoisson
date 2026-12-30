@@ -93,7 +93,7 @@ lemma rp_tail (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) (hN : 
     · nlinarith [hs'.1]
 
 /-- The relative velocity of two labels changes by at most `sc eUm / 100` before time `u`, for every pair. -/
-lemma rp_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 1 ≤ n)
+lemma rp_pair {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 1 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n) (D : Block n) (H : Entries n)
     (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (i j : Fin n) (hi : u ≤ H.entry D i) (hj : u ≤ H.entry D j) :
@@ -113,7 +113,7 @@ lemma rp_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 1 ≤
 
 /-- The partner `j` of `i` at time `u`, against the reference path of the mark `z` of `i`: positions within
 `3 ê (u - s) + b + b_j`, and relative speed at most `16 U`. -/
-lemma rp_meet {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hN : 2 ≤ n)
+lemma rp_meet {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hN : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (hab : 1 ≤ n ∧ 12 * sc eH n * sc ed0 n ≤ sc eb n ∧ 12 * sc eH n * sc (eD lStar) n ≤ sc (eB lStar) n ∧
       2 * sc eH n * sc eds n ≤ sc ebs n)
@@ -215,7 +215,7 @@ lemma rp_mem_live {N : ℕ} (O : Finset (Fin N)) (Q : Fin N → Prop) (j : Fin N
 /-- **Counting the partners** (`rc_piece`): for a window `[s, s']` of length `≈ 1/U`, the regular partners of `i` with
 relative velocity in `[U, 2U]` at time `0` are at most `5 C_R logScale N`. -/
 theorem rc_piece (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       ∀ H : Entries N, H.IsHistory D → ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ i : Fin N, i ∉ D.O →
       t ≤ H.entry D i → ∀ l : ℕ, ∀ U : ℝ, U = 2 ^ l * sc eUm N → U ≤ (N : ℝ) ^ 5 →

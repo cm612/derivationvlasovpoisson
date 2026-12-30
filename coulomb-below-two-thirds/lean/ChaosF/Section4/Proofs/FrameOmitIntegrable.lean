@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FrameOmitIntegralCore
 public import ChaosF.Section4.Proofs.FrameOmitPointwise
 public import ChaosF.Section4.Proofs.PointwiseContinuity
@@ -39,7 +40,7 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     fun x=>(omi_radial_norm hχ (E.K N) (scTau N) x).trans (omi_core_bound hE.cut he x)
   have hsub : Icc I.a I.b⊆Icc 0 E.T := fun _ hu=>⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩
   have hpad : Icc I.a I.b⊆paddedWindow E.T pad :=
-    fun _ hu=>RepulsiveChaos.stop_padded hE.data.toRepulsive (hsub hu)
+    fun _ hu=>dns_stop_padded hE.data.toDensData (hsub hu)
   have hscore (i : Fin N) : ContinuousOn (fun u=>E.s u (Z u i)) (Icc I.a I.b) :=
     (hE.vel.cont).comp
       (continuousOn_id.prodMk (hz i).continuousOn) (fun u hu=>⟨hpad hu,Set.mem_univ _⟩)

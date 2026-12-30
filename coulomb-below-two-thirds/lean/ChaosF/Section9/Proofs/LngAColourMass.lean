@@ -13,7 +13,7 @@ open MeasureTheory Set S3 S9
 open scoped ENNReal
 
 theorem lngA_colour_mass (T pad Cf cf : ℝ) :
-    ∃ Cv : ℝ, 0 < Cv ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ Cv : ℝ, 0 < Cv ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ t₀ ∈ Icc 0 T, ∀ H : ℝ, 4*H ≤ pad/2 →
         H ≤ 1/21 → ∀ τ, TubeGridOk φ t₀ H τ →
         (RepulsiveChaos.markLaw f t₀ {z | ∃ u, τ.Hit φ t₀ 17 u z}).toReal ≤ Cv * τ.mean := by

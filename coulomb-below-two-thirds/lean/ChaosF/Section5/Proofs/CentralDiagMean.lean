@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagTime
 public import ChaosF.Section5.Proofs.CentralDiagMeanArith
 public import ChaosF.Section5.Proofs.CoefEnvelopeEvent
@@ -22,7 +23,7 @@ theorem central_diag_mean (Bs : ℕ→ℝ) (T pad Cf cf A CM : ℝ) (hA : 1≤A)
   by_cases hCf : 0<Cf
   swap
   · exact ⟨1,one_pos,0,fun E hE=>(hCf hE.data.C_pos).elim⟩
-  obtain ⟨B,u₀,hB,hu₀,hH⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B,u₀,hB,hu₀,hH⟩ := dns_two_time_mass T pad Cf cf
   obtain ⟨Ns,hNs⟩ := visit_tau_small (min (pad/2) (u₀/2)) (lt_min (by positivity) (by positivity))
   obtain ⟨Cw,hCw,Nw,hw⟩ := visit_weight_parameters T pad Cf cf A hA
   let Cb := coarseMassK Cf cf
@@ -66,7 +67,7 @@ theorem central_diag_mean (Bs : ℕ→ℝ) (T pad Cf cf A CM : ℝ) (hA : 1≤A)
       (hsu : 0<u-s) (hsu' : u-s≤u₀) (hy : 0<y) (hx : 0<x) :
       CoulombCutoff.initialMeasure (E.f s) {w' | ‖w.1-w'.1‖≤y ∧ ‖(E.φ u s w).1-(E.φ u s w').1‖≤x}≤
         ENNReal.ofReal (B*min (min (y^3) (x^3)) (y^3*x^3/(u-s)^3)) := by
-    exact hH E.f (hET ▸ hE.data.toRepulsive) E.φ (hET ▸ hE.flow)
+    exact hH E.f (hET ▸ hE.data) E.φ (hET ▸ hE.flow)
       (fun s hs u hu=>im_map (hET ▸ hE.data) (hET ▸ hE.flow) hu hs)
       s (hET ▸ hs) u (hET ▸ hu) hsu hsu' w y x hy hx
   obtain ⟨K,hK,_,hKL⟩ := ie_K_exists hε hε1
@@ -78,7 +79,7 @@ theorem central_diag_mean (Bs : ℕ→ℝ) (T pad Cf cf A CM : ℝ) (hA : 1≤A)
     nlinarith [mul_le_mul_of_nonneg_right hβ (Real.log_nonneg hn1)]
   have hKL' : (K:ℝ)≤12*L := by linarith
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let P := fun w : Phase=>∫ s in (0:ℝ)..h,‖E.K N ((E.φ (t-s) t z).1-(E.φ (t-s) t w).1)‖
   let V := fun w : Phase=>∫ u in v₀..v,if im_R E.φ t z w (t+u)≤A*r then (1:ℝ) else 0
   let J := ∫ s in (0:ℝ)..h,∫ u in v₀..v,((r+s+u)^2)⁻¹

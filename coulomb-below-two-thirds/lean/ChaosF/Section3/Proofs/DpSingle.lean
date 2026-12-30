@@ -119,7 +119,7 @@ lemma dp_meas (D : Block N) (hD : D.Physical T pad f) (i j : Fin N) (ρ : ℝ) {
   exact hQ.inter hcl.measurableSet
 
 /-- **Single pair, displaced targets** (`dp_single`). -/
-theorem dp_single {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+theorem dp_single {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {t : ℝ} (ht0 : 0 ≤ t) (htf : t ≤ D.tf) (i j : Fin n)
@@ -269,7 +269,7 @@ theorem dp_single {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2
 
 /-- **Separation** (`dp_sep`): two labels, not secondary and not in the same group, which are close (`r ≤ sc eb`) before
 both entries, have initial relative speed at least `10 sc eU`. -/
-theorem dp_sep (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+theorem dp_sep (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad → H.IsHistory D →
       ∀ i j : Fin n, D.kind i ≠ Cls.secondary → D.kind j ≠ Cls.secondary → i ∉ D.grp j →
       ∀ u ∈ Icc 0 D.tf, u ≤ H.entry D i → u ≤ H.entry D j → D.r u i j ≤ sc eb n →

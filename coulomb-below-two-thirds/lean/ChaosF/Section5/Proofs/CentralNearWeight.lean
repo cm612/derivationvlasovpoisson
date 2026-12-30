@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralNearVisit
 
 @[expose] public section
@@ -23,7 +24,7 @@ theorem central_near_weight (T pad Cf cf A : ℝ) (hA : 1≤A) :
   by_cases hCf : 0<Cf
   swap
   · exact ⟨1,one_pos,0,fun E hE=>(hCf hE.data.C_pos).elim⟩
-  obtain ⟨B,u₀,hB,hu₀,hH⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B,u₀,hB,hu₀,hH⟩ := dns_two_time_mass T pad Cf cf
   obtain ⟨Ns,hNs⟩ := visit_tau_small (min (pad/2) u₀) (lt_min (by positivity) hu₀)
   let Cb := coarseMassK Cf cf
   have hCb : 0≤Cb := coarseMassK_nonneg Cf cf hCf.le
@@ -54,11 +55,11 @@ theorem central_near_weight (T pad Cf cf A : ℝ) (hA : 1≤A) :
       (hsu : 0<u-s) (hsu' : u-s≤u₀) (hy : 0<y) (hx : 0<x) :
       CoulombCutoff.initialMeasure (E.f s) {w' | ‖w.1-w'.1‖≤y ∧ ‖(E.φ u s w).1-(E.φ u s w').1‖≤x}≤
         ENNReal.ofReal (B*min (min (y^3) (x^3)) (y^3*x^3/(u-s)^3)) := by
-    exact hH E.f (hET ▸ hE.data.toRepulsive) E.φ (hET ▸ hE.flow)
+    exact hH E.f (hET ▸ hE.data) E.φ (hET ▸ hE.flow)
       (fun s hs u hu=>im_map (hET ▸ hE.data) (hET ▸ hE.flow) hu hs)
       s (hET ▸ hs) u (hET ▸ hu) hsu hsu' w y x hy hx
   let μ := markLaw E.f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let X := fun w : Phase=>if ‖z.1-w.1‖≤H then (1:ℝ) else 0
   let V := fun w : Phase=>∫ u in v₀..v,if im_R E.φ t z w (t+u)≤A*r then (1:ℝ) else 0
   obtain ⟨hX,hXV,hVi⟩ := central_near_hit_mean hE hB.le H2 htW hfuture hh hu hQ.lag hvτ hH' hr hA z

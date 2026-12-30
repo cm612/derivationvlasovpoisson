@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Gen.DensBasicF
+public import ChaosF.Gen.Defs
 public import ChaosF.Section2.ExteriorDefs
 public import RepulsiveChaos.Step.Exterior.Mean
 
@@ -238,21 +240,21 @@ lemma xt_out_sub_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutof
 /-- **(g)** mean field: `‖q ∫ ρ(y) outForce(x-y) dy - E(x)/(N-1)‖ ≤ C q (d + q)` with `q = 1/N`
 and `ρ` the spatial density of the datum at time `t`. -/
 theorem xt_mean_field {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (N : ℕ) (hN : 2 ≤ N) (x : Pos) :
     ‖(N : ℝ)⁻¹ • (∫ y : Pos, CoulombCutoff.spatialDensity f t y • outForce χ ζ ε d (x - y)) -
         ((N : ℝ) - 1)⁻¹ • E f t x‖ ≤
       (3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf) *
         (N : ℝ)⁻¹ * (d + (N : ℝ)⁻¹) := by
-  have hr := hf.toRepulsive
+  have hr := hf
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
     unfold RepulsiveChaos.ballVol
     exact measureReal_nonneg
-  have hmeas := RepulsiveChaos.spatial_measurable hr ht
-  have hρint := RepulsiveChaos.spatial_integrable hr ht
-  have hρnn := fun y : Pos => RepulsiveChaos.spatial_nonneg hr ht y
-  have hρle := fun y : Pos => RepulsiveChaos.spatial_le hr ht y
+  have hmeas := dns_spatial_measurable hr.toDensData ht
+  have hρint := dns_spatial_integrable hr.toDensData ht
+  have hρnn := fun y : Pos => dns_spatial_nonneg hr.toDensData ht y
+  have hρle := fun y : Pos => dns_spatial_le hr.toDensData ht y
   have hAint : Integrable (fun y : Pos =>
       CoulombCutoff.spatialDensity f t y • outForce χ ζ ε d (x - y)) := by
     refine Integrable.mono' (hρint.mul_const (16 / d ^ 2)) ?_ (Filter.Eventually.of_forall fun y => ?_)
@@ -261,7 +263,7 @@ theorem xt_mean_field {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutof
       exact mul_le_mul_of_nonneg_left (xt_out_le hχ hζ hε hd (x - y)).2 (hρnn y)
   have hEint : Integrable (fun y : Pos =>
       CoulombCutoff.spatialDensity f t y • CoulombCutoff.coulombKernel 1 (x - y)) :=
-    RepulsiveChaos.integrable_rho_coul hr ht x
+    dns_integrable_rho_coul hr.toDensData ht x
   have hEdef : E f t x = ∫ y : Pos, CoulombCutoff.spatialDensity f t y • CoulombCutoff.coulombKernel 1 (x - y) :=
     rfl
   have hdiff : (∫ y : Pos, CoulombCutoff.spatialDensity f t y • outForce χ ζ ε d (x - y)) -
@@ -303,9 +305,9 @@ theorem xt_mean_field {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutof
         3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf * d := by ring
     linarith
   have hEb : ‖E f t x‖ ≤ Cf := by
-    have h := hf.field_score_derivatives t ht (x, 0) 0 (by norm_num)
+    have h := hf.field_derivatives t ht (x, 0) 0 (by norm_num)
     simp only [norm_iteratedFDeriv_zero] at h
-    exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) h
+    exact h
   have hn : (2 : ℝ) ≤ N := by exact_mod_cast hN
   have hn0 : (N : ℝ) ≠ 0 := by linarith
   have hn1 : (N : ℝ) - 1 ≠ 0 := by linarith

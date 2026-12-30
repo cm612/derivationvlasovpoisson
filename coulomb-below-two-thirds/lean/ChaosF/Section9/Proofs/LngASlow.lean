@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngCSlowDet
 public import ChaosF.Section9.Proofs.LngASlowRare
 public import ChaosF.Section9.Proofs.LngAVisitOne
@@ -21,7 +22,7 @@ lemma lngA_reach_card {N : ℕ} (G : SimpleGraph (Fin N)) (i : Fin N)
   rw [Subsingleton.elim d d']
 
 theorem lngA_slow (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f →
+    ∃ Ca : ℝ, 0 < Ca ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
@@ -38,7 +39,7 @@ theorem lngA_slow (T pad Cf cf a : ℝ) (ha : 0 < a) :
   intro f hf φ hφ N hN₀ hN t₀ ht
   have hN1 : 1 ≤ N := by omega
   have hsmall := (h₂ N (by omega) hN).1
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)
   let _ : IsProbabilityMeasure (markLaw f t₀) := hν
   have hm : MeasurableSet (lngA_slow_edge φ t₀ N) :=
     lngA_meet_measurable T pad f φ hφ hpad hf.T_pos t₀ ht N (by linarith) _ _

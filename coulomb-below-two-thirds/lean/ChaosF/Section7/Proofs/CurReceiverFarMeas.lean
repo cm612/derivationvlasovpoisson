@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurReceiverFarInstant
 public import ChaosF.Section7.Proofs.CurReceiverBadTime
 public import ChaosF.Section7.Proofs.CurReceiverBadPrefix
@@ -52,7 +53,7 @@ theorem cur_far_row_meas {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs : �
       funext x; exact xt_out_factor _ _ _ _ _
     rw [he]
     exact (continuous_const.sub (hχ.smooth.continuous.comp (continuous_norm.div_const _))).smul (pi_core_continuous hF.env.cut hε)
-  have hfield := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive k
+  have hfield := dns_reference_clamped_field hF.env.data k
     (continuous_const.min (continuous_const.max continuous_id)) (fun t=>hwin _ (hk t))
   have hpair (j : Fin N) : Measurable (fun p : ℝ×Config N=>q • K ((path p i).1-(path p j).1)) := by
     have hpos : Measurable (fun p : ℝ×Config N=>(path p i).1-(path p j).1) :=

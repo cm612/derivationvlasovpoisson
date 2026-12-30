@@ -47,7 +47,7 @@ theorem coarse_hit_occupation (α τ r M : ℝ) (hτ : 0 < τ) (hr : 0 < r) (hM 
 
 /-- Absolute velocity drift from an issuing time in the short horizon. -/
 theorem coarse_abs_velocity_drift {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ Icc α (α+τ))
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (z : Phase) (t : ℝ) (ht : t ∈ Icc α (α+τ)) :
     ‖(φ t s z).2-z.2‖ ≤ C*τ := by
@@ -55,7 +55,7 @@ theorem coarse_abs_velocity_drift {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
       HasDerivAt (fun v => (φ v s z).2) (E f u (φ u s z).1) u :=
     (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt u (hφ.deriv s (hwin hs) u (hwin hu) z)
   have hbound (u : ℝ) (hu : u ∈ Icc α (α+τ)) : ‖E f u (φ u s z).1‖ ≤ C := by
-    have hh := hf.field_score_derivatives u (hwin hu) (φ u s z) 0 (by omega)
+    have hh := hf.field_derivatives u (hwin hu) (φ u s z) 0 (by omega)
     simp only [norm_iteratedFDeriv_zero] at hh
     linarith [norm_nonneg (score f u (φ u s z))]
   have hh := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -65,7 +65,7 @@ theorem coarse_abs_velocity_drift {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
   exact hh.trans (mul_le_mul_of_nonneg_left (abs_le.mpr ⟨by linarith [ht.1,hs.2],by linarith [ht.2,hs.1]⟩) hf.C_pos.le)
 
 theorem coarse_ref_hit_occupation {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ Icc α (α+τ)) (hτ : 0 < τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad)
     (z z' : Phase) (r U : ℝ) (hr : 0 < r) (hU : 0 < U)

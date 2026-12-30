@@ -42,7 +42,7 @@ theorem arr_hat_lift {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf a : ℝ}
     {G : Set (Config N)} (hG : SampleGood (2*a) 1 (productLaw F.E.f s N) G) :
     F.OffGood N s a (fun Zh ξ => shift Zh ξ ∈ G) := by
   have hT : F.θ ≤ T := by simpa only [h.time] using h.ok.stop
-  have hd : ChaosData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
+  have hd : BaseData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
   have hs : s ∈ Icc (0 : ℝ) T := ⟨h.ok.start.trans h.mem.1, h.mem.2.trans hT⟩
   have hw : s ∈ paddedWindow T pad := by
     simp only [paddedWindow, mem_Ioo]
@@ -56,11 +56,11 @@ theorem arr_hat_lift {P : Prof} {Bs : ℕ → ℝ} {T pad Cf cf a : ℝ}
     intro x hx
     apply hψ.support
     simpa only [Metric.mem_closedBall, dist_zero_right, not_le] using hx
-  obtain ⟨C, hC, hlip⟩ := log_lip_x T pad Cf cf
+  obtain ⟨C, hC, hlip⟩ := logLipX_const T Cf
   have hR := (od_scRf_bounds (show 1 ≤ N by have := h.two; omega)).1
   have hlog (z : Phase) (ξ : Pos) (hξ : ‖ξ‖ ≤ 1) :
       |Real.log (F.E.f s (z.1 - scRf N • ξ, z.2)) - Real.log (F.E.f s z)| ≤ C * scRf N :=
-    od_log_shift (hlip F.E.f hd s hs) hR hC z ξ hξ
+    od_log_shift (hlip F.E.f (by rw [← h.time]; exact h.env.logx) s hs) hR hC z ξ hξ
   have hD (z : Phase) : 0 < F.hatDens N s z :=
     (mul_pos (hg z) (Real.exp_pos _)).trans_le
       (od_H_bounds hψc hψcs hψ.nonneg (fun ξ hξ => hψ.support ξ hξ) hψ.one hgc hg hlog z).1

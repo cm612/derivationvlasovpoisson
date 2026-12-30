@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.GroupsDefs
 
 /-! # Part F, Section 3: the history of entries on a block (L1708-1800; node F-G14), definitions

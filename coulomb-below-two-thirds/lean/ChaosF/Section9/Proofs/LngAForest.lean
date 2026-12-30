@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAForestProb
 public import ChaosF.Section9.Proofs.LngAForestMass
 public import ChaosF.Section9.Proofs.LngCForestDet
@@ -53,7 +54,7 @@ lemma lngA_fvelocity_card (N m : ℕ) (hN : 2 ≤ N) :
   exact hV.trans (Nat.pow_le_pow_right (by omega : 0 < 2*N) (by omega))
 
 theorem lngA_list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D := by
   obtain ⟨γ,hγ,N₁,h₁⟩ := lngA_forest_prob (α := VisitTest × ℝ) (10*m+20) m₀ κ a hκ ha
@@ -70,7 +71,7 @@ theorem lngA_list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ :
   have hK : 1 ≤ K := Real.one_le_rpow (by exact_mod_cast (show 1 ≤ N by omega)) (by positivity)
   have hPK : P.Lv N = K := by unfold Pm.Lv K; rw [hPk]
   let ν := RepulsiveChaos.markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   letI : IsProbabilityMeasure ν := hν
   let Γ := lngA_fgrid φ t₀ N m
   let V := vc_vgrid (vc_eps N m) (vc_nn N m)

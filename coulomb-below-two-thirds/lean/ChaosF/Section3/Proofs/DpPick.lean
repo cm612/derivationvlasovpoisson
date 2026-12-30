@@ -195,7 +195,7 @@ lemma dpQ_mem (D : Block N) (H : Entries N) (j : Fin N) (uj b' : ℝ) (i : Fin N
 
 /-- **Choice of the dyadic triple** (`dp_pick`), with the level bounds and the separation as hypotheses (the
 caller supplies `hAm`, `hMx`, `hV` from the sampling bounds and `hSep` from `dp_sep`). -/
-theorem dp_pick {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) (hn : 2 ≤ N)
+theorem dp_pick {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) (hn : 2 ≤ N)
     (hsm : 8 * sc eds N + 4 * max Cf 0 * sc eH N ≤ 1 / 100 * sc eUm N)
     (D : Block N) (H : Entries N) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (j : Fin N) (hj : D.kind j ≠ Cls.secondary) {uj : ℝ} (huj : uj ∈ Icc 0 D.tf) (hje : uj ≤ H.entry D j)

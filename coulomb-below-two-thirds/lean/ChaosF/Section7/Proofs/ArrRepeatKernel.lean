@@ -13,7 +13,7 @@ open Set MeasureTheory S7
 open scoped ENNReal
 
 theorem arr_repeat_kernel {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) {s α a b θ : ℝ} (hs : s ∈ paddedWindow T pad)
     (hα : α ≤ a) (hab : a ≤ b) (hb : b ≤ θ) (hw : Icc α θ ⊆ paddedWindow T pad)
     (hsmall : Cf * (θ-α)^2 ≤ 1/4) (x y : Phase) (r R : ℝ) (hr : 0 < r) (hR : 0 < R) :

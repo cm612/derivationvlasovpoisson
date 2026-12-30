@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailChange
 public import ChaosF.Section7.Proofs.OutOTailFarScale
 
@@ -58,7 +59,7 @@ theorem out_o_tail_diff_mean (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
     unfold t T0
     positivity
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE hI (miss_from_mem hI b))).1
+    (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE hI (miss_from_mem hI b))).1
   have : IsProbabilityMeasure ν := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin N => μ))
   let R (p : Config N × Phase) := out_o_tail_Z E L.I b χ r w J p.1 p.2
   let D (p : Config N × Phase) := out_o_tail_Z E L.I b χ d w J p.1 p.2

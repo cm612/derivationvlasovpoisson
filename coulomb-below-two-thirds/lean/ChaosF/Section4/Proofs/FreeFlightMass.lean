@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.CoarseMass
 public import RepulsiveChaos.Step.Shapes.Moments
 
@@ -11,11 +12,11 @@ set_option backward.isDefEq.respectTransparency false
 /-- Free transport has the same uniform spatial ball-mass bound at
 every affine time, by translating the position fibre at fixed velocity. -/
 theorem free_ball_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (x : Pos) (u r : ℝ) (hr : 0 < r) :
     (RepulsiveChaos.markLaw f t) {z | ‖x-(z.1+u•z.2)‖ ≤ r} ≤
       ENNReal.ofReal (coarseMassK C c*r^3) := by
-  obtain ⟨hcont,hdec,_,_⟩ := RepulsiveChaos.repulsive_density_bounds hf.toRepulsive ht
+  obtain ⟨hcont,hdec,_,_⟩ := dns_repulsive_density_bounds hf.toDensData ht
   let S : Set Phase := {z | ‖x-(z.1+u•z.2)‖ ≤ r}
   have hS : MeasurableSet S := measurableSet_le (by fun_prop) measurable_const
   unfold RepulsiveChaos.markLaw CoulombCutoff.initialMeasure

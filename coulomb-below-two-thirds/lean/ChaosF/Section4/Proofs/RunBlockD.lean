@@ -19,7 +19,7 @@ open ChaosF ChaosF.S3
 
 /-- The conclusion of `groups_tests_proof` for the confidence `a` and the label bound `m₀` (the `∃ m₀` removed). -/
 def RunGroupsStmt (T pad Cf cf a : ℝ) (m₀ : ℕ) : Prop :=
-  ∃ Ca : ℝ, 0 < Ca ∧ ∀ K C₁ : ℝ, 0 < K → 1 ≤ C₁ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+  ∃ Ca : ℝ, 0 < Ca ∧ ∀ K C₁ : ℝ, 0 < K → 1 ≤ C₁ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
@@ -28,7 +28,7 @@ def RunGroupsStmt (T pad Cf cf a : ℝ) (m₀ : ℕ) : Prop :=
 /-- The conclusion of `forest_counts_proof` for `m`, `m₀` and the constant `γ₀`. -/
 def RunForestStmt (T pad Cf cf : ℝ) (m m₀ : ℕ) (γ₀ : ℝ) : Prop :=
   ∀ a K C₁ Λ₀ : ℝ, 0 < a → 0 < K → 1 ≤ C₁ → 0 < Λ₀ →
-      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (RepulsiveChaos.productLaw f t₀ N) G ∧ ∀ Z ∈ G,

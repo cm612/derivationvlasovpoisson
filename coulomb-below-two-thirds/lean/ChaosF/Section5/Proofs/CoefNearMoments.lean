@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefClassDefs
 
 @[expose] public section
@@ -35,7 +36,7 @@ theorem coef_near_kernel_moments {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : E
   have hA : 0 ≤ A := mul_nonneg hc.le (mul_nonneg (by unfold RepulsiveChaos.ballVol; positivity) (RepulsiveChaos.rhoBound_nonneg hCf.le))
   have hD : 0 < D := by unfold D; positivity
   have hL : 1 ≤ L := mid_logScale_one_le N hN
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t htW).1
   let U := fun x y=>c*coefNearAbs χ E N h d t x y
   have hUm : Measurable (Function.uncurry U) := measurable_const.mul (coef_near_abs_meas hχ hE hε hh htW hcW)
   have hWm : Measurable (Function.uncurry W) := measurable_const.min hUm

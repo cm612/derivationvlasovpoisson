@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.MidLinearExchangeRoot
 public import ChaosF.Section5.Proofs.BackTransfer
 public import ChaosF.Section5.Proofs.CentralCubeClips
@@ -44,11 +45,11 @@ theorem mid_clipN_isClip {ell ts : ℝ} (hell : 0<ell) (hts : 0≤ts) : IsClip e
 theorem mid_forward_imp {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ}
     (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (Z : ℝ→Config N) (i k : Fin N) :
     endImp I E false (fin I E Z false i) (fin I E Z false k)=I.imp E Z false i k := by
-  have ha := RepulsiveChaos.stop_padded hE.data.toRepulsive (show I.a∈Icc 0 E.T from ⟨ht.start,ht.order.trans ht.stop⟩)
-  have hb := RepulsiveChaos.stop_padded hE.data.toRepulsive (show I.b∈Icc 0 E.T from ⟨ht.start.trans ht.order,ht.stop⟩)
+  have ha := dns_stop_padded hE.data.toDensData (show I.a∈Icc 0 E.T from ⟨ht.start,ht.order.trans ht.stop⟩)
+  have hb := dns_stop_padded hE.data.toDensData (show I.b∈Icc 0 E.T from ⟨ht.start.trans ht.order,ht.stop⟩)
   have hcomp (u : ℝ) (hu : u∈Icc I.a I.b) (j : Fin N) :
       E.φ u I.b (fin I E Z false j)=I.ref E Z false u j := by
-    have hu' := RepulsiveChaos.stop_padded hE.data.toRepulsive (show u∈Icc 0 E.T from ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
+    have hu' := dns_stop_padded hE.data.toDensData (show u∈Icc 0 E.T from ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
     simpa only [fin,Step.ref,Step.from',Bool.false_eq_true,if_false,Env.bar] using hE.flow.comp u hu' I.b hb I.a ha (Z I.a j)
   unfold endImp Step.imp Step.from' Step.to'
   simp only [Bool.false_eq_true,if_false]

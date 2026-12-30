@@ -14,7 +14,7 @@ open S9 MeasureTheory Set Classical
 
 theorem lngB_attain (P : Pm) (hPC : 0 < P.C) (Cf : ℝ) (hCf : 0 < Cf) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ {T pad cf : ℝ} {f : ℝ → Phase → ℝ},
-      ChaosData T pad Cf cf f → ∀ D : Block N, Physical D T pad f → D.tf < pad →
+      BaseData T pad Cf cf f → ∀ D : Block N, Physical D T pad f → D.tf < pad →
       ForceTests P D f → ∀ H : Entries N, IsHistory D H →
       ∀ u ∈ Icc 0 D.tf, ∀ j, u ≤ entry D H j → ∀ x ∈ Icc xe xD, u ≤ att D H (sc x N) j →
         ‖(D.γ u j).2 - (D.bar u j).2‖ ≤ 4 * sc x N ∧

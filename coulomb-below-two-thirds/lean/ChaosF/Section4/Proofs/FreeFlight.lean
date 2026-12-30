@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FreeFlightMass
 public import ChaosF.Section6.Proofs.CoarseHitOccupation
 
@@ -44,13 +45,13 @@ theorem free_encounter_meas (U r lo hi : ℝ) :
 /-- Joint affine visit estimate for arbitrary centre flight, with relative
 speed bounded only on the candidate fibres. -/
 theorem free_visit_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
     (x v : Pos) (lo l r W : ℝ) (hl : 0 < l) (hr : 0 < r) (hW : 0 < W) :
     (RepulsiveChaos.markLaw f t) {z | ‖v-z.2‖ ≤ W ∧
       ∃ u ∈ Icc lo (lo+l), ‖(x+(u-lo)•v)-(z.1+u•z.2)‖ ≤ r} ≤
       ENNReal.ofReal (16*coarseMassK C c*(r^3+l*r^2*W)) := by
   let μ := RepulsiveChaos.markLaw f t
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t ht).1
   let g := fun z : Phase => volume {u ∈ Icc lo (lo+l) | ‖(x+(u-lo)•v)-(z.1+u•z.2)‖ ≤ 2*r}
   let V := {q : Phase × ℝ | q.2 ∈ Icc lo (lo+l) ∧
       ‖(x+(q.2-lo)•v)-(q.1.1+q.2•q.1.2)‖ ≤ 2*r}

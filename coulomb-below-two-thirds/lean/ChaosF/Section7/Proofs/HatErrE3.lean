@@ -151,7 +151,7 @@ theorem hte_E3 (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (χ : ℝ → �
       ‖ChaosF.E F.E.f u (F.path L.I.a (Z L.I.a) i u).1 - ChaosF.E F.E.f u (F.path L.I.a Zh i u).1‖ ≤
         Cf * ((1 + Real.exp (max 1 Cf)) * scRf N) := by
     intro u hu
-    have hl := ll_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1 (F.path L.I.a Zh i u).1
+    have hl := dns_E_lip hE.data (hwin u hu) (F.path L.I.a (Z L.I.a) i u).1 (F.path L.I.a Zh i u).1
     exact le_trans hl (mul_le_mul_of_nonneg_left (hsh_k i u hu) hCf.le)
   have hpt : ∀ u ∈ Icc L.I.a L.I.b,
       ‖(charge N • ∑ l ∈ Finset.univ.erase i, outForce χ F.E.ζ (F.E.ε N) (rr L) (F.rel L.I.a (Z L.I.a) i l u).1 -

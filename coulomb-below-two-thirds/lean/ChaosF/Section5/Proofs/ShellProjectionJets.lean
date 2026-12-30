@@ -12,7 +12,7 @@ open MeasureTheory Set Filter CoulombCutoff RepulsiveChaos
 through order three: all derivatives are moved to the spatial density,
 not the singularly scaled kernel. -/
 theorem shellProjection_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (t : ℝ) (ht : t∈Icc (-pad/2) (T+pad/2))
+    (hf : BaseData T pad C c f) (t : ℝ) (ht : t∈Icc (-pad/2) (T+pad/2))
     (K : Pos → Pos) (hKm : Measurable K) (R B : ℝ) (hR : 0≤R) (hB : 0≤B)
     (hK : ∀ y,‖K y‖≤B) (hSupp : ∀ y,R<‖y‖ → K y=0) :
     let D := C*(∫ v : Pos,Real.exp (-(c*‖v‖)))
@@ -62,7 +62,7 @@ theorem shellProjection_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
   have htp : t∈paddedWindow T pad := ⟨by linarith [ht.1,hf.pad_pos],by linarith [ht.2,hf.pad_pos]⟩
   have hEq : forceMean K f t = fun x=>∫ y,F y x ∂μ := by
     funext x
-    rw [cur_forceMean_shifted hf.toRepulsive htp K hKm B hK]
+    rw [cur_forceMean_shifted hf htp K hKm B hK]
     change (∫ y,F y x) = ∫ y in S,F y x
     rw [← integral_indicator measurableSet_closedBall]
     congr 1

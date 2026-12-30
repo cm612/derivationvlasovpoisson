@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.RegBootOwn
 
 /-! # Part F, Section 3: velocity identities and the far-field estimate for the bootstrap step (prefix `rbv_`)
@@ -136,7 +137,7 @@ lemma rbv_force_cont {D : Block N} (hD : D.Physical T pad f) (hN : 2 ≤ N) (j :
   exact ContinuousOn.smul (f := fun _ : ℝ => charge N) continuousOn_const hsum
 
 /-- The mean field along a continuous trajectory is continuous in time (joint continuity along the reference flow). -/
-lemma rbv_E_cont {t₀ tf : ℝ} (hC : ChaosData T pad Cf cf f) (hstart : t₀ ∈ Icc 0 T) (htf : 0 ≤ tf)
+lemma rbv_E_cont {t₀ tf : ℝ} (hC : BaseData T pad Cf cf f) (hstart : t₀ ∈ Icc 0 T) (htf : 0 ≤ tf)
     (hpad : tf < pad) (p : ℝ → Pos) (hp : ContinuousOn p (Icc 0 tf)) :
     ContinuousOn (fun s => E f (t₀ + s) (p s)) (Icc 0 tf) := by
   have hk : Continuous (fun s : ℝ => t₀ + max 0 (min s tf)) := by fun_prop
@@ -146,7 +147,7 @@ lemma rbv_E_cont {t₀ tf : ℝ} (hC : ChaosData T pad Cf cf f) (hstart : t₀ �
     have h2 : 0 ≤ max 0 (min s tf) := le_max_left _ _
     have hp0 : 0 < pad := lt_of_le_of_lt htf hpad
     exact ⟨by linarith [hstart.1], by linarith [hstart.2]⟩
-  have hG := RepulsiveChaos.reference_clamped_field hC.toRepulsive _ hk hmem
+  have hG := dns_reference_clamped_field hC _ hk hmem
   have hcomp : ContinuousOn (fun s => E f (t₀ + max 0 (min s tf)) (p s)) (Icc 0 tf) :=
     hG.comp_continuousOn (continuousOn_id.prodMk hp)
   refine hcomp.congr (fun s hs => ?_)
@@ -171,7 +172,7 @@ lemma rbv_vel_ftc {D : Block N} (hD : D.Physical T pad f) (hN : 2 ≤ N) (j : Fi
   exact (intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu.1 hcont hderiv hint).symm
 
 /-- The reference velocity is the time integral of the mean field at the reference position. -/
-lemma rbv_bar_ftc {D : Block N} (hD : D.Physical T pad f) (hpad : D.tf < pad) (hC : ChaosData T pad Cf cf f)
+lemma rbv_bar_ftc {D : Block N} (hD : D.Physical T pad f) (hpad : D.tf < pad) (hC : BaseData T pad Cf cf f)
     (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     (D.bar u j).2 - (D.bar 0 j).2 = ∫ s in (0 : ℝ)..u, E f (D.t₀ + s) (D.bar s j).1 := by
   have hsub : uIcc 0 u ⊆ Icc 0 D.tf := by
@@ -188,7 +189,7 @@ lemma rbv_bar_ftc {D : Block N} (hD : D.Physical T pad f) (hpad : D.tf < pad) (h
 
 /-- The velocity difference from the reference is the time integral of the force minus the mean field. -/
 lemma rbv_W_eq {D : Block N} (hD : D.Physical T pad f) (hpad : D.tf < pad) (hN : 2 ≤ N)
-    (hC : ChaosData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
+    (hC : BaseData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     (D.γ u j).2 - (D.bar u j).2 = ∫ s in (0 : ℝ)..u,
       (charge N • ∑ i ∈ Finset.univ.erase j, coreForce D.ζ D.ε ((D.γ s j).1 - (D.γ s i).1) -
         E f (D.t₀ + s) (D.bar s j).1) := by

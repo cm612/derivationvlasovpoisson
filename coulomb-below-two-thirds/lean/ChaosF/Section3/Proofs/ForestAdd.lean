@@ -25,7 +25,7 @@ structure FoTest (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) (N m' : ℕ
   U : τ.U = U₂
 
 theorem fo_add : ∃ κ : ℝ, 0 < κ ∧ ∀ (T pad Cf cf K K₁ : ℝ), 0 < K → 0 < K₁ → ∀ m' m₀ : ℕ,
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ β : ℝ, BetaRange β → ∀ n : ℕ, n < m₀ →
       ∀ parent : Fin n → Fin (n + 1), (∀ u, (parent u).val < u.val + 1) →

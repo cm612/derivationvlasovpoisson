@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurShiftVisitMeas
 
 @[expose] public section
@@ -37,7 +38,7 @@ theorem cur_shift_frozen_deriv_eq {F : Pred} {N : ℕ} (L : Restart N) (P : Prof
     dsimp [l] at hlow
     dsimp [u] at hhigh
     exact ⟨by linarith [hF.env.data.pad_pos],by linarith [hF.env.data.pad_pos]⟩
-  have hEc := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive clamp
+  have hEc := dns_reference_clamped_field hF.env.data clamp
     (continuous_const.min (continuous_const.max continuous_id)) hclamp
   have hE : ContinuousOn E W := by
     apply (hEc.continuousOn.comp (continuousOn_id.prodMk (hpath i).fst) (fun _ _=>mem_univ _)).congr
@@ -72,7 +73,7 @@ theorem cur_frozen_deriv_meas {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (B
       funext fun x=>xt_out_factor _ _ _ _ _
     rw [he]
     exact (continuous_const.sub (hχ.smooth.continuous.comp (continuous_norm.div_const _))).smul (pi_core_continuous hF.env.cut hε)
-  have hE := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive k
+  have hE := dns_reference_clamped_field hF.env.data k
     (RepulsiveChaos.tpClamp_continuous _) (fun u=>hwin _ (RepulsiveChaos.tpClamp_mem hF.env.data.T_pos.le u))
   let g := fun p : Config N×ℝ=>charge N • ∑ l∈(Finset.univ.erase i).erase j,K ((path p i).1-(path p l).1) -
     ChaosF.E F.E.f (k p.2) (path p i).1

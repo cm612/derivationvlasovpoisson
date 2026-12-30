@@ -42,7 +42,7 @@ lemma dpla_tri (x y z : Pos) : ‖x - y‖ ≤ ‖z‖ + ‖(x - y) - z‖ := by
     _ ≤ ‖z‖ + ‖(x - y) - z‖ := norm_add_le _ _
 
 /-- **The restarted partner test is hit by the recipient** (`dpla_hit`). -/
-theorem dpla_hit (hC : ChaosData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
+theorem dpla_hit (hC : BaseData T pad Cf cf f) (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (hN : 2 ≤ N) (H : Entries N) (hH : H.IsHistory D) (hyp : rb_Hyp D H D.tf)
     (i j : Fin N) (τ la a y U' Kc W : ℝ) (zf : Phase)
     (hτ0 : 0 ≤ τ) (hτtf : τ ≤ D.tf) (hla : la ≤ τ) (hτa : τ ≤ la + a)

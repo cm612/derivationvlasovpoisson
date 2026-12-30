@@ -75,7 +75,7 @@ lemma lngA_visit_constant {Cf M : ℝ} (hCf : 0 ≤ Cf) (hM : 0 ≤ M) :
       rw [hcoeff]
       exact mul_le_mul_of_nonneg_right (by linarith) (pow_nonneg hK0.le _)
 
-lemma lngA_visit_grid_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_visit_grid_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {H K M : ℝ} (hH4 : 4 * H ≤ pad / 2) (hH1 : H ≤ 1 / 21) (hK : 1 ≤ K) (hM0 : 0 ≤ M)
     (hM : ∫⁻ v : Pos, ENNReal.ofReal (Real.exp (-cf * ‖v‖)) ≤ ENNReal.ofReal M)

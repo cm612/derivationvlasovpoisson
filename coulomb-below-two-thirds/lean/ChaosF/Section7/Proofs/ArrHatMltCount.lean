@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrHatBase
 public import ChaosF.Section7.Proofs.ArrHatJoin
 public import ChaosF.Section7.Proofs.ArrHatAdj
@@ -187,7 +188,7 @@ theorem arr_hat_mlt_count (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   letI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f L.I.a) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   have hab : L.I.a ≤ L.I.b := hL.order
   -- the changing factors
   obtain ⟨Λ', hΛ'⟩ : ∃ Λ' : ℝ, Λ' = Ct' * Real.log (N : ℝ) ^ (mt : ℝ) := ⟨_, rfl⟩

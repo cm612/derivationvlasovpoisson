@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- Relative velocity variation on a visiting pair, for arbitrary independent
 marks and a fixed short reference horizon. -/
 theorem coarse_relative_velocity {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/8)
     (z z' : Phase) (r : ℝ) (hr : 0 ≤ r) (t : ℝ) (ht : t ∈ Icc α (α+τ))
@@ -32,7 +32,7 @@ theorem coarse_relative_velocity {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
   exact coarse_visit_velocity α τ r C hτ hr hf.C_pos.le hsmall x v a hx hv ha t ht hvisit t ht
 
 theorem coarse_slow_compare {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s α τ : ℝ} (hs : s ∈ paddedWindow T pad) (hτ : 0 < τ)
     (hwin : Icc α (α+τ) ⊆ paddedWindow T pad) (hsmall : C*τ^2 ≤ 1/8)
     (z z' : Phase) (r u : ℝ) (hr : 0 ≤ r) (hu : 0 ≤ u) (hscale : 2*C*τ*r ≤ u/4)

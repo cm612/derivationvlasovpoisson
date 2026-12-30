@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefClassExterior
 
 @[expose] public section
@@ -49,8 +50,8 @@ theorem coef_near_slice {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env} {pad 
   have hρ : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hE.data.C_pos.le
   calc
     _ ≤ ∫ y,RepulsiveChaos.rhoBound Cf cf * ψ (x-y) := integral_mono_of_nonneg
-      (ae_of_all _ fun y=>mul_nonneg (RepulsiveChaos.spatial_nonneg hE.data.toRepulsive ht y) (norm_nonneg _))
-      (hψi.const_mul _) (ae_of_all _ fun y=>mul_le_mul (RepulsiveChaos.spatial_le hE.data.toRepulsive ht y)
+      (ae_of_all _ fun y=>mul_nonneg (dns_spatial_nonneg hE.data.toDensData ht y) (norm_nonneg _))
+      (hψi.const_mul _) (ae_of_all _ fun y=>mul_le_mul (dns_spatial_le hE.data.toDensData ht y)
         (coef_near_force_bound hχ hE.cut hε hd (x-y)).2 (norm_nonneg _) hρ)
     _ = RepulsiveChaos.rhoBound Cf cf*(∫ y,ψ y) := by
       rw [integral_const_mul,integral_sub_left_eq_self (μ:=volume) ψ x]

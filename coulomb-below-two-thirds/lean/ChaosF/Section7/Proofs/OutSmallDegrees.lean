@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutSmallDegreeGrid
 public import ChaosF.Section7.Proofs.OutSmallClean
 public import ChaosF.Section7.Proofs.OutSmallRow
@@ -64,7 +65,7 @@ theorem out_small_degrees (T pad Cf cf a : ℝ) (ha : 0 < a) :
   let s := I.from' b
   have hs : s ∈ Icc 0 T := ⟨ht.start.trans (miss_from_mem ht b).1, (miss_from_mem ht b).2.trans ht.stop⟩
   let μ := RepulsiveChaos.markLaw E.f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s
     (miss_padded hE htE (miss_from_mem htE b))).1
   obtain ⟨hh, hh1, hd₀, hdh, _⟩ := miss_step_scales I hN2 hI
   have hn : (2 : ℝ) ≤ N := by exact_mod_cast hN2

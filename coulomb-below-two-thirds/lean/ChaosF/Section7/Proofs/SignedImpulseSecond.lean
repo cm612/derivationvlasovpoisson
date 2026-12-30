@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpEncSum
 
 @[expose] public section
@@ -12,7 +13,7 @@ open scoped ENNReal
 Unlike the vector integral, this majorant supports arbitrary subintervals
 and time weights bounded by one, without using cancellation. -/
 theorem signed_dyadic_envelope_square_explicit
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -30,7 +31,7 @@ theorem signed_dyadic_envelope_square_explicit
   obtain ⟨K, hK1, hK2, hK3⟩ := ie_K_exists hd hd1
   refine ⟨K,hK1,?_⟩
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (Ioc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hce' : c ≤ e := hce.le
@@ -85,7 +86,7 @@ theorem signed_dyadic_envelope_square_explicit
 
 /-- Existential form of the dyadic envelope moment. -/
 theorem signed_dyadic_envelope_square
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0 ≤ B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →

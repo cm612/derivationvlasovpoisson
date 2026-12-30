@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtSquare
 public import ChaosF.Section2.Proofs.ExtCond
 
@@ -201,20 +202,20 @@ lemma xs_norm_swap {χ ζ : ℝ → ℝ} (ε d : ℝ) (a b : Pos) :
   rw [← neg_sub a b, xt_out_odd, norm_neg]
 
 /-- Position marginal of `‖outForce‖` (row `L¹` mass), at any point `y`. -/
-lemma xs_mass_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_mass_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (y : Pos) :
     ∫ w : Phase, ‖outForce χ ζ ε d (y - w.1)‖ ∂(RepulsiveChaos.markLaw f t) ≤ xt_C1 Cf cf := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
     unfold RepulsiveChaos.ballVol
     exact measureReal_nonneg
-  have hρnn := fun x : Pos => RepulsiveChaos.spatial_nonneg hf.toRepulsive ht x
-  have hρle := fun x : Pos => RepulsiveChaos.spatial_le hf.toRepulsive ht x
-  have hρint := RepulsiveChaos.spatial_integrable hf.toRepulsive ht
-  have hρ1 := RepulsiveChaos.spatial_integral hf.toRepulsive ht
+  have hρnn := fun x : Pos => dns_spatial_nonneg hf.toDensData ht x
+  have hρle := fun x : Pos => dns_spatial_le hf.toDensData ht x
+  have hρint := dns_spatial_integrable hf.toDensData ht
+  have hρ1 := dns_spatial_integral hf.toDensData ht
   have hnO : Measurable (fun v : Pos => ‖outForce χ ζ ε d v‖) :=
     (xt_out_meas hχ hζ hε d).norm
   have hOB : ∀ v : Pos, ‖‖outForce χ ζ ε d v‖‖ ≤ 16 / d ^ 2 := by
@@ -262,19 +263,19 @@ lemma xs_mass_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
         linarith
 
 /-- Position marginal of `‖outForce‖²` (row `L²` mass), at any point `y`. -/
-lemma xs_sq_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_sq_row {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (y : Pos) :
     ∫ w : Phase, ‖outForce χ ζ ε d (y - w.1)‖ ^ 2 ∂(RepulsiveChaos.markLaw f t) ≤
       RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol * (d / 4)⁻¹) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
     unfold RepulsiveChaos.ballVol
     exact measureReal_nonneg
-  have hρnn := fun x : Pos => RepulsiveChaos.spatial_nonneg hf.toRepulsive ht x
-  have hρle := fun x : Pos => RepulsiveChaos.spatial_le hf.toRepulsive ht x
+  have hρnn := fun x : Pos => dns_spatial_nonneg hf.toDensData ht x
+  have hρle := fun x : Pos => dns_spatial_le hf.toDensData ht x
   have hgm2 : Measurable (fun v : Pos => ‖outForce χ ζ ε d v‖ ^ 2) :=
     ((xt_out_meas hχ hζ hε d).norm).pow_const 2
   have hgB2 : ∀ v : Pos, ‖‖outForce χ ζ ε d v‖ ^ 2‖ ≤ (16 / d ^ 2) ^ 2 := by
@@ -332,7 +333,7 @@ lemma xs_pair_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
   exact hP.comp hJ
 
 /-- Positivity of `C1` and of the variance constant `K`. -/
-lemma xs_C1_pos' {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) :
+lemma xs_C1_pos' {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) :
     0 < xt_C1 Cf cf := by
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
@@ -342,7 +343,7 @@ lemma xs_C1_pos' {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData
   unfold xt_C1
   linarith
 
-lemma xs_K_pos {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) :
+lemma xs_K_pos {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) :
     0 < xt_K Cf cf := by
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
@@ -366,13 +367,13 @@ lemma xs_int_sq {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) 
     exact pow_le_pow_left₀ (norm_nonneg _) (xt_out_le hχ hζ hε hd _).2 2
 
 /-- The mean-field term of the pair kernel: `|∫ q outForce_e(y - w) dμ(w)| ≤ q C1`. -/
-lemma xs_mean_bound {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_mean_bound {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (e : Fin 3) (y : Pos) :
     |∫ w : Phase, q * outForce χ ζ ε d (y - w.1) e ∂(RepulsiveChaos.markLaw f t)| ≤
       q * xt_C1 Cf cf := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hi : Integrable (fun w : Phase => q * ‖outForce χ ζ ε d (y - w.1)‖)
       (RepulsiveChaos.markLaw f t) :=
     (xt_int_out_norm hχ hζ hε hd (RepulsiveChaos.markLaw f t) y).const_mul q
@@ -390,13 +391,13 @@ lemma xs_mean_bound {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosD
   exact h1.trans (mul_le_mul_of_nonneg_left h2 hq)
 
 /-- Column `L¹` bound of the pair kernel: `∫ |U(z,z')| dμ(z) ≤ 2 C1 q`. -/
-lemma xs_col_L1 {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_col_L1 {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (e : Fin 3) (z' : Phase) :
     ∫ z : Phase, |xt_pairU χ ζ ε d q e (RepulsiveChaos.markLaw f t) z z'|
       ∂(RepulsiveChaos.markLaw f t) ≤ 2 * xt_C1 Cf cf * q := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hsw : ∀ z : Phase, ‖outForce χ ζ ε d (z.1 - z'.1)‖ = ‖outForce χ ζ ε d (z'.1 - z.1)‖ :=
     fun z => xs_norm_swap ε d z.1 z'.1
   have hpt : ∀ z : Phase, |xt_pairU χ ζ ε d q e (RepulsiveChaos.markLaw f t) z z'| ≤
@@ -434,13 +435,13 @@ lemma xs_col_L1 {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
     _ = 2 * xt_C1 Cf cf * q := by ring
 
 /-- Column `L²` bound of the pair kernel: `∫ U(z,z')² dμ(z) ≤ K q²/d`. -/
-lemma xs_col_L2 {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_col_L2 {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d q : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1) (hq : 0 ≤ q) (e : Fin 3) (z' : Phase) :
     ∫ z : Phase, (xt_pairU χ ζ ε d q e (RepulsiveChaos.markLaw f t) z z') ^ 2
       ∂(RepulsiveChaos.markLaw f t) ≤ xt_K Cf cf * q ^ 2 / d := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hrb : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le
   have hBv : 0 ≤ RepulsiveChaos.ballVol := by
     unfold RepulsiveChaos.ballVol
@@ -592,7 +593,7 @@ lemma xs_row_coord_bound (v : Pos) (e : Fin 3) (B : ℝ) (h : ‖v‖ ≤ B) : |
 
 /-- Row event for a source set `J` (receivers outside `J`): the centred row is bounded by
 `xs_CR (p q/d²)` outside a set of mass `exp(-A p)`. -/
-lemma xs_row_J {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_row_J {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {A : ℝ} (ha : 0 ≤ A) (hp1 : 1 ≤ likelihoodScale N)
@@ -649,7 +650,7 @@ lemma xs_U_meas {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) 
   exact h
 
 /-- The mean-field good event for one coordinate `e` and a source set `J`. -/
-lemma xs_GA {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_GA {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1) {N : ℕ} (hN : 2 ≤ N) {A : ℝ}
     (hQ : 2 ≤ A * likelihoodScale N) (Kg : ℝ) (hKP : XsMeanProp Kg) (e : Fin 3)
@@ -661,7 +662,7 @@ lemma xs_GA {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pa
           ∂(RepulsiveChaos.markLaw f t) ≤ xs_bound Kg N (A * likelihoodScale N)
             (2 * xt_C1 Cf cf * charge N) (xt_K Cf cf * charge N ^ 2 / d) (32 * charge N / d ^ 2) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hqpos : 0 < charge N := inv_pos.2 hNpos
   have hqnn : 0 ≤ charge N := hqpos.le
@@ -752,7 +753,7 @@ lemma xs_min_id {x B : ℝ} (h : |x| ≤ B) : min (x ^ 2) (B ^ 2 + 1) = x ^ 2 :=
 
 /-- Per coordinate and colouring: a bad set of mass at most `2 exp(-A p)` outside of which the
 coloured sum of squares of the pair kernel is at most `L`, on the row event. -/
-lemma xs_ce {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_ce {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1) {N : ℕ} (hN : 2 ≤ N) {A : ℝ}
     (hQ : 2 ≤ A * likelihoodScale N) (Kg : ℝ) (hKg : 0 ≤ Kg) (hKP : XsMeanProp Kg) (e : Fin 3)
@@ -767,7 +768,7 @@ lemma xs_ce {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pa
         ∑ i ∈ I, (∑ k ∈ J, xt_pairU χ ζ ε d (charge N) e (RepulsiveChaos.markLaw f t) (Z i) (Z k)) ^ 2
           ≤ xs_Lval Kg Cf cf A N (likelihoodScale N) (charge N) d := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hqpos : 0 < charge N := inv_pos.2 hNpos
   have hqnn : 0 ≤ charge N := hqpos.le
@@ -852,7 +853,7 @@ lemma xs_disj {N : ℕ} (c : Fin N → Bool) (S : Finset (Fin N)) :
 
 /-- Per colouring: a bad set of mass at most `7 exp(-A p)`, outside of which the sum over the
 three coordinates of the coloured sums of squares is at most `3 L`. -/
-lemma xs_bad_c {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_bad_c {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {A : ℝ} (ha : 0 ≤ A) (hp1 : 1 ≤ likelihoodScale N)
@@ -869,7 +870,7 @@ lemma xs_bad_c {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
             xt_pairU χ ζ ε d (charge N) e (RepulsiveChaos.markLaw f t) (Z i) (Z k)) ^ 2
           ≤ 3 * xs_Lval Kg Cf cf A N (likelihoodScale N) (charge N) d := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hdisj := xs_disj c S
   have hdisj' : ∀ k ∈ S.filter (fun k => c k = false),
       k ∉ Finset.univ.filter (fun i => c i = true) := fun k hk hkI => hdisj k hkI hk
@@ -1078,7 +1079,7 @@ lemma xs_Lval_nonneg {Kg Cf cf A n p q d : ℝ} (hKg : 0 ≤ Kg) (hA : 0 ≤ A) 
 
 /-- Total coloured bound: outside a set of mass `7 exp(-(a+2)p)`, the sum of squared centred row
 sums is at most `16 (3L + δ Sup)`. -/
-lemma xs_total {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xs_total {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {a : ℝ} (ha : 0 ≤ a) (hp1 : 1 ≤ likelihoodScale N)
@@ -1096,7 +1097,7 @@ lemma xs_total {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
             (3 * ((N : ℝ) * ((N : ℝ) * (32 * charge N / d ^ 2)) ^ 2))) := by
   classical
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hA0 : 0 ≤ 2 * a + 4 := by linarith
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hqnn : 0 ≤ charge N := (inv_pos.2 hNpos).le

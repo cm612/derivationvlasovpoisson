@@ -69,7 +69,7 @@ lemma ec_theta_zero_of_far {Wr : ℝ} (hWr : 0 < Wr) {c w : Phase} (h : 10 * Wr 
 /-- The value of the test function at the entry time of a label of `before α` is the integral over `[0, t_α]` of
 the derivatives of the labels entered strictly before the time. -/
 lemma ec_piece {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) {α : ℕ} (hα : α < H.len) {jα : Fin N}
     (hjα : jα ∈ D.grp (H.rep α)) {i : Fin N} (hi : i ∈ H.before D α) :
     ec_theta ((sc eWr N)⁻¹ • (Sparse.mark (sc eH N) 0 (H.time α) (D.γ (H.time α) i) - Sparse.mark (sc eH N) 0 0 (D.γ 0 jα)))
@@ -154,7 +154,7 @@ lemma ec_cur_eq {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physi
 `jα`, the sum over the labels of `before α` of the test functions at `t_α` is at least one, and it is the integral over
 `[0, t_α]` of the sum of the derivatives over the labels entered by the time `u`. -/
 lemma ec_one_le_int {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100)
     (hN1 : 10 * sc ehe N ≤ sc eH N * sc eWr N / 100) {α : ℕ} (hα : α < H.len) {jα : Fin N}
     (hjα : jα ∈ D.grp (H.rep α)) (hEnc : Entries.EncRule D (H.before D α) (H.time α) jα) :

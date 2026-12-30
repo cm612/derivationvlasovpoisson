@@ -21,7 +21,7 @@ lemma lngA_box_measurable (r V : ℝ) :
   exact ((isClosed_le hx continuous_const).inter (isClosed_le hv continuous_const)).measurableSet
 
 theorem lngA_box_cost_sharp (T pad Cf cf : ℝ) (m₀ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
         RepulsiveChaos.markLaw f t₀ {z |
@@ -68,7 +68,7 @@ theorem lngA_box_cost_sharp (T pad Cf cf : ℝ) (m₀ : ℕ) :
   exact mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg hn.le _)
 
 theorem lngA_box_cost (T pad Cf cf : ℝ) (m₀ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z' : Phase,
         RepulsiveChaos.markLaw f t₀ {z |
@@ -86,7 +86,7 @@ theorem lngA_box_cost (T pad Cf cf : ℝ) (m₀ : ℕ) :
 
 /-- The launch box in the orientation of the ordered-pair witness relation. -/
 theorem lngA_launch_box (T pad Cf cf : ℝ) (m₀ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ N : ℕ, 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ z : Phase,
         RepulsiveChaos.markLaw f t₀ {y |

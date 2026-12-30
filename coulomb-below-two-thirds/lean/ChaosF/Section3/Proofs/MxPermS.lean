@@ -8,7 +8,7 @@ public import ChaosF.Section3.Proofs.CpCapB1
 /-! # Part F, Section 3: the sources of the permanent test (FILE MxPermS, prefix `mxa_`)
 
 `mxa_src_cd`: the family of sources `mx_Src` of the window (the reference path `X̄_j` continued after the stop
-`σ_j`, its velocity `V̄_j`), with the `ChaosData` hypothesis needed for the continuity of the reference acceleration.
+`σ_j`, its velocity `V̄_j`), with the `BaseData` hypothesis needed for the continuity of the reference acceleration.
 `mxa_prov`: the provision `C Lg |e| ≤ |v|` before the stop, near the particle. -/
 
 @[expose] public section
@@ -19,9 +19,9 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 
 variable {N : ℕ}
 
-/-- The sources on `[0,t]` with the stops `σ j ∈ [0,t]`, with the `ChaosData` hypothesis which gives the
+/-- The sources on `[0,t]` with the stops `σ j ∈ [0,t]`, with the `BaseData` hypothesis which gives the
 continuity of the reference acceleration `E f (t₀+u) (X̄_j u)` along the path. -/
-lemma mxa_src_cd {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) (D : Block N)
+lemma mxa_src_cd {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) (D : Block N)
     (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (t : ℝ) (ht : t ≤ D.tf) (σ : Fin N → ℝ) (hσ : ∀ j, 0 ≤ σ j ∧ σ j ≤ t) (S : Finset (Fin N)) :
     mx_Src t S (S.image σ) (fun j u => mx_X D (σ j) j (max u 0)) (fun j u => (D.bar (max u 0) j).2)

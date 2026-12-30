@@ -86,7 +86,7 @@ theorem witness_count (w m : ℕ) (C₀ κ a : ℝ) (hC₀ : 0 < C₀) (hκ : 0 
 
 /-- **The uniform counts of visits** at one time, with a small erased set (L10376-10400), for all labels. -/
 theorem tube_counts (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
-    ∃ Ca : ℝ, 0 < Ca ∧ ∃ mc N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
+    ∃ Ca : ℝ, 0 < Ca ∧ ∃ mc N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ Er : Finset (Fin N), (Er.card : ℝ) ≤ Ca * likelihoodScale N ∧
         ∀ P : Pm, P.m = m → P.mc = mc → 1 ≤ P.C → TubeCounts P φ t₀ Z Er (fun _ => True) 1 :=
   ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m
@@ -94,7 +94,7 @@ theorem tube_counts (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
 /-- **The launch tests**: outside an exceptional event there is a union `O` of groups with `≤ C_a p` labels such that the launch and the source tests hold for every larger union of groups.  `m₀` and `C_a` do not depend on `CR` nor `κ`. -/
 theorem launch_tests (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
     ∃ m₀ : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ κ CR : ℝ, 0 < κ → κ ≤ 1 / 100000 → 1 ≤ CR → ∃ mc : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ,
-      ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.mc = mc → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.mc = mc → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
         ∀ β : ℝ, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
           ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
             ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.β = β → D.k = k → D.γ 0 = Z → Closed D O ∧ (O ⊆ D.O → Closed D D.O → LaunchTests P D ∧ SourceTests P D) :=
@@ -102,21 +102,21 @@ theorem launch_tests (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
 
 /-- **The tests for prescribed lists**, one and two visits and velocity restrictions (L10150-10204, L10640-10690). -/
 theorem list_visits (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
         (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → OneVisit P D ∧ TwoVisit P D ∧ VelVisit P D :=
   ChaosF.Proofs.lngA_list_visits T pad Cf cf a ha m₀ m κ hκ
 
 /-- The tests for pairs: a slow partner, a source from a list, a source near a centre (L10812-10960). -/
 theorem list_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
         (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → PartnerVisit P D ∧ SourceVisit P D ∧ CentreVisit P D :=
   ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ
 
 /-- **The rooted forest estimate** at the longer scales (L11010-11030); `γ` does not depend on `CR`. -/
 theorem list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D :=
   ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ

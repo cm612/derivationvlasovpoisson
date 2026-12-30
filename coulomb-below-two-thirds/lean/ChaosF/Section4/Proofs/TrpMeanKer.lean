@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpTop
 public import ChaosF.Section4.Proofs.TrpBounds
 public import ChaosF.Section4.Proofs.TrpAsm
@@ -72,7 +73,7 @@ theorem trpKer_meas {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
     Measurable (fun x : Phase × Phase => trpKer I E χ K back g x.1 x.2) := by
   have hM := trpM_meas hE ht hχ back hg (K := K)
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   have hD := trpD_meas (μ := RepulsiveChaos.markLaw E.f (I.from' back)) hM
   have hPK := trpPK_meas hE I ht χ hχ back hN hbig hRN hh
   have hDq : Measurable fun q : (Phase × Phase) × ℝ =>
@@ -267,7 +268,7 @@ theorem trpKer_mean_bias (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
   rcases hh0.eq_or_lt with h0 | hpos
   · simp [trpKer, ← h0]
   · haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-      (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+      (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
     have hR := (trp_dflat_facts hN2).2
     have hd := (trp_dflat_facts hN2).1
     have hε : 0 < E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _

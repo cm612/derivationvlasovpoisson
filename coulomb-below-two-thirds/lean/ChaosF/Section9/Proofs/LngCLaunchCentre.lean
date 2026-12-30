@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngALineMass
 public import ChaosF.Section9.Proofs.LngCLaunchOne
 public import ChaosF.Section9.Proofs.TubeCounts
@@ -15,7 +16,7 @@ open MeasureTheory Set Classical S3 S9
 
 /-- A common exceptional set suffices for the source centre test. -/
 theorem lngC_launch_centre (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
-    ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+    ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
           ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ (2 * a + 2) * likelihoodScale N ∧
@@ -47,7 +48,7 @@ theorem lngC_launch_centre (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
   have hHpad : 2 * H < pad := by linarith [h₂ N (by omega)]
   obtain ⟨hrV, hmass, hscales⟩ := h₁ N (by omega) hN
   let ν := RepulsiveChaos.markLaw f t₀
-  obtain ⟨hν, hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν, hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   let _ : IsProbabilityMeasure ν := hν
   let Γ := lngA_centre_grid N (m + 1)
   let A (σ : ↥Γ × ↥Γ) := lngA_line σ.1.1 (H • σ.2.1.1, σ.2.1.2) H r V

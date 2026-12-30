@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurShiftAcceleration
 public import ChaosF.Section7.Proofs.CurCapScale
 
@@ -72,7 +73,7 @@ theorem cur_shift_position_error {F : Pred} {N : ℕ} (L : Restart N) (P : Prof)
     let k := fun u : ℝ=>min L.I.b (max L.I.a u)
     have hk (u : ℝ) : k u∈Icc L.I.a L.I.b := ⟨le_min hL.order (le_max_left _ _),min_le_left _ _⟩
     have hk' (u : ℝ) (hu : u∈Icc L.I.a L.I.b) : k u=u := by unfold k; rw [max_eq_right hu.1,min_eq_right hu.2]
-    have hc := RepulsiveChaos.reference_clamped_field hF.env.data.toRepulsive k (continuous_const.min (continuous_const.max continuous_id))
+    have hc := dns_reference_clamped_field hF.env.data k (continuous_const.min (continuous_const.max continuous_id))
       (fun u=>⟨by linarith [(hk u).1,ha.1,hF.env.data.pad_pos],by linarith [(hk u).2,hb,hF.env.data.pad_pos]⟩)
     have hE : ContinuousOn E (Icc L.I.a L.I.b) := by
       apply (hc.continuousOn.comp (continuousOn_id.prodMk (hpZh i).fst) (fun _ _=>mem_univ _)).congr

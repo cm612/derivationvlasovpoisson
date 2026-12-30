@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.CurReceiverTimeMass
 public import ChaosF.Section6.Proofs.CoarseLawTransport
 public import ChaosF.Section7.RestartDefs
@@ -48,7 +49,7 @@ theorem cur_phase_average {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (Bs : 
     have hVm : Measurable V := hKm.comp (measurable_const.prodMk measurable_id)
     have hV (y : Phase) : 0≤V y ∧ V y≤1 := hKb _ _
     let ν := markLaw F.E.f t
-    haveI : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive t (hwin t ht)).1
+    haveI : IsProbabilityMeasure ν := (dns_markLaw_facts hF.env.data.toDensData t (hwin t ht)).1
     have hVi : Integrable V ν := Integrable.of_bound hVm.aestronglyMeasurable 1
       (ae_of_all _ fun y=>by rw [Real.norm_of_nonneg (hV y).1]; exact (hV y).2)
     have hdom : μ.map (F.E.φ t L.I.a)≤ENNReal.ofReal D • ν :=

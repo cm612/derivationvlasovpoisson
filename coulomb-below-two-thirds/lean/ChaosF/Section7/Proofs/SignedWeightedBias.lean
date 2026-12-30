@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpBias
 
 @[expose] public section
@@ -8,7 +9,7 @@ open Set MeasureTheory ChaosF.Proofs
 /-- Bias of the centred outer source after multiplying by a bounded
 continuous weight in time, as needed for the position impulse. -/
 theorem signed_weighted_bias {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a c e : ℝ} (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad)
     (he : e ∈ paddedWindow T pad) (hce : c ≤ e)
@@ -29,7 +30,7 @@ theorem signed_weighted_bias {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ 
     (d+(N:ℝ)⁻¹)
   let A := fun t => ∫ y, K t y ∂μ
   let k := fun t => max (min c e) (min t (max c e))
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   have hW := ib_uIcc_sub hc he
   have hI := Set.uIoc_subset_uIcc.trans hW
   have hK : AEMeasurable (fun p : ℝ × Phase => K p.1 p.2)

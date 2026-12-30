@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ImpNear
 public import ChaosF.Section2.Proofs.ImpBias
 
@@ -106,14 +107,14 @@ lemma in_U_bounds (φ : ℝ → ℝ → Phase → Phase) (a c e h y q : ℝ) (hh
     nlinarith [mul_nonneg hh.le hy.le]
 
 /-- The inner mark-average of the cut-off integrand at a fixed time: `≤ q y⁻² · rhoBound (4y)³ ballVol`. -/
-lemma in_inner_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma in_inner_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {y q : ℝ} (hy : 0 < y) (hq : 0 ≤ q) (z : Phase) (u : ℝ) :
     ∫ z', q * (y ^ 2)⁻¹ * in_g φ a c e y z z' u ∂(RepulsiveChaos.markLaw f a) ≤
       q * (y ^ 2)⁻¹ * (RepulsiveChaos.rhoBound Cf cf * (4 * y) ^ 3 * RepulsiveChaos.ballVol) := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   have hbase : 0 ≤ q * (y ^ 2)⁻¹ := mul_nonneg hq (inv_nonneg.2 (sq_nonneg _))
   have hs : in_clamp c e u ∈ paddedWindow T pad := in_clamp_mem hc he u
   have hgm : Measurable (fun w : Phase => in_psi y ((φ (in_clamp c e u) a z).1 - w.1)) :=
@@ -125,14 +126,14 @@ lemma in_inner_le {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
   exact mul_le_mul_of_nonneg_left (in_ball hf hs _ hy) hbase
 
 /-- The cut-off integrand is integrable on the product of the marks with the time interval. -/
-lemma in_F_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma in_F_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {y q : ℝ} (hq : 0 ≤ q) (hy : 0 < y) (z : Phase) :
     Integrable (fun p : Phase × ℝ => q * (y ^ 2)⁻¹ * in_g φ a c e y z p.1 p.2)
       ((RepulsiveChaos.markLaw f a).prod (volume.restrict (uIoc c e))) := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (uIoc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_uIoc_lt_top⟩
   have hG : Continuous (fun p : Phase × ℝ => (((z, p.1) : Phase × Phase), p.2)) :=
@@ -148,14 +149,14 @@ lemma in_F_int {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
   exact (in_g_bounds φ a c e y z p.1 p.2 hy hq).2
 
 /-- The time-integrated mark-average of the weight: `∫ U dμ_a ≤ 64 ρ ballVol q`. -/
-lemma in_U_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma in_U_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     {h y q : ℝ} (hh : 0 < h) (hy : 0 < y) (hq : 0 ≤ q) (hlen : |e - c| ≤ h) (z : Phase) :
     ∫ z', in_U φ a c e h y q z z' ∂(RepulsiveChaos.markLaw f a) ≤
       64 * RepulsiveChaos.rhoBound Cf cf * RepulsiveChaos.ballVol * q := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   haveI : IsFiniteMeasure (volume.restrict (uIoc c e)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_uIoc_lt_top⟩
   have hρ : 0 ≤ RepulsiveChaos.rhoBound Cf cf := RepulsiveChaos.rhoBound_nonneg hf.C_pos.le

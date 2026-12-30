@@ -13,7 +13,7 @@ open S3 (Block ref sc)
 open S9 Set
 
 private lemma lngC_push_bar_velocity {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (D : Block N) (hD : Physical D T pad f) (hf : ChaosData T pad Cf cf f)
+    (D : Block N) (hD : Physical D T pad f) (hf : BaseData T pad Cf cf f)
     (hend : D.t₀ + D.tf ≤ T) {u : ℝ} (hu : u ∈ Icc 0 D.tf) (j : Fin N) :
     ‖(D.bar u j).2 - (D.γ 0 j).2‖ ≤ Cf * u := by
   have hpad := hf.pad_pos

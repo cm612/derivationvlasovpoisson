@@ -19,7 +19,7 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 
 variable {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 
-lemma mxl_Cf_nonneg (D : Block N) (hD : D.Physical T pad f) (hC : ChaosData T pad Cf cf f) (hpad : 3 * sc eH N < pad) :
+lemma mxl_Cf_nonneg (D : Block N) (hD : D.Physical T pad f) (hC : BaseData T pad Cf cf f) (hpad : 3 * sc eH N < pad) :
     0 ≤ Cf :=
   le_trans (norm_nonneg _) (rg_E_bound hC (mxl_shift_mem D hD (r := 0) ⟨le_rfl, by linarith [mx_sc_nonneg eH N]⟩ hpad)
     (ref D.φ D.t₀ 0 (0 : Phase)))
@@ -31,7 +31,7 @@ lemma mxl_line_id (x v : Pos) (hv : v ≠ 0) :
   rw [div_eq_mul_inv, neg_mul, neg_smul, smul_smul, ← sub_eq_add_neg]
 
 /-- The closeness of a source of the line test to the reference of `q`, at one time of `[u, u + 8 hh/U]`. -/
-lemma mxl_close (D : Block N) (hD : D.Physical T pad f) (hC : ChaosData T pad Cf cf f) (hpad : 3 * sc eH N < pad)
+lemma mxl_close (D : Block N) (hD : D.Physical T pad f) (hC : BaseData T pad Cf cf f) (hpad : 3 * sc eH N < pad)
     {u : ℝ} (hu : u ∈ Icc 0 (3 * sc eH N)) (hu2 : u ≤ 2 * sc eH N) {q z : Phase} (hz : ref D.φ D.t₀ u z = q)
     (j : Fin N) {U hh w : ℝ} (hU : 0 < U) (hh0 : 0 ≤ hh) (hw : 0 ≤ w) (hCf : 0 ≤ Cf)
     (hf1 : U / 4 ≤ ‖q.2 - (D.bar u j).2‖) (hf2 : ‖q.2 - (D.bar u j).2‖ ≤ 4 * U)

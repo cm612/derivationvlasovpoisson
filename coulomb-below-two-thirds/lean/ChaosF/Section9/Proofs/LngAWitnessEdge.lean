@@ -30,7 +30,7 @@ lemma lngA_wedge_meas (T pad : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → �
     MeasurableSet (lngA_wedge φ t₀ N K x) :=
   lngA_meet_measurable T pad f φ hφ hpad hT t₀ ht N hH _ _
 
-lemma lngA_wedge_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_wedge_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {N : ℕ} (hN : 1 ≤ N) (hs : sc xT N ≤ pad / 6) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     (z : Phase) (K x : ℝ) (hK : 0 < K) (hx : x ≤ xVd) :

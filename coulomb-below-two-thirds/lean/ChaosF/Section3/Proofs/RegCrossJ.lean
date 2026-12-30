@@ -18,8 +18,21 @@ lemma rx_F_nonneg {n : ℕ} (D : Block n) (u : ℝ) (i j : Fin n) : 0 ≤ D.F u 
   unfold Block.F Sparse.pairF
   exact mul_nonneg (by unfold charge; positivity) (norm_nonneg _)
 
+/-- The score of a base datum is `Cf`-Lipschitz in the phase on the padded window (the order-one bound;
+the order-zero bound of the score is not a clause of `BaseData`, so only the Lipschitz bound is used). -/
+lemma rx_score_lip {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : BaseData T pad Cf cf f) :
+    ∀ t ∈ paddedWindow T pad, ∀ a b : Phase, ‖score f t a - score f t b‖ ≤ Cf * ‖a - b‖ := by
+  intro t ht a b
+  have hb : ∀ z : Phase, ‖fderiv ℝ (score f t) z‖ ≤ Cf := fun z => by
+    have h := hC.score_derivatives t ht z 1 le_rfl (by norm_num)
+    rwa [norm_iteratedFDeriv_one] at h
+  have hd : Differentiable ℝ (score f t) := (gen_score_slice hC.toDensData ht).differentiable (by norm_num)
+  exact Convex.norm_image_sub_le_of_norm_fderiv_le (fun x _ => hd x) (fun x _ => hb x)
+    convex_univ (mem_univ b) (mem_univ a)
+
 /-- On a regular partner pair the score difference is at most `Cf (101/100) w_j`. -/
-lemma rx_score_pair {Cf cf Cs : ℝ} {s : ℝ → Phase → Pos} (hC : ChaosData T pad Cf cf f) (hs : VelData T pad Cs s) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_score_pair {Cf cf Cs : ℝ} {s : ℝ → Phase → Pos} (hC : BaseData T pad Cf cf f)
+    (hs : ∀ t ∈ paddedWindow T pad, ∀ a b : Phase, ‖s t a - s t b‖ ≤ Cs * ‖a - b‖) (hCs : 0 ≤ Cs) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {u : ℝ} (hu : u ∈ Icc 0 D.tf) (i j : Fin n) (hi : u ≤ H.entry D i) (hj : j ∈ H.partners D u i)
@@ -30,7 +43,7 @@ lemma rx_score_pair {Cf cf Cs : ℝ} {s : ℝ → Phase → Pos} (hC : ChaosData
   have hjent : u ≤ H.entry D j := ((rg_notmem_cur_iff D H j hu.2).1 hmem.1).2.le
   have htp : D.t₀ + u ∈ paddedWindow T pad :=
     ⟨by linarith [hD.start.1, hu.1, hC.pad_pos], by linarith [hD.start.2, hu.2, hpad]⟩
-  have hsl := hs.lip htp (D.γ u i) (D.γ u j)
+  have hsl := hs (D.t₀ + u) htp (D.γ u i) (D.γ u j)
   have hr : ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n := hmem.2.2.2
   have hrw : sc eb n ≤ sc eUm n := rg_sc_le (by simp only [eb, eUm, eU, lStar, eP, eta]; norm_num) n (by omega)
   have hv := rp_pair hC (by omega) hsm D H hH hD hpad hu i j hi hjent
@@ -48,10 +61,10 @@ lemma rx_score_pair {Cf cf Cs : ℝ} {s : ℝ → Phase → Pos} (hC : ChaosData
       linarith [hr, hrw, hw]
     · rw [Prod.snd_sub]
       exact hvel
-  exact (hsl.trans (mul_le_mul_of_nonneg_left hdiff (hs.C_nonneg htp)))
+  exact (hsl.trans (mul_le_mul_of_nonneg_left hdiff hCs))
 
 /-- Bound for the absolute score work `crossJ` on `[t₁,t₂]`, with the lower speed bound on partners. -/
-lemma rx_J_gen {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_J_gen {Cf cf K CR : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     (R : RefTests D.φ D.t₀ D.β D.k (D.γ 0) D.m₀ K CR D.O)
@@ -128,7 +141,7 @@ lemma rx_J_gen {Cf cf K CR : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn :
     intro j hj
     have hPj : P j := ⟨u, hu, hj⟩
     apply mul_le_mul_of_nonneg_left _ (rx_F_nonneg D u i j)
-    refine (rx_score_pair hC (VelData.of_chaos hC) hn hsm D H hH hD hpad huD i j hui hj (hlow j hPj)).trans (le_of_eq ?_)
+    refine (rx_score_pair hC (rx_score_lip hC) hC.C_pos.le hn hsm D H hH hD hpad huD i j hui hj (hlow j hPj)).trans (le_of_eq ?_)
     simp only [hc, hKf]
     ring
   -- Comparison of the integrals.

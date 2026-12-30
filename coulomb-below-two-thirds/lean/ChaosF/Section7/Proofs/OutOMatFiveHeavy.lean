@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOMatFive
 public import ChaosF.Section7.Proofs.MatrixHeavyEvent
 public import ChaosF.Section7.Proofs.MatrixHeavyTrim
@@ -36,7 +37,7 @@ theorem out_o_mat_five_heavy_event (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
   refine ⟨G,hGm,hGp,?_⟩
   have hs := hF.mem
   let μ₀ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
-  letI : IsProbabilityMeasure μ₀ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+  letI : IsProbabilityMeasure μ₀ := (dns_markLaw_facts hF.env.data.toDensData (L.I.from' back)
     ⟨by linarith [hF.ok.start,hs.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hs.2,hF.env.data.pad_pos]⟩).1
   have htime : L.I.InTime F.E.T := ⟨hF.ok.start.trans hL.start,hL.order,hL.suffix.trans (hL.stop.trans hF.ok.stop),hL.len⟩
   obtain ⟨_,hB₀,hBsym,_⟩ := out_o_mat_kernel F L back hF.env htime hF.two hL hO

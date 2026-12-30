@@ -16,7 +16,7 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 variable {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Single-pair bound with a lower bound `U` on the initial relative speed. -/
-lemma dp_pair {n : ℕ} (hC : ChaosData T pad Cf cf f) (hn : 2 ≤ n)
+lemma dp_pair {n : ℕ} (hC : BaseData T pad Cf cf f) (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (h12 : t₁ ≤ t₂) (h2 : t₂ ≤ D.tf) (i j : Fin n) (hi : t₂ ≤ H.entry D i)

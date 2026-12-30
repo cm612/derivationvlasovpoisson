@@ -10,7 +10,7 @@ open Set MeasureTheory Classical
 open scoped RealInnerProductSpace Interval
 
 theorem frame_near_centred_sub {T pad Cf cf Cs : ℝ} {f : ℝ→Phase→ℝ} {s : ℝ→Phase→Pos}
-    (hf : ChaosData T pad Cf cf f) (hs : VelData T pad Cs s)
+    (hf : BaseData T pad Cf cf f) (hs : VelData T pad Cs s)
     {K L : Pos→Pos} (hK : Continuous K) (hL : Continuous L)
     (hKo : ∀ x,K (-x)= -K x) (hLo : ∀ x,L (-x)= -L x)
     {M : ℝ} (_hM : 0≤M) (hKb : ∀ x,‖K x‖≤M) (hLb : ∀ x,‖L x‖≤M)
@@ -64,7 +64,7 @@ set_option maxHeartbeats 650000 in
 /-- Joint score continuity restricted to any list and continuous
 reference array on a subinterval of the physical time domain. -/
 theorem frame_near_list_score_cont {T pad C c Cs : ℝ} {f : ℝ→Phase→ℝ} {s : ℝ→Phase→Pos}
-    (hf : ChaosData T pad C c f) (hs : VelData T pad Cs s)
+    (hf : BaseData T pad C c f) (hs : VelData T pad Cs s)
     {K : Pos→Pos} (hK : Continuous K) (hKo : ∀ x,K (-x)= -K x) {M : ℝ} (hKb : ∀ x,‖K x‖≤M) {a b : ℝ} (hsub : Icc a b⊆Icc 0 T)
     {N : ℕ} (S : Finset (Fin N)) (z : ℝ→Config N) (hz : ContinuousOn z (Icc a b)) :
     ContinuousOn (fun u=>charge N*pairSum S (centredS s f K u) (z u)) (Icc a b) := by

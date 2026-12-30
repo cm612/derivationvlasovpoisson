@@ -39,7 +39,7 @@ lemma rc_split {N : ℕ} (p : ℝ → Fin N → Prop) (V : Fin N → Prop) [Deci
 /-- **Counting over an interval** (`rc_count`): for `0 ≤ t₁ ≤ t₂ ≤ t`, the regular partners of `i` in the band of
 relative velocity `[U, 2U]` met during `[t₁, t₂]` number at most `C L (1 + (t₂ - t₁) U / hi)`. -/
 theorem rc_count (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ m₀ : ℕ, ∀ CR : ℝ, 0 < CR → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → D.m₀ = m₀ → RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O →
       ∀ H : Entries N, H.IsHistory D → ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ i : Fin N, i ∉ D.O →
       t ≤ H.entry D i → ∀ l : ℕ, ∀ U : ℝ, U = 2 ^ l * sc eUm N → U ≤ (N : ℝ) ^ 5 →

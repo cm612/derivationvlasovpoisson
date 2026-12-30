@@ -55,7 +55,7 @@ lemma rx_pair_threshold (Cf : ℝ) : ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →
 
 /-- **One partner** (`rx_pair`): the impulse of the partner `j` of `i` over a window ending before `entry i`, is at most
 `16π (charge/ε)/w₀`, where `w₀ = ‖(γ 0 i).2 − (γ 0 j).2‖ ≥ sc eUm N`. -/
-lemma rx_pair {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
+lemma rx_pair {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ} (hn : 2 ≤ n)
     (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (h12 : t₁ ≤ t₂) (h2 : t₂ ≤ D.tf) (i j : Fin n) (hi : t₂ ≤ H.entry D i)

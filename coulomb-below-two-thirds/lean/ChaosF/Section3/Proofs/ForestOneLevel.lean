@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.ForestOneLevelAux
 
 /-! # The forest estimate at one level (`fo_level`) -/
@@ -14,7 +15,7 @@ namespace ChaosF.Proofs
 
 /-- The mean-bound hypothesis of `fo_mean`, with the radius `Kr` and the test parameter `m'`. -/
 abbrev FlMeanBd (T pad Cf cf Kr : ℝ) (m' m₀ : ℕ) (κ Cm : ℝ) (N₀ : ℕ) : Prop :=
-  ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+  ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ t₀ ∈ Icc 0 T, ∀ β : ℝ, BetaRange β → ∀ g ∈ Icc cStar EStar, ∀ U₂ k Λ : ℝ,
     0 < U₂ → 0 ≤ k → 0 ≤ Λ → ∀ σ : Finset VisitTest,
@@ -34,7 +35,7 @@ lemma fl_choose (a C₂ e : ℝ) (he : 0 < e) : ∃ C : ℝ, 1 ≤ C ∧ a + C�
 /-- The good event of one grid type, from `fo_tail`. -/
 lemma fl_type (T pad Cf cf : ℝ) (m m₀ : ℕ) (K κ Cm C₁ : ℝ) (N₀ : ℕ)
     (hmean : FlMeanBd T pad Cf cf (K + 1) (m + 2) m₀ κ Cm N₀)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+    (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (N : ℕ) (hN : N₀ ≤ N) (hN2 : 2 ≤ N)
     (t₀ : ℝ) (ht : t₀ ∈ Icc 0 T) (β : ℝ) (hβ : BetaRange β) (g : ℝ) (hg : g ∈ Icc cStar EStar)
     (U₂ k Λ : ℝ) (hUpos : 0 < U₂) (hk0 : 0 ≤ k) (hΛ0 : 0 ≤ Λ) (hkC : k ≤ C₁ * likelihoodScale N)
@@ -51,7 +52,7 @@ lemma fl_type (T pad Cf cf : ℝ) (m m₀ : ℕ) (K κ Cm C₁ : ℝ) (N₀ : �
         (∀ X ∈ 𝒯, ∃ x : GoTup N m₀, goSupp x = X ∧ Function.Injective x.2 ∧
           (fun j => Z (x.2 j)) ∈ fo_E φ t₀ N (K + 1) g σ V x.1.val) → 𝒯.card < b := by
   haveI hμ : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).1
   have hLSpos : 0 < likelihoodScale N := by
     unfold likelihoodScale; exact Real.rpow_pos_of_pos (by exact_mod_cast (by omega : 0 < N)) _
   have hkL : k / likelihoodScale N ≤ C₁ := (div_le_iff₀ hLSpos).2 hkC
@@ -220,7 +221,7 @@ lemma fl_union {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (I : Finse
 
 theorem fo_level (T pad Cf cf : ℝ) (m m₁ m₀ : ℕ) (a K C₁ Λ₀ : ℝ) (ha : 0 < a) (hK : 0 < K)
     (hC₁ : 1 ≤ C₁) (hΛ : 0 < Λ₀) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 1 ≤ C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
       ∀ g ∈ Icc cStar EStar, ∀ U₂ : ℝ, sc (-(v2 g) * eP) N / 2 ≤ U₂ → U₂ ≤ (N : ℝ) ^ m →

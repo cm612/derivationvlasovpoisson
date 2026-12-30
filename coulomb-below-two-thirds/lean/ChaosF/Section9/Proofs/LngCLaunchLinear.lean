@@ -11,7 +11,7 @@ namespace ChaosF.Proofs
 open S3 Set
 
 /-- At a reference encounter, replacing both trajectories by their launch tangents costs at most `8 * Cf * H²`. -/
-lemma lngC_launch_linear {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngC_launch_linear {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ}
     (ht : t₀ ∈ Icc 0 T) {H : ℝ} (hH : 2 * H < pad) (z y : Phase) {u : ℝ}
     (hu : u ∈ Icc 0 (2 * H)) {r : ℝ} (hr : ‖(ref φ t₀ u z).1 - (ref φ t₀ u y).1‖ ≤ r) :

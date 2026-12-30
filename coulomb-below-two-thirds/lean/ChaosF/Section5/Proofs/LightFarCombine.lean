@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightFastMean
 public import ChaosF.Section5.Proofs.LightFarSlowRows
 public import ChaosF.Section5.Proofs.LightFarFastActual
@@ -79,7 +80,7 @@ theorem light_far_combined_rows {χ : ℝ→ℝ} (hχ : RadialCutoff χ)
           let U := fun z : Phase=>charge N • lightFarShell χ (E.K N) h k ((E.φ u b (w i)).1-(E.φ u b z).1)
           ‖∑ j : Fin N,(U (w j)-∫ z,U z ∂μ)‖≤4*B := by
   intro y μ S F A hgrid hmean
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive b hb).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData b hb).1
   have hy0 : 0<y := hh.trans_le hy
   have hq : 0<charge N := by unfold charge; positivity
   have hCf := hE.data.C_pos

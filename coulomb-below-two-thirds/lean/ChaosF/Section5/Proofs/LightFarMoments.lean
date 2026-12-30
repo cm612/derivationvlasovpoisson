@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightFarShells
 
 @[expose] public section
@@ -39,11 +40,11 @@ theorem light_far_shell_moments {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : En
       ((hShell.comp ((continuous_const : Continuous (fun _ : Phase=>x)).sub continuous_fst)).const_smul (charge N))
     exact he.measurable
   let μ := RepulsiveChaos.markLaw E.f u
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive u hu).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData u hu).1
   let S := {z : Phase|‖x-z.1‖ ≤ 2*y}
   have hSm : MeasurableSet S := measurableSet_le (continuous_const.sub continuous_fst).norm.measurable measurable_const
   have hS : μ.real S ≤ C*(2*y)^3 := by
-    have he := RepulsiveChaos.repulsive_position_mass hE.data.toRepulsive hu x (2*y) (by positivity)
+    have he := dns_repulsive_position_mass hE.data.toDensData hu x (2*y) (by positivity)
     unfold Measure.real
     have hC0 : 0 ≤ C := by unfold C; exact mul_nonneg (mul_nonneg hE.data.C_pos.le (integral_nonneg fun _=>Real.exp_nonneg _)) (by unfold RepulsiveChaos.spatialBallConstant; positivity)
     change μ S ≤ ENNReal.ofReal (C*(2*y)^3) at he

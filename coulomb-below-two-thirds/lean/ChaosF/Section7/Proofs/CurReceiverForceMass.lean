@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Setting.Basic
 public import RepulsiveChaos.Step.Exterior.Mean
 
@@ -10,7 +11,7 @@ open Set MeasureTheory RepulsiveChaos
 The second moment integrates the fourth-power tail, not the square
 of its pointwise cap. -/
 theorem cur_receiver_force_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
     (K : Pos→Pos) (hKm : Measurable K) (r : ℝ) (hr : 0<r)
     (hcap : ∀ x,‖K x‖≤16/r^2)
     (hpoint : ∀ x,‖K x‖≤(‖x‖^2)⁻¹) (hzero : ∀ x,‖x‖≤r/4→K x=0)
@@ -21,16 +22,16 @@ theorem cur_receiver_force_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
   let ρ := CoulombCutoff.spatialDensity f t
   let M := rhoBound C c
   have hM : 0≤M := rhoBound_nonneg hf.C_pos.le
-  have hρ0 := fun y : Pos=>spatial_nonneg hf ht y
-  have hρb := fun y : Pos=>spatial_le hf ht y
-  have hρi := spatial_integrable hf ht
-  have hρmass := spatial_integral hf ht
+  have hρ0 := fun y : Pos=>dns_spatial_nonneg hf.toDensData ht y
+  have hρb := fun y : Pos=>dns_spatial_le hf.toDensData ht y
+  have hρi := dns_spatial_integrable hf.toDensData ht
+  have hρmass := dns_spatial_integral hf.toDensData ht
   have hB (x : Pos) : ‖‖K x‖‖≤16/r^2 := by rw [norm_norm]; exact hcap x
   have hB₂ (x : Pos) : ‖‖K x‖^2‖≤(16/r^2)^2 := by
     rw [Real.norm_of_nonneg (sq_nonneg _)]
     exact pow_le_pow_left₀ (norm_nonneg _) (hcap x) 2
-  have h₁ := phaseLaw_mean hf ht z hKm.norm hB
-  have h₂ := phaseLaw_mean hf ht z (hKm.norm.pow_const 2) hB₂
+  have h₁ := dns_phaseLaw_mean hf.toDensData ht z hKm.norm hB
+  have h₂ := dns_phaseLaw_mean hf.toDensData ht z (hKm.norm.pow_const 2) hB₂
   change (∫ w : Phase,‖K (z-w.1)‖ ∂phaseLaw f t)≤_ ∧ (∫ w : Phase,‖K (z-w.1)‖^2 ∂phaseLaw f t)≤_
   rw [h₁, h₂]
   simp only [smul_eq_mul]
@@ -86,7 +87,7 @@ theorem cur_receiver_force_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
 centre. Used for the absolute remainder between the two exterior
 cutoffs. -/
 theorem cur_receiver_near_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
     (K : Pos→Pos) (hKm : Measurable K) (R A M : ℝ) (hR : 0≤R) (hA : 0≤A)
     (hcap : ∀ x,‖K x‖≤M) (hpoint : ∀ x,‖K x‖≤A*(‖x‖^2)⁻¹)
     (hzero : ∀ x,R<‖x‖→K x=0) (z : Pos) :
@@ -94,7 +95,7 @@ theorem cur_receiver_near_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
       A*rhoBound C c*(3*ballVol)*R := by
   classical
   have hB (x : Pos) : ‖‖K x‖‖≤M := by rw [norm_norm]; exact hcap x
-  have h := phaseLaw_mean hf ht z hKm.norm hB
+  have h := dns_phaseLaw_mean hf.toDensData ht z hKm.norm hB
   change (∫ w : Phase,‖K (z-w.1)‖ ∂phaseLaw f t)≤_
   rw [h]
   simp only [smul_eq_mul]
@@ -112,9 +113,9 @@ theorem cur_receiver_near_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
     · rw [ite_eq_right hx,hzero x (lt_of_not_ge hx),norm_zero,mul_zero]
   have hI : Integrable (fun y=>A*rhoBound C c*Q (z-y)) := (hQi.comp_sub_left z).const_mul _
   refine (integral_mono_of_nonneg
-    (ae_of_all _ fun y=>mul_nonneg (spatial_nonneg hf ht y) (norm_nonneg _)) hI
+    (ae_of_all _ fun y=>mul_nonneg (dns_spatial_nonneg hf.toDensData ht y) (norm_nonneg _)) hI
     (ae_of_all _ fun y=>?_)).trans_eq ?_
-  · have hh := mul_le_mul (spatial_le hf ht y) (hQ (z-y)) (norm_nonneg _) hM
+  · have hh := mul_le_mul (dns_spatial_le hf.toDensData ht y) (hQ (z-y)) (norm_nonneg _) hM
     exact hh.trans_eq (by ring)
   · rw [integral_const_mul,hQi']
     ring

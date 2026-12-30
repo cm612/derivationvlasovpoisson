@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
@@ -230,7 +231,7 @@ theorem mkt_fibre (P : Prof) (_hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
     nlinarith [mul_le_mul_of_nonneg_left hsq hCf.le]
   have hs := hw s (hwin h.mem)
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f s) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive s hs).1
+    (dns_markLaw_facts h.env.data.toDensData s hs).1
   have hI : Icc t₁ t₂ ⊆ paddedWindow F.E.T pad := fun j hj =>
     hw j ⟨by linarith [hj.1], by linarith [hj.2]⟩
   have hμ : RepulsiveChaos.markLaw F.E.f s ≤

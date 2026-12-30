@@ -326,7 +326,7 @@ structure ListTests : Prop where
 
 /-- All data and tests on a long interval. -/
 structure Ready (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) : Prop where
-  data : ChaosData T pad Cf cf f
+  data : BaseData T pad Cf cf f
   physical : Physical D T pad f
   /-- a polynomial box for all labels, also the omitted ones -/
   box : ∀ i, ‖D.γ 0 i‖ ≤ (N : ℝ) ^ 2

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrWeightedInstant
 public import ChaosF.Section7.Proofs.ArrWeightedTime
 
@@ -30,11 +31,11 @@ theorem arr_weighted_integral (T pad Cf cf : ℝ) :
   have hphysical {u : ℝ} (hu : u ∈ Icc a b) : u ∈ Icc 0 T :=
     ⟨ha.trans hu.1, hu.2.trans hb⟩
   have hpad {u : ℝ} (hu : u ∈ Icc 0 T) : u ∈ paddedWindow E.T pad := by
-    have hp := hE.data.toRepulsive.pad_pos
+    have hp := hE.data.pad_pos
     exact ⟨by linarith [hu.1], by linarith [hu.2]⟩
   let μ := RepulsiveChaos.markLaw E.f s
   have : IsProbabilityMeasure μ :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s (hpad hs)).1
+    (dns_markLaw_facts hE.data.toDensData s (hpad hs)).1
   let τ := fun u : ℝ => max a (min b u)
   have hτ : Continuous τ := continuous_const.max (continuous_const.min continuous_id)
   have hτmem (u : ℝ) : τ u ∈ Icc a b :=

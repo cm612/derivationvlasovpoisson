@@ -30,7 +30,7 @@ theorem signed_occ_integrand_meas {T pad : ℝ} {f : ℝ → Phase → ℝ}
     measurable_const measurable_const
 
 theorem signed_occ_lintegral {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b c : ℝ} (ha : a ∈ paddedWindow T pad) (hbc : b ≤ c)
     (hW : Icc b c ⊆ paddedWindow T pad) (x : Phase) (r : ℝ) (hr : 0 < r)
     (μ : Measure Phase) [SFinite μ] (K : ℝ) (hK : 0 ≤ K)

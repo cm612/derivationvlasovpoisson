@@ -87,7 +87,7 @@ lemma gm_mesh_sum_le (m : ℕ) (Cn Q Y X : ℝ) (hm : (m : ℝ) ≤ Cn * Q) (hY0
     _ = Cn * X * Q := by ring
 
 theorem gg_mass (T pad Cf cf K : ℝ) (hK : 0 ≤ K) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ g : GTest, 0 ≤ g.s → 0 ≤ g.l → g.s + g.l ≤ 3 * sc eH N → 0 < g.B →
         g.B ≤ g.U →

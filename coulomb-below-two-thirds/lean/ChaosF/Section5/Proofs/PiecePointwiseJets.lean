@@ -22,7 +22,7 @@ terms and the (constant) mean of the projection. The spatial volume gain is
 separated from the visit weight. -/
 theorem piece_centred_jets {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {T pad C c Cs : ℝ} {f : ℝ → Phase → ℝ} {vel : ℝ → Phase → Pos}
-    (hf : ChaosData T pad C c f) (hV : VelData T pad Cs vel) (t : ℝ) (ht : t∈Icc (-pad/2) (T+pad/2))
+    (hf : BaseData T pad C c f) (hV : VelData T pad Cs vel) (t : ℝ) (ht : t∈Icc (-pad/2) (T+pad/2))
     (K : Pos → Pos) (hK : ContDiff ℝ 3 K) (hKodd : ∀ x,K (-x) = -K x)
     (g g' : X → Phase) (hg : ContDiff ℝ 3 g) (hg' : ContDiff ℝ 3 g')
     (r v ell L B : ℝ) (hr : 0<r) (hv : 0≤v) (he : 0<ell) (he1 : ell≤1)

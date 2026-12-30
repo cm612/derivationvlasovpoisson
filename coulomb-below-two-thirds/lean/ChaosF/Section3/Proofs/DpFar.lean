@@ -18,7 +18,7 @@ open ChaosF S3 MeasureTheory Set Classical Filter Topology
 
 variable {N : ℕ}
 
-theorem dp_far_label {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : ChaosData T pad Cf cf f) {n : ℕ}
+theorem dp_far_label {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hC : BaseData T pad Cf cf f) {n : ℕ}
     (hn : 2 ≤ n) (hsm : 8 * sc eds n + 4 * max Cf 0 * sc eH n ≤ 1 / 100 * sc eUm n)
     (D : Block n) (H : Entries n) (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
     {t : ℝ} (htf : t ≤ D.tf) (uj : ℝ) (huj : uj ∈ Icc 0 t) (j i : Fin n)

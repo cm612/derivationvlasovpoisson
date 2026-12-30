@@ -85,8 +85,8 @@ theorem crw_main (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRang
         (productLaw f 0 N) {Z₀ : Config N | ¬ CrwGood ζ β T C Z₀} ≤
           ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
   obtain ⟨Cb, -, hCb⟩ := Cutoff.exists_bound hζ
-  obtain ⟨Cf, hCf0, hpotC, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ envPotC C₀ ≤ Cf ∧ CutoffBound Cf ζ :=
-    ⟨max (envPotC C₀) Cb, (le_envPotC _).trans (le_max_left _ _), le_max_left _ _,
+  obtain ⟨Cf, hCf0, hpotC, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ envPotC T pad C₀ c₀ ≤ Cf ∧ CutoffBound Cf ζ :=
+    ⟨max (envPotC T pad C₀ c₀) Cb, (le_envPotC _ _ _ _).trans (le_max_left _ _), le_max_left _ _,
       fun j hj r hr => (hCb j hj r hr).trans (le_max_right _ _)⟩
   obtain ⟨A, Ct, ct, hA, hCt, hct, htr⟩ := trt_transfer hstop ζ hζ β hβ T pad Cf c₀ hT hpad hCfb
   obtain ⟨C6, hC6, mt, N₀, hK6⟩ := crw_tested ζ hζ β hβ T pad Cf c₀ A hA hT hpad hRun hOmi (fun a' ha' => hSmall Cf c₀ a' ha')

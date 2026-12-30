@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtRow
 public import ChaosF.Section2.LikelihoodDefs
 public import ChaosF.Section2.ExteriorDefs
@@ -23,7 +24,7 @@ lemma xt_slice_meas {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
   h.comp (measurable_const.prodMk measurable_id)
 
 /-- E1a: the frozen row minus its centred sum has norm at most `C_mean (d + 1/N)`. -/
-lemma xt_row_bias {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma xt_row_bias {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) {N : ℕ} (hN : 2 ≤ N)
     (Z : Config N) (S : Finset (Fin N)) (i : Fin N) :
@@ -32,7 +33,7 @@ lemma xt_row_bias {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
       (3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf) *
         (d + (N : ℝ)⁻¹) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   have hN2 : (2 : ℝ) ≤ N := by exact_mod_cast hN
   have hNpos : (0 : ℝ) < N := by linarith
   have hc : charge N = (N : ℝ)⁻¹ := rfl
@@ -100,7 +101,7 @@ noncomputable def xt_rowC (Cf cf a L : ℝ) : ℝ :=
     2 * (3 * RepulsiveChaos.ballVol * RepulsiveChaos.rhoBound Cf cf + 2 * Cf)
 
 /-- E1: the instantaneous row is bounded by `C (p q/d²)` on an event of mass `exp(-a p)`. -/
-theorem xt_row_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem xt_row_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hεd : ε ≤ d / 16) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {a L : ℝ} (ha : 0 ≤ a) (hL : 0 ≤ L)
@@ -111,7 +112,7 @@ theorem xt_row_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
         xt_rowC Cf cf a L * (likelihoodScale N * charge N / d ^ 2) := by
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   set μ := RepulsiveChaos.markLaw f t with hμ
   have hNpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
   have hq : charge (n + 1) = ((n + 1 : ℕ) : ℝ)⁻¹ := rfl
@@ -226,7 +227,7 @@ noncomputable def xt_absC (Cf cf a L : ℝ) : ℝ :=
 
 
 /-- E2a: the Bernstein event for the absolute-row kernel `xt_abs` on mass `exp(-a p)`. -/
-theorem xt_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem xt_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {a L : ℝ} (ha : 0 ≤ a) (hL : 0 ≤ L)
@@ -239,7 +240,7 @@ theorem xt_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
           2 / 3 * (32 + xt_C1 Cf cf) * (a + L)) * (likelihoodScale N * charge N / d ^ 2) := by
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht).1
+    (dns_markLaw_facts hf.toDensData t ht).1
   set μ := RepulsiveChaos.markLaw f t with hμ
   have hNpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
   have hq : charge (n + 1) = ((n + 1 : ℕ) : ℝ)⁻¹ := rfl
@@ -315,7 +316,7 @@ theorem xt_abs_event {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : Chaos
 
 /-- E2: the absolute row `∑_k q ‖outForce(x_i - x_k)‖` is bounded by `xt_absC` on an event of
 mass `exp(-a p)`, provided `p q/d² ≤ 1`. -/
-theorem xt_abs_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem xt_abs_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ paddedWindow T pad) {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ)
     {ε d : ℝ} (hε : 0 < ε) (hd : 0 < d) (hd1 : d ≤ 1)
     {N : ℕ} (hN : 2 ≤ N) {a L : ℝ} (ha : 0 ≤ a) (hL : 0 ≤ L)

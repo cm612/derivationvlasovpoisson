@@ -60,10 +60,10 @@ theorem wts_far_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf a : �
   obtain ⟨hε, _, _⟩ := price_core_range E hE hN2
   have hk := wts_kern E hE χ hχ N hε (by omega) hy
   have hsw : s ∈ paddedWindow E.T pad := prc_Icc_sub_window hE hI (prc_from'_mem hI back)
-  have hf := hE.data.toRepulsive
+  have hf := hE.data
   set μ := markLaw E.f s with hμ
-  haveI : IsProbabilityMeasure μ := (markLaw_facts hf s hsw).1
-  have hlaw : productLaw E.f s N = Measure.pi (fun _ : Fin N => μ) := (markLaw_facts hf s hsw).2 N
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hsw).1
+  have hlaw : productLaw E.f s N = Measure.pi (fun _ : Fin N => μ) := (dns_markLaw_facts hf.toDensData s hsw).2 N
   set F := wts_F E χ N y with hF
   have hFb (x : Pos) : ‖F x‖ ≤ 2 / y ^ 2 := hk.F_cap x
   have hFm : Measurable F := hk.F_cont.measurable

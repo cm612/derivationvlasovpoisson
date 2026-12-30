@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MltSVel
 
 /-! # Job MKt, lemma D2: relative velocity over a short window, for slow pairs
@@ -109,7 +110,7 @@ theorem mkt_near_vel (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf h : ℝ) (hh : 0
     (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt v (hd w v hv)
   have hL : ∀ v ∈ Icc F.α F.θ, ∀ p q : Pos,
       ‖RepulsiveChaos.E F.E.f v p - RepulsiveChaos.E F.E.f v q‖ ≤ Cf * ‖p - q‖ := fun v hv p q =>
-    RepulsiveChaos.repulsive_field_lipschitz hS.env.data.toRepulsive (hwin v hv) p q
+    dns_repulsive_field_lipschitz hS.env.data (hwin v hv) p q
   exact mkt_vel_core (X := fun v => (F.E.φ v s w₀).1 - (F.E.φ v s w₁).1)
     (V := fun v => (F.E.φ v s w₀).2 - (F.E.φ v s w₁).2)
     (G := fun v => RepulsiveChaos.E F.E.f v (F.E.φ v s w₀).1 - RepulsiveChaos.E F.E.f v (F.E.φ v s w₁).1)

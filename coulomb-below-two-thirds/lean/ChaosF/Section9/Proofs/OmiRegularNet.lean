@@ -38,7 +38,7 @@ theorem omi_regular_net (K : ℝ) (hK : 0 < K) :
     exact (mul_le_mul_of_nonneg_left hed.le hw.le).trans_eq (mul_comm _ _)
 
 theorem omi_regular_translate (T pad Cf cf K : ℝ) (hK : 0 < K) :
-    ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N ≥ N₀, ∀ D : S3.Block N, D.Physical T pad f → D.tf < pad →
       ∀ w U : ℝ, 0 < w → 20*w ≤ U → ∀ z : Phase, ∀ J : Finset (Fin N),
       ∀ I : Set ℝ, I ⊆ Icc 0 D.tf → ∃ S : Finset Pos, S.card ≤ m ∧

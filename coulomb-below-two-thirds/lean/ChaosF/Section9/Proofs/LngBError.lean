@@ -13,7 +13,7 @@ open S9 MeasureTheory Set Classical
 
 variable {N : ℕ} {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
 
-lemma lngB_far_int (hN : 2 ≤ N) (hf : ChaosData T pad Cf cf f)
+lemma lngB_far_int (hN : 2 ≤ N) (hf : BaseData T pad Cf cf f)
     (D : Block N) (hD : Physical D T pad f) (hpad : D.tf < pad) (j : Fin N) :
     IntegrableOn (fun v => ‖charge N • ∑ i ∈ Finset.univ.filter
       (fun i => i ≠ j ∧ sc xb N < D.r v i j), coreForce D.ζ D.ε ((D.γ v j).1 - (D.γ v i).1) -
@@ -45,7 +45,7 @@ lemma lngB_near_int (hN : 2 ≤ N) (D : Block N) (hD : Physical D T pad f) (j : 
   · simpa only [ne_eq, hi, not_false_eq_true, true_and] using
       (lngA_closed_r D hD j i (sc xb N)).measurableSet
 
-theorem lngB_error (hN : 2 ≤ N) (hf : ChaosData T pad Cf cf f) (D : Block N)
+theorem lngB_error (hN : 2 ≤ N) (hf : BaseData T pad Cf cf f) (D : Block N)
     (hD : Physical D T pad f) (hpad : D.tf < pad) (H : Entries N) (hh : IsHistory D H)
     (P : Pm) (hforce : ForceTests P D f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (he : u ≤ entry D H j) {a : ℝ} (ha : 0 ≤ a) (hat : u ≤ att D H a j)

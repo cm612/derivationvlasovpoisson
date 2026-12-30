@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.FrameOmitInputs
 public import ChaosF.Section4.Proofs.FrameOmitStepIntegral
 public import ChaosF.Section4.Proofs.FrameOmitProjectionBudget
@@ -133,7 +134,7 @@ theorem frame_omitted_work_proof
       (fun u hu=>hP E hE hET N (by omega) h2 u (by rw [←hET]; exact ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩))
       (fun u hu z z'=>by
         have hwin : u∈paddedWindow T pad := by
-          simpa only [hET] using (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
+          simpa only [hET] using (dns_stop_padded hE.data.toDensData ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
         exact (gen_vel_difference_bound hE.vel (by rw [hET]; exact hwin) z z').trans
           (mul_le_mul_of_nonneg_right ((show 2*Cf+1≤Cs₀ by dsimp [Cs₀]; linarith [le_abs_self Cf]).trans (le_max_right _ _)) (by positivity)))
   have hStepBud (j : ℕ) (hj : j < n) : Cp*scTau N*Proj j+Cs*Far j≤

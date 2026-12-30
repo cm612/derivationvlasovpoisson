@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtNorms
 public import ChaosF.Section2.Proofs.ExtRow
 public import ChaosF.Section2.Proofs.LikCharacteristicsTransport
@@ -23,12 +24,12 @@ noncomputable def im_UI (χ ζ : ℝ → ℝ) (ε d q : ℝ) (φ : ℝ → ℝ �
   ∫ u in c..e, q • outForce χ ζ ε d ((φ u a z).1 - (φ u a z').1)
 
 /-- The marks at time `u` are the transport of the marks at time `a` by the characteristics: `(markLaw a).map (φ u a) = markLaw u`. -/
-lemma im_map {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma im_map {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {s t : ℝ}
     (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad) :
     (RepulsiveChaos.markLaw f t).map (φ s t) = RepulsiveChaos.markLaw f s := by
-  have hR := hf.toRepulsive
-  obtain ⟨φD, hφD, hD⟩ := RepulsiveChaos.referenceFlow_exists hR
+  have hR := hf
+  obtain ⟨φD, hφD, hD⟩ := dns_referenceFlow_exists hR
   have heq : φ s t = φD s t := lk_ct_eq_reference hR hφ hφD hs ht
   rw [heq]
   exact (hD s hs t ht).2
@@ -107,7 +108,7 @@ lemma im_slice_cont {T pad : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ 
   exact continuousOn_univ.mp h2
 
 /-- Transport of a function of the marks at time `u` to the marks at time `a`: `∫ g(φ(u,a)z') dμ_a = ∫ g dμ_u`. -/
-lemma im_transport {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma im_transport {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad) {g : Phase → ℝ}
     (hg : Measurable g) :
@@ -117,7 +118,7 @@ lemma im_transport {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
 
 /-- **(ii), one time.** The `L¹` row of the instantaneous kernel at time `u` under the marks at `a`. -/
 lemma im_slice_L1 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ}
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad)
     (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (z : Phase) :
@@ -147,14 +148,14 @@ lemma im_UI_le_integral {χ ζ : ℝ → ℝ} (ε d q : ℝ) (φ : ℝ → ℝ �
 
 /-- **(ii)**, the `L¹` row of the time-integrated kernel under the marks at `a`. -/
 lemma im_row_L1 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ}
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (z : Phase) :
     ∫ z', ‖im_UI χ ζ ε d q φ a c e z z'‖ ∂(RepulsiveChaos.markLaw f a) ≤
       q * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol) + 1) * |e - c| := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   set μ := RepulsiveChaos.markLaw f a with hμ
   have hS : uIoc c e ⊆ paddedWindow T pad := im_uIoc_sub hc he
   haveI : IsFiniteMeasure (volume.restrict (uIoc c e)) :=
@@ -230,7 +231,7 @@ lemma im_cs_gen {ν : Measure ℝ} [IsFiniteMeasure ν] (g : ℝ → ℝ) (hg : 
 
 /-- **(ii), one time, squared.** The `L²` row of the instantaneous kernel at time `u` under the marks at `a`. -/
 lemma im_slice_L2 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ}
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad)
     (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (z : Phase) :
@@ -250,14 +251,14 @@ lemma im_slice_L2 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ
 
 /-- **(iii)**, the `L²` row of the time-integrated kernel under the marks at `a`, with `V = |c - e|²/d`. -/
 lemma im_row_L2 {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε d q : ℝ}
-    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+    {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {a c e : ℝ}
     (ha : a ∈ paddedWindow T pad) (hc : c ∈ paddedWindow T pad) (he : e ∈ paddedWindow T pad)
     (hε : 0 < ε) (hd : 0 < d) (hq : 0 ≤ q) (z : Phase) :
     ∫ z', ‖im_UI χ ζ ε d q φ a c e z z'‖ ^ 2 ∂(RepulsiveChaos.markLaw f a) ≤
       q ^ 2 * (RepulsiveChaos.rhoBound Cf cf * (3 * RepulsiveChaos.ballVol * (d / 4)⁻¹)) * |e - c| ^ 2 := by
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f a) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+    (dns_markLaw_facts hf.toDensData a ha).1
   set μ := RepulsiveChaos.markLaw f a with hμ
   have hS : uIoc c e ⊆ paddedWindow T pad := im_uIoc_sub hc he
   haveI : IsFiniteMeasure (volume.restrict (uIoc c e)) :=

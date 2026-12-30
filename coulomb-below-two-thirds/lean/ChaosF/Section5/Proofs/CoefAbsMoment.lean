@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefAbsImpulse
 public import ChaosF.Section5.Proofs.FutureStepScales
 public import ChaosF.Section5.Proofs.VisitWeightMain
@@ -18,7 +19,7 @@ theorem coef_abs_moment (T pad Cf cf : ℝ) (hp : 0<pad) (hCf : 0<Cf) :
       let U := coefAbsImpulse E N Cf h t
       h<pad ∧ Measurable (Function.uncurry U) ∧ (∀ z z',0≤U z z' ∧ U z z'=U z' z) ∧
       (∀ z,∫ z',U z z'^2 ∂(RepulsiveChaos.markLaw E.f t)≤C*logScale N^3*charge N^2*h) := by
-  obtain ⟨B,u₀,hB,hu₀,hTM⟩ := RepulsiveChaos.two_time_mass T pad Cf cf
+  obtain ⟨B,u₀,hB,hu₀,hTM⟩ := dns_two_time_mass T pad Cf cf
   obtain ⟨Ns,hNs⟩ := visit_tau_small (min (pad/2) u₀) (lt_min (by positivity) hu₀)
   let C₀ := 2*(1+Cf)
   let C := C₀^2*2*(1+18432*B)*8
@@ -48,7 +49,7 @@ theorem coef_abs_moment (T pad Cf cf : ℝ) (hp : 0<pad) (hCf : 0<Cf) :
     have htr : ∀ s∈paddedWindow T pad,∀ t∈paddedWindow T pad,
       (CoulombCutoff.initialMeasure (E.f s)).map (E.φ t s)=CoulombCutoff.initialMeasure (E.f t) :=
       fun s hs t ht=>im_map (hET ▸ hE.data) (hET ▸ hE.flow) ht hs
-    exact hTM E.f (hET ▸ hE.data.toRepulsive) E.φ (hET ▸ hE.flow) htr s hs t' ht' hst hstu w y r hy hr
+    exact hTM E.f (hET ▸ hE.data) E.φ (hET ▸ hE.flow) htr s hs t' ht' hst hstu w y r hy hr
   obtain ⟨K,hK1,hK2,hK3,hMoment⟩ := coef_dyadic_second (hET ▸ hE.data) (hET ▸ hE.flow) hB.le hH2 hε hε1
     (hET ▸ htW) (hET ▸ hcW) (hET ▸ htW) (by linarith [hh] : t-h<t) (by linarith) (by linarith) (by linarith)
   let Y := fun z z'=> h+∫ u in Ioc (t-h) t,iq_Ac K E.φ t (t-h) t z z' u
@@ -58,7 +59,7 @@ theorem coef_abs_moment (T pad Cf cf : ℝ) (hp : 0<pad) (hCf : 0<Cf) :
     exact add_nonneg (mul_nonneg hq.le (intervalIntegral.integral_nonneg (by linarith) (fun _ _=>norm_nonneg _))) (by positivity)
   refine ⟨hpad,coef_abs_meas (T:=T) hE hε hh htW hcW,fun z z'=>⟨hUn z z',coef_abs_symm E N Cf h t z z'⟩,?_⟩
   intro z
-  haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f t) := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f t) := (dns_markLaw_facts hE.data.toDensData t htW).1
   have hφ : ReferenceFlow T pad E.f E.φ := hET ▸ hE.flow
   have hAm : Measurable (fun p : ℝ×Phase=>iq_Ac K E.φ t (t-h) t z p.2 p.1) := iq_Ac_meas (K:=K) hφ (hET ▸ htW) (hET ▸ hcW) (hET ▸ htW) (by linarith : t-h≤t) z
   have hAM := fun u z'=>iq_Ac_le K E.φ t (t-h) t z z' u

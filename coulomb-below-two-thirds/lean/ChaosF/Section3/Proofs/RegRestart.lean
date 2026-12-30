@@ -78,7 +78,7 @@ lemma rr_refl_hasDeriv {g : ℝ → Phase} {g' : Phase} {x : ℝ} (h : HasDerivA
   (rr_fst_hasDeriv h).prodMk (rr_snd_hasDeriv h).neg
 
 /-- Backward Gronwall: two paths which are `δ`-close at time `s` are `(21/20) δ`-close at time `0`. -/
-lemma rr_back (φ : ℝ → ℝ → Phase → Phase) (hf : ChaosData T pad Cf cf f)
+lemma rr_back (φ : ℝ → ℝ → Phase → Phase) (hf : BaseData T pad Cf cf f)
     (hφ : RepulsiveChaos.ReferenceFlow T pad f φ) {t₀ s : ℝ} (hs : 0 ≤ s)
     (h0 : t₀ ∈ paddedWindow T pad) (hwin : ∀ v ∈ Icc (0 : ℝ) s, t₀ + v ∈ paddedWindow T pad)
     (hK : max 1 Cf * s ≤ 1 / 21) (p q : Phase) {δ : ℝ} (hδ : ‖ref φ t₀ s p - ref φ t₀ s q‖ ≤ δ) :
@@ -167,7 +167,7 @@ lemma rr_eHat_le :
 /-- Item 2 (restart): the physical path of an unentered label is, from any time `s ≤ t`, within `3 ê` of the reference path
 of a mark `z` with `ref φ t₀ s z = γ s i`; the mark has size at most `N^7`. -/
 theorem rr_restart (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → ∀ D : Block N, D.Physical T pad f →
       D.tf < pad → ∀ H : Entries N, H.IsHistory D →
       ∀ t : ℝ, rb_Hyp D H t → t ≤ D.tf → ∀ i : Fin N, i ∉ D.O → ‖D.γ 0 i‖ ≤ N → t ≤ H.entry D i →
       ∀ s ∈ Icc 0 t, ∃ z : Phase, ref D.φ D.t₀ s z = D.γ s i ∧ ‖z.1‖ + ‖z.2‖ ≤ (N : ℝ) ^ 7 ∧

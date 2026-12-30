@@ -35,7 +35,7 @@ lemma lngA_slow_of_meets {N : ℕ} (hN : 1 ≤ N) (D : Block N) (P : Pm)
   · rw [gt_sc_add _ _ N hN]
     exact mul_le_mul_of_nonneg_right hk (gt_sc_pos _ _ hN).le
 
-lemma lngA_slow_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_slow_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {N : ℕ} (hN : 1 ≤ N) (hs : sc xT N ≤ pad/6) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T) (z : Phase) :
     RepulsiveChaos.markLaw f t₀ {y | (z,y) ∈ lngA_slow_edge φ t₀ N} ≤

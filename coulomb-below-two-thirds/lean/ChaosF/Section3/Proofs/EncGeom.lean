@@ -19,7 +19,7 @@ variable {N : ℕ} {T pad : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- The reference position of a label is a Taylor expansion at time zero up to the quadratic error `|Cf| u²`. -/
 lemma ec_bar_pos (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {Cf cf : ℝ}
-    (hC : ChaosData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
+    (hC : BaseData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     ‖(D.bar u j).1 - (D.bar 0 j).1 - u • (D.bar 0 j).2‖ ≤ |Cf| * u * u := by
   have hu0 : 0 ≤ u := hu.1
   have hutf : u ≤ D.tf := hu.2
@@ -65,7 +65,7 @@ lemma ec_free_N0 (Cf : ℝ) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 16 * s
 
 /-- Free labels: a label before its entry stays within `Wr/100` of its reference mark in the mark coordinates. -/
 lemma ec_free (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {Cf cf C c : ℝ} {m : ℕ}
-    (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (hj : u ≤ H.entry D j) :
     ‖Sparse.mark (sc eH N) 0 u (D.γ u j) - Sparse.mark (sc eH N) 0 0 (D.γ 0 j)‖ ≤ sc eWr N / 100 := by
@@ -272,7 +272,7 @@ lemma ec_sep (D : Block N) (hN : 2 ≤ N) (i j : Fin N) (hj : j ∉ D.grp i) :
 
 /-- Two entries of the set of encounters at the same point of phase space are equal: at most one of them is within `10 Wr`. -/
 lemma ec_zero {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) {α : ℕ} (hα : α < H.len) {jα : Fin N}
     (hjα : jα ∈ D.grp (H.rep α)) {i : Fin N} (hi : i ∈ H.before D α) :
     10 * sc eWr N < ‖Sparse.mark (sc eH N) 0 (H.entry D i) (D.γ (H.entry D i) i) - Sparse.mark (sc eH N) 0 0 (D.γ 0 jα)‖ := by
@@ -352,7 +352,7 @@ lemma ec_eq_of_close {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.
 
 /-- The triggering label is close to the encounter centre at its own entry time, up to `5 Wr`. -/
 lemma ec_one {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100)
     (hN1 : 10 * sc ehe N ≤ sc eH N * sc eWr N / 100) {α : ℕ} (hα : α < H.len) {jα : Fin N}
     (hjα : jα ∈ D.grp (H.rep α)) (hEnc : Entries.EncRule D (H.before D α) (H.time α) jα) :

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.PairCapScales
 public import ChaosF.Section7.Proofs.OutImpBias
 public import ChaosF.Section7.Proofs.OutImpMoment
@@ -88,7 +89,7 @@ theorem out_imp_fixed (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a 
   have hw := miss_padded hE ht
   let X := im_UI χ E.ζ (E.ε N) (scD N) (charge N) E.φ s c e
   let μ := RepulsiveChaos.markLaw E.f s
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive s (hw hs')).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData s (hw hs')).1
   have hm : Measurable (fun p : Phase × Phase => X p.1 p.2) :=
     ic_UI_meas hE.flow hχ hE.cut hε (hw hs') (hw hc) (hw he) hce
   have hM := im_UI_norm_le hχ hE.cut hε hD hq.le E.φ s c e

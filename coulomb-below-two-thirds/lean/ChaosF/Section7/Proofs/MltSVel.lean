@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section6.Proofs.PairCapFast
 public import ChaosF.Section6.Proofs.PairCapScales
 
@@ -73,7 +74,7 @@ theorem mlt_vel (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (R : ℝ) :
     fun v hv => (hy w₀ v hv).sub (hy w₁ v hv)
   have hL : ∀ v ∈ Icc F.α F.θ, ∀ a b : Pos,
       ‖RepulsiveChaos.E F.E.f v a - RepulsiveChaos.E F.E.f v b‖ ≤ Cf * ‖a - b‖ := fun v hv a b =>
-    RepulsiveChaos.repulsive_field_lipschitz h.env.data.toRepulsive (hwin v hv) a b
+    dns_repulsive_field_lipschitz h.env.data (hwin v hv) a b
   have hdist : ∀ x ∈ Icc F.α F.θ, ∀ y ∈ Icc F.α F.θ, ‖x - y‖ ≤ scTau N := fun x hx' y hy' => by
     rw [Real.norm_eq_abs, abs_le]
     constructor <;> linarith [hx'.1, hx'.2, hy'.1, hy'.2, h.ok.length]

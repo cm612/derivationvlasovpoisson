@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PriceImpulseMajorant
 public import ChaosF.Section4.Proofs.FreeFlight
 public import ChaosF.Section4.Proofs.FarBSecond
@@ -24,13 +25,13 @@ theorem price_core_range {N : ℕ} (E : Env) {pad Cf cf : ℝ} (hE : E.Good pad 
     Real.rpow_le_rpow_of_exponent_le hn1 (by linarith [hE.beta.2])⟩
 
 theorem price_static_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {s : ℝ} (hs : s∈paddedWindow T pad)
+    (hf : BaseData T pad Cf cf f) {s : ℝ} (hs : s∈paddedWindow T pad)
     (N : ℕ) (hN : 2≤N) (R : ℝ) (hR : 0<R) (hR1 : R≤1) (hRN : (N:ℝ)^(-1:ℝ)≤R)
     (x : Pos) :
     ∫⁻ z', ENNReal.ofReal (((max R ‖x-z'.1‖)^3)⁻¹) ∂RepulsiveChaos.markLaw f s ≤
       ENNReal.ofReal ((256*coarseMassK Cf cf+8)*logScale N) := by
   let μ := RepulsiveChaos.markLaw f s
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData s hs).1
   let d := fun z : Phase => ‖x-z.1‖
   have hdm : Measurable d := (measurable_const.sub measurable_fst).norm
   have hB := coarse_static_cube μ d hdm (fun _ => norm_nonneg _) R (coarseMassK Cf cf) hR hR1

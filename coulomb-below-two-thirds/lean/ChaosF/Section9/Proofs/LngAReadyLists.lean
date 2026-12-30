@@ -19,7 +19,7 @@ lemma lngA_ready_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : �
     ∃ γ : ℝ, 0 < γ ∧ γ ≤ 4 ∧ ∀ CR : ℝ, 1 ≤ CR →
       ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm,
         P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → C₁ ≤ P.C →
-        ∀ f, ChaosData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
+        ∀ f, BaseData T pad Cf cf f → ∀ φ, ReferenceFlow T pad f φ →
         ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
         ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧

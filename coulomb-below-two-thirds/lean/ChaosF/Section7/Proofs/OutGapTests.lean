@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutLongInputs
 public import ChaosF.Section7.Proofs.OutGapPair
 public import ChaosF.Section7.Proofs.OutGapCover
@@ -29,7 +30,7 @@ theorem out_gap_tests : out_Input_gap_tests := by
   have htE : I.InTime E.T := hET.symm ▸ ht
   have hs := miss_padded hE htE (miss_from_mem htE b)
   let μ := RepulsiveChaos.markLaw E.f (I.from' b)
-  obtain ⟨hμ, hprod⟩ := RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ hs
+  obtain ⟨hμ, hprod⟩ := dns_markLaw_facts hE.data.toDensData _ hs
   have : IsProbabilityMeasure μ := hμ
   have hL : 1 ≤ logScale N := st_logScale_one hN2
   have hp : 1 ≤ likelihoodScale N := Real.one_le_rpow

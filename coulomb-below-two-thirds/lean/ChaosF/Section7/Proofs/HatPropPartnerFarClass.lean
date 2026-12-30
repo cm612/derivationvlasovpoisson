@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.HatStrongFar
 public import ChaosF.Section7.Proofs.ArrDirectFactor
 
@@ -217,7 +218,7 @@ theorem w2_hat_part_far_class (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad C
       have hQm : MeasurableSet {w : Fin 2 → Phase | stg_farQ (N := N) F L.I.a L.I.b (t₂ e)
           (32 * scRf N) (4 * u e) N w} := stg_farQ_meas hS.env.flow hs _ _ _ _ (hI2 e)
       have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f L.I.a) :=
-        (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hs).1
+        (dns_markLaw_facts hS.env.data.toDensData _ hs).1
       have hm := stg_fin_two (RepulsiveChaos.markLaw F.E.f L.I.a)
         (fun x z => ‖x.2 - z.2‖ ≤ 4 * u e ∧ ∃ t ∈ Icc L.I.b (t₂ e),
           ‖(F.E.φ t L.I.a x).1 - (F.E.φ t L.I.a z).1‖ ≤ 32 * scRf N) _ hQm hfibre

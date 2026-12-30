@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.LightFarCatalogue
 public import ChaosF.Section5.Proofs.LightImpulseMean
 public import ChaosF.Section5.Proofs.LightTailEvent
@@ -38,7 +39,7 @@ theorem light_compact_impulse_rows {χ : ℝ→ℝ} (hχ : RadialCutoff χ)
   have hK : Continuous K := (hrad 1).sub (hrad I.h)
   have hbW : I.b∈paddedWindow E.T pad := ⟨by linarith [ht.start,ht.order,hE.data.pad_pos],by linarith [ht.stop,hE.data.pad_pos]⟩
   have haW : I.a∈paddedWindow E.T pad := ⟨by linarith [ht.start,hE.data.pad_pos],by linarith [ht.order,ht.stop,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b hbW).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b hbW).1
   have hKcap (x : Pos) : ‖K x‖≤2/I.h^2 := by
     have he : K x=outForce χ E.ζ (E.ε N) (4*I.h) x-outForce χ E.ζ (E.ε N) 4 x := by
       unfold K lightCompactKernel outForce

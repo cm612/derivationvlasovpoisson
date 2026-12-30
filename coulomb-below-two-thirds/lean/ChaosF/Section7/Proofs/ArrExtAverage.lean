@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtMean
 public import ChaosF.Section7.Proofs.ArrExtChange
 public import ChaosF.Section7.Proofs.ArrExtConfidence
@@ -15,7 +16,7 @@ open MeasureTheory Set
 private lemma arr_ext_average_prob {N : ℕ} {E : Env} {I : Step N} {pad Cf cf : ℝ}
     (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (b : Bool) :
     IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' b)) :=
-  (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (miss_padded hE ht (miss_from_mem ht b))).1
+  (dns_markLaw_facts hE.data.toDensData _ (miss_padded hE ht (miss_from_mem ht b))).1
 
 private lemma arr_ext_average_properties {N : ℕ} {E : Env} {I : Step N} {pad Cf cf : ℝ}
     (hn : 2 ≤ N) (hE : E.Good pad Cf cf) (ht : I.InTime E.T) (hh : 0 < I.h)

@@ -137,7 +137,7 @@ theorem offsets_to_product_proof (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pa
   obtain ⟨hHprob, hOprob, hOunit, hpos⟩ := hdens F N s hN hS
   have hD : ∀ z, 0 < F.hatDens N s z := fun z => (hpos z).1
   obtain ⟨G, hGm, hGQ, Gh, hGh, hGhb, hGin⟩ := hQ
-  have hd : ChaosData T pad Cf cf F.E.f := by rw [← hS.time]; exact hS.env.data
+  have hd : BaseData T pad Cf cf F.E.f := by rw [← hS.time]; exact hS.env.data
   have hθT : F.θ ≤ T := by
     have h := hS.ok.stop
     rw [hS.time] at h

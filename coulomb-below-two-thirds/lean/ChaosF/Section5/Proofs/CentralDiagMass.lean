@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagArith
 public import ChaosF.Section5.Proofs.CoefDyadicCap
 public import ChaosF.Section4.Proofs.FreeFlightMass
@@ -9,7 +10,7 @@ open Set MeasureTheory Finset Classical
 open scoped ENNReal
 
 /-- One-time spatial mass in arbitrary marked coordinates. -/
-theorem central_visit_one_mass {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad Cf cf f)
+theorem central_visit_one_mass {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ) {a u r : ℝ}
     (ha : a∈paddedWindow T pad) (hu : u∈paddedWindow T pad) (hr : 0<r) (z : Phase) :
     (∫ z',if im_R φ a z z' u≤r then (1:ℝ) else 0 ∂markLaw f a)≤coarseMassK Cf cf*r^3 := by
@@ -34,7 +35,7 @@ theorem central_visit_one_mass {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf :
 /-- Mixed past dyadic force and future ball indicator. The past
 dyadic index is summed with its true mixed mass, not with a uniform
 conditional second-moment loss. -/
-theorem central_diag_dyadic_mean {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad Cf cf f)
+theorem central_diag_dyadic_mean {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ) {B u₀ : ℝ} (hB : 0≤B)
     (H2 : ∀ (t s : ℝ) (w : Phase) (y r : ℝ), t ∈ paddedWindow T pad → s ∈ paddedWindow T pad →
       0 < s - t → s - t ≤ u₀ → 0 < y → 0 < r →
@@ -47,7 +48,7 @@ theorem central_diag_dyadic_mean {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf
     (∫ z',im_A K φ a z z' u*(if im_R φ a z z' v≤r then (1:ℝ) else 0) ∂markLaw f a)≤
       16*B*K*r^3/(r+(v-u))^2 := by
   let μ := markLaw f a
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   let F := fun w : Phase=>if im_R φ a z w v≤r then (1:ℝ) else 0
   let G := fun (k : ℕ) (w : Phase)=>if im_R φ a z w u≤(1/2:ℝ)^k then (1:ℝ) else 0
   have hFm : Measurable F := measurable_const.piecewise (measurableSet_le (ie_R_cont hφ ha hv z).measurable measurable_const) measurable_const

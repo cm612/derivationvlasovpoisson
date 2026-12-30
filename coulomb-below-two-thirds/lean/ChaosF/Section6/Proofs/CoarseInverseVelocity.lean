@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- Uniform expected inverse-cube relative speed restricted to a spatial
 ball: the logarithm follows from the full spatial-velocity density. -/
 theorem coarse_inverse_velocity {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad C c f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {s t : ℝ} (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad)
     (μ : Measure Phase) (K : ℝ) (hK : 0 ≤ K)
     (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw f s)

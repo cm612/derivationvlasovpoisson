@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PrcTwo
 public import ChaosF.Section4.Proofs.PrcOmit
 
@@ -46,7 +47,7 @@ theorem prc_pair_index {T pad Cf cf : ℝ} (h : PrcPairProb T pad Cf cf) (a : �
   have hN1 : 1 ≤ N := by omega
   have hmem : I.from' back ∈ paddedWindow E.T pad :=
     prc_Icc_sub_window hE hI (prc_from'_mem hI back)
-  obtain ⟨hprob, hprodeq⟩ := RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hmem
+  obtain ⟨hprob, hprodeq⟩ := dns_markLaw_facts hE.data.toDensData (I.from' back) hmem
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) := hprob
   set μ := RepulsiveChaos.markLaw E.f (I.from' back) with hμ
   have hL : 1 ≤ logScale N := by

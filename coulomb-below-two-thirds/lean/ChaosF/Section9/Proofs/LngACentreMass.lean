@@ -12,7 +12,7 @@ namespace ChaosF.Proofs
 open S3 S9 MeasureTheory Set
 open scoped ENNReal
 
-theorem lngA_centre_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lngA_centre_mass {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {H W : ℝ} (hh : 0 < H) (hw : 0 ≤ W) (c : Phase) :
     RepulsiveChaos.markLaw f t₀ {z | ‖Sparse.mark H 0 0 z - c‖ ≤ W} ≤

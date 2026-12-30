@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Gen.KernelPiece
 public import ChaosF.Section5.Proofs.MidTinyTail
 public import ChaosF.Section2.Proofs.LikCharacteristicsTransport
@@ -35,8 +36,8 @@ theorem mid_transport_pair {E : Env} {pad Cf cf τ a b : ℝ} (hE : E.Good pad C
   have htrans : TransportsReference E.T pad E.f E.φ := by
     refine ⟨hE.flow,?_⟩
     intro t ht s hs
-    obtain ⟨φD,hφD,hD⟩ := referenceFlow_exists_proof hE.data.toRepulsive
-    rw [lk_ct_eq_reference hE.data.toRepulsive hE.flow hφD hs ht]
+    obtain ⟨φD,hφD,hD⟩ := dns_referenceFlow_exists_proof hE.data
+    rw [lk_ct_eq_reference hE.data hE.flow hφD hs ht]
     exact (hD s hs t ht).2
   have hcontF : ContinuousOn F (Icc a b) := continuousOn_const.mul
     ((gen_G_continuousOn hE.data.toDensData hE.vel hKc hKodd hKb hM hE.flow haw x y).mono hw)

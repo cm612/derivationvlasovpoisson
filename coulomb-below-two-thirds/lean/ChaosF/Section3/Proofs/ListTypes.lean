@@ -38,7 +38,7 @@ noncomputable def lc_Ty (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) (N m
     0 < σ.2.2 ∧ (∀ τ ∈ σ.1 ∪ σ.2.1, τ.Ok φ t₀ N (ld_m' m + 2) ∧ τ.B / τ.U ≤ σ.2.2 / 8) ∧
       (N : ℝ) * ∑ τ ∈ σ.1, ∑ τ' ∈ σ.2.1, τ.meanSharp σ.2.2 τ' ≤ 1025 * A₀
 
-theorem lc_dom {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem lc_dom {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)

@@ -13,7 +13,7 @@ namespace ChaosF.Proofs
 
 open S3 S9 Set
 
-lemma lngA_launch_speed {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma lngA_launch_speed {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {N : ℕ} (hN : 2 ≤ N) (D : Block N) (hφ : ReferenceFlow T pad f D.φ)
     (ht : D.t₀ ∈ Icc 0 T) (hpad : 3 * sc xT N < pad)
     (hc : max 1 Cf * (3 * sc xT N) ≤ 1 / 21)

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.OutOTailPrice
 
 /-! # The two components of the impulse on one retained set -/
@@ -41,7 +42,7 @@ theorem out_o_impulse_control (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad C
     exact ⟨add_nonneg hl hl', (add_le_add hu hu').trans_eq (by ring)⟩
   intro J
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' b)) :=
-    (RepulsiveChaos.markLaw_facts h.env.data.toRepulsive _ (miss_padded h.env ht (miss_from_mem ht b))).1
+    (dns_markLaw_facts h.env.data.toDensData _ (miss_padded h.env ht (miss_from_mem ht b))).1
   have hp : 1 ≤ likelihoodScale N := Real.one_le_rpow hn₁ (by norm_num [eta])
   have hA : 0 ≤ C*logScale N^3*L.sq :=
     mul_nonneg (mul_nonneg hC.le (pow_nonneg (zero_le_one.trans (st_logScale_one h.two)) _))

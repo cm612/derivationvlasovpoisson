@@ -66,7 +66,7 @@ theorem hat_tests_visit_ball (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ)
   have hΛ : 0 ≤ Λ := by unfold Λ; positivity
   obtain ⟨G,hG,hG'⟩ := hcoarse F N s (by omega) h
   obtain ⟨H,hH,hH'⟩ := hball F N L (by omega) h hOut
-  have hfData : ChaosData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
+  have hfData : BaseData T pad Cf cf F.E.f := by rw [← h.time]; exact h.env.data
   have hsT : s ∈ Icc 0 T := by rw [← h.time]; exact ⟨h.ok.start.trans h.mem.1,h.mem.2.trans h.ok.stop⟩
   obtain ⟨J,hJ,hJ'⟩ := hlight F.E.f hfData N (by omega) h.two s hsT
   obtain ⟨hhat,hprob,hdenpos,_,_,_,hunit⟩ := hden F N s (by omega) h

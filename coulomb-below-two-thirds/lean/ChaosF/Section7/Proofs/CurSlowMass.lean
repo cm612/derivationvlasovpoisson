@@ -1,4 +1,6 @@
 module
+public import ChaosF.Gen.KernelBasic
+public import ChaosF.Gen.Defs
 public import ChaosF.Setting.Basic
 public import RepulsiveChaos.Likelihood.Identity
 public import RepulsiveChaos.Step.Exterior.Kernel
@@ -13,7 +15,7 @@ open scoped ENNReal
 after bounding the density pointwise. No bound on the centre
 velocity is needed. -/
 theorem cur_slow_instant_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
-    (hf : RepulsiveChaos.RepulsiveData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
+    (hf : BaseData T pad C c f) {t : ℝ} (ht : t∈paddedWindow T pad)
     (K : Pos→Pos) (hK : Continuous K) (hKi : Integrable K) (b : ℝ) (hb : 0<b) (z : Phase) :
     (∫ z',‖K (z.1-z'.1)‖*(ball z.2 (4*b)).indicator (fun _=>1) z'.2 ∂markLaw f t) ≤
       C*(∫ x,‖K x‖)*(4*b)^3*RepulsiveChaos.ballVol := by
@@ -39,7 +41,7 @@ theorem cur_slow_instant_mass {T pad C c : ℝ} {f : ℝ→Phase→ℝ}
     exact mul_le_of_le_one_right hf.C_pos.le (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hf.c_pos.le) (add_nonneg (norm_nonneg _) (norm_nonneg _))))
   have hGI : Integrable (fun w=>C*G w) := hG.const_mul _
   change (∫ z',G z' ∂markLaw f t)≤_
-  rw [RepulsiveChaos.mark_integral_eq hf ht]
+  rw [gen_markLaw_integral_eq hf.toDensData ht]
   calc
     _ ≤ ∫ w,C*G w := integral_mono_of_nonneg (ae_of_all _ fun w=>mul_nonneg (hfc w).1 (hG0 w))
       hGI (ae_of_all _ fun w=>mul_le_mul_of_nonneg_right (hfc w).2 (hG0 w))

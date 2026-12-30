@@ -63,7 +63,7 @@ theorem run_exists_of (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ)
   · show 1 ≤ CR ∧ 0 < K ∧ 0 < Creg ∧ 0 < min creg c
     exact ⟨hCR1, hK0, hCreg, lt_min hcreg hc⟩
   intro E hE hζE hTE N hN hN2
-  have hdata : ChaosData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
+  have hdata : BaseData T pad Cf cf E.f := by rw [← hTE]; exact hE.data
   have hT1 := hF E hE hTE N (by omega) hN2
   have hT2 := hB E hE hTE N (by omega) hN2
   have hT := tested_and_proof hN2 (a := a) (by linarith) hT1 hT2 (run_one_le_likelihood hN2)

@@ -171,7 +171,7 @@ def FoZProp (φ : ℝ → ℝ → Phase → Phase) (t₀ β k : ℝ) (N : ℕ) (
 theorem fo_one (T pad Cf cf : ℝ) (m m₀ : ℕ) (a K C₁ Λ₀ : ℝ) (ha : 0 < a) (hK : 0 < K)
     (hC₁ : 1 ≤ C₁) (hΛ : 0 < Λ₀) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ,
-      ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ,
       likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
       ∃ G : Set (Config N), SampleGood (a + 1) 1 (RepulsiveChaos.productLaw f t₀ N) G ∧

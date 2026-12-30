@@ -97,7 +97,7 @@ lemma gf_exp_vel : 1 + eh0 + 2 * eb < 0 := by
   norm_num [eh0, eb, eta, eP, eU, eH, lStar, aStar]
 
 /-- The mass bound of the relation `Rc` (the cost of the reference meeting), with `ρ₁ = 1 + eH + 2 ebs + 4 eU + 10⁻⁴`. -/
-lemma gf_mass_rc (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gf_mass_rc (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ t₀ ∈ Icc 0 T, ∀ z : Phase,
       markLaw f t₀ {y | (z, y) ∈ gt_RC φ N t₀} ≤
@@ -224,7 +224,7 @@ lemma gf_omit_fields {N : ℕ} (φ : ℝ → ℝ → Phase → Phase) (t₀ : �
 /-- **The omitted classes**: outside a union of groups of size `O(p)`, the fields of the omitted classes hold. -/
 theorem gg_omit (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ : ℕ) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∀ K : ℝ, 0 < K → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood (a + 1) 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧

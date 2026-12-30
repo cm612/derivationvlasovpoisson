@@ -177,10 +177,10 @@ lemma gf_drift (K lo hi w M : ℝ) (hK : 1 ≤ K) (a b : ℝ → Phase) (F : ℝ
     rw [e, ← hn]
     exact key
 
-/-- **Job 1, `gn_flow`.** For a `ChaosData` datum and a reference flow, the flow map between two times `t₀ + u`, `t₀ + u'`
+/-- **Job 1, `gn_flow`.** For a `BaseData` datum and a reference flow, the flow map between two times `t₀ + u`, `t₀ + u'`
 of the window `[0, 3H]` is near-free with time `u' - u` and constant `36 max(1, Cf)`, for all `0 < H ≤ H₀`. -/
 theorem gn_flow (T pad Cf cf : ℝ) (hpad : 0 < pad) :
-    ∃ C H₀ : ℝ, 0 < C ∧ 0 < H₀ ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C H₀ : ℝ, 0 < C ∧ 0 < H₀ ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ H : ℝ, 0 < H → H ≤ H₀ → ∀ t₀ ∈ Icc 0 T, ∀ u ∈ Icc 0 (3 * H), ∀ u' ∈ Icc 0 (3 * H),
         NearFree H (u' - u) C (fun z => φ (t₀ + u') (t₀ + u) z) := by

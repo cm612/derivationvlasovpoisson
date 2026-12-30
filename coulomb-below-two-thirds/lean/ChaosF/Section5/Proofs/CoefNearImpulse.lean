@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CoefNearMass
 
 @[expose] public section
@@ -92,7 +93,7 @@ theorem coef_near_abs_mean {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : Env} {p
       (3*RepulsiveChaos.ballVol*RepulsiveChaos.rhoBound Cf cf)*charge N*h*d := by
   let μ := RepulsiveChaos.markLaw E.f t
   let ν := volume.restrict (Ioc (t-h) t)
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t ht).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t ht).1
   haveI : IsFiniteMeasure ν := ⟨by unfold ν; rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   let K := radialForce χ (E.K N) (d/4)
   have hK : Continuous K := (hχ.smooth.continuous.comp (continuous_norm.div_const _)).smul (pointwise_core_cont hE.cut hε)

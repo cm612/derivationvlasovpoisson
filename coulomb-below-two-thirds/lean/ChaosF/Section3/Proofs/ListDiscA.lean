@@ -32,7 +32,7 @@ lemma ld_ok_mono {φ : ℝ → ℝ → Phase → Phase} {t₀ : ℝ} {N m m' : �
   obtain ⟨h1, h2⟩ := hτ.poly x hx
   exact ⟨hneg.trans h1, h2.trans hpow⟩
 
-lemma ld_disc_A {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ld_disc_A {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -186,7 +186,7 @@ lemma ld_disc_A {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
       exact hB2
 
 
-lemma ld_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ld_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m : ℕ} (hN : 2 ≤ N) {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)
@@ -357,7 +357,7 @@ lemma ld_disc_B {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData 
 
 /-- Every `Ok` test at exponent `m` is dominated, at any exponent `m' ≥ m`, by a grid test of `vc_Gam` with the
 mesh `vc_eps N m'`, inside the slab of `τ` up to the mesh. -/
-lemma ld_disc_all {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma ld_disc_all {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ) {t₀ : ℝ} (ht : t₀ ∈ Icc 0 T)
     {N m m' : ℕ} (hN : 2 ≤ N) (hmm : m ≤ m') {K : ℝ} (hK : 0 < K)
     (hH1 : 3 * sc eH N ≤ 1) (hHpad : 3 * sc eH N < pad) (hHg : max 1 Cf * (3 * sc eH N) ≤ 1 / 21)

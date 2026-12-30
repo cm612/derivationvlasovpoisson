@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.AvgShellGLZ
 public import ChaosF.Section5.Proofs.AvgScaleArithmetic
 public import ChaosF.Gen.EnvVel
@@ -46,7 +47,7 @@ theorem avg_shell_event (T pad C c a B : ℝ) (ha : 0<a) (hB : 0<B) :
   have htW : t∈paddedWindow E.T pad := by
     rw [hT]
     exact ⟨by linarith [ht.1,hE.data.pad_pos],by linarith [ht.2,hE.data.pad_pos]⟩
-  haveI : IsProbabilityMeasure (markLaw E.f t) := (markLaw_facts hE.data.toRepulsive t htW).1
+  haveI : IsProbabilityMeasure (markLaw E.f t) := (dns_markLaw_facts hE.data.toDensData t htW).1
   haveI : IsProbabilityMeasure (productLaw E.f t N) := by
     change IsProbabilityMeasure (Measure.pi fun _ : Fin N=>markLaw E.f t)
     infer_instance

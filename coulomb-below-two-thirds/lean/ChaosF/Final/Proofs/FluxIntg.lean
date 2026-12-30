@@ -25,12 +25,12 @@ theorem fli_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange
     (hfar : ∀ T pad Cf cf a : ℝ, 0 < a → TrjFarStmt T pad Cf cf a) :
     flx_Int ζ β T pad C₀ c₀ := by
   obtain ⟨Kz, hKz, hKzb⟩ := Cutoff.exists_bound hζ
-  have hCb : CutoffBound (max (envPotC C₀) Kz) ζ := hKzb.mono (le_max_right _ _)
-  have hCf0 : C₀ ≤ max (envPotC C₀) Kz := (le_envPotC _).trans (le_max_left _ _)
+  have hCb : CutoffBound (max (envPotC T pad C₀ c₀) Kz) ζ := hKzb.mono (le_max_right _ _)
+  have hCf0 : C₀ ≤ max (envPotC T pad C₀ c₀) Kz := (le_envPotC _ _ _ _).trans (le_max_left _ _)
   obtain ⟨A, Ct, ct, hA, hCt, hct, htr⟩ :=
-    trt_transfer hstop ζ hζ β hβ T pad (max (envPotC C₀) Kz) c₀ hT hpad hCb
-  obtain ⟨Cnr, hCnr, mtN, N0N, hN'⟩ := hnear T pad (max (envPotC C₀) Kz) c₀ (A + 1) (by linarith)
-  obtain ⟨Cfr, hCfr, mtF, N0F, hF⟩ := hfar T pad (max (envPotC C₀) Kz) c₀ (A + 1) (by linarith)
+    trt_transfer hstop ζ hζ β hβ T pad (max (envPotC T pad C₀ c₀) Kz) c₀ hT hpad hCb
+  obtain ⟨Cnr, hCnr, mtN, N0N, hN'⟩ := hnear T pad (max (envPotC T pad C₀ c₀) Kz) c₀ (A + 1) (by linarith)
+  obtain ⟨Cfr, hCfr, mtF, N0F, hF⟩ := hfar T pad (max (envPotC T pad C₀ c₀) Kz) c₀ (A + 1) (by linarith)
   obtain ⟨N₀t, hT0⟩ := htr (max mtN mtF + 1)
   obtain ⟨NN, hNNdef⟩ : ∃ NN : ℕ, NN = max (max N0N N0F) N₀t := ⟨_, rfl⟩
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = max (Cfr + Cnr) (max Ct (Real.exp (ct * likelihoodScale NN))) :=
@@ -43,9 +43,9 @@ theorem fli_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange
   have hexp : Real.exp (ct * likelihoodScale NN) ≤ C := by
     rw [hCdef]; exact (le_max_right _ _).trans (le_max_right _ _)
   refine ⟨C, ct, hCpos, hct, fun f hf N hN2 => ?_⟩
-  have hfC : ChaosData T pad (max (envPotC C₀) Kz) c₀ f := trt_chaosData_mono hf hCf0
+  have hfC : ChaosData T pad (max (envPotC T pad C₀ c₀) Kz) c₀ f := trt_chaosData_mono hf hCf0
   obtain ⟨φ, hφ, -⟩ := RepulsiveChaos.referenceFlow_exists hfC.toRepulsive
-  have hE : ({ f := f, φ := φ, ζ := ζ, β := β, T := T } : Env).Good pad (max (envPotC C₀) Kz) c₀ :=
+  have hE : ({ f := f, φ := φ, ζ := ζ, β := β, T := T } : Env).Good pad (max (envPotC T pad C₀ c₀) Kz) c₀ :=
     env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ hCb
   by_cases hNN : NN ≤ N
   · have hN1 : 1 ≤ N := by omega
@@ -64,7 +64,7 @@ theorem fli_int (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange
     refine le_trans (fli_meas (productLaw f 0 N) _ _ _ (ChaosF.goodInitial ζ β) ?_ hnull) (hbound.trans ?_)
     · intro Z hg hQ
       obtain ⟨hq1, hq2⟩ := hQ
-      have hgap := fli_gap_le ζ hζ.smooth.continuousOn β T pad (max (envPotC C₀) Kz) c₀ hT f hfC.toBaseData N hN1 Z hg Cfr Cnr hq2 hq1
+      have hgap := fli_gap_le ζ hζ.smooth.continuousOn β T pad (max (envPotC T pad C₀ c₀) Kz) c₀ hT f hfC.toBaseData N hN1 Z hg Cfr Cnr hq2 hq1
       refine hgap.trans (ENNReal.ofReal_le_ofReal ?_)
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCfn (Nat.cast_nonneg N))
         (Real.rpow_nonneg (Nat.cast_nonneg N) _)

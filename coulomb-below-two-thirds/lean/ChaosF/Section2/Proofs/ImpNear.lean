@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section2.Proofs.ExtKernel
 public import ChaosF.Section2.Proofs.ImpNorms
 public import ChaosF.Section2.Proofs.ExtNorms
@@ -134,7 +135,7 @@ lemma in_ball_vol (z : Pos) {R : ℝ} (hR : 0 ≤ R) :
 
 /-- **Ball mass.** The mass of the set `{w : ‖z - w.1‖ ≤ 4y}` under the marks at time `t` is at most
 `rhoBound · ballVol · (4y)³`; stated for the cut-off `in_psi`. -/
-lemma in_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {t : ℝ}
+lemma in_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Pos) {y : ℝ} (hy : 0 < y) :
     ∫ w : Phase, in_psi y (z - w.1) ∂(RepulsiveChaos.markLaw f t) ≤
       RepulsiveChaos.rhoBound Cf cf * (4 * y) ^ 3 * RepulsiveChaos.ballVol := by
@@ -146,7 +147,7 @@ lemma in_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
   have hind : ∀ x : Pos, CoulombCutoff.spatialDensity f t x * in_psi y (z - x) ≤
       RepulsiveChaos.rhoBound Cf cf * {x : Pos | ‖z - x‖ ≤ 4 * y}.indicator (fun _ => (1 : ℝ)) x := by
     intro x
-    have hρ := RepulsiveChaos.spatial_le hf.toRepulsive ht x
+    have hρ := dns_spatial_le hf.toDensData ht x
     have hψ : in_psi y (z - x) ≤ {x : Pos | ‖z - x‖ ≤ 4 * y}.indicator (fun _ => (1 : ℝ)) x := by
       rw [Set.indicator_apply]
       have := in_psi_le_ind hy (z - x)
@@ -172,7 +173,7 @@ lemma in_ball {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T 
       ≤ ∫ x : Pos, RepulsiveChaos.rhoBound Cf cf *
           {x : Pos | ‖z - x‖ ≤ 4 * y}.indicator (fun _ => (1 : ℝ)) x :=
         integral_mono_of_nonneg (Filter.Eventually.of_forall fun x =>
-          mul_nonneg (RepulsiveChaos.spatial_nonneg hf.toRepulsive ht x) (in_psi_nonneg _ _))
+          mul_nonneg (dns_spatial_nonneg hf.toDensData ht x) (in_psi_nonneg _ _))
           hint (Filter.Eventually.of_forall hind)
     _ = RepulsiveChaos.rhoBound Cf cf * volume.real {x : Pos | ‖z - x‖ ≤ 4 * y} := by
         rw [integral_const_mul, integral_indicator_const _ hSm]

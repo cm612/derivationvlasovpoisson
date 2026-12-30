@@ -34,7 +34,7 @@ theorem cur_shift_cube_average {F : Pred} {N : ℕ} (L : Restart N) (P : Prof) (
     ⟨by linarith [hF.ok.start,hL.start,ht.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hL.suffix,hL.stop,ht.2,hF.env.data.pad_pos]⟩
   let U := fun z z' : Phase=>(1/L.I.h)*∫ t in Icc L.I.a L.I.b,K ((F.E.φ t L.I.a z).1-(F.E.φ t L.I.a z').1)
   obtain ⟨hUm,hUs,hUb,hUr⟩ := cur_receiver_average L P Bs T pad Cf cf Λ hF hL hh μ D hD hμ K hKm hKb hKs (M*r^(11/4:ℝ)) (by positivity)
-    (fun t ht x=>cur_receiver_cube_mass hF.env.data.toRepulsive (hwin t ht) r hr hr1 x)
+    (fun t ht x=>cur_receiver_cube_mass hF.env.data (hwin t ht) r hr hr1 x)
   have he (z z' : Phase) : B z z'=(charge N/r^3)*U z z' := by
     unfold B Step.Bker U K curCubeNorm
     rw [intervalIntegral.integral_of_le hL.order,←integral_Icc_eq_integral_Ioc]

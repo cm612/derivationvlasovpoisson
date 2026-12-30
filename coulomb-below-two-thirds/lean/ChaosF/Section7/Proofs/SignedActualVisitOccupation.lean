@@ -13,7 +13,7 @@ open scoped ENNReal
 enlarged suffix. Nothing is added on the left, so its interior is
 still disjoint from the time step that supplies the impulse. -/
 theorem signed_actual_visit_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b c δ R U : ℝ} (ha : a ∈ paddedWindow T pad) (hab : a ≤ b) (hbc : b ≤ c)
     (hδ : 0 < δ) (hR : 0 < R) (hU : 0 ≤ U)
     (hUR : 2*(U+Cf*(c+δ-a))*δ ≤ R)

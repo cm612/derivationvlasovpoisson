@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.RatioVelocity
 public import ChaosF.Section4.Proofs.MissPath
 public import RepulsiveChaos.Step.Rest.DwellGap
@@ -81,7 +82,7 @@ theorem ratio_time_gap_speed {N : ℕ} (I : Step N) (E : Env) {pad Cf cf : ℝ} 
     ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt v (hE.flow.deriv s (hwin hs) v (hwin hv) z)).sub
       ((ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt v (hE.flow.deriv s (hwin hs) v (hwin hv) z'))
   have hF (v : ℝ) (hv : v∈Icc I.a I.b) : ‖F v‖≤Cf*‖X v‖ :=
-    (RepulsiveChaos.reference_field_lip hE.data.toRepulsive v (hwin hv)).norm_sub_le _ _
+    (dns_reference_field_lip hE.data v (hwin hv)).norm_sub_le _ _
   have hW0 : W s=z.2-z'.2 := by
     unfold W Step.path s
     rw [hE.flow.self _ (hwin hs),hE.flow.self _ (hwin hs)]

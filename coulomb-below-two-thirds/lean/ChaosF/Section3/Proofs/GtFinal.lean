@@ -51,7 +51,7 @@ lemma gf_tube_card_mono {N : ℕ} (φ : ℝ → ℝ → Phase → Phase) (t₀ :
 labels outside `O`, and also outside any larger union of groups `O'` (with the classes recomputed).  Later omissions of whole groups therefore keep all tests.  The bound `m₀`
 of the sizes and the constant `C_a` do not depend on the constant `C₁` in `k ≤ C₁ p` (it is `C_*`, chosen after them). -/
 theorem groups_tests_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ m₀ : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ K C₁ : ℝ, 0 < K → 1 ≤ C₁ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ m₀ : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ K C₁ : ℝ, 0 < K → 1 ≤ C₁ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧

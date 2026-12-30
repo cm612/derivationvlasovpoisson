@@ -36,8 +36,9 @@ theorem frame_stop_kernel_bounds (E : Env) {pad Cf cf : ℝ} (hE : E.Good pad Cf
       exact (mul_le_of_le_one_left (norm_nonneg _) (hχ.range _).2).trans (hb x)
 
 /-- Continuity and uniform cap for the actual near score, on the whole
-physical interval; no good initial configuration is required. -/
-theorem frame_stop_near_path {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
+physical interval; no good initial configuration is required. The cap uses the bound of the true
+score, hence `ChaosData`. -/
+theorem frame_stop_near_path {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf) (hcd : ChaosData E.T pad Cf cf E.f)
     {χ : ℝ→ℝ} (hχ : RadialCutoff χ) (N : ℕ) (hN : 2≤N) (Z : Config N) :
     let Q := fun t=>scoreSum E.f (nearK E χ N) t (General.flow (E.K N) t Z)
     ContinuousOn Q (Icc 0 E.T) ∧ ∀ t∈Icc 0 E.T, |Q t|≤64*Cf*(N:ℝ)^4 := by
@@ -47,7 +48,7 @@ theorem frame_stop_near_path {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
   have hε : 0<E.ε N := Real.rpow_pos_of_pos hn0 _
   have hK := tested_core_flowKernel E.ζ hE.cut hε
   obtain ⟨hc,ho,hb⟩ := frame_stop_kernel_bounds E hE hχ N hN (nearK E χ N) (by simp)
-  obtain ⟨_,hcon,hcap⟩ := frame_score_paths hE.data (VelData.of_chaos hE.data) N hn (E.K N) (nearK E χ N) hK hc ho
+  obtain ⟨_,hcon,hcap⟩ := frame_score_paths hE.data (VelData.of_chaos hcd) N hn (E.K N) (nearK E χ N) hK hc ho
     (8*(N:ℝ)^2) (by positivity) hb
   exact ⟨hcon Z,fun t ht=>(hcap Z t ht).trans_eq (by ring)⟩
 

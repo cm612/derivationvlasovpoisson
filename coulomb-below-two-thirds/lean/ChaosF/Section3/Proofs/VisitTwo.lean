@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.SamplingDefs
 public import ChaosF.Section3.Proofs.MeetProb
 public import ChaosF.Section3.Proofs.VisitOne
@@ -21,8 +22,8 @@ open ChaosF S3
 
 /-- The data restricted to the half padding. -/
 lemma vp_rep_half (T pad Cf cf : ℝ) (hpad : 0 < pad) (f : ℝ → Phase → ℝ)
-    (hf : ChaosData T pad Cf cf f) : RepulsiveData T (pad / 2) Cf cf f := by
-  have hR := hf.toRepulsive
+    (hf : BaseData T pad Cf cf f) : BaseData T (pad / 2) Cf cf f := by
+  have hR := hf
   have hsub : paddedWindow T (pad / 2) ⊆ paddedWindow T pad := fun t ht =>
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
   exact
@@ -35,7 +36,9 @@ lemma vp_rep_half (T pad Cf cf : ℝ) (hpad : 0 < pad) (f : ℝ → Phase → �
       probability := fun t ht => hR.probability t (hsub ht)
       equation := fun t ht z => hR.equation t (hsub ht) z
       density_derivatives := fun t ht z j hj => hR.density_derivatives t (hsub ht) z j hj
-      field_score_derivatives := fun t ht z j hj => hR.field_score_derivatives t (hsub ht) z j hj }
+      field_derivatives := fun t ht z j hj => hR.field_derivatives t (hsub ht) z j hj
+      score_derivatives := fun t ht z j h1 hj => hR.score_derivatives t (hsub ht) z j h1 hj
+      smooth4 := hR.smooth4.mono (prod_mono hsub subset_rfl) }
 
 /-- The reference flow restricted to the half padding. -/
 lemma vp_flow_half (T pad : ℝ) (hpad : 0 < pad) (f : ℝ → Phase → ℝ)
@@ -51,14 +54,14 @@ lemma vp_flow_half (T pad : ℝ) (hpad : 0 < pad) (f : ℝ → Phase → ℝ)
 
 /-- The two-time decorrelation bound, with the constants of `two_time_mass` on the half padding. -/
 lemma vp_tm_const (T pad Cf cf : ℝ) (hpad : 0 < pad) (hT : 0 < T) :
-    ∃ B0 u0 : ℝ, 0 < B0 ∧ 0 < u0 ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ B0 u0 : ℝ, 0 < B0 ∧ 0 < u0 ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ t ∈ paddedWindow T (pad / 2), ∀ s ∈ paddedWindow T (pad / 2), 0 < s - t → s - t ≤ u0 →
       ∀ (z : Phase) (y r : ℝ), 0 < y → 0 < r →
       CoulombCutoff.initialMeasure (f t)
         {z' | ‖z.1 - z'.1‖ ≤ y ∧ ‖(φ s t z).1 - (φ s t z').1‖ ≤ r} ≤
         ENNReal.ofReal (B0 * (y ^ 3 * r ^ 3 / (s - t) ^ 3)) := by
-  obtain ⟨B0, u0, hB0, hu0, hTM⟩ := RepulsiveChaos.two_time_mass T (pad / 2) Cf cf
+  obtain ⟨B0, u0, hB0, hu0, hTM⟩ := dns_two_time_mass T (pad / 2) Cf cf
   refine ⟨B0, u0, hB0, hu0, fun f hf φ hφ t ht s hs hst hsu z y r hy hr => ?_⟩
   have hR := vp_rep_half T pad Cf cf hpad f hf
   have hF := vp_flow_half T pad hpad f φ hφ
@@ -73,7 +76,7 @@ lemma vp_tm_const (T pad Cf cf : ℝ) (hpad : 0 < pad) (hT : 0 < T) :
   exact mul_le_mul_of_nonneg_left (min_le_right _ _) hB0.le
 
 /-- Pairs of times and the transform of a pair of marks to the time of the first one. -/
-lemma vp_pair_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_pair_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (a b : ℝ) (ha : t₀ + a ∈ paddedWindow T (pad / 2))
     (hb : t₀ + b ∈ paddedWindow T (pad / 2)) (A Bs : Set Phase) (hA : MeasurableSet A)
@@ -101,7 +104,7 @@ lemma vp_pair_eq (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData
   rw [hset, vp_ref_mass T pad Cf cf f hf φ hφ hpad hT t₀ ht₀ a hpw _ (hA.inter (hB.preimage hm))]
 
 /-- The pair bound for two position boxes at two times, both boxes measured at the earlier time. -/
-lemma vp_pair_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_pair_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (B0 u0 : ℝ)
     (hTM : ∀ t ∈ paddedWindow T (pad / 2), ∀ s ∈ paddedWindow T (pad / 2), 0 < s - t → s - t ≤ u0 →
@@ -153,7 +156,7 @@ lemma vp_pair_pos (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDat
     exact zero_le
 
 /-- The pair bound with the velocity box at the earlier time and the position box at the later one. -/
-lemma vp_pair_fv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_pair_fv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (a b : ℝ) (ha : t₀ + a ∈ paddedWindow T (pad / 2))
     (hb : t₀ + b ∈ paddedWindow T (pad / 2)) (hab : a ≤ b)
@@ -183,7 +186,7 @@ lemma vp_pair_fv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData
   exact hfib
 
 /-- The pair bound with the position box at the earlier time and the velocity box at the later one. -/
-lemma vp_pair_pv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_pair_pv (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (a b : ℝ) (ha : t₀ + a ∈ paddedWindow T (pad / 2))
     (hb : t₀ + b ∈ paddedWindow T (pad / 2)) (hab : a ≤ b)
@@ -271,7 +274,7 @@ lemma vp_cnt (x x' : ℝ) (hx : 1 ≤ x) (hx' : 1 ≤ x') :
     _ = 9 * x * x' := by ring
 
 /-- The pair bound for two position boxes at two distinct times, in either order. -/
-lemma vp_pair_any (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_pair_any (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (B0 u0 : ℝ)
     (hTM : ∀ t ∈ paddedWindow T (pad / 2), ∀ s ∈ paddedWindow T (pad / 2), 0 < s - t → s - t ≤ u0 →
@@ -358,7 +361,7 @@ lemma vp_real_b (c B U B' U' L L' D' Q0 : ℝ) (hc : 0 < c) (hB : 0 < B) (hU : 0
     _ = 4608 * Q0 * c * (L * L' * U * U' * B ^ 2 * B' ^ 2 / D' ^ 3) := by ring
 
 /-- Case (a) of the two-visit bound: both grid steps are at most `D'/8`. -/
-lemma vp_case_a (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_case_a (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (H : ℝ) (hHp : 0 < H) (hH8 : 8 * H ≤ pad / 2)
     (hH1 : H ≤ 1 / 21) (hHs : max 1 Cf * (4 * H) ≤ 1 / 21) (K : ℝ) (hK : 0 < K)
@@ -503,7 +506,7 @@ lemma vp_case_a (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData 
     _ = 9 * 32768 * B0 / (vp_c K Cf) ^ 2 * τ.mean₂ D' τ' := eqK
 
 /-- Case (b) of the two-visit bound: the first grid step is larger than `D'/8`. -/
-lemma vp_case_b (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_case_b (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (H : ℝ) (hHp : 0 < H) (hH8 : 8 * H ≤ pad / 2)
     (hH1 : H ≤ 1 / 21) (hHs : max 1 Cf * (4 * H) ≤ 1 / 21) (K : ℝ) (hK : 0 < K)
@@ -660,7 +663,7 @@ lemma vp_ok_data (φ : ℝ → ℝ → Phase → Phase) (t₀ : ℝ) (N m : ℕ)
   · exact Or.inr ⟨z.1, z.2, h, hBU⟩
 
 /-- The two-visit bound for two admissible tests at a given separation. -/
-lemma vp_two_visit (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma vp_two_visit (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : BaseData T pad Cf cf f)
     (φ : ℝ → ℝ → Phase → Phase) (hφ : ReferenceFlow T pad f φ) (hpad : 0 < pad) (hT : 0 < T)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Icc 0 T) (H : ℝ) (hHp : 0 < H) (hH8 : 8 * H ≤ pad / 2)
     (hH1 : H ≤ 1 / 21) (hHs : max 1 Cf * (4 * H) ≤ 1 / 21) (K : ℝ) (hK : 0 < K)
@@ -721,7 +724,7 @@ lemma vp_two_visit (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosDa
 
 /-- The one-mark bounds: one visit, and two visits separated by `D'` (`pc:two`), L1511-1541. -/
 theorem visit_probability_proof (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T,
         (∀ τ : VisitTest, τ.Ok φ t₀ N m → markLaw f t₀ {z | ∃ u, τ.Hit φ t₀ K u z} ≤ ENNReal.ofReal (C * τ.mean)) ∧
         ∀ τ τ' : VisitTest, τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m → ∀ D' : ℝ, 0 < D' →
@@ -786,6 +789,6 @@ theorem visit_probability_proof (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
   · refine ⟨1, one_pos, 0, fun f hf φ hφ N _ t₀ _ => ?_⟩
     exfalso
     apply hgood
-    exact ⟨hf.toRepulsive.T_pos, hf.toRepulsive.pad_pos, hf.toRepulsive.C_pos, hf.toRepulsive.c_pos⟩
+    exact ⟨hf.T_pos, hf.pad_pos, hf.C_pos, hf.c_pos⟩
 
 end ChaosF.Proofs

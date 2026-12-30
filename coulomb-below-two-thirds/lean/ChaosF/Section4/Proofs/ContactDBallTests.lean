@@ -19,7 +19,7 @@ def ContactDBallTest {N : ℕ} (Z : Config N) (C : ℝ) (m : ℕ) : Prop :=
         ≤2*C*logScale N^m
 
 theorem contact_Dball_fixed (T pad Cf cf a : ℝ) (ha : 0<a) :
-    ∃ C : ℝ,0<C ∧ ∃ m N₀ : ℕ,∀ f,ChaosData T pad Cf cf f →∀ N≥N₀,2≤N →
+    ∃ C : ℝ,0<C ∧ ∃ m N₀ : ℕ,∀ f,BaseData T pad Cf cf f →∀ N≥N₀,2≤N →
       ∀ u∈Set.Icc 0 T,∃ G : Set (Config N),SampleGood a 1 (productLaw f u N) G ∧
         ∀ Z∈G,ContactDBallTest Z C m := by
   obtain ⟨C,hC,m,N₀,hTube⟩ := tube_count_proof T pad Cf cf a ha

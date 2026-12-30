@@ -14,7 +14,7 @@ of a common endpoint. The two prescribed centres can be different
 reference marks. This is the source integral before inserting the
 dyadic force amplitudes. -/
 theorem signed_repeated_occupation {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
+    (hf : BaseData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {a b h h' : ℝ} (ha : a ∈ paddedWindow T pad) (hh : 0 ≤ h) (hh' : 0 ≤ h')
     (hw₁ : ∀ s ∈ Icc (0:ℝ) h, b-s ∈ paddedWindow T pad)
     (hw₂ : ∀ t ∈ Icc (0:ℝ) h', b+t ∈ paddedWindow T pad)

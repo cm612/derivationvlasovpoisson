@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.Defs
 public import ChaosF.Section5.Proofs.DensityIntegralJets
 public import CoulombCutoff.Infra.Potential.Derivative
 public import CoulombCutoff.Infra.Potential.CutoffError
@@ -117,7 +118,7 @@ the jointly continuous spatial C³ jets required by flow_C3_uniform. -/
 noncomputable def clampedField (T pad : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) : Pos → Pos :=
   RepulsiveChaos.E f (fieldClamp T pad t)
 
-theorem clampedField_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) :
+theorem clampedField_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) :
     let E₀ := clampedField T pad f
     Jet2 E₀ ∧ Jet2 (fun t=>fderiv ℝ (E₀ t)) ∧
       ∀ t n, n≤3 → ∀ x, ‖iteratedFDeriv ℝ n (E₀ t) x‖ ≤ C := by
@@ -170,7 +171,7 @@ theorem clampedField_jets {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : Ch
   refine ⟨by rw [← he];exact hJ1,by rw [← he];exact hJ2,?_⟩
   intro t n hn x
   have ht := fieldClamp_mem hf.T_pos.le hf.pad_pos t
-  have hb := hf.field_score_derivatives (fieldClamp T pad t) ht (x,0) n hn
-  exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) hb
+  have hb := hf.field_derivatives (fieldClamp T pad t) ht (x,0) n hn
+  exact hb
 
 end ChaosF.Proofs

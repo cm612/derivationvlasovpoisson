@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section3.Proofs.ForestOneLevelAux
 public import ChaosF.Section3.Proofs.ForestOne
 public import ChaosF.Section3.Proofs.ForestGridOk
@@ -77,7 +78,7 @@ lemma fo2_section (μ₁ : Measure Phase) [IsProbabilityMeasure μ₁] (φ : ℝ
 
 /-- The mean bound of the second estimate, for lists at the level `E_*`. -/
 theorem fo2_mean : ∃ κ₂ : ℝ, 0 < κ₂ ∧ ∀ (T pad Cf cf K C₁ Λ₀ : ℝ), 0 < K → 1 ≤ C₁ → 0 < Λ₀ →
-    ∀ m m₀ : ℕ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∀ m m₀ : ℕ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ t₀ ∈ Icc 0 T, ∀ β : ℝ, BetaRange β → ∀ k : ℝ,
       likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
@@ -122,7 +123,7 @@ theorem fo2_mean : ∃ κ₂ : ℝ, 0 < κ₂ ∧ ∀ (T pad Cf cf K C₁ Λ₀ 
     unfold likelihoodScale; exact Real.rpow_pos_of_pos hN0 _
   have hk0 : 0 ≤ k := by linarith
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f t₀) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hf.pad_pos ht)).1
+    (dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hf.pad_pos ht)).1
   have hPne : ∀ n : ℕ, ((N : ℝ≥0∞) ^ (n + 1)) ≠ 0 := fun n =>
     pow_ne_zero _ (Nat.cast_ne_zero.2 (by omega))
   have hPtop : ∀ n : ℕ, ((N : ℝ≥0∞) ^ (n + 1)) ≠ ⊤ := fun n =>

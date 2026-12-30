@@ -119,7 +119,7 @@ lemma mxl_range {u s : ℝ} (hu : u ∈ Icc 0 (3 * sc eH N)) (hs : s ∈ Icc u (
     r ∈ Icc 0 (3 * sc eH N) := ⟨le_trans hu.1 hr.1, hr.2.trans hs.2⟩
 
 /-- The velocity of two reference paths changes at most by `2 C_f` times the elapsed time. -/
-lemma mxl_vel_diff (D : Block N) (hD : D.Physical T pad f) (hC : ChaosData T pad Cf cf f)
+lemma mxl_vel_diff (D : Block N) (hD : D.Physical T pad f) (hC : BaseData T pad Cf cf f)
     {u s : ℝ} (hu : u ∈ Icc 0 (3 * sc eH N)) (hs : s ∈ Icc u (3 * sc eH N))
     (hpad : 3 * sc eH N < pad) (z y : Phase) :
     ‖((ref D.φ D.t₀ s z).2 - (ref D.φ D.t₀ s y).2) - ((ref D.φ D.t₀ u z).2 - (ref D.φ D.t₀ u y).2)‖
@@ -143,7 +143,7 @@ lemma mxl_vel_diff (D : Block N) (hD : D.Physical T pad f) (hC : ChaosData T pad
   exact key
 
 /-- The position of two reference paths differs from the straight line by at most `2 C_f (s-u)^2`. -/
-lemma mxl_ref_diff (D : Block N) (hD : D.Physical T pad f) (hC : ChaosData T pad Cf cf f)
+lemma mxl_ref_diff (D : Block N) (hD : D.Physical T pad f) (hC : BaseData T pad Cf cf f)
     {u s : ℝ} (hu : u ∈ Icc 0 (3 * sc eH N)) (hs : s ∈ Icc u (3 * sc eH N))
     (hpad : 3 * sc eH N < pad) (z y : Phase) :
     ‖((ref D.φ D.t₀ s z).1 - (ref D.φ D.t₀ s y).1) - ((ref D.φ D.t₀ u z).1 - (ref D.φ D.t₀ u y).1)

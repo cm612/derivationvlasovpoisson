@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAForestGrid
 public import ChaosF.Section9.Proofs.LngAVelMass
 
@@ -31,7 +32,7 @@ lemma lngA_froot_meas (ν : Measure Phase) (φ : ℝ → ℝ → Phase → Phase
   exact Finset.measurableSet_biUnion σ fun e _ => hE e
 
 theorem lngA_froot_mass (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ t₀ ∈ Icc 0 T, ∀ H : ℝ, 4 * H ≤ pad / 2 → H ≤ 1 / 21 →
       max 1 Cf * (4 * H) ≤ 1 / 21 → ∀ K : ℝ, 1 ≤ K → ∀ (N m : ℕ), 2 ≤ N →
@@ -45,7 +46,7 @@ theorem lngA_froot_mass (T pad Cf cf : ℝ) :
   subst H
   let ν := RepulsiveChaos.markLaw f t₀
   have htpad : t₀ ∈ paddedWindow T pad := vc_t0_win hf.pad_pos ht
-  let _ : IsProbabilityMeasure ν := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ htpad).1
+  let _ : IsProbabilityMeasure ν := (dns_markLaw_facts hf.toDensData t₀ htpad).1
   let E (e : VisitTest × ℝ) : Set Phase := {z | ∃ u, e.1.Hit φ t₀ K u z}
   let B (e : VisitTest × ℝ) : Set Phase := {z | ‖z.2 - v‖ ≤ K * e.2}
   let q (e : VisitTest × ℝ) := C * K ^ 7 * (cost e.1 * e.2 ^ 3)

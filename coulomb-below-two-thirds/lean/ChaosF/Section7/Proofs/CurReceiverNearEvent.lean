@@ -79,7 +79,7 @@ theorem cur_receiver_near_event (P : Prof) (hP : P.Ok) (χ : ℝ→ℝ) (hχ : R
   have hwin (t : ℝ) (ht : t∈Icc L.I.a L.I.b) : t∈paddedWindow F.E.T pad :=
     ⟨by linarith [hF.ok.start,hL.start,ht.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hL.suffix,hL.stop,ht.2,hF.env.data.pad_pos]⟩
   have hmean (t : ℝ) (ht : t∈Icc L.I.a L.I.b) (x : Pos) : ∫ z,K' (x-z.1) ∂markLaw F.E.f t≤r^2*(M*R)/S := by
-    have H := cur_receiver_near_mass hF.env.data.toRepulsive (hwin t ht) K hKm R 2 (32/r^2) hRpos.le (by norm_num) hKcap hKpoint hKzero x
+    have H := cur_receiver_near_mass hF.env.data (hwin t ht) K hKm R 2 (32/r^2) hRpos.le (by norm_num) hKcap hKpoint hKzero x
     unfold K'
     rw [integral_div,integral_const_mul]
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left H (sq_nonneg r)) hS.le

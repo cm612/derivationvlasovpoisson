@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralEdgeLists
 public import ChaosF.Section5.Proofs.CentralRareApply
 public import ChaosF.Section5.Proofs.CentralRareAbsorb
@@ -67,14 +68,14 @@ theorem central_edges_proof (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 
     have har : 0<Q.ar N := hr.trans_le (le_max_left _ _)
     unfold Piece.U charge; positivity
   have htT : I.b∈Icc 0 T := ⟨ht.start.trans ht.order,ht.stop⟩
-  have htW := RepulsiveChaos.stop_padded hE.data.toRepulsive (hET.symm ▸ htT)
+  have htW := dns_stop_padded hE.data.toDensData (hET.symm ▸ htT)
   obtain ⟨hell,htc,_⟩ := ball_visit_central_scales hN hQ (central_radius hN hQ hcentral) hcentral
   have htStar : 0<tStar N := by
     have hρ : 0<scRho N := Real.rpow_pos_of_pos hn _
     unfold tStar; positivity
   have htc' : 0<Q.tc N := htStar.trans_le htc
   let μ := markLaw E.f I.b
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive I.b htW).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData I.b htW).1
   let W := Q.I E N A I.b
   let Wn := centralNearWeight Q E N A I.b (2*H)
   let B := ballVisitEnvelope E N Cf CM I.b Q.ell

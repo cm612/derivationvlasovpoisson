@@ -25,7 +25,7 @@ def RegularTests {N : ℕ} (Z : Config N) (C Ct : ℝ) (mt m₁ : ℕ) : Prop :=
 
 set_option maxHeartbeats 600000 in
 theorem regular_fixed_tests (T pad Cf cf a : ℝ) (ha : 0<a) :
-    ∃ C Ct : ℝ,0<C ∧ 0<Ct ∧ ∃ mt m₁ N₀ : ℕ,∀ f,ChaosData T pad Cf cf f →
+    ∃ C Ct : ℝ,0<C ∧ 0<Ct ∧ ∃ mt m₁ N₀ : ℕ,∀ f,BaseData T pad Cf cf f →
       ∀ N≥N₀,2≤N → ∀ t∈Icc 0 T,∃ G : Set (Config N),
         SampleGood (a+1) 1 (productLaw f t N) G ∧ ∀ Z∈G,RegularTests Z C Ct mt m₁ := by
   classical

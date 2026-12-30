@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngASingle
 public import ChaosF.Section9.Proofs.LngAVelGrid
 public import ChaosF.Section9.Proofs.LngAVelScale
@@ -15,7 +16,7 @@ open S3 S9 VisitTest MeasureTheory Set Classical
 open scoped ENNReal
 
 theorem lngA_vel_visit (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
         (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → VelVisit P D := by
   by_cases hpad : 0 < pad
@@ -34,7 +35,7 @@ theorem lngA_vel_visit (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : �
   have hPK : P.Lv N = K := by unfold Pm.Lv K; rw [hPk]
   let Γ := lngA_vel_grid φ t₀ N m
   let ν := RepulsiveChaos.markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   obtain ⟨G,hG,hcount⟩ := h₃ N (by omega) hN ν hν _ Γ (lngA_vel_card φ t₀ N m hN)
     (lngA_vel_set φ t₀ (K+1))
   refine ⟨G,by rw [hprod N]; exact hG,?_⟩

@@ -18,7 +18,7 @@ namespace ChaosF.Proofs
 open ChaosF S3 RepulsiveChaos
 
 /-- The threshold of `gd_N0`, uniform in the chaos data. -/
-lemma gg_unif_u (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+lemma gg_unif_u (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
     ∀ N : ℕ, N₀ ≤ N → 2 ≤ N ∧ 4 * Cf * sc eH N ≤ sc eU N ∧ 4 * sc eWr N ≤ sc eU N ∧
       2 * sc eH N ≤ pad / 2 := by
   by_cases hp : 0 < pad ∧ 0 ≤ Cf
@@ -28,7 +28,7 @@ lemma gg_unif_u (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ f : ℝ → Phase → 
 
 /-- `gg_link_vel` with a threshold uniform in `f`. -/
 theorem gg_link_vel_u (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ t₀ ∈ Icc 0 T, ∀ N : ℕ, N₀ ≤ N → ∀ z z' : Phase,
       (Linked φ N t₀ z z' → ‖z.2 - z'.2‖ ≤ 25 * sc eU N) ∧
@@ -54,7 +54,7 @@ theorem gg_link_vel_u (T pad Cf cf : ℝ) :
 
 /-- `gg_group_vel` with a threshold uniform in `f`. -/
 theorem gg_group_vel_u (T pad Cf cf : ℝ) :
-    ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ t₀ ∈ Icc 0 T, ∀ N : ℕ, N₀ ≤ N → ∀ (Z : Config N) (i j k : Fin N) (m₀ : ℕ),
       j ∈ group φ t₀ Z i → (group φ t₀ Z i).card ≤ m₀ → (Z j, Z k) ∈ gt_RC φ N t₀ →

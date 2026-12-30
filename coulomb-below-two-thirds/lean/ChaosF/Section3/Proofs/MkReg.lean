@@ -74,7 +74,7 @@ lemma mr_Wr_le (N : ℕ) (hN' : (2 : ℝ) ≤ N) (β k : ℝ) (V : ℝ) (hV : (p
 
 /-- **The first family** (`regular1` of `Sparse.Given`): the labels of `A` not yet members at the time `t`, centre `c'`, size `V ≤ R₁`. -/
 lemma mr_reg1 (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {C c : ℝ} {m : ℕ}
-    (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) {m₀ : ℕ} {K CR : ℝ}
     (ref : RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O)
     (hK : ∀ V, (params D.β N D.k).IsSize N V → V ≤ 2 * (params D.β N D.k).Rmax N →
@@ -134,7 +134,7 @@ lemma mr_reg1 (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.
 
 /-- **The second family** (`regular2` of `Sparse.Given`): on the slab `[a, a + H_V]`, `a = n H_V`. -/
 lemma mr_reg2 (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {C c : ℝ} {m : ℕ}
-    (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) {m₀ : ℕ} {K CR : ℝ}
     (ref : RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O)
     (hK : ∀ V, (params D.β N D.k).IsSize N V → V ≤ 2 * (params D.β N D.k).Rmax N →

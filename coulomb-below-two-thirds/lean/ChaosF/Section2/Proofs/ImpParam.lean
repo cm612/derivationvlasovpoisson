@@ -392,7 +392,7 @@ lemma ip_pow_mul_rpow {N : ℝ} (hN : 0 < N) (a b : ℝ) (n : ℕ) :
 
 /-- Final parameter instance of the centred impulse bound (`ii_instance_gen`) with
 `q = 1/N`, `p = N^θ`, `d = N^(-δd)`, `h = N^(-δh)`, `Q = A p`, and uniform constants. -/
-theorem ip_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+theorem ip_final {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : ReferenceFlow T pad f φ)
     {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε)
     {θ δd δh : ℝ} (hexp : ExteriorExponents θ δd δh)

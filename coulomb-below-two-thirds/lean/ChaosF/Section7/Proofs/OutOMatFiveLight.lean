@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MatrixLightRows
 public import ChaosF.Section7.Proofs.OutOMatFive
 public import ChaosF.Section7.Proofs.MatrixHeavyEvent
@@ -34,7 +35,7 @@ theorem out_o_mat_five_light_bound {N : ℕ} (F : Pred) (L : Restart N) (back th
       2*Real.exp 1*A₀+2*k*5*(5*(Λ₁*(charge N/z^2))*Λ₁*Λ₀*(Λ₀*(2*logScale N*Real.sqrt (L.I.h/likelihoodScale N)))) := by
   classical
   let μ := RepulsiveChaos.markLaw F.E.f (L.I.from' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hF.env.data.toRepulsive (L.I.from' back)
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hF.env.data.toDensData (L.I.from' back)
     ⟨by linarith [hF.ok.start,hF.mem.1,hF.env.data.pad_pos],by linarith [hF.ok.stop,hF.mem.2,hF.env.data.pad_pos]⟩).1
   have htime : L.I.InTime F.E.T := ⟨hF.ok.start.trans hL.start,hL.order,hL.suffix.trans (hL.stop.trans hF.ok.stop),hL.len⟩
   obtain ⟨_,hB₀,hBsym,_⟩ := out_o_mat_kernel F L back hF.env htime hF.two hL hO

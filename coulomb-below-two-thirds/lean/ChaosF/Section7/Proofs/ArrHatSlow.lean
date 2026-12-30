@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrHatFinal
 public import ChaosF.Section7.Proofs.MksClauses
 public import ChaosF.Section7.Proofs.MksSlowClass
@@ -48,7 +49,7 @@ theorem arr_hat_slow (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f L.I.a) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   obtain ⟨hL1, hlogL, -⟩ := tasm_logScale N h3
   have hL0 : 0 ≤ logScale N := zero_le_one.trans hL1
   have hlog1 := tcl_log_ge_one N h3

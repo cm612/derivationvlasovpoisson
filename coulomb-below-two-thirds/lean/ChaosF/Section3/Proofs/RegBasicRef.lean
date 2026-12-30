@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.Defs
 public import ChaosF.Section3.Proofs.RegBasic
 
 /-! # Part F, Section 3: the velocity changes of the regular labels (FILE 1, part d of the regular bounds)
@@ -19,9 +20,9 @@ variable {N : ℕ} {T pad : ℝ} {f : ℝ → Phase → ℝ}
 
 section Ref
 
-lemma rg_E_bound {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
+lemma rg_E_bound {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (z : Phase) :
     ‖E f t z.1‖ ≤ Cf := by
-  have h := hC.field_score_derivatives t ht z 0 (by norm_num)
+  have h := hC.field_derivatives t ht z 0 (by norm_num)
   rw [norm_iteratedFDeriv_zero] at h
   have : 0 ≤ ‖iteratedFDeriv ℝ 0 (score f t) z‖ := norm_nonneg _
   linarith
@@ -36,7 +37,7 @@ lemma rg_bar_snd_hasDeriv (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf <
   simpa [Function.comp_def, Block.bar, ref] using h4
 
 lemma rg_bar_vel_change {Cf cf : ℝ} (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    (hC : ChaosData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
+    (hC : BaseData T pad Cf cf f) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf) :
     ‖(D.bar u j).2 - (D.bar 0 j).2‖ ≤ Cf * u := by
   have hder : ∀ x ∈ Icc 0 u, HasDerivWithinAt (fun y => (D.bar y j).2) (E f (D.t₀ + x) (D.bar x j).1)
       (Icc 0 u) x := fun x hx =>
@@ -50,7 +51,7 @@ lemma rg_bar_vel_change {Cf cf : ℝ} (D : Block N) (hD : D.Physical T pad f) (h
   exact key
 
 lemma rg_vel_change {Cf cf : ℝ} (D : Block N) (H : Entries N) (hH : H.IsHistory D) (hD : D.Physical T pad f)
-    (hpad : D.tf < pad) (hC : ChaosData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) {j : Fin N}
+    (hpad : D.tf < pad) (hC : BaseData T pad Cf cf f) {u : ℝ} (hu : u ∈ Icc 0 D.tf) {j : Fin N}
     (hj : u ≤ H.entry D j) : ‖(D.γ u j).2 - (D.γ 0 j).2‖ ≤ S3.guard N (D.kind j) + Cf * u := by
   have h0 : (D.γ 0 j).2 = (D.bar 0 j).2 := by rw [rg_bar_zero D hD hpad j]
   have hsplit : (D.γ u j).2 - (D.γ 0 j).2 =
@@ -156,7 +157,7 @@ lemma rg_guard_le_eds (n : ℕ) (hn : 1 ≤ n) (k : Cls) : S3.guard n k ≤ 4 * 
     linarith
 
 /-- The relative velocity of two non-secondary regular labels changes by at most half of `sc (eU - E_* P) N`. -/
-lemma rg_pair_nonsec {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) :
+lemma rg_pair_nonsec {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) :
     ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad → H.IsHistory D →
       ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n, D.kind i ≠ .secondary → D.kind j ≠ .secondary →
         u ≤ H.entry D i → u ≤ H.entry D j →
@@ -177,7 +178,7 @@ lemma rg_pair_nonsec {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) :
   linarith
 
 /-- For any two regular labels the relative velocity changes by at most `sc eUm N / 100`. -/
-lemma rg_pair_gen {Cf cf : ℝ} (hC : ChaosData T pad Cf cf f) :
+lemma rg_pair_gen {Cf cf : ℝ} (hC : BaseData T pad Cf cf f) :
     ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad → H.IsHistory D →
       ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n, u ≤ H.entry D i → u ≤ H.entry D j →
         ‖((D.γ u i).2 - (D.γ u j).2) - ((D.γ 0 i).2 - (D.γ 0 j).2)‖ ≤ 1 / 100 * sc eUm n := by

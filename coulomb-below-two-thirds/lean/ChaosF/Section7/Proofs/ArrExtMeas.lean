@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.ArrExtDefs
 public import ChaosF.Section7.Proofs.TwoVisitSide
 
@@ -115,7 +116,7 @@ theorem arr_ext_meas_bound {N : ℕ} (hn : 2 ≤ N) {E : Env} {I : Step N} {pad 
     exact ⟨by linarith [ht.start, hu.1], by linarith [ht.stop, hu.2]⟩
   have hs : s ∈ paddedWindow E.T pad := hwin s (by
     cases b <;> simp [s, Step.from', ht.order])
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts h.data.toRepulsive s hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts h.data.toDensData s hs).1
   have hn₀ : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hε : 0 < E.ε N := Real.rpow_pos_of_pos hn₀ _
   let d := dPlus I.h N

@@ -37,7 +37,7 @@ private lemma lngA_vel_inv_mesh {Cf K : ℝ} (hK : 1 ≤ K) :
   simpa only [one_div, inv_inv] using inv_anti₀ (one_div_pos.mpr hBK) hlo
 
 theorem lngA_vel_mass (T pad Cf cf : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), ChaosData T pad Cf cf f →
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → Phase → ℝ), BaseData T pad Cf cf f →
       ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
       ∀ t₀ ∈ Icc 0 T, ∀ H : ℝ, 4 * H ≤ pad / 2 → H ≤ 1 / 21 →
       max 1 Cf * (4 * H) ≤ 1 / 21 → ∀ K : ℝ, 1 ≤ K → ∀ (N m : ℕ), 2 ≤ N →

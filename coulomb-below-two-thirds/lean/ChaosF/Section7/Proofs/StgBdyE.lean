@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.StgBdyD2
 
 /-! # Point B4 (K2), the case `y < z` of `stg_boundary` (Job STG, bdybrief B4)
@@ -107,7 +108,7 @@ theorem stg_k2_mass_bound {F : Pred} {N : ℕ} (P : Prof) (hP : P.Ok) (Bs : ℕ 
     nlinarith
   have hI : Icc wa (wa + l) ⊆ paddedWindow F.E.T pad := fun t ht => hwin t ⟨by rw [← hwa]; exact ht.1, by rw [← hwa]; exact ht.2⟩
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsP).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsP).1
   have hmeas : MeasurableSet {w : Fin (0 + 2) → Phase | ∃ t ∈ Icc wa (wa + l),
       ‖(F.E.φ t (L.I.from' back) (w 0)).1 - (F.E.φ t (L.I.from' back) (w 1)).1‖ ≤ 2 * y0 ∧
       ‖(F.E.φ t (L.I.from' back) (w 0)).2 - (F.E.φ t (L.I.from' back) (w 1)).2‖ ≤ 4 * u0} := by

@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.PriceImpulseGrid
 public import ChaosF.Section4.Proofs.CappedSelection
 
@@ -35,7 +36,7 @@ theorem price_impulse_rows (T pad Cf cf a : ℝ) (ha : 0<a) :
   obtain ⟨hh,hh1,_,_,_⟩ := miss_step_scales I hN2 hI
   let μ := RepulsiveChaos.markLaw E.f (I.from' back)
   have hs := miss_padded hE ht' (miss_from_mem ht' back)
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hs).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData (I.from' back) hs).1
   let Ω := Omega (E.ε N) I.h N
   have hΩ : 1≤Ω := by unfold Ω Omega; exact le_add_of_nonneg_right (Real.rpow_nonneg (by unfold charge likelihoodScale; positivity) _)
   have hΩ0 : 0<Ω := by linarith

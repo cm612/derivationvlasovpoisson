@@ -31,7 +31,7 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
       productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
   obtain ⟨χ,hχ⟩ := RepulsiveChaos.radialCutoff_exists
   obtain ⟨Cz,hCz,hZb⟩ := hζ.exists_bound
-  let Cdata := max (envPotC Cf) Cz
+  let Cdata := max (envPotC T pad Cf cf) Cz
   obtain ⟨R,hR,hRate⟩ := rate_eq_scoreSum_proof ζ hζ T pad Cdata cf
   obtain ⟨C,hC,hOut⟩ := houter χ hχ T pad Cdata cf
   let A := 3+R*T
@@ -49,7 +49,7 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
   let N₀ := No+Nn+Np+Ne+⌈64*Cdata⌉₊
   refine ⟨B,d/2,hB,by positivity, N₀,?_⟩
   intro f hf N hNN hN
-  have hf' := frame_stop_data_mono hf (show Cf≤Cdata from (le_envPotC _).trans (le_max_left _ _))
+  have hf' := frame_stop_data_mono hf (show Cf≤Cdata from (le_envPotC _ _ _ _).trans (le_max_left _ _))
   obtain ⟨φ,hφ,_⟩ := RepulsiveChaos.referenceFlow_exists_proof hf'.toRepulsive
   let E : Env := { f := f, φ := φ, ζ := ζ, β := β, T := T }
   have hE : E.Good pad Cdata cf := env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ (hZb.mono (le_max_right _ _))
@@ -86,7 +86,7 @@ theorem frame_stop_removed_proof (hnear : FrameNearWorkStatement) (houter : Fram
         (N:ℝ)^(-co)*p+C*(∫ u in (0:ℝ)..t,p+max 0 (General.likelihood (E.K N) E.f u Z)) := by
       by_contra! hh
       exact hno ⟨t,ht,hh⟩
-    have hg := frame_stop_deterministic hE hχ N hN hCN hC hR.le hcn hco Z
+    have hg := frame_stop_deterministic hE hf' hχ N hN hCN hC hR.le hcn hco Z
       (hRate β hβ f hf' N hN) hm ho
     obtain ⟨t,ht,hbad⟩ := hZ
     exact (not_lt_of_ge (hg t ht)) hbad

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section7.Proofs.MksSlowFib
 public import ChaosF.Section7.Proofs.TasmMore
 
@@ -107,7 +108,7 @@ theorem mks_slow_mass (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
     have hp := hS.env.data.pad_pos
     exact ⟨by linarith [hS.ok.start, hS.mem.1], by linarith [hS.ok.stop, hS.mem.2]⟩
   have hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw F.E.f (L.I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hS.env.data.toRepulsive _ hsp).1
+    (dns_markLaw_facts hS.env.data.toDensData _ hsp).1
   -- scales
   obtain ⟨hL1, hlogL, -⟩ := tasm_logScale N h3
   have hL2 : 1 ≤ logScale N ^ 2 := one_le_pow₀ hL1

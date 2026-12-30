@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.StepDefs
 public import ChaosF.Section4.Proofs.FarRowMean
 public import ChaosF.Section4.Proofs.FarRowTail
@@ -11,7 +12,7 @@ open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
 
 theorem far_row_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i, ∑ j ∈ Finset.univ.erase i, charge N / max d ‖(Z i).1 - (Z j).1‖ ^ 2 ≤ C := by
   classical
   by_cases hCf : 0 < Cf
@@ -26,8 +27,8 @@ theorem far_row_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
   intro f hf N hN hN2 t ht d hd hpd
   obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show N≠0 by omega)
   let μ := RepulsiveChaos.markLaw f t
-  have ht' := RepulsiveChaos.stop_padded hf.toRepulsive ht
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t ht').1
+  have ht' := dns_stop_padded hf.toDensData ht
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t ht').1
   let Y := fun x z : Phase => charge (n+1)/max d ‖x.1-z.1‖^2
   let b := charge (n+1)/d^2
   let B := charge (n+1)*K
@@ -45,7 +46,7 @@ theorem far_row_proof (T pad Cf cf a : ℝ) (ha : 0 < a) :
   have hmean (x : Phase) : ∫ z,Y x z ∂μ ≤ B := by
     have hmn := far_row_mean μ (fun z : Phase => ‖x.1-z.1‖) (measurable_const.sub measurable_fst).norm
       (fun z => norm_nonneg _) d M hd.1 hd.2 hM (fun l hl =>
-        RepulsiveChaos.repulsive_position_mass hf.toRepulsive ht' x.1 l hl)
+        dns_repulsive_position_mass hf.toDensData ht' x.1 l hl)
     have hi : Integrable (Y x) μ := Integrable.of_bound (hYm.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable b
       (ae_of_all _ fun z => by rw [Real.norm_eq_abs,abs_of_nonneg (h0 x z)]; exact h1 x z)
     have hh : (∫⁻ z, ENNReal.ofReal (Y x z) ∂μ) ≤ ENNReal.ofReal B := by

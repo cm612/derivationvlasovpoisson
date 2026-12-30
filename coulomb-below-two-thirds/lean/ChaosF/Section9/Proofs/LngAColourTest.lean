@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section9.Proofs.LngAColourMass
 public import ChaosF.Section9.Proofs.LngAColourGrid
 public import ChaosF.Section9.Proofs.LngCColourTube
@@ -18,7 +19,7 @@ open RepulsiveChaos (markLaw productLaw)
 lemma lngA_colour_test (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (x : ℝ)
     (R : (ℝ → ℝ → Phase → Phase) → ℕ → ℝ → Set (Phase × Phase))
     (hsymm : ∀ φ N t₀ z y, (z,y) ∈ R φ N t₀ → (y,z) ∈ R φ N t₀)
-    (hmass : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    (hmass : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → 2 * sc xT N < pad → ∀ t₀ ∈ Icc 0 T, ∀ S : Set Phase,
         let ν := markLaw f t₀
@@ -29,7 +30,7 @@ lemma lngA_colour_test (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (x : �
         (N : ℝ) ^ 3 * (Measure.pi (fun _ : Fin 3 => ν)
           {y | y 0 ∈ S ∧ (y 0, y 1) ∈ B ∧ (y 1, y 2) ∈ M}).toReal ≤
           C * sc x N * (N * (ν S).toReal)) :
-    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f →
+    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ N₀ : ℕ, ∀ f, BaseData T pad Cf cf f →
       ∀ φ, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧
         ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ (10*a+20)*likelihoodScale N ∧
@@ -50,7 +51,7 @@ lemma lngA_colour_test (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (x : �
   intro f hf φ hφ N hN₀ hN t₀ ht
   obtain ⟨hH4,hH,hH1,hHpad,hHg⟩ := h₂ N (by omega) hN
   let ν := markLaw f t₀
-  obtain ⟨hν,hprod⟩ := RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ (vc_t0_win hpad ht)
+  obtain ⟨hν,hprod⟩ := dns_markLaw_facts hf.toDensData t₀ (vc_t0_win hpad ht)
   let _ : IsProbabilityMeasure ν := hν
   let Γ := s9TubeGrid φ t₀ (sc xT N) N m
   let S (σ : ↥Γ) : Set Phase := {z | ∃ u, σ.1.Hit φ t₀ 17 u z}

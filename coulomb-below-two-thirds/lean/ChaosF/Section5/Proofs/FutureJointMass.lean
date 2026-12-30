@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.FutureJointDwell
 public import ChaosF.Section3.Proofs.VisitTwo
 
@@ -24,14 +25,14 @@ theorem future_joint_mass (T pad Cf cf : ℝ) (hp : 0<pad) (hT : 0<T) :
   have hC : 0<C := by positivity
   refine ⟨C,d₀,hC,hd₀,?_⟩
   intro E hE hET t₀ ht₀ t s ht hs hts htd htW hsW p p' y r u hy hr hu
-  have hf : ChaosData T pad Cf cf E.f := by rw [← hET]; exact hE.data
+  have hf : BaseData T pad Cf cf E.f := by rw [← hET]; exact hE.data
   have hφ : ReferenceFlow T pad E.f E.φ := by rw [← hET]; exact hE.flow
   have ht' : t₀+(-t)∈Icc (-pad/2) (T+pad/2) := by
     exact ⟨by linarith [htW.1],by linarith [htW.2]⟩
   have hs' : t₀+s∈Icc (-pad/2) (T+pad/2) := ⟨by linarith [hsW.1],hsW.2.le⟩
   let μ := markLaw E.f t₀
   have ht₀W : t₀∈paddedWindow T pad := ⟨by linarith [ht₀.1],by linarith [ht₀.2]⟩
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive t₀ ht₀W).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData t₀ ht₀W).1
   let J := {x : Phase | ‖(ref E.φ t₀ (-t) x).1-p.1‖≤y ∧
           ‖(ref E.φ t₀ (-t) x).2-p.2‖≤u ∧
           ‖(ref E.φ t₀ s x).1-p'.1‖≤r ∧ ‖(ref E.φ t₀ s x).2-p'.2‖≤u}

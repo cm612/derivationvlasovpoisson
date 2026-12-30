@@ -40,7 +40,7 @@ lemma mk_pad (pad : ℝ) (hpad : 0 < pad) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ �
 
 /-- The point estimate of the free labels (`ec_free`): the mark of `j` stays within `Wr/100` of its reference mark at the launch scale. -/
 lemma mk_free (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {C c : ℝ} {m : ℕ}
-    (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (hj : u ≤ H.entry D j) :
     ‖Sparse.mark (sc eH N) 0 u (D.γ u j) - Sparse.mark (sc eH N) 0 0 (D.γ 0 j)‖ ≤ sc eWr N / 100 :=
@@ -60,7 +60,7 @@ lemma mk_mark_slab (H a u : ℝ) (z z0 : Phase) :
 /-- **The free labels on a slab**: for a label `j ∉ O` with `u ≤ entry j` on the slab `[a, a + H_V]`, the transported marks differ by at most `V`
 (`V > R₁/L⁵`, `H_V = H min(1, R₁/V)`, numerically `3 Wr/100 ≤ R₁/L⁵` and `3 Wr/100 ≤ R₁`). -/
 lemma mk_free_slab (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hpad : D.tf < pad) {C c : ℝ} {m : ℕ}
-    (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100) (j : Fin N) {u : ℝ} (hu : u ∈ Icc 0 D.tf)
     (hj : u ≤ H.entry D j) {a R1 V HV : ℝ} (hHV : HV = sc eH N * min 1 (R1 / V)) (ha : 0 ≤ a) (hau : a ≤ u)
     (hu2 : u ≤ a + HV) (hR1pos : 0 < R1) (hL : 0 < logScale N) (hV : R1 / logScale N ^ 5 < V)

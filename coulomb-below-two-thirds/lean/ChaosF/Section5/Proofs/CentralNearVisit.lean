@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagTime
 public import ChaosF.Section5.Proofs.CentralEdgeScales
 
@@ -28,7 +29,7 @@ theorem central_near_hit_mean {E : Env} {pad Cf cf B u₀ : ℝ} (hE : E.Good pa
     (∫ w,X w*V w ∂μ)≤(coarseMassK Cf cf+8*B)*A^3*r^3*H^3/v^2 ∧
     ∀ w,IntegrableOn (fun u=>Y u w) (Ioc v₀ v) := by
   intro μ X Y V
-  letI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive t ht).1
+  letI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData t ht).1
   have hH' : 0<H := hh.trans_le hH
   have hC : 0≤coarseMassK Cf cf := coarseMassK_nonneg Cf cf hE.data.C_pos.le
   have hv₀ : 0≤v₀ := by

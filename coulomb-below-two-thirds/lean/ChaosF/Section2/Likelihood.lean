@@ -63,7 +63,7 @@ at the time `t` from independent marks is a test under `G_s`. -/
 theorem characteristics_transport {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : ReferenceFlow T pad f φ) (N : ℕ) {s t : ℝ} (hs : s ∈ paddedWindow T pad) (ht : t ∈ paddedWindow T pad) :
     MeasurePreserving (fun Z : Config N => fun i => φ s t (Z i)) (productLaw f t N) (productLaw f s N) :=
-  Proofs.characteristics_transport_proof hf hφ N hs ht
+  Proofs.characteristics_transport_proof hf.toBaseData hφ N hs ht
 
 /-- **F-L3**, exceptional set of times (L434-437): if at each time a test fails with probability at most `m²`, then off an event of probability at most `T m`
 the set of times at which it fails has length at most `m`. -/

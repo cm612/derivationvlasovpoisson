@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section5.Proofs.CentralDiagMass
 
 @[expose] public section
@@ -8,12 +9,12 @@ open scoped ENNReal
 
 /-- One-time dyadic first moment; a logarithmic allowance is enough
 for all subsequent power-saving diagonal estimates. -/
-theorem central_diag_dyadic_first {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : ChaosData T pad Cf cf f)
+theorem central_diag_dyadic_first {T pad Cf cf : ℝ} {f : ℝ→Phase→ℝ} (hf : BaseData T pad Cf cf f)
     {φ : ℝ→ℝ→Phase→Phase} (hφ : ReferenceFlow T pad f φ) {a u : ℝ}
     (ha : a∈paddedWindow T pad) (hu : u∈paddedWindow T pad) (K : ℕ) (z : Phase) :
     (∫ w,im_A K φ a z w u ∂markLaw f a)≤4*coarseMassK Cf cf*K := by
   let μ := markLaw f a
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hf.toRepulsive a ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hf.toDensData a ha).1
   let G := fun (k : ℕ) (w : Phase)=>if im_R φ a z w u≤(1/2:ℝ)^k then (1:ℝ) else 0
   have hGm (k : ℕ) : Measurable (G k) := measurable_const.piecewise (measurableSet_le (ie_R_cont hφ ha hu z).measurable measurable_const) measurable_const
   have hG (k : ℕ) (w : Phase) : 0≤G k w ∧ G k w≤1 := by unfold G; split <;> norm_num
@@ -62,7 +63,7 @@ theorem central_diag_force_moments {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad 
       (∫ w,F w*(if im_R E.φ a z w v≤r then (1:ℝ) else 0) ∂μ)≤
         2*(coarseMassK Cf cf*r^3+16*B*K*r^3/(r+(v-u))^2) := by
   intro F μ
-  haveI : IsProbabilityMeasure μ := (RepulsiveChaos.markLaw_facts hE.data.toRepulsive a ha).1
+  haveI : IsProbabilityMeasure μ := (dns_markLaw_facts hE.data.toDensData a ha).1
   let D := fun w=>im_A K E.φ a z w u
   have hDm : Measurable D := by
     unfold D im_A

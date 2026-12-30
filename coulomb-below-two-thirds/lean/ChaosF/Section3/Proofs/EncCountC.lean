@@ -65,7 +65,7 @@ lemma ec_ga_int (D : Block N) (H : Entries N) (hD : D.Physical T pad f) (hN : 2 
 
 /-- The integral of the integrand of the entry `α` over `[0,t]` is at least one when `t_α ≤ t`. -/
 lemma ec_ga_one {D : Block N} {H : Entries N} (hH : H.IsHistory D) (hD : D.Physical T pad f) (hpad : D.tf < pad)
-    {Cf cf C c : ℝ} {m : ℕ} (hC : ChaosData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
+    {Cf cf C c : ℝ} {m : ℕ} (hC : BaseData T pad Cf cf f) (hRB : H.RegularBounds D f C c m) (hN : 2 ≤ N)
     (hN0 : 16 * sc eds N + 8 * |Cf| * sc eH N ≤ sc eWr N / 100)
     (hN1 : 10 * sc ehe N ≤ sc eH N * sc eWr N / 100) {α : ℕ} (hα : α < H.len) {jj : ℕ → Fin N}
     (hjα : jj α ∈ D.grp (H.rep α)) (hEnc : Entries.EncRule D (H.before D α) (H.time α) (jj α))

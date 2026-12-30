@@ -1,6 +1,8 @@
 module
+public import ChaosF.Gen.DensBasicF
 public import ChaosF.Section4.FrameDefs
 public import ChaosF.Section2.Proofs.LikLikelihoodTransfer
+public import ChaosF.Section4.Proofs.BaseLik
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -54,7 +56,7 @@ theorem tested_prob_proof (pad Cf cf B a : ℝ) (hB : 0 < B) (ha : B + 1 ≤ a) 
   have hgoodm : MeasurableSet (General.goodInitial (N:=N) K) := hflow.1
   have hgoodvol : volume (General.goodInitial (N:=N) K)ᶜ=0 := hflow.2.1
   have hmem0 : (0:ℝ)∈paddedWindow E.T pad := ⟨by linarith [hE.data.pad_pos],by linarith [hE.data.pad_pos,hE.data.T_pos]⟩
-  have hm0 : Measurable (E.f 0) := (lk_sp_slice_cont hE.data hmem0).measurable
+  have hm0 : Measurable (E.f 0) := (dns_slice_cont hE.data hmem0).measurable
   have hμgood : μ (General.goodInitial (N:=N) K)ᶜ=0 := by
     have hμ : μ≪(volume : Measure (Config N)) := by
       rw [show μ=volume.withDensity (fun Z : Config N => ∏ i, ENNReal.ofReal (E.f 0 (Z i))) from CoulombCutoff.initialLaw_eq_withDensity hm0]
@@ -63,7 +65,7 @@ theorem tested_prob_proof (pad Cf cf B a : ℝ) (hB : 0 < B) (ha : B + 1 ≤ a) 
   obtain ⟨T,G,hcard,hG,himpl⟩ := hQ
   let Bad := fun s : ℝ => {Z : Config N | s≤σ Z ∧ General.flow K s Z ∈ (G s)ᶜ}
   have hBad (s : ℝ) (hs : s∈T) : μ (Bad s)≤ENNReal.ofReal (Real.exp (-(a-B)*p)) := by
-    have hh := likelihood_transfer_proof hK (mul_pos hB hp) hE.data hn (hG s hs).1 (G s)ᶜ
+    have hh := bl_lt hK (mul_pos hB hp) hE.data hn (hG s hs).1 (G s)ᶜ
     refine hh.trans ?_
     calc
       _ ≤ ENNReal.ofReal (Real.exp (B*p))*ENNReal.ofReal (Real.exp (-a*p)) := by

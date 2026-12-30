@@ -1,4 +1,5 @@
 module
+public import ChaosF.Gen.DensBasicE
 public import ChaosF.Section4.Proofs.TrpMeanKerA
 public import ChaosF.Section4.Proofs.TrpBounds
 public import ChaosF.Section4.Proofs.TrpAsm
@@ -98,7 +99,7 @@ theorem trpg_prod_int {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf 
     Integrable (fun p : Phase × ℝ => trpG χ E Cf I back z p.1 p.2)
       ((RepulsiveChaos.markLaw E.f (I.from' back)).prod (trpNu I)) := by
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) :=
-    (RepulsiveChaos.markLaw_facts hE.data.toRepulsive _ (trp_from_padded hE I ht back)).1
+    (dns_markLaw_facts hE.data.toDensData _ (trp_from_padded hE I ht back)).1
   have hg : Measurable (fun p : Phase × ℝ => ((z, p.1), p.2)) :=
     (measurable_const.prodMk measurable_fst).prodMk measurable_snd
   have hm : Measurable (fun p : Phase × ℝ => trpG χ E Cf I back z p.1 p.2) :=

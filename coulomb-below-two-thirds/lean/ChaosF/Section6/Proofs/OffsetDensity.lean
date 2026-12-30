@@ -211,7 +211,7 @@ theorem od_scRf_bounds {N : ℕ} (hN : 1 ≤ N) : 0 ≤ scRf N ∧ scRf N ≤ 1 
     norm_num
 
 /-- A continuous slice of the density. -/
-theorem od_slice_cont {f : ℝ → Phase → ℝ} {T pad C c : ℝ} (hf : ChaosData T pad C c f) {s : ℝ}
+theorem od_slice_cont {f : ℝ → Phase → ℝ} {T pad C c : ℝ} (hf : BaseData T pad C c f) {s : ℝ}
     (hs : s ∈ paddedWindow T pad) : Continuous (f s) := by
   have h1 : ContinuousOn (fun p : ℝ × Phase => f p.1 p.2) (paddedWindow T pad ×ˢ (univ : Set Phase)) :=
     hf.smooth.continuousOn
@@ -296,7 +296,7 @@ theorem offset_density_proof (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf
       IsProbabilityMeasure (F.hatLaw N s) ∧ (∀ z, IsProbabilityMeasure (F.offLaw N s z)) ∧ (∀ z, F.offLaw N s z {ξ | 1 < ‖ξ‖} = 0) ∧
       ∀ z, 0 < F.hatDens N s z ∧ F.hatDens N s z ≤ C * Real.exp (-cf * ‖z.2‖) ∧ |F.hatDens N s z - F.E.f s z| ≤ C * scRf N * F.E.f s z ∧
         ∀ ξ, |F.offDens N s z ξ - P.ψ ξ| ≤ C * scRf N * P.ψ ξ := by
-  obtain ⟨C₁, hC₁, hlip⟩ := log_lip_x T pad Cf cf
+  obtain ⟨C₁, hC₁, hlip⟩ := logLipX_const T Cf
   have hK0 : 0 ≤ 2 * C₁ * Real.exp (2 * C₁) := mul_nonneg (by linarith) (Real.exp_pos _).le
   refine ⟨|Cf| + 2 * C₁ * Real.exp (2 * C₁) + 1, by linarith [abs_nonneg Cf], 1, ?_⟩
   intro F N s hN hS
@@ -305,7 +305,7 @@ theorem offset_density_proof (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf
     have h := hS.ok.stop
     rw [hS.time] at h
     exact h
-  have hd : ChaosData T pad Cf cf F.E.f := by
+  have hd : BaseData T pad Cf cf F.E.f := by
     rw [← hS.time]
     exact hS.env.data
   have hpad : 0 < pad := hd.pad_pos
@@ -313,7 +313,7 @@ theorem offset_density_proof (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf
   have hsW : s ∈ paddedWindow T pad := by
     simp only [paddedWindow, Set.mem_Ioo]
     constructor <;> linarith [hsI.1, hsI.2]
-  have hlip_s := hlip F.E.f hd s hsI
+  have hlip_s := hlip F.E.f (by rw [← hS.time]; exact hS.env.logx) s hsI
   have hgpos : ∀ z : Phase, 0 < F.E.f s z := fun z => hd.positive s hsW z
   have hgc : Continuous (F.E.f s) := od_slice_cont hd hsW
   have hgi : Integrable (F.E.f s) := (hd.probability s hsW).1
