@@ -99,9 +99,12 @@ theorem cut_tree_raw_pair_chart (D : CutTrial) (n N : ℕ) (s : ℝ) (i j k l : 
     (u v : ℝ) (μ : Measure (Config N)) (hN : 1 ≤ N)
     (hR : 2 * signRstar D.row N ≤ 1) {C V Q : ℝ}
     (hC : 0 ≤ C) (hQ : 0 ≤ Q) (hV : 2 * signRstar D.row N ≤ V)
-    (hvel : ∀ (a b : Fin N) (t : ℝ), ∀ᵐ Z ∂μ,
-      ‖velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N a b a t Z) -
-        velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N a b b t Z)‖ ≤ V)
+    (hvel₀ : ∀ᵐ Z ∂μ,
+      ‖velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N i j i u Z) -
+        velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N i j j u Z)‖ ≤ V)
+    (hvel₁ : ∀ᵐ Z ∂μ,
+      ‖velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N k l k v Z) -
+        velocity (predictedPath D.α D.χ D.row D.flow.Φ n s N k l l v Z)‖ ≤ V)
     (hsym : ∀ t ∈ ({u,v} : Set ℝ), ∀ z z',
       ‖D.a N (flowClamp D.T (s + t)) z - D.a N (flowClamp D.T (s + t)) z'‖ ≤ C * phaseDist z z')
     (hchart : μ.map (fun Z => (cut_tree_position D n N s i j u Z, cut_tree_position D n N s k l v Z)) ≤
@@ -128,7 +131,7 @@ theorem cut_tree_raw_pair_chart (D : CutTrial) (n N : ℕ) (s : ℝ) (i j k l : 
   calc
     _ ≤ ∫⁻ Z, ENNReal.ofReal A ^ 2 * (K (Y Z).1 * K (Y Z).2) ∂μ := by
       apply lintegral_mono_ae
-      filter_upwards [hvel i j u, hvel k l v] with Z hij hkl
+      filter_upwards [hvel₀, hvel₁] with Z hij hkl
       rw [ENNReal.ofReal_mul (abs_nonneg _), pow_two, mul_mul_mul_comm]
       exact mul_le_mul'
         (cut_tree_raw_radial D n N s i j u Z hN hR hV hC hij (hsym u (by simp)))
