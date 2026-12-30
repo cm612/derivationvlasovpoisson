@@ -922,3 +922,7 @@ The clauses of `SofForwardInput` and `RvsSoftInput` with error C t(1+|log t|) we
 ## 2026-12-30 20:02 UTC — new manuscript `riesz-no-cutoff/Riesz.tex`: not in the current job
 
 The author has added `Riesz.tex` (new main paper of Part B). It is **not** part of the current formalisation, by the author's instruction: do not formalise it and do not change statements because of it. The reference for Part B remains `Coulomb-subcritical-rev1.tex`, unchanged. All orders in force stay as they are.
+
+## 2026-12-30 20:50 UTC — a new Team D works on `corollary_zero`
+
+Team D (branch `team-d/main`, orders in `harness/ORDERS-D.md`, files in `ProofsB/ZeroSub/`) takes the four statements of `Variants/ZeroDensity.lean`. Nothing changes for you: `lemma_sign`, `eq:transcost` and T5b as ordered at 19:37. Push T5b as soon as it compiles, also before the rest: the main team needs it for the last step of `theorem_soft`.
