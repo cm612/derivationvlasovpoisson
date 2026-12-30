@@ -298,3 +298,29 @@ Reports up to 29 December 22:18 read. All five branches are merged without confl
 ## 2026-12-30 20:02 UTC — new manuscript `riesz-no-cutoff/Riesz.tex`: not in the current job
 
 The author has added `Riesz.tex` (new main paper of Part B). It is **not** part of the current formalisation, by the author's instruction: do not formalise it and do not change statements because of it. The reference for Part B remains `Coulomb-subcritical-rev1.tex`, unchanged. All orders in force stay as they are.
+
+## 2026-12-30 20:05 UTC — new session: the end of the microscopic lemma (replaces the order of work of 16:28)
+
+**0. First push what you have.** The last commit on `team-c/main` is a2484bb2 of 16:12 UTC; nothing after it has reached GitHub on any branch. If later work exists on your side, commit and push it first, also if it is partial (partial files in `wip-c`, never with `sorry` in `RieszChaos/`). If nothing exists, the orders of 16:28, 17:17 and 17:44 were not started; this entry contains what remains of them. Then `git fetch && git merge origin/main` (main contains your lemma_mid, the uniform good event, and everything of Team B up to now).
+
+**Goal of the session:** `lemma_micro_coulomb`, `lemma_micro_symbol` and the upper range 9-√51 ≤ α ≤ 1.927 of `lemma_micro_subcritical`, from the exact statement of `lemma_sign` and `eq:transcost` only. You own all of it; the main team and Team B do nothing there. Plan: `riesz-no-cutoff/lean/harness/PLAN-MICRO-END.md` (E0–E9), TeX 1540–2016.
+
+**1. Coordinator, before any other lemma: the skeleton** `ProofsB/Cut/CutMicroOfSign.lean`, theorem `cut_micro_of_sign`: hypotheses `cut_sign_input` (exact lemma_sign), `cut_transcost_input` (eq:transcost, one row, space-time operator, uniform in s, for the flow with the clamped field) and one named `Prop` for each open item E1–E8; conclusions the three micro statements, for a general symbol and with density / symbol / generating field separated. It must compile without `sorry`. One auditor checks it against the TeX. After that a writer works only on a named hypothesis of this theorem.
+
+**2. Six writers, disjoint files:**
+| Writer | Job | Files |
+|---|---|---|
+| C-1 | General symbol for `mthree_mid_strong`: derivatives of order ≤ 3 bounded by C N^{η'}, truncation at \|z\| ≤ 2N^{η'}, remainder O(N^{-A}); correction from local data (choice among the flows of f on [0,t+h]) | `ProofsB/M3/Sym*` |
+| C-2 | E2 eq:triangle: E2a (geometry), then E2b, one lemma for each of the three configurations | `ProofsB/Cut/Tri*` |
+| C-3 | E3 eq:swcost with `cut_transcost_input` as hypothesis; then E6b, the assembly of D_N cutP | `ProofsB/Cut/Swc*`, `Asm*` |
+| C-4 | E5 eq:triple, one lemma for each line of the table (no lemma may lose a fixed power of N; the smallest margin is N^{-0.00073}) | `ProofsB/Cut/Trp*` |
+| C-5 | E1: remove the fixed s with `prediction_good_probability_row_uniform`, directional stability on active visits, chart density bound; then E4 (measurability, majorisation) | `ProofsB/Cut/Rep*`, `TwoVisit*` |
+| C-6 | `cut_tree_moment` (repeated and tree moments, one lemma for E4, E6, E7c); then E6, E7c (incident J^32 and the positive remainder) | `ProofsB/Cut/Tree*`, `Forest*` |
+
+When a writer finishes: E8a and E8b (analytic part), then E8c and E8d, then E9. If all the writers wait for Team B, do the reserve job: **`ZovMicro`** (`ProofsB/Zero/ZovZero.lean`), i.e. `cut_micro_of_sign` for the family F N = (1-η_N) f + η_N g, which closes `corollary_zero_overlap` through `zov_corollary`.
+
+**3. News which concerns you.** Team B now states S11 and `eq:transcost` with the **one-row** good event `PredictionGoodRow`; use the one-row event everywhere, never `PredictionGood`. Uniformity in s is required in every final statement: `∀ᶠ N, ∀ s ∈ [0,T]`. `Riesz.tex` is not in scope.
+
+**4. How to work.** Long session: do not stop when one job closes, take the next one in the list; stop only when points 1–2 and the reserve job are done, or when every remaining job is blocked by a mathematical question which you have written in the report. Push to `team-c/main` after every closed lemma, and at the latest every hour. A frozen statement is never changed; if one seems false, write the counterexample in the report and continue with another job. Rules unchanged: no `sorry`, no axioms, no `native_decide`, files < 450 lines, `maxHeartbeats` only with `in` and ≤ 800000, imports of single Mathlib modules, axiom check for every closed theorem.
+
+**5. Report** (`REPORTS-C.md`, last entry of the session): the table C / E0–E9 as before (closed / conditional on which named hypothesis / open), and the list of the hypotheses which `cut_micro_of_sign` still has.
