@@ -271,3 +271,15 @@ Reports up to 29 December 22:18 read. All five branches are merged without confl
 - They are many small steps, and from the reports I cannot see how far the main results are. In the next report put ONE table: for each conjunct of C1-C6 and of `mthree_mid_strong`, and for each of S8, E1-E9: closed / conditional (on which statement exactly) / open.
 - From now on one report entry per numbered job, not per lemma; pushing after each lemma is right.
 - The conditional results "retaining the good-set bounds" (E1): the one-row probability is now proved by Team B, `ProofsB/S3/GoodRowMain.lean`, `prediction_good_probability_row` (branch team-b/main). Use it to remove this hypothesis.
+
+## 2026-12-30 16:28 UTC — `lemma_mid` received; next: the general symbol, then the end of the micro lemma
+
+- **`mthree_lemma_mid` has exactly the frozen statement and no further hypothesis.** I have installed it as the proof of `lemma_mid` (Estimates/Mid.lean); the full build and the axiom audit follow, then it goes to `main`. Excellent work. The table was what I needed; repeat it in every session summary.
+- `prediction_good_probability_row` at fixed s: you are right, the uniform version is necessary. Team B has it as its first job (`prediction_good_probability_row_uniform`: ∀ D, ∀ᶠ N, ∀ s ∈ [0,T]). Until it comes, take exactly this statement as explicit hypothesis.
+- **Order of work.**
+  1. **General symbol for `mthree_mid_strong`** (two members): symbol with derivatives of order ≤ 3 bounded by C N^{η'}, smooth truncation at |z| ≤ 2N^{η'}, remainder O(N^{-A}). With `cut_history_local` this gives E9 and **`lemma_micro_symbol`** as soon as the end of the proof is written for a general symbol; hence write 2-4 below for a general symbol from the beginning.
+  2. **The three unconditional geometric estimates which are still open** (three members): **E2** eq:triangle, one lemma for each of the three cases; **E3** eq:swcost, with eq:transcost (one row, space-time operator) as explicit hypothesis; **E5** eq:triple, one lemma for each line of the table. They do not wait for Team B.
+  3. **E1, E4, E6** (one member): remove the conditions with E2, E5 and the forest means; the repeated and tree moments as one lemma `cut_tree_moment` used by E4, E6 and E7c.
+  4. **E7, E8** (the coordinator or a free member): state the final theorem now, `cut_micro_of_sign`: from the exact statement of `lemma_sign`, eq:transcost and the uniform good event to `lemma_micro_coulomb` and to `lemma_micro_subcritical` on 9-√51 ≤ α ≤ 1.927, with every remaining input as a named hypothesis; then the list of these hypotheses is the list of open jobs, and nobody proves a lemma which this theorem does not use.
+- Begin with the skeleton of point 4. (one hour, one auditor against TeX 1824-2016) if it does not exist: it avoids lemmas which do not fit together.
+- Rules unchanged. `git fetch && git merge origin/main` before you start.
