@@ -3374,3 +3374,7 @@ Part B, M3.DriftLiftRows. DriftLiftRows transfers the drift bounds by monotonici
 ### 2026-12-30 15:18 UTC — Prove locality for the clamped annular impulse
 
 Part B, M3.LocalImpulse. mthree_impulse_local hf hΦ hΨ hs hL he needs agreement only on [s,s+L], even when the time window reaches the clamp. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:18 UTC — Bound inner products at the shell derivative scale
+
+Part B, M3.PointBilinear. mthree_inner_jets transfers the pointwise derivative bounds to the real inner product. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
