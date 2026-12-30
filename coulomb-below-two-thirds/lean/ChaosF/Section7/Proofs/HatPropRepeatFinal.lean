@@ -11,7 +11,7 @@ public import ChaosF.Section7.Proofs.HatTestsPairWeights
 namespace ChaosF.Proofs
 open Set Finset MeasureTheory ChaosF.S6 ChaosF.S7 Classical
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 800000 in
 theorem w2_hat_prop_repeated (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ)
     (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
     (hκ : 1 ≤ κ) (ha : 0 < a) :

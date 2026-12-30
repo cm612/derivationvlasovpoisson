@@ -13,7 +13,7 @@ public import ChaosF.Section7.Proofs.ArrRepeatFirst
 namespace ChaosF.Proofs
 open Set S6 S7 Classical MeasureTheory
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 800000 in
 theorem w2_hat_prop_partner (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ)
     (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) :
     arr_hat_On P Bs T pad Cf cf a χ (w2_hat_propPartner κ χ) := by

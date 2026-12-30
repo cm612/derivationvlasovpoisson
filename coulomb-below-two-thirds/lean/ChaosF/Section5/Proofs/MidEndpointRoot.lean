@@ -3,6 +3,8 @@ public import ChaosF.Section5.Proofs.MidEndpointInputs
 public import ChaosF.Section5.Proofs.MidEndpointFamily
 public import ChaosF.Section5.Proofs.MidEndpointSum
 public import ChaosF.Section4.Proofs.TestedAnd
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -16,7 +18,7 @@ theorem mid_endpoint_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ 
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
           ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-            |pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
+            |pairSum S' (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
               (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
   by_cases hT : 0<T
   swap
@@ -85,7 +87,7 @@ theorem mid_endpoint_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ 
   have ht' := fdiff_canon_time T hl hlen.2 te hte' j hj
   have ht : I.b∈Icc 0 T := by
     simpa only [I,Run.inner,Run.bare,fdiffCanon,hET] using (show (fdiffCanon T N te j).b∈Icc 0 T from ⟨ht'.start.trans ht'.order,ht'.stop⟩)
-  have hPsum := mid_piece_sum_bound U (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b)
+  have hPsum := mid_piece_sum_bound U (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b)
     (fun l=>(Qs l).P E N I.b) (fin I E Z false) (Z I.b) ((N:ℝ)^(-3:ℝ)) ((N:ℝ)^(-dp)*(likelihoodScale N*scH N))
     (by positivity) (hApprox I.b ht) hF
   exact hPsum.trans ((add_le_add (mul_le_mul_of_nonneg_right hn (by unfold likelihoodScale scH powScale; positivity)) le_rfl).trans hAbs)

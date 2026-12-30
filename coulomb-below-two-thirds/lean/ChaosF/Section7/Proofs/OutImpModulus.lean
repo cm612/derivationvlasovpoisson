@@ -40,9 +40,9 @@ theorem out_imp_modulus {N : ℕ} (hN : 2≤N) (I : Step N) (E : Env)
   intro v hv
   have hv' := uIcc_subset_Icc hs hu (uIoc_subset_uIcc hv)
   have hfield : ‖ChaosF.E E.f v (X v i).1‖ ≤ Cf := by
-    have h := hE.data.field_score_derivatives v (hw hv') (X v i) 0 (by norm_num)
+    have h := hE.data.toBaseData.field_derivatives v (hw hv') (X v i) 0 (by norm_num)
     rw [norm_iteratedFDeriv_zero] at h
-    exact (le_add_of_nonneg_right (norm_nonneg _)).trans h
+    exact h
   have hq : 0<charge N := inv_pos.mpr hn
   have hkernel (x : Pos) : ‖K x‖ ≤ 16 * (N:ℝ)^2 := by
     refine (xt_out_le hχ hE.cut hε hD x).2.trans ?_

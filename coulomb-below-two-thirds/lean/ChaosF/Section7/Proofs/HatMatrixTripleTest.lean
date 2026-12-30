@@ -7,13 +7,13 @@ namespace ChaosF.Proofs
 open Set MeasureTheory S6 S7 Classical
 open scoped ENNReal
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-
+set_option maxHeartbeats 800000 in
 noncomputable def hatMatrixTripleActual {N : ℕ} (F : Pred) (L : Restart N) (χ : ℝ→ℝ)
     (κ z B : ℝ) :=
   hatMatrixProbeTuple F L χ (κ*z) (fun a=>hatMatrixMask F L B (a 1) (a 0))
     (hatMatrixActualWeight N 1 (fun w=>charge N/z^2*matrixTripleAux F L false w))
 
+set_option maxHeartbeats 800000 in
 theorem hat_matrix_triple_test (P : Prof) (hP : P.Ok) (Bs : ℕ→ℝ)
     (T pad Cf cf κ Cc Cl : ℝ) (mc ml : ℕ) (hκ : 0<κ)
     (χ : ℝ→ℝ) (hχ : RadialCutoff χ) :

@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section6.Proofs.FrozenMeanCoarseGate
 public import ChaosF.Section6.Proofs.FrozenMeanSwitch
+public import ChaosF.Section6.Proofs.VelBridge
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.S6
@@ -22,13 +24,14 @@ theorem frozen_mean_concrete_score {F : Pred} {N : ℕ} (s : ℝ) (Zh : Config N
     ‖F.coef s Zh i j t‖ ≤ 2*Cf*w ∧ ‖F.coef s Z i j t‖ ≤ 3*Cf*w ∧
       ‖F.coef s Z i j t-F.coef s Zh i j t‖ ≤ (8*Cf+8*L*Cf)*(scRf N/scBf N)*w := by
   dsimp only
+  simp only [ChaosF.S6.Pred.coef_eq_vel]
   let Z := shift Zh ξ
   let r := scRf N
   let b := scBf N
   let w := ‖(F.rel s Zh i j F.α).2‖
   let v := ‖(F.rel s Z i j F.α).2‖
-  let S := score F.E.f t (F.path s Z i t)-score F.E.f t (F.path s Z j t)
-  let S₀ := score F.E.f t (F.path s Zh i t)-score F.E.f t (F.path s Zh j t)
+  let S := F.E.s t (F.path s Z i t)-F.E.s t (F.path s Z j t)
+  let S₀ := F.E.s t (F.path s Zh i t)-F.E.s t (F.path s Zh j t)
   let w₀ := min 1 w
   have hcf := h.env.data.C_pos.le
   have hr : 0 < r := hR
@@ -56,28 +59,26 @@ theorem frozen_mean_concrete_score {F : Pred} {N : ℕ} (s : ℝ) (Zh : Config N
     change b/2≤w at hw
     change 8*r≤b at hsmall
     linarith [hrel t hta]
-  have hscore (Z' : Config N) (k : Fin N) : ‖score F.E.f t (F.path s Z' k t)‖≤Cf := by
-    have hh := h.env.data.field_score_derivatives t hwin (F.path s Z' k t) 0 (by norm_num)
-    simp only [norm_iteratedFDeriv_zero] at hh
-    linarith [norm_nonneg (E F.E.f t (F.path s Z' k t).1)]
+  have hscore (Z' : Config N) (k : Fin N) : ‖F.E.s t (F.path s Z' k t)‖≤Cf :=
+    h.env.vel.norm_le hwin _
   have hS₀ : ‖S₀‖≤2*Cf*w₀ := by
     rw [show w₀=min 1 w from rfl,mul_min_of_nonneg _ _ (by positivity),mul_one]
     exact le_min ((norm_sub_le _ _).trans (by linarith [hscore Zh i,hscore Zh j]))
-      ((RepulsiveChaos.shell_score_lip h.env.data.toRepulsive hwin _ _).trans
+      ((h.env.vel.lip hwin _ _).trans
         ((mul_le_mul_of_nonneg_left hP₀ hcf).trans_eq (by ring)))
   have hS : ‖S‖≤3*Cf*w₀ := by
     rw [show w₀=min 1 w from rfl,mul_min_of_nonneg _ _ (by positivity),mul_one]
     exact le_min ((norm_sub_le _ _).trans (by linarith [hscore Z i,hscore Z j]))
-      ((RepulsiveChaos.shell_score_lip h.env.data.toRepulsive hwin _ _).trans
+      ((h.env.vel.lip hwin _ _).trans
         ((mul_le_mul_of_nonneg_left hPZ hcf).trans_eq (by ring)))
   have hδS : ‖S-S₀‖≤4*Cf*r := by
     have hh (k : Fin N) :
-        ‖score F.E.f t (F.path s Z k t)-score F.E.f t (F.path s Zh k t)‖ ≤ Cf*(2*r) :=
-      (RepulsiveChaos.shell_score_lip h.env.data.toRepulsive hwin _ _).trans
+        ‖F.E.s t (F.path s Z k t)-F.E.s t (F.path s Zh k t)‖ ≤ Cf*(2*r) :=
+      (h.env.vel.lip hwin _ _).trans
         (mul_le_mul_of_nonneg_left (guard_single_shift s P Bs T pad Cf cf h hexp Zh ξ hξ k t hta) hcf)
     have he : S-S₀ =
-        (score F.E.f t (F.path s Z i t)-score F.E.f t (F.path s Zh i t))-
-        (score F.E.f t (F.path s Z j t)-score F.E.f t (F.path s Zh j t)) := by unfold S S₀; abel
+        (F.E.s t (F.path s Z i t)-F.E.s t (F.path s Zh i t))-
+        (F.E.s t (F.path s Z j t)-F.E.s t (F.path s Zh j t)) := by unfold S S₀; abel
     rw [he]
     exact (norm_sub_le _ _).trans ((add_le_add (hh i) (hh j)).trans_eq (by ring))
   let α := F.P.ω (v/b)

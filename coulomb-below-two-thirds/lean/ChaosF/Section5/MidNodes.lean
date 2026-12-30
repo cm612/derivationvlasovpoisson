@@ -61,7 +61,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem mid_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ (Bs' : ℕ → ℝ) (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
       ∃ (n : ℕ) (Qs : Fin n → Piece), (n : ℝ) ≤ C * logScale N ^ 2 ∧ (∀ l, (Qs l).Ok N Bs') ∧ ∀ t ∈ Icc 0 T, ∀ z z' : Phase,
-        |primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t z z' - ∑ l, (Qs l).P E N t z z'| ≤ (N : ℝ) ^ (-3 : ℝ) := by
+        |primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t z z' - ∑ l, (Qs l).P E N t z z'| ≤ (N : ℝ) ^ (-3 : ℝ) := by
   obtain ⟨Bs',N₀,h⟩ := ChaosF.Proofs.mid_split_parameters χ hχ Bs T pad Cf cf
   refine ⟨Bs',78,N₀,by norm_num,?_⟩
   intro E hE hT N hN h2 Kt hKt
@@ -82,14 +82,14 @@ theorem mid_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) 
     have heq : (∑ l, (Qs l).P E N t z z') =
       ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*
         ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
-          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+          (1-u/scTau N)*centredS E.s E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
             (E.φ (t+u) t z) (E.φ (t+u) t z') := by
       rw [← Equiv.sum_comp e (fun l=> (Qs l).P E N t z z')]
       simp only [Qs,Equiv.symm_apply_apply,Piece.P]
       rw [Fintype.sum_prod_type]
       let f := fun (j i : ℕ)=>charge N*
         ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
-          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+          (1-u/scTau N)*centredS E.s E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
             (E.φ (t+u) t z) (E.φ (t+u) t z')
       change (∑ j : Fin J,∑ i : Fin (L+1),f j.val i.val) = ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),f j i
       calc
@@ -124,7 +124,7 @@ theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
   have hp := hc E hE hT N (by omega) h2 Q.K hKc hKodd hM t ht Q.v₀ Q.v hv₀ hv₀v hvτ
   have hP : (fun z z' : Phase => charge N*∫ u in Q.v₀..Q.v,
-    (1-u/scTau N)*centredScore E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
+    (1-u/scTau N)*centredS E.s E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
     funext z z'; rfl
   rw [hP] at hp
   refine ⟨hp.1,hp.2.1,hp.2.2,?_⟩
@@ -134,7 +134,7 @@ theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
   have hm : Q.m N/N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
   unfold Piece.F Piece.U Piece.ar Piece.I Piece.ell
   rw [hm]
-  simpa only [Piece.P,ChaosF.S3.ref,bracket,mul_assoc] using hval
+  simpa only [Piece.P_eq_vel,ChaosF.S3.ref,bracket,mul_assoc] using hval
 
 /-- Size and mean of the visit weight (L4346-4348), for each `A`. -/
 theorem visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :
@@ -163,8 +163,8 @@ theorem visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :
 theorem avg_sums (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
-        |pairSum Finset.univ (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
-        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+        |pairSum Finset.univ (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
+        |pairSum Finset.univ (primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
   ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
 
 /-- **The rows of the averaged kernels** (L4259-4284): absolute rows of the part below `R₁` towards a list `Dᶜ`, signed rows of the part above `R₁` on any list missing `O_L(p_+)` labels. -/
@@ -172,7 +172,7 @@ theorem canon_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ)
     ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
         ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
-          ∀ prim ∈ ({fun K => primitiveP E.f E.φ K N (scTau N) t, fun K z z' => scTau N * primitiveB E.f E.φ K N (scTau N) t z z'} : Set ((Pos → Pos) → Phase → Phase → ℝ)),
+          ∀ prim ∈ ({fun K => primitivePS E.s E.f E.φ K N (scTau N) t, fun K z z' => scTau N * primitiveBS E.s E.f E.φ K N (scTau N) t z z'} : Set ((Pos → Pos) → Phase → Phase → ℝ)),
             (∀ i, ∑ j ∈ Dᶜ.erase i, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N)) ∧
             (∀ i j, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ C * (charge N / scRho N)) ∧
             ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → ∀ i,
@@ -184,8 +184,8 @@ theorem canon_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ
     ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N), ∀ t ∈ Icc 0 T,
         ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
-          let P := primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t
-          let B := primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t
+          let P := primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t
+          let B := primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) t
           (((canon t Z)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N) ∧ |pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
           (∀ S' ⊆ canon t Z, (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' P Z - pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
           ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' B Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
@@ -195,9 +195,9 @@ theorem canon_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ
 theorem mid_transport (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ I : Step N, I.InTime T →
       ∀ (Z : ℝ → Config N) (S : Finset (Fin N)),
-        I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
-          pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false) +
-          ∫ u in I.a..I.b, pairSum S (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) :=
+        I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
+          pairSum S (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false) +
+          ∫ u in I.a..I.b, pairSum S (primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) :=
   mid_transport_proof χ hχ Bs T pad Cf cf
 
 /-! ## The step error on pairs with a future visit -/
@@ -413,7 +413,7 @@ theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
           ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-            |pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
+            |pairSum S' (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
               (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
   Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
 

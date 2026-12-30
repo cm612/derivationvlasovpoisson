@@ -108,4 +108,66 @@ def flx_F7Stmt (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) : Prop :=
     ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
       flx_B ζ β f N hN t ≤ ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))
 
+/-- General form of `flx_Main` for a class `Cls` of densities (`flx_Main` is `flx_MainG` with `Cls := ChaosData`). -/
+def flx_MainG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ), 2 ≤ N → MainConclusion ζ β T C c f N
+
+theorem flx_Main_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_Main ζ β T pad C₀ c₀ ↔ flx_MainG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
+/-- General form of `flx_Int` for a class `Cls`. -/
+def flx_IntG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ), 2 ≤ N →
+      (productLaw f 0 N) {Z : Config N | ENNReal.ofReal (C * (N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ))) <
+          ∫⁻ t in Icc 0 T, flx_gap ζ β f t (particleFlow ζ β t Z)} ≤
+        ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N))
+
+theorem flx_Int_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_Int ζ β T pad C₀ c₀ ↔ flx_IntG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
+/-- General form of `flx_Fix` for a class `Cls`. -/
+def flx_FixG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ), 2 ≤ N → ∀ t ∈ Icc 0 T,
+      ∫⁻ Z, flx_gap ζ β f t Z ∂(particleLaw (N := N) ζ β f t) ≤
+        ENNReal.ofReal (C * ((N : ℝ) * (N : ℝ) ^ (-(1 / 3 : ℝ)) +
+          likelihoodScale N ^ 2 * ((N : ℝ)⁻¹ / coreRadius β N ^ 2)))
+
+theorem flx_Fix_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_Fix ζ β T pad C₀ c₀ ↔ flx_FixG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
+/-- General form of `flx_F5Stmt` for a class `Cls`. -/
+def flx_F5StmtG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T, ∀ᵐ x ∂(volume : Measure Pos),
+      flx_rhoN ζ β f N hN t x ≤
+        ENNReal.ofReal (C * (N : ℝ) ^ (3 / 2 : ℝ)) *
+          ∫⁻ z in Metric.closedBall x ((N : ℝ) ^ (-(1 / 2 : ℝ))), flx_rhoN ζ β f N hN t z
+
+theorem flx_F5Stmt_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_F5Stmt ζ β T pad C₀ c₀ ↔ flx_F5StmtG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
+/-- General form of `flx_F6Stmt` for a class `Cls`. -/
+def flx_F6StmtG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
+      (∫⁻ x in {x : Pos | 2 * flx_rhot f t x < flx_rhoN ζ β f N hN t x}, flx_rhoN ζ β f N hN t x ≤
+          ENNReal.ofReal (C * likelihoodScale N / (N : ℝ))) ∧
+      (∀ᵐ x ∂(volume : Measure Pos), flx_rhoN ζ β f N hN t x ≤
+          ENNReal.ofReal (C * (1 + (N : ℝ) ^ (1 / 2 : ℝ) * likelihoodScale N)))
+
+theorem flx_F6Stmt_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_F6Stmt ζ β T pad C₀ c₀ ↔ flx_F6StmtG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
+/-- General form of `flx_F7Stmt` for a class `Cls`. -/
+def flx_F7StmtG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ CB : ℝ, 0 < CB ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ) (hN : 2 ≤ N), ∀ t ∈ Icc 0 T,
+      flx_B ζ β f N hN t ≤ ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))
+
+theorem flx_F7Stmt_iff (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) :
+    flx_F7Stmt ζ β T pad C₀ c₀ ↔ flx_F7StmtG ζ β T (ChaosData T pad C₀ c₀) := Iff.rfl
+
 end ChaosF

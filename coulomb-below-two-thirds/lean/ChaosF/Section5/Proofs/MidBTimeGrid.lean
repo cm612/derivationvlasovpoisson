@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section5.Proofs.MidBSliding
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -45,10 +47,10 @@ theorem mid_B_grid_integral {N : ℕ} (hN : 2≤N) {E : Env} {pad Cf cf : ℝ}
     (hKodd : ∀ x,K (-x)= -K x) (M : ℝ) (hM : 0≤M) (hKb : ∀ x,‖K x‖≤M)
     (Z : ℝ→Config N) (S : Finset (Fin N)) (δ : ℝ) (hδ : 0≤δ)
     (hgrid : ∀ j : Fin (N^10+1),
-      |pairSum S (primitiveB E.f E.φ K N τ (midBTime I j)) (I.ref E Z false (midBTime I j))|≤δ) :
-    |∫ u in I.a..I.b,pairSum S (primitiveB E.f E.φ K N τ u) (I.ref E Z false u)|≤
+      |pairSum S (primitiveBS E.s E.f E.φ K N τ (midBTime I j)) (I.ref E Z false (midBTime I j))|≤δ) :
+    |∫ u in I.a..I.b,pairSum S (primitiveBS E.s E.f E.φ K N τ u) (I.ref E Z false u)|≤
       (δ+(N:ℝ)^2*(charge N/τ*(16*Cf*M)/(N:ℝ)^10))*scH N := by
-  let B := fun t=>pairSum S (primitiveB E.f E.φ K N τ t) (I.ref E Z false t)
+  let B := fun t=>pairSum S (primitiveBS E.s E.f E.φ K N τ t) (I.ref E Z false t)
   let L := charge N/τ*(16*Cf*M)
   have hL : 0≤L := by unfold L charge; positivity [hE.data.C_pos]
   have hh : 0<scH N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _
@@ -56,8 +58,8 @@ theorem mid_B_grid_integral {N : ℕ} (hN : 2≤N) {E : Env} {pad Cf cf : ℝ}
     obtain ⟨j,hju,hgap⟩ := mid_B_grid_cover I hN hI ht u hu
     let s := midBTime I j
     have hs : s∈Icc I.a I.b := mid_B_grid_mem I hN ht.order j
-    let F : Fin 1→Phase→Phase→ℝ := fun _ x y=>primitiveB E.f E.φ K N τ s (E.φ s I.a x) (E.φ s I.a y)
-    let P := fun x y=>primitiveB E.f E.φ K N τ u (E.φ u I.a x) (E.φ u I.a y)
+    let F : Fin 1→Phase→Phase→ℝ := fun _ x y=>primitiveBS E.s E.f E.φ K N τ s (E.φ s I.a x) (E.φ s I.a y)
+    let P := fun x y=>primitiveBS E.s E.f E.φ K N τ u (E.φ u I.a x) (E.φ u I.a y)
     have hPair (x y : Phase) : |P x y-∑ l,F l x y|≤L/(N:ℝ)^10 := by
       simp only [F,Fintype.sum_unique,P]
       exact (mid_B_sliding_pair hE I ht τ hτ hτp K hKc hKodd M hM hKb x y s u hs hu hju).trans

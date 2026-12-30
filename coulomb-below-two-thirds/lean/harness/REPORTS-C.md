@@ -3254,3 +3254,512 @@ Part B, VarSup/ProcessMicroBelow. The conclusion of lemma_micro_subcritical hold
 ### 2026-12-29 22:18 UTC — Verify the short proof and isolate the remaining upper interval
 
 Part B. At ccf1dad59, VarSup/ProcessMicroBelow proves the exact lemma_micro_subcritical conclusion via ProofsB.varSup_micro_below hα1 hv hbase hχ S hS for hv : α < shortProofThreshold. This covers 1 < α < 9 − √51 without extra hypotheses. The staged ShortEight replay with Team B model fbe299a6 recovers all eight frozen conclusions (process and seven downstream results). ShortRange removes redundant profile and upper exponent parameters. UpperMicro reduces the full range to the microscopic input on 9 − √51 ≤ α ≤ 1927/1000 with StrongProfile. The lower endpoint of this remaining interval is open. Independent audit verified all three replays. Only propext, Classical.choice and Quot.sound occur. Nanoda checked 75,826 declarations without errors on ShortEight. The joint 554-import check passed. Frozen files are unchanged. Integration of staged proofs remains with the owning teams.
+
+### 2026-12-30 15:02 UTC — Report conditional process handoff and M3 audit
+
+At d06125046 the two wip-c texts match the staged proofs byte for byte. Keep the integrated Team B model proof in place of the old placeholder. The process uses the microscopic estimate, and the seven consequences use the model and process. All six score rows passed the mathematical audit at d = 0 and .073. The unweighted master fails for a general polynomial symbol (a = v at u = 0), and derivative locality for arbitrary continuations needs a strict time margin or an explicit local construction. C1 flow, C2 kernel, C3 marked/base, C4 spatial/drift, C5 higher derivatives, C6 weighted rows.
+
+### 2026-12-30 15:06 UTC — Prove joint regularity of the translated midpoint correction
+
+Part B, M3.JointShift. mthree_joint_shift hp hA works for any jointly C¹ primitive and vector shift on the profile strip. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:06 UTC — Control both marked velocity derivatives through order three
+
+Part B, M3.MarkVelocity. mthree_marked_velocity_jets hq sourceJ w bounds each restricted jet by the next joint jet, also for mixed marks. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Bound shell force derivatives with exact support
+
+Part B, M3.KernelJets. mthree_kernel_jet_bounds hχ m gives every finite order by scaling the unit shell. Derivatives vanish outside 2r. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Control centring field derivatives through third order
+
+Part B, M3.KernelFieldJets. mthree_field_jets_base hf hχ gains the full shell volume r³ using the spatial density bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Bound the velocity score and its first three derivatives
+
+Part B, M3.KernelScoreJets. mthree_score_jets hf uses the strong logarithmic derivatives, including the order-zero score itself. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:07 UTC — Prove forward locality for two Vlasov frames
+
+Part B, M3.LocalFlow. mthree_frame_local hf hΦ hΨ hs hst ht he uses Gronwall on [s,t] only. It needs no agreement of the profiles outside this interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Differentiate weighted time integrals and integrate their jet bounds
+
+Part B, M3.IntegralJets. mthree_interval_integral_jets and mthree_interval_integral_jet_bound apply in any real Banach target and to every finite order, for uniformly dominated measurable time slices. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Exchange the time integral and weighted shell row
+
+Part B, M3.RowTon. mthree_grad_ton hf hα hχ hΦ hr hh hh1 hs hC x hw hw0 applies directly to the majorant with any nonnegative measurable weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:08 UTC — Make the shell gradient row mass uniform down to zero deficit
+
+Part B, M3.RowMass. mthree_grad_l1 hf hα hχ hΦ hC gives one constant before d for every d ≤ 2−α, with row size h² r^d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Bound the instantaneous drift contribution in both directions
+
+Part B, M3.DriftZero. mthree_grad_zero_row hf hΦ hC and mthree_grad_zero_column hf hΦ hC give L¹ scale r^(1+d) and squared scale r^(−1+2d), uniformly in d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Prove locality for the triangular shell primitive
+
+Part B, M3.LocalPrimitive. mthree_primitive_local hf hΦ hΨ hs hh he uses only profile data on [s,s+h]. The general mthree_tri_local also allows arbitrary pairs of kernels agreeing on that interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Extend a causal formula to arbitrary histories with a time margin
+
+Part B, M3.History. mthree_history_recovers hloc i proves exact recovery. mthree_history_transport hLH hrs hr he S Z gives equality of values and derivatives for arbitrary continuations when the observation horizon strictly exceeds the lag. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Separate the weighted visit and integrate a fractional time power
+
+Part B, M3.WeightedAux. mthree_weighted_inv_le bounds the singular factor by r^(−θ) u^(−1+θ) for any 0<θ<1. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Prove joint measurability of both marked derivatives
+
+Part B, M3.MarkMeasurable. mthree_measurable_fderiv uses finite-dimensional difference quotients. The two velocity specializations apply also to higher derivatives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Control nested derivatives of the marked covector
+
+Part B, M3.MarkNested. MarkNested converts the iterated derivative bounds into the explicit nested form used by the rows. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:11 UTC — Apply the jet estimates to triangular and drift integrals
+
+Part B, M3.IntegralPrimitive. mthree_triangular_integral_jets and mthree_drift_integral_jets include the instantaneous endpoint in the drift estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:12 UTC — Make the square row uniform through the Coulomb endpoint
+
+Part B, M3.RowSquare. mthree_grad_l2 hf hα hχ hΦ hK puts the horizon and constant before d and allows 0 ≤ d ≤ 2−α. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:12 UTC — Preserve joint regularity and local values under both cutoff choices
+
+Part B, M3.JointCutoff. mthree_cutoff_smooth and mthree_cutoff_congr use the actual joint or separate N9 truncation for both choices of the scale comparison. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:13 UTC — Retain the time singularity in the weighted visit bound
+
+Part B, M3.WeightedSlice. mthree_weighted_slice preserves r+u at fixed u and requires no positive lower bound on d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:13 UTC — Bound integrated weighted rows uniformly at zero deficit
+
+Part B, M3.Weighted. mthree_weighted hf hα hα2 hθ hθ1 hχ hΦ permits any 0<θ<1 and costs r^(−θ) uniformly before d. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:14 UTC — Absorb the fractional loss uniformly on the scale family
+
+Part B, M3.WeightedAbsorb. mthree_weighted_absorb chooses θ after η using the uniform power lower bound, giving r^(−θ) ≤ N^η. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:15 UTC — Cancel the two radius factors in the jet composition bound
+
+Part B, M3.ComposeJets. mthree_norm_comp_jets hf hg q hr hL hfB hgB works at every order, retaining L^k when the inner and outer radius scales cancel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Control bilinear combinations of jets at a common scale
+
+Part B, M3.ComposeBilinear. mthree_norm_bilinear_jets retains the exact power L^k for arbitrary bounded bilinear maps. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Derive measurability for time slices of iterated phase derivatives
+
+Part B, M3.IntegralMeasurable. mthree_interval_integral_measurable_jets gives the exact hypotheses for differentiating triangular and drift primitives. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Dominate the two terms of the primitive drift
+
+Part B, M3.DriftEnvelope. mthree_drift_second_le absorbs the instantaneous term in the common second derivative bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:16 UTC — Control all three drift row integrals with a common constant
+
+Part B, M3.DriftRows. mthree_drift_rows hf hα hχ hΦ hC bounds the first two squared rows and the second derivative column. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:17 UTC — Transport the shell force and score jet bounds through phase maps
+
+Part B, M3.PointCompose. PointCompose applies the composition estimates to the velocity score, the shell force and the centring field. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:17 UTC — Convert the drift envelope into the required real and extended integrals
+
+Part B, M3.DriftLiftRows. DriftLiftRows transfers the drift bounds by monotonicity for the pointwise dominated gradients. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:18 UTC — Prove locality for the clamped annular impulse
+
+Part B, M3.LocalImpulse. mthree_impulse_local hf hΦ hΨ hs hL he needs agreement only on [s,s+L], even when the time window reaches the clamp. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:18 UTC — Bound inner products at the shell derivative scale
+
+Part B, M3.PointBilinear. mthree_inner_jets transfers the pointwise derivative bounds to the real inner product. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:19 UTC — Prove the two-visit spatial square bound directly
+
+Part B, M3.SpatialSquare. mthree_spatial_l2 hf hα hχ hΦ hK controls the integrated spatial envelope by C² h r^(−2+2d) in square mean without dividing by the time window. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:20 UTC — Control the linearised shell along smooth phase maps
+
+Part B, M3.PointShell. mthree_linearised_shell_jets combines the advected force difference, score and centring field with one constant for all orders through three. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:21 UTC — Prove the symmetrised shell estimate through third order
+
+Part B, M3.PointSym. mthree_point_shell_jets hf hχ hC applies to any pair of phase maps with the position gain u. Actual phase maps still need the flow estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:22 UTC — Integrate the unweighted spatial envelope in time
+
+Part B, M3.SpatialTon. mthree_spatial_ton permits a nonnegative measurable mark weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:22 UTC — Bound the spatial row mass uniformly in the deficit
+
+Part B, M3.SpatialMass. mthree_spatial_l1 hf hα hχ hΦ hC gives scale h r^d down to d=0. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:23 UTC — Control the three spatial integrals at the required scales
+
+Part B, M3.SpatialRows. mthree_spatial_rows hf hα hχ hΦ hC gives both squared rows and the mixed derivative column under one constant. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:24 UTC — Define the common velocity envelope and its four moment bounds
+
+Part B, M3.MomentBounds. mthree_moment_envelope is the time integral of the velocity majorant. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:24 UTC — Identify a common majorant for shell derivatives
+
+Part B, M3.Majorant. mthree_major_succ rewrites each positive order as the gradient envelope times an exact power of (r+u)/r. The zero order is r times the spatial envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:24 UTC — Make all four velocity estimates simultaneous and uniform
+
+Part B, M3.MomentRows. mthree_moment_rows scData hf hα hα2 hd hχ hΦ hC hη chooses one constant before N, shell parameter, time, mark and force offset. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 450000.
+
+### 2026-12-30 15:25 UTC — Transfer the common envelope estimates to dominated functions
+
+Part B, M3.MomentLift. mthree_moment_lift gives the scaled mass, column, square and weighted inequalities. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Prove time integrability of the shell derivative majorant
+
+Part B, M3.MajorIntegral. mthree_major_integrable hf hΦ hC hr hh hh1 hs x y k handles every mark pair and finite derivative order. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Deduce the ten velocity moment estimates through third order
+
+Part B, M3.MomentTransfer. mthree_moment_transfer takes three pointwise dominations at successive derivative scales. The resulting constant is four times that of the envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 400000.
+
+### 2026-12-30 15:25 UTC — Show joint continuity of the transported shell integrand
+
+Part B, M3.Advected. mthree_advected_continuous hf hα hΦ hχ hr hs proves continuity before weighting and mthree_velocity_bound records the shared pointwise input. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Estimate the anisotropic launch map and its velocity restriction
+
+Part B, M3.SpatialScaleMap. SpatialScaleMap bounds the operator norms controlling the spatial increment r+u. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — State the primitive regularity and three velocity bounds jointly
+
+Part B, M3.MarkHyp. mthree_primitive_jets packages measurability, boundedness and the three mixed velocity estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Preserve the position gain after rescaling launch increments
+
+Part B, M3.SpatialScale. mthree_spatial_scale_jets bounds the rescaled phase jets by 8C and the position jets by 13C(r+u) through order three. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Convert each integrated jet to the common moment envelope
+
+Part B, M3.MajorTime. mthree_major_scale hf hΦ hC hr hrh hh1 hs x y k costs (2h/r)^k for order k+1, uniformly through u=0. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:25 UTC — Integrate uniformly controlled derivatives of the flow
+
+Part B, M3.FlowIntegral. mthree_flow_integral_norm transports uniform derivative bounds through a time integral. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:28 UTC — Obtain jointly continuous flow jets on the full time strip
+
+Part B, M3.FlowUniform. mthree_flow_uniform hα hf hΦ hm gives arbitrary finite order and uniform positive-order bounds. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:29 UTC — Restrict phase jets to velocity slices
+
+Part B, M3.FlowSlice. mthree_flow_slice controls the velocity jets of any fixed linear projection. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:30 UTC — Gain elapsed time in the position jets
+
+Part B, M3.FlowPosition. mthree_flow_position hα hf hΦ hm obtains the u factor in all positive velocity orders through m. This is sufficient for the master bound. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:31 UTC — Prove the pointwise bound for both transported velocity marks
+
+Part B, M3.FlowShell. mthree_flow_shell_jets hα hf hΦ hχ controls orders zero to three on the actual Vlasov frame, retaining the visit indicator and centring term. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:31 UTC — Transfer the velocity jet bound to clamped time
+
+Part B, M3.VelocityBound. mthree_velocity_bound_actual hα hf hΦ hχ applies to the literal micClamp integrand on the whole triangular averaging interval. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:32 UTC — Specify the conditional spatial input
+
+Part B, M3.SpatialHyp. mthree_spatial_pointwise separates the mixed position and velocity bounds from moment transfer. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:33 UTC — Recover physical spatial jets from scaled jets
+
+Part B, M3.SpatialScaleBack. mthree_spatial_scale_back divides the first spatial derivative and its velocity derivative by the same length. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:33 UTC — Derive conditional mixed shell estimates from flow jets
+
+Part B, M3.SpatialScaleShell. mthree_spatial_flow_shell_of_jets uses the positive-order flow estimates and the u gain for velocity derivatives of the position. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:34 UTC — Control the mixed derivatives of the actual transported shell
+
+Part B, M3.SpatialScaleFlow. mthree_spatial_flow_shell hα hf hχ hΦ supplies the spatial envelope and the mixed bound with factor 2h/r. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:36 UTC — Differentiate the triangular time integral in position
+
+Part B, M3.SpatialDerivative. mthree_spatial_derivative applies the first Taylor coefficient isometry to exchange differentiation and averaging. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:36 UTC — Specify the conditional drift input for moment transfer
+
+Part B, M3.DriftHyp. mthree_drift_pointwise retains the initial kernel term in addition to the averaged velocity jets. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:37 UTC — Bound the time integral of the spatial majorant
+
+Part B, M3.SpatialTime. mthree_spatial_time gives a uniform cap, interval integrability and the h times cap estimate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:37 UTC — Establish uniform bounds for the marked derivatives
+
+Part B, M3.MarkUniform. The estimates apply to the base mark and the opposite mark with the same envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:37 UTC — Integrate conditional velocity jets for the primitive and drift
+
+Part B, M3.VelocityIntegrals. mthree_velocity_integrals hf hα hΦ hχ hC hvel hr hrh hh1 hs x y retains all three orders, including the drift endpoint. The preceding MarkUniform result is conditional on the primitive jets. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 250000.
+
+### 2026-12-30 15:37 UTC — Transfer conditional spatial and mixed jets to a triangular average
+
+Part B, M3.SpatialIntegral. mthree_spatial_integral obtains C¹ velocity regularity of the spatial derivative with the integrated envelope and its mixed multiple. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:38 UTC — Prove the primitive jet package for the actual Vlasov frame
+
+Part B, M3.VelocityPrimitive. mthree_primitive_jets_actual hα hf hΦ hχ provides all velocity derivatives through order three, joint measurability and the uniform caps required for both choices of mark. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:38 UTC — Derive the conditional drift input from the velocity bound
+
+Part B, M3.IntegralDrift. mthree_drift_pointwise_of_velocity hb hα hΦ hχ hC hv retains the initial kernel term in the h⁻¹ average. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:39 UTC — Keep the explicit correction in the conditional N9 theorem
+
+Part B, M3.ExplicitRaw. mthree_explicit_raw hf hframe K sc scData χ S hS raw proves all seven estimates for the same truncated observable as a function of the raw certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:40 UTC — Define the time gate and predicted pair sums for E0
+
+Part B, Cut.CutDefs. cutPredictedSymbol accepts a general symbol. cutL, cutP and cutA keep the strict-pair convention and do not depend on transcost. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:40 UTC — Prove joint regularity of the guarded midpoint correction
+
+Part B, M3.Correction. mthree_correction_smooth δ hα hf hΦ hχ hsc applies to the guarded pair and triple terms with the exact N9 truncation. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:41 UTC — Establish conditional E9 locality through the time derivative
+
+Part B, Cut.SymbolHistory. cut_history_local hL data P S hs hf ha r hr takes any local formula with a strict time margin. The comparison inputs need no regularity and the conclusion holds on every configuration. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:41 UTC — Prove the spatial and mixed derivative estimates for the actual primitive
+
+Part B, M3.SpatialActual. mthree_spatial_actual hα hf hΦ hχ gives differentiability, measurability, all uniform caps and integrated spatial envelopes without further hypotheses. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 500000.
+
+### 2026-12-30 15:41 UTC — Retain the uniform threshold in the conditional physical certificate
+
+Part B, M3.ExplicitGate. mthree_explicit_gate records the common threshold, valid scales and both guarded raw observables in the N9 certificate. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:41 UTC — Prove locality of the correction on admissible histories
+
+Part B, M3.CorrectionLocal. mthree_correction_local δ hf hΦ hΨ hsc hs he needs equality only on [s,s+max(h,L)], with fixed guard and scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Extend the correction to arbitrary profile histories
+
+Part B, M3.Observed. mthree_observed_eq recovers the explicit formula on the profile interval. mthree_observed_local gives equality of the value and transport derivative with strict margin, without any comparison regularity. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Conditional E0 measurability and smoothness of predicted pair sums
+
+Part B, Cut.CutRegularity. cut_measurable_P, cut_measurable_A and cut_smooth_P_conditional use the corresponding joint hypotheses on the integrand. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:43 UTC — Obtain conditional E0 transport differentiability
+
+Part B, Cut.CutTransport. cut_transport_P_conditional transfers integrand regularity to the predicted pair correction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Prove conditional repeated-pair estimates for a finite shell sum
+
+Part B, Cut.CutRepeatShell. cut_repeat_shell_conditional combines shell bounds, a mean estimate and the exceptional-set contribution. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Pass conditional repeated-pair estimates to StarBound
+
+Part B, Cut.CutRepeatStar. cut_repeat_star_conditional transfers the finite-shell estimate given the shell and exceptional-set bounds. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:44 UTC — Control the switch minimizer and spatial shell volume
+
+Part B, Cut.SwitchGeom. cut_switchMinimizer_mul_norm_le and cut_switch_shell_volume give geometric bounds with the actual scales. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Bound the far part of the switch shell
+
+Part B, Cut.SwitchShell. cut_switch_outer_shell bounds the kernel contribution outside the near region. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Compute the exact power loss in E8a
+
+Part B, Cut.TruncPower. cut_trunc_power hN A B η hA gives exponent 32η−31/100 at threshold N^(-1/200). Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Prove conditional E8a truncation from the two moment bounds
+
+Part B, Cut.Truncation. cut_truncation_conditional uses the 64th norm and initial second norm. It keeps transport differentiability, measurability, the uniform bound and MicroIntegrable. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Bound the force on the near switch ball
+
+Part B, Cut.SwitchNear. cut_switch_near_ball uses α<3 to integrate the singular radial kernel. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:45 UTC — Sum the near and far bounds for the switch
+
+Part B, Cut.SwitchSum. cut_switch_sum combines the near estimate with the finite dyadic annuli. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:46 UTC — Transfer the weighted first switch mean to the Vlasov law
+
+Part B, Cut.SwitchMean. cut_switch_mean retains the factor involving the velocity of the fixed mark. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:47 UTC — Construct the conditional explicit midpoint certificate
+
+Part B, M3.ExplicitCertificate. mthree_explicit_certificate retains the common guard and exact correction. Inputs are the Z, T, E₂ and remaining raw residual estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). maxHeartbeats 790000.
+
+### 2026-12-30 15:47 UTC — Control the two-visit product remainder
+
+Part B, Cut.TwoVisitProduct. cut_twoVisit_product bounds the nonlinear remainder by half the ordered distinct-pair sum. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:47 UTC — Bound the conditional E1 exceptional-set contribution
+
+Part B, Cut.CutRepeatTail. cut_repeat_tail_conditional uses an arbitrary-power deletion bound and a polynomial envelope. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Prove joint measurability of the actual predicted paths
+
+Part B, Cut.CutPathMeas. cut_meas_predictedPath propagates joint measurability through the finite prediction recursion. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Prove the insertion identity for ordered disjoint blocks
+
+Part B, Cut.Packing. cut_pack_insert counts each position of the new block and leaves the signed packing on its complement. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:48 UTC — Charge each intersecting pair to a common label
+
+Part B, Cut.BlockMass. cut_pair_charge bounds the double sum by J, and cut_neighbours_le gives the 3√J bound for a single block. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Specialize the conditional E1 bound to predicted symbols
+
+Part B, Cut.CutRepeatPrediction. The prediction repeat estimate in productLaw retains the shell good-set bounds and high-power deletion hypotheses. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Prove conditional symmetry of the predicted pair sum
+
+Part B, Cut.CutSymmetry. cut_P_symmetric_conditional uses exchange symmetry and relabelling equivariance of the pair multiplier. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Bound the conditional cost of deleting intersecting blocks
+
+Part B, Cut.PackDelete. cut_pack_delete uses a uniform bound on the signed remaining packings after one further selection. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Prove the differential form of the two-visit product estimate
+
+Part B, Cut.TwoVisitDerivative. cut_twoVisit_fderiv uses the ordered distinct-pair sum to control a directional derivative. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Apply the two-visit bound to the actual pair switch
+
+Part B, Cut.TwoVisitSwitch. cut_twoVisit_switch and cut_twoVisit_switch_fderiv give the product and differential estimates. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Separate repeated and distinct labels in the visit sum
+
+Part B, Cut.TwoVisitGrouping. cut_twoVisit_group separates the competing marks in any additive commutative monoid. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Count the competing labels in the two-visit sum
+
+Part B, Cut.TwoVisitCount. cut_twoVisit_count records the multiplicities needed for E4. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:49 UTC — Split the two-visit block into nonnegative pieces
+
+Part B, Cut.TwoVisitBlock. cut_twoVisit_block_split and cut_twoVisit_block_ofReal pass the decomposition to nonnegative integrands. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:50 UTC — Control the radial power in the weighted switch estimate
+
+Part B, Cut.SwitchPower. cut_switch_shell_power combines the dyadic estimate with the radius weight. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:50 UTC — Bound the velocity weight on switch support
+
+Part B, Cut.SwitchSpeed. cut_switch_speed_weight uses the scale row and the geometric support restriction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Prove joint measurability of the predicted symbol
+
+Part B, Cut.CutSymbolMeas. cut_meas_predictedSymbol uses the measurable predicted paths for a general symbol. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Bound the conditional recurrence error by the incident square sum
+
+Part B, Cut.PackRecurrence. cut_pack_recur uses only the lower-order signed packing bound and the size of a block. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Bound all orders of the signed packing
+
+Part B, Cut.PackBound. cut_pack_bound n gives one constant independent of the number of blocks, the weights and the label space. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:52 UTC — Control the intersection error at every order
+
+Part B, Cut.PackError. cut_pack_error n controls the difference between the disjoint sum and the signed power at order n+2 by C times J times (|S|+√J)^n. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:53 UTC — Prove conditional measurability of the switched pair multiplier
+
+Part B, Cut.CutSwitchMeas. Cutoff measurability suffices for the joint switch construction. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:53 UTC — Sum the conditional two-visit means
+
+Part B, Cut.TwoVisitMean. cut_twoVisit_mean uses explicit separate hypotheses for the three-label and four-label terms. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:53 UTC — Normalize the E4 two-visit estimate
+
+Part B, Cut.TwoVisitScale. cut_twoVisit_normalization records the scale arithmetic for the competing pairs. Fresh slot build and axiom audit passed (propext, Classical.choice, Quot.sound). Default heartbeats.
+
+### 2026-12-30 15:56 UTC — Team C status by numbered job
+
+Verified status on team-c/main. “Closed” means the actual Lean module and standard axiom audit passed here. An extracted-definition test alone does not count. Team A’s integration rebuild is separate.
+
+| Job and conjunct | Status | Exact result or remaining dependency |
+|---|---|---|
+| C1 phase regularity, measurability, bounds through order 3 | Closed | mthree_flow_uniform and mthree_flow_jets on the Vlasov frame. |
+| C1 velocity jets of position | Closed for M3 | mthree_flow_position gives O(u) at all three orders. The sharper first-order u·Id remainder and orders 2–3 of size O(u²) are open. |
+| C2 kernel, both marks, centring fields | Closed for score | mthree_point_shell_jets, mthree_flow_shell_jets, mthree_velocity_bound_actual. The additive centring term is retained off the shell. |
+| C3 base | Open at official import | mthree_base_conditional passed against extracted Mid definitions. Its only extra input is supplied by mthree_primitive_jets_actual. |
+| C3 marked, both values | Open at official import | Same status for mthree_marked_conditional, both sourceJ values. |
+| C4 spatial, mixed, uniform caps | Closed pointwise and numerical | mthree_spatial_actual and mthree_spatial_rows. Final MidSpatialM3Rows wrapper awaits the Mid import. |
+| C4 drift, including the initial term | Closed pointwise and numerical | mthree_drift_pointwise_of_velocity applied to mthree_velocity_bound_actual, plus mthree_drift_rows. Final MidDriftM3Rows wrapper awaits the Mid import. |
+| C5 inner, both values | Open at official import | mthree_inner_conditional passed the extracted test with the C3 input. |
+| C5 outer, both values | Open at official import | mthree_outer_conditional passed the extracted test with the C3 input and exact centring. |
+| C6 weighted gradient and marked derivative | Closed numerical | mthree_weighted_absorb and mthree_mark_uniform_conditional with mthree_primitive_jets_actual. The extra derivative costs 2h/r. |
+| C6 MidResidualM3Data and frozen lemma_mid | Open | Assembly written. Waiting for the six native Mid row wrappers and subsequent verification. No change to Estimates/Mid. |
+| mthree_mid_strong score, explicit formula and guard | Closed construction | mthree_correction and mthree_explicit_gate with the threshold of the certificate. |
+| Symmetry, measurability, transport differentiability, MicroIntegrable | Conditional, each | mthree_explicit_raw proves all four for MidRawCertificate. The physical version mthree_explicit_certificate takes the uniform Z, W, second-error and raw residual estimates. |
+| Little-power sup bound, first moment, residual moment | Conditional, each | Same certificate, same witness for all seven conclusions. Removing the physical inputs by MidResidualM3Data is pending. |
+| Joint C¹ | Closed for score | mthree_correction_smooth takes MidPhysicalScales for N above the guard. The gate supplies this. |
+| Locality of value and transport derivative | Closed for score | mthree_observed_eq and mthree_observed_local. The second profile may be arbitrary. The derivative needs max(h,L) strictly below the comparison horizon. |
+| General symbol with derivative bounds through order three | Open | Need the separately centred symbol version of the shell, moment and physical correction estimates and the rapid-tail reduction. |
+| S8 first switch mean | Closed | cut_switch_mean with the velocity weight. |
+| S8 derivative times force | Open | Near ball, far annuli and small-speed integral proved. The sharp derivative and final weighted integral remain. |
+| E0 | Conditional | Measurability of the predicted path and multiplier proved. cut_P_symmetric_conditional uses pair symmetry and equivariance. cut_transport_P_conditional needs joint C¹ of the integrand. |
+| E1 | Conditional | cut_repeat_star_conditional needs shell duration, mean and bad-set bounds. Team B through bfa7053b2 is merged. prediction_good_probability_row is fixed-s. Its uniform use still needs checking. |
+| E2 triangle | Open | All three geometric cases remain. |
+| E3 switch cost | Open | Needs the space-time transcost estimate and derivative contributions. |
+| E4 two visits | Conditional | Product and directional remainders proved. Need tree and triangle means h R_*^(1+d) M² and h R_*^(1+d) M Dtri for the unsigned blocks. |
+| E5 triple | Open | The triple table is not proved. |
+| E6 pair size and transport assembly | Open | Need repeated pair, tree, two-pair sign and the integrated E3–E5 errors. |
+| E7a combinatorics | Closed | cut_pow64_le gives the Young-reduced bound by twice the signed disjoint sum plus K J^32 uniformly in the label and block spaces. |
+| E7b and E7c | Open | Need signed disjoint integral from lemma_sign, forest bound on J^32 and the positive two-visit remainder. |
+| E8a | Conditional | cut_truncation_conditional takes the raw regularity, integrability and residual estimate, the 64th norm ≤ A N^(η−.03) and the initial second norm ≤ B N^.49. Loss B A^32 N^(32η−.31). |
+| E8b–d | Open | Discard, Coulomb and upper subcritical shell assembly remain. |
+| E9 | Conditional locality only | cut_history_local proves the last clause for a local formula with a strict margin. The general-symbol correction and estimates remain open. |
+
+### 2026-12-30 16:09 UTC — C1–C6 and frozen lemma_mid closed for the score
+
+Import RieszChaos.ProofsB.M3.Frozen. Exact closing term `ProofsB.mthree_lemma_mid hα1 hα2 hf K sc scData hd χ hχ S hS` (f183e46f9). All six fields follow from `mthree_residual_data scData hα hα2 hd hf hframe hχ` (f5df6a58b). C1 sharpened to the requested quadratic remainder. The score version `mthree_mid_strong` retains the formula, joint C¹ and recovery by an arbitrary-history extension, with transport locality from `mthree_observed_local` under strict margin. Independent exact-target test and post-merge combined imports passed, only propext, Classical.choice and Quot.sound. The separately centred general-symbol version is open.
+
+### 2026-12-30 16:12 UTC — Team C session summary and status of the microscopic estimates
+
+Combined import of all 164 modules and 301 declaration audits passed after the merge of 8c02c360d. The only axioms found were propext, Classical.choice and Quot.sound. The independent copied-target test for lemma_mid also passed. This updates the 15:56 table.
+
+| Job | Status | Result or precise remaining inputs |
+|---|---|---|
+| C1 regularity, measurability and three derivatives | Closed | mthree_flow_uniform, mthree_flow_jets and the quadratic remainder in mthree_flow_position_sharp. |
+| C2 kernel, both marks and centring | Closed for score | mthree_point_shell_jets, mthree_flow_shell_jets and mthree_velocity_bound_actual retain the off-shell centring term. |
+| C3 base and both marked cases | Closed | mthree_primitive_jets_actual supplies the input to mthree_base_conditional and mthree_marked_conditional. |
+| C4 spatial, mixed and uniform caps | Closed | mthree_spatial_m3_of_pointwise applied to mthree_spatial_actual. |
+| C4 drift and initial term | Closed | mthree_drift_m3_of_pointwise with the velocity bound. |
+| C5 inner and outer, both marks | Closed | mthree_inner_conditional and mthree_outer_conditional applied to mthree_primitive_jets_actual. |
+| C6 weighted gradient and marked derivative | Closed | mthree_weighted_absorb and mthree_mark_uniform_conditional. |
+| C6 all six fields and frozen statement | Closed | mthree_residual_data at f5df6a58b and mthree_lemma_mid at f183e46f9. No extra inputs. |
+| Strong score, formula and guard | Closed | mthree_mid_strong at 8e4908c33 with mthree_correction. |
+| Symmetry, measurability, transport differentiability and MicroIntegrable | Closed for score | First four clauses for the same explicit correction. |
+| Little-power sup bound, first moment and residual moment | Closed for score | Last three clauses with the physical inputs discharged. |
+| Joint C¹ and locality of values and derivatives | Closed for score | mthree_observed_eq and mthree_observed_local allow an arbitrary comparison history. Derivative locality requires a strict margin. |
+| General symbol | Open | Need separately centred derivative and moment estimates and a rapid-tail reduction. |
+| S8 | Closed at the relative-velocity cutoff | cut_switch_mean, cut_switch_weighted_mean, cut_switch_second_weighted_mean. The two force-weighted estimates use relative speed at most 2 N^min(η,1/20) and retain 1+‖v_i‖. |
+| E0 | Conditional | Actual path, switched symbol and integrals measurable. Symmetry requires raw equivariance and pair exchange. Transport requires joint C¹ of the integrand. |
+| E1 | Conditional | cut_repeat_score_conditional now takes only the good-event second moment beyond the profile, row, frame and cutoff hypotheses. Uses prediction_good_probability_row at fixed s. Need directional stability on active visits and a chart density bound to apply the proved caps and means, and uniformity in s. |
+| E2 | Open | All three triangle cases. |
+| E3 | Open | Needs the space-time transcost estimate and switch derivative contributions. |
+| E4 | Conditional | cut_twoVisit_switch_fderiv and product expansion closed. cut_twoVisit_estimate and cut_twoVisit_l1 need measurable errors, pointwise majorization and the tree and triangle means h R_*^(1+d) M² and h R_*^(1+d) M Dtri. |
+| E5 | Open | Triple table. |
+| E6 | Conditional | cut_uncut_pair_size_conditional takes cut_pair_size_input for tapered and plain. Repeated and tree moments plus integrability required. Disjoint estimate cut_sign_pair_size_conditional uses exact lemma_sign and joint time-square integrability. Transport assembly open. |
+| E7a | Closed | cut_pow64_le bounds the Young-reduced sum by twice the signed disjoint sum plus K J^32. |
+| E7b | Conditional | cut_sign_pack_conditional uses cut_sign_input (exact lemma_sign), valid multipliers, homogeneous block count and joint integrability on the time cube. |
+| E7c | Open | Need incident J^32 and positive remainder forest bounds. cut_moment_integral_conditional supplies the signed reduction. |
+| E8a | Conditional | cut_truncation_conditional takes raw transport regularity, integrability and residual bound plus 64th norm ≤ A N^(η−.03) and source second norm ≤ B N^.49. Cost B A^32 N^(32η−.31). |
+| E8b | Closed arithmetic | cut_discard_scale proves all three powers for both rows with .008 margin. Analytic projection and small-speed bounds open. |
+| E8c–d | Open | Coulomb and upper subcritical assembly. |
+| E9 | Conditional locality only | cut_history_local gives the last clause for history-based corrections with strict margin. General symbol estimates and rapid-tail reduction remain open. |

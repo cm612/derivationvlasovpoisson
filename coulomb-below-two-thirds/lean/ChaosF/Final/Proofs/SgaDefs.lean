@@ -44,10 +44,24 @@ def sgaConclusion (ζ : ℝ → ℝ) (β T C : ℝ) (f φ : ℝ → Phase → �
     IntegrableOn (fun u => ∫ z, inner ℝ (J u z) (velocityGrad φ u z)) (Icc 0 t) ∧
     |∫ u in Icc 0 t, ∫ z, inner ℝ (J u z) (velocityGrad φ u z)| ≤ C * likelihoodScale N ^ 2 / N
 
+/-- General form of `sgaFlxMain` for a class `Cls` of data (the body of `flx_MainG`). -/
+def sgaFlxMainG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
+    ∀ (N : ℕ), 2 ≤ N → MainConclusion ζ β T C c f N
+
 /-- The input `hQ` (`sgf_quad`, Part B): under `flx_Main`, the quadratic mean-field term is `<= C K p^2/N`
 for every bounded measurable vector field `A`. -/
 def sgaQuad (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) : Prop :=
   sgaFlxMain ζ β T pad C₀ c₀ → ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+    ∀ (N : ℕ) (hN : 2 ≤ N), ∀ u ∈ Icc 0 T, ∀ (A : Phase → Pos) (K : ℝ), Measurable A → 0 ≤ K → (∀ z, ‖A z‖ ≤ K) →
+      |(∫ z, inner ℝ (A z) (fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1)
+          ∂(firstMarginal (N := N) ζ β f u (by omega))) -
+        ∫ z, inner ℝ (A z) (fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1) * f u z| ≤
+        C * K * likelihoodScale N ^ 2 / N
+
+/-- General form of `sgaQuad` for a class `Cls` of data: the input of the quadratic term under `sgaFlxMainG`. -/
+def sgaQuadG (ζ : ℝ → ℝ) (β T : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) : Prop :=
+  sgaFlxMainG ζ β T Cls → ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
     ∀ (N : ℕ) (hN : 2 ≤ N), ∀ u ∈ Icc 0 T, ∀ (A : Phase → Pos) (K : ℝ), Measurable A → 0 ≤ K → (∀ z, ‖A z‖ ≤ K) →
       |(∫ z, inner ℝ (A z) (fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1)
           ∂(firstMarginal (N := N) ζ β f u (by omega))) -

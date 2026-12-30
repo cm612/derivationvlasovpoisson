@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section5.Proofs.PieceIntegralJets
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -21,7 +23,7 @@ theorem piece_derivative_parameters (Bs : ℕ → ℝ) (T pad C c : ℝ) :
         let I := scTau N*r^2+r⁻¹*∫ u in v₀..v,
           if ‖(ref E.φ t u z).1-(ref E.φ t u z').1‖≤12*r then
             ell+min 1 (r+‖(ref E.φ t u z).2-(ref E.φ t u z').2‖) else 0
-        let P := fun s : Phase×Phase=>charge N*∫ u in v₀..v,(1-u/scTau N)*centredScore E.f K (t+u)
+        let P := fun s : Phase×Phase=>charge N*∫ u in v₀..v,(1-u/scTau N)*centredS E.s E.f K (t+u)
           (ref E.φ t u (z+(scH N • s.1.1,s.1.2))) (ref E.φ t u (z'+(scH N • s.2.1,s.2.2)))
         ContDiff ℝ 3 P ∧ ∀ n≤3,∀ s,‖s‖≤2*ell →
           ‖iteratedFDeriv ℝ n P s‖≤C'*(charge N*r/(max r (scRho N))^2*(ell^n)⁻¹*I) := by
@@ -30,7 +32,7 @@ theorem piece_derivative_parameters (Bs : ℕ → ℝ) (T pad C c : ℝ) :
     obtain ⟨L,hL,hpath⟩ := piece_path_jets C hC.le
     let B₀ := max 0 (max (Bs 0) (max (Bs 1) (max (Bs 2) (Bs 3))))
     let D := C*(∫ v : Pos,Real.exp (-(c*‖v‖)))
-    let A := 576*C*L^6+4608*C*D*sp_C0*L^6
+    let A := 576*C*L^6+5392*C*D*sp_C0*L^6
     have hD : 0≤D := mul_nonneg hC.le (integral_nonneg fun _=>(Real.exp_pos _).le)
     have hA : 0≤A := by dsimp [A]; positivity [sp_C0_nonneg]
     have hB₀ : 0≤B₀ := le_max_left _ _

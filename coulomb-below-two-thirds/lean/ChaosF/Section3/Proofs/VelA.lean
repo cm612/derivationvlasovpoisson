@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Section3.WorkDefs
+public import ChaosF.Gen.DensBasicC
 
 /-! # Part F, Section 3: velocity centres, one label (FILE VelA, prefix `vlc_`)
 

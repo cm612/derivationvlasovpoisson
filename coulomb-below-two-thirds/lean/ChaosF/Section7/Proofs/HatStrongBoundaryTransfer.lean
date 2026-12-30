@@ -8,8 +8,7 @@ public import ChaosF.Section7.Proofs.StgBdyTime
 namespace ChaosF.Proofs
 open Set MeasureTheory S6 S7
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 750000
-
+set_option maxHeartbeats 750000 in
 /-- A small past partner does not need a new translated probability
 estimate: on its short boundary clock the correction is smaller
 than epsilon, despite being larger at general suffix times.

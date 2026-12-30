@@ -83,7 +83,7 @@ theorem gwk_tail_small (Cs : ℝ) (hCs : 0 ≤ Cs) :
   nlinarith [mul_le_mul_of_nonneg_left h1 hA]
 /-- The work bound for a general velocity field: the outer probability and the test probability add up. -/
 theorem gwk_work {ζ χ : ℝ → ℝ} {T pad C c Cs : ℝ} {P : (ℝ → Phase → ℝ) → (ℝ → Phase → Pos) → Prop}
-    (hN : gwk_Near ζ χ T pad P) (hO : gwk_Outer χ T pad P)
+    (hN : gwk_Near ζ χ T pad P) (hO : gwk_Outer ζ χ T pad P)
     (hP : ∀ f s, P f s → BaseData T pad C c f ∧ VelData T pad Cs s) (hζ : Cutoff ζ) (hχ : RadialCutoff χ)
     (hT : 0 < T) (hpad : 0 < pad) :
     ∃ C₂ > 0, ∀ B > 0, ∃ c₁ > 0, ∃ N₀ : ℕ, ∀ β, BetaRange β → ∀ f s, P f s → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
@@ -235,7 +235,7 @@ theorem gwk_work {ζ χ : ℝ → ℝ} {T pad C c Cs : ℝ} {P : (ℝ → Phase 
     ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (by
       nlinarith [mul_nonneg (sub_nonneg.2 (min_le_right (5 / 2) cO)) hp.le]))
   have hNB := (hTc E hf hζ hβ hφ N hN2' hN2 _ (hNc E s hfs hφ hβ rfl rfl N hN1 hN2)).trans hexp1
-  have hOB := (hOc E s hfs hφ hβ rfl N hNo hN2).trans hexp2
+  have hOB := (hOc E s hfs hφ hβ rfl rfl N hNo hN2).trans hexp2
   have hfin := add_le_add (add_le_add (le_of_eq hA0) hNB) hOB
   have hkey : Real.exp (-(min (5 / 2) cO) * likelihoodScale N) + Real.exp (-(min (5 / 2) cO) * likelihoodScale N) ≤
       Real.exp (-(min (5 / 2) cO / 2) * likelihoodScale N) := by

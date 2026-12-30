@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section5.Proofs.AvgEventUnion
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -12,8 +14,8 @@ for P and the same confidence as the frozen node. -/
 theorem avg_sums_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
-        |pairSum Finset.univ (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
-        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+        |pairSum Finset.univ (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
+        |pairSum Finset.univ (primitiveBS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
   obtain ⟨B,hB,hfamily⟩ := avg_shell_family χ hχ Bs
   obtain ⟨N₁,hEvent⟩ := avg_shell_event T pad Cf cf a B ha hB
   obtain ⟨N₂,hLog⟩ := avg_log_absorb
@@ -26,7 +28,7 @@ theorem avg_sums_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
     let p := likelihoodScale N
     let K := midK χ Kt N
     let w : Bool → ℝ → ℝ := fun b u=>if b then 1 else 1-u/τ
-    let H := fun (j : ℕ) (b : Bool)=>pcI E.f E.φ (P j) t τ (w b)
+    let H := fun (j : ℕ) (b : Bool)=>gen_pcI E.s E.f E.φ (P j) t τ (w b)
     let X := fun (k : Fin (J+1) × Bool) (Z : Config N)=>charge N*pairSum Finset.univ (H k.1.val k.2) Z
     have hn : 0<(N:ℝ) := by exact_mod_cast (show 0<N by omega)
     have hτ : 0<τ := Real.rpow_pos_of_pos hn _
@@ -59,23 +61,23 @@ theorem avg_sums_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
     refine ⟨G,⟨hGm,by simpa only [one_mul] using hGprob⟩,?_⟩
     intro Z hZ
     have hPrim (b : Bool) :
-        pairSum Finset.univ (fun z z'=>charge N*pcI E.f E.φ K t τ (w b) z z') Z =
+        pairSum Finset.univ (fun z z'=>charge N*gen_pcI E.s E.f E.φ K t τ (w b) z z') Z =
           ∑ j : Fin (J+1),X (j,b) Z := by
       have hPb (j : ℕ) (hj : j∈Finset.range (J+1)) : ∃ M : ℝ,∀ x,‖P j x‖≤M :=
         ⟨B/(R j)^2,(hProps j (Finset.mem_range.mp hj)).2.2.2.2.1⟩
-      have h := pc_pairSum_pieces hE.data.toRepulsive hE.flow htW hcov hτ hK
+      have h := gen_pc_pairSum_pieces hE.data.toDensData hE.vel hE.flow htW hcov hτ hK
         (fun j hj=>(hProps j (Finset.mem_range.mp hj)).2.2.1)
         (fun j hj=>(hProps j (Finset.mem_range.mp hj)).2.2.2.1) hPb (hw b) Z
-      change pairSum Finset.univ (fun z z'=>charge N*pcI E.f E.φ K t τ (w b) z z') Z = _ at h
+      change pairSum Finset.univ (fun z z'=>charge N*gen_pcI E.s E.f E.φ K t τ (w b) z z') Z = _ at h
       rw [h]
       let F := fun j : ℕ=>charge N*pairSum Finset.univ (H j b) Z
-      have he (j : ℕ) : (N:ℝ)⁻¹*∑ i,∑ j' ∈ Finset.Ioi i,pcI E.f E.φ (P j) t τ (w b) (Z i) (Z j')=F j := by
+      have he (j : ℕ) : (N:ℝ)⁻¹*∑ i,∑ j' ∈ Finset.Ioi i,gen_pcI E.s E.f E.φ (P j) t τ (w b) (Z i) (Z j')=F j := by
         unfold F H charge pairSum
         simp only [Finset.filter_lt_eq_Ioi]
       simp_rw [he]
       exact (Fin.sum_univ_eq_sum_range F (J+1)).symm
     have hAll (b : Bool) :
-        |pairSum Finset.univ (fun z z'=>charge N*pcI E.f E.φ K t τ (w b) z z') Z|≤
+        |pairSum Finset.univ (fun z z'=>charge N*gen_pcI E.s E.f E.φ K t τ (w b) z z') Z|≤
           (N:ℝ)^(-eta)*(p*τ) := by
       rw [hPrim]
       refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -92,8 +94,8 @@ theorem avg_sums_proof (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
         _ = _ := by rw [← Real.rpow_add hn]; congr 2 <;> ring
     refine ⟨hAll false,?_⟩
     have hBsum := hAll true
-    change |pairSum Finset.univ (fun z z'=>charge N*pcI E.f E.φ K t τ (fun _=>1) z z') Z|≤_ at hBsum
-    rw [avg_constant_weight_B E.f E.φ K t τ hτ Z,abs_mul,abs_of_pos hτ] at hBsum
+    change |pairSum Finset.univ (fun z z'=>charge N*gen_pcI E.s E.f E.φ K t τ (fun _=>1) z z') Z|≤_ at hBsum
+    rw [avg_constant_weight_B E.s E.f E.φ K t τ hτ Z,abs_mul,abs_of_pos hτ] at hBsum
     apply (le_of_mul_le_mul_left ?_ hτ)
     exact hBsum.trans_eq (by ring)
   · exact ⟨eta,by norm_num [eta],0,fun E hE=>False.elim (hp hE.data.pad_pos)⟩

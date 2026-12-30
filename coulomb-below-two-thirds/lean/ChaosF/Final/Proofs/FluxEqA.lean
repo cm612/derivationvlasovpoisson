@@ -82,8 +82,8 @@ lemma fe_pair_eq (ζ : ℝ → ℝ) (β : ℝ) (f : ℝ → Phase → ℝ) (t : 
   rfl
 
 /-- Almost every initial configuration is good (the density of `productLaw` is absolutely continuous). -/
-lemma fe_good_ae (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) :
+lemma fe_good_ae_base (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) :
     ∀ᵐ Z ∂(productLaw f 0 N), Z ∈ goodInitial ζ β := by
   have hr : 0 < coreRadius β N := by
     unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
@@ -140,5 +140,11 @@ lemma fe_field_unif (μ : Measure Phase) [IsProbabilityMeasure μ] {M : ℝ} (hM
     hw0 hwM hwi x
   refine h1.trans (hs.trans ?_)
   norm_num <;> linarith [hint1]
+
+/-- Corollary of `fe_good_ae_base` for `ChaosData` (used by modules outside the flux chain). -/
+lemma fe_good_ae (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 1 ≤ N) :
+    ∀ᵐ Z ∂(productLaw f 0 N), Z ∈ goodInitial ζ β :=
+  fe_good_ae_base (ζ := ζ) (hζ := hζ) (β := β) (T := T) (pad := pad) (C₀ := C₀) (c₀ := c₀) (f := f) (hf := hf.toBaseData) (N := N) (hN := hN)
 
 end ChaosF.Proofs

@@ -2,6 +2,9 @@ module
 public import ChaosF.Section5.Proofs.MidSplitParameters
 public import ChaosF.Section3.Proofs.VisitTwo
 public import RepulsiveChaos.Likelihood.ProductTestProof
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
+public import ChaosF.Gen.KernelShell
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -10,27 +13,34 @@ open scoped ENNReal
 
 /-- Scalar multiplication commutes exactly with the centred score, including
 both row projections and the double centring term. -/
-lemma mid_centred_scale (f : ℝ → Phase → ℝ) (K : Pos → Pos) (a t : ℝ) (z z' : Phase) :
-    centredScore f (fun x=>a • K x) t z z'=a*centredScore f K t z z' := by
-  have h : pairScore f (fun x=>a • K x) t = fun z z'=>a*pairScore f K t z z' := by
+lemma mid_centred_scale (s : ℝ → Phase → Pos) (f : ℝ → Phase → ℝ) (K : Pos → Pos) (a t : ℝ) (z z' : Phase) :
+    centredS s f (fun x=>a • K x) t z z'=a*centredS s f K t z z' := by
+  have h : pairS s (fun x=>a • K x) t = fun z z'=>a*pairS s K t z z' := by
     funext z z'
-    unfold pairScore
+    unfold pairS
     rw [inner_smul_right]
-  unfold centredScore
+  unfold centredS
   rw [h]
   unfold centreKernel
   simp only [integral_const_mul]
   ring
 
-lemma mid_pcI_scale (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (K : Pos → Pos)
+lemma mid_pcI_scale (s : ℝ → Phase → Pos) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (K : Pos → Pos)
     (a t τ : ℝ) (w : ℝ → ℝ) (z z' : Phase) :
-    pcI f φ (fun x=>a • K x) t τ w z z'=a*pcI f φ K t τ w z z' := by
-  unfold pcI
+    gen_pcI s f φ (fun x=>a • K x) t τ w z z'=a*gen_pcI s f φ K t τ w z z' := by
+  unfold gen_pcI
   simp_rw [mid_centred_scale]
   rw [← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with u
   ring
+
+/-- The velocity bound restricted to a smaller padding. -/
+lemma avg_vel_half {T pad C : ℝ} {s : ℝ → Phase → Pos} (hs : VelData T pad C s) {pad' : ℝ}
+    (hsub : paddedWindow T pad' ⊆ paddedWindow T pad) : VelData T pad' C s :=
+  { cont := hs.cont.mono (prod_mono hsub (subset_refl _))
+    slice := fun t ht => hs.slice t (hsub ht)
+    jets := fun t ht z j hj => hs.jets t (hsub ht) z j hj }
 
 /-- Transfer scalar moment data through a positive scalar factor. -/
 theorem avg_scale_moments {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
@@ -73,17 +83,16 @@ theorem avg_shell_moments (T pad C c : ℝ) :
       ∀ B : ℝ,0<B → (∀ x,‖K x‖≤B/r^2) →
       (∀ x,8*r<‖x‖ → K x=0) →
       ∀ w : ℝ → ℝ,Continuous w → (∀ u∈Icc 0 (scTau N),|w u|≤1) →
-      let H := pcI E.f E.φ K t (scTau N) w
+      let H := gen_pcI E.s E.f E.φ K t (scTau N) w
       Measurable (Function.uncurry H) ∧ (∀ z z',H z z'=H z' z) ∧
       (∀ z,Integrable (H z) (markLaw E.f t) ∧ ∫ z',H z z' ∂markLaw E.f t=0) ∧
       (∀ z z',|H z z'|≤M*B/r) ∧
       ∀ z,∫ z',|H z z'| ∂markLaw E.f t ≤ M*B*scTau N*r := by
   obtain ⟨Cv,hCv,Nv,hV⟩ := visit_time_proof T pad C c 8 (by norm_num)
-  let M := pcB C c Cv
-  have hM : 0<M := by
-    unfold M pcB
-    have hK := shellK2_nonneg (C:=C) (c:=c) (Cball:=8) (CK:=1) (by norm_num) (by norm_num)
-    positivity
+  let M0 := gen_pcB C C c Cv
+  let M := |M0| + 1
+  have hM : 0<M := by positivity
+  have hM0 : M0 ≤ M := by show M0 ≤ |M0| + 1; linarith [le_abs_self M0]
   by_cases hp : 0<pad
   · obtain ⟨Nw,hNw⟩ := visit_tau_small (min 1 (pad/4)) (lt_min one_pos (by positivity))
     refine ⟨M,hM,max Nv Nw,?_⟩
@@ -98,6 +107,7 @@ theorem avg_shell_moments (T pad C c : ℝ) :
     have hcov : Icc t (t+τ) ⊆ paddedWindow E.T (pad/2) := by
       intro u hu
       exact ⟨by linarith [hht.1,hu.1],by linarith [hht.2,hu.2]⟩
+    have hsub : paddedWindow E.T (pad/2) ⊆ paddedWindow E.T pad := fun u hu => ⟨by linarith [hu.1], by linarith [hu.2]⟩
     have hrep := vp_rep_half E.T pad C c hp E.f hE.data
     have hflow := vp_flow_half E.T pad hp E.f E.φ hE.flow
     have hmap (s : ℝ) (hs : s∈paddedWindow E.T (pad/2)) :
@@ -117,10 +127,15 @@ theorem avg_shell_moments (T pad C c : ℝ) :
           min 1 (r+‖(E.φ (t+u) t z).2-(E.φ (t+u) t z').2‖) else 0))≤Cv*r := by
       rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hτ.le]
       exact hV E hE hT N (by omega) h2 t ht r hr (by linarith) z z'
-    obtain ⟨hm,hs,hz,hpt,hrow,_⟩ := pc_piece_bounds hrep hPc hPo hPb hPs hflow hmap htW hcov
+    obtain ⟨hm,hs,hz,hpt0,hrow0,_⟩ := gen_pc_piece_bounds (DensData.of_repulsive hrep)
+      (avg_vel_half hE.vel hsub) hPc hPo hPb hPs hflow hmap htW hcov
       hτ hτ1 hr hrτ hCv hv N (by omega) hw hw1
+    have hpt : ∀ z z', |gen_pcI E.s E.f E.φ P t τ w z z'| ≤ M/r := fun z z' =>
+      (hpt0 z z').trans (div_le_div_of_nonneg_right hM0 hr.le)
+    have hrow : ∀ z, ∫ z', |gen_pcI E.s E.f E.φ P t τ w z z'| ∂(markLaw E.f t) ≤ M*τ*r := fun z =>
+      (hrow0 z).trans (by nlinarith [mul_le_mul_of_nonneg_right hM0 (mul_nonneg hτ.le hr.le)])
     haveI : IsProbabilityMeasure (markLaw E.f t) := (markLaw_facts hrep t htW).1
-    have hEq : pcI E.f E.φ K t τ w = fun z z'=>B*pcI E.f E.φ P t τ w z z' := by
+    have hEq : gen_pcI E.s E.f E.φ K t τ w = fun z z'=>B*gen_pcI E.s E.f E.φ P t τ w z z' := by
       funext z z'
       rw [← mid_pcI_scale]
       congr 1
@@ -128,7 +143,7 @@ theorem avg_shell_moments (T pad C c : ℝ) :
       change K x=B • (B⁻¹ • K x)
       rw [smul_smul,mul_inv_cancel₀ hB.ne',one_smul]
     rw [hEq]
-    exact avg_scale_moments (markLaw E.f t) (pcI E.f E.φ P t τ w) M B τ r hM.le hB hr hm hs hz hpt hrow
+    exact avg_scale_moments (markLaw E.f t) (gen_pcI E.s E.f E.φ P t τ w) M B τ r hM.le hB hr hm hs hz hpt hrow
   · exact ⟨M,hM,0,fun E hE=>False.elim (hp hE.data.pad_pos)⟩
 
 end ChaosF.Proofs

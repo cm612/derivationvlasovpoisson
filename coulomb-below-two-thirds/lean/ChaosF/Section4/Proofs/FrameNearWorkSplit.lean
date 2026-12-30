@@ -1,5 +1,6 @@
 module
 public import ChaosF.Section4.Proofs.FrameNearKernels
+public import ChaosF.Gen.EnvVel
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -48,23 +49,23 @@ theorem frame_near_work_split {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf
   have hfb (x : Pos) : ‖Kf x‖≤2*B := by
     rw [←he]
     exact (norm_sub_le _ _).trans (by linarith [hnb' x,hmb' x])
-  have hm := frame_near_list_score_cont hE.data hmc hmo hB hmb' hsub S z hz
-  have hf := frame_near_list_score_cont hE.data hfc hfo (show 0≤2*B by positivity) hfb hsub S z hz
-  have hi₁ : IntervalIntegrable (fun u=>charge N*pairSum S (centredScore E.f Km u) (z u)) volume I.a I.b :=
+  have hm := frame_near_list_score_cont hE.data hE.vel hmc hmo hmb' hsub S z hz
+  have hf := frame_near_list_score_cont hE.data hE.vel hfc hfo hfb hsub S z hz
+  have hi₁ : IntervalIntegrable (fun u=>charge N*pairSum S (centredS E.s E.f Km u) (z u)) volume I.a I.b :=
     hm.intervalIntegrable_of_Icc hab
-  have hi₂ : IntervalIntegrable (fun u=>charge N*pairSum S (centredScore E.f Kf u) (z u)) volume I.a I.b :=
+  have hi₂ : IntervalIntegrable (fun u=>charge N*pairSum S (centredS E.s E.f Kf u) (z u)) volume I.a I.b :=
     hf.intervalIntegrable_of_Icc hab
-  change (∫ u in I.a..I.b,charge N*pairSum S (centredScore E.f Kn u) (z u))=_
-  unfold Step.work
-  change _=(∫ u in I.a..I.b,charge N*pairSum S (centredScore E.f Km u) (z u))+
-    (∫ u in I.a..I.b,charge N*pairSum S (centredScore E.f Kf u) (z u))
+  rw [Step.work_eq_vel, Step.work_eq_vel, Step.work_eq_vel]
+  change (∫ u in I.a..I.b,charge N*pairSum S (centredS E.s E.f Kn u) (z u))=
+    (∫ u in I.a..I.b,charge N*pairSum S (centredS E.s E.f Km u) (z u))+
+    (∫ u in I.a..I.b,charge N*pairSum S (centredS E.s E.f Kf u) (z u))
   rw [←intervalIntegral.integral_add hi₁ hi₂]
   apply intervalIntegral.integral_congr
   intro u hu
   have hu' : u∈Icc I.a I.b := by simpa [uIcc_of_le hab] using hu
-  have hc (w w' : Phase) : centredScore E.f Kf u w w'=
-      centredScore E.f Kn u w w'-centredScore E.f Km u w w' := he ▸
-        frame_near_centred_sub hE.data hnc hmc hno hmo hB hnb' hmb' (hsub hu') w w'
+  have hc (w w' : Phase) : centredS E.s E.f Kf u w w'=
+      centredS E.s E.f Kn u w w'-centredS E.s E.f Km u w w' := he ▸
+        frame_near_centred_sub hE.data hE.vel hnc hmc hno hmo hB hnb' hmb' (hsub hu') w w'
   simp only [pairSum,hc,Finset.sum_sub_distrib]
   ring
 

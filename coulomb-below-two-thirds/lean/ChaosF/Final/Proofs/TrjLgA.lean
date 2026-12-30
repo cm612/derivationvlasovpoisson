@@ -6,6 +6,7 @@ public import ChaosF.Final.Proofs.TrjLgA2
 public import ChaosF.Final.Proofs.TrjNum
 public import ChaosF.Section4.Proofs.TrpMean
 public import ChaosF.Section4.Proofs.SpeedTail
+public import ChaosF.Final.Proofs.GclSpeed
 public import ChaosF.Section4.Proofs.PrcCovC
 
 /-! # Part F, `trj_large`: the probabilistic input (brief item (1); prefix `lga_`)
@@ -31,7 +32,7 @@ lemma lga_sg_bd {N : ℕ} {a C : ℝ} {μ : Measure (Config N)} {G : Set (Config
     (h : SampleGood a C μ G) : μ Gᶜ ≤ ENNReal.ofReal (C * Real.exp (-a * likelihoodScale N)) := h.2
 
 theorem lga_time (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ C₂ : ℝ, 0 < C₂ ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ C₂ : ℝ, 0 < C₂ ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, BaseData T pad Cf cf f →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t : ℝ, ∃ G : Set (Config N), t ∈ Icc 0 T →
         SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
           (∀ i : Fin N, 1 + ‖(Z i).2‖ ≤ C₁ * likelihoodScale N) ∧
@@ -42,7 +43,7 @@ theorem lga_time (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) :
   swap
   · exact ⟨1, one_pos, 1, one_pos, 2, fun f hf => (hpos ⟨hf.C_pos, hf.c_pos⟩).elim⟩
   obtain ⟨hCf, hcf⟩ := hpos
-  obtain ⟨Cs, hCs, Ns, hspeed⟩ := speed_tail_proof T pad Cf cf (a + 3) (by linarith)
+  obtain ⟨Cs, hCs, Ns, hspeed⟩ := gcl_speed_tail T pad Cf cf (a + 3) (by linarith)
   obtain ⟨Ct, hCt, hTrp⟩ := trp_mean (a + 3) (by linarith)
   obtain ⟨Nl, hNl⟩ := Filter.eventually_atTop.1 (trj_log_pow 2)
   obtain ⟨Ne, hNe⟩ := prc_exp_poly 1
@@ -61,9 +62,8 @@ theorem lga_time (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) :
   have htW : t ∈ paddedWindow T pad :=
     ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
   haveI hprob : IsProbabilityMeasure (RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t htW).1
-  have hprod : productLaw f t N = Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t htW).2 N
+    gen_markLaw_prob hf.toDensData htW
+  have hprod : productLaw f t N = Measure.pi (fun _ : Fin N => RepulsiveChaos.markLaw f t) := rfl
   set p := likelihoodScale N with hp
   have hp1 : 1 ≤ p := by
     rw [hp]; unfold likelihoodScale eta; exact Real.one_le_rpow hNR (by norm_num)

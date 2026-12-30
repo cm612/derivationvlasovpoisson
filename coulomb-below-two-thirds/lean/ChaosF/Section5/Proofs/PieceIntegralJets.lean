@@ -1,6 +1,8 @@
 module
 public import ChaosF.Section5.Proofs.PiecePointwiseJets
 public import ChaosF.Section5.Proofs.PieceValue
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelPiece
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -8,7 +10,7 @@ open MeasureTheory Set Filter CoulombCutoff RepulsiveChaos
 open scoped ENNReal
 open ChaosF.S3
 
-set_option maxHeartbeats 1500000 in
+set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual weighted lag primitive has all three derivatives controlled
 by the original co-moving visit weight. No derivative in lag is needed. -/
@@ -30,8 +32,8 @@ theorem piece_integral_jets {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
           (‖iteratedFDeriv ℝ n g s‖≤L ∧ ‖iteratedFDeriv ℝ n g' s‖≤L) ∧
           ‖iteratedFDeriv ℝ n (fun e=>(g e).1-(g' e).1) s‖≤L*v) :
     let D := C*(∫ v : Pos,Real.exp (-(c*‖v‖)))
-    let A := 576*C*L^6+4608*C*D*sp_C0*L^6
-    let P := fun s : Phase×Phase=>q*∫ u in v₀..v,(1-u/τ)*centredScore E.f K (t+u)
+    let A := 576*C*L^6+5392*C*D*sp_C0*L^6
+    let P := fun s : Phase×Phase=>q*∫ u in v₀..v,(1-u/τ)*centredS E.s E.f K (t+u)
       (ref E.φ t u (z+(h • s.1.1,s.1.2))) (ref E.φ t u (z'+(h • s.2.1,s.2.2)))
     ContDiff ℝ 3 P ∧ ∀ n≤3,∀ s,‖s‖≤2*ell →
       ‖iteratedFDeriv ℝ n P s‖≤A*(q*r*B)*(ell^n)⁻¹*
@@ -39,7 +41,7 @@ theorem piece_integral_jets {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
           ell+min 1 (r+‖(ref E.φ t u z).2-(ref E.φ t u z').2‖) else 0) := by
   let D := C*(∫ v : Pos,Real.exp (-(c*‖v‖)))
   let A₀ := 576*C*L^6
-  let A₁ := 4608*C*D*sp_C0*L^6
+  let A₁ := 5392*C*D*sp_C0*L^6
   let A := A₀+A₁
   have hC := hE.data.C_pos.le
   have hD : 0≤D := mul_nonneg hC (integral_nonneg fun _=>(Real.exp_pos _).le)
@@ -60,14 +62,14 @@ theorem piece_integral_jets {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
   let G := visitG E t v r v ell 12 z z'
   let g := fun u (s : Phase×Phase)=>ref E.φ t (κ u) (z+(h • s.1.1,s.1.2))
   let g' := fun u (s : Phase×Phase)=>ref E.φ t (κ u) (z'+(h • s.2.1,s.2.2))
-  let F := fun u (s : Phase×Phase)=>(1-κ u/τ)*centredScore E.f K (t+κ u) (g u s) (g' u s)
+  let F := fun u (s : Phase×Phase)=>(1-κ u/τ)*centredS E.s E.f K (t+κ u) (g u s) (g' u s)
   have hκ (u : ℝ) : κ u∈Icc 0 v := tpClamp_mem hv.le u
   have hκτ (u : ℝ) : κ u∈Icc 0 τ := Icc_subset_Icc le_rfl hvτ (hκ u)
   have hWeight (u : ℝ) : 0≤1-κ u/τ ∧ 1-κ u/τ≤1 :=
     ⟨sub_nonneg.mpr ((div_le_iff₀ hτ).mpr (by simpa using (hκτ u).2)),by linarith [div_nonneg (hκ u).1 hτ.le]⟩
   have hK0 (x : Pos) : ‖K x‖≤B := by simpa only [norm_iteratedFDeriv_zero,pow_zero,inv_one,mul_one] using hKb 0 (by norm_num) x
   have hFc (s : Phase×Phase) : Continuous (fun u=>F u s) := by
-    have hc := piece_lag_integrand_cont hE.data.toRepulsive hE.flow hv.le htW
+    have hc := piece_lag_integrand_cont hE.data.toDensData hE.vel hE.flow hv.le htW
       (fun u hu=>hwin u (Icc_subset_Icc le_rfl hvτ hu)) K hK.continuous hKodd B hB hK0
       (fun u=>1-u/τ) (by fun_prop)
     have hpair : Continuous (fun u : ℝ=>((z+(h • s.1.1,s.1.2),z'+(h • s.2.1,s.2.2)),u)) :=
@@ -80,12 +82,12 @@ theorem piece_integral_jets {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
         A₀*B*(ell^n)⁻¹*(if ‖a.1-b.1‖≤12*r then ell+min 1 (r+‖a.2-b.2‖) else 0) +
         A₁*B*r^3*(ell^n)⁻¹ := by
     obtain ⟨hg,hg',hb⟩ := hpath (κ u) (hκ u)
-    obtain ⟨hpc,hpb⟩ := piece_centred_jets hE.data (t+κ u) (hhalf _ (hκτ u)) K hK hKodd
+    obtain ⟨hpc,hpb⟩ := piece_centred_jets hE.data hE.vel (t+κ u) (hhalf _ (hκτ u)) K hK hKodd
       (g u) (g' u) hg hg' r v ell L B hr hv.le he he1 hvr hL hB hKb hSupp s a b
       (fun j hj hj3=>(hb j hj hj3 s).1) (fun j hj hj3=>(hb j hj hj3 s).2)
       hxa hxb hva hvb n hn
     refine ⟨contDiff_const.mul hpc,?_⟩
-    change ‖iteratedFDeriv ℝ n (fun s=>(1-κ u/τ) • centredScore E.f K (t+κ u) (g u s) (g' u s)) s‖≤_
+    change ‖iteratedFDeriv ℝ n (fun s=>(1-κ u/τ) • centredS E.s E.f K (t+κ u) (g u s) (g' u s)) s‖≤_
     rw [iteratedFDeriv_const_smul_apply' (hpc.of_le (by exact_mod_cast hn)).contDiffAt,norm_smul,
       Real.norm_of_nonneg (hWeight u).1]
     exact (mul_le_of_le_one_left (norm_nonneg _) (hWeight u).2).trans (hpb.trans_eq (by dsimp [A₀,A₁,D]; ring))
@@ -108,7 +110,7 @@ theorem piece_integral_jets {E : Env} {pad C c t τ h r ell v₀ v : ℝ}
       _ ≤ _ := mul_le_mul_of_nonneg_left hi (by positivity)
   obtain ⟨hInt,hBound⟩ := integral_spatial_C3 ν F (fun s=>(hFc s).measurable) hSmooth M hM
   let P := fun s : Phase×Phase=>q*∫ u,F u s ∂ν
-  have hEq : (fun s : Phase×Phase=>q*∫ u in v₀..v,(1-u/τ)*centredScore E.f K (t+u)
+  have hEq : (fun s : Phase×Phase=>q*∫ u in v₀..v,(1-u/τ)*centredS E.s E.f K (t+u)
       (ref E.φ t u (z+(h • s.1.1,s.1.2))) (ref E.φ t u (z'+(h • s.2.1,s.2.2)))) = P := by
     funext s
     rw [intervalIntegral.integral_of_le hv₀v,← integral_Icc_eq_integral_Ioc]

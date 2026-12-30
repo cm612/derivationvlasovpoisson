@@ -3,6 +3,8 @@ public import ChaosF.Section4.Proofs.TrpBoundsK2
 public import ChaosF.Section4.Proofs.PrcProbB
 public import ChaosF.Section4.Proofs.TrpKer
 public import ChaosF.Section4.Proofs.PrcNum
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `triple_sum_test`: helpers for the sup bound `trp_sup` (K1, prefix `trp_`)
 
@@ -84,13 +86,13 @@ lemma trp_pt_bound {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
     mul_nonneg (abs_nonneg _) (mul_nonneg (mul_nonneg hCf hC)
       (mul_nonneg (Real.rpow_nonneg (div_nonneg hε.le hr.le) _) (inv_nonneg.2 (pow_two_nonneg _))))
   have hprod := trp_phase_norm_le
-  unfold trpM
+  rw [trpM_eq_vel]
   dsimp only
   rw [hs]
   set x := I.path E back s z with hx
   set y := I.path E back s w with hy
-  have hscore : ‖score E.f s x - score E.f s y‖ ≤ Cf * (‖x.1 - y.1‖ + ‖x.2 - y.2‖) :=
-    (RepulsiveChaos.shell_score_lip hE.data.toRepulsive hsP x y).trans
+  have hscore : ‖E.s s x - E.s s y‖ ≤ Cf * (‖x.1 - y.1‖ + ‖x.2 - y.2‖) :=
+    (hE.vel.lip hsP x y).trans
       (mul_le_mul_of_nonneg_left (hprod x y) hCf)
   have hG0 : 0 ≤ (if ‖x.1 - y.1‖ ≤ 2 then ‖x.2 - y.2‖ / max (trpRs E N) ‖x.1 - y.1‖ else 0) := by
     split_ifs
@@ -117,7 +119,7 @@ lemma trp_pt_bound {N : ℕ} {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf cf)
         ≤ 1 * (charge N * 1) := mul_le_mul (hg z w) (mul_le_mul_of_nonneg_left hθ hq)
           (mul_nonneg hq (abs_nonneg _)) zero_le_one
       _ = charge N := by ring
-  have hL : ‖(innerSL ℝ (score E.f s x - score E.f s y)).comp (fderiv ℝ K (x.1 - y.1))‖ ≤
+  have hL : ‖(innerSL ℝ (E.s s x - E.s s y)).comp (fderiv ℝ K (x.1 - y.1))‖ ≤
       Cf * (‖x.1 - y.1‖ + ‖x.2 - y.2‖) *
         (CK * (E.ε N / trpRs E N) ^ sigmaStar * (E.ε N ^ 2)⁻¹ / ‖x.1 - y.1‖) := by
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul ?_ hD (norm_nonneg _) ?_)

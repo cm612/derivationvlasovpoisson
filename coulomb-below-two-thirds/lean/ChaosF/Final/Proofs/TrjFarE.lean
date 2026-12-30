@@ -4,6 +4,7 @@ public import ChaosF.Final.Proofs.TrjFarD0
 public import ChaosF.Final.Proofs.TrjFarB0
 public import ChaosF.Final.Proofs.TrjFarG
 public import ChaosF.Final.Proofs.TrjFarE1
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `F3`, helper file E: the kernel bounds of the centred pair kernel (prefix `trf_`)
 
@@ -35,7 +36,7 @@ lemma trfK_norm_comm {N : ℕ} (hN : 1 ≤ N) (a b : ChaosF.Pos) :
     ‖trfK N (a - b)‖ = ‖trfK N (b - a)‖ := by
   rw [trfK_norm_eq hN, trfK_norm_eq hN, norm_sub_rev]
 
-lemma trf_Phi_meas (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_Phi_meas (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) (N : ℕ) :
     Measurable (Function.uncurry (trfPhi f t N)) := by
   have hm := trfM_measurable T pad Cf cf f hf htw N
@@ -55,7 +56,7 @@ lemma trf_Phi_meas_right {f : ℝ → ChaosF.Phase → ℝ} {t : ℝ} {N : ℕ}
     Measurable (fun z' => trfPhi f t N z z') :=
   Measurable.of_uncurry_left (x := z) hΦm
 
-lemma trf_Phi_cap (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_Phi_cap (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ Icc 0 T) {N : ℕ} (hN : 1 ≤ N) (z z' : ChaosF.Phase) :
     ‖trfPhi f t N z z'‖ ≤ 2 * trfD N := by
   unfold trfPhi
@@ -69,7 +70,7 @@ lemma trf_Phi_cap (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : C
         mul_le_mul_of_nonneg_left (h3.trans (add_le_add h1 h2)) (trf_charge_nonneg hN)
     _ = 2 * trfD N := by linear_combination 2 * hr
 
-lemma trf_Phi_norm_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_Phi_norm_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (z z' : ChaosF.Phase) :
     ‖trfPhi f t N z z'‖ ≤ ChaosF.charge N * (‖trfK N (z.1 - z'.1)‖ + trfA1 Cf cf) := by
   unfold trfPhi
@@ -81,7 +82,7 @@ lemma trf_Phi_norm_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf
       linarith))
     (trf_charge_nonneg hN)
 
-lemma trf_Phi_sq_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_Phi_sq_le (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) (z z' : ChaosF.Phase) :
     ‖trfPhi f t N z z'‖ ^ 2 ≤ 2 * ChaosF.charge N ^ 2 * (trfGs N (z.1 - z'.1) + trfA1 Cf cf ^ 2) := by
   unfold trfPhi
@@ -109,7 +110,7 @@ lemma trf_int_mark {T pad : ℝ} {f : ℝ → ChaosF.Phase → ℝ} {t : ℝ}
     Integrable g (ChaosF.markLaw f t) :=
   Integrable.of_bound hg.aestronglyMeasurable C (ae_of_all _ h)
 
-lemma trf_row_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_row_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) [IsProbabilityMeasure (ChaosF.markLaw f t)]
     (z : ChaosF.Phase) :
     ∫ z', ‖trfPhi f t N z z'‖ ^ 2 ∂(ChaosF.markLaw f t) ≤ trfVsq Cf cf N := by
@@ -149,7 +150,7 @@ lemma trf_row_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Ch
   rw [h2] at h1
   exact h1.trans h4
 
-lemma trf_col_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_col_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N) [IsProbabilityMeasure (ChaosF.markLaw f t)]
     (z' : ChaosF.Phase) :
     ∫ z, ‖trfPhi f t N z z'‖ ^ 2 ∂(ChaosF.markLaw f t) ≤ trfVsq Cf cf N := by
@@ -192,7 +193,7 @@ lemma trf_col_sq (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Ch
   rw [h2] at h1
   exact h1.trans h4
 
-lemma trf_cen (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_cen (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N)
     [IsProbabilityMeasure (ChaosF.markLaw f t)] (z : ChaosF.Phase) :
     ∫ z', trfPhi f t N z z' ∂(ChaosF.markLaw f t) = 0 := by
@@ -206,7 +207,7 @@ lemma trf_cen (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Chaos
   rw [integral_smul, integral_sub hKi (integrable_const _), integral_const, hK]
   simp
 
-lemma trf_row_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_row_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N)
     [IsProbabilityMeasure (ChaosF.markLaw f t)] (z : ChaosF.Phase) :
     ∫ z', ‖trfPhi f t N z z'‖ ∂(ChaosF.markLaw f t) ≤ 2 * ChaosF.charge N * trfA1 Cf cf := by
@@ -239,7 +240,7 @@ lemma trf_row_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Ch
     _ ≤ _ := h4
     _ = _ := by ring
 
-lemma trf_col_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_col_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N)
     [IsProbabilityMeasure (ChaosF.markLaw f t)] (z' : ChaosF.Phase) :
     ∫ z, ‖trfPhi f t N z z'‖ ∂(ChaosF.markLaw f t) ≤ 2 * ChaosF.charge N * trfA1 Cf cf := by
@@ -277,7 +278,7 @@ lemma trf_col_L1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Ch
     _ ≤ _ := h4
     _ = _ := by ring
 
-lemma trf_gram (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_gram (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ Icc 0 T) (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N)
     [IsProbabilityMeasure (ChaosF.markLaw f t)] (z' z'' : ChaosF.Phase) :
     |trfG2 (ChaosF.markLaw f t) (trfPhi f t N) z' z''| ≤ trfVsq Cf cf N := by
@@ -308,7 +309,7 @@ lemma trf_gram (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : Chao
         have h2 := trf_col_sq T pad Cf cf f hf htw hN z''
         linarith
 
-lemma trf_gram1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : ChaosData T pad Cf cf f)
+lemma trf_gram1 (T pad Cf cf : ℝ) (f : ℝ → ChaosF.Phase → ℝ) (hf : BaseData T pad Cf cf f)
     {t : ℝ} (ht : t ∈ Icc 0 T) (htw : t ∈ paddedWindow T pad) {N : ℕ} (hN : 1 ≤ N)
     [IsProbabilityMeasure (ChaosF.markLaw f t)] (z' : ChaosF.Phase) :
     ∫ z'', |trfG2 (ChaosF.markLaw f t) (trfPhi f t N) z' z''| ∂(ChaosF.markLaw f t) ≤
@@ -401,7 +402,7 @@ lemma trf_numeric {N : ℕ} (hN : 1 ≤ N) (Cf cf : ℝ) :
 
 /-- **Kernel bounds** (E1). -/
 theorem trf_ker (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ N : ℕ, 2 ≤ N → ∀ t ∈ Icc 0 T,
+    BaseData T pad Cf cf f → ∀ N : ℕ, 2 ≤ N → ∀ t ∈ Icc 0 T,
       TrfKer (ChaosF.markLaw f t) (trfPhi f t N)
         (2 * (N : ℝ) ^ (-(1 / 3 : ℝ))) (C * (N : ℝ) ^ (-(5 / 3 : ℝ)))
         (C * (N : ℝ) ^ (-(5 / 3 : ℝ))) (C * (N : ℝ) ^ (-2 : ℝ)) := by
@@ -413,7 +414,7 @@ theorem trf_ker (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Cha
   have htw : t ∈ paddedWindow T pad :=
     ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
   have : IsProbabilityMeasure (ChaosF.markLaw f t) :=
-    (RepulsiveChaos.markLaw_facts hf.toRepulsive t htw).1
+    (ChaosF.Tba.tba_markLaw_facts hf.toDensData t htw).1
   obtain ⟨hnum1, hnum2⟩ := trf_numeric hN Cf cf
   have hpos5 : 0 ≤ (N : ℝ) ^ (-(5 / 3 : ℝ)) := Real.rpow_nonneg (Nat.cast_nonneg N) _
   have hCc : 0 < trfCc Cf cf := by

@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Final.Proofs.WeaInt3
 public import RepulsiveChaos.Infra.Flow.Reference
+public import ChaosF.Gen.DensBasic
 
 /-! # Job W3b, part 4: interval integrability of the centred pair sum `weaQ` along the flow (prefix `win_`)
 
@@ -16,14 +17,14 @@ open MeasureTheory InformationTheory Set intervalIntegral
 open scoped ENNReal ContDiff
 
 /-- The self-field along a continuous curve in `[0,T]` is continuous (copy of `trt_E_cont`). -/
-theorem win_E_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T)
+theorem win_E_cont {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T)
     {p : ℝ → Pos} (hp : ContinuousOn p (Icc 0 T)) :
     ContinuousOn (fun u => RepulsiveChaos.E f u (p u)) (Icc 0 T) := by
   have hk : ∀ t, max 0 (min t T) ∈ paddedWindow T pad := fun t => by
     refine ⟨lt_of_lt_of_le (by linarith [hf.pad_pos]) (le_max_left _ _), ?_⟩
     exact max_lt (by linarith [hf.pad_pos]) (lt_of_le_of_lt (min_le_right t T) (by linarith [hf.pad_pos]))
   have hkc : Continuous fun t : ℝ => max 0 (min t T) := by fun_prop
-  have hE := RepulsiveChaos.reference_clamped_field hf.toRepulsive (fun t => max 0 (min t T)) hkc hk
+  have hE := dns_reference_clamped_field hf (fun t => max 0 (min t T)) hkc hk
   have h := hE.comp_continuousOn ((continuousOn_id).prodMk hp)
   refine h.congr ?_
   intro u hu
@@ -40,7 +41,7 @@ theorem win_sum_ii {a b : ℝ} {ι : Type*} (s : Finset ι) {F : ι → ℝ → 
 
 /-- The centred pair sum `weaQ` of the clamped data along a continuous curve is interval integrable. -/
 theorem win_weaQ_ii {ζ : ℝ → ℝ} (hζ : Cutoff ζ) (β : ℝ) {T pad C c K : ℝ} {f φ : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 2 ≤ N)
+    (hf : BaseData T pad C c f) (hφ : WeakTest T pad K φ) (hT : 0 < T) (hpad : 0 < pad) {N : ℕ} (hN : 2 ≤ N)
     {γ : ℝ → Config N} (hγc : Continuous γ) (t : ℝ) :
     IntervalIntegrable (fun u => weaQ ζ β (fun s => f (win_cl T s)) (fun s => φ (win_cl T s)) u (γ u)) volume 0 t := by
   have hε : 0 < coreRadius β N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < N by omega)) _

@@ -2,6 +2,8 @@ module
 public import ChaosF.Section6.Proofs.PairCapScales
 public import ChaosF.Section6.Proofs.PairCapFast
 public import RepulsiveChaos.Step.Rest.Scales
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -21,9 +23,8 @@ theorem cw_velocity_drift {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N) (P : Pro
       HasDerivAt (fun t => (F.path s Z i t).2) (E F.E.f r (F.path s Z i r).1) r :=
     (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt r (h.env.flow.deriv s hs r (hwin r hr) (Z i))
   have hA (r : ℝ) (hr : r ∈ F.hor N) : ‖E F.E.f r (F.path s Z i r).1‖ ≤ Cf := by
-    have hh := h.env.data.field_score_derivatives r (hwin r hr) ((F.path s Z i r).1,0) 0 (by omega)
-    simp only [norm_iteratedFDeriv_zero] at hh
-    linarith [norm_nonneg (score F.E.f r ((F.path s Z i r).1,0))]
+    have hh := h.env.base.field_derivatives r (hwin r hr) ((F.path s Z i r).1,0) 0 (by omega)
+    simpa only [norm_iteratedFDeriv_zero] using hh
   intro t ht u hu
   simpa [Real.norm_eq_abs] using Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
     (f := fun r => (F.path s Z i r).2) (f' := fun r => E F.E.f r (F.path s Z i r).1)

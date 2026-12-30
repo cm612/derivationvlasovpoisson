@@ -119,7 +119,7 @@ theorem mid_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (
     ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
-          let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
+          let Pr := fun t => pairSum (canon t (Z t)) (primitivePS E.s E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
@@ -155,7 +155,7 @@ theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (h�
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
           ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
-            |(∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
+            |(∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
               (N : ℝ) ^ (-c) * likelihoodScale N ∧
             ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
               ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),
@@ -166,7 +166,7 @@ theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (h�
 /-- **`main`** (L11274-11310): `|∫_0^t Q_u(K^R) du| ≪ p`. -/
 theorem near_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSumS E.s E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
   ChaosF.Proofs.frame_near_work_proof
     (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
     (fun χ hχ T pad Cf cf a ha r hr => step_comparison χ hχ T pad Cf cf a ha r hr)
@@ -178,7 +178,7 @@ theorem near_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ :
 /-- **The force above `R`, at a fixed time** (L4173-4180): `|Q_t(K_ε - K^R)| ≤ C a p` with confidence `a ≥ 1`, `C` independent of `a`. -/
 theorem outer_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 1 ≤ a → ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
-      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSumS E.s E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
   ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
 
 /-- **`outer`** (L4180-4187): the time integral, with a constant independent of `B` in front of the last integral. -/
@@ -186,7 +186,7 @@ theorem outer_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
           (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
-            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
+            |∫ u in (0 : ℝ)..t, scoreSumS E.s E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
   ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
 
 /-- **Removal of the stop** (L11312-11326): the second claim of the main theorem for large `N`. -/

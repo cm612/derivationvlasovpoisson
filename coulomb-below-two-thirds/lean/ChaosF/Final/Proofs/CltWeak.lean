@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Final.Proofs.CltTop
 public import ChaosF.Final.Proofs.AdjExist
+public import ChaosF.Gen.DensBasicB
 
 /-! # CLT: the final form `clt_of_weak` (prefix `clt_`)
 
@@ -38,6 +39,41 @@ theorem clt_chaos_mono {T pad pad' C c : ℝ} {f : ℝ → Phase → ℝ} (hf : 
   density_derivatives := fun t ht => hf.density_derivatives t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   field_score_derivatives := fun t ht => hf.field_score_derivatives t ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
+/-- **`clt_of_weakG`**: the CLT for a family of classes `Cl p` of data on the window `p` (`Cl pad` is the class of the
+statement, `Cl p ⊆ Cl p'` for `p' ≤ p` is `hmono`).  The weak bound `hW0` is the statement of `main_weak` for the class
+`Cl p` at every window `p ∈ (0, pad]` and every bound `K`; the data are `BaseData` with the constants `C₁`, `c₁`.
+The reference flow is `dns_referenceFlow_exists`.  -/
+theorem clt_of_weakG (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₁ c₁ : ℝ)
+    (Cl : ℝ → (ℝ → Phase → ℝ) → Prop) (hCl : ∀ p f, Cl p f → BaseData T p C₁ c₁ f)
+    (hmono : ∀ p' p f, 0 < p' → p' ≤ p → Cl p f → Cl p' f)
+    (hW0 : ∀ p : ℝ, 0 < p → p ≤ pad → ∀ K : ℝ, 0 < K →
+      ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cl p f →
+        ∀ φ : ℝ → Phase → ℝ, adj_WeakTest T p K φ → ∀ N : ℕ, 2 ≤ N →
+          (productLaw f 0 N) {Z₀ : Config N | ¬ clt_WeakGood ζ β T C f φ Z₀} ≤
+            ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)))
+    (f : ℝ → Phase → ℝ) (hf : Cl pad f) (hf' : adj_ExtraRegularity T pad f)
+    (h2 : adj_J2Stmt T pad f) :
+    clt_Conclusion ζ β T pad f := by
+  have hd := hCl pad f hf
+  have hT : 0 < T := hd.T_pos
+  have hpad : 0 < pad := hd.pad_pos
+  have h0mem : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hd.pad_pos, hd.T_pos], by linarith [hd.pad_pos, hd.T_pos]⟩
+  have h0 := fin_dens_chaos hd h0mem
+  -- the reference flow (`dns_referenceFlow_exists`) and the adjoint existence and uniqueness (`adj_exists_unique`)
+  obtain ⟨Φ, hΦ, -⟩ := ChaosF.dns_referenceFlow_exists hd
+  have hD : adj_Data T pad f :=
+    { smooth := hd.smooth, positive := hd.positive, probability := hd.probability, equation := hd.equation, extra := hf' }
+  have hAdj := adj_exists_unique hT hpad hD hΦ h2
+  -- the weak bound on the windows `pad' <= pad`
+  have hWeak : ∀ K : ℝ, 0 < K → ∀ pad' ∈ Ioc 0 pad, ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ φ : ℝ → Phase → ℝ,
+      adj_WeakTest T pad' K φ → ∀ N : ℕ, 2 ≤ N →
+        (productLaw f 0 N) {Z₀ : Config N | ¬ clt_WeakGood ζ β T C f φ Z₀} ≤
+          ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
+    intro K hK pad' hp'
+    obtain ⟨C, c, hC, hc, h⟩ := hW0 pad' hp'.1 hp'.2 K hK
+    exact ⟨C, c, hC, hc, fun φ hφ N hN => h f (hmono pad' pad f hp'.1 hp'.2 hf) φ hφ N hN⟩
+  exact clt_of ζ hζ β T pad f hT h0.meas (fun z => (h0.pos z).le) h0.int h0.one hWeak hAdj
+
 /-- **`main_clt` (`clt_of_weak`)**, from `main_weak` (as the hypothesis `hW0`), `ChaosData`, the extra regularity and `adj_J2Stmt`. -/
 theorem clt_of_weak (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad : ℝ) (f : ℝ → Phase → ℝ)
     (hW0 : ∀ T pad C₀ c₀ K : ℝ, 0 < T → 0 < pad → 0 < C₀ → 0 < c₀ → 0 < K →
@@ -47,24 +83,9 @@ theorem clt_of_weak (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaR
             ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)))
     (C₀ c₀ : ℝ) (hf : ChaosData T pad C₀ c₀ f) (hf' : adj_ExtraRegularity T pad f)
     (h2 : adj_J2Stmt T pad f) :
-    clt_Conclusion ζ β T pad f := by
-  have hT : 0 < T := hf.T_pos
-  have hpad : 0 < pad := hf.pad_pos
-  have h0mem : (0 : ℝ) ∈ paddedWindow T pad := ⟨by linarith [hf.pad_pos, hf.T_pos], by linarith [hf.pad_pos, hf.T_pos]⟩
-  have h0 := fin_dens_chaos hf h0mem
-  -- the adjoint existence and uniqueness (`adj_exists_unique`)
-  have hD : adj_Data T pad f :=
-    { smooth := hf.smooth, positive := hf.positive, probability := hf.probability, equation := hf.equation, extra := hf' }
-  obtain ⟨Φ, hΦ⟩ := tag_refFlow_exists hf
-  have hAdj := adj_exists_unique hT hpad hD hΦ h2
-  -- `main_weak` on the windows `pad' ≤ pad` (monotonicity of the data)
-  have hWeak : ∀ K : ℝ, 0 < K → ∀ pad' ∈ Ioc 0 pad, ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ φ : ℝ → Phase → ℝ,
-      adj_WeakTest T pad' K φ → ∀ N : ℕ, 2 ≤ N →
-        (productLaw f 0 N) {Z₀ : Config N | ¬ clt_WeakGood ζ β T C f φ Z₀} ≤
-          ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N)) := by
-    intro K hK pad' hp'
-    obtain ⟨C, c, hC, hc, h⟩ := hW0 T pad' C₀ c₀ K hT hp'.1 hf.C_pos hf.c_pos hK
-    exact ⟨C, c, hC, hc, fun φ hφ N hN => h f (clt_chaos_mono hf hp'.1 hp'.2) φ hφ N hN⟩
-  exact clt_of ζ hζ β T pad f hT h0.meas (fun z => (h0.pos z).le) h0.int h0.one hWeak hAdj
+    clt_Conclusion ζ β T pad f :=
+  clt_of_weakG ζ hζ β hβ T pad C₀ c₀ (fun p g => ChaosData T p C₀ c₀ g) (fun p g h => h.toBaseData)
+    (fun p' p g hp' hle h => clt_chaos_mono h hp' hle)
+    (fun p hp hle K hK => hW0 T p C₀ c₀ K hf.T_pos hp hf.C_pos hf.c_pos hK) f hf hf' h2
 
 end ChaosF.Proofs

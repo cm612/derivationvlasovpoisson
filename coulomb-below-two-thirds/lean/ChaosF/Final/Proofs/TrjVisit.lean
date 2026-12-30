@@ -58,7 +58,7 @@ theorem trj_visits (T pad Cf cf a : ℝ) (ha : 0 < a) :
     exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by unfold eta; norm_num)
   have hmem : I.from' back ∈ paddedWindow E.T pad :=
     prc_Icc_sub_window hE hI (prc_from'_mem hI back)
-  obtain ⟨-, hprodeq⟩ := RepulsiveChaos.markLaw_facts hE.data.toRepulsive (I.from' back) hmem
+  obtain ⟨-, hprodeq⟩ := ChaosF.Tba.tba_markLaw_facts hE.dens (I.from' back) hmem
   have : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f (I.from' back)) := prc_prob_one hE I hI back
   set μ := RepulsiveChaos.markLaw E.f (I.from' back) with hμ
   -- one index α: the union bound over the scales

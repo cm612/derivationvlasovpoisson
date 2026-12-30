@@ -2,12 +2,13 @@ module
 
 public import ChaosF.Setting.Basic
 public import ChaosF.Section2.Proofs.ExtNorms
+public import ChaosF.Final.Proofs.TbaA
 
 /-! # Part F, `trj_far`: time modulus of the mean field (prefix `tri_`)
 
 `E f s x - E f t x = ∫ (ρ_s - ρ_t)(y) K(x - y) dy`, and `|ρ_s(y) - ρ_t(y)| ≤ C |s-t| e^{-c‖y‖/2}`
-from the transport equation `∂_t f = -∇_z f · (v, E)` (`ChaosData.equation`) with the density
-bounds of `ChaosData.density_derivatives` and the bound on `E`. -/
+from the transport equation `∂_t f = -∇_z f · (v, E)` (`BaseData.equation`) with the density
+bounds of `BaseData.density_derivatives` and the bound on `E`. -/
 
 @[expose] public section
 
@@ -27,11 +28,11 @@ noncomputable def triI3 (cf : ℝ) : ℝ := ∫ y : ChaosF.Pos, Real.exp (-((cf 
 /-- `∫ g₁` with `g₁(z) = 1{‖z‖ ≤ 1} ‖z‖⁻²`. -/
 noncomputable def triI1 : ℝ := ∫ z : ChaosF.Pos, (if ‖z‖ ≤ 1 then (‖z‖ ^ 2)⁻¹ else 0)
 
-lemma tri_mem {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_mem {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {u : ℝ} (hu : u ∈ Icc 0 T) : u ∈ ChaosF.paddedWindow T pad :=
   ⟨by linarith [hu.1, hf.pad_pos], by linarith [hu.2, hf.pad_pos]⟩
 
-lemma tri_hasDeriv {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_hasDeriv {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {u : ℝ} (hu : u ∈ ChaosF.paddedWindow T pad) (z : ChaosF.Phase) :
     HasDerivAt (fun s => f s z) (-(fderiv ℝ (f u) z) (z.2, ChaosF.E f u z.1)) u := by
   have hopen : IsOpen (ChaosF.paddedWindow T pad ×ˢ (univ : Set ChaosF.Phase)) :=
@@ -65,14 +66,14 @@ lemma tri_hasDeriv {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : 
   rw [hval] at hline
   exact hline
 
-lemma tri_deriv_bd {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_deriv_bd {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {u : ℝ} (hu : u ∈ ChaosF.paddedWindow T pad) (z : ChaosF.Phase) :
     ‖(fderiv ℝ (f u) z) (z.2, ChaosF.E f u z.1)‖ ≤
       Cf * Real.exp (-cf * (‖z.1‖ + ‖z.2‖)) * (‖z.2‖ + Cf) := by
   have hE : ‖ChaosF.E f u z.1‖ ≤ Cf := by
-    have h := hf.field_score_derivatives u hu (z.1, z.2) 0 (by norm_num)
+    have h := hf.field_derivatives u hu (z.1, z.2) 0 (by norm_num)
     rw [norm_iteratedFDeriv_zero] at h
-    exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) h
+    exact h
   have h1 := hf.density_derivatives u hu z 1 (by norm_num)
   rw [norm_iteratedFDeriv_one] at h1
   have hp : ‖((z.2, ChaosF.E f u z.1) : ChaosF.Phase)‖ ≤ ‖z.2‖ + Cf := by
@@ -86,7 +87,7 @@ lemma tri_deriv_bd {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : 
         mul_le_mul h1 hp (norm_nonneg _) (by have := hf.C_pos; positivity)
     _ = Cf * Real.exp (-cf * (‖z.1‖ + ‖z.2‖)) * (‖z.2‖ + Cf) := rfl
 
-lemma tri_deriv_decay {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_deriv_decay {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {u : ℝ} (hu : u ∈ ChaosF.paddedWindow T pad) (z : ChaosF.Phase) :
     ‖(fderiv ℝ (f u) z) (z.2, ChaosF.E f u z.1)‖ ≤
       triK Cf cf * Real.exp (-((cf / 2) * (‖z.1‖ + ‖z.2‖))) := by
@@ -119,7 +120,7 @@ lemma tri_deriv_decay {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf
     _ ≤ Cf * E₁ * (2 / cf + Cf) := mul_le_mul_of_nonneg_left hsE (by positivity)
     _ = triK Cf cf * E₁ := by unfold triK; ring
 
-lemma tri_time_pt {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_time_pt {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {s t : ℝ} (hs : s ∈ Icc 0 T) (ht : t ∈ Icc 0 T) (z : ChaosF.Phase) :
     ‖f s z - f t z‖ ≤ triK Cf cf * Real.exp (-((cf / 2) * (‖z.1‖ + ‖z.2‖))) * |s - t| := by
   have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -169,13 +170,13 @@ lemma tri_kint (g : ChaosF.Pos → ℝ) (hg : Integrable g) (A : ℝ) (hA : ∀ 
     _ ≤ A * (if ‖x - y‖ ≤ 1 then (‖x - y‖ ^ 2)⁻¹ else 0) + ‖g y‖ := by
         nlinarith [mul_le_mul_of_nonneg_right hA' hG0]
 
-lemma tri_rho_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_rho_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {s t : ℝ} (hs : s ∈ Icc 0 T) (ht : t ∈ Icc 0 T) (y : ChaosF.Pos) :
     ‖(∫ v, f s (y, v)) - ∫ v, f t (y, v)‖ ≤
       triK Cf cf * triI2 cf * |s - t| * Real.exp (-((cf / 2) * ‖y‖)) := by
   have hc := hf.c_pos
   have hint : ∀ r ∈ Icc 0 T, Integrable (fun v => f r (y, v)) := fun r hr =>
-    (RepulsiveChaos.repulsive_density_bounds hf.toRepulsive (tri_mem hf hr)).2.2.1 y
+    (ChaosF.Tba.tba_density_bounds hf.toDensData (tri_mem hf hr)).2.2.1 y
   rw [← integral_sub (hint s hs) (hint t ht)]
   have hg : Integrable (fun v : ChaosF.Pos =>
       (triK Cf cf * |s - t| * Real.exp (-((cf / 2) * ‖y‖))) * Real.exp (-((cf / 2) * ‖v‖))) :=
@@ -202,7 +203,7 @@ lemma tri_E_eq {f : ℝ → ChaosF.Phase → ℝ} (t : ℝ) (x : ChaosF.Pos) :
     ChaosF.E f t x = ∫ y : ChaosF.Pos, (∫ v, f t (y, v)) • CoulombCutoff.coulombKernel 1 (x - y) :=
   rfl
 
-lemma tri_E_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : ChaosData T pad Cf cf f)
+lemma tri_E_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : BaseData T pad Cf cf f)
     {s t : ℝ} (hs : s ∈ Icc 0 T) (ht : t ∈ Icc 0 T) (x : ChaosF.Pos) :
     ‖ChaosF.E f s x - ChaosF.E f t x‖ ≤ triK Cf cf * triI2 cf * (triI1 + triI3 cf) * |s - t| := by
   have hc := hf.c_pos
@@ -212,7 +213,7 @@ lemma tri_E_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : Ch
   have hρb : ∀ r ∈ Icc 0 T, ∀ y : ChaosF.Pos,
       |∫ v, f r (y, v)| ≤ Cf * ∫ v : ChaosF.Pos, Real.exp (-(cf * ‖v‖)) := by
     intro r hr y
-    have h := (RepulsiveChaos.repulsive_density_bounds hf.toRepulsive (tri_mem hf hr)).2.2.2 y
+    have h := (ChaosF.Tba.tba_density_bounds hf.toDensData (tri_mem hf hr)).2.2.2 y
     rw [abs_of_nonneg (show 0 ≤ ∫ v, f r (y, v) from h.1)]
     exact h.2
   have hI : ∀ r ∈ Icc 0 T, ∀ x : ChaosF.Pos,
@@ -255,7 +256,7 @@ lemma tri_E_diff {T pad Cf cf : ℝ} {f : ℝ → ChaosF.Phase → ℝ} (hf : Ch
     ring
 
 theorem tri_E_time (T pad Cf cf : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ChaosF.Phase → ℝ,
-    ChaosData T pad Cf cf f → ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
+    BaseData T pad Cf cf f → ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : ChaosF.Pos,
       ‖ChaosF.E f s x - ChaosF.E f t x‖ ≤ C * |s - t| := by
   refine ⟨|triK Cf cf * triI2 cf * (triI1 + triI3 cf)| + 1, by positivity, fun f hf s hs t ht x => ?_⟩
   have h := tri_E_diff hf hs ht x

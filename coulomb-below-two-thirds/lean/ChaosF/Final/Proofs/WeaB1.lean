@@ -99,7 +99,7 @@ theorem wbt_inner_vel {φ : ℝ → Phase → ℝ} {T pad K : ℝ} (hφ : WeakTe
   simp
 
 /-- Splitting of the Vlasov equation: `∂_t f = -(∂_x f·v + ∂_v f·E)` at `(t,z)`. -/
-theorem wbt_vlasov_split {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wbt_vlasov_split {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) :
     fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, z) (1, 0) =
       -(fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, z) (0, (z.2, 0)) +
@@ -116,7 +116,7 @@ noncomputable def wbt_e (c : ℝ) (z : Phase) : ℝ :=
   Real.exp (-(c * ‖z.1‖)) * Real.exp (-(c * ‖z.2‖))
 
 /-- Bound of the density `f_t` by the majorant. -/
-theorem wbt_f_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wbt_f_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) : ‖f t z‖ ≤ C * wbt_e c z := by
   have h := hf.density_derivatives t ht z 0 (by norm_num)
   rw [norm_iteratedFDeriv_zero] at h
@@ -127,7 +127,7 @@ theorem wbt_f_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T
       ring_nf
 
 /-- Bound of the derivative of `f_t` on `Phase` by the majorant. -/
-theorem wbt_df_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem wbt_df_bd {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (z : Phase) : ‖fderiv ℝ (f t) z‖ ≤ C * wbt_e c z := by
   have h := hf.density_derivatives t ht z 1 (by norm_num)
   rw [norm_iteratedFDeriv_one] at h

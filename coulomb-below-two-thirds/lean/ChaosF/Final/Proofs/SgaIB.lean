@@ -156,9 +156,9 @@ noncomputable def sgi_G2 (ζ : ℝ → ℝ) (β : ℝ) (T pad : ℝ) (f φ : ℝ
     ∂(firstMarginal (N := N) ζ β f u (by omega))
 
 lemma sgi_G1_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad K C₀ c₀ : ℝ} (hT : 0 < T) (hpad : 0 < pad)
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN1 : 1 ≤ N) :
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN1 : 1 ≤ N) :
     Measurable (sgi_G1 ζ β T pad f φ N) := by
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hN0 : 0 < N := hN1
   have hV := sgi_V_cont hT hpad hφ
   have hX : Measurable (fun q : ℝ × Config N => particleFlow ζ β q.1 q.2) := tag_flow_meas ζ hζ β hN1
@@ -175,11 +175,11 @@ lemma sgi_G1_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad K C₀ 
   exact this
 
 lemma sgi_G2_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad K C₀ c₀ : ℝ} (hT : 0 < T) (hpad : 0 < pad)
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) :
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N) :
     Measurable (sgi_G2 ζ β T pad f φ N hN) := by
   have hN1 : 1 ≤ N := by omega
   have hN0 : 0 < N := by omega
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hV := sgi_V_cont hT hpad hφ
   have hX0 : Measurable (fun q : ℝ × Config N => particleFlow ζ β q.1 q.2 ⟨0, hN0⟩) :=
     (measurable_pi_apply _).comp (tag_flow_meas ζ hζ β hN1)
@@ -201,9 +201,9 @@ lemma sgi_G2_meas (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad K C₀ 
     have hg : Measurable (fun z : Phase => inner ℝ (velocityGrad φ (fi_clamp T u) z)
         (fluxField (N := N) ζ β f u (by omega) z.1)) :=
       (hV.measurable.comp (measurable_const.prodMk measurable_id)).inner
-        ((fe_flux_meas ζ β hζ hf hN1 hN0 u).comp measurable_fst)
-    rw [fe_int_first ζ β hζ hf hN1 hN0 u _ hg]
-    simp only [fe_fluxField_eq ζ β hζ hf hN1 hN0]
+        ((fe_flux_meas_base ζ β hζ hf hN1 hN0 u).comp measurable_fst)
+    rw [fe_int_first_base ζ β hζ hf hN1 hN0 u _ hg]
+    simp only [fe_fluxField_eq_base ζ β hζ hf hN1 hN0]
   rw [hcongr]
   exact (hHm.stronglyMeasurable.integral_prod_right' (ν := productLaw f 0 N)).measurable
 
@@ -222,11 +222,11 @@ lemma sgi_avg_bound {N : ℕ} (hN0 : 0 < N) (a : Fin N → ℝ) (c : ℝ) (h : �
 
 /-- Bound of the force term `G1` uniformly in `u in [0,T]`, from the force cap. -/
 lemma sgi_G1_bound (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ K : ℝ} (hpad : 0 < pad)
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
     {u : ℝ} (hu : u ∈ Icc 0 T) :
     ‖sgi_G1 ζ β T pad f φ N u‖ ≤ K * (8 / coreRadius β N ^ 2) := by
   have hN0 : 0 < N := by omega
-  haveI := tag_productLaw_prob hf N
+  haveI := tag_productLaw_probB hf N
   have hK : 0 ≤ K := hφ.K_pos.le
   have hc0 : 0 ≤ K * (8 / coreRadius β N ^ 2) := mul_nonneg hK (by positivity)
   unfold sgi_G1
@@ -253,16 +253,16 @@ lemma sgi_inner_bd {v F E : Pos} {K C₀ : ℝ} (hK : 0 ≤ K) (hv : ‖v‖ ≤
 
 /-- Bound of the mean-field term `G2` uniformly in `u in [0,T]`, from `F7` (`flx_B`) and `|E| <= C0`. -/
 lemma sgi_G2_bound (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c₀ K : ℝ} (hpad : 0 < pad)
-    {f φ : ℝ → Phase → ℝ} (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
+    {f φ : ℝ → Phase → ℝ} (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ) {N : ℕ} (hN : 2 ≤ N)
     {u : ℝ} (hu : u ∈ Icc 0 T) {CB : ℝ} (hCB : 0 ≤ CB)
     (hB : flx_B ζ β f N hN u ≤ ENNReal.ofReal (CB * (N : ℝ) ^ (-(1 / 3 : ℝ)))) :
     ‖sgi_G2 ζ β T pad f φ N hN u‖ ≤ K * (CB * (N : ℝ) ^ (-(1 / 3 : ℝ))) + K * C₀ := by
   have hN1 : 1 ≤ N := by omega
   have hK : 0 ≤ K := hφ.K_pos.le
   have hA : 0 ≤ CB * (N : ℝ) ^ (-(1 / 3 : ℝ)) := mul_nonneg hCB (Real.rpow_nonneg (Nat.cast_nonneg N) _)
-  have hC0 : 0 ≤ C₀ := (norm_nonneg _).trans (fi_E_bound hf hu 0)
+  have hC0 : 0 ≤ C₀ := (norm_nonneg _).trans (fi_E_bound_base hf hu 0)
   haveI : IsProbabilityMeasure (firstMarginal (N := N) ζ β f u (by omega)) := by
-    haveI := flx_prob ζ hζ β hf hN1 hu
+    haveI := flx_prob_base ζ hζ β hf hN1 hu
     unfold firstMarginal
     exact ⟨by rw [Measure.map_apply (measurable_pi_apply _) MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   have hpt : ∀ z : Phase, ENNReal.ofReal ‖inner ℝ (velocityGrad φ u z)
@@ -271,7 +271,7 @@ lemma sgi_G2_bound (ζ : ℝ → ℝ) (β : ℝ) (hζ : Cutoff ζ) {T pad C₀ c
         + ENNReal.ofReal (K * C₀) := by
     intro z
     have hV : ‖velocityGrad φ u z‖ ≤ K := (sgi_grad_bd hpad hφ u hu).2 z
-    have hE : ‖E f u z.1‖ ≤ C₀ := fi_E_bound hf hu z.1
+    have hE : ‖E f u z.1‖ ≤ C₀ := fi_E_bound_base hf hu z.1
     have hreal := sgi_inner_bd (F := fluxField (N := N) ζ β f u (by omega) z.1) (E := E f u z.1) hK hV hE
     calc ENNReal.ofReal ‖inner ℝ (velocityGrad φ u z) (fluxField (N := N) ζ β f u (by omega) z.1)‖
         ≤ ENNReal.ofReal (K * ‖fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1‖ + K * C₀) :=
@@ -309,15 +309,24 @@ open MeasureTheory InformationTheory Set Filter InnerProductSpace intervalIntegr
 open scoped ENNReal ContDiff
 open ChaosF.Proofs
 
+/-- The flux bounds `F5`, `F6`, `F7` for a class `Cls` with the Hessian bound `flx_HessG` as input. -/
+theorem sga_F7G (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
+    (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hH : ChaosF.Proofs.flx_HessG T Cls) (hM : sgaFlxMainG ζ β T Cls) : flx_F7StmtG ζ β T Cls := by
+  have hF5 := ChaosF.Proofs.flx_F5_ofG ζ β T pad C₀ c₀ hζ Cls hCls hH
+  have hF6 := ChaosF.Proofs.flx_F6_proofG ζ hζ β hβ T pad C₀ c₀ Cls hCls hM hF5
+  exact ChaosF.Proofs.flx_F7_proofG ζ hζ β hβ T pad C₀ c₀ Cls hCls hM hF5 hF6
+
 /-- **A7** (integrability): `u |-> int <J_u, A_u>` is integrable on `[0,t]`, `A_u = nabla_v phi_u`.
 Uses `hM` (through `F5`, `F6`, `F7`) for the uniform bound of the mean-field term. -/
 theorem sga_A7 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (hM : sgaFlxMain ζ β T pad C₀ c₀)
-    (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (Cls : (ℝ → Phase → ℝ) → Prop) (hCls : ∀ f, Cls f → BaseData T pad C₀ c₀ f)
+    (hH : ChaosF.Proofs.flx_HessG T Cls) (hM : sgaFlxMainG ζ β T Cls)
+    (f : ℝ → Phase → ℝ) (hfC : Cls f) (φ : ℝ → Phase → ℝ) (hφ : WeakTest T pad K φ)
     (N : ℕ) (hN : 2 ≤ N) (J : ℝ → Phase → Pos) (hJ : sgaIsFlux ζ β T f N hN J) (t : ℝ) (ht : t ∈ Icc 0 T) :
     IntegrableOn (fun u => ∫ z, inner ℝ (J u z) (velocityGrad φ u z)) (Icc 0 t) := by
-  obtain ⟨CB, hCB, hB⟩ := flx_F7_proof ζ hζ β hβ T pad C₀ c₀ hM (flx_F5_proof ζ β T pad C₀ c₀ hζ)
-    (flx_F6_proof ζ hζ β hβ T pad C₀ c₀ hM (flx_F5_proof ζ β T pad C₀ c₀ hζ))
+  obtain ⟨CB, hCB, hB⟩ := sga_F7G ζ hζ β hβ T pad C₀ c₀ Cls hCls hH hM
+  have hf := hCls f hfC
   have hK : 0 ≤ K := hφ.K_pos.le
   have hN0 : 0 < N := by omega
   have hN1 : 1 ≤ N := by omega
@@ -325,7 +334,7 @@ theorem sga_A7 (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange 
   have hbd : ∀ u ∈ Icc 0 T, ‖sgi_G1 ζ β T pad f φ N u - sgi_G2 ζ β T pad f φ N hN u‖ ≤ M := by
     intro u hu
     have h1 := sgi_G1_bound ζ β hζ hpad hf hφ hN hu
-    have h2 := sgi_G2_bound ζ β hζ hpad hf hφ hN hu hCB.le (hB f hf N hN u hu)
+    have h2 := sgi_G2_bound ζ β hζ hpad hf hφ hN hu hCB.le (hB f hfC N hN u hu)
     have h3 := norm_sub_le (sgi_G1 ζ β T pad f φ N u) (sgi_G2 ζ β T pad f φ N hN u)
     linarith
   have hmeas : Measurable (fun u => sgi_G1 ζ β T pad f φ N u - sgi_G2 ζ β T pad f φ N hN u) :=

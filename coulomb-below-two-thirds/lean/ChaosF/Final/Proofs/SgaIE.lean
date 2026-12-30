@@ -112,7 +112,7 @@ theorem sgi_dual_gen (μ : Measure Phase) [IsFiniteMeasure μ] (J : Pos → Pos)
     rw [integral_neg]
 
 /-- The phase form of the mean field: `int f_t(z) K(y - z.1) dz = E f_t(y)`. -/
-theorem sgi_E_phase {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) {t : ℝ}
+theorem sgi_E_phase {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) {t : ℝ}
     (ht : t ∈ paddedWindow T pad) (y : Pos) :
     ∫ z : Phase, f t z • CoulombCutoff.coulombKernel 1 (y - z.1) = E f t y := by
   have hc : 0 < c := hf.c_pos
@@ -160,7 +160,7 @@ theorem sgi_E_phase {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
 
 /-- `E_N - E` is integrable against the first marginal when `flx_B` is finite. -/
 theorem sgi_IE (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : ChaosData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (u : ℝ) (hu : u ∈ Icc 0 T)
+    (hf : BaseData T pad C₀ c₀ f) {N : ℕ} (hN : 2 ≤ N) (u : ℝ) (hu : u ∈ Icc 0 T)
     (hB : flx_B ζ β f N hN u < ⊤) :
     Integrable (fun z : Phase => fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1)
       (firstMarginal (N := N) ζ β f u (by omega)) := by
@@ -168,7 +168,7 @@ theorem sgi_IE (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ 
   have hN0 : 0 < N := by omega
   have hwin : u ∈ paddedWindow T pad := ⟨by linarith [hu.1, hf.pad_pos], by linarith [hu.2, hf.pad_pos]⟩
   refine ⟨?_, ?_⟩
-  · exact ((fe_flux_meas ζ β hζ hf hN1 hN0 u).comp measurable_fst |>.sub
+  · exact ((fe_flux_meas_base ζ β hζ hf hN1 hN0 u).comp measurable_fst |>.sub
       ((wrm_E_meas hf hwin).comp measurable_fst)).aestronglyMeasurable
   · have key : ∫⁻ z, ‖fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1‖ₑ
         ∂(firstMarginal (N := N) ζ β f u (by omega)) < ⊤ := by
@@ -177,7 +177,7 @@ theorem sgi_IE (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) {T pad C₀ c₀ 
 
 /-- The mean-field identity: `int (K*J_phi)(dg - f) = - int <A, E_N - E> f`, with `A = nabla_v phi`. -/
 theorem sgi_KJ_split (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ K : ℝ) (hT : 0 < T)
-    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
+    (hpad : 0 < pad) (f φ : ℝ → Phase → ℝ) (hf : BaseData T pad C₀ c₀ f) (hφ : WeakTest T pad K φ)
     {N : ℕ} (hN : 2 ≤ N) (J : ℝ → Phase → Pos) (hJ : sgaIsFlux ζ β T f N hN J) (u : ℝ) (hu : u ∈ Icc 0 T)
     (hIE : Integrable (fun z : Phase => fluxField (N := N) ζ β f u (by omega) z.1 - E f u z.1)
       (firstMarginal (N := N) ζ β f u (by omega))) :
@@ -191,7 +191,7 @@ theorem sgi_KJ_split (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   have hfm : Measurable (f u) := sgi_f_meas hf hwin
   have hfint : Integrable (f u) (volume : Measure Phase) := (hf.probability u hwin).1
   have hpos : ∀ z : Phase, 0 < f u z := hf.positive u hwin
-  haveI : IsProbabilityMeasure (particleLaw (N := N) ζ β f u) := flx_prob ζ hζ β hf hN1 hu
+  haveI : IsProbabilityMeasure (particleLaw (N := N) ζ β f u) := flx_prob_base ζ hζ β hf hN1 hu
   haveI : IsFiniteMeasure (firstMarginal (N := N) ζ β f u hN0) := by
     unfold firstMarginal
     infer_instance
@@ -261,11 +261,11 @@ theorem sgi_KJ_split (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : Beta
   have hΦint : Integrable (fun z : Phase => f u z • velocityGrad φ u z) (volume : Measure Phase) :=
     (hfint.const_mul K).mono' hΦm.aestronglyMeasurable (ae_of_all _ hΦb)
   have hEb : ∀ x : Pos, ‖E f u x‖ ≤ C₀ := fun x => by
-    have h := hf.field_score_derivatives u hwin (x, 0) 0 (by norm_num)
-    simp only [norm_iteratedFDeriv_zero] at h
-    exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) h
+    have h := hf.field_derivatives u hwin (x, 0) 0 (by norm_num)
+    rw [norm_iteratedFDeriv_zero] at h
+    exact h
   have hfe : Measurable (fun x : Pos => fluxField (N := N) ζ β f u hN0 x) :=
-    fe_flux_meas ζ β hζ hf hN1 hN0 u
+    fe_flux_meas_base ζ β hζ hf hN1 hN0 u
   have hGm : Measurable (fun z : Phase => fluxField (N := N) ζ β f u hN0 z.1 - E f u z.1) :=
     (hfe.comp measurable_fst).sub ((wrm_E_meas hf hwin).comp measurable_fst)
   have hΨint : Integrable (fun z : Phase => inner ℝ (fluxField (N := N) ζ β f u hN0 z.1 - E f u z.1)

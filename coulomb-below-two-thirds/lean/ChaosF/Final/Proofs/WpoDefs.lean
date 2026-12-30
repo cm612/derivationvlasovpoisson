@@ -17,12 +17,16 @@ namespace ChaosF
 open MeasureTheory InformationTheory Set intervalIntegral
 open scoped ENNReal ContDiff
 
-/-- The main work bound of a potential, on the reference datum (the input of `wpo_weak_of_pot`). -/
-def WorkPot (ζ : ℝ → ℝ) (β T pad C₀ c₀ Cs : ℝ) : Prop :=
-  ∃ Cw C c : ℝ, 0 < Cw ∧ 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
+/-- The main work bound of a potential, for the data of a class `Cls` (the input of `wpo_weak_of_potG`). -/
+def WorkPotG (ζ : ℝ → ℝ) (β T pad : ℝ) (Cls : (ℝ → Phase → ℝ) → Prop) (Cs : ℝ) : Prop :=
+  ∃ Cw C c : ℝ, 0 < Cw ∧ 0 < C ∧ 0 < c ∧ ∀ f : ℝ → Phase → ℝ, Cls f →
     ∀ (h : ℝ → Phase → ℝ) (s : ℝ → Phase → Pos), PotData T pad Cs h s → ∀ N : ℕ, 2 ≤ N →
       (productLaw f 0 N) {Z₀ : Config N | ¬ ∀ t ∈ Icc 0 T,
           |∫ u in (0 : ℝ)..t, scoreSumS s f (coreForce ζ (coreRadius β N)) u (particleFlow ζ β u Z₀)| ≤
             Cw * likelihoodScale N} ≤ ENNReal.ofReal (C * Real.exp (-c * likelihoodScale N))
+
+/-- The main work bound of a potential on the class `ChaosData` (`WorkPotG` with `Cls = ChaosData`). -/
+def WorkPot (ζ : ℝ → ℝ) (β T pad C₀ c₀ Cs : ℝ) : Prop :=
+  WorkPotG ζ β T pad (fun f => ChaosData T pad C₀ c₀ f) Cs
 
 end ChaosF

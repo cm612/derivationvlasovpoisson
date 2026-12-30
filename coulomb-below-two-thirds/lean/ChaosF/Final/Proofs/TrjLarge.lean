@@ -203,7 +203,7 @@ theorem trj_large (T pad Cf cf a : ℝ) (ha : 0 < a) (hT : 0 < T) : TrjLargeStmt
     have h2 : (⌈2 * C₁⌉₊ : ℝ) ≤ N := by exact_mod_cast (le_max_right _ _).trans hN0
     linarith
   have hNlga : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN0)
-  choose G hG using fun t : ℝ => hlga E.f hE.data N hNlga hN2 t
+  choose G hG using fun t : ℝ => hlga E.f hE.base N hNlga hN2 t
   set δ : ℝ := (N : ℝ) ^ (-(10 : ℝ)) with hδdef
   have hδpos : 0 < δ := Real.rpow_pos_of_pos hNpos _
   have hδinv : δ = (((N : ℝ)) ^ 10)⁻¹ := lrg_delta hN1

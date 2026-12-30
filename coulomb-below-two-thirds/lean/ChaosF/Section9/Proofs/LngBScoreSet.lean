@@ -1,6 +1,9 @@
 module
 
 public import ChaosF.Section9.Proofs.LngBInhData
+public import ChaosF.Section9.Proofs.LongVelBridge
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.EnvVel
 
 /-! # The fixed-set form of the signed work -/
 
@@ -30,8 +33,9 @@ lemma lngB_score_data {N : ℕ} {ζ : ℝ → ℝ} {P : Work.Pars} {A : Finset (
 lemma lngB_score_set {N : ℕ} (E : Env) (D : Block N) (A : Finset (Fin N))
     (hζ : D.ζ = E.ζ) (hβ : D.β = E.β) (ht : 0 ≤ D.tf) :
     setWork E D A = Work.ZB D.ζ (lngB_inh_par D) A (fun _ => 0) D.γ D.tf
-      (fun u z => score E.f (D.t₀ + u) z) := by
-  unfold setWork Work.ZB Work.pairs
+      (fun u z => E.s (D.t₀ + u) z) := by
+  rw [setWork_eq_vel]
+  unfold Work.ZB Work.pairs
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le ht]
   intro u hu
@@ -43,6 +47,6 @@ lemma lngB_score_set {N : ℕ} (E : Env) (D : Block N) (A : Finset (Fin N))
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [real_inner_smul_left,real_inner_comm]
-  simp only [pairScore, lngB_inh_par, Env.K, Env.ε, Block.ε, hζ, hβ]
+  simp only [pairS, lngB_inh_par, Env.K, Env.ε, Block.ε, hζ, hβ]
 
 end ChaosF.Proofs

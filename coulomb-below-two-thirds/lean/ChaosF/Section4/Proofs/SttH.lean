@@ -2,6 +2,8 @@ module
 
 public import ChaosF.Section4.Proofs.SttA
 public import ChaosF.Section4.Proofs.SttE
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 /-! # `signed_to_triple`: the shared bound of the form `H` (used by P3-P6)
 
@@ -191,11 +193,9 @@ theorem stt_Hbound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : ℝ) 
   have hrhs : 0 ≤ 2 * (|Cf| + 1) * C * charge N * powScale 1 N * ‖w‖ / max (E.ε N) ‖z.1 - z'.1‖ ^ 3 :=
     div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by positivity) hq) hp1) (norm_nonneg _))
       (pow_nonneg (hε.le.trans (le_max_left _ _)) 3)
-  have hsb (z : Phase) : ‖score E.f t z‖ ≤ |Cf| + 1 := by
-    have h := hE.data.field_score_derivatives t ht z 0 (by norm_num)
-    rw [norm_iteratedFDeriv_zero, norm_iteratedFDeriv_zero] at h
-    linarith [norm_nonneg (RepulsiveChaos.E E.f t z.1), le_abs_self Cf]
-  unfold Step.Hform
+  have hsb (z : Phase) : ‖E.s t z‖ ≤ |Cf| + 1 := by
+    linarith [hE.vel.norm_le ht z, le_abs_self Cf]
+  simp only [Step.Hform_eq_vel]
   by_cases h : ‖z.1 - z'.1‖ / stt_r E N ≤ 1
   · rw [hχ.inner _ h, sub_self, zero_mul, mul_zero, abs_zero]
     exact hrhs
@@ -204,7 +204,7 @@ theorem stt_Hbound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (pad Cf cf : ℝ) 
   have hθ := hχ.range (‖z.1 - z'.1‖ / stt_r E N)
   have hθ1 : |1 - χ (‖z.1 - z'.1‖ / stt_r E N)| ≤ 1 := abs_le.2 ⟨by linarith [hθ.2], by linarith [hθ.1]⟩
   rw [abs_mul, abs_mul, abs_of_nonneg hq]
-  have hin : |⟪score E.f t z - score E.f t z', fderiv ℝ (nearK E χ N) (z.1 - z'.1) w⟫| ≤
+  have hin : |⟪E.s t z - E.s t z', fderiv ℝ (nearK E χ N) (z.1 - z'.1) w⟫| ≤
       2 * (|Cf| + 1) * (C * powScale 1 N * ‖w‖ / max (E.ε N) ‖z.1 - z'.1‖ ^ 3) := by
     refine (abs_real_inner_le_norm _ _).trans (mul_le_mul ?_ (hD E hE N (by omega) _ w hry) (norm_nonneg _) (by positivity))
     refine (norm_sub_le _ _).trans ?_

@@ -27,10 +27,10 @@ theorem frame_stop_path_decomp {E : Env} {pad Cf cf : ℝ} (hE : E.Good pad Cf c
   let Q := fun u=>scoreSum E.f (E.K N) u (General.flow (E.K N) u Z)
   let Qn := fun u=>scoreSum E.f (nearK E χ N) u (General.flow (E.K N) u Z)
   let Qo := fun u=>scoreSum E.f (fun x=>E.K N x-nearK E χ N x) u (General.flow (E.K N) u Z)
-  have hQc : ContinuousOn Q (Icc 0 E.T) := (frame_score_paths hE.data N hn (E.K N) (E.K N) hK hKc hKo
+  have hQc : ContinuousOn Q (Icc 0 E.T) := (frame_score_paths hE.data (VelData.of_chaos hE.data) N hn (E.K N) (E.K N) hK hKc hKo
     (8*(N:ℝ)^2) (by positivity) hKb).2.1 Z
   have hQnc : ContinuousOn Qn (Icc 0 E.T) := (frame_stop_near_path hE hχ N hN Z).1
-  have hQoc : ContinuousOn Qo (Icc 0 E.T) := (frame_outer_score_paths hχ hE N hN).2.1 Z
+  have hQoc : ContinuousOn Qo (Icc 0 E.T) := (frame_outer_score_paths_of hχ hE (VelData.of_chaos hE.data) N hN).2.1 Z
   have hder := likelihood_derivative_proof hK hE.data hn
   have hL := frame_integrate_rate_error hE.data.T_pos.le hR
     (fun u=>General.likelihood (E.K N) E.f u Z)

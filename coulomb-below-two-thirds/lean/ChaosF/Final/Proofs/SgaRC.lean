@@ -16,7 +16,7 @@ namespace ChaosF
 open MeasureTheory InformationTheory Set
 open scoped ENNReal
 
-theorem sga_mu0_prob {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T)
+theorem sga_mu0_prob {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T)
     (hpad : 0 < pad) : IsProbabilityMeasure (volume.withDensity (fun z => ENNReal.ofReal (f 0 z))) := by
   have hw0 : (0 : ℝ) ∈ paddedWindow T pad := sga_win_mem hT hpad 0 ⟨le_rfl, hT.le⟩
   constructor
@@ -25,7 +25,7 @@ theorem sga_mu0_prob {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDa
       (Filter.Eventually.of_forall fun z => (hf.positive 0 hw0 z).le), (hf.probability 0 hw0).2,
     ENNReal.ofReal_one]
 
-theorem sga_mu0_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T)
+theorem sga_mu0_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T)
     (hpad : 0 < pad) (g : Phase → ℝ) (hg : Measurable g) (hgb : ∀ z : Phase, |g z| ≤ (1 + ‖z.2‖) ^ 2) :
     Integrable g (volume.withDensity (fun z => ENNReal.ofReal (f 0 z))) ∧
       ∫ z, g z ∂(volume.withDensity (fun z => ENNReal.ofReal (f 0 z))) = ∫ z, g z * f 0 z := by
@@ -45,7 +45,7 @@ theorem sga_mu0_int {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
   · rw [integral_withDensity_eq_integral_toReal_smul₀ hfm.aemeasurable hlt g]
     simp_rw [hpos, smul_eq_mul, mul_comm]
 
-theorem sga_pi_avg {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosData T pad C c f) (hT : 0 < T)
+theorem sga_pi_avg {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : BaseData T pad C c f) (hT : 0 < T)
     (hpad : 0 < pad) {N : ℕ} (hN : 1 ≤ N) (g : Phase → ℝ) (hg : Measurable g)
     (hgb : ∀ z : Phase, |g z| ≤ (1 + ‖z.2‖) ^ 2) :
     Integrable (fun Z : Config N => (N : ℝ)⁻¹ * ∑ i, g (Z i)) (productLaw f 0 N) ∧

@@ -2,6 +2,9 @@ module
 
 public import ChaosF.Section6.Proofs.PairCapFast
 public import ChaosF.Section6.Proofs.NotCandidate
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Section6.Proofs.VelBridge
+public import ChaosF.Section6.Proofs.VelBridge
 
 @[expose] public section
 
@@ -17,12 +20,9 @@ theorem frozen_coef_uniform {F : Pred} {N : ℕ} (s : ℝ) (Z : Config N)
   have hw : t ∈ paddedWindow F.E.T pad :=
     ⟨by linarith [ht.1,h.mem.1,h.ok.start,h.env.data.pad_pos],
       by linarith [ht.2,h.ok.stop,h.env.data.pad_pos]⟩
-  have hg (k : Fin N) : ‖score F.E.f t (F.path s Z k t)‖ ≤ Cf := by
-    have hh := h.env.data.field_score_derivatives t hw (F.path s Z k t) 0 (by omega)
-    simp only [norm_iteratedFDeriv_zero] at hh
-    linarith [norm_nonneg (E F.E.f t (F.path s Z k t).1)]
-  unfold Pred.coef
-  rw [norm_smul,Real.norm_of_nonneg (hP.ω.2.1 _).1]
+  have hg (k : Fin N) : ‖F.E.s t (F.path s Z k t)‖ ≤ Cf := by
+    exact h.env.vel.norm_le hw (F.path s Z k t)
+  rw [ChaosF.S6.Pred.coef_eq_vel, norm_smul,Real.norm_of_nonneg (hP.ω.2.1 _).1]
   exact (mul_le_of_le_one_left (norm_nonneg _) (hP.ω.2.1 _).2).trans
     ((norm_sub_le _ _).trans (by linarith [hg i,hg j]))
 

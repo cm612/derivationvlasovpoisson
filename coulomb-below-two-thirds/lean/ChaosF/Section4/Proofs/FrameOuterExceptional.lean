@@ -1,5 +1,7 @@
 module
 public import ChaosF.Section4.Proofs.FrameOuterLayer
+public import ChaosF.Gen.EnvVel
+public import ChaosF.Gen.KernelTime
 
 @[expose] public section
 namespace ChaosF.Proofs
@@ -13,12 +15,12 @@ theorem frame_outer_exceptional {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : En
     (hcount : ((⌈B⌉₊+1:ℕ):ℝ)≤Real.exp (likelihoodScale N))
     (htail : ∀ i : Fin (⌈B⌉₊+1), ∀ t∈Icc 0 E.T,
       productLaw E.f t N {Z | C*((i.val:ℝ)+4)*likelihoodScale N <
-        |scoreSum E.f (fun x=>E.K N x-nearK E χ N x) t Z| }≤
+        |scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) t Z| }≤
       ENNReal.ofReal (Real.exp (-((i.val:ℝ)+4)*likelihoodScale N))) :
     let p := likelihoodScale N
     let σ := General.stopTime (N:=N) (E.K N) E.f E.T (B*p)
     let L := General.likelihood (N:=N) (E.K N) E.f
-    let Q := fun t Z=>scoreSum E.f (fun x=>E.K N x-nearK E χ N x) t (General.flow (E.K N) t Z)
+    let Q := fun t Z=>scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) t (General.flow (E.K N) t Z)
     ∃ G : Set (Config N), MeasurableSet G ∧
       productLaw E.f 0 N Gᶜ≤ENNReal.ofReal (E.T*Real.exp (-p)) ∧
       ∀ Z∈G, let A := {t | t∈Icc 0 (σ Z) ∧ 4*C*(p+max 0 (L t Z))< |Q t Z| }
@@ -49,7 +51,7 @@ theorem frame_outer_exceptional {χ : ℝ→ℝ} (hχ : RadialCutoff χ) {E : En
       rw [he] at hZ'
       exact ⟨hstop.2.2.1 Z t ⟨ht.1,hZ'.2.1⟩,hZ'.2.2⟩
     exact (measure_mono hs).trans (frame_layer_union hK hE.data hn ht hB hp hC hcount
-      (scoreSum E.f (fun x=>E.K N x-nearK E χ N x) t) (fun i=>htail i t ht))
+      (scoreSumS E.s E.f (fun x=>E.K N x-nearK E χ N x) t) (fun i=>htail i t ht))
   haveI : IsProbabilityMeasure (RepulsiveChaos.markLaw E.f 0) :=
     (RepulsiveChaos.markLaw_facts hE.data.toRepulsive 0
       (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨le_rfl,hE.data.T_pos.le⟩)).1
