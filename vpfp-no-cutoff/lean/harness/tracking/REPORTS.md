@@ -168,3 +168,16 @@ proved: trkA1_all : trkA1All assembles the exact seven frozen clauses with stand
 open: S2 phase-volume preservation; A2 gradient/L²; L force-tail/lower bound; X2 encoding and moments.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 20:18 UTC Gate 1
+commit: 1d94a90901de5d2d55c86ce612c56d7b1c494f7d
+check.sh: PASS (last lines)
+  modules 103 (without private part 0), constants 1946, theorems 1224, problems 0, without source 0
+  files: 103 finished, 0 open
+  check: PASS
+proved: X2 forest leaf encoding, labelled spanning forests, tuple cardinal bounds and integer/real Z_* moments.
+proved: trkX2_Zstar_moments_proved : trkX2ZMoments exactly, with c=1,L0=1; all 56 proofs audit standard.
+open: X2 D_* component/row/speed/martingale bounds and shared-scale packaging; Z_* is no longer open.
+open: S2 phase-volume preservation; A2 gradient/L²; L force-tail/lower bound.
+changed statements: none.
+questions: none; continue the remaining independent blocks.
