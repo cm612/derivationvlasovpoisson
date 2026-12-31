@@ -285,6 +285,7 @@ public import RieszChaos.Information.Fixed
 public import RieszChaos.Information.Posterior
 public import RieszChaos.Information.ShortDenseDefs
 public import RieszChaos.Information.ShortDense
+public import RieszChaos.Information.ReferenceChoice
 public import RieszChaos.Information.VariantPowerDefs
 public import RieszChaos.Information.VariantPower
 public import RieszChaos.Soft.Conclusion
