@@ -33,3 +33,6 @@ public import ThermalChaos.Final.Sharp
 public import ThermalChaos.Final.Moving
 public import ThermalChaos.Final.Claims
 import ThermalChaos.Final.Headlines
+import ThermalChaos.Final.MotionEmpirical
+import ThermalChaos.Final.MotionEncounters
+import ThermalChaos.Final.MotionGlobal
