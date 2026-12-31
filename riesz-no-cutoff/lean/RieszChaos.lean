@@ -5,6 +5,7 @@ public import RieszChaos.Main.OverlapError
 public import RieszChaos.Variants.ZeroDensityObjects
 public import RieszChaos.ProofsB.SignCore.SgmFromGood
 public import RieszChaos.ProofsB.SignCore.CutMicroClosed
+public import RieszChaos.ProofsB.ZeroSub.ZsbCutClosed
 public import RieszChaos.Basic
 public import RieszChaos.ProofsB.VarCor.VarCorPath
 public import RieszChaos.ProofsB.DenseData.DenseLawData

@@ -2,9 +2,8 @@ module
 
 public import RieszChaos.ProofsB.Cut.CutMicroOfSign
 public import RieszChaos.ProofsB.SignCore.SgmClosed
-public import RieszChaos.ProofsB.ZeroSub.ZsbClose
 
-/-! # `lem:micro` and `cor:zero` from the transport estimate and the midpoint shells
+/-! # `lem:micro` from the transport estimate and the midpoint shells
 
 The sign lemma (`cut_signed_all`) and the good event (`mix_good_const`) are proved for every trial. What is left
 are the transport estimate `cut_transport_at` for every trial and the three midpoint inputs. -/
@@ -60,9 +59,5 @@ theorem cut_micro_symbol_closed (H : CutOpenInputs) (hmid : cut_symbol_mid_trunc
   refine ⟨C, hC, h.mono fun N hN => sSup_le ?_⟩
   rintro _ ⟨t, rfl⟩
   exact ENNReal.ofReal_le_ofReal (hN t t.property)
-
-/-- The two estimates for the mixtures which `cor:zero` needs. -/
-theorem cut_zero_closed (H : CutOpenInputs) : ZsbCutCoulomb ∧ ZsbCutSubcritical :=
-  ⟨(cut_micro_mixture_closed H).1, (cut_micro_mixture_closed H).2⟩
 
 end RieszChaos.ProofsB

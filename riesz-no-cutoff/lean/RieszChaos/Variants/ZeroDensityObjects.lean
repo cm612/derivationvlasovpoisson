@@ -8,6 +8,7 @@ public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.Variants.ZeroDensityDefs
 public import RieszChaos.ProofsB.ZeroBasis
 public import RieszChaos.Main.OverlapError
+public import RieszChaos.Main.Covariance
 
 /-! # The objects in `cor:zero`
 
