@@ -333,3 +333,7 @@ The actual full-label derivative estimate `sge_path_at` and smoothness of the te
 The 00:55 mixture hint agrees with the estimate used here, via ZsbLog on the exact mixture. For the good-row passage the 3/2 comparison in SgeWeightMajorant suffices.
 
 SgeCollapseSum proves the connected-graph sum comparison, local maxHeartbeats 500000.
+
+### 01:01 UTC — uniform label estimate and recheck
+
+`sge_path_trial_all` is proved for all orders through J and all n, including n = 0, with constants preceding N. SgeCollapse and SgeCollapseHull give the κ/2 to κ comparison with the gain when at least two blocks occur. The 123 Sge modules preceding SgePathTrial were rebuilt together on the merged definitions. All 233 axiom printouts (including definitions) contain only propext, Classical.choice, Quot.sound. The concrete trial wrappers still await their cold Cut closure.
