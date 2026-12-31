@@ -7397,3 +7397,11 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 
 - Eight members, 1200 shared calls, 300 minutes. Remaining targets: `M7BackgroundStepComparison` under `SgcPath`, and `M7BackgroundStepIdentity`/`M7TestedStepIdentity` with the exact clamped-flow hypothesis of every CutTrial. No arbitrary-flow identity claim is permitted.
 - Reuses the integrated tested comparison and recovered Ts/integral-update/config-differentiability sources. Final goal is to instantiate the accepted recurrence packages without changing their statements. Small targeted builds only because of quota; B-III m1 and B-I `mix_good_const` continue independently.
+
+
+## 2026-12-31 — B-I `smyauq75d` ended: `mix_good_const` CLOSED
+
+- Code `24cfc1611a3c15970ab2e8e6f95366a6a143bd89`: 11 `MixGoodConst*` modules and root exports. `RieszChaos.ProofsB.mix_good_const` proves the exact arbitrary-`c>0`, arbitrary-`A>0` bound eventually in N and uniformly in `s∈[0,D.T]`; `mix_good_row_compat` recovers the accepted c=1 statement.
+- Both regimes are covered. The proof scales every target to `lam*predictionTarget`, generalizes all eventual cond/mix-bias, Bernstein/deviation and deterministic assembly statements, and uses `d/lam` in the existing positive-gap estimates. Fixed-c losses are absorbed by the N^κ margins; the exponential rate remains `exp(-N^predDelta)`. No total variation, c restriction or stronger trial hypothesis is used.
+- Checks: all 11 modules rebuilt independently and in production with both strict options; all 32 exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`. No sorry/custom axioms/native_decide/unsafe/blanket imports; only declaration-local heartbeat 600000; every file <450 lines; production collision scan clean. The all-N measurability/product-law toolkit treats N=0 correctly. No full-root build was run; targeted production builds and audits are the completed checks.
+- B-III `smyaqmmil` exhausted its 1200-call budget. Both m1 and m2 submissions were rejected because supporting files still used the obsolete three-conjunct mixture-regime pattern; neither is integrated. Their five targets (m1_good_meas, two m3 fields, m4_bad_bound, m5_tail_bound) require a corrected continuation, using `mix_good_row`/`mix_good_const` now available.
