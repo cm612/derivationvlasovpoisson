@@ -78,3 +78,16 @@ open: A2 full convolution gradient identity, actual L² second-Riesz bound, weak
 open: S2 C¹/volume/full flow; A1 Newton/balls; L final lower/moment; X2 Z_*/D_* moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:27 UTC Gate 1
+commit: a879e9bed9bdfa59e8eca72d6e9a4ae96aa7e50b
+check.sh: PASS (last lines)
+  modules 84 (without private part 0), constants 1672, theorems 991, problems 0, without source 0
+  files: 84 finished, 0 open
+  check: PASS
+proved: A1 radial density/potential formulas, coordinate field integral, averaged field with 0≤θ≤1, exterior identity and potential derivative.
+proved: all 44 new A1 proofs compile and audit to the three standard axioms.
+open: A1 actual g≥0, A=-∇g and norm bound, plus both frozen ball-average statements and trkA1All.
+open: S2 C¹/volume/full flow; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 Z_*/D_* moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
