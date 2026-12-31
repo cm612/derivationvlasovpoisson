@@ -349,3 +349,7 @@ The Sgm coordinate map and its path derivatives, sge_mark_endpoint, and the equa
 ### 01:11 UTC — I1 closed
 
 Import RieszChaos.ProofsB.SignCore.SgeNbhd for sge_nbhd (D : CutTrial) : sgm_nbhd D. No extra hypothesis. The weight upper and lower bounds and the symbol scaling for trial paths also compile.
+
+### 01:12 UTC — S-2 closed
+
+Import RieszChaos.ProofsB.SignCore.SgePathFinal for sge_path_target (D : CutTrial) : SgePathTarget D. No extra hypothesis. The definition SgePathTarget is in the module of the same name. For each r ≤ 64, derivative cutoff J and iteration count n, m₀ precedes κ, the mark exponents, neighbourhood, N₀ and C. All later predictions use those same constants. Both tested labels are covered. Any mixed derivative involving another block gains N^(-κ/2). The S-4 assembly sge_factor_of_bounds now needs only symbol estimates after applying sge_path_target and sge_nbhd.
