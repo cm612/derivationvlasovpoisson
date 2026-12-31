@@ -55,6 +55,8 @@ public import RieszChaos.ProofsB.S3.GoodInputsS2
 public import RieszChaos.ProofsB.S3.GoodRowMain
 public import RieszChaos.ProofsB.S3.GoodRowUniform
 public import RieszChaos.ProofsB.S3.MixGoodMain
+public import RieszChaos.ProofsB.S3.MixGoodConstMain
+public import RieszChaos.ProofsB.S3.MixGoodConstMeas
 public import RieszChaos.ProofsB.S3.MixAdapters.MixSummary
 public import RieszChaos.ProofsB.S3.MixAdapters.MixMoments
 public import RieszChaos.ProofsB.S3.MixAdapters.MixForceVariance
