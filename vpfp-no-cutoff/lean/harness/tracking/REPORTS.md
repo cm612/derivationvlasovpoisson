@@ -270,3 +270,16 @@ open: X2 actual component-size moment conversion, reference speed, martingales a
 open: L time-zero continuity and exact unconditional trkLAll; A2 weak-(1,1), interpolation and duality.
 changed statements: none; no component-moment or D_* completion is claimed.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 22:36 UTC Gate 1
+commit: 5b36a1eca4bfcf0e99a6304420ba212c812ce37d
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 158 (without private part 0), constants 2598, theorems 1819, problems 0, without source 0
+  files: 158 finished, 0 open
+  check: PASS
+proved: X2 small-scale exponential component tail and maximal-component L^r/lpNorm bounds with C_r log(e+N).
+proved: all 21 new declarations independently rebuilt and audited to the three standard axioms; m5 accepted.
+open: X2 reference speed, both martingale terms and shared D_* packaging; component-size moment is closed.
+open: L time-zero continuity and exact unconditional trkLAll; A2 weak-(1,1), interpolation and duality.
+changed statements: none; the frozen Statements.lean hash is unchanged.
+questions: none; continue the remaining independent blocks.
