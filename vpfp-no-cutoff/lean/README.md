@@ -20,6 +20,10 @@ only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 * `Remark3ForwardClaim`: hence the forward equation converges to `h` in total variation, for `k = o(N^{8/25})`;
 * `ForwardRangeClaim`: the forward equation in the range `k = o(N^{1/3})`.
 
+The library also proves the estimates of the companion note for one and the same stopping time: its probability, the shell bound,
+the `r^{-4}` occupation bound of close pairs and the expected number of active labels (`occupation_shell_claim`,
+[`Endgame/OccupationShell.lean`](VPFPChaos/Endgame/OccupationShell.lean)).
+
 ## What is not formalised
 
 The smoothness of the limit for `t > 0`, and that the constants are computable; neither is used in the proofs. In Remark 3 the class of

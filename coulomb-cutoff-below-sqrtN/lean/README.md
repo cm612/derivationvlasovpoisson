@@ -14,6 +14,10 @@ the remarks and the sharpness results of the long manuscript are in
 [`Long/S1Intro`](CoulombCutoff/Long/S1Intro) and [`Long/S6Visits`](CoulombCutoff/Long/S6Visits), and
 [`Long/NonVacuity.lean`](CoulombCutoff/Long/NonVacuity.lean) proves that their hypotheses can be satisfied.
 
+Further consequences: the limit of the number of encounters (`encounterCountLimit_holds`) and the convergence of the fluctuations on path
+space (`fluctuationPathLimit_holds`) for the short datum, in [`Long/Consequences`](CoulombCutoff/Long/Consequences), and the bump density as a
+long datum (`bump_isLongDatum`, [`Long/S1Intro/BumpDatum.lean`](CoulombCutoff/Long/S1Intro/BumpDatum.lean)).
+
 [`Challenge.lean`](Challenge.lean) states the short main result with Mathlib's notions and sixteen definitions, without
 importing the library; it ends with a deliberate `sorry`. [`Solution.lean`](Solution.lean) proves that same statement
 (`scripts/check-solution-text.py` compares the two texts). So one file is enough to see what is claimed.

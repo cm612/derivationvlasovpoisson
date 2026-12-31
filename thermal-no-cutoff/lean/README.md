@@ -22,7 +22,10 @@ The theorem `ThermalChaos.thermal_claims` ([`Final/Claims.lean`](ThermalChaos/Fi
 | The order `N^{-1/3}` is attained by the acceleration term (Remark `rem:sharp`) | `SharpClaim` |
 
 The library also contains the statement that for attraction the Gibbs measure has infinite mass
-(`attractive_gibbs_diverges`, [`Final/Divergence.lean`](ThermalChaos/Final/Divergence.lean)).
+(`attractive_gibbs_diverges`, [`Final/Divergence.lean`](ThermalChaos/Final/Divergence.lean)), and three more
+results for the moving profiles of Remark `rem:motion`, uniform in the profile: no encounter at distance `o(1/N)` and `o(N^{-1/2})`
+(`moving_encounters`), the empirical measure on trajectories (`moving_empirical`), and global existence almost surely for repulsion
+(`moving_global`), in `Final/MotionEncounters.lean`, `MotionEmpirical.lean` and `MotionGlobal.lean`.
 
 [`Challenge.lean`](Challenge.lean) states the claims with Mathlib's notions, without importing the library; it ends with a
 deliberate `sorry`. The line-by-line audit of the paper is in [`harness/AUDIT-TEX.md`](harness/AUDIT-TEX.md), the choices made in

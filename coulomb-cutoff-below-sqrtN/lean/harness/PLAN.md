@@ -274,7 +274,7 @@ H first: rev4 §4 (averaging, Prop 3 assembly), §3 (Lemma 4, eq:force, eq:disjo
 | B.1.3 | Remark 2(ii) (entropy ≲ N^{α+ν}) | `remark2ii_entropy` | CoulombCutoff/Long/S1Intro/Remark2ii.lean | B.2.12 | `klDiv` | M | sketch only |
 | B.1.4 | Theorem 3 (theo:visits) | `VisitsStatement`, `visits_holds` | CoulombCutoff/Long/S1Intro/Visits.lean | B.6.1, B.6.2, B.6.3, B.6.4, B.6.5, B.6.6 | none | H | paper §6.1; Q14, Q15, Q39; outer-measure reading (D3) |
 | B.1.5 | Theorem 4 (theo:fluct) | `FluctStatement`, `fluct_holds` | CoulombCutoff/Long/S1Intro/Fluct.lean | B.7.1, B.7.3, B.7.5, B.7.6, B.7.7, B.1.10, B.I7.1, B.I7.2, B.I7.3, B.I7.4 | none | H | paper §7; Q26; limit covariance identification only sketched |
-| B.1.6 | eq:data examples (R3.1.1) | `gaussian_isLongDatum`, `positive_isLongDatum` | CoulombCutoff/Long/S1Intro/DataExamples.lean | A.Set.12, A.Set.13 | none | L | only W=f_in (positive) and Gaussians; bump dropped: Q4, D9 |
+| B.1.6 | eq:data examples (R3.1.1) | `gaussian_isLongDatum`, `positive_isLongDatum` | CoulombCutoff/Long/S1Intro/DataExamples.lean | A.Set.12, A.Set.13 | none | L | only W=f_in (positive) and Gaussians; bump added on 31 December: `BumpDatum.lean` |
 | B.1.7 | sufficient condition D2 (R3.1.2) | `isLongDatum_of_decay_holder` | CoulombCutoff/Long/S1Intro/DataCriterion.lean | A.Set.12 | `HolderWith`, `Real.rpow` chain rule | H | paper sketch; Q5, Q6 |
 | B.1.8 | Theorem 1 vacuum return (step 6) | `return_from_g_to_f` | CoulombCutoff/Long/S1Intro/Vacuum.lean | B.2.2, B.2.12 | `Measure.pi` | H | paper §2.3 step 6; Q9 |
 | B.1.9 | eq:manytests (R3.1.3) | `manytests_bound` | CoulombCutoff/Long/S1Intro/ManyTests.lean | B.2.7, B.1.1 | `Finset.sum` | L | one line |
@@ -407,7 +407,7 @@ Node counts: Stage A 134 (L 32, M 65, H 37), Stage B 88 (L 8, M 25, H 55). Modul
 | D6 | S9; rev4 Thm 1; rev3 L568 | "N large" | ∀ N ≥ 2, C and C_D enlarged | bounded N trivial: TV ≤ 2, probability bound vacuous for N ≤ N₀(D) |
 | D7 | Prop 3 (prop:fixed); Q3, Q4 | "o(p)", "C independent of A, N large depending on A", ψ arbitrary | ∀A ≥ 1, ∀δ > 0, ∃N₀(A,δ), ∀N ≥ N₀: |P| ≤ δp off a set of mass e^{−Ap}, with C independent of A; C depends on ‖ψ‖_{C¹_b}; ψ arbitrary as printed, with 𝓡 built from U^Q with both centrings | quantifier reading forced by Q4; if the proof needs ψ = ∇_v log f, report STATEMENT_ISSUE |
 | D8 | Lemma 4 (lem:omit), Lemma 12; Q8, Q38 | 0 ≤ H ≤ 1, "used once", set 𝒢 chosen implicitly | H ≤ 2 allowed (constant), one statement for a finite family applied to (H, Γ); 𝒢 is an explicit function (first in a fixed ordering, maximal) | measurable choice; harmless |
-| D9 | rev3 eq:data remark (R3.1.1), Q4 | bump exp(−1/(1−|z|²)) listed as example | only positive data with W = f_in and Gaussians formalised | example removed |
+| D9 | rev3 eq:data remark (R3.1.1), Q4 | bump exp(−1/(1−|z|²)) listed as example | only positive data with W = f_in and Gaussians formalised | example removed; proved on 31 December (`bump_isLongDatum`) |
 | D10 | (eq:transfer) R4.2.7, R3.2.7; Q5 | stated for λ ≤ Bp | for every B > 0 | the paper applies it with 2B |
 | D11 | eq:force (3.3b) R4.3.6; Q16 | "for any prescribed set I" | for each fixed I, probability e^{−Ap}; the union over I handled by colouring (A.S4.21) | as in the proof |
 | D12 | R4.1.1, R4.1.2 (rev4 §1.1), Q13 | sketch with positivity | statement as a theorem for N independent Vlasov characteristics | in scope (PLAN §5), not used later |

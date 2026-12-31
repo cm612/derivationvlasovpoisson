@@ -9,6 +9,7 @@ repulsive case with cutoff `N^{-2/3+δ}` ([`Coulomb-repulsive.tex`](../Coulomb-r
 |---|---|
 | Main theorem (Theorem `I:result`) | `repulsive_main`, [`Final/Headline.lean`](RepulsiveChaos/Final/Headline.lean) |
 | Extension to all exponents `0 < σ < δ/2` of the core (remark after the theorem) | `repulsive_main_extended`, same file |
+| Convergence in total variation for `m = o(N^{5/6+δ/8})` particles, uniformly on `[0,T]` (remark after the theorem) | `repulsive_chaos`, [`Final/ChaosCorollary.lean`](RepulsiveChaos/Final/ChaosCorollary.lean) |
 | Example: the solution with datum proportional to `exp(-√(1+|x|²+|v|²))` satisfies the assumptions on some interval `[0,T]`, `T > 0`, and is not stationary there | `repulsive_example`, [`Final/ExampleHeadline.lean`](RepulsiveChaos/Final/ExampleHeadline.lean) |
 | Two particles which stay in a linear core on `[0,T]` | `linear_core_residence` |
 
