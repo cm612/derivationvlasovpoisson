@@ -156,3 +156,15 @@ open: S2 phase-volume preservation; once proved, flow and both density targets c
 open: A1 two-ball clauses; A2 gradient/L²; L force-tail/lower bound; X2 encoding and moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 20:04 UTC Gate 1
+commit: c7855c7afb06c6d0ba912686f4095db35a870ded
+check.sh: PASS (last lines)
+  modules 97 (without private part 0), constants 1807, theorems 1121, problems 0, without source 0
+  files: 97 finished, 0 open
+  check: PASS
+proved: A1 complete; two-ball convolution/radial-density and both pair-average clauses accepted by verdict.
+proved: trkA1_all : trkA1All assembles the exact seven frozen clauses with standard axioms only.
+open: S2 phase-volume preservation; A2 gradient/L²; L force-tail/lower bound; X2 encoding and moments.
+changed statements: none.
+questions: none; continue the remaining independent blocks.
