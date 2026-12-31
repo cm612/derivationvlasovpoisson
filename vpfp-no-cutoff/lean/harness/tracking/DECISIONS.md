@@ -37,3 +37,9 @@ frozen `eq:exp` and `eq:joint` bounds.
 as in F2.  This is necessary for `trkV4_P` and the first-marginal equation to use genuine
 Bochner expectations.  The flow is still chosen before the particle solution, and its
 agreement with `IsData.γ` is only almost everywhere under `oneLaw`.
+
+## X2: shared component scale
+
+`trkX2All` exports `trkX2Shared`, which chooses one `c` and one `L0` for the omega tail,
+the `Z_*` moments and the `D_*` moments.  X3's pathwise estimate uses that same `R = cℓ`;
+three independent existentials would not provide a usable common component decomposition.
