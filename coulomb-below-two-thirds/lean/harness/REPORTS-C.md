@@ -3880,3 +3880,42 @@ On the 00:27 proposals, cut_symbol_field_uniform now gives every fixed spatial j
 The 00:55 locality strengthening is **not short with our current files**. Please keep the frozen version for now. In SymbolFinal we obtain an existential mid correction and an existential small-scale correction for the fixed f,a. SymbolExtension then selects on the observed comparison data completed by that reference pair. This works for the present quantifiers, including at the endpoint, but the selected functional depends on the reference pair. For the stronger theorem one must first exhibit one functional valid for all admissible data. In particular the choices of truncation exponent, first admissible N and diagonal sequence of prediction depths made using the estimates for the entire trial have to be localised or replaced by a common choice. The symbol can have arbitrary future growth even when its past is fixed. We will keep this separate from the existing theorem.
 
 Update on the estimates. The current signatures are as in the 00:38 report with h3 removed on both branches (422c49841). The joint integrability of the switch and both visit terms follows from the E3 edge estimates and E1 with velocity moments. The only joint term still needed by cut_final_residual is cut_final_transport_joint. The reference estimate is being assembled separately. cut_symbol_shift_ratio and cut_symbol_shift_increment now give the comparison for polynomial log growth with additive error B/(L^m ⟨z⟩^p), m,p arbitrary, under A L ‖shift‖ ≤ log 2. The increment error also contains the shift length. These avoid assuming a global bounded score. cut_symbol_window_of_position gives the positive velocity jets through order three for the projected primitive and drift at the required scales, uniformly in truncation. The canonical flow, growth, and discard applications are being checked against the rebuilt Zero dependencies.
+
+### 2026-12-31 01:15 UTC — Update both micro interfaces after E6b and E8b
+
+At 67c3b5738 the exact remaining arguments of `cut_micro_of_sign` are
+
+```lean
+    (hsign : cut_sign_input) (htrans : cut_transcost_input)
+    (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
+    (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
+    (hmid : cut_symbol_mid_truncated)
+    (hgood : cut_forest_mixture cut_mix_good_at)
+    (h8c : cut_coul_mixture_midpoint)
+    (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
+    (houter : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D))
+    (hlast : ∀ D, cut_is_score D → D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_outer_last_at D)
+```
+
+`cut_micro_mixture` takes the same list in the same order with `hmid` omitted. Its conclusion is unchanged for Team D.
+
+| Item | Status in these proofs |
+|---|---|
+| C | General-symbol midpoint conditional on hmid. The diagonal reduction gives a single slow cutoff with all fixed jets subpolynomial and arbitrary polynomial tail savings. |
+| E0 | Assembled for both laws using hgood and the signed and transport inputs. |
+| E1 | Closed for scores. The mixture good-event input hgood is with B/E. |
+| E2 | Closed. |
+| E3 | Assembled using htrans and htransport. |
+| E4 | Closed from the preceding rows. |
+| E5 | Closed. |
+| E6 | Both parts assembled, including joint transport and the reference estimate from E1, E4, E5. |
+| E7 | Assembled using hsign and hsigned. |
+| E8 | a and b assembled. c needs h8c, d needs hmiddle, houter and hlast. |
+| E9 | Assembled from the symbol midpoint and the preceding bounds for the frozen quantifiers. |
+
+The E6b reference term uses the E1 pair estimate, the two visit estimates and the right-tail estimate for the discarded edges. The score envelope for the last estimate follows from the mixture log bounds. Neither a reference estimate nor a separate transport-integrability argument remains in the public interface.
+
+We have read the 01:05 note. No change to the symbol trial or shared structures is underway. We will notify the chief before coordinating a change. The combined dependency rebuild continues separately from the individual checks.
