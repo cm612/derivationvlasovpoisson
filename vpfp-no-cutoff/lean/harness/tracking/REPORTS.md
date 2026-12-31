@@ -11,3 +11,18 @@ changed statements: S1 uses I.K=(n/N)•kC; S2 adds C¹/time measurability and M
 changed statements: F2 uses A2's distributional DK; H4 quantifies comparison inputs over all k'.
 changed statements: X2 shares c,L0; V4 requires aemeasurable terminal positions. See DECISIONS.md.
 questions: none; continue the independent proof blocks without waiting.
+
+## 2026-12-31 17:49 UTC Gate 1
+commit: b3ce73aa0a37ee0a7fccd6aa6d200b9e662a0c0a
+check.sh: PASS (last lines)
+  modules 45 (without private part 0), constants 1165, theorems 539, problems 0, without source 0
+  files: 45 finished, 0 open
+  check: PASS
+proved: interfaces+Assembly; S1 compatibility, nu-zero energy and global existence, path selection.
+proved: S2 local/global Carathéodory flow and Grönwall; A1 mollifier/cylinder; A2 basic/kernel identities.
+proved: H1 auxiliary bounds and pointwise increment; L basic/time-zero force reduction; X2 omega tail/kernel majorant.
+open: S1 positive existence/collision-free product and path laws; S2 C¹, volume and spatial densities.
+open: A1 Newton/ball averages; A2 L², weak-(1,1), interpolation; X2 Z_* and D_* moments; H1 full energy.
+open: L lower bound and infinite moment. Gate 1 is not ready.
+changed statements: H1 weak source integral parenthesized to exclude flux from the source integrand.
+questions: none; continue with focused proof packages.
