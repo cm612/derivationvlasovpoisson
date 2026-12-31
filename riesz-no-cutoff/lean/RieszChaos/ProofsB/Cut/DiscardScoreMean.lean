@@ -8,8 +8,12 @@ namespace RieszChaos.ProofsB
 open MeasureTheory Set
 open scoped ENNReal InnerProductSpace
 
-theorem cut_discard_score_mean (D : CutTrial) (hD : cut_is_score D) (N : ℕ)
+theorem cut_discard_score_mean_of_centring (D : CutTrial) (N : ℕ)
     (hN : 1 ≤ N) (s : ℝ) (hs : s ∈ Icc 0 D.T) (hR₁ : 2 * signRstar D.row N ≤ 1)
+    {L : ℝ} (hL : 0 ≤ L) (hL' : ∀ z, ‖D.a N s z‖ ≤ L)
+    (hcentre : ∀ {G : Pos → Pos}, Measurable G →
+      Integrable (fun x : Pos => ‖G x‖ * (1+‖x‖)^(-(4:ℝ))) →
+      ∫ z : Phase, ⟪D.a N s z,G z.1⟫_ℝ ∂vlasovMeasure (D.F N) s = 0)
     {W : Pos → ℝ≥0∞} (hW : Measurable W)
     (hd : ∀ z, ENNReal.ofReal (D.F N s z) ≤ W (velocity z))
     {C : ℝ} (hC : 0 ≤ C) (hWint : (∫⁻ v : Pos, W v) ≤ ENNReal.ofReal C) :
@@ -43,9 +47,6 @@ theorem cut_discard_score_mean (D : CutTrial) (hD : cut_is_score D) (N : ℕ)
     (ha.comp measurable_fst).inner (hjm.comp
       ((measurable_fst.comp measurable_fst).sub (measurable_fst.comp measurable_snd)))
   let _ : IsProbabilityMeasure μ := D.prob N hN s hs'
-  have hb := hD.1.toBaseProfile
-  obtain ⟨L,hL,hLb⟩ := hb.score_boundedLipschitz.bounded
-  have hL' (z : Phase) : ‖D.a N s z‖ ≤ L := by rw [hD.2.2 N]; exact hLb s hs' z
   have hd₀ : 0 ≤ d := by
     dsimp [d]
     rcases D.hrow with hh | hh <;> norm_num [hh, scalesRowSubcritical, scalesRowCoulomb]
@@ -86,9 +87,7 @@ theorem cut_discard_score_mean (D : CutTrial) (hD : cut_is_score D) (N : ℕ)
         (ae_of_all _ fun x => ?_)
       rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (Real.rpow_nonneg (by positivity) _))]
       exact mul_le_mul_of_nonneg_right (hjb _) (Real.rpow_nonneg (by positivity) _)
-    unfold μ H
-    rw [hD.2.1 N, hD.2.2 N]
-    exact RieszChaos.Proofs.pr_velocity_centring hb.toC2 hs' hGm hG
+    exact hcentre hGm hG
   have heq (z w : Phase) : cut_discard_outer D N s z w = H z w + H w z := by
     dsimp [H]
     rw [show position w - position z = -(position z - position w) by abel,
@@ -110,5 +109,23 @@ theorem cut_discard_score_mean (D : CutTrial) (hD : cut_is_score D) (N : ℕ)
       ∫ w, ∫ z, H z w ∂μ ∂μ := integral_prod _ hswap
   rw [hsum,hleft,hright]
   simp_rw [hzero, integral_zero, add_zero]
+
+
+theorem cut_discard_score_mean (D : CutTrial) (hD : cut_is_score D) (N : ℕ)
+    (hN : 1 ≤ N) (s : ℝ) (hs : s ∈ Icc 0 D.T) (hR₁ : 2 * signRstar D.row N ≤ 1)
+    {W : Pos → ℝ≥0∞} (hW : Measurable W)
+    (hd : ∀ z, ENNReal.ofReal (D.F N s z) ≤ W (velocity z))
+    {C : ℝ} (hC : 0 ≤ C) (hWint : (∫⁻ v : Pos, W v) ≤ ENNReal.ofReal C) :
+    let μ := vlasovMeasure (D.F N) s
+    ∫ z, (∫ w, cut_discard_outer D N s z w ∂μ) ∂μ = 0 := by
+  obtain ⟨L,hL,hLb⟩ := hD.1.toBaseProfile.score_boundedLipschitz.bounded
+  refine cut_discard_score_mean_of_centring D N hN s hs hR₁ hL ?_ ?_ hW hd hC hWint
+  · intro z
+    rw [hD.2.2 N]
+    exact hLb s (profileTimeInterval_subset hs) z
+  · intro G hGm hG
+    rw [hD.2.1 N,hD.2.2 N]
+    exact RieszChaos.Proofs.pr_velocity_centring hD.1.toBaseProfile.toC2
+      (profileTimeInterval_subset hs) hGm hG
 
 end RieszChaos.ProofsB

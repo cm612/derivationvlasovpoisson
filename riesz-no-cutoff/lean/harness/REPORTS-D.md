@@ -246,3 +246,54 @@ via the HS rate C(2R)^(β−α) for α < β < 2. D-5 `zsc_trace_row_bounds`,
 `zsc_trace_fixedR` and `zsc_trace_fixedR_modulus` give the needed fixed-R
 estimates. We are constructing a measurable centred reference evolution
 for f to instantiate these results. No changes to `ZsbRegular`.
+
+## 2026-12-31 00:08 UTC — corollary reduced, sign work started
+
+Proof head 3846a6037, accepted on main per 23:39 orders. The report
+update at 23:05 was interrupted by an execution environment reset.
+All 195 ZeroSub modules built. The audit covered 497 theorems and lemmas
+including private helpers, with only propext, Classical.choice and
+Quot.sound. No new heartbeat overrides. No contradiction of the TeX.
+
+| Job | Status | Result |
+|---|---|---|
+| D-1 | Closed | `zsb_kernel_limit` for 1 < α < 2, including fixed-R scalar convergence through T+1 and a common reference evolution |
+| D-2 | Closed | `zsb_backward`, unchanged `ZsbRegular` |
+| D-3 | Cancelled | No shell input |
+| D-4 | Chief's writers | `ZsbPairs`, stopped approximation given the backward and microscopic hypotheses |
+| D-5 | Closed | `zsb_clt` with all reference and covariance inputs proved |
+| D-6 | Closed | `zst_projection_mixture`, stopped field and projection implication |
+| TV, mutual contiguity, process | Conditional | `ZsbPairs` and `ZsbCutSubcritical` |
+| Overlap | Conditional | `ZsbCutCoulomb` |
+
+`ZsbConclusion` gives the four separate results. `ZsbFinal.zsb_corollary_reduced`
+(file ZsbFinal, namespace RieszChaos.ProofsB) supplies four of the seven
+hypotheses of `zsb_corollary`. Only `ZsbPairs`, `ZsbCutCoulomb` and
+`ZsbCutSubcritical` remain. The last now matches the wider
+`cut_upper_family` on main. The chief will integrate the frozen files.
+Note that ZerRed currently imports Variants.ZeroDensity directly.
+
+Following the 23:39 and 23:47 orders, copied the planned definitions
+into SgqDefs and SgwDefs. Both compile. S-1 and both parts of S-2
+are active. S-3 to S-5 follow in rotation. G1–G4 and Q6 are reserved
+for the chief. The fine row has only N^(-κ) to spare, so κ′ must
+be smaller than κ.
+
+## 00:21 UTC — first analytic interfaces
+
+S-1 `sge_block_edge` gives the block row bound N^(-(κ−κ′)/2)
+for 0 < κ′ < κ on the good event. Neighbourhood transfer remains.
+S-2 has the scaled independent seed, ordered directional chain rule,
+time integration, G1–G4 conditional update and restricted neighbour sum.
+S-3 `sge_data` produces the entire `SgqData` structure conditional on
+Q6, weights, diagonal and off-diagonal estimates, and directional bounds
+for endpoints, density and log determinant. The first interpolation lemma
+is `sge_chain_point`. S-4 has started. S-5 is queued in rotation.
+Local heartbeat settings in SgeStepInputs and SgeStepUpdate are 600000
+and 700000 respectively. No change to the shared definitions.
+
+### 00:27 UTC — S-2 shared statement
+
+For the two consumers S-3 and S-4 the precise target is `SgePathTarget D` in `SgePathTarget.lean` (build pending). For r ≤ 64, J,n fixed, m ≥ m₀(r,J,n), sufficiently small κ,δ₀,δ in that order and all large N, each left or right scaled endpoint path P = `sgeMarkPath n p e k` is smooth on sgmU and
+‖∂ₐ P(x)‖ ≤ C · (1 if all aᵢ are in e, else N^(-κ/2)) · sgmW κ m p ({e} ∪ labels(a)) x
+for 1 ≤ |a| ≤ J. C and N₀ precede p,e,k,x and a. Use J=M+1 for the matrix, higher J for interpolation. The underlying induction uses κ/2. This remains a target. One force update with the actual scales, the S5 integral limit, the symbol composition estimate and the mixed interpolation inequality are proved. Local maxHeartbeats 400000 in SgePathCompare and 790000 in SgeDetIntegral and SgeDetLimit. Merged the canonical definitions from main. S-5 stopped.
