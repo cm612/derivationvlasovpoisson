@@ -81,7 +81,7 @@ def trkH1All : Prop :=
             + ((q : ℝ) / 2) * ∑ i : Fin k,
                 ‖gradient (fun v => Real.log (w u (Function.update z i ((z i).1, v)))) (z i).2‖ ^ 2
             - (q : ℝ) * Wf u z))
-        + ∫ z, (q : ℝ) * g u z ^ (q - 1) * S u z * w u z
+        + (∫ z, (q : ℝ) * g u z ^ (q - 1) * S u z * w u z)
         + ((q : ℝ) * ((q : ℝ) - 1) / (2 * σ) + (q : ℝ) / 2) * ∑ i : Fin k,
             ∫ z, g u z ^ (q - 2) * ‖J u i z‖ ^ 2 * w u z)
 

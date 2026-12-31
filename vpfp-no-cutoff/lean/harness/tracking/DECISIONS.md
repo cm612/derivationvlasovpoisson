@@ -51,3 +51,13 @@ parentheses Lean absorbs `∑ i, ...` into the source integrand; then `S=0`, `g=
 flux with nonzero velocity divergence satisfy the malformed weak predicate but violate the
 required mollified inequality.  The correction restores the paper's intended sum of the
 source integral and the flux integrals, and leaves every other H1 formula unchanged.
+
+## H1: parenthesize the source integral in the energy conclusion
+
+The conclusion of `trkH1All` now writes `(∫ z, q * g^(q-1) * S * w)` before the
+quadratic-flux term.  Without these parentheses the latter is a constant added to the source
+integrand.  On the infinite-measure phase space a nonzero constant makes that Bochner
+integral non-integrable and hence zero in Lean, so the malformed conclusion can discard the
+positive flux term needed in the energy estimate.  The correction is the unique parsing
+change matching the separate source and flux terms in the mollified inequality and the
+paper (TeX 329--345); no hypothesis, coefficient or quantifier is changed.
