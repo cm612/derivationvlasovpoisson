@@ -362,3 +362,16 @@ open: A2 actual weak-(1,1), r=2/final C*r assembly and trkA2All.
 open: X2 mesh-MGF/path-continuity inputs and final shared D_* theorem.
 changed statements: none; weak-(1,1) remains an explicit hypothesis and frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:39 UTC Gate 1
+commit: ea19df394da27d2271a696a19d3210d5a5bb92e2
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 210 (without private part 0), constants 3203, theorems 2366, problems 0, without source 0
+  files: 210 finished, 0 open
+  check: PASS
+proved: A2 unconditional r=2, linear-in-r smooth/measurable r≥3 estimates, and exact conditional trkA2All assembly.
+proved: all eight declarations audited standard, including instantiated trkA2All_of_weak_near2; m4 accepted.
+open: A2 only uniform weak-(1,1) and the uniform strong Lp bound on 3/2≤p<2 remain before trkA2All.
+open: X2 mesh-MGF/path-continuity inputs and final shared D_* theorem.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
