@@ -310,3 +310,16 @@ open: X2 only the two martingale PartBounds and final shared D_* assembly remain
 open: A2 dyadic Calderón–Zygmund decomposition/weak-(1,1), then interpolation and duality; no weak-(1,1) claim yet.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:08 UTC Gate 1
+commit: bef60ba9e820c67bea772b64c1a744cb54600671
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 182 (without private part 0), constants 2975, theorems 2157, problems 0, without source 0
+  files: 182 finished, 0 open
+  check: PASS
+proved: X2 conditional Doob/Gaussian/dyadic supremum and carré-du-champ estimates, with measurable martingale majorants.
+proved: all 98 new declarations independently rebuilt and audited to standard axioms; m7 accepted conditionally.
+open: X2 requires trkX2_MartMeshHyp and a.e. continuity for both martingales, then final PartBound/shared-D assembly.
+open: A2 dyadic weak-(1,1), interpolation and duality; the package does not close X2 or A2.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
