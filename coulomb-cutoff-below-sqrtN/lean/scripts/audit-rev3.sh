@@ -30,6 +30,9 @@ CoulombCutoff.remark9_upper
 CoulombCutoff.remark9_lower
 CoulombCutoff.remark9_lln
 CoulombCutoff.fournierGuillin_W1
+CoulombCutoff.encounterCountLimit_holds
+CoulombCutoff.fluctuationPathLimit_holds
+CoulombCutoff.bump_isLongDatum
 LIST
 
 {
