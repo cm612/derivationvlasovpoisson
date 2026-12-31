@@ -7411,3 +7411,11 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 
 - Eight members, 1200 shared calls, 300 minutes. Targets: exact `m1_good_meas`, both m3 LT fields, `m4_bad_bound`, and `m5_tail_bound` for arbitrary CutTrial, reusing the exhausted CutM1/CutBIII sources. m4 may consume the now-proved `mix_good_row`; no mixture-good hypothesis is allowed on m1/m3/m5.
 - All obsolete three-conjunct regime patterns must be repaired branch-neutrally and every submission rebuilt from current source with strict options, full axiom and collision audits. m1/m3 analytic repair, m4/m5 crude-tail repair, independent verification, structure assembly, statement audit and integration preparation are split by direction. B-II continuation and B-IV's general-D remainder remain separate.
+
+
+## 2026-12-31 — B-II background comparison CLOSED under `SgcPath`
+
+- Code `42877c7abb1daad8c96f5902dd7fd04c7f41ec2b`: integrated `M7CompareLval`, `M7BackgroundClose`, and `M7BackgroundComparison`. `m7BackgroundStepComparison_eventually` proves the exact predicate eventually in N, uniformly in `s∈[0,T]`, on `PredictionGoodRow 1`, for every iterate and every `i,j` (including `i=j`), with constants 9, 3/4, 5/4, 1/4 unchanged.
+- The proof establishes stationary closeness of every background iterate: fine at `t=n`, coarse otherwise, using coarse/coarse, fine/coarse and coarse/fine update cases. Arbitrary-lval comparison plus the public target/ratio tendsto bounds handles the three scale conversions. No F, a, positivity, score, BaseProfile or arbitrary-flow extension is assumed.
+- Checks: all three modules rebuilt independently and in production with strict options. `StatementCheck`, `AxiomsCheck` and the direct adapter into `m7BackgroundSteps_eventually` pass in a production-only environment. All three exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`; no forbidden constructs, heartbeat overrides or collisions; all files <450 lines. No full-root build was run.
+- Status: tested and background comparison predicates are now closed. The only remaining B-II inputs are `M7BackgroundStepIdentity` and `M7TestedStepIdentity` with the required clamped-flow hypothesis; `smyavehl7` continues them.
