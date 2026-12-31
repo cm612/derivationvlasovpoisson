@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetN4Uniform
 public import RieszChaos.ProofsB.Cut.MixShiftPart
@@ -77,7 +78,7 @@ theorem cut_mix_E2_U (D : CutTrial)
   have heV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>
       midShiftedEval N A g (fun i _ k=>U i k) false (X i) (X j) (X k)) := by
     funext X
-    exact (mid_E2_U_eval D.α D.T (D.F N) D.flow.Φ D.χ a s X).trans (by simp only [midShiftedEval,Bool.false_eq_true,if_false,sub_zero,one_div]; rfl)
+    exact (cut_mix_E2_U_eval D a s X).trans (by simp only [midShiftedEval,Bool.false_eq_true,if_false,sub_zero,one_div]; rfl)
   obtain ⟨hVm,hVI,hV2⟩ := heV.symm ▸ mid_shifted_U_fixed (μ:=productLaw (D.F N) s N)
     g A U hgm hAm hUm hP (by positivity : 0≤2*a.c N^(-D.α)) hgb hUb
   have H := hN4 z hz s hs (fun _=>1) measurable_const (fun _ _=>by norm_num) 1 ⟨zero_le_one,le_rfl⟩

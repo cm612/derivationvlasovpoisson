@@ -39,8 +39,8 @@ theorem cut_mix_complement_part_of_N7 (D : CutTrial) {K : Set ℝ} {sc : ℝ →
   let A := n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ
   let I := midInnerForce D.α (a.e N) μ
   let O := midOuterForce D.α (a.e N) μ
-  let V := cut_mix_ComplementInner D a s sourceJ
-  let W := cut_mix_ComplementOuter D a s sourceJ
+  let V := cut_mix_ComplementInner (N:=N) D a s sourceJ
+  let W := cut_mix_ComplementOuter (N:=N) D a s sourceJ
   have hAm : Measurable (Function.uncurry A) := cut_mix_shift_A_meas D hm hN hc hcB hν hL.le hL1 hs
   obtain ⟨hIm,hOm⟩ := mid_force_split_measurable D.α (a.e N) μ
   obtain ⟨hVm,hWm⟩ := cut_mix_complement_measurable (N:=N) sourceJ A g I O hAm hgm hIm hOm

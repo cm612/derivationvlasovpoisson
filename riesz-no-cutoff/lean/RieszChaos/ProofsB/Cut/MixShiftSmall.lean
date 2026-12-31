@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftSmallSums
 @[expose] public section
@@ -54,8 +55,8 @@ theorem cut_mix_shift_small (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScale
   have hVm : Measurable (fun X : Config N=>V X) := by
     have hE (X : Config N) : V X=((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g (fun i _ k=>U i k) true (X i) (X j) (X k)) := by
       cases slow
-      · exact (mid_E2_small_eval Lw.α Lw.T (Lw.F N) Lw.flow.Φ Lw.χ a s X).1
-      · exact (mid_E2_small_eval Lw.α Lw.T (Lw.F N) Lw.flow.Φ Lw.χ a s X).2
+      · exact (cut_mix_E2_small_eval Lw a s X).1
+      · exact (cut_mix_E2_small_eval Lw a s X).2
     simp_rw [hE]
     exact mid_shifted_sum_measurable _ (mid_shifted_eval_measurable A g (fun i _ k=>U i k) true hAm hgm (hUm.comp (measurable_fst.prodMk measurable_snd.snd)))
   refine ⟨hVm,?_⟩
@@ -82,7 +83,7 @@ theorem cut_mix_shift_small (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScale
       positivity
     linarith
   cases slow
-  · have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>(g ((X i).1,(X i).2+(N:ℝ)⁻¹•A (X i) (X k)) (X j)-g (X i) (X j)) (U₁ (X i) (X k))) := funext fun X=>(mid_E2_small_eval Lw.α Lw.T (Lw.F N) Lw.flow.Φ Lw.χ a s X).1
+  · have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>(g ((X i).1,(X i).2+(N:ℝ)⁻¹•A (X i) (X k)) (X j)-g (X i) (X j)) (U₁ (X i) (X k))) := funext fun X=>(cut_mix_E2_small_eval Lw a s X).1
     rw [hV]
     refine HV1.trans ?_
     rw [show 2*((N:ℝ≥0∞)*ENNReal.ofReal D*ENNReal.ofReal (C₁*a.c N^(1+d₀)))=ENNReal.ofReal (2*(N:ℝ)*D*(C₁*a.c N^(1+d₀))) by
@@ -102,7 +103,7 @@ theorem cut_mix_shift_small (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScale
           exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (by unfold midD; positivity)
         exact mul_le_mul (mul_le_mul hcoef hp (by positivity) hC) hterm (by unfold midD; positivity) (by positivity)
       _   ≤   _ := mul_le_mul_of_nonneg_left hR1 (by positivity)
-  · have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>(g ((X i).1,(X i).2+(N:ℝ)⁻¹•A (X i) (X k)) (X j)-g (X i) (X j)) (U₂ (X i) (X k))) := funext fun X=>(mid_E2_small_eval Lw.α Lw.T (Lw.F N) Lw.flow.Φ Lw.χ a s X).2
+  · have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>(g ((X i).1,(X i).2+(N:ℝ)⁻¹•A (X i) (X k)) (X j)-g (X i) (X j)) (U₂ (X i) (X k))) := funext fun X=>(cut_mix_E2_small_eval Lw a s X).2
     rw [hV]
     refine HV2.trans ?_
     rw [show 2*((N:ℝ≥0∞)*ENNReal.ofReal D*ENNReal.ofReal (C₂*J*a.nu N^3*a.B N^(1+d₀)))=ENNReal.ofReal (2*(N:ℝ)*D*(C₂*J*a.nu N^3*a.B N^(1+d₀))) by

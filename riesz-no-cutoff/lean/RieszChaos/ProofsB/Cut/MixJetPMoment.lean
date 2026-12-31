@@ -56,7 +56,7 @@ theorem cut_mix_P_moment (D : CutTrial)
   let P := cut_mix_p D h r N s
   have hmeas := (HM N hN r h s hr (hrh z hz) (hH'.trans hH1) hs).1
   have hsym : ∀ x y : Phase, P x y = P y x :=
-    mic_tri_symmetric (mic_shell_symmetric D.α D.χ r (D.F N)) s
+    mic_tri_symmetric (cut_mix_q_symm D r N) s
   have hcent := (cut_mix_canonical_primitive_center D hm ha hN hr hh (hH'.trans hH1) hs).1
   have hmom := HC (D.F N) s N hN₁ P hmeas hsym hcent
   have hrow := HA N hN d hd0 (hd z hz) r h s hr (hrh z hz) hH' hs
@@ -105,7 +105,7 @@ theorem cut_mix_P_moment (D : CutTrial)
 set_option maxHeartbeats 600000 in
 theorem cut_mix_P_tail (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha' : ∀ N, D.a N = velocityScore (D.F N)) (hα : D.α ≤ 2)
+    (ha' : cut_mix_symbol D) (hα : D.α ≤ 2)
     {K : Set ℝ} {sc : ℝ → MidScales} (h : ShellMidScaleData K sc)
     (hd : ∀ z ∈ K, (sc z).d ≤ 2-D.α)
     (a : ℝ) (ha : 0<a) :

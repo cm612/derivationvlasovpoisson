@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN8Uniform
 public import RieszChaos.ProofsB.Cut.MixJetCommonScale
@@ -38,7 +39,7 @@ theorem cut_mix_N8_closed (D : CutTrial)
     let U (i k : Phase) := regularisedKernel D.α D.χ (a.B N) (position i-position k)
     have hAm := cut_mix_shift_A_meas D hm hn hc hcB hν hL.le hL1 hs
     obtain ⟨hUm,hUb,_,_,_⟩ := mid_mutual_soft_outer_facts (d:=0) D.hχ D.hα.1 hB hB1 (by linarith)
-    have hVe : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g (fun i _ k=>U i k) true (X i) (X j) (X k)) := funext (mid_E2_mutual_eval D.α D.T (D.F N) D.flow.Φ D.χ a s)
+    have hVe : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g (fun i _ k=>U i k) true (X i) (X j) (X k)) := funext (cut_mix_E2_mutual_eval D a s)
     rw [hVe]
     exact mid_shifted_diff_fixed (μ:=μ) g A U hgm hAm hUm hP (by positivity : 0 ≤ a.B N^(-2+(0:ℝ))) hgb hUb
   · exact cut_mix_N8_uniform D hm hscore hα2 hsc hdα

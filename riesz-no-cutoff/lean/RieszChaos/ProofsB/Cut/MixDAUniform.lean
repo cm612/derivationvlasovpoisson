@@ -79,8 +79,7 @@ theorem cut_mix_shift_DA (V : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
   have hbudget := mid_DA_rate_uniform a N hN0 hn hε hεη hC hCw hCF hCE hCg hCj hr hhp hc hB hL hL1 he hν (show 0 ≤ J by unfold J; positivity) hJ hMB hcPow hBpow hBpow2 hFpow
   obtain ⟨hDr,hWr⟩ := (hg z hz s hs).2.2.2.2.2.2
   have hWr' (i : Phase) (x : Pos) :
-      (∫⁻ j,ENNReal.ofReal (‖midPrimitiveG (shlP V.T (a.h N) V.α V.χ (a.r N)
-        (V.F N) V.flow.Φ s) i j‖*‖rieszKernel V.α (x-position j)‖)
+      (∫⁻ j,ENNReal.ofReal (‖midPrimitiveG (cut_mix_p V (a.h N) (a.r N) N s) i j‖*‖rieszKernel V.α (x-position j)‖)
           ∂vlasovMeasure (V.F N) s)≤ENNReal.ofReal W := by
     simpa only [show ∀ j : Phase, ‖rieszKernel V.α (x-position j)‖ = ‖rieszKernel V.α (position j-x)‖
       from fun j => by rw [show x-position j=-(position j-x) by abel, RieszChaos.Proofs.pr_norm_riesz_neg]]

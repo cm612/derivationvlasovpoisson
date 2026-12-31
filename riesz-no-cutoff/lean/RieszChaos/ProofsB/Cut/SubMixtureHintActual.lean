@@ -83,7 +83,7 @@ theorem cut_sub_mix_hint_actual (D : CutTrial)
       change Measurable (fun q : Phase × Phase => cut_mix_q D r N t q.1 q.2)
       simpa only [Function.comp_def,Function.uncurry, micClamp_of_mem ht] using hc.measurable
     · intro t ht z w
-      exact mic_shell_symmetric D.α D.χ r (D.F N) t z w
+      exact cut_mix_q_symm D r N t z w
   exact cut_sub_hint_average (N := N) hJ.measurable hc hh' hr (by positivity : 0 ≤ C*(N:ℝ)^η)
     (HC N hN d hd had r h s hr hrh hh hs)
 

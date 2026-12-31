@@ -32,7 +32,7 @@ theorem cut_mix_shift_sum (D : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
     (H : ∀ m, cut_mix_shift_part D K sc m) :
     ∀ η : ℝ, 0 < η → ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, ∀ s ∈ Icc 0 D.T,
-      let V := cut_mix_E2Density D (sc z) s
+      let V := cut_mix_E2Density (N:=N) D (sc z) s
       Measurable V ∧ (∫⁻ X, ENNReal.ofReal |V X| ∂productLaw (D.F N) s N) ≤
         ENNReal.ofReal (C*(N:ℝ)^η*|midRawResidualScale (sc z) N|) := by
   intro η hη
@@ -40,7 +40,7 @@ theorem cut_mix_shift_sum (D : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
   refine ⟨∑ m, C m,sum_nonneg fun m _ => hC m,?_⟩
   filter_upwards [Filter.eventually_all.mpr HC,mid_physical_scales_eventually hsc,
     eventually_ge_atTop (1:ℕ)] with N hh ha hn z hz s hs V
-  let W (m : Fin 11) := cut_mix_E2Part D (sc z) s m
+  let W (m : Fin 11) := cut_mix_E2Part (N:=N) D (sc z) s m
   let B (m : Fin 11) := ENNReal.ofReal (C m*(N:ℝ)^η*|midRawResidualScale (sc z) N|)
   have he : ∀ X, V X = ∑ m, W m X := cut_mix_shift_eq D hm hn (ha z hz) hs
   have hW : ∀ m, Measurable (W m) := fun m => (hh m z hz s hs).1

@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftL2
 public import RieszChaos.ProofsB.Cut.MixShiftN5DriftUniform
@@ -43,7 +44,7 @@ theorem cut_mix_N5_drift_part (D : CutTrial)
     obtain ⟨hr,hh,hc,hB,hL,he,hν⟩ := hp z hz
     have hbudget := mid_N5_budget_le (sc z) N hr hh hB hL he hc hν
     have H' := h z hz s hs
-    have hV := funext (mid_E2_drift_eval (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s)
+    have hV := funext (cut_mix_E2_drift_eval (N:=N) D (sc z) s)
     rw [hV]
     exact H'.trans (mul_le_mul_of_nonneg_left hbudget (by positivity))
 
@@ -79,7 +80,7 @@ theorem cut_mix_N5_spatial_part (D : CutTrial)
     obtain ⟨hr,hh,hc,hB,hL,he,hν⟩ := hp z hz
     have hbudget := mid_N5_budget_le (sc z) N hr hh hB hL he hc hν
     have H' := h z hz s hs
-    have hV := funext (mid_E2_spatial_eval (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s)
+    have hV := funext (cut_mix_E2_spatial_eval (N:=N) D (sc z) s)
     rw [hV]
     simp only [midRawL2,neg_pow_two] at *
     exact H'.trans (mul_le_mul_of_nonneg_left hbudget (by positivity))

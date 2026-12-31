@@ -58,7 +58,7 @@ theorem cut_mix_shift_drift_center (D : CutTrial)
       change Measurable (fun q : Phase × Phase => cut_mix_q D r N t q.1 q.2)
       simpa only [Function.comp_def,Function.uncurry, micClamp_of_mem ht] using hc.measurable
     · intro t ht z w
-      exact mic_shell_symmetric D.α D.χ r (D.F N) t z w
+      exact cut_mix_q_symm D r N t z w
   let β := cut_mix_q D r N
   have he (j : Phase) : F 0 i j = β s i j := by
     unfold F cut_mix_adv β

@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN8
 public import RieszChaos.ProofsB.Cut.MixJetCommonScale
@@ -98,7 +99,7 @@ theorem cut_mix_N8_uniform (D : CutTrial)
     apply mid_raw_L2_of_sq (D.F N) s _
     · have h := (mid_residual_scale_positive a N hr hhpos hc hB hL he hν).1
       positivity
-    · simp_rw [mid_E2_mutual_eval D.α D.T (D.F N) D.flow.Φ D.χ a s]
+    · simp_rw [cut_mix_E2_mutual_eval D a s]
       exact HH.trans hbudget
   have hQpow : Q^6 ≤ B₀^6*(N:ℝ)^η := by
     unfold Q

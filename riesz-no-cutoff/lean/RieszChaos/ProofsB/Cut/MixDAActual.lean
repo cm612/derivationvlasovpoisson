@@ -1,5 +1,6 @@
 module
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixDAFromRows
 public import RieszChaos.ProofsB.Cut.MixDAWeighted
 @[expose] public section
@@ -53,7 +54,7 @@ theorem cut_DA_actual (V : CutTrial)
   have hgm : Measurable (Function.uncurry g) :=
     cut_mix_shift_G_meas V hm ha hN hr _ _
   have hΔm := cut_DA_discrepancy_meas V hm hN hs
-  have hQeq := funext (mid_E2_DA_eval (N:=N) V.α V.T (V.F N) V.flow.Φ V.χ a s)
+  have hQeq := funext (cut_mix_E2_DA_eval (N:=N) V a s)
   change Q = _ at hQeq
   rw [hQeq]
   refine ⟨mid_DA_sum_measurable A g D1 D2 Δ hAm hgm h1m h2m hΔm,?_⟩

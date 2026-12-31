@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixE2Eval
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftMarkedSum
 public import RieszChaos.ProofsB.Cut.MixShiftMarkedForce
@@ -56,7 +57,7 @@ theorem cut_mix_shift_marked (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScal
   have hH₀ : Measurable (Function.uncurry H₀) := hDm.norm
   have hrow := (mid_marked_weight_rows H₀ hH₀ (fun i j=>by change 0 ≤ ‖fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2‖; exact norm_nonneg (fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2)) (ENNReal.ofReal D) (ENNReal.ofReal W) hDrow hWrow hCE (fun _ _ _=>0) U (fun _ _ _=>by simpa using hCE) hUb).2
   have HS := H s hs _ hL (hL'.trans (min_le_left _ _)) _ _ _ hc hcB hB4 hν N hN0 U g hUm hgm hgd hDm Q hQ hDb _ hrow
-  have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g U true (X i) (X j) (X k)) := funext (mid_E2_marked_eval Lw.α Lw.T (Lw.F N) Lw.flow.Φ Lw.χ a s sourceJ)
+  have hV : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g U true (X i) (X j) (X k)) := funext (cut_mix_E2_marked_eval Lw a s sourceJ)
   have hVm : Measurable V := by rw [hV]; exact mid_shifted_sum_measurable _ (mid_shifted_eval_measurable A g U true hAm hgm hUm)
   refine ⟨hVm,?_⟩
   let R := C*a.L N*(shellJ (a.B N) (a.c N):ℝ)*a.B N^(1+d₀)
