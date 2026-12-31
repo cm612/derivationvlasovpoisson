@@ -4,9 +4,10 @@ An audit of all frozen statements for clauses without content, junk values and o
 
 | Item | TeX | State |
 |---|---|---|
-| `eq:maxwell` and convergence for γ > ω/3 (`Variants/MaxwellLayer.lean`) | 2154–2233 | proved from the symbol part of `lem:micro` for this profile, which is the explicit hypothesis `SymbolInput` |
+| `eq:maxwell` and convergence for γ > ω/3 (`Variants/MaxwellLayer.lean`) | 2154–2233 | proved, without further hypothesis |
 | concentration criterion and weak chaos (`Variants/Concentration.lean`) | 2234–2272 | proved |
-| `lemma_micro_symbol`: locality without content; `BaseProfile` too strong (polynomial growth of ∇ log f must be allowed, also for the first derivative) | 408–417 | in progress, through the mixture with a flat profile (ORDERS-C, ORDERS-E); the frozen statement with `BaseProfile` is proved |
+| `lemma_micro_symbol`: `BaseProfile` too strong (polynomial growth of ∇ log f must be allowed, also for the first derivative) | 408–417 | proved for every flat profile: `micro_symbol_flat` (`Variants/MaxwellLayer.lean`); the frozen statement with `BaseProfile` is unchanged |
+| `lemma_micro_symbol`: the locality clause has little content, since the corrections are chosen after f and a | 415–417 | not strengthened; no proof uses it (see README) |
 | random perturbation in `cor:dense`, law independent of u (`ProofsB/VarCor/VarCorDenseMain.lean`, `ProofsB/DenseData/DenseLawData.lean`) | 2804–2807 | proved |
 | existence of the family of data X in `cor:dense` (`ProofsB/DenseData/DexMain.lean`) | 2793–2807 | proved |
 | path maximum and TV: necessary condition t_N log N → 0 (`ProofsB/VarCor/VarCorPath.lean`) | 2316–2319 | proved |

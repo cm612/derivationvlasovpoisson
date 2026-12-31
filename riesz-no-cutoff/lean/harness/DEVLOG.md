@@ -112,3 +112,10 @@ Three modules in the 68-module `M7ScoreFinal` dependency closure exceed 450 line
 
 ## 2026-12-31: recovered CutM1 single-proof module-size exceptions
 The recovered `CutM1` analytic chain keeps four files above 450 lines verbatim to avoid restructuring reviewed proofs: `SymbolGrowth.lean` (702), `VarMeas.lean` (597), `CrudeCoord.lean` (464), and `CrudeVel.lean` (454). All other modules in the 74-file `CutAssemblyM6.WiringAll` runtime closure are below 450 lines. Heartbeat overrides are declaration-local and below 800000.
+
+## 2026-12-31 07:03 UTC — general symbols for a flat profile; `eq:maxwell` without hypothesis (orchestrator)
+
+The profile of the section on Maxwellian velocities has a score which grows linearly in v, so that the proof of `lemma_micro_symbol` (bounded score) does not apply. Route: replace f by its mixtures with a positive envelope of weight N⁻², and the symbol a by its truncation at a radius which grows slower than every power of N; the truncated symbol has the bounds of the score of the mixture.
+- `CutTrial.regime` (`Cut/CutMicroRows`): a mixture trial has as symbol the score of its law, or, for α = 2, any family with `CutSmallSymbol`. The shell kernel of a mixture trial is `cut_mix_q` (`Cut/MixSymbolKernel`), the separate centring of the bare kernel; for the score it is `shellSymmetrisedKernel` (`cut_mix_q_score`). The subcritical outer range keeps the score.
+- `PolySymbol/Psj*` (flatness, truncation, comparison of the product laws, cost of the centring, transfer, assembly) and `PolySymbol/Pse*` (Team E: one radius for all shells, removal of the truncation).
+- `micro_symbol_flat`, `maxwell_layer`, `maxwell_layer_convergence` in `Variants/MaxwellLayer.lean`. No frozen statement is changed.
