@@ -13,7 +13,7 @@ open Set
 The same weight is used at the beginning and end of each characteristic. -/
 theorem cut_mix_shell_weight (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) (p : ℕ) :
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) (p : ℕ) :
     ∃ (W : ℕ → ℝ → Phase → ℝ) (A : ℝ), 0 ≤ A ∧
       (∀ N, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z,
         1 ≤ W N t z ∧ ‖D.a N t z‖ ≤ W N t z ∧

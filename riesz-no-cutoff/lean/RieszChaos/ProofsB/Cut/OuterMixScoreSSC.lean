@@ -40,7 +40,7 @@ theorem cut_outer_kernel_ssc (D : CutTrial) {N : ℕ} {q : ℝ → Phase → Pha
 set_option maxHeartbeats 720000 in
 theorem cut_outer_mix_soft_ssc (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) {N : ℕ} (hN : 1 ≤ N)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 1 ≤ N)
     {a r h C : ℝ} (hA : 0 < a) (hAR : a ≤ r) (hh : 0 < h) (hC : 0 ≤ C)
     (hB : ∀ t ∈ profileTimeInterval D.T, ∀ z w,
       |bKernel (cut_outer_soft_pair D N a r) t z w| ≤ C) :

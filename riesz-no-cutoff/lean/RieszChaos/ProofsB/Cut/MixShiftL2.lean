@@ -15,7 +15,7 @@ theorem cut_mix_shift_l1_of_l2 (D : CutTrial) {K : Set ℝ} {sc : ℝ → MidSca
     (hV : ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D.T,
       let V := cut_mix_E2Part (N:=N) D (sc z) s m
       Measurable V ∧ Integrable (fun X=>V X^2) (productLaw (D.F N) s N))
-    (hL2 : UniformShellTimeStarBound K D.T (fun z N s=>midRawL2 (D.F N) s (cut_mix_E2Part D (sc z) s m))
+    (hL2 : UniformShellTimeStarBound K D.T (fun z N s=>midRawL2 (D.F N) s (cut_mix_E2Part (N:=N) D (sc z) s m))
       (fun z N=>midRawResidualScale (sc z) N)) :
     cut_mix_shift_part D K sc m := by
   intro η hη

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.ProofsB.ZeroSub.ZstGenerator
 public import RieszChaos.ProofsB.ZeroSub.ZstPhysical
 public import RieszChaos.ProofsB.ZeroSub.ZstChain

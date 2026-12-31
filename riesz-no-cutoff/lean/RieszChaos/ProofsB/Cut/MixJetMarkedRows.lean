@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Mid.MidIndependentFiveIdentity
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetMarkedUniform
 public import RieszChaos.ProofsB.M3.MarkRows

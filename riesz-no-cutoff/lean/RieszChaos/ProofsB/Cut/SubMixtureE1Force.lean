@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Mid.MidIndependentFiveIdentity
 public import RieszChaos.ProofsB.Cut.NineSplit
 public import RieszChaos.ProofsB.Cut.NineOuter
 public import RieszChaos.ProofsB.Cut.OuterMixForceSum

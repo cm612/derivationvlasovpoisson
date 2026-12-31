@@ -10,7 +10,7 @@ open scoped InnerProductSpace
 
 set_option maxHeartbeats 620000 in
 theorem cut_outer_soft_center (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) :
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) :
     ∀ N ≥ 1, ∀ a r : ℝ, 0 < a → a ≤ r → ∀ t ∈ profileTimeInterval D.T,
       IsSeparatelyCentred (vlasovMeasure (D.F N) t) (bKernel (cut_outer_soft_pair D N a r) t) := by
   intro N hn a r hp har s hs

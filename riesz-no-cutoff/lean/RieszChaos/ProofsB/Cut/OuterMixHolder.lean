@@ -27,7 +27,7 @@ theorem cut_outer_mix_sharp (D : CutTrial) :
 
 set_option maxHeartbeats 700000 in
 theorem cut_outer_mix_holder (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) :
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) :
     ∃ C ≥ 0, ∀ N, 1 ≤ N → ∀ s ∈ Icc 0 D.T, ∀ b : ℝ, ∀ k : Phase,
       (∫⁻ i, ENNReal.ofReal (‖velocityScore (D.F N) s i‖ * ‖ind_kout D.α (D.F N) b s i k‖)
         ∂vlasovMeasure (D.F N) s) ≤ ENNReal.ofReal C := by

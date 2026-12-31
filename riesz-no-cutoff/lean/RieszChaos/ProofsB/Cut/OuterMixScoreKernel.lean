@@ -13,7 +13,7 @@ open scoped InnerProductSpace
 set_option maxHeartbeats 660000 in
 theorem cut_outer_mix_soft_kernel_param (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N))
     {N : ℕ} (hN : 1 ≤ N) {a r : ℝ} (hA : 0 < a) (hAR : a ≤ r) :
     CutParam (fun t (q : Phase × Phase) => bKernel (cut_outer_soft_pair D N a r)
       (micClamp D.T t) q.1 q.2) := by
@@ -42,7 +42,7 @@ theorem cut_outer_mix_soft_kernel_param (D : CutTrial)
 set_option maxHeartbeats 560000 in
 theorem cut_outer_mix_soft_kernel_regular (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N))
     {N : ℕ} (hN : 1 ≤ N) {a r : ℝ} (hA : 0 < a) (hAR : a ≤ r) :
     let q := bKernel (cut_outer_soft_pair D N a r)
     let I := profileTimeInterval D.T ×ˢ (univ : Set (Phase × Phase))

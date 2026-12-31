@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Mid.MidIndependentFiveIdentity
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureE1Identity
 public import RieszChaos.ProofsB.Cut.SubMixtureE1Force

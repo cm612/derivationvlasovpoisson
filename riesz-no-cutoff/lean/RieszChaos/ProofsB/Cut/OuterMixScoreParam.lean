@@ -31,7 +31,7 @@ theorem cut_outer_mix_density_param (D : CutTrial)
 set_option maxHeartbeats 630000 in
 theorem cut_outer_mix_soft_param (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) {N : ℕ} (hN : 1 ≤ N)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 1 ≤ N)
     {c : ℝ} (hc : 0 < c) :
     CutParam (fun t z => cut_outer_soft_score c (D.F N) (micClamp D.T t) z) := by
   let F (t : ℝ) (z : Phase) := D.F N (micClamp D.T t) z

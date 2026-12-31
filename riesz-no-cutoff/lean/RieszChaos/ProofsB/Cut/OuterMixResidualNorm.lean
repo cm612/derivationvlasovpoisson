@@ -9,7 +9,7 @@ open Set MeasureTheory Filter
 
 theorem cut_outer_mix_residual_norm (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) {N : ℕ} (hn : 1 ≤ N)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hn : 1 ≤ N)
     {a r h s A B : ℝ} (hp : 0 < a) (har : a ≤ r) (hh : 0 < h) (hs : s ∈ Icc 0 D.T)
     (hav : let V := pairKernelAverage (N:=N) (cut_outer_soft_mean D N a r h s)
       Integrable (mshPClamp (N:=N) D.T h (bKernel (cut_outer_soft_pair D N a r)) D.flow.Φ s)

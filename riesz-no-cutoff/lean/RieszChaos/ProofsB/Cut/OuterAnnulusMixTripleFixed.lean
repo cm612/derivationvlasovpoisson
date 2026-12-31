@@ -14,7 +14,7 @@ open scoped ENNReal
 set_option maxHeartbeats 780000 in
 theorem cut_outer_mix_triple_fixed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N))
     {N : ℕ} (hN : 2 ≤ N) {a r h b s K : ℝ} (hp₀ : 0 < a) (har : a ≤ r)
     (hb : 0 < b) (L : cut_nine_slice (D.F N) s K)
     {P₀ P R J B : ℝ} (hP₀ : 0 ≤ P₀) (hP : 0 ≤ P) (hR : 0 ≤ R)

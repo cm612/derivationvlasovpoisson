@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Mid.MidIndependentFiveIdentity
 public import RieszChaos.ProofsB.Cut.NineProjection
 public import RieszChaos.ProofsB.Cut.NineSoft
 public import RieszChaos.ProofsB.Mid.MidIndependentBoundActual

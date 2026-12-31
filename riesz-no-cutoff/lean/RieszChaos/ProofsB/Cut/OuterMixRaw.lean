@@ -26,7 +26,7 @@ def cut_outer_mix_mean_input (D : CutTrial) : Prop :=
 set_option maxHeartbeats 740000 in
 theorem cut_outer_mix_raw (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) (hα : D.α ≤ maxSubcriticalAlpha)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα : D.α ≤ maxSubcriticalAlpha)
     (hgrad : cut_outer_mix_grad_input D) (hmean : cut_outer_mix_mean_input D)
     (htr : cut_outer_mix_triple D) : cut_outer_mix_target D := by
   obtain ⟨H,hH,C,hC,hav⟩ := hmean

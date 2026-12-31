@@ -174,7 +174,9 @@ def cut_upper : Prop :=
 theorem cut_outer_mixture_all :
     cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
       D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D) :=
-  fun D hm ha _ hα => cut_outer_mix_stage D hm ha hα (cut_outer_mix_triple_all D hm ha hα)
+  fun D hm hs _ hα =>
+    have ha := cut_mix_symbol_score hs (hα.trans_lt (by norm_num [maxSubcriticalAlpha]))
+    cut_outer_mix_stage D hm ha hα (cut_outer_mix_triple_all D hm ha hα)
 
 /-- Both regularized-family conclusions. No symbol-midpoint or general
 symbol assembly hypothesis is needed for these two score conclusions. -/

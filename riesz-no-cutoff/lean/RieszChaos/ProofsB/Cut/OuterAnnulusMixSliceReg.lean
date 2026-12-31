@@ -17,7 +17,7 @@ set_option maxHeartbeats 690000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem cut_outer_mix_slice_reg (D : CutTrial) {N : ℕ} {a r h s : ℝ}
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) (hN : 1 ≤ N)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hN : 1 ≤ N)
     (hp : 0 < a) (har : a ≤ r) :
     let p := micTriKernel D.T h (bKernel (cut_outer_soft_pair D N a r)) D.flow.Φ s
     let G (i j : Phase) := fderiv ℝ (fun v : Pos => p (i.1,v) j) i.2

@@ -39,7 +39,7 @@ theorem cut_outer_soft_advected_cont (D : CutTrial) {N : ℕ} {a r s : ℝ}
 set_option maxHeartbeats 720000 in
 theorem cut_outer_soft_time_center (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) (hc : cut_outer_soft_center_at D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hc : cut_outer_soft_center_at D)
     {N : ℕ} (hN : 1 ≤ N) {a r h s B : ℝ} (hA : 0 < a) (hAR : a ≤ r) (hh : 0 < h)
     (hs : s ∈ profileTimeInterval D.T) (hB : 0 ≤ B)
     (hcap : ∀ t ∈ profileTimeInterval D.T, ∀ z w, ‖bKernel (cut_outer_soft_pair D N a r) t z w‖ ≤ B) :

@@ -28,7 +28,7 @@ theorem cut_outer_mix_soft_cap (D : CutTrial)
 set_option maxHeartbeats 730000 in
 theorem cut_outer_mix_soft_moment (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) (hc : cut_outer_soft_center_at D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hc : cut_outer_soft_center_at D)
     (hα : D.α ≤ 2) {η : ℝ} (hη : 0 < η) (l : ℕ) (hl : 1 ≤ l) :
     ∃ H : ℝ, 0 < H ∧ H ≤ 1 ∧ ∃ C ≥ 0,
       ∀ N ≥ 1, ∀ d : ℝ, 0 ≤ d → d ≤ 2-D.α → d < 1/2 →

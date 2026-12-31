@@ -11,7 +11,7 @@ open Set MeasureTheory
 set_option maxHeartbeats 640000 in
 theorem cut_outer_mix_soft_lag (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : cut_mix_symbol D) {N : ℕ} (hN : 1 ≤ N)
+    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 1 ≤ N)
     {a r h : ℝ} (hA : 0 < a) (hAR : a ≤ r) (hh : 0 < h) :
     let q := bKernel (cut_outer_soft_pair D N a r)
     let p := micTriKernel D.T h q D.flow.Φ

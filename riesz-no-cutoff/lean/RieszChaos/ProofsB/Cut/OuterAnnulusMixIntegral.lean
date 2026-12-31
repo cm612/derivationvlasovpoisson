@@ -16,7 +16,7 @@ local instance : ContinuousSMul ℝ (Phase × Phase) := Prod.continuousSMul
 set_option maxHeartbeats 720000 in
 theorem cut_outer_mix_grad_integral (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (hα₂ : D.α ≤ 2)
-    (ha : cut_mix_symbol D)
+    (ha : ∀ N, D.a N = velocityScore (D.F N))
     (hJ : JetH unitW 0 1 Phase
       (CoulombCutoff.vlasovField (flowClampedRieszField D.α D.T D.g)))
     {ε : ℝ} (hε : 0 < ε) :
