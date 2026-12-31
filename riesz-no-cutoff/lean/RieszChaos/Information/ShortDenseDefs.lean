@@ -29,8 +29,8 @@ Statements and supporting definitions for Corollaries 16 and 17 of
 (TeX 2767–2773), and the dense-`Gδ` divergence after discarding a vanishing
 fraction of observations (TeX 2787–2807).
 
-The analytic headlines `corollary_short` and `corollary_dense` are explicitly
-OPEN. All other declarations are proved. The total definitions record the
+The analytic headlines `corollary_short` and `corollary_dense` are proved below.
+All other declarations are proved. The total definitions record the
 conventions at `N=0,1`, `k>N`, and early zero radii; the asymptotic statements
 are insensitive to these finite prefixes.
 -/
@@ -1312,7 +1312,7 @@ noncomputable def expPartition (u : CbSmoothProfile) : ℝ :=
 /-- The initial density `f₀^u(z) = Z_u⁻¹ exp(-⟨z⟩ + u(z))` of
 TeX 2788–2790.  Division by zero is Lean's total convention; on the
 `C_b^∞` profiles considered in `cor:dense` the partition function is
-finite and positive (`expPartition_pos`, OPEN SUPPORT NODE below). -/
+finite and positive (`expPartition_pos`, proved below). -/
 noncomputable def normalizedExpDensity (u : CbSmoothProfile) : Phase → ℝ :=
   fun z => (expPartition u)⁻¹ * Real.exp (-(japaneseBracket z) + (u : Phase → ℝ) z)
 

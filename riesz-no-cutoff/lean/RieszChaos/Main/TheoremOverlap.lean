@@ -41,7 +41,7 @@ is `0`; both measures on the one-point space `Config 0` coincide with its
 unique Dirac law (`tvDistPaper_particleLaw_productLaw_zero`), so this
 harmless endpoint does not affect the `N → ∞` content.
 
-The main result `theorem_overlap` is stated with proof `sorry` (Phase 2).
+The main result `theorem_overlap` is proved from `ProofsB.varSup_overlap`.
 
 Main declarations: `overlapError`, `overlapError_zero`, `overlapError_nonneg`,
 `overlapBound_zero`, `tvDistPaper_particleLaw_productLaw_zero`,

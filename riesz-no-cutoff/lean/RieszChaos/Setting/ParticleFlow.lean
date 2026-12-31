@@ -20,8 +20,8 @@ volume there, and satisfying the flow group law off that set. The flow itself
 is totalised outside the collision-free set; no claim is made there.
 
 The existence of the flow (`exists_rieszParticleFlow`) is a paper assertion
-(TeX 77–82, energy conservation and velocity bounds) recorded as a Phase-2
-`sorry` node. The nullity of the initial collision set is proved separately
+(TeX 77–82, energy conservation and velocity bounds) and proved from
+`ProofsB.exists_rieszData`. The nullity of the initial collision set is proved separately
 (`volume_collisionSet_eq_zero`).
 
 Main declarations: `rieszAcceleration`, `rieszParticleField`,
@@ -171,7 +171,7 @@ lemma IsRieszParticleFlow.velocity_hasDerivAt {N : ℕ} {α : ℝ}
 classical flow off the initial collision set, with all the properties of
 `IsRieszParticleFlow` (`Coulomb-subcritical-rev1.tex`, TeX 73–82, in
 particular the energy-conservation argument of TeX 77–81). This is a paper
-assertion whose Phase-2 proof is deferred; it makes `IsRieszParticleFlow`
+assertion, proved below; it makes `IsRieszParticleFlow`
 non-vacuous and is the existence node required by Gate 1 order 3. -/
 theorem exists_rieszParticleFlow (α : ℝ) (hα : IsRieszExponent α) (N : ℕ) :
     ∃ S : ℝ → Config N → Config N, IsRieszParticleFlow α S := by

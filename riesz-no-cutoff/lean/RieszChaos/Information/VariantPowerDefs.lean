@@ -78,9 +78,9 @@ force.  This file defines:
   `sup_{T/2≤t≤T} F_t{Λ_t ≤ exp(c L_N)} ≤ C exp(-exp(c L_N))` for all
   sufficiently large `N`, for both choices of `Q_t`.
 
-The three headline declarations are analytic statements whose proofs remain
-OPEN and are recorded with explicit `sorry`.  Every definition in this
-file is total, and every other declaration is proved without `sorry`.
+The three headline declarations are analytic statements, proved in
+`VariantPower.lean`.  Every definition in this file is total, and every
+declaration is proved without `sorry`.
 -/
 
 set_option linter.style.haveILetI false

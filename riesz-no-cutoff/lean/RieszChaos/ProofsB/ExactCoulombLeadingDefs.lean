@@ -451,7 +451,7 @@ lemma exactCoulombLeadingInitialLayer_continuous_iff
     rw [hfun]
     exact hZ'.add hsub
 
-/-! ## The joint process-limit conclusion and the OPEN analytic node -/
+/-! ## The joint process-limit conclusion -/
 
 /-- The leading-sum conclusion at fixed `T, M` and exact-Coulomb operator
 data `D`: the joint pair of total path-valued processes

@@ -16,7 +16,7 @@ def W1AffinityTransportL1 (T : ℝ) (x : FixedDatumRaw) (choice : FixedQChoice) 
 
 /-- Reduction with the exact frozen conclusion. No regularity beyond
 the frozen datum is imposed except for the explicitly named analytic
-L¹ estimate, which remains to be proved. -/
+L¹ estimate, proved as `w1_fixed_affinity_transport`. -/
 theorem w1_fixed_affinity_modulus_of_transport {T : ℝ} (x : FixedDatumRaw)
     (hx : IsFiniteFixedDatum 1 T x) (choice : FixedQChoice)
     (htransport : W1AffinityTransportL1 T x choice) :

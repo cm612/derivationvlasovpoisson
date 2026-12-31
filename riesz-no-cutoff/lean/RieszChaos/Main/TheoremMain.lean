@@ -36,7 +36,7 @@ existence is supplied separately by `exists_linearisedData` and the centred-
 basis node. No Hilbert–Schmidt, strict-loss, Gaussian-approximation or
 contiguity assertion of the paper is an additional hypothesis. The four
 component theorems are
-Phase-2 `sorry` nodes, and `theorem_main` packages exactly their conclusions.
+proved in this file, and `theorem_main` packages exactly their conclusions.
 -/
 
 @[expose] public section
@@ -902,9 +902,9 @@ lemma timeShiftTVError_zero_eq_mainTVError {α T : ℝ} {f : ℝ → Phase → �
   rw [timeShiftMarginalLaw_zero]
   rfl
 
-/-! ## Remark 2: time-shifted assertions (explicit OPEN analytic nodes) -/
+/-! ## Remark 2: time-shifted assertions -/
 
-/-- **OPEN (analytic).** Time-shifted `eq:TV` uniformly for `0 ≤ s ≤ t ≤ T`
+/-- Time-shifted `eq:TV` uniformly for `0 ≤ s ≤ t ≤ T`
 with `U_{t,s}` in place of `U_t` and initial law `f_s^{⊗N}`
 (TeX 158–161).  The Gaussian expression uses the shifted covariance
 `I + (k/N)(Σ_{t,s} - I)` with `Σ_{t,s} = U_{t,s}U_{t,s}^*`. -/
@@ -939,7 +939,7 @@ theorem remark_timeShift_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     ρ (gaussianIdentityLaw B) (fun _ _ => gaussianLaw_spec B _ _)
     (gaussianLaw_spec B _ isCovarianceOperator_id)
 
-/-- **OPEN (analytic).** Uniform mutual contiguity for independent sampling
+/-- Uniform mutual contiguity for independent sampling
 from `f_s` and arbitrary sequences `0 ≤ s_N ≤ t_N ≤ T` (TeX 159–161). -/
 theorem remark_timeShift_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
@@ -955,7 +955,7 @@ theorem remark_timeShift_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0) := by
   exact ProofsB.varSup_shift_contiguity @theorem_main_contiguity hα1 hαmax hbase hstrong S _hS s t hs ht hst A hA
 
-/-- **OPEN (analytic).** Necessity of `k = o(N)` for the shifted marginal TV
+/-- Necessity of `k = o(N)` for the shifted marginal TV
 distance at every fixed `0 ≤ s < t ≤ T` (TeX 161–162). -/
 theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
@@ -971,7 +971,7 @@ theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
   exact ProofsB.varSup_shift_fixed @theorem_main_dichotomy hα1 hαmax hbase hstrong S _hS hs ht hst k hk
 
-/-- **OPEN (analytic).** Uniform necessity of `k = o(N)` when the time gap
+/-- Uniform necessity of `k = o(N)` when the time gap
 `t - s` is bounded away from zero: for every `δ > 0` and every sequence
 `0 ≤ s_N ≤ t_N ≤ T` with `δ ≤ t_N - s_N` (TeX 161–162). -/
 theorem remark_timeShift_necessity_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -1027,8 +1027,8 @@ Under the hypotheses of `theo:main`, for independent sampling from `f_s`:
 
 The Gaussian well-definedness part of the remark in the full range
 `1 < α < 2` is `remark_gaussianWellDefined`, kept separate as in `PLAN.md`
-B02.  The four component theorems above are explicit Phase-2 OPEN nodes;
-no proof is supplied in the paper's remark. -/
+B02.  The four component theorems above are proved in this file; the paper's
+remark supplies no proof of them. -/
 theorem remark_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)

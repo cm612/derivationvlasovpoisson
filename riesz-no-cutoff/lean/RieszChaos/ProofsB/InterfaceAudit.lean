@@ -168,7 +168,7 @@ section ModelAudit
 does not satisfy `PathLossProfile`, because `PathLossProfile.positive`
 requires strictly positive density at every phase point.  Thus the
 combined hypothesis of `exists_backwardTest_terminal` is not witnessed by
-that model; its non-vacuity still depends on the open nodes
+that model; its non-vacuity is supplied by the existence results
 `exists_strongProfile` / `exists_vlasovFrame`. -/
 theorem zero_not_pathLossProfile {T : ℝ} (hT : 0 < T) :
     ¬ PathLossProfile T (fun _ _ => (0 : ℝ)) := by

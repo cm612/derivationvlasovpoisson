@@ -71,8 +71,8 @@ with its Newton flows.  As in `theorem_fixed` (B14) and the standing
 universal-quantification convention, the Lean statement quantifies
 universally over every compatible family `X` rather than choosing one.
 The existence of such a family `X` on `O_{A+1}` is the uniform
-short-time Vlasov/flow existence used in the proof (open at the level of
-Phase 3, not assumed as a hypothesis of the paper).
+short-time Vlasov/flow existence used in the proof; it is not assumed as a
+hypothesis of the paper.
 -/
 theorem corollary_dense :
     ∀ A : ℝ, 0 < A →

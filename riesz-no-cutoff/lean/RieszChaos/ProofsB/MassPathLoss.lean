@@ -10,8 +10,7 @@ This file ports the mass-conservation proof of `RieszChaos/Proofs/Mass.lean`
 from `BaseProfile` (all-order Schwartz) to the finite-order
 `PathLossProfile` (rapid decay through derivative order two).  The only
 analytic inputs used are `rapid_decay_two` at `n = 0, 1`, the classical
-Vlasov equation, and the bounded-Lipschitz field.  It closes the frozen
-open node `RieszChaos.pathLoss_integral_one` with the term
+Vlasov equation, and the bounded-Lipschitz field.  It proves `RieszChaos.pathLoss_integral_one` with the term
 `RieszChaos.ProofsB.pathLoss_integral_one_proof`.
 -/
 

@@ -69,7 +69,7 @@ theorem representsIntegralOperator_adjoint_of_hilbertSchmidt {μ : Measure Phase
     RepresentsIntegralOperator (transposedKernel K) (T†) :=
   Proofs.representsIntegralOperator_adjoint_of_hilbertSchmidt_proof hK hT
 
-/-- **Open proof node (physical centring, Phase 3).** Under `eq:base`, the
+/-- **Physical centring.** Under `eq:base`, the
 physical linearised kernel `T_t` is separately centred with respect to
 `f_t dz` (TeX 176–180, 380–382): the mean in `z'` vanishes by the
 definition `E_t = K * ρ_t` of `rieszField`, and the mean in `z` vanishes
@@ -80,7 +80,7 @@ theorem linearisedKernel_separatelyCentred {α T : ℝ} {f : ℝ → Phase → �
     IsSeparatelyCentredKernel (vlasovMeasure f t) (linearisedKernel α f t) :=
   Proofs.linearisedKernel_separatelyCentred_proof h hα ht
 
-/-- **Open proof node (regularised physical centring, Phase 3).** Under
+/-- **Regularised physical centring.** Under
 `eq:base`, the regularised kernel `T_t^R` is separately centred with
 respect to `f_t dz`, now using its own centring field
 `E_t^R = K^R * ρ_t` and integration in velocity (TeX 389–393). -/
@@ -92,7 +92,7 @@ theorem regularisedLinearisedKernel_separatelyCentred {α T : ℝ} {f : ℝ → 
       (regularisedLinearisedKernel α χ R f t) :=
   Proofs.regularisedLinearisedKernel_separatelyCentred_proof h hα hχ hR ht
 
-/-- **Open proof node (fixed-frame centring, Phase 3).** In the fixed
+/-- **Fixed-frame centring.** In the fixed
 initial Vlasov frame, the pulled-back kernel is separately centred with
 respect to `f_0 dz`, by `IsVlasovFrame.pushes_measure` and the physical
 centring (TeX 168–180, 380–382). -/
@@ -113,8 +113,7 @@ theorem exists_vlasovFrame {α T : ℝ} {f : ℝ → Phase → ℝ}
     ∃ Φ : ℝ → ℝ → Phase → Phase, IsVlasovFrame α T f Φ :=
   Proofs.exists_vlasovFrame_proof h hα
 
-/-- **(Schur boundedness of the pulled-back operator,
-Phase 3).** Under `eq:base` with `1 < α < 3`, on `t ∈ [0,T+1]` the
+/-- **(Schur boundedness of the pulled-back operator.** Under `eq:base` with `1 < α < 3`, on `t ∈ [0,T+1]` the
 pulled-back kernel defines a bounded integral operator `T_t` on
 `L²(f_0 dz)` by Schur's test (TeX 176–181). -/
 theorem exists_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -124,7 +123,7 @@ theorem exists_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
       RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam :=
   Proofs.exists_pulledBackOperator_proof hbase hα hframe
 
-/-- **Open proof node (norm continuity of the pulled-back generator, Phase 3).**
+/-- **Norm continuity of the pulled-back generator.**
 Under `eq:base`, the pulled-back integral operator `T_t` is norm-continuous
 on `[0,T+1]` (TeX 176–181 and the review's Schur/dominated-convergence
 argument). -/
@@ -136,7 +135,7 @@ theorem continuousOn_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
     ContinuousOn Tfam (profileTimeInterval T) :=
   Proofs.continuousOn_pulledBackOperator_proof hbase hα hframe Tfam hrep
 
-/-- **(Bounded regularised operator, Phase 3).** For
+/-- **Bounded regularised operator.** For
 `χ` a smooth cutoff, `R > 0` and `t ∈ [0,T+1]`, the regularised
 pulled-back kernel defines a bounded integral operator on `L²(f_0 dz)`
 (TeX 389–393). -/

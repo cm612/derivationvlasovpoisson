@@ -304,6 +304,7 @@ public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.Empirical
 public import RieszChaos.Variants.Concentration
+public import RieszChaos.Variants.MaxwellLayer
 public import RieszChaos.ProofsB.VarConc.VarConcK5
 public import RieszChaos.ProofsB.VarConc.VarConcM2
 

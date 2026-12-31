@@ -29,7 +29,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 /-!
 # Joint process convergence and likelihood fluctuations (`theo:process`)
 
-This module states the Phase-2 headline theorem `theo:process`
+This module states and proves the headline theorem `theo:process`
 (`Coulomb-subcritical-rev1.tex`, TeX 196–209), together with the finite-list
 test encoding, universally quantified linearised and isonormal data, and the
 auxiliary existence nodes in `ProcessData`.
@@ -71,8 +71,8 @@ Conventions recorded in this module:
   Consequently `A_t = U_t^* U_t - I` kills constants and `U_t^* φ_t` has zero
   average, matching the paper's `L²₀` frame.
 
-The remaining open nodes here are `theorem_process`,
-`exists_adjointRepresentative` and `exists_continuousLimitModel`;
+`theorem_process`, `exists_adjointRepresentative` and
+`exists_continuousLimitModel` are proved;
 `exists_linearisedData` is in `ProcessData`. The collision-nullity and path
 continuity lemmas are proved, all definitions are total and non-placeholder,
 and `ProcessTest` has a zero witness.
@@ -245,7 +245,7 @@ structure ContinuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
     path ω t = processLimitAt D W res φ ω t
 
 /-- Existence of a continuous modification of the limiting Gaussian process
-(TeX 196–209).  This is a separate Phase-2 proof node: the arbitrary isonormal
+(TeX 196–209).  This is a separate lemma: the arbitrary isonormal
 path need not itself be continuous, so a continuous modification, not a zero
 fallback, is required. -/
 theorem exists_continuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}

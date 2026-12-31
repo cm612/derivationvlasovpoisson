@@ -26,7 +26,7 @@ Formalisation of Theorem 14 (`theo:fixed`, `eq:fixed`, `eq:fixed-inf`) of
 standing Coulomb profile assumptions of TeX 2274–2276 and the reference
 laws of TeX 2485–2489.  The target production module is
 `RieszChaos/Information/Fixed.lean`.  The supporting affinity modulus
-`eq:aff-mod` (TeX 2748–2751) is included as an explicit open node.
+`eq:aff-mod` (TeX 2748–2751) is included as a separate declaration.
 
 ## Principal declarations
 
@@ -70,7 +70,7 @@ laws of TeX 2485–2489.  The target production module is
 * `rnAffinity`, `rnAffinityReal`, `fixedAffinity`: the Hellinger affinity
   `𝒜(F,Q) = ∫ sqrt{FQ}` of TeX 2521–2522.
 
-## Headline statements and open nodes
+## Headline statements and supporting nodes
 
 The paper's theorem is split coherently into three headline declarations:
 
@@ -85,8 +85,7 @@ inequality and dyadic Borel–Cantelli (using the proved summability lemma
 `summable_exp_fixedLN_dyadic`).  The remaining three nodes
 (`theorem_fixed_finite`, `theorem_fixed_distribution`,
 and
-`theorem_fixed_affinity_modulus`) are explicitly marked OPEN with
-`sorry`.  Every other declaration in this file is proved and passes the
+`theorem_fixed_affinity_modulus`) are proved.  Every declaration in this file is proved and passes the
 standard-axiom audit `[propext, Classical.choice, Quot.sound]`; see
 `B14_audit.md`.
 

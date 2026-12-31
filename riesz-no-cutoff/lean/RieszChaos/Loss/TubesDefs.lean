@@ -1068,7 +1068,7 @@ lemma tubeOperator_adjoint_eq {T : ℝ} {f : ℝ → Phase → ℝ}
   simp [tubeOperator, schattenAdjointRemainder, A_t]
 
 /-- Conditional Schatten absorption, with the Hilbert–Schmidt witnesses and
-the `O(t²)` bound exposed rather than imported from the open node
+the `O(t²)` bound exposed rather than imported from
 `lemma_schatten`.  Once the `-J_t` matrix-entry lower bound holds on `[0,T]`,
 all three choices `D_t = -J_t, U_t U_t^* - I, U_t^* U_t - I` satisfy the
 same lower bound up to the squared Hilbert–Schmidt error `C² t⁴`
@@ -1170,10 +1170,9 @@ theorem tube_three_choices_lower_of_hs {T : ℝ} {f : ℝ → Phase → ℝ}
         linarith [hSneg]
       linarith
 
-/-- The three-choice absorption theorem using the open B06 node
-`lemma_schatten`; its proof is conditional on the `O(t²)` Hilbert–Schmidt
-bounds of `lem:schatten` (which is itself an explicit `sorry` node of the
-Gate 2b statement batch). -/
+/-- The three-choice absorption theorem using the lemma
+`lemma_schatten`; its proof uses the `O(t²)` Hilbert–Schmidt
+bounds of `lem:schatten`. -/
 theorem tube_three_choices_lower {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile 2 T f) (D : LinearisedPropagatorData 2 T f)
     [hμ : IsFiniteMeasure (vlasovMeasure f 0)]

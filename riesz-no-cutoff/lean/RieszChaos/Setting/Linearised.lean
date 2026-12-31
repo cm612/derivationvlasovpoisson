@@ -46,7 +46,7 @@ Conventions recorded here:
   169). The propagator interface below is stated on all of
   `Lp ℝ 2 μ`; no separate operator on `L²₀` is defined and no constant
   extension is hidden in the definitions. When `μ = f_0 dz` the kernels
-  are separately centred (open nodes below), so their integral
+  are separately centred (see the lemmas below), so their integral
   operators vanish on constants; extending a propagator from `L²₀` to
   all of `Lp` is thus by the identity on constants. The predicates
   `KillsConstants` and `FixesConstants` and the lemmas

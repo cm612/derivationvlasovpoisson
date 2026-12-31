@@ -76,7 +76,7 @@ all-order Schwartz hypothesis; `BaseProfile.toPathLossProfile` shows that
 `PathLossFiniteBound`, and both liminf lower bounds are
 `PathLossLiminfTV` and `PathLossLiminfPathMax`, with the right sides extended
 to `1` at `λ = ∞`.  The analytic proof (quadratic-form Gaussian tails,
-replacement argument, triangular CLT) is deferred to Phase 3; no paper-proved
+replacement argument, triangular CLT) is given in the proofs below; no paper-proved
 hypothesis is added as a headline assumption. -/
 theorem theorem_pathloss_gaussian {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : PathLossProfile T f) :
@@ -116,10 +116,10 @@ theorem theorem_pathloss_mixture {T : ℝ} {f : ℝ → Phase → ℝ}
 
 
 /-- `theorem_pathloss` packages the two reference-law cases of
-Theorem 12 (`theo:pathloss`, TeX 2294–2313); it is the planned headline
+Theorem 12 (`theo:pathloss`, TeX 2294–2313); it is the headline
 declaration of `Loss/PathLoss.lean`.  It is a direct consequence of the two
-explicit open nodes `theorem_pathloss_gaussian` and
-`theorem_pathloss_mixture` and carries the same `sorryAx` until Phase 3. -/
+theorems `theorem_pathloss_gaussian` and
+`theorem_pathloss_mixture`. -/
 theorem theorem_pathloss {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : PathLossProfile T f) :
     (∃ a c C γ tStar : ℝ,

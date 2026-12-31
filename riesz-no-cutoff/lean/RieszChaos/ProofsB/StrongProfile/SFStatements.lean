@@ -21,7 +21,7 @@ pullback of any positive `C¹` probability density `g` along the backward
 characteristic is a positive `C¹` probability density solving the transport
 equation with field `E`.
 
-The statement is elaborated first with `sorry`; the proof follows below.
+The proof follows below.
 -/
 
 @[expose] public section

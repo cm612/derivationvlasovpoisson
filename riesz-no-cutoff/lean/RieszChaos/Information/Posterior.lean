@@ -65,9 +65,8 @@ at TeX 2483–2490).  The module exposes:
 
 The definitions, the density/marginal/affinity bridges, the a.e.
 measurability of the pointwise affinity map, and the elementary/degeneracy
-lemmas in this file are complete and use only the standard axioms.  Declarations whose docstring
-contains `OPEN PROOF NODE` retain `sorry` deliberately: these are the
-analytic comparison statements of B15 and its proof components.  No
+lemmas in this file are complete and use only the standard axioms.  The analytic comparison statements of B15 and its proof components
+are proved below.  No
 van-der-Vaart approximation is assumed as a hypothesis of the headline; the
 local Gaussian approximation is represented by separate support nodes.
 -/
@@ -78,13 +77,13 @@ open MeasureTheory Filter
 open scoped ENNReal Matrix.Norms.L2Operator MatrixOrder Topology
 
 namespace RieszChaos
-/-- **OPEN PROOF NODE** (TeX 2560–2567): single-Gaussian affinity estimate. -/
+/-- (TeX 2560–2567): single-Gaussian affinity estimate. -/
 theorem single_gaussian_affinity_bound :
     ∀ (c C : ℝ), 0 < c → 0 < C →
       ∃ c' : ℝ, 0 < c' ∧ SingleGaussianAffinityBound c C c' :=
   Proofs.single_gaussian_affinity_bound_proof
 
-/-- **OPEN PROOF NODE** (TeX 2568–2581): translate-mixture affinity estimate. -/
+/-- (TeX 2568–2581): translate-mixture affinity estimate. -/
 theorem gaussian_mixture_affinity_bound :
     ∀ (c C : ℝ), 0 < c → 0 < C →
       ∃ c' : ℝ, 0 < c' ∧ GaussianMixtureAffinityBound c C c' :=
@@ -237,7 +236,7 @@ theorem local_quadratic_cube_approximation :
 
 /-! ## The averaged-affinity estimate `eq:post` (TeX 2528–2545) -/
 
-/-- **OPEN PROOF NODE — B15 headline** (`lem:posterior`, TeX 2528–2545).
+/-- **B15 headline** (`lem:posterior`, TeX 2528–2545).
 
 The quantifier order is explicit:
 
