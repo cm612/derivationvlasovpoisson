@@ -98,3 +98,7 @@ Team B's `mix_good_const` covers the ordinary laws too, so **`sgx_good_const` is
 1. **`eq:maxwell`** as in the entry of 01:05 (all writers; skeleton first).
 2. In parallel, one writer: **existence of the data in `cor:dense`**. `corollary_dense` (`Information/ShortDense.lean`) takes a family X with `fixedDatumInitial (X u) = normalizedExpDensity u` and `IsSmoothFixedDatum T_A (X u)` for u ∈ `profileOA (A+1)`. Prove that such a family exists for some T_A > 0 depending on A only: `∀ A > 0, ∃ T > 0, ∃ X, (∀ u ∈ profileOA (A+1), …) ∧ (∀ u ∈ profileOA (A+1), …)` (name `dense_data_exists`, files `ProofsB/Dense/Dex*.lean`). Read the definitions of `IsSmoothFixedDatum` and `fixedDatum*` first, then the local existence used for `theo:fixed` (`IsFiniteFixedDatum`, `Information/Fixed.lean` and its proof files) and for the strong profiles (`ProofsB/StrongProfile/`). If `IsSmoothFixedDatum` asks for more derivatives than u ∈ C_b^16 gives, report the exact clause at once.
 Same rules, reports in REPORTS-E. Files in `ProofsB/` must not import `Estimates.Sign`, `Estimates.Micro`, `Main.Theorem*`, `Variants.ZeroDensity`.
+
+## 2026-12-31 02:05 UTC — `dense_data_exists` is taken by the chief's writers
+
+Do not do job 2 of the entry of 01:27: Part A gives a global solution for each of these data, and the construction in `ProofsB/StrongProfile/AlphaTwo` is being generalised to them here. **All your writers work on `eq:maxwell`** (entry of 01:05). The same construction gives the global solution for `MaxwellProfile` data, if you need one.
