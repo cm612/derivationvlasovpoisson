@@ -323,3 +323,16 @@ open: X2 requires trkX2_MartMeshHyp and a.e. continuity for both martingales, th
 open: A2 dyadic weak-(1,1), interpolation and duality; the package does not close X2 or A2.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:11 UTC Gate 1
+commit: f302cef9c0da5c9a25de006e8685642666a4f098
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 192 (without private part 0), constants 3085, theorems 2251, problems 0, without source 0
+  files: 192 finished, 0 open
+  check: PASS
+proved: weak-limit moment criteria, truncated-Coulomb convergence, mixture bounds and actual time-zero density/tail control.
+proved: all 78 new declarations independently rebuilt and audited to standard axioms; revised m2 accepted as analytic support.
+open: positive-time density wrappers remain conditional and are not needed for the already closed block L.
+open: X2 mesh-MGF/path-continuity inputs; A2 dyadic weak-(1,1), interpolation and duality.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue the remaining A2 artifacts and open blocks.
