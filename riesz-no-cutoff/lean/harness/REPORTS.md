@@ -7367,3 +7367,9 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Checks: all 42 modules rebuilt in current production with both strict options. The full 125-declaration package audit is byte-identical to the independently rebuilt audit; all 33 additional adapter declarations also print exactly `[propext, Classical.choice, Quot.sound]`. Exact target application and `harness/clash.py` pass; expanded production+B-I full-name scan has 0 collisions. No sorry/custom axioms/native_decide/blanket imports; heartbeat overrides ≤700000. `MixGoodTime.lean` is a documented 535-line single-proof exception; all other modules <450 lines.
 - An initial member-image mixture exposed stale pre/post-refactor profile artifacts; it was not used for acceptance or production. The accepted checks above are current-production-only. Generated caches (not sources/reports) from already ended runs were reclaimed during quota cleanup. No full-root build was run in this cycle; targeted production builds are the completed verification.
 - The newer ORDERS 00:23 `mix_good_const` target for every `c>0` is still open and is the next B-I step. B-III m2's m4/m5 submission was rejected for the same old three-conjunct regime pattern in five supporting files; it is being repaired and is not integrated.
+
+
+## 2026-12-31 — B-I arbitrary-constant follow-up `smyauq75d` started
+
+- Eight members, 1200 shared calls, 300 minutes. Target: exact `mix_good_const` for every fixed `c>0` and `A>0`, eventually in N and uniformly in `s∈[0,D.T]`, plus the c=1 compatibility wrapper. The accepted 42-module law/adapter library is reused; fixed-c losses must be absorbed by the existing N^κ margins, with no stronger trial hypotheses or c restriction.
+- Small targeted builds only. B-III m2 is repairing the rejected old-regime destructuring and resubmitting its m4/m5 chain; B-II analytic inputs and B-IV remain active independently.
