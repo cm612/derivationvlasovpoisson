@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.SwcMixCases
 public import RieszChaos.ProofsB.Cut.SymbolMidTrim
 public import RieszChaos.ProofsB.Cut.SymbolFinal
 public import RieszChaos.ProofsB.Cut.PathTreePair
@@ -169,7 +170,6 @@ theorem cut_micro_mixture
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hscore : cut_forest_mixture cut_path_score_at)
-    (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
@@ -200,7 +200,12 @@ theorem cut_micro_mixture
   have hsource := cut_path_source hscore
   have h7 := cut_path_E7 signed h0m hgood hscore
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
+  have h3 : cut_forest_mixture cut_swc_at := by
+    apply cut_swc_mixture_of_bounds hgood
+    intro D hm ha ε hε
+    obtain ⟨L,hL,H⟩ := hscore D hm ha hε
+    exact ⟨L,hL,H.mono fun N hN t ht => (hN t ht).1⟩
+  have raw := h6b transport h0 (cut_swc_cases h3) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
@@ -217,7 +222,6 @@ theorem cut_micro_of_sign
     (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hscore : cut_forest_mixture cut_path_score_at)
-    (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
@@ -247,7 +251,12 @@ theorem cut_micro_of_sign
   have hsource := cut_path_source hscore
   have h7 := cut_path_E7 signed h0m hgood hscore
   have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have raw := h6b transport h0 (cut_swc_cases (h3 hgood htrans)) (cut_visit_assembly h4 h2) triple
+  have h3 : cut_forest_mixture cut_swc_at := by
+    apply cut_swc_mixture_of_bounds hgood
+    intro D hm ha ε hε
+    obtain ⟨L,hL,H⟩ := hscore D hm ha hε
+    exact ⟨L,hL,H.mono fun N hN t ht => (hN t ht).1⟩
+  have raw := h6b transport h0 (cut_swc_cases h3) (cut_visit_assembly h4 h2) triple
     (cut_pair_assembly signed h1 h6a)
   have h8b := cut_discard_mixture_cases.mpr h8b
   have clipped := cut_clip_assembly h0 raw h7 hsource
