@@ -117,3 +117,16 @@ open: X2 forest encoding/counting, Z_* moment assembly, and the actual D_* compo
 open: S2 C¹/volume/full flow; A1 Newton identities/ball averages; A2 L²; L final lower/moment.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:40 UTC Gate 1
+commit: 8748376caff926a38f46bcd891ed408fd9080a62
+check.sh: PASS (last lines)
+  modules 92 (without private part 0), constants 1759, theorems 1074, problems 0, without source 0
+  files: 92 finished, 0 open
+  check: PASS
+proved: A1 g≥0 off 0, A=-∇g off 0, and |A(x)|≤|x|⁻² on |x|≤a with A=0 outside.
+proved: all nine Newton-potential proofs audit standard after independent repair of the unfinished artifact.
+open: A1 the one-ball and two-ball average assertions, hence trkA1All remains open.
+open: S2 C¹/volume/full flow; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
