@@ -1,4 +1,6 @@
 module
+public import RieszChaos.ProofsB.Cut.SubUpperCanonical
+public import RieszChaos.ProofsB.Cut.CoulMixtureClose
 public import RieszChaos.ProofsB.Cut.DiscardMixtureClose
 public import RieszChaos.ProofsB.Cut.MicroCanonical
 public import RieszChaos.ProofsB.Cut.SwcMixCases
@@ -171,8 +173,13 @@ theorem cut_micro_mixture
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
-    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
-    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
+    (h8c : cut_coul_mixture_midpoint)
+    (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
+    (houter : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D))
+    (hlast : ∀ D, cut_is_score D → D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_outer_last_at D)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
       cut_upper_family := by
   have signed : cut_signed_rows := fun D => Classical.byCases
@@ -181,7 +188,8 @@ theorem cut_micro_mixture
     (cut_transport_score htrans D) (htransport D)
   obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
   have h8b := cut_E8b_proof
-  exact cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
+  exact cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
+    (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
 are separated into their shell estimates. The symbol assembly uses the
@@ -193,8 +201,13 @@ theorem cut_micro_of_sign
     (hmid : cut_symbol_mid_truncated)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
-    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
-    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d) :
+    (h8c : cut_coul_mixture_midpoint)
+    (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
+    (houter : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D))
+    (hlast : ∀ D, cut_is_score D → D.row = scalesRowSubcritical →
+      D.α ≤ maxSubcriticalAlpha → cut_outer_last_at D) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed : cut_signed_rows := fun D => Classical.byCases
     (cut_signed_score hsign D) (hsigned D)
@@ -202,7 +215,8 @@ theorem cut_micro_of_sign
     (cut_transport_score htrans D) (htransport D)
   obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
   have h8b := cut_E8b_proof
-  obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
+  obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
+    (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
   refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
     exact hc (F := fun _ => f) (Or.inl ⟨f,hf,fun _ => rfl⟩) S hS
