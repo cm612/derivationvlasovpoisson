@@ -7445,3 +7445,16 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Additional wrapper code `9fd1c3c3220b5fd1aa1b8e639395256053f3eff2`: `BIIIWrap.FiveField` proves `mixGoodRow_of_trial`, all five `*_trial` fields, `cutTransportFive_of_trial`, and `cutTransportField_update_five`. Its eight axiom reports are standard; production build and clash check pass.
 - Source identity checks: m1 matches production except for two intentionally omitted audit-only files; all 44 m2 files match exactly. m4's wrapper was compiled separately against integrated production modules.
 - Final status: B-III is closed for all five targets. The sixth field remains Team D's input, and full `cut_transport_at D` is not claimed until that field and B-II's clamped identities are available.
+
+
+
+## 2026-12-31 — B-II clamped background identity CLOSED; final adapters integrated
+
+- Code `4ec9294ec2a5a40ca1f532f84535c14c61f160bf`: 24 modules under `ProofsB/S11Migrate/M7/Identity`, plus `ClampedFlowUnique`, `M7RecurrenceAdapters`, `M7FinalAdapters`, `M7FinalInstantiation` and root exports.
+- Recovered from ended run `smyaw4jnq/m1` as finding f17, **not a formal submission**. Independently verified here. `m7BackgroundStepIdentity_clamped` proves the exact pointwise identity for `N≥2`, all `i,j,Z`, under `SgcPath` and the required clamped-flow hypothesis, with no good-event assumption. Eventual/all-pairs and uniform/`i≠j` wrappers match the recurrence and final-adapter inputs.
+- `m7BackgroundSteps_eventually_clamped`, the fixed-K wrapper and the uniform wrapper instantiate the already proved background comparison. This closes the background side of B-II; it does not close the tested side.
+- The four recovered adapter modules were independently rebuilt too. They eliminate both comparison inputs, provide flow congruence/uniqueness, bridge B-III's two interval-integrability conjuncts to the score package's three, and reduce score transport to the two clamped identities plus `M7ScoreRegularityFields`.
+- Checks: all 28 sources rebuilt independently and then compiled in production with both strict options. Production-only audits cover 176 background/support declarations and 37 adapter declarations: every one prints exactly `[propext, Classical.choice, Quot.sound]`. Joint import and `harness/clash.py` pass; no collisions, sorry/custom axioms/native_decide/unsafe/blanket imports or heartbeat overrides. Every new file is below 450 lines.
+- The saved member audit omitted `BgFinal` and had three unknown-constant errors; it was replaced by a fresh complete audit. Two trailing-whitespace defects were removed before commit. No full root build was run; targeted production compilation and audits are the completed checks.
+- **Open:** `M7TestedStepIdentity` remains unproved. Consequently the final score instantiation remains conditional, and no `cut_transcost_input` or `cut_transport_at D` closure is claimed. Team D's sixth `m5_m6_good_bound` field is also still required for general transport.
+- Tested-only continuation `smyay9hwt` is active: 8 members, 1200 shared calls, 300 minutes, reusing the M9/M4/M5 support and the now-verified background template. Small targeted builds only.
