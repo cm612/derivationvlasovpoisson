@@ -104,3 +104,16 @@ open: S2 derivative continuity/C¹, phase-volume preservation and the complete t
 open: A1 Newton identities/ball averages; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:33 UTC Gate 1
+commit: 86b9a683ac8e76f04a8b2b25a9588ca24e3bee3a
+check.sh: PASS (last lines)
+  modules 91 (without private part 0), constants 1732, theorems 1048, problems 0, without source 0
+  files: 91 finished, 0 open
+  check: PASS
+proved: X2 close-pair tail integrals, spatial and initial-density leaf bounds, and sequential forest integration.
+proved: all 22 new X2 proofs compile and audit to the three standard axioms.
+open: X2 forest encoding/counting, Z_* moment assembly, and the actual D_* component estimates.
+open: S2 C¹/volume/full flow; A1 Newton identities/ball averages; A2 L²; L final lower/moment.
+changed statements: none.
+questions: none; Gate 1 remains open.
