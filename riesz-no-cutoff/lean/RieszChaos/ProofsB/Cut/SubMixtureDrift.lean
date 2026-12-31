@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureShift
 public import RieszChaos.ProofsB.Mid.MidVectorTriangularDrift
 
@@ -55,18 +56,18 @@ theorem cut_sub_mix_annulus_drift (D : CutTrial) (N : ℕ) (c B ν : ℝ) {L s :
 theorem cut_sub_mix_primitive_drift (D : CutTrial) (N : ℕ) (r : ℝ) {h s : ℝ}
     (hh : 0 < h) (hs : s ∈ profileTimeInterval D.T) (z w : Phase)
     (hβ : ContinuousOn (fun q : ℝ × Phase × Phase =>
-      shellSymmetrisedKernel D.α D.χ r (D.F N) q.1 q.2.1 q.2.2)
+      cut_mix_q D r N q.1 q.2.1 q.2.2)
       (profileTimeInterval D.T ×ˢ (univ : Set (Phase × Phase)))) :
     HasDerivWithinAt (fun t =>
-      shlP D.T h D.α D.χ r (D.F N) D.flow.Φ (micClamp D.T t)
+      cut_mix_p D h r N (micClamp D.T t)
         (D.flow.Φ t s z) (D.flow.Φ t s w))
-      (micTriDrift D.T h (shellSymmetrisedKernel D.α D.χ r (D.F N)) D.flow.Φ s z w)
+      (micTriDrift D.T h (cut_mix_q D r N) D.flow.Φ s z w)
       (profileTimeInterval D.T) s := by
   have hd := mic_tri_hasDerivWithinAt D.hT D.frame hh hβ hs z w
   have he (t : ℝ) (ht : t ∈ profileTimeInterval D.T) :
-      shlP D.T h D.α D.χ r (D.F N) D.flow.Φ (micClamp D.T t)
+      cut_mix_p D h r N (micClamp D.T t)
         (D.flow.Φ t s z) (D.flow.Φ t s w) =
-      micTriKernel D.T h (shellSymmetrisedKernel D.α D.χ r (D.F N)) D.flow.Φ t
+      micTriKernel D.T h (cut_mix_q D r N) D.flow.Φ t
         (D.flow.Φ t s z) (D.flow.Φ t s w) := by
     rw [micClamp_of_mem ht]
     rfl

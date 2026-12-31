@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.CoulSymbolDefs
 public import RieszChaos.ProofsB.Cut.CoulMixtureMidpoint
 
 @[expose] public section
@@ -14,11 +15,11 @@ theorem cut_coul_mixture_shell_transport (D : CutTrial)
     Measurable (Function.uncurry (cut_coul_shell_correction P N)) ∧
     TransportDifferentiable D.T (D.S N) (cut_coul_shell_correction P N) ∧
     ∀ s ∈ Icc 0 D.T, MicroIntegrable D.T (D.F N) (D.S N)
-      (cut_coul_shell_correction P N) (cut_coul_shell_kernel (D.F N) D.χ N) s := by
+      (cut_coul_shell_correction P N) (cut_coul_mix_shell_kernel D N) s := by
   let n := cut_coul_shell_count_at N
   let R := cut_coul_shell_top_at N
   let Pk := fun k => P (cut_coul_shell_param N k) N
-  let β := fun k => shellSymmetrisedKernel 2 D.χ (R/(2:ℝ)^k) (D.F N)
+  let β := fun k => cut_mix_q D (R/(2:ℝ)^k) N
   have hK (k : ℕ) (hk : k < n) :=
     cut_coul_shell_param_spec hN (show k ≤ cut_coul_shell_count_at N from hk.le)
   refine ⟨?_, ?_, ?_⟩
@@ -87,7 +88,7 @@ theorem cut_coul_mixture_shell_error (D : CutTrial)
     {P : ℝ → (N : ℕ) → ConfigObservable N} (hP : cut_coul_mixture_midpoint_data D P)
     (ε : ℝ) (hε : 0 < ε) : ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
       ∀ s ∈ Icc 0 D.T, microCoulombError D.T (D.F N) (D.S N)
-        (cut_coul_shell_correction P N) (cut_coul_shell_kernel (D.F N) D.χ N) s ≤ C*(N:ℝ)^ε := by
+        (cut_coul_shell_correction P N) (cut_coul_mix_shell_kernel D N) s ≤ C*(N:ℝ)^ε := by
   obtain ⟨σ,hσ,hResid⟩ := hP.error
   obtain ⟨A,hA,HA⟩ := hP.first (ε/2) (by positivity)
   obtain ⟨B,hB,HB⟩ := hResid (ε/2) (by positivity)
@@ -100,7 +101,7 @@ theorem cut_coul_mixture_shell_error (D : CutTrial)
   let n := cut_coul_shell_count_at N
   let R := cut_coul_shell_top_at N
   let Pk := fun k => P (cut_coul_shell_param N k) N
-  let β := fun k => shellSymmetrisedKernel 2 D.χ (R/(2:ℝ)^k) (D.F N)
+  let β := fun k => cut_mix_q D (R/(2:ℝ)^k) N
   let q : ℝ → Phase → Phase → ℝ := fun _ _ _ => 0
   let H := (N:ℝ)^coulombOmega
   let I := (N:ℝ)^(-coulombOmega)
@@ -138,7 +139,7 @@ theorem cut_coul_mixture_shell_error (D : CutTrial)
     have h := HB _ hz s hs
     have hp := (cut_coul_shell_rates (N := N) (cut_coul_shell_param N k) σ hσ (by omega)).2
     have hi : 0 ≤ midResidualL1 D.T (D.F N) (D.S N) (P (cut_coul_shell_param N k) N)
-        (shellSymmetrisedKernel 2 D.χ ((expScalesCoulomb (cut_coul_shell_param N k)).r N) (D.F N)) s :=
+        (cut_mix_q D ((expScalesCoulomb (cut_coul_shell_param N k)).r N) N) s :=
       integral_nonneg fun _ => abs_nonneg _
     have hj : 0 ≤ (expScalesCoulomb (cut_coul_shell_param N k)).h N ^ (-(1:ℝ) / 2) *
         (expScalesCoulomb (cut_coul_shell_param N k)).r N ^ (expScalesCoulomb (cut_coul_shell_param N k)).d +
@@ -160,7 +161,7 @@ theorem cut_coul_mixture_shell_error (D : CutTrial)
     _ ≤ ∑ _ ∈ Finset.range n, A*u*(2*I) := Finset.sum_le_sum fun k hk => hnorm k (Finset.mem_range.mp hk)
     _ = _ := by simp [nsmul_eq_mul]
   have hS₂ : midResidualL1 D.T (D.F N) (D.S N) (cut_coul_shell_correction P N)
-      (cut_coul_shell_kernel (D.F N) D.χ N) s ≤ (n:ℝ) * (B*u*(2*H)) := by
+      (cut_coul_mix_shell_kernel D N) s ≤ (n:ℝ) * (B*u*(2*H)) := by
     have Hsum := indg_L1_sum n Pk β q (profileTimeInterval_subset hs)
       (cut_coul_ae_collisionFree (D.meas N (by omega) s (profileTimeInterval_subset hs)) N) hT hM hq
       (fun _ => B*u*(2*H)) hres 0 hq₁
@@ -169,7 +170,7 @@ theorem cut_coul_mixture_shell_error (D : CutTrial)
         pairKernelAverage (fun z z' => ∑ k ∈ Finset.range n, β k s z z') Z) ≤ _
     simpa only [q,add_zero,Finset.sum_const,Finset.card_range,nsmul_eq_mul] using Hsum
   change H * configL1Norm (D.F N) s (cut_coul_shell_correction P N s) +
-    I * midResidualL1 D.T (D.F N) (D.S N) (cut_coul_shell_correction P N) (cut_coul_shell_kernel (D.F N) D.χ N) s ≤ _
+    I * midResidualL1 D.T (D.F N) (D.S N) (cut_coul_shell_correction P N) (cut_coul_mix_shell_kernel D N) s ≤ _
   calc
     _ ≤ H*((n:ℝ)*(A*u*(2*I))) + I*((n:ℝ)*(B*u*(2*H))) :=
       add_le_add (mul_le_mul_of_nonneg_left hS₁ hH) (mul_le_mul_of_nonneg_left hS₂ hI)

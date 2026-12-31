@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftSmallSums
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -9,10 +10,10 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 780000 in
 theorem cut_mix_shift_small (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc) (hm : CutMixture Lw.α Lw.T Lw.g Lw.flow.Φ Lw.F)
-    (hscore : ∀ N, Lw.a N = velocityScore (Lw.F N))
+    (hscore : cut_mix_symbol Lw)
     (hα2 : Lw.α ≤ 2) (hdα : ∀ z ∈ K, (sc z).d ≤ 2-Lw.α)
     (hrow : ∀ η : ℝ,0<η → ∃ C : ℝ,0  ≤  C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) Lw.T,
-      let g := midPrimitiveG (shlP Lw.T ((sc z).h N) Lw.α Lw.χ ((sc z).r N) (Lw.F N) Lw.flow.Φ s)
+      let g := midPrimitiveG (cut_mix_p Lw ((sc z).h N) ((sc z).r N) N s)
       ∀ i,∫⁻ j,ENNReal.ofReal ‖g i j‖ ∂(vlasovMeasure (Lw.F N) s)  ≤  ENNReal.ofReal (C*(N:ℝ)^η*midD (sc z) N)) :
     ∀ slow : Bool, cut_mix_shift_part Lw K sc (if slow then 10 else 9) := by
   intro slow η hη
@@ -38,7 +39,7 @@ theorem cut_mix_shift_small (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScale
   have hn0 : 0<(N:ℝ) := by linarith
   have hqN : 1  ≤  (N:ℝ)^ε := Real.one_le_rpow hn hε.le
   have hs' : s∈profileTimeInterval Lw.T := ⟨hs.1,by linarith [hs.2]⟩
-  let p := shlP Lw.T (a.h N) Lw.α Lw.χ (a.r N) (Lw.F N) Lw.flow.Φ s
+  let p := cut_mix_p Lw (a.h N) (a.r N) N s
   let g := midPrimitiveG p
   let A := n2A Lw.α (Lw.F N) Lw.χ (a.B N) (a.c N) (a.nu N) (a.L N) s Lw.flow.Φ
   let U₁ (i k : Phase) := Lw.χ (‖i.1-k.1‖/a.c N)•rieszKernel Lw.α (i.1-k.1)

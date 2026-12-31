@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureE1Identity
 public import RieszChaos.ProofsB.Cut.SubMixtureE1Force
 public import RieszChaos.ProofsB.Cut.SubMixtureE1Power
@@ -28,7 +29,7 @@ set_option maxHeartbeats 770000 in
 theorem cut_sub_mix_e1_uniform (D : CutTrial) {J : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData J sc)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα₂ : D.α ≤ 2)
+    (ha : cut_mix_symbol D) (hα₂ : D.α ≤ 2)
     {d : ℝ} (hd : 0 ≤ d) (hd' : d < 1/2) (hda : d ≤ 2-D.α)
     (hdEq : ∀ z ∈ J, (sc z).d = d)
     {η : ℝ} (hη : 0 < η) :
@@ -100,12 +101,12 @@ theorem cut_sub_mix_e1_uniform (D : CutTrial) {J : Set ℝ} {sc : ℝ → MidSca
     dsimp [Q,E]
     nlinarith only [hj',hn,mul_nonneg hCV (by linarith : 0 ≤ n),mul_nonneg hCP (by linarith : 0 ≤ n),
       mul_nonneg hCG (by linarith : 0 ≤ n),mul_nonneg hCK (by linarith : 0 ≤ n)]
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let g := midPrimitiveG p
   let μ := vlasovMeasure (D.F N) s
   let R := centredKernel D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) D.flow.Φ s s
   let V := pairKernelAverage (N := N) (fun i j => (a.h N)⁻¹ *
-    shlHint D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s i j)
+    cut_mix_hint D (a.h N) (a.r N) N s i j)
   have hrows := hg z hz s hs
   have hgm : Measurable (Function.uncurry g) := (hgm z hz s hs).1
   have hGr : ∀ i, ∫ j,‖g i j‖^2 ∂μ ≤ G^2 := hrows.2.2.2.1
@@ -170,7 +171,7 @@ theorem cut_sub_mix_e1_uniform (D : CutTrial) {J : Set ℝ} {sc : ℝ → MidSca
 theorem cut_sub_mix_e1 (D : CutTrial) {J : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData J sc)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα₂ : D.α ≤ 2)
+    (ha : cut_mix_symbol D) (hα₂ : D.α ≤ 2)
     {d : ℝ} (hd : 0 ≤ d) (hd' : d < 1/2) (hda : d ≤ 2-D.α)
     (hdEq : ∀ z ∈ J, (sc z).d = d) : cut_sub_mix_e1_rows D J sc := by
   have H (η : ℝ) (hη : 0 < η) := cut_sub_mix_e1_uniform D hsc hm ha hα₂ hd hd' hda hdEq hη

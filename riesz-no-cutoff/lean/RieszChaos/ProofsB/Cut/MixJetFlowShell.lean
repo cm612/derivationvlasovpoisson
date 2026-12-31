@@ -1,8 +1,10 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetFlow
 public import RieszChaos.ProofsB.Cut.MixJetPointShell
 public import RieszChaos.ProofsB.Cut.MixJetShellField
+public import RieszChaos.ProofsB.Cut.MixSymbolPoint
 
 @[expose] public section
 
@@ -26,30 +28,26 @@ private theorem cut_mix_flow_proj_bound
 the same Vlasov frame. -/
 theorem cut_mix_flow_shell_jets (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hJ : JetH unitW 0 4 Phase
       (CoulombCutoff.vlasovField (flowClampedRieszField D.α D.T D.g)))
     {η : ℝ}
-    (hs : ∃ S ≥ 0, ∀ N ≥ 2, ∀ t ∈ profileTimeInterval D.T,
-      ContDiff ℝ 3 (D.a N t) ∧ ∀ m ≤ 3, ∀ z,
-        ‖iteratedFDeriv ℝ m (D.a N t) z‖ ≤ S*(N:ℝ)^η) :
+    (hs : cut_mix_symbol_jets D η) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ N ≥ 2, ∀ r : ℝ, 0 < r →
       ∀ s ∈ Icc (0 : ℝ) D.T, ∀ u ∈ Icc (0 : ℝ) 1, ∀ x y : Pos,
       let a := fun q : Pos × Pos => D.flow.Φ (s+u) s (x,q.1)
       let b := fun q : Pos × Pos => D.flow.Φ (s+u) s (y,q.2)
-      let K := fun q => shellSymmetrisedKernel D.α D.χ r (D.F N) (s+u) (a q) (b q)
+      let K := fun q => cut_mix_q D r N (s+u) (a q) (b q)
       ContDiff ℝ 3 K ∧ ∀ k ≤ 3, ∀ q,
         ‖iteratedFDeriv ℝ k K q‖ ≤
           (B*(N:ℝ)^η) * ((r + u) / r) ^ k *
             (r ^ (-D.α) * (if ‖(a q).1 - (b q).1‖ ≤ 2 * r then 1 else 0) + r ^ (3 - D.α)) := by
-  obtain ⟨S,hS,hscore⟩ := hs
-  obtain ⟨F,hF,hfield⟩ := cut_mix_shell_field_jets D hm
   obtain ⟨hcd, ⟨C, hC, hbd⟩, -⟩ :=
     cut_mix_flow_slice_of_field D (m := 4) (by omega) hJ (ContinuousLinearMap.id ℝ Phase)
   obtain ⟨B, hB, hpos⟩ := cut_mix_flow_position_of_field D (m := 4) (by omega) hJ
   obtain ⟨J,hJ₀,hpoint⟩ :=
-    cut_mix_point_shell_jets (E := Pos × Pos) (α := D.α) D.hχ (hC.trans (le_max_left C B)) hF
-  refine ⟨J*S,by positivity,?_⟩
+    cut_mix_q_point_jets (E := Pos × Pos) D hm hs (hC.trans (le_max_left C B))
+  refine ⟨J,hJ₀,?_⟩
   intro N hN
   intro r hr s hs u hu x y
   dsimp only
@@ -76,10 +74,7 @@ theorem cut_mix_flow_shell_jets (D : CutTrial)
     (cut_mix_flow_proj_bound (contDiff_fst.comp (hmap z)) hj₃ L hL q).trans
       ((hpos s hs u hu j hj₁ (by omega) z (L q)).trans
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hu.1))
-  have hsScore := hscore N hN (s+u) ht
-  rw [ha N] at hsScore
-  have hxy (q : Pos × Pos) := hpoint (D.F N) (s+u) (S*(N:ℝ)^η)
-    (by positivity) hsScore (fun r hr => hfield N (by omega) r hr (s+u) ht) r u hr hu.1
+  have hxy (q : Pos × Pos) := hpoint N hN (s+u) ht r u hr hu.1
     ((fun v => D.flow.Φ (s+u) s (x,v)) ∘ L₁) ((fun v => D.flow.Φ (s+u) s (y,v)) ∘ L₂) q
     ((hmap x).comp L₁.contDiff) ((hmap y).comp L₂.contDiff)
     (hfull x L₁ hL₁ q) (hfull y L₂ hL₂ q) (hposition x L₁ hL₁ q) (hposition y L₂ hL₂ q)

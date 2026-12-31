@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixDAFromRows
 public import RieszChaos.ProofsB.Cut.MixDAWeighted
 @[expose] public section
@@ -12,20 +13,20 @@ specialization isolates the transport/analytic term from uniform
 scale arithmetic. -/
 theorem cut_DA_actual (V : CutTrial)
     (hm : CutMixture V.α V.T V.g V.flow.Φ V.F)
-    (ha : ∀ N, V.a N = velocityScore (V.F N))
+    (ha : cut_mix_symbol V)
     (hα2 : V.α ≤ 2)
     {d τ : ℝ} (hd : 0 ≤ d) (hdhalf : d<1/2) (hdα : d ≤ 2-V.α)
     (hτ : 0<τ) (hτ1 : τ<1) :
     ∃ L₀ C Cw CF CE : ℝ,0<L₀ ∧ L₀≤1 ∧ 0≤C ∧ 0≤Cw ∧ 0≤CF ∧ 0≤CE ∧
       ∀ (N : ℕ),0<N→∀ (a : MidScales),MidPhysicalScales a N→a.L N ≤ L₀→a.B N ≤ a.L N→2*a.B N ≤ 1→a.nu N ≤ 1→
       ∀ s∈Icc (0:ℝ) V.T,
-      let g := midPrimitiveG (shlP V.T (a.h N) V.α V.χ (a.r N) (V.F N) V.flow.Φ s)
+      let g := midPrimitiveG (cut_mix_p V (a.h N) (a.r N) N s)
       ∀ D W : ℝ≥0∞,
       (∀ i,∫⁻ j,ENNReal.ofReal ‖g i j‖ ∂(vlasovMeasure (V.F N) s) ≤ D)→
       (∀ i (x : Pos),∫⁻ j,ENNReal.ofReal (‖g i j‖*‖rieszKernel V.α (x-position j)‖) ∂(vlasovMeasure (V.F N) s) ≤ W)→
       let R := ENNReal.ofReal (C*(shellJ (a.B N) (a.c N)+1 : ℕ)*a.L N^2*a.B N^d)
       let Rw := ENNReal.ofReal (Cw*(shellJ (a.B N) (a.c N)+1 : ℕ)*(a.c N^(-τ)*a.B N^(2-V.α)+(a.nu N)⁻¹*a.B N^(4-2*V.α)+a.L N^2*a.B N^d))
-      let Q := midPhysicalE2Part (N:=N) V.α V.T (V.F N) V.flow.Φ V.χ a s 3
+      let Q := cut_mix_E2Part V a s 3
       Measurable Q ∧ (∫⁻ X,ENNReal.ofReal |Q X| ∂(productLaw (V.F N) s N)) ≤
       2*((N:ℝ≥0∞)*ENNReal.ofReal (CF*(N:ℝ)^(-(1+d)/3))*(D*R)+W*R+D*Rw+ENNReal.ofReal (3*CE)*(D*R)) := by
   obtain ⟨Cw,hCw,L₀,hL₀,hL₀1,HW⟩ := cut_DA_weighted_rows V hm hα2 hτ hτ1

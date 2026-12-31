@@ -56,7 +56,14 @@ theorem cut_symbol_continuous (D : CutTrial) : ∀ N, 1 ≤ N →
   · obtain ⟨A, hA, hsame⟩ := hpoly.2.2
     rw [hsame N]
     exact hA.continuous
-  · obtain ⟨G, hG, hGreg, _, _, _, _, _, hform⟩ := hmix.mixture
+  · rcases hscore with hscore | ⟨_, hsmall⟩
+    swap
+    · have hcl : ContinuousOn (Function.uncurry fun t => D.a N (flowClamp D.T t)) I :=
+        (hsmall.cont N hN).continuousOn
+      refine hcl.congr fun p hp => ?_
+      change D.a N p.1 p.2 = D.a N (flowClamp D.T p.1) p.2
+      rw [flowClamp_eq_of_mem hp.1]
+    obtain ⟨G, hG, hGreg, _, _, _, _, _, hform⟩ := hmix.mixture
     let η := min (1 / 2 : ℝ) ((N : ℝ) ^ (-2 : ℝ))
     have hN' : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
     have hη : 0 < η := lt_min (by norm_num) (Real.rpow_pos_of_pos hN' _)

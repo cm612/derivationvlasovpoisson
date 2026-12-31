@@ -10,7 +10,7 @@ open RieszChaos
 
 theorem cut_sub_mix_e1_subcritical (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα : D.α ≤ maxSubcriticalAlpha) :
+    (ha : cut_mix_symbol D) (hα : D.α ≤ maxSubcriticalAlpha) :
     cut_sub_mix_e1_rows D cut_sub_midpoint_interval expScalesSubcritical := by
   refine cut_sub_mix_e1 D shellMidScaleDataSubcritical hm ha
     (hα.trans (by norm_num [maxSubcriticalAlpha])) (d := 73/1000) (by norm_num) (by norm_num) ?_ ?_
@@ -21,7 +21,7 @@ theorem cut_sub_mix_e1_subcritical (D : CutTrial)
 
 theorem cut_sub_mix_e1_coulomb (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα : D.α = 2) :
+    (ha : cut_mix_symbol D) (hα : D.α = 2) :
     cut_sub_mix_e1_rows D cut_coul_midpoint_window expScalesCoulomb := by
   refine cut_sub_mix_e1 D shellMidScaleDataCoulomb hm ha hα.le
     (d := 0) le_rfl (by norm_num) (by rw [hα]; norm_num) ?_

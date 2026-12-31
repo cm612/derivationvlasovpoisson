@@ -12,7 +12,7 @@ open MeasureTheory
 /-- The remaining E1 statement for mixture trials. -/
 def cut_E1_mixture : Prop := ∀ D : CutTrial,
   CutMixture D.α D.T D.g D.flow.Φ D.F →
-  (∀ N, D.a N = velocityScore (D.F N)) →
+  (cut_mix_symbol D) →
   cut_uniform D (fun N => signH D.row N * signRstar D.row N ^ (2 * (D.row.d : ℝ)))
     fun n N s B => ∀ i j : Fin N, i ≠ j →
       let X := fun Z => (∫ u in (0 : ℝ)..signH D.row N, |cut_raw D n N s i j u Z|)^2

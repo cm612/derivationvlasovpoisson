@@ -11,7 +11,7 @@ namespace RieszChaos.ProofsB
 
 theorem cut_outer_mix_stage (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα : D.α ≤ maxSubcriticalAlpha) (ho : cut_outer_mix_triple D) :
     cut_sub_independent_input D := by
   have h2 := hα.trans (by norm_num [maxSubcriticalAlpha] : maxSubcriticalAlpha ≤ 2)

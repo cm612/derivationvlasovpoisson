@@ -8,7 +8,7 @@ namespace RieszChaos.ProofsB
 open Filter MeasureTheory Set
 
 def cut_source_mixture : Prop := ∀ D : CutTrial,
-  CutMixture D.α D.T D.g D.flow.Φ D.F → (∀ N, D.a N = velocityScore (D.F N)) →
+  CutMixture D.α D.T D.g D.flow.Φ D.F → (cut_mix_symbol D) →
   ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
     let Q := pairKernelAverage (N := N) (cut_Q D N s)
     MemLp Q 2 (productLaw (D.F N) s N) ∧

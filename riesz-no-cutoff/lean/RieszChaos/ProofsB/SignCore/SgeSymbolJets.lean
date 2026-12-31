@@ -19,7 +19,7 @@ theorem sge_symbol_jets (D : CutTrial) (J : ℕ) {κ : ℝ} (hκ : 0 < κ) :
       ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z, ∀ j ≤ J,
         ‖iteratedFDeriv ℝ j (D.a N t) z‖ ≤ C * (N : ℝ)^κ * japaneseBracket z ^ K := by
   let L := Proofs.rkTheta.comp Proofs.rkVelRestr
-  rcases D.regime with ⟨_,hbase,hreg⟩ | ⟨hm,ha⟩
+  rcases D.regime with ⟨_,hbase,hreg⟩ | ⟨hm,ha | ⟨_,ha⟩⟩
   · rcases hreg with ⟨hstrong,ha⟩ | ⟨_,_,a,ha,heq⟩
     · have hscore (t : ℝ) (ht : t ∈ profileTimeInterval D.T) :=
         sge_factor_score (hbase.schwartz.contDiff t ht) (hbase.positive t ht)
@@ -46,6 +46,13 @@ theorem sge_symbol_jets (D : CutTrial) (J : ℕ) {κ : ℝ} (hκ : 0 < κ) :
     rw [ha N, pow_zero, mul_one, mul_assoc]
     exact ((hscore N hN t ht).2 j z).trans <|
       mul_le_mul_of_nonneg_left (hlog N hN t ht z (j+1) (by omega) (by omega)) (norm_nonneg L)
+  · obtain ⟨C,hC,H⟩ := ha.jets J hκ
+    refine ⟨fun N hN t ht => contDiff_infty.2 fun m => ?_,0,C,hC,Or.inl rfl,
+      fun N hN t ht z j hj => ?_⟩
+    · obtain ⟨_,_,h⟩ := ha.jets m one_pos
+      exact (h N hN t ht).1
+    · rw [pow_zero, mul_one]
+      exact (H N hN t ht).2 j hj z
 
 #print axioms sge_symbol_jets
 

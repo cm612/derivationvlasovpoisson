@@ -1,8 +1,12 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SubReady
-public import RieszChaos.ProofsB.Cut.CoulMixtureBare
+public import RieszChaos.ProofsB.Cut.CoulMixField
 public import RieszChaos.ProofsB.Cut.CoulMixtureKernel
+public import RieszChaos.ProofsB.Cut.CoulMixtureRows
+public import RieszChaos.ProofsB.Cut.CoulMixtureMidpoint
+public import RieszChaos.ProofsB.Cut.DiscardOrdinary
+public import RieszChaos.ProofsB.Cut.MixCentringDef
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -129,8 +133,9 @@ theorem cut_sub_slice_pair_integrable {f : ℝ → Phase → ℝ} {s : ℝ}
 
 set_option maxHeartbeats 650000 in
 theorem cut_sub_ready_mixture (D : CutTrial)
-    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha₀ : cut_mix_symbol D) (hα₂ : D.α < 2)
     (hc : cut_mix_centring_at D) : cut_sub_ready D := by
+  have ha := cut_mix_symbol_score ha₀ hα₂
   obtain ⟨C,hC,Hrow⟩ := cut_sub_mixture_bare_row D hm
   obtain ⟨B,hB,Hdec⟩ := cut_mix_density_bracket D hm 8
   constructor

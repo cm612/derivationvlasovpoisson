@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftL2
 public import RieszChaos.ProofsB.Cut.MixShiftN5DriftUniform
 public import RieszChaos.ProofsB.Cut.MixShiftN5SpatialUniform
@@ -14,11 +15,11 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N5_drift_part (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     (hrows : ∀ η : ℝ,0<η → ∃ C : ℝ,0  ≤  C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,
-      let p := micTriDrift D.T ((sc z).h N) (shellSymmetrisedKernel D.α D.χ ((sc z).r N) (D.F N)) D.flow.Φ s
+      let p := micTriDrift D.T ((sc z).h N) (cut_mix_q D ((sc z).r N) N) D.flow.Φ s
       let g (i j : Phase) := fderiv ℝ (fun v : Pos=>p (i.1,v) j) i.2
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let μ := vlasovMeasure (D.F N) s
@@ -50,11 +51,11 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N5_spatial_part (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     (hrows : ∀ η : ℝ,0<η → ∃ C : ℝ,0  ≤  C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,
-      let p := shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s
+      let p := cut_mix_p D ((sc z).h N) ((sc z).r N) N s
       let g (i j : Phase) := fderiv ℝ (fun x : Pos=>p (x,i.2) j) i.1
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let μ := vlasovMeasure (D.F N) s

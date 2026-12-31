@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.DiscardMixtureBounds
+public import RieszChaos.ProofsB.Cut.MixBracket
 public import RieszChaos.ProofsB.Cut.CoulShellSource
 public import RieszChaos.ProofsB.Cut.CoulSmallWitness
 public import RieszChaos.ProofsB.MshKernel

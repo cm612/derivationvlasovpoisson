@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveRow
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveFixed
 public import RieszChaos.ProofsB.Cut.MixNineGradient
@@ -35,11 +36,11 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 740000 in
 theorem cut_mix_nine_P_first (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N,D.a N=velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) :
     UniformShellTimeStarBound K D.T
-      (fun z N s=>configL1Norm (D.F N) s (midPhysicalP (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s))
+      (fun z N s=>configL1Norm (D.F N) s (cut_mix_P (N:=N) D (sc z) s))
       (fun z N=>Real.sqrt ((sc z).h N)*(sc z).r N^(sc z).d) := by
   intro η hη
   obtain ⟨H,hH,hH1,C,hC,HC⟩ := cut_mix_primitive_row D hm ha hη
@@ -57,7 +58,7 @@ theorem cut_mix_nine_P_first (D : CutTrial)
   let μ := vlasovMeasure (D.F N) s
   let _ : IsProbabilityMeasure μ := D.prob N hn s (profileTimeInterval_subset hs)
   let _ : IsProbabilityMeasure (productLaw (D.F N) s N) := isProbabilityMeasure_productLaw (D.prob N hn s (profileTimeInterval_subset hs))
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let P₁ := C*(N:ℝ)^η*(Real.sqrt (a.h N)*a.r N^a.d)
   have hP₁ : 0≤P₁ := by unfold P₁; positivity
   obtain ⟨_,hpm,_,Q,hQ,hpb,_,_⟩ := cut_mix_primitive_fixed D hm ha hN hr (hrh z hz) hh1 hs (hg z hz s hs false).1
@@ -73,8 +74,8 @@ theorem cut_mix_nine_P_first (D : CutTrial)
     rw [integral_prod _ hI]
     exact (integral_mono (hI.integral_prod_left) (integrable_const _) hR).trans_eq (by simp)
   let V (X : Config N) := pairKernelAverage p X
-  have hV : midPhysicalP (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ a s=V := by
-    unfold midPhysicalP mshPClamp
+  have hV : cut_mix_P (N:=N) D a s=V := by
+    unfold cut_mix_P mshPClamp
     rw [indc_micClamp_of_mem hs]
     rfl
   have hVm := indc_pairAvg_memLp (N:=N) μ p hpm hI

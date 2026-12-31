@@ -18,7 +18,7 @@ only an arbitrarily small share of η. -/
 theorem cut_mix_shift_DA (V : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc)
     (hm : CutMixture V.α V.T V.g V.flow.Φ V.F)
-    (ha : ∀ N, V.a N = velocityScore (V.F N))
+    (ha : cut_mix_symbol V)
     (hα2 : V.α ≤ 2) (hdα : ∀ z∈K,(sc z).d ≤ 2-V.α) :
     cut_mix_shift_part V K sc 3 := by
   intro η hη

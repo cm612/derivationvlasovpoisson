@@ -27,7 +27,7 @@ theorem cut_outer_score_fourth_bound {u J C A : ℝ} (hu : 0 < u) (hJ : 0 < J)
 /-- The fourth moment of the physical score is uniform in the mixture
 parameter, including where the generating density vanishes. -/
 theorem cut_outer_score_fourth (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) :
+    (ha : cut_mix_symbol D) :
     ∃ C ≥ 0, ∀ N, 1 ≤ N → ∀ s ∈ profileTimeInterval D.T,
       (∫⁻ z, ENNReal.ofReal (‖velocityScore (D.F N) s z‖^4) ∂vlasovMeasure (D.F N) s)
         ≤ ENNReal.ofReal C := by

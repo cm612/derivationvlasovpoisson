@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveFixed
 public import RieszChaos.ProofsB.Cut.NineOuter
 public import RieszChaos.ProofsB.Mid.MidUniformRawL2
@@ -31,10 +32,10 @@ theorem cut_sub_mix_pair_square_real (μ : Measure Phase) [IsProbabilityMeasure 
 set_option maxHeartbeats 640000 in
 theorem cut_sub_mix_e1_primitive (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 2 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hN : 2 ≤ N)
     {r h s P G : ℝ} (hr : 0 < r) (hrh : r ≤ h) (hh₁ : h ≤ 1) (hs : s ∈ Icc 0 D.T) (hP : 0 ≤ P) :
     let μ := vlasovMeasure (D.F N) s
-    let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+    let p := cut_mix_p D h r N s
     let g := midPrimitiveG p
     Measurable (Function.uncurry g) →
     rowNorm μ p ≤ ENNReal.ofReal P →

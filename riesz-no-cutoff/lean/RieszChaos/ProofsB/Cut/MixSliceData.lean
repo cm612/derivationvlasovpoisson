@@ -1,7 +1,10 @@
 module
 
-public import RieszChaos.ProofsB.Cut.CoulMixtureSmall
+public import RieszChaos.ProofsB.Cut.MixCentringDef
+public import RieszChaos.ProofsB.Cut.MixBracket
 public import RieszChaos.ProofsB.Cut.MixFlat
+public import RieszChaos.ProofsB.Cut.MixScoreBasic
+public import RieszChaos.ProofsB.Cut.DiscardSliceCentring
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -64,5 +67,17 @@ theorem cut_mix_centring (D : CutTrial)
   refine ⟨A,hA,(cut_mix_score_from_ratios hcd hpos hA hd₁ hd₂).1,?_⟩
   intro G hGm hG
   exact cut_velocity_centring_of_slice hcd hpos hB (mul_nonneg hA hB) hF hD hGm hG
+
+/-- The symbol of a mixture trial is bounded at each particle number and time. -/
+theorem cut_mix_symbol_bounded (D : CutTrial)
+    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : cut_mix_symbol D) {N : ℕ} (hN : 1 ≤ N)
+    {s : ℝ} (hs : s ∈ Icc 0 D.T) : ∃ L : ℝ, 0 ≤ L ∧ ∀ z, ‖D.a N s z‖ ≤ L := by
+  rcases ha with ha | ⟨_,ha⟩
+  · obtain ⟨L,hL,H,_⟩ := cut_mix_centring D hm N hN s hs
+    exact ⟨L,hL,fun z => by rw [ha N]; exact H z⟩
+  · obtain ⟨C,hC,H⟩ := ha.jets 0 one_pos
+    refine ⟨C*(N:ℝ)^(1:ℝ),by positivity,fun z => ?_⟩
+    simpa only [norm_iteratedFDeriv_zero] using
+      (H N hN s (profileTimeInterval_subset hs)).2 0 le_rfl z
 
 end RieszChaos.ProofsB

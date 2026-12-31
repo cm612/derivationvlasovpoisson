@@ -14,7 +14,7 @@ open scoped ENNReal
 set_option maxHeartbeats 730000 in
 theorem cut_outer_mix_soft_variance (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hc : cut_outer_soft_center_at D)
+    (ha : cut_mix_symbol D) (hc : cut_outer_soft_center_at D)
     (hα : D.α ≤ 2) {η : ℝ} (hη : 0 < η) :
     ∃ C ≥ 0, ∀ N ≥ 1, ∀ d : ℝ, d ≤ 2-D.α →
       ∀ a r : ℝ, 0 < a → a ≤ r → r ≤ 2*a → r ≤ 1 → ∀ s ∈ profileTimeInterval D.T,

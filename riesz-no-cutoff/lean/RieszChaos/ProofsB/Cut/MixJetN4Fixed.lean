@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetShiftedProjection
 public import RieszChaos.ProofsB.Cut.MixJetImpulseProjection
 public import RieszChaos.ProofsB.Cut.MixJetImpulseCentring
@@ -14,13 +15,13 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 750000 in
 theorem cut_mix_N4_fixed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     {d : ℝ} (hd : 0≤d) (hdhalf : d<1/2) (hdα : d≤2-D.α) :
     ∃ H C E : ℝ,0<H ∧ H≤1 ∧ 0≤C ∧ 0≤E ∧
     ∀ {N : ℕ},2≤N→∀ {s : ℝ},s∈Icc 0 D.T→∀ {K : ℝ},cut_nine_slice (D.F N) s K→
       ∀ {r h c B ν L : ℝ}, 0 < r → r ≤ h → h ≤ 1 → 0 < c → c ≤ B → B ≤ L →
       4*B ≤ 1 → 0 < ν → ν ≤ 1 → 0 < L → L ≤ H →
-      let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+      let p := cut_mix_p D h r N s
       let g := midPrimitiveG p
       let A := n2A D.α (D.F N) D.χ B c ν L s D.flow.Φ
       let μ := vlasovMeasure (D.F N) s

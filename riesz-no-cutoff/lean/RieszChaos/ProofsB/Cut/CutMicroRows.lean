@@ -65,8 +65,23 @@ structure CutMixture (α T : ℝ) (g : ℝ → Phase → ℝ) (Φ : ℝ → ℝ 
       let η := min (1/2 : ℝ) ((N : ℝ)^(-2 : ℝ))
       F N t z = (1-η) * g t z + η * G (Φ 0 t z)
 
-/-- Keep the law, symbol and field separate. In the third regime the law is
-a mixture transported by the field of g, and the score depends on N. -/
+/-- A family of symbols with the bounds of the score of a mixture: every phase derivative is
+bounded by an arbitrarily small power of the particle number, and, uniformly in the particle
+number, by a polynomial. Example: a symbol of polynomial growth, truncated at a radius which grows
+slower than every power of the particle number. -/
+structure CutSmallSymbol (T : ℝ) (a : ℕ → ℝ → Phase → Pos) : Prop where
+  jets : ∀ (m : ℕ) {ε : ℝ}, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ N, 1 ≤ N → ∀ t ∈ profileTimeInterval T,
+    ContDiff ℝ (m : ℕ∞ω) (a N t) ∧
+      ∀ i, i ≤ m → ∀ z, ‖iteratedFDeriv ℝ i (a N t) z‖ ≤ C * (N:ℝ)^ε
+  poly : ∀ m : ℕ, ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ N, 1 ≤ N → ∀ t ∈ profileTimeInterval T,
+    ∀ z, ‖iteratedFDeriv ℝ m (a N t) z‖ ≤ C * japaneseBracket z ^ k
+  cont : ∀ N, 1 ≤ N → Continuous (Function.uncurry fun t => a N (flowClamp T t))
+  der : ∀ N, 1 ≤ N →
+    Continuous fun p : ℝ × Phase => fderiv ℝ (a N (flowClamp T p.1)) p.2
+
+/-- Keep the law, symbol and field separate. In the last two regimes the law is
+a mixture transported by the field of g; the symbol is its score, which depends on N, or, in the
+Coulomb case, any family with the same bounds. -/
 structure CutTrial where
   α : ℝ
   T : ℝ
@@ -92,7 +107,12 @@ structure CutTrial where
      ((StrongProfile α T g ∧ ∀ N, a N = velocityScore g) ∨
       (α = 2 ∧ UniformPolynomialLogDerivativeBounds T g ∧
         ∃ A, UniformPolynomialSymbolBounds T A ∧ ∀ N, a N = A))) ∨
-    (CutMixture α T g flow.Φ F ∧ ∀ N, a N = velocityScore (F N))
+    (CutMixture α T g flow.Φ F ∧
+      ((∀ N, a N = velocityScore (F N)) ∨ (α = 2 ∧ CutSmallSymbol T a)))
+
+/-- The symbol of a mixture trial. -/
+def cut_mix_symbol (D : CutTrial) : Prop :=
+  (∀ N, D.a N = velocityScore (D.F N)) ∨ (D.α = 2 ∧ CutSmallSymbol D.T D.a)
 
 noncomputable def cut_raw (D : CutTrial) (n N : ℕ) (s : ℝ) (i j : Fin N) :=
   cutPredictedSymbol (fun t => D.a N (flowClamp D.T t)) D.χ D.row D.flow n s i j

@@ -103,6 +103,8 @@ theorem m1_cut_triple_symbol_continuous (D : CutTrial) (N : ℕ) (hN : 1 ≤ N) 
     · apply cut_triple_symbol_of_base D N hb (Or.inr ?_)
       rw [he N]
       exact ha
-  · exact m1_cut_triple_symbol_of_mixture D N hN hm.1 (hm.2 N)
+  · obtain ⟨hm,ha | ⟨_,ha⟩⟩ := hm
+    · exact m1_cut_triple_symbol_of_mixture D N hN hm (ha N)
+    · exact ha.cont N hN
 
 end RieszChaos.ProofsB.CutM1

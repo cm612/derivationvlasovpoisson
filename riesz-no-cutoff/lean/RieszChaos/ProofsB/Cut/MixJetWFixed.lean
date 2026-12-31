@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveFixed
 public import RieszChaos.ProofsB.Cut.MixJetImpulseDerivativeRows
 public import RieszChaos.ProofsB.Cut.MixJetRetainedFirst
@@ -38,12 +39,12 @@ set_option synthInstance.maxHeartbeats 380000 in
 set_option maxHeartbeats 780000 in
 theorem cut_mix_W_fixed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α ≤ 2)
+    (ha : cut_mix_symbol D) (hα2 : D.α ≤ 2)
     {d : ℝ} (hd : 0 ≤ d) (hd' : d < 1/2) (hda : d ≤ 2-D.α) :
     ∃ C ≥ 0, ∃ C₂ ≥ 0, ∀ {N : ℕ}, 2 ≤ N → ∀ {s : ℝ}, s ∈ Icc 0 D.T →
       ∀ {K : ℝ}, cut_nine_slice (D.F N) s K →
       ∀ {r h c B ν : ℝ}, 0 < r → r ≤ h → h ≤ 1 → 0 < c → c ≤ B → B ≤ 1 → 0 < ν → ν ≤ 1 →
-      let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+      let p := cut_mix_p D h r N s
       let g (i j : Phase) := fderiv ℝ (fun v : Pos => p (i.1,v) j) i.2
       let R := centredKernel D.α (D.F N) D.χ B c ν D.flow.Φ s s
       let μ := vlasovMeasure (D.F N) s

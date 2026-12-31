@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetCanonical
 public import RieszChaos.ProofsB.Cut.MixJetSquareCore
 
@@ -12,12 +13,12 @@ open scoped ENNReal
 set_option maxHeartbeats 720000 in
 theorem cut_sub_mix_hint_rows (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {η : ℝ} (hη : 0 < η) :
     ∃ H : ℝ, 0 < H ∧ H ≤ 1 ∧ ∃ C ≥ 0,
       ∀ N ≥ 2, ∀ d : ℝ, 0 ≤ d → d ≤ 2-D.α →
       ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ H → s ∈ Icc 0 D.T → ∀ x : Phase,
-      (∫⁻ y, ENNReal.ofReal ((shlHint D.T h D.α D.χ r (D.F N) D.flow.Φ s x y)^2)
+      (∫⁻ y, ENNReal.ofReal ((cut_mix_hint D h r N s x y)^2)
         ∂vlasovMeasure (D.F N) s) ≤ ENNReal.ofReal ((C*(N:ℝ)^η)^2*h*r^(2*d)) := by
   have hpush := cut_mix_canonical_measure_preserving D hm
   obtain ⟨Cv,hCv,H,hH,hH₁,hvisit⟩ := cut_mix_two_radius D hm hpush
@@ -33,7 +34,7 @@ theorem cut_sub_mix_hint_rows (D : CutTrial)
   have hh₀ : 0 ≤ h := hr.le.trans hrh
   let K := B*(N:ℝ)^η
   have hK : 0 ≤ K := by dsimp [K]; positivity
-  let F := mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s
+  let F := cut_mix_adv D r N s
   have hF (u : ℝ) (hu : u ∈ Ioc (0:ℝ) h) (z w : Phase) :
       |F u z w| ≤ K * (2:ℝ)^D.α * r^(-D.α) *
         (shgVis D.T D.flow.Φ s r z u).indicator (fun _ => (1:ℝ)) w +
@@ -43,7 +44,7 @@ theorem cut_sub_mix_hint_rows (D : CutTrial)
     have hp := (HB N hN r hr s hs u hu' z.1 w.1).2 0 (by omega) (z.2,w.2)
     have he : |F u z w| ≤ K * (r^(-D.α) *
         (shgVis D.T D.flow.Φ s r z u).indicator (fun _ => (1:ℝ)) w + r^(3-D.α)) := by
-      simpa only [F,mthree_advected,micClamp_of_mem ht,norm_iteratedFDeriv_zero,pow_zero,
+      simpa only [F,cut_mix_adv,micClamp_of_mem ht,norm_iteratedFDeriv_zero,pow_zero,
         mul_one,Prod.mk.eta,Real.norm_eq_abs,Set.indicator_apply,shgVis,Set.mem_ofPred_eq,position,K] using hp
     refine he.trans ?_
     let I := (shgVis D.T D.flow.Φ s r z u).indicator (fun _ => (1:ℝ)) w

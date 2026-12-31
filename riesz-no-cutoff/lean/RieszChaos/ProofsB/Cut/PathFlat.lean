@@ -21,6 +21,11 @@ theorem cut_path_symbol_all (D : CutTrial) (N : ℕ) (hN : 1 ≤ N) :
   refine cut_forest_cases (P := fun D => cut_moving_symbol D N)
     (fun D hD => cut_moving_ordinary_symbol D hD N) ?_ D
   intro D hm ha
+  rcases ha with ha | ⟨_, ha⟩
+  swap
+  · refine ⟨ha.cont N hN, fun t => ?_, ha.der N hN⟩
+    obtain ⟨_, _, H⟩ := ha.jets 1 one_pos
+    exact (H N hN _ (flowClamp_mem D.hT t)).1.differentiable (by simp)
   let hf := cut_mix_flat D hm
   obtain ⟨G,hG,hF⟩ := cut_mix_canonical D hm
   refine cut_path_moving_symbol D hm hN (ha N) ?_ ?_

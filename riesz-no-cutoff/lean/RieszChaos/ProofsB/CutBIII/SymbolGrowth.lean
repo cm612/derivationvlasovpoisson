@@ -407,9 +407,24 @@ noncomputable def cutSymbolGrowth_of_polynomialSymbol
               have hN0 : (N : ℝ) ^ (0 : ℝ) = 1 := Real.rpow_zero _
               rw [hN0, mul_one] }
 
+/-- Growth of a family of symbols with the bounds of a mixture score. -/
+noncomputable def cutSymbolGrowth_of_small {T : ℝ} {a : ℕ → ℝ → Phase → Pos}
+    (ha : CutSmallSymbol T a) : CutSymbolGrowth T a where
+  exp := 0
+  differentiable := by
+    obtain ⟨_, _, H⟩ := ha.jets 1 one_pos
+    exact fun N hN t ht => (H N hN t ht).1.differentiable (by simp)
+  bound := by
+    obtain ⟨C, hC, H⟩ := ha.jets 1 one_pos
+    refine ⟨C, 1, hC, (eventually_ge_atTop 1).mono fun N hN t ht z => ?_⟩
+    rw [pow_zero, mul_one]
+    constructor
+    · simpa only [norm_iteratedFDeriv_zero] using (H N hN t ht).2 0 (by omega) z
+    · simpa only [norm_iteratedFDeriv_one] using (H N hN t ht).2 1 le_rfl z
+
 /-- `CutSymbolGrowth` for an arbitrary `CutTrial` (both regimes). -/
 lemma cutSymbolGrowth_nonempty (D : CutTrial) : Nonempty (CutSymbolGrowth D.T D.a) := by
-  rcases D.regime with ⟨hFg, hbase, hreg1⟩ | ⟨hm, ha⟩
+  rcases D.regime with ⟨hFg, hbase, hreg1⟩ | ⟨hm, ha | ⟨_, ha⟩⟩
   · rcases hreg1 with ⟨hstrong, hscore⟩ | ⟨hα2, hpLog, A, hA, hsym⟩
     · have hfun : D.a = fun _ t => velocityScore D.g t := by
         funext N t
@@ -422,6 +437,7 @@ lemma cutSymbolGrowth_nonempty (D : CutTrial) : Nonempty (CutSymbolGrowth D.T D.
       rw [hfun]
       exact ⟨cutSymbolGrowth_of_polynomialSymbol hA⟩
   · exact ⟨mix_symbol_growth D hm ha⟩
+  · exact ⟨cutSymbolGrowth_of_small ha⟩
 
 noncomputable def cutSymbolGrowth_of_cutTrial (D : CutTrial) :
     CutSymbolGrowth D.T D.a :=

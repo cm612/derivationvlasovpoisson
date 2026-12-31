@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalCenter
 public import RieszChaos.ProofsB.Mid.MidScalarDerivativeCenter
 
@@ -61,9 +62,9 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 780000 in
 theorem cut_mix_primitive_fixed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 2 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hN : 2 ≤ N)
     {r h s : ℝ} (hr : 0 < r) (hrh : r ≤ h) (hh1 : h ≤ 1) (hs : s ∈ Icc 0 D.T) :
-    let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+    let p := cut_mix_p D h r N s
     let G (i j : Phase) := fderiv ℝ (fun v : Pos => p (i.1,v) j) i.2
     Measurable (Function.uncurry G) →
     (∀ x : Pos, ∀ j : Phase, Differentiable ℝ (fun v : Pos => p (x,v) j)) ∧

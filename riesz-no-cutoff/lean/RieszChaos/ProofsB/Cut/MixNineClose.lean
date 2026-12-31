@@ -26,9 +26,9 @@ theorem cut_nine_subcritical_of_parts
     change 73/1000≤2-D.α
     unfold maxSubcriticalAlpha at hα
     linarith
-  let P (z : ℝ) (N : ℕ) := midPhysicalP (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesSubcritical z)
-  let Z (z : ℝ) (N : ℕ) := midPhysicalZ (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesSubcritical z)
-  let W (z : ℝ) (N : ℕ) := midPhysicalW (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesSubcritical z)
+  let P (z : ℝ) (N : ℕ) := cut_mix_P (N:=N) D (expScalesSubcritical z)
+  let Z (z : ℝ) (N : ℕ) := cut_mix_Z (N:=N) D (expScalesSubcritical z)
+  let W (z : ℝ) (N : ℕ) := cut_mix_W (N:=N) D (expScalesSubcritical z)
   obtain ⟨Hfixed,Hres⟩ := cut_mix_nine_residual D hm ha hα2 (cut_DA_impulse_meas D hm) q hd
     (cut_sub_mix_e1_subcritical D hm ha hα) (hparts D hm ha hrow hα)
   refine ⟨P,Z,W,⟨?_,?_,?_,?_,?_,?_⟩⟩
@@ -54,14 +54,12 @@ theorem cut_nine_mixture_of_parts
     change 0≤2-D.α
     rw [hα]
     norm_num
-  let U (z : ℝ) (N : ℕ) := shellSymmetrisedKernel D.α D.χ ((expScalesCoulomb z).r N) (D.F N)
-  have hU : cut_nine_shell D=U := by unfold cut_nine_shell U; rw [hα]
-  let P (z : ℝ) (N : ℕ) := midPhysicalP (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesCoulomb z)
-  let Z (z : ℝ) (N : ℕ) := midPhysicalZ (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesCoulomb z)
-  let W (z : ℝ) (N : ℕ) := midPhysicalW (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (expScalesCoulomb z)
+  let U := cut_nine_shell D
+  let P (z : ℝ) (N : ℕ) := cut_mix_P (N:=N) D (expScalesCoulomb z)
+  let Z (z : ℝ) (N : ℕ) := cut_mix_Z (N:=N) D (expScalesCoulomb z)
+  let W (z : ℝ) (N : ℕ) := cut_mix_W (N:=N) D (expScalesCoulomb z)
   obtain ⟨Hfixed,Hres⟩ := cut_mix_nine_residual D hm ha hα.le (cut_DA_impulse_meas D hm) q hd
     (cut_sub_mix_e1_coulomb D hm ha hα) (hparts D hm ha hα hrow)
-  rw [hU]
   refine ⟨?_,P,Z,W,⟨?_,?_,?_,?_,?_,?_⟩,cut_mix_nine_P_first D hm ha hα.le q hd⟩
   · intro z hz N s hs
     by_cases hn : 2≤N
@@ -79,9 +77,7 @@ theorem cut_nine_mixture_of_parts
   · filter_upwards [Hfixed,mid_physical_scales_eventually q,q.r_le_h,eventually_ge_atTop (2:ℕ)]
       with N hf hs hrh hn z hz
     obtain ⟨R,F,B⟩ := cut_sub_mix_fixed D hm ha hn (expScalesCoulomb z) (hs z hz) (hrh z hz) (hf z hz)
-    have F' : cut_nine_fixed D.T (D.F N) (U z N) (D.S N) (P z N) (Z z N) (W z N) :=
-      ⟨F.symP,F.symZ,F.measP,F.measZ,F.tdP,F.tdZ,F.intP,F.intZ,F.intZ2,F.measW,F.intW2,F.intE₁,F.intE₂⟩
-    exact ⟨R.smoothP,R.smoothZ,F',fun s hs=>⟨(B s hs).1.aestronglyMeasurable,(B s hs).2⟩⟩
+    exact ⟨R.smoothP,R.smoothZ,F,fun s hs=>⟨(B s hs).1.aestronglyMeasurable,(B s hs).2⟩⟩
   · exact cut_mix_B_second D hm ha q hd
   · exact cut_mix_W_second D hm ha hα.le q hd
   · exact cut_mix_Z_second D hm ha hα.le q hd

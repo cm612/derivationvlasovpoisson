@@ -11,7 +11,7 @@ open scoped ENNReal Topology
 /-- A transported mixture needs a phase weight with bounded second
 norm and a uniform velocity envelope after weighting the density. -/
 def cut_source_mixture_envelope : Prop := ∀ D : CutTrial,
-  CutMixture D.α D.T D.g D.flow.Φ D.F → (∀ N, D.a N = velocityScore (D.F N)) →
+  CutMixture D.α D.T D.g D.flow.Φ D.F → (cut_mix_symbol D) →
   ∃ (M C G : ℝ) (W : Pos → ℝ≥0∞), 0 ≤ M ∧ 0 ≤ C ∧ 0 ≤ G ∧ Measurable W ∧
     (∫⁻ v : Pos, W v) ≤ ENNReal.ofReal C ∧
     ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,

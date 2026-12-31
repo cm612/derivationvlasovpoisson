@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftMarkedSum
 public import RieszChaos.ProofsB.Cut.MixShiftMarkedForce
 
@@ -40,7 +41,7 @@ theorem cut_mix_shift_marked (Lw : CutTrial) {K : Set ℝ} {sc : ℝ → MidScal
   have hn : (1:ℝ) ≤ N := by exact_mod_cast hN
   have hn0 : 0<(N:ℝ) := by linarith
   have hs' : s∈profileTimeInterval Lw.T := ⟨hs.1,by linarith [hs.2]⟩
-  let p := shlP Lw.T (a.h N) Lw.α Lw.χ (a.r N) (Lw.F N) Lw.flow.Φ s
+  let p := cut_mix_p Lw (a.h N) (a.r N) N s
   let g := midMarkedGradient p sourceJ
   let A := n2A Lw.α (Lw.F N) Lw.χ (a.B N) (a.c N) (a.nu N) (a.L N) s Lw.flow.Φ
   let U := midMarkedForce Lw.α Lw.χ (Lw.F N) a N s sourceJ

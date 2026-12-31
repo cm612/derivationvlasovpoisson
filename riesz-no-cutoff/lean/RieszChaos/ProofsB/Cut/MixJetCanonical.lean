@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetClose
 public import RieszChaos.ProofsB.Cut.MixJetScore
 public import RieszChaos.ProofsB.Cut.MixJetPrimitive
@@ -17,11 +18,16 @@ theorem cut_mix_canonical_field_jet (D : CutTrial)
 
 theorem cut_mix_canonical_score_jet (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    (ha : cut_mix_symbol D) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ N ≥ 2, ∀ t ∈ profileTimeInterval D.T,
       ContDiff ℝ (m : ℕ∞ω) (D.a N t) ∧
       ∀ i, i ≤ m → ∀ z, ‖iteratedFDeriv ℝ i (D.a N t) z‖ ≤ C*(N:ℝ)^ε :=
-  cut_mix_score_jet_from_log D m ha (fun _ h => cut_mix_log_jet_growth D hm (m+1) (by omega) h) hε
+  by
+  rcases ha with ha | ⟨_, ha⟩
+  · exact cut_mix_score_jet_from_log D m ha
+      (fun _ h => cut_mix_log_jet_growth D hm (m+1) (by omega) h) hε
+  · obtain ⟨C,hC,H⟩ := ha.jets m hε
+    exact ⟨C,hC,fun N hN => H N (by omega)⟩
 
 theorem cut_mix_canonical_measure_preserving (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
@@ -34,14 +40,12 @@ theorem cut_mix_canonical_measure_preserving (D : CutTrial)
 
 theorem cut_mix_canonical_primitive_jets (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {η : ℝ} (hη : 0 < η) :
+    (ha : cut_mix_symbol D) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ N ≥ 2, ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ 1 → s ∈ Icc 0 D.T →
-      mthree_primitive_jets (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s)
+      mthree_primitive_jets (cut_mix_p D h r N s)
         (mthree_moment_envelope D.α (C*(N:ℝ)^η) r h D.flow.Φ s) (2 * (h / r)) := by
-  apply cut_mix_primitive_jets D hm ha
+  exact cut_mix_primitive_jets D hm ha
     (cut_mix_canonical_field_jet D hm (m := 4) (by omega))
     (cut_mix_canonical_score_jet D hm ha 3 hη)
-  obtain ⟨_,_,H⟩ := cut_mix_log_jet_growth D hm 1 le_rfl hη
-  exact fun N hN t ht => (H N hN t ht).1.differentiable (by simp)
 
 end RieszChaos.ProofsB

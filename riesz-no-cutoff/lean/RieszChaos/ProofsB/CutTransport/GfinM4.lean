@@ -35,7 +35,7 @@ theorem gfm_velocityScore_contDiff (f : ℝ → Phase → ℝ) (t : ℝ)
 `N^ε` bounds from `cut_mix_score_phase_growth`, so the general-trial bound applies. -/
 theorem gfm_good_bound_mixture (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (K : ℕ → ℝ) (n : ℕ)
+    (ha : cut_mix_symbol D) (K : ℕ → ℝ) (n : ℕ)
     (hstar : ∀ symA : ℕ → ℝ → Phase → Pos,
       GLT symA D.α D.T D.g D.χ D.row D.flow n →
         GStar D.F symA D.α D.T D.g D.χ D.row D.flow n) :
@@ -49,11 +49,14 @@ theorem gfm_good_bound_mixture (D : CutTrial)
   obtain ⟨C, hC0, hC⟩ := cut_mix_score_phase_growth D hm ha hε
   obtain ⟨A, hA0, hD⟩ := cut_mix_density_ratios D hm (by norm_num : (0 : ℝ) < 1)
   refine ⟨C, hC0, ?_⟩
-  filter_upwards [hC, hD] with N hN hDN
+  filter_upwards [hC, hD, eventually_ge_atTop (1 : ℕ)] with N hN hDN hN1
   intro t ht
-  obtain ⟨hC2, hpos, -, -⟩ := hDN t ht
   refine ⟨?_, (hN t ht).1, (hN t ht).2⟩
-  rw [ha N]
-  exact gfm_velocityScore_contDiff (D.F N) t hC2 hpos
+  rcases ha with ha | ⟨_, ha⟩
+  · obtain ⟨hC2, hpos, -, -⟩ := hDN t ht
+    rw [ha N]
+    exact gfm_velocityScore_contDiff (D.F N) t hC2 hpos
+  · obtain ⟨_, _, h⟩ := ha.jets 1 one_pos
+    exact (h N hN1 t ht).1
 
 end RieszChaos.ProofsB.S11

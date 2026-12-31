@@ -7,7 +7,7 @@ namespace RieszChaos.ProofsB
 
 def cut_forest_mixture (P : CutTrial → Prop) : Prop :=
   ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
-    (∀ N, D.a N = velocityScore (D.F N)) → P D
+    (cut_mix_symbol D) → P D
 
 theorem cut_forest_cases {P : CutTrial → Prop}
     (ho : ∀ D, cut_forest_ordinary D → P D) (hm : cut_forest_mixture P) :

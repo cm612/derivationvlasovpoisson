@@ -21,7 +21,7 @@ theorem cut_outer_grad_meas_of_cont (p : ℝ → Phase → Phase → ℝ)
 
 theorem cut_outer_soft_g_meas (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 1 ≤ N) {a r : ℝ} (hA : 0 < a) (hAR : a ≤ r) (h s : ℝ) :
     Measurable (Function.uncurry (cut_outer_soft_g D N a r h s)) := by
   have hq := cut_outer_mix_soft_kernel_param D hm ha hN hA hAR

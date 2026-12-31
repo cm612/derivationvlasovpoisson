@@ -19,7 +19,7 @@ open scoped ENNReal
 set_option maxHeartbeats 790000 in
 theorem cut_outer_mix_triple_all (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα : D.α ≤ maxSubcriticalAlpha) : cut_outer_mix_triple D := by
   let ε : ℝ := 1/10000
   let d₀ : ℝ := 729/10000

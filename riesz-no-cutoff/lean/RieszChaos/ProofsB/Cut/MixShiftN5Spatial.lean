@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN5
 public import RieszChaos.ProofsB.Cut.MixShiftDriftCenter
 public import RieszChaos.ProofsB.Mid.MidPairSliceCenter
@@ -13,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 780000 in
 theorem cut_mix_shift_N5_spatial (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {d ε δ₀ : ℝ} (hα2 : D.α ≤ 2) (hd : 0 ≤ d) (hdhalf : d < 1/2) (hdα : d ≤ 2-D.α)
     (hε : 0 < ε) (hδ : 0 < δ₀) :
     ∃ L₀ C K CF CI CS CD : ℝ,0<L₀ ∧ L₀≤1 ∧ 0≤C ∧ 0≤K ∧ 0≤CF ∧ 0≤CI ∧ 0≤CS ∧ 0≤CD ∧
@@ -21,7 +22,7 @@ theorem cut_mix_shift_N5_spatial (D : CutTrial)
       ∀ c B ν : ℝ,0<c→c≤B→B≤L→4*B≤1→0<ν→ν≤1→
       (1+C*(N:ℝ)^ε+K*(C*(N:ℝ)^ε))*((c^(-1+d)+L^3*c^(-2+d))/((N:ℝ)*ν))≤1/4→C*(N:ℝ)^ε*L/(N:ℝ)≤1/4→
       C*c^(-1+d)/((N:ℝ)*ν)≤(N:ℝ)^(-δ₀)→
-      let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+      let p := cut_mix_p D h r N s
       let g (i j : Phase) := fderiv ℝ (fun x : Pos=>p (x,i.2) j) i.1
       let A := n2A D.α (D.F N) D.χ B c ν L s D.flow.Φ
       let μ := vlasovMeasure (D.F N) s
@@ -59,7 +60,7 @@ theorem cut_mix_shift_N5_spatial (D : CutTrial)
   have hAm := cut_mix_shift_A_meas D hm hN hc hcB hν hL.le hL1 hs
   dsimp only
   have hcenter := (cut_mix_canonical_primitive_center D hm ha hn hr hh hh1 hs).1
-  generalize he : shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s = p at *
+  generalize he : cut_mix_p D h r N s = p at *
   intro hp hpm hgm
   intro hgd hDgm P Q K' G M₂ M₁ hP0 hQ hK' hG hM₂ hM₁ hpb hgb hDb hg hD2 hD1
   let A := n2A D.α (D.F N) D.χ B c ν L s D.flow.Φ

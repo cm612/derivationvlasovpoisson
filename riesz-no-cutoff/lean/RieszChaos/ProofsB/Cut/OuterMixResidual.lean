@@ -34,7 +34,7 @@ theorem cut_outer_soft_force_eq (D : CutTrial) {N : ℕ} (a r h s : ℝ)
 
 set_option maxHeartbeats 680000 in
 theorem cut_outer_soft_residual (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hn : 1 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hn : 1 ≤ N)
     {a r h s : ℝ} (hp : 0 < a) (har : a ≤ r) (hh : 0 < h) (hs : s ∈ Icc 0 D.T)
     {Z : Config N} (hz : IsCollisionFree Z) :
     let q := bKernel (cut_outer_soft_pair D N a r)

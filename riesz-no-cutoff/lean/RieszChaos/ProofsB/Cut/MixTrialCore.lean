@@ -98,7 +98,7 @@ theorem cut_mix_trial_of_frame {α T : ℝ} {g : ℝ → Phase → ℝ}
     prob := fun N _ t ht => hprob N t ht
     frame := hflow
     clamped := hΦ
-    regime := Or.inr ⟨hm,fun _ => rfl⟩ }
+    regime := Or.inr ⟨hm,Or.inl fun _ => rfl⟩ }
   exact ⟨D,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,hm,fun _ => rfl⟩
 
 end RieszChaos.ProofsB

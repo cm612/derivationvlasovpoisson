@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN5Parts
 public import RieszChaos.ProofsB.Cut.MixShiftSpatialRows
 public import RieszChaos.ProofsB.Cut.MixJetDrift
@@ -13,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N5_drift_closed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : cut_mix_shift_part D K sc 0 := by
@@ -40,14 +41,14 @@ theorem cut_mix_N5_drift_closed (D : CutTrial)
     exact (by simpa only [mul_one] using hh z hz : a.h N ≤ Ch * (N : ℝ) ^ (-hsc.delta)).trans hsmall'
   let P := C*(N:ℝ)^η
   have hP : 0 ≤ P := by unfold P; positivity
-  have hvel : mthree_velocity_bound D.α D.T (D.F N) D.flow.Φ D.χ P := by
+  have hvel : cut_mix_velocity_bound D N P := by
     intro r hr s hs u hu x y
     have ht : s+u ∈ profileTimeInterval D.T := ⟨add_nonneg hs.1 hu.1,add_le_add hs.2 hu.2⟩
-    simpa only [mthree_advected,micClamp_of_mem ht,mthree_major] using hjet N hN r hr s hs u hu x y
+    simpa only [cut_mix_adv,micClamp_of_mem ht,mthree_major] using hjet N hN r hr s hs u hu x y
   obtain ⟨hpd, hpm, hgm, hgc, hDm, hB, hg, hD⟩ :=
-    cut_mix_drift_pointwise D hm hn (hd N hN) hP hvel hr (hrh z hz) (hh'.trans hW1) hs
+    cut_mix_drift_pointwise D hm hn hscore hP hvel hr (hrh z hz) (hh'.trans hW1) hs
   refine ⟨hpd, hpm, hgm, hgc, hDm, hB, ?_⟩
-  let p := micTriDrift D.T (a.h N) (shellSymmetrisedKernel D.α D.χ (a.r N) (D.F N)) D.flow.Φ s
+  let p := micTriDrift D.T (a.h N) (cut_mix_q D (a.r N) N) D.flow.Φ s
   let g (i j : Phase) := fderiv ℝ (fun v : Pos => p (i.1, v) j) i.2
   let H (i j : Phase) := fderiv ℝ (fun v : Pos => g (i.1, v) j) i.2
   have Hrows := mthree_drift_rows_lift (G := fun i j => ‖g i j‖) (D := fun i j => ‖H i j‖)
@@ -61,7 +62,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N5_spatial_closed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : cut_mix_shift_part D K sc 1 := by
@@ -72,7 +73,7 @@ theorem cut_mix_N5_spatial_closed (D : CutTrial)
   obtain ⟨_,_,Hd⟩ := cut_mix_log_jet_growth D hm 1 le_rfl hη
   have hd (N : ℕ) (hn : 2 ≤ N) (t : ℝ) (ht : t ∈ profileTimeInterval D.T) :
       Differentiable ℝ (Real.log ∘ D.F N t) := (Hd N hn t ht).1.differentiable (by simp)
-  obtain ⟨C, hC, hjet⟩ := cut_mix_spatial_actual D hm hscore hj hd hv
+  obtain ⟨C, hC, hjet⟩ := cut_mix_spatial_actual D hm hscore hj hv
   obtain ⟨W, hW, hW1, Q, hQ, hrows⟩ := cut_mix_spatial_envelope_rows D hm
     (cut_mix_canonical_measure_preserving D hm)
   obtain ⟨Ch, hCh, Hh⟩ := hsc.h_little
@@ -91,7 +92,7 @@ theorem cut_mix_N5_spatial_closed (D : CutTrial)
   obtain ⟨hpd, hpm, hgm, hgc, hDm, hB, hg, hD⟩ :=
     hjet N hN _ _ _ hr (hrh z hz) (hh'.trans hW1) hs
   refine ⟨hpd, hpm, hgm, hgc, hDm, hB, ?_⟩
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let g (i j : Phase) := fderiv ℝ (fun x : Pos => p (x, i.2) j) i.1
   let H (i j : Phase) := fderiv ℝ (fun v : Pos => g (i.1, v) j) i.2
   have Hrows := mthree_drift_rows_lift (G := fun i j => ‖g i j‖) (D := fun i j => ‖H i j‖)

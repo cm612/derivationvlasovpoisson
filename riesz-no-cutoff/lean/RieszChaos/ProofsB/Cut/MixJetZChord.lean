@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveFixed
 public import RieszChaos.ProofsB.Cut.SubMixtureIntegral
 public import RieszChaos.ProofsB.Cut.PathFlat
@@ -35,12 +36,12 @@ set_option synthInstance.maxHeartbeats 380000 in
 set_option maxHeartbeats 740000 in
 theorem cut_mix_Z_of_chord (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 2 ≤ N) {r h c B ν L s : ℝ}
     (hr : 0 < r) (hrh : r ≤ h) (hh1 : h ≤ 1)
     (hc : 0 < c) (hcB : c ≤ B) (hν : 0 < ν)
     (hL : 0 < L) (hL1 : L ≤ 1) (hs : s ∈ Icc 0 D.T) :
-    let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+    let p := cut_mix_p D h r N s
     let A := midAClamped D.α D.T D.χ c B ν L (D.F N) D.flow.Φ s
     Measurable (fun q : Phase × Phase => fderiv ℝ (fun v : Pos => p (q.1.1,v) q.2) q.1.2) →
     (∀ x : Pos, ∀ j : Phase, ContDiff ℝ 1

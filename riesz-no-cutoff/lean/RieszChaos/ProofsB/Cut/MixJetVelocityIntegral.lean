@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.M3.Advected
 public import RieszChaos.ProofsB.M3.MajorTime
 public import RieszChaos.ProofsB.M3.IntegralPrimitive
@@ -41,23 +42,23 @@ set_option maxHeartbeats 250000 in
 of the triangular primitive and of the drift average in the pair of velocities. -/
 theorem cut_mix_velocity_integrals (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) {N : ℕ} (hN : 1 ≤ N)
-    (hd : ∀ t ∈ profileTimeInterval D.T, Differentiable ℝ (Real.log ∘ D.F N t))
+    (ha : cut_mix_symbol D)
     {C r h s : ℝ} (hC : 0 ≤ C)
-    (hvel : mthree_velocity_bound D.α D.T (D.F N) D.flow.Φ D.χ C)
+    (hvel : cut_mix_velocity_bound D N C)
     (hr : 0 < r) (hrh : r ≤ h) (hh1 : h ≤ 1) (hs : s ∈ Icc 0 D.T) (x y : Pos) :
-    let p := fun q : Pos × Pos => shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s (x,q.1) (y,q.2)
+    let p := fun q : Pos × Pos => cut_mix_p D h r N s (x,q.1) (y,q.2)
     let d := fun q : Pos × Pos =>
-      micTriDrift D.T h (shellSymmetrisedKernel D.α D.χ r (D.F N)) D.flow.Φ s (x,q.1) (y,q.2)
+      micTriDrift D.T h (cut_mix_q D r N) D.flow.Φ s (x,q.1) (y,q.2)
     let B := fun k u (q : Pos × Pos) => mthree_major D.α C r D.flow.Φ s (x,q.1) (y,q.2) k u
     (ContDiff ℝ 3 p ∧ ∀ q, ∀ k ≤ 3, ‖iteratedFDeriv ℝ k p q‖ ≤ ∫ u in 0..h, B k u q) ∧
     (ContDiff ℝ 3 d ∧ ∀ q, ∀ k ≤ 3, ‖iteratedFDeriv ℝ k d q‖ ≤
       h⁻¹ * (∫ u in 0..h, B k u q) + B k 0 q) := by
   intro p d B
-  let F := fun u (q : Pos × Pos) => mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s u (x,q.1) (y,q.2)
+  let F := fun u (q : Pos × Pos) => cut_mix_adv D r N s u (x,q.1) (y,q.2)
   have hh := hr.trans_le hrh
   have hs' : s ∈ profileTimeInterval D.T := ⟨hs.1, by linarith [hs.2]⟩
   have hm0 :=
-    (cut_mix_advected_shell_meas D hm hN hd hr s).comp
+    (cut_mix_advected_shell_meas D hm ha hN hr s).comp
       (show Measurable (fun q : ℝ × Pos × Pos => (q.1,(x,q.2.1),(y,q.2.2))) by fun_prop)
   have hm : Measurable (Function.uncurry F) := hm0
   have hF : ∀ u ∈ Icc 0 h, ContDiff ℝ (3 : ℕ) (F u) := fun u hu =>
@@ -70,8 +71,8 @@ theorem cut_mix_velocity_integrals (D : CutTrial)
   have hBi : ∀ q, ∀ k ≤ 3, IntervalIntegrable (fun u => B k u q) volume 0 h :=
     fun q k _ => cut_mix_major_integrable D hC hr hh.le s (x,q.1) (y,q.2) k
   have hzero (q : Pos × Pos) :
-      F 0 q = shellSymmetrisedKernel D.α D.χ r (D.F N) s (x,q.1) (y,q.2) := by
-    unfold F mthree_advected
+      F 0 q = cut_mix_q D r N s (x,q.1) (y,q.2) := by
+    unfold F cut_mix_adv
     rw [add_zero, micClamp_of_mem hs', D.flow.characteristic.identity s hs',
       D.flow.characteristic.identity s hs']
   have hp := mthree_triangular_integral_jets (n := 3) (F := F) (B := B)
@@ -80,7 +81,7 @@ theorem cut_mix_velocity_integrals (D : CutTrial)
     (A := mthree_cap D.α C r h) hF hFm hB hBA hBi hh.le
   have heqp : p = fun q => ∫ u in (0:ℝ)..h, (1 - u / h) • F u q := by
     funext q
-    simp only [p, shlP, micTriKernel, F, mthree_advected, smul_eq_mul]
+    simp only [p, cut_mix_p, micTriKernel, F, cut_mix_adv, smul_eq_mul]
   have heqd : d = fun q => h⁻¹ • (∫ u in (0:ℝ)..h, F u q) - F 0 q := by
     funext q
     rw [hzero]

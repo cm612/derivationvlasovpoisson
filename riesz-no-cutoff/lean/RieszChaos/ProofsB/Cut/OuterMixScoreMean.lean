@@ -25,7 +25,7 @@ theorem cut_bounded_observable_integrable {N : ℕ} {T s : ℝ} {S : ℝ → Con
 set_option maxHeartbeats 580000 in
 theorem cut_outer_soft_primitive_integrable (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα : D.α ≤ 2) {N : ℕ} (hN : 1 ≤ N) {a r h s : ℝ}
     (hA : 0 < a) (hAR : a ≤ r) (hra : r ≤ 2*a) (hr₁ : r ≤ 1) (hh : 0 < h)
     (hs : s ∈ profileTimeInterval D.T) :
@@ -46,7 +46,7 @@ set_option maxHeartbeats 740000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem cut_outer_soft_mean_bound (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα : D.α ≤ maxSubcriticalAlpha) (hc : cut_outer_soft_center_at D) :
     ∃ H > 0, ∃ C ≥ 0, ∀ N ≥ 1, ∀ a r h s : ℝ,
       0 < a → a ≤ r → r ≤ 2*a → r ≤ h → h ≤ H → s ∈ Icc 0 D.T →

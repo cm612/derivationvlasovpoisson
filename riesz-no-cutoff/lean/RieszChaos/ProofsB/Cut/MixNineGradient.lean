@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalRows
 
 @[expose] public section
@@ -10,11 +11,11 @@ open scoped ENNReal
 set_option maxHeartbeats 580000 in
 theorem cut_mix_nine_gradient (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N,D.a N=velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα2 : D.α≤2) {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) {η : ℝ} (hη : 0<η) :
     ∃ C ≥ 0,∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,∀ sourceJ : Bool,
-      let g := midMarkedGradient (shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s) sourceJ
+      let g := midMarkedGradient (cut_mix_p D ((sc z).h N) ((sc z).r N) N s) sourceJ
       Measurable (Function.uncurry g) ∧ ∀ i,
         (∫⁻ j,ENNReal.ofReal ‖g i j‖ ∂vlasovMeasure (D.F N) s)≤
           ENNReal.ofReal (C*(N:ℝ)^η*midD (sc z) N) := by

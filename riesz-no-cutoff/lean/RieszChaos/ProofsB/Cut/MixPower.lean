@@ -53,4 +53,20 @@ theorem cut_mix_phase_of_norm {f : Phase → Pos} {C : ℝ} (hC : 0 ≤ C)
   exact (h z w).trans
     (mul_le_mul_of_nonneg_left (RieszChaos.Proofs.rk_norm_le_phaseNorm (z-w)).1 hC)
 
+/-- The sup and Lipschitz bounds of a symbol family with small jets. -/
+theorem cut_mix_phase_growth_small {T : ℝ} {a : ℕ → ℝ → Phase → Pos} (ha : CutSmallSymbol T a)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ t ∈ profileTimeInterval T,
+      (∀ z, ‖a N t z‖ ≤ C*(N:ℝ)^ε) ∧ ∀ z w, ‖a N t z - a N t w‖ ≤ C*(N:ℝ)^ε*‖z-w‖ := by
+  obtain ⟨C,hC,H⟩ := ha.jets 1 hε
+  refine ⟨C,hC,?_⟩
+  filter_upwards [eventually_ge_atTop (1:ℕ)] with N hN
+  intro t ht
+  obtain ⟨hc,hj⟩ := H N hN t ht
+  refine ⟨fun z => by simpa only [norm_iteratedFDeriv_zero] using hj 0 (by omega) z,fun z w => ?_⟩
+  exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (s := univ)
+    (fun x _ => (hc.differentiable (by simp)).differentiableAt)
+    (fun x _ => by simpa only [norm_iteratedFDeriv_one] using hj 1 le_rfl x)
+    convex_univ (mem_univ w) (mem_univ z)
+
 end RieszChaos.ProofsB

@@ -3,6 +3,7 @@ module
 public import RieszChaos.ProofsB.Cut.SubMixtureAssemble
 public import RieszChaos.ProofsB.M3.JointCutoff
 public import RieszChaos.ProofsB.Mid.MidPhysicalData
+public import RieszChaos.ProofsB.Cut.NineFixed
 public import RieszChaos.ProofsB.Mid.MidChosenObservable
 
 @[expose] public section
@@ -21,7 +22,7 @@ noncomputable def cut_sub_mix_truncated (P Z : ℝ → (N : ℕ) → ConfigObser
     (midSourceT (expScalesSubcritical z) N) (cut_sub_mix_lambda N) (P z N) (Z z N)
 
 noncomputable def cut_sub_mix_B (D : CutTrial) (z : ℝ) (N : ℕ) (s : ℝ) (X : Config N) : ℝ :=
-  pairKernelAverage (cut_sub_midpoint_kernel D z N s) X
+  pairKernelAverage (cut_sub_mix_midpoint_kernel D z N s) X
 
 /-- The fixed-scale N9 step needs no equality between the sampling
 density and the generating profile. -/
@@ -31,12 +32,12 @@ theorem cut_sub_mix_n9_fixed (D : CutTrial) {N : ℕ} (hN : 1 ≤ N)
       (profileTimeInterval D.T ×ˢ (univ : Set (Config N))))
     (hZs : ContDiffOn ℝ 1 (Function.uncurry (Z z N))
       (profileTimeInterval D.T ×ˢ (univ : Set (Config N))))
-    (hfixed : MidPhysicalFixed D.α D.T (D.F N) D.χ (expScalesSubcritical z) (D.S N)
+    (hfixed : cut_nine_fixed D.T (D.F N) (cut_sub_mix_midpoint_kernel D z N) (D.S N)
       (P z N) (Z z N) (W z N)) (s : ℝ) (hs : s ∈ Icc 0 D.T)
     (hBm : AEStronglyMeasurable (cut_sub_mix_B D z N s) (productLaw (D.F N) s N))
     (hB2 : Integrable (fun X => cut_sub_mix_B D z N s X^2) (productLaw (D.F N) s N)) :
     let sc := expScalesSubcritical z
-    let Q := cut_sub_midpoint_kernel D z N
+    let Q := cut_sub_mix_midpoint_kernel D z N
     let B := cut_sub_mix_B D z N s
     let μ := productLaw (D.F N) s N
     let b := midRawL2 (D.F N) s B

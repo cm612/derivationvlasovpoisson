@@ -16,16 +16,27 @@ namespace RieszChaos.ProofsB
 open Set Filter MeasureTheory Metric
 open scoped ENNReal
 
-/-- The symbol of an ordinary trial, or of a mixture trial with `F = g`, is either the
-velocity score of `g` or a constant with polynomial bounds. -/
-lemma sgmj_symbol_cases (D : CutTrial) (hF : ∀ N, D.F N = D.g) :
-    (∀ N, D.a N = velocityScore D.g) ∨
+/-- The symbol of an ordinary trial, or of a mixture trial with `F = g`, is either bounded by a
+power of the particle number or a fixed symbol with polynomial bounds. -/
+lemma sgmj_symbol_cases (D : CutTrial) (hF : ∀ N, D.F N = D.g) (hb : BaseProfile D.α D.T D.g) :
+    (∃ C e : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z,
+      ‖D.a N t z‖ ≤ C * (N : ℝ) ^ e) ∨
       ∃ A : ℝ → Phase → Pos, UniformPolynomialSymbolBounds D.T A ∧ ∀ N, D.a N = A := by
-  rcases D.regime with ⟨-, -, hcase⟩ | ⟨-, hsc⟩
+  have hscore (h : ∀ N, D.a N = velocityScore D.g) :
+      ∃ C e : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z,
+        ‖D.a N t z‖ ≤ C * (N : ℝ) ^ e := by
+    obtain ⟨C, hC0, hC⟩ := hb.score_boundedLipschitz.bounded
+    refine ⟨C, 0, hC0, fun N _ t ht z => ?_⟩
+    rw [h N, Real.rpow_zero, mul_one]
+    exact hC t ht z
+  rcases D.regime with ⟨-, -, hcase⟩ | ⟨-, hsc | ⟨-, hs⟩⟩
   · rcases hcase with ⟨-, hs⟩ | ⟨-, -, A, hA, hAN⟩
-    · exact Or.inl hs
+    · exact Or.inl (hscore hs)
     · exact Or.inr ⟨A, hA, hAN⟩
-  · exact Or.inl fun N => by rw [hsc N, hF N]
+  · exact Or.inl (hscore fun N => by rw [hsc N, hF N])
+  · obtain ⟨C, hC, H⟩ := hs.jets 0 one_pos
+    refine Or.inl ⟨C, 1, hC, fun N hN t ht z => ?_⟩
+    simpa only [norm_iteratedFDeriv_zero] using (H N hN t ht).2 0 le_rfl z
 
 /-- The amplitude of the normalised symbol factor `signA^(-α)` is a power of `N`. -/
 lemma sgmj_signA_rpow (D : CutTrial) {N : ℕ} (hN : 1 ≤ N) :
@@ -34,28 +45,28 @@ lemma sgmj_signA_rpow (D : CutTrial) {N : ℕ} (hN : 1 ≤ N) :
   dsimp [signA, lengthScale]
   rw [← Real.rpow_mul hNp.le, show -(D.row.a : ℝ) * -D.α = (D.row.a : ℝ) * D.α by ring]
 
-/-- Bounded score: the raw symbol difference is bounded by a power of `N`, uniformly
+/-- Bounded symbol: the raw symbol difference is bounded by a power of `N`, uniformly
 in all labels. -/
-lemma sgmj_raw_score (D : CutTrial) (hb : BaseProfile D.α D.T D.g)
-    (ha : ∀ N, D.a N = velocityScore D.g) :
+lemma sgmj_raw_score (D : CutTrial) {C e₀ : ℝ} (hC0 : 0 ≤ C)
+    (hC : ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z,
+      ‖D.a N t z‖ ≤ C * (N : ℝ) ^ e₀) :
     ∃ A e : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 1 ≤ N → ∀ s ∈ Icc 0 D.T, ∀ n : ℕ, 0 < n →
       ∀ i j : Fin N, ∀ u ∈ Icc 0 (signH D.row N), ∀ Z : Config N,
         |cut_raw D n N s i j u Z| ≤ A * (N : ℝ) ^ e := by
-  obtain ⟨C, hC0, hC⟩ := hb.score_boundedLipschitz.bounded
-  refine ⟨2 * C, (D.row.a : ℝ) * D.α, by positivity, ?_⟩
+  refine ⟨2 * C, e₀ + (D.row.a : ℝ) * D.α, by positivity, ?_⟩
   intro N hN s hs n hn i j u hu Z
+  have hNp : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
   have hscore : ∀ z ∈ ({predictedPath D.α D.χ D.row D.flow.Φ n s N i j i u Z,
       predictedPath D.α D.χ D.row D.flow.Φ n s N i j j u Z} : Set Phase),
-      ‖(fun t => D.a N (flowClamp D.T t)) (s + u) z‖ ≤ C := by
+      ‖(fun t => D.a N (flowClamp D.T t)) (s + u) z‖ ≤ C * (N : ℝ) ^ e₀ := by
     intro z _
-    show ‖D.a N (flowClamp D.T (s + u)) z‖ ≤ C
-    rw [ha N]
-    exact hC _ (flowClamp_mem D.hT _) z
+    exact hC N hN _ (flowClamp_mem D.hT _) z
   have hraw := cut_repeat_sym_amplitude (a := fun t => D.a N (flowClamp D.T t)) D.hα D.row D.hrow D.hχ
-    D.flow n s hN i j u hC0 Z hscore
+    D.flow n s hN i j u (by positivity) Z hscore
   unfold cut_raw
   refine hraw.trans (le_of_eq ?_)
-  rw [sgmj_signA_rpow D hN]
+  rw [sgmj_signA_rpow D hN, Real.rpow_add hNp]
+  ring
 
 /-- Polynomial symbol: the raw symbol difference is bounded by a power of `N` times a
 polynomial in the japanese brackets of the two labels, uniformly in `u`, `s`, `n`. -/
@@ -131,8 +142,8 @@ lemma sgmj_raw_bound (D : CutTrial) (hf : BaseProfile D.α D.T D.g) (hF : ∀ N,
       ∀ i j : Fin N, i ≠ j → ∀ u ∈ Icc 0 (signH D.row N), ∀ Z : Config N,
         |cut_raw D n N s i j u Z| ≤
           K * (N : ℝ) ^ e * (japaneseBracket (Z i) ^ k + japaneseBracket (Z j) ^ k) := by
-  rcases sgmj_symbol_cases D hF with ha | ⟨A, hA, hAN⟩
-  · obtain ⟨K, e, hK, h⟩ := sgmj_raw_score D hf ha
+  rcases sgmj_symbol_cases D hF hf with ⟨C, e₀, hC0, ha⟩ | ⟨A, hA, hAN⟩
+  · obtain ⟨K, e, hK, h⟩ := sgmj_raw_score D hC0 ha
     refine ⟨0, K, e, hK, fun N hN s hs n hn i j _ u hu Z => ?_⟩
     have h1 := h N hN s hs n hn i j u hu Z
     have h2 : 0 ≤ K * (N : ℝ) ^ e := mul_nonneg hK (Real.rpow_nonneg (by

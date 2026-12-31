@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.M3.SpatialScale
 public import RieszChaos.ProofsB.M3.SpatialScaleBack
 public import RieszChaos.ProofsB.M3.Majorant
@@ -15,29 +16,25 @@ set_option maxHeartbeats 650000 in
 same first-order radius loss and short-time velocity factor. -/
 theorem cut_mix_spatial_shell (U : CutTrial)
     (hm : CutMixture U.α U.T U.g U.flow.Φ U.F)
-    (hScoreEq : ∀ N, U.a N = velocityScore (U.F N))
+    (hScoreEq : cut_mix_symbol U)
     (hJ : JetH unitW 0 4 Phase
       (CoulombCutoff.vlasovField (flowClampedRieszField U.α U.T U.g)))
     {η : ℝ}
-    (hScore : ∃ S ≥ 0, ∀ N ≥ 2, ∀ t ∈ profileTimeInterval U.T,
-      ContDiff ℝ 3 (U.a N t) ∧ ∀ m ≤ 3, ∀ z,
-        ‖iteratedFDeriv ℝ m (U.a N t) z‖ ≤ S*(N:ℝ)^η) :
+    (hScore : cut_mix_symbol_jets U η) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ N ≥ 2, ∀ r h s u : ℝ, 0 < r → r ≤ h → h ≤ 1 →
       s ∈ Icc (0 : ℝ) U.T → u ∈ Icc (0 : ℝ) h → ∀ x y : Phase,
-      let p := fun z => shellSymmetrisedKernel U.α U.χ r (U.F N) (s+u)
+      let p := fun z => cut_mix_q U r N (s+u)
         (U.flow.Φ (s+u) s z) (U.flow.Φ (s+u) s y)
       let g := fun v : Pos => fderiv ℝ (fun a : Pos => p (a,v)) x.1
       let B₀ := mthree_spatial_bound U.α (B*(N:ℝ)^η) r U.flow.Φ s x y u
       ContDiff ℝ 3 p ∧ ‖p x‖ ≤ r*B₀ ∧ ‖g x.2‖ ≤ B₀ ∧
         ‖fderiv ℝ g x.2‖ ≤ (2*(h/r))*B₀ := by
   obtain ⟨hc,C,hC,hflow⟩ := cut_mix_flow_jets_of_field U hJ
-  obtain ⟨S,hS,HS⟩ := hScore
-  obtain ⟨A,hA,HA⟩ := cut_mix_shell_field_jets U hm
   obtain ⟨J,hJ',hpoint⟩ :=
-    cut_mix_point_shell_jets (E := Phase) (α := U.α) U.hχ (show 0 ≤ 13*C by positivity) hA
-  refine ⟨4*J*S,by positivity,?_⟩
+    cut_mix_q_point_jets (E := Phase) U hm hScore (show 0 ≤ 13*C by positivity)
+  refine ⟨4*J,by positivity,?_⟩
   intro N hN r h s u hr hrh hh hs hu x y
-  let D := J*(S*(N:ℝ)^η)
+  let D := J*(N:ℝ)^η
   have hD : 0 ≤ D := by positivity
   let l := r + u
   let F := U.flow.Φ (s + u) s
@@ -48,7 +45,7 @@ theorem cut_mix_spatial_shell (U : CutTrial)
   have ht : s + u ∈ profileTimeInterval U.T := ⟨add_nonneg hs.1 hu.1, add_le_add hs.2 hu₁.2⟩
   let a : Phase → Phase := fun q => F (x + (l • q.1, q.2))
   let b : Phase → Phase := fun _ => F y
-  let p : Phase → ℝ := fun z => shellSymmetrisedKernel U.α U.χ r (U.F N) (s + u) (F z) (F y)
+  let p : Phase → ℝ := fun z => cut_mix_q U r N (s + u) (F z) (F y)
   let P : Phase → ℝ := fun q => p (x + (l • q.1, q.2))
   let g (v : Pos) := fderiv ℝ (fun z : Pos => p (z, v)) x.1
   let Y := r ^ (-U.α) * (if ‖(F x).1 - (F y).1‖ ≤ 2 * r then 1 else 0 : ℝ) + r ^ (3 - U.α)
@@ -65,10 +62,7 @@ theorem cut_mix_spatial_shell (U : CutTrial)
     congrFun (iteratedFDeriv_const_of_ne (𝕜 := ℝ) (E := Phase) (by omega) (F y)) 0
   have hbX (k : ℕ) (hk : 1 ≤ k) : iteratedFDeriv ℝ k (fun q => (b q).1) 0 = 0 :=
     congrFun (iteratedFDeriv_const_of_ne (𝕜 := ℝ) (E := Phase) (by omega) (F y).1) 0
-  have hsco := HS N hN (s+u) ht
-  rw [hScoreEq N] at hsco
-  obtain ⟨hPc, hPJ⟩ := hpoint (U.F N) (s+u) (S*(N:ℝ)^η) (by positivity) hsco
-    (fun r hr => HA N (by omega) r hr (s+u) ht) r l hr hl.le a b 0 ha contDiff_const
+  obtain ⟨hPc, hPJ⟩ := hpoint N hN (s+u) ht r l hr hl.le a b 0 ha contDiff_const
     (fun k hk hk' => (haJ k hk hk').1.trans (by linarith))
     (fun k hk _ => by rw [hbJ k hk, norm_zero]; positivity)
     (fun k hk hk' => (haJ k hk hk').2)
@@ -99,7 +93,7 @@ theorem cut_mix_spatial_shell (U : CutTrial)
     apply div_le_div_of_nonneg_right _ hr.le
     linarith
   obtain ⟨hg, hg'⟩ := mthree_spatial_scale_back hp x hl
-  have hcoef : 4*J*S*(N:ℝ)^η = 4*D := by unfold D; ring
+  have hcoef : 4*J*(N:ℝ)^η = 4*D := by unfold D; ring
   dsimp only
   rw [hcoef]
   change ContDiff ℝ 3 p ∧ ‖p x‖ ≤ r * B ∧ ‖g x.2‖ ≤ B ∧

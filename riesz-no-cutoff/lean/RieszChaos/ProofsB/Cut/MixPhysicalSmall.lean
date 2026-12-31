@@ -1,7 +1,9 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixCentringDef
 public import RieszChaos.ProofsB.Cut.CoulMixtureSmallKernel
-public import RieszChaos.ProofsB.Cut.CoulMixtureSmallWitness
+public import RieszChaos.ProofsB.Cut.DiscardScoreMean
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 
 @[expose] public section
 namespace RieszChaos.ProofsB
@@ -9,21 +11,7 @@ namespace RieszChaos.ProofsB
 open Set Filter MeasureTheory
 open scoped Topology InnerProductSpace ENNReal
 
-def cut_mix_centring_at (D : CutTrial) : Prop :=
-  ∀ N, 1 ≤ N → ∀ s ∈ Icc 0 D.T, ∃ L : ℝ, 0 ≤ L ∧
-    (∀ z, ‖velocityScore (D.F N) s z‖ ≤ L) ∧
-    (∀ {G : Pos → Pos}, Measurable G →
-      Integrable (fun x : Pos => ‖G x‖ * (1+‖x‖)^(-(4:ℝ))) →
-      ∫ z : Phase, ⟪velocityScore (D.F N) s z,G z.1⟫_ℝ ∂vlasovMeasure (D.F N) s = 0)
-
-theorem cut_mix_trial_score_meas (D : CutTrial) (N : ℕ) (hN : 1 ≤ N)
-    {s : ℝ} (hs : s ∈ profileTimeInterval D.T) : Measurable (D.a N s) := by
-  have hh := (cut_triple_symbol_continuous D N hN).comp
-    ((continuous_const : Continuous (fun _ : Phase => s)).prodMk continuous_id)
-  change Continuous (D.a N (flowClamp D.T s)) at hh
-  rw [flowClamp_eq_of_mem hs] at hh
-  exact hh.measurable
-
+/-- The small part, for the score of the law. -/
 theorem cut_mix_physical_small_at (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
     (ha : ∀ N, D.a N = velocityScore (D.F N)) (hcentre : cut_mix_centring_at D) :
@@ -74,15 +62,5 @@ theorem cut_mix_physical_small_at (D : CutTrial)
   rw [ha N]
   exact cut_coul_small_kernel_of_slice D.hα (D.meas N hN s ht) (fun z => (hdec N s ht z).1)
     hC (fun z => (hdec N s ht z).2) hψ hLb hcent D.hχ (signRstar_pos D.row hN) hmean z w
-
-theorem cut_coul_mixture_small (D : CutTrial)
-    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : ∀ N, D.a N = velocityScore (D.F N))
-    (hα : D.α = 2) (hr : D.row = scalesRowCoulomb) (hcentre : cut_mix_centring_at D)
-    (h8a : cut_E8a) (h8b : cut_E8b) : ∃ P, cut_coul_mixture_small_data D P := by
-  refine cut_coul_mixture_small_witness D hr h8a h8b ?_
-  filter_upwards [cut_mix_physical_small_at D hm ha hcentre] with N H
-  intro s hs
-  unfold cut_coul_small_source
-  simpa only [hα,hr] using H s hs
 
 end RieszChaos.ProofsB

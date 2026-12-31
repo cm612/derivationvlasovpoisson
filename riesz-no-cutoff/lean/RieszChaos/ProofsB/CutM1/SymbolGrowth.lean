@@ -691,12 +691,24 @@ theorem symbolGrowth_basePoly (D : CutTrial) (hpoly : UniformPolynomialLogDeriva
         _ = C * (N : ℝ) ^ (0 : ℝ) * japaneseBracket z ^ exp := by
             rw [hpowN]; ring
 
+/-- Symbol growth for a family of symbols with the bounds of a mixture score. -/
+theorem symbolGrowth_small {T : ℝ} {a : ℕ → ℝ → Phase → Pos} (ha : CutSmallSymbol T a) :
+    CutSymbolGrowth T a := by
+  obtain ⟨C, hC, H⟩ := ha.jets 1 one_pos
+  refine ⟨0, C, 1, hC, fun N hN t ht => (H N hN t ht).1.differentiable (by simp), ?_⟩
+  refine (eventually_ge_atTop 1).mono fun N hN t ht z => ?_
+  rw [pow_zero, mul_one]
+  constructor
+  · simpa only [norm_iteratedFDeriv_zero] using (H N hN t ht).2 0 (by omega) z
+  · simpa only [norm_iteratedFDeriv_one] using (H N hN t ht).2 1 le_rfl z
+
 /-- Symbol growth for every trial `D`. -/
 theorem symbolGrowth_trial (D : CutTrial) : CutSymbolGrowth D.T D.a := by
-  rcases D.regime with ⟨_, hb, hsl | hsp⟩ | ⟨hm, ha⟩
+  rcases D.regime with ⟨_, hb, hsl | hsp⟩ | ⟨hm, ha | ⟨_, ha⟩⟩
   · exact symbolGrowth_baseStrong D hsl.1 hsl.2
   · obtain ⟨_, hpoly, A, hA, he⟩ := hsp
     exact symbolGrowth_basePoly D hpoly hA he
   · exact symbolGrowth_mixture_of_eq D hm ha
+  · exact symbolGrowth_small ha
 
 end RieszChaos.ProofsB.CutM1

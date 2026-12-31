@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetWFixed
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveRow
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalRows
@@ -15,11 +16,11 @@ open scoped Topology ENNReal
 set_option maxHeartbeats 760000 in
 theorem cut_mix_W_second (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α ≤ 2)
+    (ha : cut_mix_symbol D) (hα2 : D.α ≤ 2)
     {K : Set ℝ} {sc : ℝ → MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z ∈ K, (sc z).d ≤ 2-D.α) :
     UniformShellTimeStarBound K D.T
-      (fun z N s=>midRawL2 (D.F N) s (fun X : Config N=>-midRetainedTerm (shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s)
+      (fun z N s=>midRawL2 (D.F N) s (fun X : Config N=>-midRetainedTerm (cut_mix_p D ((sc z).h N) ((sc z).r N) N s)
         (centredKernel D.α (D.F N) D.χ ((sc z).B N) ((sc z).c N) ((sc z).nu N) D.flow.Φ s s) X))
       (fun z N=>midTNormScale (sc z) N) := by
   intro η hη
@@ -59,7 +60,7 @@ theorem cut_mix_W_second (D : CutTrial)
   let P := Cp*(N:ℝ)^ε*(Real.sqrt ((sc z).h N)*((sc z).r N)^d₀)
   have hP : 0 ≤ P := by dsimp [P]; positivity
   have hLscore := hscore s (profileTimeInterval_subset hs)
-  let V := midRetainedTerm (N:=N) (shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s)
+  let V := midRetainedTerm (N:=N) (cut_mix_p D ((sc z).h N) ((sc z).r N) N s)
     (centredKernel D.α (D.F N) D.χ ((sc z).B N) ((sc z).c N) ((sc z).nu N) D.flow.Φ s s)
   have hM3 := hg z hz s hs
   have Hsqrt := HT hN hs hLscore hr (hrh z hz) hh1 hc hcB hB1 hν hν1 (hgm z hz s hs).1 P G hP hG₀

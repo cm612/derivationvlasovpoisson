@@ -43,19 +43,19 @@ def cut_sub_mixture_trial_input : Prop :=
     ∀ χ : ℝ → ℝ, SmoothCutoff χ → ∀ S : (N : ℕ) → ℝ → Config N → Config N,
     (∀ N, IsRieszParticleFlow α (S N)) →
     ∃ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F ∧
-      (∀ N, D.a N = velocityScore (D.F N)) ∧ D.α = α ∧ D.row = scalesRowSubcritical ∧
+      (cut_mix_symbol D) ∧ D.α = α ∧ D.row = scalesRowSubcritical ∧
       D.T = T ∧ D.F = F ∧ D.χ = χ ∧ D.S = S
 
 def cut_sub_mixture_analytic_input : Prop :=
   ∀ D : CutTrial, D.row = scalesRowSubcritical → D.α ≤ maxSubcriticalAlpha →
-    CutMixture D.α D.T D.g D.flow.Φ D.F → (∀ N, D.a N = velocityScore (D.F N)) →
+    CutMixture D.α D.T D.g D.flow.Φ D.F → (cut_mix_symbol D) →
     cut_sub_ready D ∧ cut_sub_midpoint_shells D ∧
       ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T, cut_small D N s = cut_sub_small_kernel D N s
 
 def cut_sub_independent_inputs : Prop :=
   ∀ D : CutTrial, D.row = scalesRowSubcritical → D.α ≤ maxSubcriticalAlpha →
     (cut_is_score D ∨ (CutMixture D.α D.T D.g D.flow.Φ D.F ∧
-      ∀ N, D.a N = velocityScore (D.F N))) → cut_sub_independent_input D
+      cut_mix_symbol D)) → cut_sub_independent_input D
 
 theorem cut_E8d_of_sub_inputs (h0 : cut_E0) (ha : cut_E8a) (hb : cut_E8b)
     (hI : cut_sub_independent_inputs) (htrial : cut_sub_mixture_trial_input)

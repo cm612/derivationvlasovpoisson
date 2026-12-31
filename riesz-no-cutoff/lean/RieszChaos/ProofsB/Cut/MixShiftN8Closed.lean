@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN8Uniform
 public import RieszChaos.ProofsB.Cut.MixJetCommonScale
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalRows
@@ -15,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N8_closed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : cut_mix_shift_part D K sc 8 := by
@@ -31,7 +32,7 @@ theorem cut_mix_N8_closed (D : CutTrial)
       (cut_mix_shift_G_meas D hm hscore hn hr _ _)
     let μ := productLaw (D.F N) s N
     haveI : IsProbabilityMeasure μ := isProbabilityMeasure_productLaw (D.prob N hn s ⟨hs.1,by linarith [hs.2]⟩)
-    let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+    let p := cut_mix_p D (a.h N) (a.r N) N s
     let g (i j : Phase) := fderiv ℝ (fun v : Pos=>p (i.1,v) j) i.2
     let A := n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ
     let U (i k : Phase) := regularisedKernel D.α D.χ (a.B N) (position i-position k)

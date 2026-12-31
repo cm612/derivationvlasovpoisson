@@ -21,7 +21,7 @@ theorem cut_outer_mix_transfer_eq (α b s : ℝ) (f : ℝ → Phase → ℝ) (i 
 /-- Uniform column bound for the outer projection. The transferred
 coefficient uses the score of the full density at every radius. -/
 theorem cut_outer_mix_transfer (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) :
+    (ha : cut_mix_symbol D) :
     ∃ C ≥ 0, ∀ N, 1 ≤ N → ∀ s ∈ Icc 0 D.T, ∀ b : ℝ, ∀ k : Phase,
       (∫ i, |midVelocityTransfer (D.F N) s (fun z => ind_kout D.α (D.F N) b s z k) i|
         ∂vlasovMeasure (D.F N) s) ≤ C := by

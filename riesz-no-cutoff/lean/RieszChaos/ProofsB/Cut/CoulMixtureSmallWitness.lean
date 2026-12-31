@@ -9,9 +9,7 @@ open Set Filter MeasureTheory
 
 set_option maxHeartbeats 650000 in
 theorem cut_coul_mixture_small_witness (D : CutTrial)
-    (hr : D.row = scalesRowCoulomb) (h8a : cut_E8a) (h8b : cut_E8b)
-    (hphys : ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
-      cut_small D N s = cut_coul_small_source (D.F N) D.χ N s) :
+    (hr : D.row = scalesRowCoulomb) (h8a : cut_E8a) (h8b : cut_E8b) :
     ∃ P, cut_coul_mixture_small_data D P := by
   obtain ⟨δ,hδ,hA⟩ := h8a D
   have hB := h8b D
@@ -20,13 +18,13 @@ theorem cut_coul_mixture_small_witness (D : CutTrial)
   have hdata (ε : ℝ) (hε : 0 < ε) : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ᶠ N : ℕ in atTop,
       Measurable (Function.uncurry (P N)) ∧ TransportDifferentiable D.T (D.S N) (P N) ∧
       ∀ s ∈ Icc 0 D.T, (∀ Z, |P N s Z| ≤ 2) ∧
-        MicroIntegrable D.T (D.F N) (D.S N) (P N) (cut_coul_small_source (D.F N) D.χ N) s ∧
-        microCoulombError D.T (D.F N) (D.S N) (P N) (cut_coul_small_source (D.F N) D.χ N) s ≤
+        MicroIntegrable D.T (D.F N) (D.S N) (P N) (cut_small D N) s ∧
+        microCoulombError D.T (D.F N) (D.S N) (P N) (cut_small D N) s ≤
           (2*A+B) * (N:ℝ)^ε := by
     obtain ⟨A,hA₀,HA⟩ := hA ε hε
     obtain ⟨B,hB₀,HB⟩ := hB ε hε
     refine ⟨A,B,hA₀,hB₀,?_⟩
-    filter_upwards [HA,HB,hphys,eventually_ge_atTop (1:ℕ)] with N HA HB hphys hN
+    filter_upwards [HA,HB,eventually_ge_atTop (1:ℕ)] with N HA HB hN
     let H := (N:ℝ)^coulombOmega
     let I := (N:ℝ)^(-coulombOmega)
     let u := (N:ℝ)^ε
@@ -59,13 +57,12 @@ theorem cut_coul_mixture_small_witness (D : CutTrial)
     have hd0 : (D.row.d : ℝ) = 0 := by rw [hr,scalesRowCoulomb_d_eq_zero,Rat.cast_zero]
     rw [ite_eq_left hd0,hBudget] at hL hRes
     rw [hBudget] at hDifL
-    rw [hphys s hs] at hDif hDifL
     let X := fun Z : Config N => particleTransportDerivative D.T (D.S N) (P N) s Z +
       pairKernelAverage (cut_Q D N s) Z
-    let Y := fun Z : Config N => pairKernelAverage (cut_coul_small_source (D.F N) D.χ N s) Z -
+    let Y := fun Z : Config N => pairKernelAverage (cut_small D N s) Z -
       pairKernelAverage (cut_Q D N s) Z
     let Z₀ := fun Z : Config N => particleTransportDerivative D.T (D.S N) (P N) s Z +
-      pairKernelAverage (cut_coul_small_source (D.F N) D.χ N s) Z
+      pairKernelAverage (cut_small D N s) Z
     have hXY (Z : Config N) : Z₀ Z = X Z + Y Z := by dsimp [Z₀,X,Y]; ring
     have hXYeq : Z₀ = fun Z => X Z + Y Z := funext hXY
     have hXI : Integrable X (productLaw (D.F N) s N) := hMI.2

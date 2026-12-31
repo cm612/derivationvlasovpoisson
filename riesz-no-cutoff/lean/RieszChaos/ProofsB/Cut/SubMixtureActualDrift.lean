@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureAnnulusAdapter
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 public import RieszChaos.ProofsB.Mid.MidPhysicalData
@@ -41,21 +42,21 @@ theorem cut_sub_mix_actual_A_drift (D : CutTrial)
 set_option maxHeartbeats 695000 in
 theorem cut_sub_mix_actual_shifted_transport (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 1 ≤ N) (sc : MidScales) (hsc : MidPhysicalScales sc N)
     {s : ℝ} (hs : s ∈ Icc 0 D.T) (X : Config N) (hX : IsCollisionFree X) :
-    let p := shlP D.T (sc.h N) D.α D.χ (sc.r N) (D.F N) D.flow.Φ s
+    let p := cut_mix_p D (sc.h N) (sc.r N) N s
     let A := midAClamped D.α D.T D.χ (sc.c N) (sc.B N) (sc.nu N) (sc.L N) (D.F N) D.flow.Φ s
-    let F := micTriDrift D.T (sc.h N) (shellSymmetrisedKernel D.α D.χ (sc.r N) (D.F N)) D.flow.Φ s
+    let F := micTriDrift D.T (sc.h N) (cut_mix_q D (sc.r N) N) D.flow.Φ s
     let U (i k : Phase) := (sc.L N)⁻¹ • n2LU D.α (D.F N) D.χ (sc.B N) (sc.c N) (sc.nu N) (sc.L N) s D.flow.Φ i k
     let R := centredKernel D.α (D.F N) D.χ (sc.B N) (sc.c N) (sc.nu N) D.flow.Φ s s
-    particleTransportDerivative D.T (D.S N) (midPhysicalZ D.α D.T (D.F N) D.flow.Φ D.χ sc) s X -
-      midPhysicalW D.α D.T (D.F N) D.flow.Φ D.χ sc s X =
+    particleTransportDerivative D.T (D.S N) (cut_mix_Z D sc) s X -
+      cut_mix_W D sc s X =
       (N:ℝ)⁻¹*midTripleSum (midShiftedResidualDensity D.α D.g s p A F U R X) := by
   intro p A F U R
   obtain ⟨hr,hh,_,hc,hcB,hν,hL,hL₁⟩ := hsc
   have hs' := profileTimeInterval_subset hs
-  let p' (t : ℝ) := shlP D.T (sc.h N) D.α D.χ (sc.r N) (D.F N) D.flow.Φ (micClamp D.T t)
+  let p' (t : ℝ) := cut_mix_p D (sc.h N) (sc.r N) N (micClamp D.T t)
   let A' := midAClamped D.α D.T D.χ (sc.c N) (sc.B N) (sc.nu N) (sc.L N) (D.F N) D.flow.Φ
   have hΦ := cut_path_flow_all D
   have hβ := cut_sub_mix_shell_param D hm ha hN hr
@@ -65,11 +66,11 @@ theorem cut_sub_mix_actual_shifted_transport (D : CutTrial)
     hp.contDiffOn.congr (fun q hq => by unfold p'; rw [micClamp_of_mem hq.1])
   have hA := cut_sub_mix_A_smooth D hΦ hm hN hc hcB hν (sc.L N)
   have hβc : ContinuousOn (fun q : ℝ × Phase × Phase =>
-      shellSymmetrisedKernel D.α D.χ (sc.r N) (D.F N) q.1 q.2.1 q.2.2)
+      cut_mix_q D (sc.r N) N q.1 q.2.1 q.2.2)
       (profileTimeInterval D.T ×ˢ univ) := by
     apply hβ.cont.continuousOn.congr
     intro q hq
-    change _ = shellSymmetrisedKernel D.α D.χ (sc.r N) (D.F N) (micClamp D.T q.1) q.2.1 q.2.2
+    change _ = cut_mix_q D (sc.r N) N (micClamp D.T q.1) q.2.1 q.2.2
     rw [micClamp_of_mem hq.1]
   have hpF (i j : Phase) : HasDerivWithinAt (fun t => p' t (D.flow.Φ t s i) (D.flow.Φ t s j))
       (F i j) (Icc 0 D.T) s :=

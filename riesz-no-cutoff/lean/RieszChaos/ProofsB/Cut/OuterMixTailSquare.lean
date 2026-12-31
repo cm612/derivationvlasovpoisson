@@ -11,7 +11,7 @@ namespace RieszChaos.ProofsB
 open Set MeasureTheory
 open scoped ENNReal
 
-theorem cut_outer_tail_meas (D : CutTrial) (ha : ∀ N, D.a N = velocityScore (D.F N))
+theorem cut_outer_tail_meas (D : CutTrial) (ha : cut_mix_symbol D)
     {N : ℕ} (hn : 1 ≤ N) {s : ℝ} (hs : s ∈ profileTimeInterval D.T) (c : ℝ) :
     Measurable (cut_outer_tail_score c (D.F N) s) := by
   have hsc := cut_mix_trial_score_meas D N hn hs
@@ -20,7 +20,7 @@ theorem cut_outer_tail_meas (D : CutTrial) (ha : ∀ N, D.a N = velocityScore (D
 
 set_option maxHeartbeats 650000 in
 theorem cut_outer_tail_square (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) :
+    (ha : cut_mix_symbol D) :
     ∃ C ≥ 0, ∀ N, 1 ≤ N → ∀ s ∈ profileTimeInterval D.T, ∀ r : ℝ, 0 < r →
       let a := cut_outer_tail_score (r^40) (D.F N) s
       Integrable (fun z => ‖a z‖^2) (vlasovMeasure (D.F N) s) ∧

@@ -97,6 +97,17 @@ theorem cut_triple_symbol_continuous (D : CutTrial) (N : ℕ) (hN : 1 ≤ N) :
     apply cut_triple_symbol_of_base D N hb (Or.inr ?_)
     rw [he N]
     exact ha
-  · exact cut_triple_symbol_of_mixture D N hN hm (ha N)
+  · rcases ha with ha | ⟨_, ha⟩
+    · exact cut_triple_symbol_of_mixture D N hN hm (ha N)
+    · exact ha.cont N hN
+
+/-- The symbol of a trial is measurable at each time. -/
+theorem cut_mix_trial_score_meas (D : CutTrial) (N : ℕ) (hN : 1 ≤ N)
+    {s : ℝ} (hs : s ∈ profileTimeInterval D.T) : Measurable (D.a N s) := by
+  have hh := (cut_triple_symbol_continuous D N hN).comp
+    ((continuous_const : Continuous (fun _ : Phase => s)).prodMk continuous_id)
+  change Continuous (D.a N (flowClamp D.T s)) at hh
+  rw [flowClamp_eq_of_mem hs] at hh
+  exact hh.measurable
 
 end RieszChaos.ProofsB

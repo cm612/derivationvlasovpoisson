@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.Cut.SubCases
 public import RieszChaos.ProofsB.Cut.SubReadyMixture
+public import RieszChaos.ProofsB.Cut.MixPhysicalSmall
 public import RieszChaos.ProofsB.Cut.OuterScore
 public import RieszChaos.ProofsB.Cut.ForestCases
 
@@ -16,9 +17,10 @@ theorem cut_sub_mixture_analytic_of_shells
       D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D)) :
     cut_sub_mixture_analytic_input := by
   intro D hr hα hm ha
+  have hα₂ : D.α < 2 := hα.trans_lt (by norm_num [maxSubcriticalAlpha])
   have hc := hcentre D hm ha
-  refine ⟨cut_sub_ready_mixture D hm ha hc, hmiddle D hm ha hr hα,?_⟩
-  filter_upwards [cut_mix_physical_small_at D hm ha hc] with N H
+  refine ⟨cut_sub_ready_mixture D hm ha hα₂ hc, hmiddle D hm ha hr hα,?_⟩
+  filter_upwards [cut_mix_physical_small_at D hm (cut_mix_symbol_score ha hα₂) hc] with N H
   intro s hs
   unfold cut_sub_small_kernel cut_sub_regular_kernel
   rw [← hr]

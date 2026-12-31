@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Mid.MidPhysicalComplement
 public import RieszChaos.ProofsB.Cut.MixComplementN6Fixed
 public import RieszChaos.ProofsB.Cut.MixComplementImpulse
@@ -17,10 +18,10 @@ set_option maxHeartbeats 785000 in
 theorem cut_mix_complement_N6 {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc) (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα2 : D.α ≤ 2) (hdα : ∀ z∈K,(sc z).d ≤ 2-D.α) (sourceJ : Bool) :
     ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D.T,
-      (∫⁻ X : Config N,ENNReal.ofReal |midPhysicalComplementInner D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s sourceJ X| ∂(productLaw (D.F N) s N)) ≤
+      (∫⁻ X : Config N,ENNReal.ofReal |cut_mix_ComplementInner D (sc z) s sourceJ X| ∂(productLaw (D.F N) s N)) ≤
         ENNReal.ofReal (C*(N:ℝ)^η*|midRawResidualScale (sc z) N|) := by
   intro η hη
   let ε := η/7
@@ -98,7 +99,7 @@ theorem cut_mix_complement_N6 {K : Set ℝ} {sc : ℝ → MidScales}
     congr 1
     ring
   have HH : (∫⁻ X : Config N, ENNReal.ofReal
-      |midPhysicalComplementInner D.α D.T (D.F N) D.flow.Φ D.χ a s sourceJ X|
+      |cut_mix_ComplementInner D a s sourceJ X|
       ∂productLaw (D.F N) s N) ≤ ENNReal.ofReal
       (C₁*(a.e N)^(1+d₀)*P*Real.sqrt (N:ℝ)*Real.sqrt (a.L N)*J*(a.B N)^d₀+
         C₂*(a.e N)^(1+d₀)*R*a.L N*J^2*(a.B N)^(2*d₀)) := by

@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftN5Spatial
 public import RieszChaos.ProofsB.Cut.MixJetCommonScale
 public import RieszChaos.ProofsB.Mid.MidN5ScaleAlgebra
@@ -12,11 +13,11 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N5_spatial_uniform (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (hscore : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     (hrows : ∀ η : ℝ,0<η → ∃ C : ℝ,0  ≤  C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,
-      let p := shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s
+      let p := cut_mix_p D ((sc z).h N) ((sc z).r N) N s
       let g (i j : Phase) := fderiv ℝ (fun x : Pos=>p (x,i.2) j) i.1
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let μ := vlasovMeasure (D.F N) s
@@ -29,7 +30,7 @@ theorem cut_mix_N5_spatial_uniform (D : CutTrial)
       (∀ j,∫⁻ i,ENNReal.ofReal ‖H i j‖ ∂μ ≤ ENNReal.ofReal (C*(N:ℝ)^η*midM1 (sc z) N/((sc z).h N)))) :
     UniformShellTimeStarBound K D.T
       (fun z N s=>midRawL2 (D.F N) s (fun X : Config N=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>
-          fderiv ℝ (fun x : Pos=>shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s (x,(X i).2+(N:ℝ)⁻¹•n2A D.α (D.F N) D.χ ((sc z).B N) ((sc z).c N) ((sc z).nu N) ((sc z).L N) s D.flow.Φ (X i) (X k)) (X j)) (X i).1
+          fderiv ℝ (fun x : Pos=>cut_mix_p D ((sc z).h N) ((sc z).r N) N s (x,(X i).2+(N:ℝ)⁻¹•n2A D.α (D.F N) D.χ ((sc z).B N) ((sc z).c N) ((sc z).nu N) ((sc z).L N) s D.flow.Φ (X i) (X k)) (X j)) (X i).1
             (n2A D.α (D.F N) D.χ ((sc z).B N) ((sc z).c N) ((sc z).nu N) ((sc z).L N) s D.flow.Φ (X i) (X k)))))
       (fun z N=>midU (sc z) N+((sc z).L N/(sc z).h N)*midG (sc z) N*(sc z).B N^(1+(sc z).d)) := by
   intro η hη
@@ -127,7 +128,7 @@ theorem cut_mix_N5_spatial_uniform (D : CutTrial)
     gcongr
     exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (by norm_num : (0:ℝ)  ≤  5)).trans (by linarith)
   have H' : Real.sqrt (∫ X : Config N,(((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>
-          fderiv ℝ (fun x : Pos=>shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s (x,(X i).2+(N:ℝ)⁻¹•n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ (X i) (X k)) (X j)) (X i).1
+          fderiv ℝ (fun x : Pos=>cut_mix_p D (a.h N) (a.r N) N s (x,(X i).2+(N:ℝ)⁻¹•n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ (X i) (X k)) (X j)) (X i).1
             (n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ (X i) (X k))))^2 ∂(productLaw (D.F N) s N)) ≤ Real.sqrt 720*R := by
     refine (Real.sqrt_le_sqrt (show _ ≤ 720*R^2 from H)).trans_eq ?_
     rw [Real.sqrt_mul (by norm_num),Real.sqrt_sq hR]

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetImpulseFixed
 public import RieszChaos.ProofsB.Cut.MixJetPrimitiveFixed
 public import RieszChaos.ProofsB.Cut.NineProjection
@@ -34,14 +35,14 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 760000 in
 theorem cut_mix_impulse_projection (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α ≤ 2)
+    (ha : cut_mix_symbol D) (hα2 : D.α ≤ 2)
     {d : ℝ} (hd : 0≤d) (hdhalf : d<1/2) (hdα : d≤2-D.α) :
     ∃ H C E : ℝ,0<H ∧ H≤1 ∧ 0≤C ∧ 0≤E ∧
     ∀ {N : ℕ},2≤N→∀ {s : ℝ},s∈Icc 0 D.T→∀ {K : ℝ},cut_nine_slice (D.F N) s K→
       ∀ {r h c B ν L : ℝ}, 0 < r → r ≤ h → h ≤ 1 → 0 < c → c ≤ B → B ≤ L →
       4*B ≤ 1 → 0 < ν → ν ≤ 1 → 0 < L → L ≤ H →
       ∀ w : ℝ→ℝ,Measurable w→(∀ u∈Icc 0 L,|w u|≤1)→
-      let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+      let p := cut_mix_p D h r N s
       let g (i j : Phase) := fderiv ℝ (fun v : Pos=>p (i.1,v) j) i.2
       let U (i k : Phase) := ∫ u in (0:ℝ)..L,w u • centredKernel D.α (D.F N) D.χ B c ν D.flow.Φ (s+u) s i k
       let μ := vlasovMeasure (D.F N) s

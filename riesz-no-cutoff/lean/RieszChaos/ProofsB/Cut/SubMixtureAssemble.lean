@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SubMiddleAssemble
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureMargin
 public import RieszChaos.ProofsB.Cut.DefectDecay
 
@@ -9,6 +10,18 @@ namespace RieszChaos.ProofsB
 
 open Set Filter MeasureTheory
 
+/-- The shell kernel of the symbol of the trial at a subcritical midpoint scale. -/
+noncomputable def cut_sub_mix_midpoint_kernel (D : CutTrial) (z : ℝ) (N : ℕ) :=
+  cut_mix_q D ((expScalesSubcritical z).r N) N
+
+/-- The midpoint estimate `cut_sub_midpoint_shells` for the shell kernel of the symbol. -/
+def cut_sub_mix_midpoint_shells (D : CutTrial) : Prop :=
+  ∃ P : ℝ → (N : ℕ) → ConfigObservable N, ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧
+    ∀ᶠ N : ℕ in atTop, ∀ z ∈ cut_sub_midpoint_interval,
+      SmoothSymmetricCorrection D.T (D.S N) (P z N) ∧ ∀ s ∈ Icc 0 D.T,
+        MicroIntegrable D.T (D.F N) (D.S N) (P z N) (cut_sub_mix_midpoint_kernel D z N) s ∧
+        cut_sub_stage_error D N (P z N) (cut_sub_mix_midpoint_kernel D z N) s ≤ C*(N:ℝ)^(-δ)
+
 /-- Data for the midpoint argument with the law separate from the
 generating field. The main residual may use the generating field.
 The additional term is estimated before the (h^{-1}) normalization. -/
@@ -16,7 +29,7 @@ structure cut_sub_mixture_midpoint_core (D : CutTrial)
     (P main defect : ℝ → (N : ℕ) → ConfigObservable N) : Prop where
   regular : ∀ᶠ N : ℕ in atTop, ∀ z ∈ cut_sub_midpoint_interval,
     SmoothSymmetricCorrection D.T (D.S N) (P z N) ∧ ∀ s ∈ Icc 0 D.T,
-      MicroIntegrable D.T (D.F N) (D.S N) (P z N) (cut_sub_midpoint_kernel D z N) s
+      MicroIntegrable D.T (D.F N) (D.S N) (P z N) (cut_sub_mix_midpoint_kernel D z N) s
   sup : ∃ (δ : ℝ), 0 < δ ∧ ∃ (C : ℝ), 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
     ∀ z ∈ cut_sub_midpoint_interval, ∀ s ∈ Icc 0 D.T, ∀ Z,
       |P z N s Z| ≤ C*(N:ℝ)^(-δ)
@@ -24,7 +37,7 @@ structure cut_sub_mixture_midpoint_core (D : CutTrial)
     let μ := productLaw (D.F N) s N
     Integrable (main z N s) μ ∧ Integrable (defect z N s) μ ∧
       ∀ᵐ Z ∂μ, particleTransportDerivative D.T (D.S N) (P z N) s Z +
-        pairKernelAverage (cut_sub_midpoint_kernel D z N s) Z =
+        pairKernelAverage (cut_sub_mix_midpoint_kernel D z N s) Z =
       main z N s Z + ((expScalesSubcritical z).h N)⁻¹ * defect z N s Z
   main_bound : ∃ (σ : ℝ), 0 < σ ∧ UniformShellTimeStarBound cut_sub_midpoint_interval D.T
     (fun z N s => configL1Norm (D.F N) s (main z N s))
@@ -56,7 +69,7 @@ All star losses are fixed after choosing the retained decay exponent. -/
 theorem cut_sub_mixture_midpoint_of_core (D : CutTrial)
     {P main defect : ℝ → (N : ℕ) → ConfigObservable N}
     (H : cut_sub_mixture_midpoint_core D P main defect) :
-    cut_sub_midpoint_shells D := by
+    cut_sub_mix_midpoint_shells D := by
   obtain ⟨δ₀,hδ₀,C₀,hC₀,H₀⟩ := H.sup
   obtain ⟨σ,hσ,Hσ⟩ := H.main_bound
   let γ := min δ₀ (min ((1:ℝ)/10000) σ)

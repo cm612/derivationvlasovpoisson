@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetMarkedUniform
 public import RieszChaos.ProofsB.M3.MarkOuter
 
@@ -11,7 +12,7 @@ open scoped ENNReal Topology ContDiff
 
 def cut_mix_M3_outer_rows {K : Set ℝ} (sc : ℝ → MidScales) (U : CutTrial) (sourceJ : Bool) : Prop :=
   ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) U.T,
-      let p := shlP U.T ((sc z).h N) U.α U.χ ((sc z).r N) (U.F N) U.flow.Φ s
+      let p := cut_mix_p U ((sc z).h N) ((sc z).r N) N s
       let g (i j : Phase) := midRieszCLM (midMarkedGradient p sourceJ i j)
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let M (i j : Phase) := fderiv ℝ (fderiv ℝ (fun v : Pos=>g (i.1,v) j)) i.2
@@ -46,10 +47,10 @@ theorem cut_mix_M3_outer_of_moments {K : Set ℝ} {sc : ℝ → MidScales} (scDa
       MeasurePreserving (U.flow.Φ t s) (vlasovMeasure (U.F N) s) (vlasovMeasure (U.F N) t))
     (hp : ∀ ε > (0:ℝ), ∃ C ≥ 0, ∀ N ≥ 2, ∀ r h s, 0 < r → r ≤ h → h ≤ 1 →
       s ∈ Icc 0 U.T →
-        mthree_primitive_jets (shlP U.T h U.α U.χ r (U.F N) U.flow.Φ s)
+        mthree_primitive_jets (cut_mix_p U h r N s)
           (mthree_moment_envelope U.α (C*(N:ℝ)^ε) r h U.flow.Φ s) (2*(h/r)))
     (hcent : ∀ N, 2 ≤ N → ∀ r h s, 0 < r → 0 < h → h ≤ 1 → s ∈ Icc 0 U.T →
-      ∀ i : Phase, ∫ j, shlP U.T h U.α U.χ r (U.F N) U.flow.Φ s i j ∂vlasovMeasure (U.F N) s = 0)
+      ∀ i : Phase, ∫ j, cut_mix_p U h r N s i j ∂vlasovMeasure (U.F N) s = 0)
     (sourceJ : Bool) : cut_mix_M3_outer_rows (K := K) sc U sourceJ := by
   intro η hη
   obtain ⟨Q, hQ, h⟩ := cut_mix_mark_uniform U scData hm hα2 hd hpush hp hη
@@ -68,10 +69,10 @@ theorem cut_mix_M3_outer_of_moments {K : Set ℝ} {sc : ℝ → MidScales} (scDa
   have hs' : s ∈ profileTimeInterval U.T := ⟨hs.1, hs.2.trans (by linarith)⟩
   let _ : IsProbabilityMeasure μ := U.prob N (by omega) s hs'
   have hcenter (i : Phase) :
-      ∫ j, shlP U.T ((sc z).h N) U.α U.χ ((sc z).r N) (U.F N) U.flow.Φ s i j ∂μ = 0 :=
+      ∫ j, cut_mix_p U ((sc z).h N) ((sc z).r N) N s i j ∂μ = 0 :=
     hcent N hn _ _ s hr hh ((by simpa only [mul_one] using Hh z hz : (sc z).h N ≤ Ch*(N:ℝ)^(-scData.delta)).trans Hlim) hs i
   dsimp only at hjets ⊢
-  generalize shlP U.T ((sc z).h N) U.α U.χ ((sc z).r N) (U.F N) U.flow.Φ s = p at hjets hcenter ⊢
+  generalize cut_mix_p U ((sc z).h N) ((sc z).r N) N s = p at hjets hcenter ⊢
   have hR : ‖midRieszCLM‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro D

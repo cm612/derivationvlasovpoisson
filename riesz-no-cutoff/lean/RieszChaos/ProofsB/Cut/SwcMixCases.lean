@@ -12,7 +12,7 @@ open Set Filter
 small-power bound for the mixture score. -/
 theorem cut_swc_mixture_of_bounds (hg : ∀ D, cut_mix_good_at D)
     (hscore : ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
-      (∀ N, D.a N = velocityScore (D.F N)) →
+      (cut_mix_symbol D) →
       ∀ ε : ℝ, 0 < ε → ∃ L ≥ 0, ∀ᶠ N : ℕ in atTop,
         ∀ t ∈ profileTimeInterval D.T, ∀ z, ‖D.a N t z‖ ≤ L*(N:ℝ)^ε) :
     cut_forest_mixture cut_swc_at :=

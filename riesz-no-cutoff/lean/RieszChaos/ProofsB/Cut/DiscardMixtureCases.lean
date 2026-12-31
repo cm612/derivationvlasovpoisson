@@ -7,7 +7,7 @@ public import RieszChaos.ProofsB.Cut.DiscardScore
 namespace RieszChaos.ProofsB
 
 def cut_discard_mixture : Prop := ∀ D : CutTrial,
-  CutMixture D.α D.T D.g D.flow.Φ D.F → (∀ N, D.a N = velocityScore (D.F N)) →
+  CutMixture D.α D.T D.g D.flow.Φ D.F → (cut_mix_symbol D) →
     cut_discard_at D
 
 /-- Both fixed-law cases of E8b follow from the four discard moment

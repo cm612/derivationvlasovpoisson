@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixJetMeas
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetShellCenter
 public import RieszChaos.ProofsB.Cut.MixJetFlowShell
 
@@ -20,44 +22,33 @@ theorem cut_mix_primitive_center (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) {N : ℕ} (hN : 1 ≤ N)
     (hpush : ∀ s ∈ profileTimeInterval D.T, ∀ t ∈ profileTimeInterval D.T,
       MeasurePreserving (D.flow.Φ t s) (vlasovMeasure (D.F N) s) (vlasovMeasure (D.F N) t))
-    (hscore : ∀ t ∈ profileTimeInterval D.T, ∃ S : ℝ, Continuous (velocityScore (D.F N) t) ∧
-      ∀ z, ‖velocityScore (D.F N) t z‖ ≤ S)
-    (hD : ∀ t ∈ profileTimeInterval D.T, ∃ A ≥ 0, ContDiff ℝ 2 (D.F N t) ∧
-      (∀ z, 0 < D.F N t z) ∧ ∀ z, ‖fderiv ℝ (D.F N t) z‖ ≤ A*japaneseBracket z^(-(8:ℝ)))
-    (hd : ∀ t ∈ profileTimeInterval D.T, Differentiable ℝ (Real.log ∘ D.F N t))
+    (ha : cut_mix_symbol D)
+    (hscore : ∀ t ∈ profileTimeInterval D.T, ∃ S : ℝ, Continuous (D.a N t) ∧
+      ∀ z, ‖D.a N t z‖ ≤ S)
     {r h s : ℝ} (hr : 0 < r) (hh : 0 < h) (hh1 : h ≤ 1) (hs : s ∈ Icc 0 D.T)
     {C : ℝ} (hC : 0 ≤ C)
-    (hvel : mthree_velocity_bound D.α D.T (D.F N) D.flow.Φ D.χ C) :
+    (hvel : cut_mix_velocity_bound D N C) :
     IsSeparatelyCentred (vlasovMeasure (D.F N) s)
-      (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s) := by
+      (cut_mix_p D h r N s) := by
   have hs' := profileTimeInterval_subset hs
   refine cut_mark_primitive_center D.hT hh hs' (hpush s hs') ?_ ?_ ?_ ?_
   · intro t ht
     obtain ⟨S,hSc,hSb⟩ := hscore t ht
-    obtain ⟨A,hA,hcd,hpos,hAj⟩ := hD t ht
-    exact cut_mix_shell_center D hm hN ht hr hcd hpos hA hAj hSc hSb
+    exact cut_mix_shell_center D hm hN ht hr hSc hSb
   · intro t ht
-    obtain ⟨_,hS,_⟩ := hscore t ht
-    obtain ⟨_,_,HE⟩ := cut_mix_shell_field_jets D hm
-    have hK := (mthree_kernel_smooth (α := D.α) D.hχ hr).continuous
-    have hE := (HE N hN r hr t ht).1.continuous
-    have hc {a b : Phase × Phase → Phase} (ha : Continuous a) (hb : Continuous b) :
-        Continuous (fun p => shellLinearisedKernel D.α D.χ r (D.F N) t (a p) (b p)) :=
-      (hS.comp ha).inner ((hK.comp ((continuous_fst.comp ha).sub (continuous_fst.comp hb))).sub
-        (hE.comp (continuous_fst.comp ha)))
-    exact ((hc continuous_fst continuous_snd).add (hc continuous_snd continuous_fst)).measurable
+    obtain ⟨S,hSc,hSb⟩ := hscore t ht
+    exact (cut_mix_q_continuous D hm hN ht hr hSc hSb).measurable
   · intro t ht z w
-    unfold shellSymmetrisedKernel bKernel
-    exact add_comm _ _
+    exact cut_mix_q_symm D r N t z w
   · intro z
     let μ := vlasovMeasure (D.F N) s
     let ν := (volume : Measure ℝ).restrict (Ioc 0 h)
     let _ : IsProbabilityMeasure μ := D.prob N hN s hs'
     let _ : IsFiniteMeasure ν := ⟨by dsimp [ν]; rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
     let G := fun p : Phase × ℝ => (1-p.2/h)*
-      mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s p.2 z p.1
+      cut_mix_adv D r N s p.2 z p.1
     have hmG : Measurable G :=
-      cut_mix_fixed_mark_integrand_meas (cut_mix_advected_shell_meas D hm hN hd hr s) z h
+      cut_mix_fixed_mark_integrand_meas (cut_mix_advected_shell_meas D hm ha hN hr s) z h
     refine (integrable_const (mthree_cap D.α C r h 0)).mono' hmG.aestronglyMeasurable ?_
     have hu : ∀ᵐ p : Phase × ℝ ∂(μ.prod ν), p.2 ∈ Ioc 0 h :=
       Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)
@@ -71,7 +62,7 @@ theorem cut_mix_primitive_center (D : CutTrial)
       rw [abs_of_nonneg (by linarith)]
       linarith
     calc
-      ‖G p‖ ≤ ‖mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s p.2 z p.1‖ := by
+      ‖G p‖ ≤ ‖cut_mix_adv D r N s p.2 z p.1‖ := by
         unfold G
         rw [norm_mul,Real.norm_eq_abs (1-p.2/h)]
         exact mul_le_of_le_one_left (norm_nonneg _) hw

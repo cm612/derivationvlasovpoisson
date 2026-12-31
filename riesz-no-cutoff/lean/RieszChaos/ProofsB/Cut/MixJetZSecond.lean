@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetN4Uniform
 public import RieszChaos.ProofsB.Cut.MixJetZChord
 public import RieszChaos.ProofsB.Mid.MidPhysicalData
@@ -11,11 +12,11 @@ open RieszChaos RieszChaos.N2 Set Filter MeasureTheory
 set_option maxHeartbeats 740000 in
 theorem cut_mix_Z_second (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) :
     UniformShellTimeStarBound K D.T
-      (fun z N s=>midRawL2 (D.F N) s (midPhysicalZ (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s))
+      (fun z N s=>midRawL2 (D.F N) s (cut_mix_Z (N:=N) D (sc z) s))
       (fun z N=>(sc z).L N*midU (sc z) N) := by
   intro η hη
   obtain ⟨C,hC,HC⟩ := cut_mix_N4_uniform D hm ha hα2 hsc hdα hη
@@ -32,7 +33,7 @@ theorem cut_mix_Z_second (D : CutTrial)
   have hh1 : a.h N≤1 := (by simpa only [mul_one] using hh z hz : a.h N≤Ch*(N:ℝ)^(-hsc.delta)).trans (by simpa using hsmall)
   have hs' := profileTimeInterval_subset hs
   have hn : 1≤N := by omega
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let A := midAClamped D.α D.T D.χ (a.c N) (a.B N) (a.nu N) (a.L N) (D.F N) D.flow.Φ s
   have hAe : A=n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ :=
     cut_mix_A_eq D hm hn hc hcB hν hL.le hL1 hs
@@ -56,8 +57,8 @@ theorem cut_mix_Z_second (D : CutTrial)
           ((X i).1,(X i).2+(lam/(N:ℝ))•A (X i) (X k)) (X j) (A (X i) (X k))))≤R
       rw [hAe]
       exact H)
-  have hfixed : midRawL2 (D.F N) s (midPhysicalZ (N:=N) D.α D.T (D.F N) D.flow.Φ D.χ a s)≤R := by
-    unfold midPhysicalZ midRawCorrection
+  have hfixed : midRawL2 (D.F N) s (cut_mix_Z (N:=N) D a s)≤R := by
+    unfold cut_mix_Z midRawCorrection
     dsimp only
     rw [micClamp_of_mem hs']
     exact H

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 public import RieszChaos.ProofsB.M3.JointShift
 public import RieszChaos.ProofsB.Mid.MidRawCorrectionActualReg
@@ -47,13 +48,13 @@ theorem cut_sub_pair_average_smooth {N : ℕ} {I : Set ℝ} {p : ℝ → Phase �
 set_option maxHeartbeats 750000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem cut_sub_mix_physical_reg (D : CutTrial)
-    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 1 ≤ N) (sc : MidScales) (hsc : MidPhysicalScales sc N) :
-    cut_mix_physical_reg D (midPhysicalP (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc)
-      (midPhysicalZ D.α D.T (D.F N) D.flow.Φ D.χ sc) := by
+    cut_mix_physical_reg D (cut_mix_P (N:=N) D sc)
+      (cut_mix_Z D sc) := by
   obtain ⟨hr,hh,_,hc,hcB,hν,_,_⟩ := hsc
-  let β := shellSymmetrisedKernel D.α D.χ (sc.r N) (D.F N)
-  let p := shlP D.T (sc.h N) D.α D.χ (sc.r N) (D.F N) D.flow.Φ
+  let β := cut_mix_q D (sc.r N) N
+  let p := cut_mix_p D (sc.h N) (sc.r N) N
   let p' (t : ℝ) := p (micClamp D.T t)
   let A := midAClamped D.α D.T D.χ (sc.c N) (sc.B N) (sc.nu N) (sc.L N) (D.F N) D.flow.Φ
   have hΦ := cut_path_flow_all D
@@ -72,7 +73,7 @@ theorem cut_sub_mix_physical_reg (D : CutTrial)
       rw [micClamp_of_mem (micClamp_mem D.hT q.1)]
     change Measurable (fun q : ℝ × Phase × Phase => A (micClamp D.T q.1) q.2.1 q.2.2) at H
     simpa only [he] using H
-  let P : ConfigObservable N := midPhysicalP D.α D.T (D.F N) D.flow.Φ D.χ sc
+  let P : ConfigObservable N := cut_mix_P D sc
   have hP : ContDiffOn ℝ 1 (Function.uncurry P) (profileTimeInterval D.T ×ˢ univ) :=
     cut_sub_pair_average_smooth hp'
   have hβc : ContinuousOn (fun q : ℝ × Phase × Phase => β q.1 q.2.1 q.2.2)
@@ -91,7 +92,7 @@ theorem cut_sub_mix_physical_reg (D : CutTrial)
     (micTriDrift D.T (sc.h N) β D.flow.Φ) hPd hPg
     (fun t ht z w => mic_tri_hasDerivWithinAt D.hT D.frame hh hβc ht z w)
   exact ⟨hP,mthree_joint_shift hp' hA,
-    fun t τ X => msh_pairAvg_perm (p' t) (mic_tri_symmetric (mic_shell_symmetric D.α D.χ _ (D.F N)) _) X τ,
+    fun t τ X => msh_pairAvg_perm (p' t) (mic_tri_symmetric (cut_mix_q_symm D (sc.r N) N) _) X τ,
     mid_raw_correction_symmetric p' A,
     msh_mshPClamp_measurable D.hT D.frame hβc,
     mid_raw_correction_measurable p' A hpm hAm,

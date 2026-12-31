@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 public import RieszChaos.ProofsB.Cut.SubMixtureBounded
 public import RieszChaos.ProofsB.Cut.MixJetCanonical
@@ -12,21 +13,21 @@ open MeasureTheory Set
 set_option maxHeartbeats 610000 in
 theorem cut_sub_mix_source_integrable (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 2 ≤ N) {r s : ℝ} (hr : 0 < r) (hs : s ∈ Icc 0 D.T) :
-    let B := pairKernelAverage (N := N) (shellSymmetrisedKernel D.α D.χ r (D.F N) s)
+    let B := pairKernelAverage (N := N) (cut_mix_q D r N s)
     let μ := productLaw (D.F N) s N
     Measurable B ∧ Integrable B μ ∧ Integrable (fun X => B X^2) μ := by
   intro B μ
   have hN' : 1 ≤ N := by omega
   have hs' := profileTimeInterval_subset hs
   let _ : IsProbabilityMeasure μ := isProbabilityMeasure_productLaw (D.prob N hN' s hs')
-  let q := shellSymmetrisedKernel D.α D.χ r (D.F N) s
+  let q := cut_mix_q D r N s
   have hβ := cut_sub_mix_shell_param D hm ha hN' hr
   have hq : Continuous (Function.uncurry q) := by
     have h := hβ.cont.comp (continuous_const.prodMk continuous_id :
       Continuous (fun p : Phase × Phase => (s,p)))
-    change Continuous (fun p : Phase × Phase => shellSymmetrisedKernel D.α D.χ r (D.F N) s p.1 p.2)
+    change Continuous (fun p : Phase × Phase => cut_mix_q D r N s p.1 p.2)
     simpa only [Function.comp_def,Function.uncurry,micClamp_of_mem hs'] using h
   obtain ⟨C,hC,HC⟩ := cut_mix_flow_shell_jets D hm ha
     (cut_mix_canonical_field_jet D hm (m := 4) (by omega))

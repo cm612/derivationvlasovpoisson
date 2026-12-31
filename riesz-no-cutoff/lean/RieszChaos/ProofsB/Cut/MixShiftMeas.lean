@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixShiftPart
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 
@@ -34,11 +35,11 @@ theorem cut_mix_shift_grad_time (p : ℝ → Phase → Phase → ℝ)
 
 theorem cut_mix_shift_G_meas (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hn : 1 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hn : 1 ≤ N)
     {r : ℝ} (hr : 0 < r) (h s : ℝ) :
-    Measurable (Function.uncurry (midPrimitiveG (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s))) := by
+    Measurable (Function.uncurry (midPrimitiveG (cut_mix_p D h r N s))) := by
   have hβ := cut_sub_mix_shell_param D hm ha hn hr
   have hp := cut_sub_mix_primitive_smooth D (cut_path_flow_all D) (h:=h) hβ
-  exact cut_mix_shift_grad_time (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ) hp.continuous s
+  exact cut_mix_shift_grad_time (cut_mix_p D h r N) hp.continuous s
 
 end RieszChaos.ProofsB

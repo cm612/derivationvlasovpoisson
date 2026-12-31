@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.Cut.SwcMixForceMoment
-public import RieszChaos.ProofsB.Cut.CoulMixtureBare
+public import RieszChaos.ProofsB.Cut.CoulMixField
 
 @[expose] public section
 namespace RieszChaos.ProofsB

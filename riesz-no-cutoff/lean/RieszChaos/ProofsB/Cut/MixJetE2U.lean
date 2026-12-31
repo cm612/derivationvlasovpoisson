@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetN4Uniform
 public import RieszChaos.ProofsB.Cut.MixShiftPart
 public import RieszChaos.ProofsB.Mid.MidShiftedUFacts
@@ -17,7 +18,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 730000 in
 theorem cut_mix_E2_U (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) : cut_mix_shift_part D K sc 2 := by
   intro η hη
@@ -38,7 +39,7 @@ theorem cut_mix_E2_U (D : CutTrial)
   let μ := vlasovMeasure (D.F N) s
   let _ : IsProbabilityMeasure μ := D.prob N hn s hs'
   let _ : IsProbabilityMeasure (productLaw (D.F N) s N) := isProbabilityMeasure_productLaw (D.prob N hn s hs')
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let g := midPrimitiveG p
   let A := n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ
   let LU := n2LU D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ

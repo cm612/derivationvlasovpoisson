@@ -8,7 +8,7 @@ namespace RieszChaos.ProofsB
 
 theorem cut_outer_mix_soft_window_of_target (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα : D.α ≤ maxSubcriticalAlpha) (hc : cut_outer_soft_center_at D)
     (hT : cut_outer_mix_target D) : cut_outer_soft_window D := by
   refine cut_outer_mix_soft_window_of_ssc D hm ha hα hc hT ?_

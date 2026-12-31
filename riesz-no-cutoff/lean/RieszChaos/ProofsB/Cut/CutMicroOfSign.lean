@@ -45,7 +45,7 @@ open scoped Topology InnerProduct InnerProductSpace ENNReal
 
 def cut_E2_mixture : Prop :=
   ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
-    (∀ N, D.a N = velocityScore (D.F N)) → cut_tri_restriction_input D
+    (cut_mix_symbol D) → cut_tri_restriction_input D
 
 def cut_coulomb : Prop :=
   ∀ {T : ℝ} {f : ℝ → Phase → ℝ}

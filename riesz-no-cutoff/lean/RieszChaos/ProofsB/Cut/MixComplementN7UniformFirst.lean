@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Mid.MidOuterM3Rows
 public import RieszChaos.ProofsB.Mid.MidRawL2Bound
 public import RieszChaos.ProofsB.Cut.MixComplementThreshold
@@ -16,10 +17,10 @@ set_option maxHeartbeats 790000 in
 theorem cut_mix_complement_N7_uniform_first {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc) (D₀ : CutTrial)
     (hm : CutMixture D₀.α D₀.T D₀.g D₀.flow.Φ D₀.F)
-    (hScore : ∀ N, D₀.a N = velocityScore (D₀.F N))
+    (hScore : cut_mix_symbol D₀)
     (hα2 : D₀.α ≤ 2) (hdα : ∀ z∈K,(sc z).d ≤ 2-D₀.α) :
     ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D₀.T,
-      midRawL2 (D₀.F N) s (midPhysicalComplementOuter (N:=N) D₀.α D₀.T (D₀.F N) D₀.flow.Φ D₀.χ (sc z) s false) ≤
+      midRawL2 (D₀.F N) s (cut_mix_ComplementOuter D₀ (sc z) s false) ≤
         C*(N:ℝ)^η*|midRawResidualScale (sc z) N| := by
   intro η hη
   let ε := min (η/8) (hsc.delta/8)
@@ -103,7 +104,7 @@ theorem cut_mix_complement_N7_uniform_first {K : Set ℝ} {sc : ℝ → MidScale
     rw [show -(1:ℝ)/2+d₀=d₀-a.d+(-(1:ℝ)/2+a.d) by ring,Real.rpow_add he]
     exact mul_le_mul_of_nonneg_right ((Hpow N hN z hz _ (ha z hz).2.2.2.2.2.1 he1).trans hQ') (by positivity)
   obtain ⟨hgm,hgd,hDm,hD2m,⟨Q₀,H₀,hQ₀,hH₀,hgb,hDb,hD2b⟩,hgc,hGr,hPr,hMr,hRr,hp'⟩ := hg z hz s hs
-  let p := shlP D₀.T (a.h N) D₀.α D₀.χ (a.r N) (D₀.F N) D₀.flow.Φ s
+  let p := cut_mix_p D₀ (a.h N) (a.r N) N s
   let g (i j : Phase) := midRieszCLM (midMarkedGradient p false i j)
   have HH := hN7 s hs (hsco s (profileTimeInterval_subset hs)) _ hL (hL'.trans (min_le_left _ _)) _ _ _ _ hc hcB hBL hB4 hν hν1 he he1 (hc' z hz).1 (hc' z hz).2.1 (hc' z hz).2.2 g hgm hgd hDm hD2m Q₀ P G H₀ M R hQ₀ hP hG hH₀ hM hR hgb (hgc rfl) hDb hGr hPr hD2b hMr hRr
   have hC₁eff : C₁*(Cs*(N:ℝ)^ε+1) ≤ Q := by

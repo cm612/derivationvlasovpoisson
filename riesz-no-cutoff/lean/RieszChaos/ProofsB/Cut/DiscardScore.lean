@@ -10,9 +10,9 @@ open Filter Set MeasureTheory
 open scoped ENNReal Topology InnerProductSpace
 
 set_option maxHeartbeats 740000 in
-/-- The velocity envelope, score bounds, and velocity centring supply
-all four discard moments for a variable sampling density. -/
-theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
+/-- The four discard estimates from the sup and Lipschitz bounds of the symbol and the bound of
+the scalar mean. -/
+theorem cut_discard_score_inputs_of_mean (D : CutTrial)
     {C : ℝ} (hC : 0 ≤ C)
     (hweight : ∀ N s, s ∈ Icc 0 D.T → ∀ z,
       ENNReal.ofReal (D.F N s z) ≤ cut_chart_weight C (velocity z))
@@ -20,12 +20,13 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
       ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
       (∀ z, ‖D.a N s z‖ ≤ L*(N:ℝ)^η) ∧
       (∀ z w, ‖D.a N s z - D.a N s w‖ ≤ S*(N:ℝ)^η*phaseDist z w))
-    (hcentre : ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T, ∀ {G : Pos → Pos}, Measurable G →
-      Integrable (fun x : Pos => ‖G x‖ * (1+‖x‖)^(-(4:ℝ))) →
-      ∫ z : Phase, ⟪D.a N s z,G z.1⟫_ℝ ∂vlasovMeasure (D.F N) s = 0) :
+    (hmean : ∀ η : ℝ, 0 < η → ∃ E : ℝ, 0 ≤ E ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
+      |∫ z, (∫ w, cut_discard_outer D N s z w ∂vlasovMeasure (D.F N) s) ∂vlasovMeasure (D.F N) s| ≤
+        E*(N:ℝ)^η * signRstar D.row N ^ 2) :
     cut_discard_inputs_at D := by
   intro η hη
   obtain ⟨L,S,hL,hS,H⟩ := hscore η hη
+  obtain ⟨E,hE,Hm⟩ := hmean η hη
   let W := cut_chart_weight C
   let c := (∫⁻ v : Pos, W v).toReal
   have hw : Measurable W := cut_chart_weight_meas C
@@ -51,15 +52,15 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
     simpa [signRstar, lengthScale, Function.comp_def] using
       (tendsto_rpow_neg_atTop hrp).comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have hsmall := hlim.eventually (Iic_mem_nhds (by norm_num : (0 : ℝ) < 1/2))
-  refine ⟨2*A+B, by positivity, ?_⟩
-  filter_upwards [hsmall,H,hcentre,eventually_ge_atTop (1 : ℕ)] with N hR H hcentre hN
+  refine ⟨2*A+B+E, by positivity, ?_⟩
+  filter_upwards [hsmall,H,Hm,eventually_ge_atTop (1 : ℕ)] with N hR H Hm hN
   intro s hs
   let μ := vlasovMeasure (D.F N) s
   let R := signRstar D.row N
   let a := signA D.row N
   let w := signW D.row N
   let X := (N : ℝ)^η
-  let K := (2*A+B) * X
+  let K := (2*A+B+E) * X
   let P := cut_discard_outer D N s
   let J := fun z => ∫ v, P z v ∂μ
   let m := ∫ z, J z ∂μ
@@ -71,6 +72,7 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
   have hX : 0 ≤ X := by unfold X; positivity
   have hAK : 2*A*X ≤ K := mul_le_mul_of_nonneg_right (by linarith) hX
   have hBK : B*X ≤ K := mul_le_mul_of_nonneg_right (by linarith) hX
+  have hEK : E*X ≤ K := mul_le_mul_of_nonneg_right (by linarith) hX
   have hAₖ : A*X ≤ K := mul_le_mul_of_nonneg_right (by linarith) hX
   have ha : Measurable (D.a N s) := by
     have hh := (cut_triple_symbol_continuous D N hN).comp
@@ -100,8 +102,6 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
     (hweight N s hs) hl
   obtain ⟨hOuter,_,_,hOuterRow⟩ := cut_discard_cutoff_first D N s hN hs hw
     (hweight N s hs) (signRstar_pos D.row hN) h2R hL₂ hc hci ha hMa
-  have hm : m = 0 := cut_discard_score_mean_of_centring D N hN s hs h2R
-    (mul_nonneg hL hX) (H s hs).1 (hcentre s hs) hw (hweight N s hs) hc hci
   let b₀ := (A*X) * R^(1+d)
   have hra : 0 ≤ R^(1+d) := Real.rpow_nonneg (signRstar_pos D.row hN).le _
   have haa : 0 ≤ a^(1+d) := Real.rpow_nonneg (signA_pos D.row hN).le _
@@ -127,8 +127,7 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
         _ ≤ _ := mul_le_mul_of_nonneg_right hAK hra
     exact pow_le_pow_left₀ (by positivity) hle _
   · change |m| ≤ K * R^2
-    rw [hm,abs_zero]
-    exact mul_nonneg hK (sq_nonneg _)
+    exact (Hm s hs).trans (mul_le_mul_of_nonneg_right hEK (sq_nonneg _))
   · refine hShortB.trans (?_ : (2*L*X * (4*Real.pi*(2:ℝ)^(1+d)/(1+d))*c)*a^(1+d) ≤ _)
     calc
       _ = (A*X)*a^(1+d) := by dsimp [A]; ring
@@ -138,6 +137,44 @@ theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
     calc
       _ = (B*X)*R^(1+d)*w^4 := by dsimp [B]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hBK hra) (by positivity)
+
+set_option maxHeartbeats 740000 in
+/-- The velocity envelope, score bounds, and velocity centring supply
+all four discard moments for a variable sampling density. -/
+theorem cut_discard_score_inputs_of_bounds (D : CutTrial)
+    {C : ℝ} (hC : 0 ≤ C)
+    (hweight : ∀ N s, s ∈ Icc 0 D.T → ∀ z,
+      ENNReal.ofReal (D.F N s z) ≤ cut_chart_weight C (velocity z))
+    (hscore : ∀ η : ℝ, 0 < η → ∃ L S : ℝ, 0 ≤ L ∧ 0 ≤ S ∧
+      ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
+      (∀ z, ‖D.a N s z‖ ≤ L*(N:ℝ)^η) ∧
+      (∀ z w, ‖D.a N s z - D.a N s w‖ ≤ S*(N:ℝ)^η*phaseDist z w))
+    (hcentre : ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T, ∀ {G : Pos → Pos}, Measurable G →
+      Integrable (fun x : Pos => ‖G x‖ * (1+‖x‖)^(-(4:ℝ))) →
+      ∫ z : Phase, ⟪D.a N s z,G z.1⟫_ℝ ∂vlasovMeasure (D.F N) s = 0) :
+    cut_discard_inputs_at D := by
+  refine cut_discard_score_inputs_of_mean D hC hweight hscore fun η hη => ?_
+  obtain ⟨L,S,hL,hS,H⟩ := hscore η hη
+  let W := cut_chart_weight C
+  have hwf : (∫⁻ v : Pos, W v) < ⊤ := by
+    let _ := cut_chart_weight_finite C
+    have h := measure_lt_top ((volume : Measure Pos).withDensity W) univ
+    simpa only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] using h
+  have hrp : 0 < (D.row.Rstar : ℝ) := by
+    rcases D.hrow with h | h <;> norm_num [h, scalesRowSubcritical, scalesRowCoulomb]
+  have hlim : Tendsto (fun N : ℕ => signRstar D.row N) atTop (𝓝 0) := by
+    simpa [signRstar, lengthScale, Function.comp_def] using
+      (tendsto_rpow_neg_atTop hrp).comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  have hsmall := hlim.eventually (Iic_mem_nhds (by norm_num : (0 : ℝ) < 1/2))
+  refine ⟨0,le_rfl,?_⟩
+  filter_upwards [hsmall,H,hcentre,eventually_ge_atTop (1 : ℕ)] with N hR H hcentre hN
+  intro s hs
+  have hm := cut_discard_score_mean_of_centring D N hN s hs
+    (by linarith [show signRstar D.row N ≤ 1/2 from hR])
+    (mul_nonneg hL (by positivity)) (H s hs).1 (hcentre s hs) (cut_chart_weight_meas C)
+    (hweight N s hs) ENNReal.toReal_nonneg (ENNReal.ofReal_toReal hwf.ne).ge
+  dsimp only at hm
+  rw [hm,abs_zero,zero_mul,zero_mul]
 
 theorem cut_discard_score_inputs (D : CutTrial) (hD : cut_is_score D) :
     cut_discard_inputs_at D := by

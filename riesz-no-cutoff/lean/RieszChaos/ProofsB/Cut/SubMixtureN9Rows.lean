@@ -16,7 +16,7 @@ structure cut_sub_mix_n9_rows (D : CutTrial)
       (profileTimeInterval D.T ×ˢ (univ : Set (Config N))) ∧
     ContDiffOn ℝ 1 (Function.uncurry (Z z N))
       (profileTimeInterval D.T ×ˢ (univ : Set (Config N))) ∧
-    MidPhysicalFixed D.α D.T (D.F N) D.χ (expScalesSubcritical z) (D.S N)
+    cut_nine_fixed D.T (D.F N) (cut_sub_mix_midpoint_kernel D z N) (D.S N)
       (P z N) (Z z N) (W z N) ∧ ∀ s ∈ Icc 0 D.T,
     AEStronglyMeasurable (cut_sub_mix_B D z N s) (productLaw (D.F N) s N) ∧
     Integrable (fun X => cut_sub_mix_B D z N s X^2) (productLaw (D.F N) s N)

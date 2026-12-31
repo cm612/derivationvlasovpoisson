@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.CoulShellError
 public import RieszChaos.ProofsB.Cut.CutMicroRows
 
@@ -18,7 +19,7 @@ structure cut_coul_mixture_midpoint_data (D : CutTrial)
   transport : ∀ z ∈ cut_coul_midpoint_window, ∀ N, TransportDifferentiable D.T (D.S N) (P z N)
   integrable : ∀ z ∈ cut_coul_midpoint_window, ∀ N s, s ∈ Icc 0 D.T →
     MicroIntegrable D.T (D.F N) (D.S N) (P z N)
-      (shellSymmetrisedKernel 2 D.χ ((expScalesCoulomb z).r N) (D.F N)) s
+      (cut_mix_q D ((expScalesCoulomb z).r N) N) s
   bounded : ∃ B : ℝ → ℕ → ℝ,
     (∀ z ∈ cut_coul_midpoint_window, ∀ N s, s ∈ Icc 0 D.T → ∀ Z : Config N,
       |P z N s Z| ≤ B z N) ∧
@@ -30,7 +31,7 @@ structure cut_coul_mixture_midpoint_data (D : CutTrial)
       (expScalesCoulomb z).L N * (expScalesCoulomb z).H N)
   error : ∃ σ : ℝ, 0 < σ ∧ UniformShellTimeStarBound cut_coul_midpoint_window D.T
     (fun z N s => midResidualL1 D.T (D.F N) (D.S N) (P z N)
-      (shellSymmetrisedKernel 2 D.χ ((expScalesCoulomb z).r N) (D.F N)) s)
+      (cut_mix_q D ((expScalesCoulomb z).r N) N) s)
     (fun z N => (expScalesCoulomb z).h N ^ (-(1:ℝ)/2) *
       (expScalesCoulomb z).r N ^ (expScalesCoulomb z).d +
       (N:ℝ)^(-σ) * (expScalesCoulomb z).H N)
@@ -38,7 +39,7 @@ structure cut_coul_mixture_midpoint_data (D : CutTrial)
 def cut_coul_mixture_midpoint : Prop :=
   ∀ D : CutTrial, D.α = 2 → D.row = scalesRowCoulomb →
     CutMixture D.α D.T D.g D.flow.Φ D.F →
-    (∀ N, D.a N = velocityScore (D.F N)) →
+    (cut_mix_symbol D) →
     ∃ P, cut_coul_mixture_midpoint_data D P
 
 theorem cut_coul_ae_collisionFree {f : ℝ → Phase → ℝ} {s : ℝ}

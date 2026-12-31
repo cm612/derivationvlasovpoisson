@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.ProofsB.Cut.CoulMixtureBare
+public import RieszChaos.ProofsB.Cut.CoulMixField
 public import RieszChaos.ProofsB.Cut.CoulOuter
 
 @[expose] public section

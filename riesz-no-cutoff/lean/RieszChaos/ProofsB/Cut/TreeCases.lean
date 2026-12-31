@@ -13,7 +13,7 @@ open Set Filter MeasureTheory
 /-- E6a for the mixture regime of the trial law. -/
 def cut_pair_tree_mixture : Prop := ∀ D : CutTrial,
   CutMixture D.α D.T D.g D.flow.Φ D.F →
-  (∀ N, D.a N = velocityScore (D.F N)) →
+  (cut_mix_symbol D) →
   cut_uniform D (fun N => (signH D.row N * signRstar D.row N ^ (1 + (D.row.d:ℝ)))^2)
     fun n N s B => ∀ w : ℝ → ℝ, Measurable w → (∀ t, |w t| ≤ 1) →
       ∀ i j k l : Fin N, i < j → k < l → (i,j) ≠ (k,l) → ¬cut_pair_disjoint (i,j) (k,l) →

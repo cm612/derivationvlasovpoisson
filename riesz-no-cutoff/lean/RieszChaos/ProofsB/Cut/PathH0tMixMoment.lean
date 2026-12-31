@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.ProofsB.Cut.PathH0tMoment
 public import RieszChaos.ProofsB.Cut.SwcMixCrudeMoment
-public import RieszChaos.ProofsB.Cut.CoulMixtureBare
+public import RieszChaos.ProofsB.Cut.CoulMixField
 
 @[expose] public section
 namespace RieszChaos.ProofsB

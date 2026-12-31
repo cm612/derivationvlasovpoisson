@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixNineDefect
 public import RieszChaos.ProofsB.Cut.MixShiftPart
 public import RieszChaos.ProofsB.Cut.SubMixtureFixed
@@ -15,14 +16,14 @@ set_option maxHeartbeats 640000 in
 theorem cut_mix_nine_e2_add (D : CutTrial)
     {N : ℕ} {a : MidScales} {s C₁ C₂ : ℝ}
     (hC₁ : 0≤C₁) (hC₂ : 0≤C₂)
-    (hM : Measurable (midPhysicalE2Density D.α D.T (D.F N) D.flow.Φ D.χ a s : Config N→ℝ))
-    (hBound : (∫⁻ X,ENNReal.ofReal |midPhysicalE2Density D.α D.T (D.F N) D.flow.Φ D.χ a s X|
+    (hM : Measurable (cut_mix_E2Density D a s : Config N→ℝ))
+    (hBound : (∫⁻ X,ENNReal.ofReal |cut_mix_E2Density D a s X|
       ∂productLaw (D.F N) s N)≤ENNReal.ofReal C₁)
     (hI : Integrable (cut_mix_nine_defect D a (N:=N) s) (productLaw (D.F N) s N))
     (hD : configL1Norm (D.F N) s (cut_mix_nine_defect D a (N:=N) s)≤C₂) :
     Integrable (cut_sub_mix_raw_residual D a (N:=N) s) (productLaw (D.F N) s N) ∧
       configL1Norm (D.F N) s (cut_sub_mix_raw_residual D a (N:=N) s)≤C₁+C₂ := by
-  let U := midPhysicalE2Density D.α D.T (D.F N) D.flow.Φ D.χ a s (N:=N)
+  let U := cut_mix_E2Density D a s (N:=N)
   let W := cut_mix_nine_defect D a (N:=N) s
   let V := cut_sub_mix_raw_residual D a (N:=N) s
   let μ := productLaw (D.F N) s N
@@ -43,7 +44,7 @@ theorem cut_mix_nine_e2_add (D : CutTrial)
 set_option maxHeartbeats 750000 in
 theorem cut_mix_nine_residual (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N,D.a N=velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     (hAm : cut_mix_nine_A_derivative_meas D)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
@@ -53,8 +54,8 @@ theorem cut_mix_nine_residual (D : CutTrial)
       (fun z N s=>
         configL1Norm (D.F N) s (cut_sub_mix_e1_raw D (sc z) (N:=N) s)+
         configL1Norm (D.F N) s (fun X : Config N=>particleTransportDerivative D.T (D.S N)
-          (midPhysicalZ D.α D.T (D.F N) D.flow.Φ D.χ (sc z)) s X -
-          midPhysicalW D.α D.T (D.F N) D.flow.Φ D.χ (sc z) s X))
+          (cut_mix_Z D (sc z)) s X -
+          cut_mix_W D (sc z) s X))
       (fun z N=>midRawResidualScale (sc z) N+midD (sc z) N/(sc z).h N) := by
   have Hs := mid_physical_scales_eventually hsc
   have HP := cut_mix_shift_sum D hsc hm hparts
@@ -63,8 +64,8 @@ theorem cut_mix_nine_residual (D : CutTrial)
       ∃ C ≥ 0,∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,
         let a := sc z
         let E₂ := fun X : Config N=>particleTransportDerivative D.T (D.S N)
-          (midPhysicalZ D.α D.T (D.F N) D.flow.Φ D.χ a) s X -
-          midPhysicalW D.α D.T (D.F N) D.flow.Φ D.χ a s X
+          (cut_mix_Z D a) s X -
+          cut_mix_W D a s X
         Integrable E₂ (productLaw (D.F N) s N) ∧
         configL1Norm (D.F N) s E₂≤C*(N:ℝ)^η*(midRawResidualScale a N+midD a N/a.h N) := by
     obtain ⟨A,hA,HA⟩ := HP η hη
@@ -107,8 +108,8 @@ theorem cut_mix_nine_residual (D : CutTrial)
     obtain ⟨hr,hh,hc,hb,hl,he,hν⟩ := hpos z hz
     let E₁ := cut_sub_mix_e1_raw D a (N:=N) s
     let E₂ := fun X : Config N=>particleTransportDerivative D.T (D.S N)
-      (midPhysicalZ D.α D.T (D.F N) D.flow.Φ D.χ a) s X -
-      midPhysicalW D.α D.T (D.F N) D.flow.Φ D.χ a s X
+      (cut_mix_Z D a) s X -
+      cut_mix_W D a s X
     have hres := (mid_residual_scale_positive a N hr hh hc hb hl he hν).1
     have hd : 0 ≤ midD a N/a.h N := by unfold midD; positivity
     have he₁ : 0≤configL1Norm (D.F N) s E₁ := integral_nonneg (fun _=>abs_nonneg _)

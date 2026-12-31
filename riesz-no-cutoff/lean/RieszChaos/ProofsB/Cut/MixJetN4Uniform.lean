@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetN4Fixed
 public import RieszChaos.ProofsB.Cut.MixJetN4Scale
 public import RieszChaos.ProofsB.Cut.MixJetCommonScale
@@ -15,12 +16,12 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N4_uniform (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) {η : ℝ} (hη : 0<η) :
     ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc 0 D.T,
       let a := sc z
-      let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+      let p := cut_mix_p D (a.h N) (a.r N) N s
       let A := n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ
       ∀ w : ℝ→ℝ, Measurable w → (∀ u∈Icc 0 (a.L N),|w u|≤1) →
       let U (i k : Phase) := ∫ u in (0:ℝ)..(a.L N), w u • centredKernel D.α (D.F N) D.χ

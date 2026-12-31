@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureHintActual
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalCenter
 
@@ -9,10 +10,10 @@ open MeasureTheory Set
 set_option maxHeartbeats 740000 in
 theorem cut_mix_shift_drift_center (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 2 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hN : 2 ≤ N)
     {r h s : ℝ} (hr : 0 < r) (hh' : 0 < h) (hh : h ≤ 1) (hs : s ∈ Icc 0 D.T)
     (i : Phase) :
-    (∫ j, micTriDrift D.T h (shellSymmetrisedKernel D.α D.χ r (D.F N)) D.flow.Φ s i j
+    (∫ j, micTriDrift D.T h (cut_mix_q D r N) D.flow.Φ s i j
       ∂vlasovMeasure (D.F N) s) = 0 := by
   let η : ℝ := 1
   have hη : 0 < η := one_pos
@@ -23,8 +24,8 @@ theorem cut_mix_shift_drift_center (D : CutTrial)
   have hs' := profileTimeInterval_subset hs
   let μ := vlasovMeasure (D.F N) s
   let _ : IsProbabilityMeasure μ := D.prob N hN' s hs'
-  let J := shlHint D.T h D.α D.χ r (D.F N) D.flow.Φ s
-  let F := mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s
+  let J := cut_mix_hint D h r N s
+  let F := cut_mix_adv D r N s
   let ν := (volume : Measure ℝ).restrict (Ioc 0 h)
   let _ : IsFiniteMeasure ν := ⟨by dsimp [ν]; rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hβ := cut_sub_mix_shell_param D hm ha hN' hr
@@ -39,7 +40,7 @@ theorem cut_mix_shift_drift_center (D : CutTrial)
     have ht : s+u ∈ profileTimeInterval D.T := ⟨add_nonneg hs.1 hu₁.1,add_le_add hs.2 hu₁.2⟩
     have h := (HB N hN r hr s hs u hu₁ i.1 j.1).2 0 (by omega) (i.2,j.2)
     have hm' : ‖F u i j‖ ≤ mthree_major D.α (B*(N:ℝ)^η) r D.flow.Φ s i j 0 u := by
-      simpa only [F,mthree_advected,micClamp_of_mem ht,norm_iteratedFDeriv_zero,Prod.mk.eta,mthree_major] using h
+      simpa only [F,cut_mix_adv,micClamp_of_mem ht,norm_iteratedFDeriv_zero,Prod.mk.eta,mthree_major] using h
     exact hm'.trans (mthree_major_le (by positivity) hr hu D.α D.flow.Φ s i j 0)
   have hfub (i : Phase) : Integrable (fun p : Phase × ℝ => F p.2 i p.1) (μ.prod ν) := by
     have hm := (hF.comp ((continuous_const.prodMk continuous_fst).prodMk continuous_snd :
@@ -54,13 +55,13 @@ theorem cut_mix_shift_drift_center (D : CutTrial)
     · intro t ht
       have hc := hβ.cont.comp (continuous_const.prodMk continuous_id :
         Continuous (fun q : Phase × Phase => (t,q)))
-      change Measurable (fun q : Phase × Phase => shellSymmetrisedKernel D.α D.χ r (D.F N) t q.1 q.2)
+      change Measurable (fun q : Phase × Phase => cut_mix_q D r N t q.1 q.2)
       simpa only [Function.comp_def,Function.uncurry, micClamp_of_mem ht] using hc.measurable
     · intro t ht z w
       exact mic_shell_symmetric D.α D.χ r (D.F N) t z w
-  let β := shellSymmetrisedKernel D.α D.χ r (D.F N)
+  let β := cut_mix_q D r N
   have he (j : Phase) : F 0 i j = β s i j := by
-    unfold F mthree_advected β
+    unfold F cut_mix_adv β
     rw [add_zero,micClamp_of_mem hs',D.frame.characteristics.identity s hs',
       D.frame.characteristics.identity s hs']
   have hi : Integrable (β s i) μ := by
@@ -71,7 +72,7 @@ theorem cut_mix_shift_drift_center (D : CutTrial)
     exact (integrable_const _).mono' hc'.aestronglyMeasurable
       (ae_of_all _ fun j => hbound 0 ⟨le_rfl,hh'.le⟩ i j)
   have hJ' : Integrable (J i) μ := by
-    unfold J shlHint
+    unfold J cut_mix_hint
     simp only [intervalIntegral.integral_of_le hh'.le]
     exact (hfub i).integral_prod_left
   change (∫ j, h⁻¹*J i j - β s i j ∂μ) = 0

@@ -9,7 +9,7 @@ open RieszChaos.N2 Set Filter
 
 theorem cut_mix_shift_four (D : CutTrial) {K : Set ℝ} {sc : ℝ → MidScales}
     (hsc : ShellMidScaleData K sc) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     (hα2 : D.α ≤ 2) (hdα : ∀ z ∈ K, (sc z).d ≤ 2-D.α) :
     cut_mix_shift_part D K sc 6 ∧ cut_mix_shift_part D K sc 7 ∧
     cut_mix_shift_part D K sc 9 ∧ cut_mix_shift_part D K sc 10 := by

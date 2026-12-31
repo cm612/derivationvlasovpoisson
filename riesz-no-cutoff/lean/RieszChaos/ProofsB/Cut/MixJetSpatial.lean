@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetSpatialShell
 public import RieszChaos.ProofsB.Cut.MixJetPrimitive
 public import RieszChaos.ProofsB.M3.SpatialActual
@@ -40,16 +41,15 @@ set_option maxHeartbeats 500000 in
 /-- The spatial jet package for the actual triangular shell primitive. -/
 theorem cut_mix_spatial_actual (U : CutTrial)
     (hm : CutMixture U.α U.T U.g U.flow.Φ U.F)
-    (ha : ∀ N, U.a N = velocityScore (U.F N))
+    (ha : cut_mix_symbol U)
     (hJ : JetH unitW 0 4 Phase
       (CoulombCutoff.vlasovField (flowClampedRieszField U.α U.T U.g)))
-    (hd : ∀ N ≥ 2, ∀ t ∈ profileTimeInterval U.T, Differentiable ℝ (Real.log ∘ U.F N t))
     {η : ℝ}
     (hscore : ∃ S ≥ 0, ∀ N ≥ 2, ∀ t ∈ profileTimeInterval U.T,
       ContDiff ℝ 3 (U.a N t) ∧ ∀ m ≤ 3, ∀ z,
         ‖iteratedFDeriv ℝ m (U.a N t) z‖ ≤ S*(N:ℝ)^η) :
     ∃ C ≥ 0, ∀ N ≥ 2, ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ 1 → s ∈ Icc 0 U.T →
-    let p := shlP U.T h U.α U.χ r (U.F N) U.flow.Φ s
+    let p := cut_mix_p U h r N s
     let g (i j : Phase) := fderiv ℝ (fun x : Pos => p (x, i.2) j) i.1
     let D (i j : Phase) := fderiv ℝ (fun v : Pos => g (i.1, v) j) i.2
     (∀ v : Pos, ∀ j : Phase, Differentiable ℝ (fun x : Pos => p (x, v) j)) ∧
@@ -61,14 +61,14 @@ theorem cut_mix_spatial_actual (U : CutTrial)
     (∀ i j, ‖D i j‖ ≤ (2 * (h / r)) *
       mthree_spatial_envelope U.α (C*(N:ℝ)^η) r h U.flow.Φ s i j) := by
   obtain ⟨C,hC,H⟩ := cut_mix_spatial_shell U hm ha hJ hscore
-  obtain ⟨B,hB,hprim⟩ := cut_mix_primitive_jets U hm ha hJ hscore hd
+  obtain ⟨B,hB,hprim⟩ := cut_mix_primitive_jets U hm ha hJ hscore
   refine ⟨C,hC,?_⟩
   intro N hN r h s hr hrh hh1 hs p g D
   have hh := hr.trans_le hrh
   let C₀ := C*(N:ℝ)^η
   have hC₀ : 0 ≤ C₀ := by positivity
   obtain ⟨Q,hQ,hcap,hBi,hE⟩ := cut_mix_spatial_time U hC₀ hr hh.le
-  let F := mthree_advected U.T U.α U.χ r (U.F N) U.flow.Φ s
+  let F := cut_mix_adv U r N s
   let B := mthree_spatial_bound U.α C₀ r U.flow.Φ s
   let L := 2 * (h / r)
   have hL : 0 ≤ L := by unfold L; positivity
@@ -79,9 +79,9 @@ theorem cut_mix_spatial_actual (U : CutTrial)
         ‖fderiv ℝ G i.2‖ ≤ L * B i j u := by
     have ht : s+u ∈ profileTimeInterval U.T :=
       ⟨add_nonneg hs.1 hu.1, add_le_add hs.2 (hu.2.trans hh1)⟩
-    simp only [F, mthree_advected, micClamp_of_mem ht]
+    simp only [F, cut_mix_adv, micClamp_of_mem ht]
     exact H N hN r h s u hr hrh hh1 hs hu i j
-  have hF := cut_mix_advected_shell_meas U hm (N := N) (by omega) (hd N hN) hr s
+  have hF := cut_mix_advected_shell_meas U hm ha (N := N) (by omega) hr s
   have hP (u : ℝ) (hu : u ∈ Icc 0 h) (i j : Phase) : ‖F u i j‖ ≤ r * Q :=
     (hjet u hu i j).2.1.trans (mul_le_mul_of_nonneg_left (hcap u hu i j) hr.le)
   have hmF (j : Phase) := hF.comp (show Measurable

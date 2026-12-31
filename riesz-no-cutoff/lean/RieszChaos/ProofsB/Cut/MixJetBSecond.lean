@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalCenter
 public import RieszChaos.ProofsB.Cut.MixJetDriftZero
 public import RieszChaos.ProofsB.Mid.MidUniformRawL2
@@ -13,12 +14,12 @@ open scoped ENNReal Topology
 set_option maxHeartbeats 600000 in
 theorem cut_mix_B_second (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {K : Set ℝ} {sc : ℝ → MidScales} (hsc : ShellMidScaleData K sc)
     (hd : ∀ z ∈ K, (sc z).d ≤ 2-D.α) :
     UniformShellTimeStarBound K D.T
       (fun z N s => midRawL2 (D.F N) s
-        (pairKernelAverage (N := N) (shellSymmetrisedKernel D.α D.χ ((sc z).r N) (D.F N) s)))
+        (pairKernelAverage (N := N) (cut_mix_q D ((sc z).r N) N s)))
       (fun z N => midSourceB (sc z) N) := by
   intro η hη
   obtain ⟨L,hL,HL⟩ := cut_mix_canonical_score_jet D hm ha 3 hη
@@ -26,7 +27,6 @@ theorem cut_mix_B_second (D : CutTrial)
     (cut_mix_canonical_field_jet D hm (m := 4) (by omega)) ⟨L,hL,HL⟩
   obtain ⟨A,hA,HA⟩ := cut_mix_grad_zero_row D hm
     (fun N hN => cut_mix_canonical_measure_preserving D hm N hN)
-  obtain ⟨J,hJ,HJ⟩ := cut_mix_density_bracket D hm 8
   obtain ⟨H,hH,HH⟩ := hsc.h_little
   have Hlim : Tendsto (fun N : ℕ => H*(N:ℝ)^(-hsc.delta)) atTop (𝓝 0) := by
     simpa using (tendsto_const_nhds.mul
@@ -44,27 +44,14 @@ theorem cut_mix_B_second (D : CutTrial)
   let e := (sc z).d
   let μ := vlasovMeasure (D.F N) s
   let _ : IsProbabilityMeasure μ := D.prob N hN₁ s hs'
-  let Q := shellSymmetrisedKernel D.α D.χ r (D.F N) s
-  obtain ⟨B,hB,hcd,hpos,hD,_⟩ := cut_mix_slice_ratios D hm N hN₁ s hs'
+  let Q := cut_mix_q D r N s
   have hscore := (HL N hN s hs').1.continuous
-  rw [ha N] at hscore
-  have hS : ∀ w, ‖velocityScore (D.F N) s w‖ ≤ L*(N:ℝ)^η := by
+  have hS : ∀ w, ‖D.a N s w‖ ≤ L*(N:ℝ)^η := by
     intro w
-    simpa only [ha N,norm_iteratedFDeriv_zero] using (HL N hN s hs').2 0 (by omega) w
-  have hD' (w : Phase) : ‖fderiv ℝ (D.F N s) w‖ ≤ (B*J)*japaneseBracket w^(-(8:ℝ)) := by
-    rw [mul_assoc]
-    exact (hD w).trans (mul_le_mul_of_nonneg_left (HJ N s hs' w).2 hB)
-  have hc := cut_mix_shell_center D hm hN₁ hs' hr hcd hpos (mul_nonneg hB hJ) hD' hscore hS
-  have hM : Measurable (Function.uncurry Q) := by
-    have hK := (mthree_kernel_smooth (α := D.α) D.hχ hr).continuous
-    obtain ⟨_,_,HF⟩ := cut_mix_shell_field_jets D hm
-    have hF := (HF N hN₁ r hr s hs').1.continuous
-    exact ((hscore.measurable.comp measurable_fst).inner
-      ((hK.measurable.comp (measurable_fst.fst.sub measurable_snd.fst)).sub
-        (hF.measurable.comp measurable_fst.fst))).add
-      ((hscore.measurable.comp measurable_snd).inner
-        ((hK.measurable.comp (measurable_snd.fst.sub measurable_fst.fst)).sub
-          (hF.measurable.comp measurable_snd.fst)))
+    simpa only [norm_iteratedFDeriv_zero] using (HL N hN s hs').2 0 (by omega) w
+  have hc := cut_mix_shell_center D hm hN₁ hs' hr hscore hS
+  have hM : Measurable (Function.uncurry Q) :=
+    (cut_mix_q_continuous D hm hN₁ hs' hr hscore hS).measurable
   let c := C*(N:ℝ)^η
   have hc0 : 0 ≤ c := by dsimp [c]; positivity
   have hpoint (x y : Phase) : |Q x y| ≤ varSupGradBound D.α c r D.flow.Φ s x y 0 := by

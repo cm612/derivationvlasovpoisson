@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureHintRows
 public import RieszChaos.ProofsB.Cut.SubMixtureHintCenter
 public import RieszChaos.ProofsB.Cut.SubMixtureHintAverage
@@ -12,9 +13,9 @@ open Set MeasureTheory
 set_option maxHeartbeats 680000 in
 theorem cut_sub_mix_hint_continuous (D : CutTrial) {N : ℕ} {r s : ℝ}
     (hβ : CutParam (fun t (q : Phase × Phase) =>
-      shellSymmetrisedKernel D.α D.χ r (D.F N) (micClamp D.T t) q.1 q.2)) :
+      cut_mix_q D r N (micClamp D.T t) q.1 q.2)) :
     Continuous (fun p : (Phase × Phase) × ℝ =>
-      mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s p.2 p.1.1 p.1.2) := by
+      cut_mix_adv D r N s p.2 p.1.1 p.1.2) := by
   let τ (p : (Phase × Phase) × ℝ) := micClamp D.T (s+p.2)
   let a (p : (Phase × Phase) × ℝ) := D.flow.Φ (τ p) s p.1.1
   let b (p : (Phase × Phase) × ℝ) := D.flow.Φ (τ p) s p.1.2
@@ -29,12 +30,12 @@ theorem cut_sub_mix_hint_continuous (D : CutTrial) {N : ℕ} {r s : ℝ}
 set_option maxHeartbeats 725000 in
 theorem cut_sub_mix_hint_actual (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {η : ℝ} (hη : 0 < η) :
     ∃ H : ℝ, 0 < H ∧ H ≤ 1 ∧ ∃ C ≥ 0,
       ∀ N ≥ 2, ∀ d : ℝ, 0 ≤ d → d ≤ 2-D.α →
       ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ H → s ∈ Icc 0 D.T →
-      let V := pairKernelAverage (N := N) (fun z w => h⁻¹*shlHint D.T h D.α D.χ r (D.F N) D.flow.Φ s z w)
+      let V := pairKernelAverage (N := N) (fun z w => h⁻¹*cut_mix_hint D h r N s z w)
       Integrable V (productLaw (D.F N) s N) ∧
       (∫ X, |V X| ∂productLaw (D.F N) s N) ≤ C*(N:ℝ)^η*h^(-(1/2:ℝ))*r^d := by
   obtain ⟨H,hH,hH₁,C,hC,HC⟩ := cut_sub_mix_hint_rows D hm ha hη
@@ -48,8 +49,8 @@ theorem cut_sub_mix_hint_actual (D : CutTrial)
   have hs' := profileTimeInterval_subset hs
   let μ := vlasovMeasure (D.F N) s
   let _ : IsProbabilityMeasure μ := D.prob N hN' s hs'
-  let J := shlHint D.T h D.α D.χ r (D.F N) D.flow.Φ s
-  let F := mthree_advected D.T D.α D.χ r (D.F N) D.flow.Φ s
+  let J := cut_mix_hint D h r N s
+  let F := cut_mix_adv D r N s
   let ν := (volume : Measure ℝ).restrict (Ioc 0 h)
   let _ : IsFiniteMeasure ν := ⟨by dsimp [ν]; rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   have hβ := cut_sub_mix_shell_param D hm ha hN' hr
@@ -64,7 +65,7 @@ theorem cut_sub_mix_hint_actual (D : CutTrial)
     have ht : s+u ∈ profileTimeInterval D.T := ⟨add_nonneg hs.1 hu₁.1,add_le_add hs.2 hu₁.2⟩
     have h := (HB N hN r hr s hs u hu₁ i.1 j.1).2 0 (by omega) (i.2,j.2)
     have hm' : ‖F u i j‖ ≤ mthree_major D.α (B*(N:ℝ)^η) r D.flow.Φ s i j 0 u := by
-      simpa only [F,mthree_advected,micClamp_of_mem ht,norm_iteratedFDeriv_zero,Prod.mk.eta,mthree_major] using h
+      simpa only [F,cut_mix_adv,micClamp_of_mem ht,norm_iteratedFDeriv_zero,Prod.mk.eta,mthree_major] using h
     exact hm'.trans (mthree_major_le (by positivity) hr (Ioc_subset_Icc_self hu) D.α D.flow.Φ s i j 0)
   have hfub (i : Phase) : Integrable (fun p : Phase × ℝ => F p.2 i p.1) (μ.prod ν) := by
     have hm := (hF.comp ((continuous_const.prodMk continuous_fst).prodMk continuous_snd :
@@ -79,7 +80,7 @@ theorem cut_sub_mix_hint_actual (D : CutTrial)
     · intro t ht
       have hc := hβ.cont.comp (continuous_const.prodMk continuous_id :
         Continuous (fun q : Phase × Phase => (t,q)))
-      change Measurable (fun q : Phase × Phase => shellSymmetrisedKernel D.α D.χ r (D.F N) t q.1 q.2)
+      change Measurable (fun q : Phase × Phase => cut_mix_q D r N t q.1 q.2)
       simpa only [Function.comp_def,Function.uncurry, micClamp_of_mem ht] using hc.measurable
     · intro t ht z w
       exact mic_shell_symmetric D.α D.χ r (D.F N) t z w

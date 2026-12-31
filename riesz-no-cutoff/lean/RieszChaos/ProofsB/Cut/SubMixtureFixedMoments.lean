@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixtureBounded
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 public import RieszChaos.ProofsB.Cut.MixJetCanonical
@@ -14,11 +15,11 @@ set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 370000 in
 theorem cut_sub_mix_fixed_PZ (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 2 ≤ N) (sc : MidScales) (hsc : MidPhysicalScales sc N)
     (hrh : sc.r N ≤ sc.h N) {s : ℝ} (hs : s ∈ Icc 0 D.T) :
-    let P := midPhysicalP (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
-    let Z := midPhysicalZ (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
+    let P := cut_mix_P (N:=N) D sc s
+    let Z := cut_mix_Z (N:=N) D sc s
     let μ := productLaw (D.F N) s N
     Integrable P μ ∧ Integrable Z μ ∧ Integrable (fun X => Z X^2) μ := by
   intro P Z μ
@@ -31,7 +32,7 @@ theorem cut_sub_mix_fixed_PZ (D : CutTrial)
   let ρ := vlasovMeasure (D.F N) s
   let : IsProbabilityMeasure ρ := D.prob N hN' s hs'
   let : IsProbabilityMeasure μ := isProbabilityMeasure_productLaw (D.prob N hN' s hs')
-  let p := shlP D.T (sc.h N) D.α D.χ (sc.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (sc.h N) (sc.r N) N s
   let A := midAClamped D.α D.T D.χ (sc.c N) (sc.B N) (sc.nu N) (sc.L N) (D.F N) D.flow.Φ s
   obtain ⟨_,_,HJ⟩ := cut_mix_canonical_primitive_jets D hm ha zero_lt_one
   have hpj := HJ N hN (sc.r N) (sc.h N) s hr hrh hh1 hs
@@ -49,11 +50,11 @@ theorem cut_sub_mix_fixed_PZ (D : CutTrial)
         exact indd_pairAvg_bound p hB (fun i j => (HB i j).1) X)
   have hZ := mid_shifted_integrable_generic (μ := μ) p A hpj.1 hAm hB (fun i j => (HB i j).1)
   have hPe : P = pairKernelAverage p := by
-    unfold P midPhysicalP mshPClamp p shlP
+    unfold P cut_mix_P mshPClamp p cut_mix_p
     rw [micClamp_of_mem hs']
   have hZe : Z = fun X => (N:ℝ)⁻¹ * midTripleSum
       (fun i j k => p ((X i).1,(X i).2+(N:ℝ)⁻¹•A (X i) (X k)) (X j)-p (X i) (X j)) := by
-    unfold Z midPhysicalZ midRawCorrection p A
+    unfold Z cut_mix_Z midRawCorrection p A
     simp only [micClamp_of_mem hs']
   rw [hPe,hZe]
   exact ⟨hP,hZ⟩
@@ -61,10 +62,10 @@ theorem cut_sub_mix_fixed_PZ (D : CutTrial)
 set_option maxHeartbeats 670000 in
 theorem cut_sub_mix_fixed_W (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 2 ≤ N) (sc : MidScales) (hsc : MidPhysicalScales sc N)
     (hrh : sc.r N ≤ sc.h N) {s : ℝ} (hs : s ∈ Icc 0 D.T) :
-    let W := midPhysicalW (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
+    let W := cut_mix_W (N:=N) D sc s
     let μ := productLaw (D.F N) s N
     Measurable W ∧ Integrable W μ ∧ Integrable (fun X => W X^2) μ := by
   intro W μ
@@ -82,12 +83,12 @@ theorem cut_sub_mix_fixed_W (D : CutTrial)
 
 theorem cut_sub_mix_fixed_moments (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N))
+    (ha : cut_mix_symbol D)
     {N : ℕ} (hN : 2 ≤ N) (sc : MidScales) (hsc : MidPhysicalScales sc N)
     (hrh : sc.r N ≤ sc.h N) {s : ℝ} (hs : s ∈ Icc 0 D.T) :
-    let P := midPhysicalP (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
-    let Z := midPhysicalZ (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
-    let W := midPhysicalW (N := N) D.α D.T (D.F N) D.flow.Φ D.χ sc s
+    let P := cut_mix_P (N:=N) D sc s
+    let Z := cut_mix_Z (N:=N) D sc s
+    let W := cut_mix_W (N:=N) D sc s
     let μ := productLaw (D.F N) s N
     Integrable P μ ∧ Integrable Z μ ∧ Integrable (fun X => Z X^2) μ ∧
       Measurable W ∧ Integrable W μ ∧ Integrable (fun X => W X^2) μ := by

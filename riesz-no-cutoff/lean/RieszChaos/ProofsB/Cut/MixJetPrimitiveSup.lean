@@ -9,87 +9,20 @@ open MeasureTheory Set Filter Topology RieszChaos
 open scoped InnerProduct InnerProductSpace
 
 set_option maxHeartbeats 500000 in
-/-- Pointwise bound on the symmetrised shell kernel. -/
-theorem cut_mix_shell_b_pointwise {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ} (hα : 0 < α)
-    (hχ : SmoothCutoff χ) {B Ls C : ℝ}
-    (hB0 : 0 ≤ B) (hLs0 : 0 ≤ Ls) (hC0 : 0 ≤ C)
-    (hBd : ∀ t ∈ profileTimeInterval T, ∀ z, ‖velocityScore f t z‖ ≤ B)
-    (hLsd : ∀ t ∈ profileTimeInterval T, ∀ z z', ‖velocityScore f t z-velocityScore f t z'‖ ≤ Ls*phaseDist z z')
-    (hC : ∀ r : ℝ, 0 < r → ∀ t ∈ profileTimeInterval T, ∀ x, ‖shellRieszField α χ r f t x‖ ≤ C*r^(3-α)) :
-    let K := Ls + 2 * B * C
-    ∀ r : ℝ, 0 < r → ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
-      ‖shellSymmetrisedKernel α χ r f t z z'‖ ≤
-        K * ((‖position z - position z'‖ + ‖velocity z - velocity z'‖) *
-            (if ‖position z - position z'‖ ≤ 2 * r then 2 ^ α * r ^ (-α) else 0)) +
-          K * r ^ (3 - α) := by
-  dsimp only
-  intro r hr t ht z z'
-  rw [shl_shell_symm_eq, Real.norm_eq_abs]
-  set D := ‖position z - position z'‖ + ‖velocity z - velocity z'‖ with hD
-  set ifK := (if ‖position z - position z'‖ ≤ 2 * r then 2 ^ α * r ^ (-α) else 0) with hifK
-  have hD0 : 0 ≤ D := by positivity
-  have hifK0 : 0 ≤ ifK := by
-    rw [hifK]; split_ifs <;> positivity
-  have hK' : ‖shellRieszKernel α χ r (position z - position z')‖ ≤ ifK :=
-    shl_shell_kernel_le hα hχ hr (position z - position z')
-  have hpd : phaseDist z z' ≤ D := shl_phaseDist_le z z'
-  have hΔ : ‖velocityScore f t z - velocityScore f t z'‖ ≤ Ls * D :=
-    (hLsd t ht z z').trans (mul_le_mul_of_nonneg_left hpd hLs0)
-  set p : ℝ := r ^ (3 - α) with hp
-  have hp0 : 0 ≤ p := by positivity
-  have T1 : |⟪velocityScore f t z - velocityScore f t z',
-      shellRieszKernel α χ r (position z - position z')⟫_ℝ| ≤ Ls * D * ifK := by
-    calc _ ≤ ‖velocityScore f t z - velocityScore f t z'‖ *
-          ‖shellRieszKernel α χ r (position z - position z')‖ := abs_real_inner_le_norm _ _
-      _ ≤ (Ls * D) * ifK :=
-          mul_le_mul hΔ hK' (norm_nonneg _) (mul_nonneg hLs0 hD0)
-      _ = Ls * D * ifK := rfl
-  have T2 : |⟪velocityScore f t z, shellRieszField α χ r f t (position z)⟫_ℝ| ≤ B * (C * p) :=
-    (abs_real_inner_le_norm _ _).trans
-      (mul_le_mul (hBd t ht z) (hC r hr t ht _) (norm_nonneg _) hB0)
-  have T3 : |⟪velocityScore f t z', shellRieszField α χ r f t (position z')⟫_ℝ| ≤ B * (C * p) :=
-    (abs_real_inner_le_norm _ _).trans
-      (mul_le_mul (hBd t ht z') (hC r hr t ht _) (norm_nonneg _) hB0)
-  have hsum : |⟪velocityScore f t z - velocityScore f t z',
-        shellRieszKernel α χ r (position z - position z')⟫_ℝ -
-        ⟪velocityScore f t z, shellRieszField α χ r f t (position z)⟫_ℝ -
-        ⟪velocityScore f t z', shellRieszField α χ r f t (position z')⟫_ℝ| ≤
-      Ls * D * ifK + B * (C * p) + B * (C * p) := by
-    have h1 := abs_sub (⟪velocityScore f t z - velocityScore f t z',
-        shellRieszKernel α χ r (position z - position z')⟫_ℝ -
-        ⟪velocityScore f t z, shellRieszField α χ r f t (position z)⟫_ℝ)
-        ⟪velocityScore f t z', shellRieszField α χ r f t (position z')⟫_ℝ
-    have h2 := abs_sub (⟪velocityScore f t z - velocityScore f t z',
-        shellRieszKernel α χ r (position z - position z')⟫_ℝ)
-        ⟪velocityScore f t z, shellRieszField α χ r f t (position z)⟫_ℝ
-    linarith
-  have hKp1 : Ls * D * ifK ≤ (Ls + 2 * B * C) * (D * ifK) := by
-    have : Ls * D * ifK = Ls * (D * ifK) := by ring
-    rw [this]
-    apply mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg hB0 hC0]) (mul_nonneg hD0 hifK0)
-  have hKp2 : B * (C * p) + B * (C * p) ≤ (Ls + 2 * B * C) * p := by
-    have : (Ls + 2 * B * C) * p = Ls * p + 2 * B * C * p := by ring
-    rw [this]
-    have : 0 ≤ Ls * p := mul_nonneg hLs0 hp0
-    nlinarith
-  calc |_| ≤ Ls * D * ifK + B * (C * p) + B * (C * p) := hsum
-    _ ≤ (Ls + 2 * B * C) * (D * ifK) + (Ls + 2 * B * C) * p := by linarith
-    _ = _ := by rw [hp]
-
-set_option maxHeartbeats 500000 in
-theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : ℝ} {f g : ℝ → Phase → ℝ}
+theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {d : ℝ} {β : ℝ → ℝ → Phase → Phase → ℝ}
+    {g : ℝ → Phase → ℝ}
     {Φ : ℝ → ℝ → Phase → Phase}
     (hα1 : 1 < α) (hα2 : α ≤ 2) (hd0 : 0 ≤ d) (hdα : d ≤ 2 - α) (hd : d < 1 / 2)
     (hframe : IsVlasovFrame α T g Φ) {Λ K : ℝ} (hΛ0 : 0 ≤ Λ) (hK0 : 0 ≤ K)
     (hlip : ∀ t ∈ profileTimeInterval T, ∀ x x' : Pos,
       ‖rieszField α g t x - rieszField α g t x'‖ ≤ Λ * ‖x - x'‖)
     (hKb : ∀ r : ℝ, 0 < r → ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
-      ‖shellSymmetrisedKernel α χ r f t z z'‖ ≤
+      ‖β r t z z'‖ ≤
         K * ((‖position z - position z'‖ + ‖velocity z - velocity z'‖) *
           (if ‖position z - position z'‖ ≤ 2 * r then 2 ^ α * r ^ (-α) else 0)) +
           K * r ^ (3 - α)) :
     ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ min (1 / 4) (1 / (8 * (Λ + 1))) → s ∈ Icc 0 T →
-      ∀ z z' : Phase, |shlP T h α χ r f Φ s z z'| ≤ (27 * K * 2 ^ α + K) * r ^ (-1 + d) := by
+      ∀ z z' : Phase, |micTriKernel T h (β r) Φ s z z'| ≤ (27 * K * 2 ^ α + K) * r ^ (-1 + d) := by
   have hα : 0 < α := by linarith
   intro r h s hr hrh hh0 hs z z'
   have hs0 : 0 ≤ s := hs.1
@@ -122,7 +55,7 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
         rieszField α g (s + u) (position (Φ (s + u) s z')) := ⟨_, fun u => rfl⟩
   -- Pointwise kernel bound along the path
   have hbpt : ∀ u ∈ Icc (0 : ℝ) h,
-      ‖shellSymmetrisedKernel α χ r f (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z)
+      ‖β r (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z)
           (Φ (micClamp T (s + u)) s z')‖ ≤
         K * ((‖Y u‖ + ‖W u‖) * (if ‖Y u‖ ≤ 2 * r then 2 ^ α * r ^ (-α) else 0)) +
           K * r ^ (3 - α) := by
@@ -137,7 +70,7 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
   have hκr : (2 : ℝ) ^ α * r ^ (-α) * r = 2 ^ α * r ^ (1 - α) := by
     rw [show (1 : ℝ) - α = -α + 1 by ring, Real.rpow_add hr, Real.rpow_one]
     ring
-  unfold shlP micTriKernel
+  unfold micTriKernel
   by_cases hV : ∃ u0 ∈ Icc (0 : ℝ) h, ‖Y u0‖ ≤ 2 * r
   · obtain ⟨u0, hu0, hY0⟩ := hV
     obtain ⟨b, hb⟩ : ∃ b : ℝ, b = ‖W u0‖ := ⟨_, rfl⟩
@@ -149,7 +82,7 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
     set κ : ℝ := (2 : ℝ) ^ α * r ^ (-α) with hκ
     have hκ0 : 0 ≤ κ := by positivity
     have hcon : ∀ u ∈ Ioc (0 : ℝ) h,
-        |(1 - u / h) * shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+        |(1 - u / h) * β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')| ≤
           (K * κ * (3 * r) + K * r ^ (3 - α)) +
             (2 * K * κ * b) * (Icc (u0 - 6 * r / b) (u0 + 6 * r / b)).indicator
@@ -161,11 +94,11 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
       have hw : |1 - u / h| ≤ 1 := by
         rw [abs_le]; constructor <;> linarith
       have hβ := hbpt u hu'
-      have hab : |(1 - u / h) * shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+      have hab : |(1 - u / h) * β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')| ≤
-          ‖shellSymmetrisedKernel α χ r f (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z)
+          ‖β r (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z)
             (Φ (micClamp T (s + u)) s z')‖ := by
-        rw [abs_mul, ← Real.norm_eq_abs (shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+        rw [abs_mul, ← Real.norm_eq_abs (β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z'))]
         exact mul_le_of_le_one_left (norm_nonneg _) hw
       refine hab.trans (hβ.trans ?_)
@@ -207,7 +140,7 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
           · apply indicator_nonneg; intro _ _; norm_num
         have : 0 ≤ K * κ * (3 * r) := by positivity
         linarith
-    have hI := shl_visit_integral (fun u : ℝ => (1 - u / h) * shellSymmetrisedKernel α χ r f
+    have hI := shl_visit_integral (fun u : ℝ => (1 - u / h) * β r
         (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z'))
       hhpos.le hh1 hr0 (by positivity) (by positivity) hb0 hcon
     refine hI.trans ?_
@@ -235,7 +168,7 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
     linarith
   · push_neg at hV
     have hcon : ∀ u ∈ Ioc (0 : ℝ) h,
-        |(1 - u / h) * shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+        |(1 - u / h) * β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')| ≤
           K * r ^ (3 - α) + 0 * (Icc ((0 : ℝ) - 6 * r / 0) (0 + 6 * r / 0)).indicator (fun _ => (1 : ℝ)) u := by
       intro u hu
@@ -248,16 +181,16 @@ theorem cut_mix_primitive_sup_of_pointwise {α T : ℝ} {χ : ℝ → ℝ} {d : 
       have hvu : ¬ ‖Y u‖ ≤ 2 * r := not_le.2 (hV u hu')
       simp only [if_neg hvu, mul_zero, zero_add] at hβ
       rw [zero_mul, add_zero]
-      calc |(1 - u / h) * shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+      calc |(1 - u / h) * β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')|
-          = |1 - u / h| * ‖shellSymmetrisedKernel α χ r f (micClamp T (s + u))
+          = |1 - u / h| * ‖β r (micClamp T (s + u))
             (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')‖ := by
             rw [abs_mul, Real.norm_eq_abs]
         _ ≤ 1 * (K * r ^ (3 - α)) := by
             apply mul_le_mul hw hβ (norm_nonneg _) zero_le_one
         _ = K * r ^ (3 - α) := one_mul _
     have hI := shl_visit_integral (u0 := 0) (b := 0) (c1 := K * r ^ (3 - α)) (c2 := 0)
-      (fun u : ℝ => (1 - u / h) * shellSymmetrisedKernel α χ r f
+      (fun u : ℝ => (1 - u / h) * β r
         (micClamp T (s + u)) (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z'))
       hhpos.le hh1 hr0 (by positivity) (le_refl 0) (le_refl 0) hcon
     refine hI.trans ?_

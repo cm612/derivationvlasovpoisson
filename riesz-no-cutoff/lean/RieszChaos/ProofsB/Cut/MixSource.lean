@@ -11,7 +11,7 @@ open scoped ENNReal
 
 theorem cut_source_mixture_envelope_of_score
     (h : ∀ D : CutTrial, CutMixture D.α D.T D.g D.flow.Φ D.F →
-      (∀ N, D.a N = velocityScore (D.F N)) →
+      (cut_mix_symbol D) →
       ∃ M ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ t ∈ profileTimeInterval D.T, ∀ z,
         ‖D.a N t z‖ ≤ M*(N:ℝ)^((1:ℝ)/200)) : cut_source_mixture_envelope := by
   intro D hm ha

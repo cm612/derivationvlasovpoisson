@@ -78,16 +78,18 @@ theorem cut_mix_density_ratios (D : CutTrial)
 /-- The mixture's global phase score and its Lipschitz constant have
 arbitrarily small power growth, uniformly in the profile interval. -/
 theorem cut_mix_score_growth (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {ε : ℝ} (hε : 0 < ε) :
+    (ha : cut_mix_symbol D) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ t ∈ profileTimeInterval D.T,
       (∀ z, ‖D.a N t z‖ ≤ C*(N:ℝ)^ε) ∧
       (∀ z w, ‖D.a N t z - D.a N t w‖ ≤ C*(N:ℝ)^ε * ‖z-w‖) := by
-  obtain ⟨A,hA,H⟩ := cut_mix_density_ratios D hm hε
-  exact cut_mix_score_of_power_deriv D ha hε hA H
+  rcases ha with ha | ⟨_, ha⟩
+  · obtain ⟨A,hA,H⟩ := cut_mix_density_ratios D hm hε
+    exact cut_mix_score_of_power_deriv D ha hε hA H
+  · exact cut_mix_phase_growth_small ha hε
 
 theorem cut_mix_score_phase_growth (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {ε : ℝ} (hε : 0 < ε) :
+    (ha : cut_mix_symbol D) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ t ∈ profileTimeInterval D.T,
       (∀ z, ‖D.a N t z‖ ≤ C*(N:ℝ)^ε) ∧
       (∀ z w, ‖D.a N t z - D.a N t w‖ ≤ C*(N:ℝ)^ε * phaseDist z w) := by
@@ -99,7 +101,7 @@ theorem cut_mix_score_phase_growth (D : CutTrial)
 
 theorem cut_mix_raw_radial (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {η : ℝ} (hη : 0 < η) :
+    (ha : cut_mix_symbol D) {η : ℝ} (hη : 0 < η) :
     ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop,
       ∀ (s : ℝ) (n : ℕ) (i j : Fin N) (Z : Config N) (u : ℝ),
         ENNReal.ofReal |cut_raw D n N s i j u Z| ≤ ENNReal.ofReal (C*(N:ℝ)^η) *
@@ -109,7 +111,7 @@ theorem cut_mix_raw_radial (D : CutTrial)
 
 theorem cut_mix_marked_local (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {η : ℝ} (hη : 0 < η) :
+    (ha : cut_mix_symbol D) {η : ℝ} (hη : 0 < η) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ η ∧ ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ s ∈ Icc 0 D.T,
     ∀ n : ℕ, 0 < n → ∀ (i j : Fin N) (Z : Config N), i ≠ j →
     Z ∈ cut_tri_good_marks D s N δ → ∀ u ∈ Icc 0 (signH D.row N),
@@ -120,7 +122,7 @@ theorem cut_mix_marked_local (D : CutTrial)
 
 theorem cut_mix_raw_amplitude (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {η : ℝ} (hη : 0 < η) :
+    (ha : cut_mix_symbol D) {η : ℝ} (hη : 0 < η) :
     ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop,
       ∀ (s : ℝ) (n : ℕ) (i j : Fin N) (Z : Config N) (u : ℝ),
         |cut_raw D n N s i j u Z| ≤ C * (N:ℝ)^(η+(D.row.a:ℝ)*D.α) := by

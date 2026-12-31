@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.ProofsB.Cut.CoulSymbolTelescope
+public import RieszChaos.ProofsB.Cut.CoulSymbolBare
 public import RieszChaos.ProofsB.Cut.CoulCases
 public import RieszChaos.ProofsB.Cut.CoulMixtureShell
 public import RieszChaos.ProofsB.Cut.CoulMixtureKernel
@@ -13,13 +15,10 @@ structure cut_coul_mixture_small_data (D : CutTrial) (P : (N : ℕ) → ConfigOb
   regular : ∀ᶠ N : ℕ in atTop,
     Measurable (Function.uncurry (P N)) ∧ TransportDifferentiable D.T (D.S N) (P N) ∧
     ∀ s ∈ Icc 0 D.T, (∀ Z, |P N s Z| ≤ 2) ∧
-      MicroIntegrable D.T (D.F N) (D.S N) (P N) (cut_coul_small_source (D.F N) D.χ N) s
+      MicroIntegrable D.T (D.F N) (D.S N) (P N) (cut_small D N) s
   error : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
     ∀ s ∈ Icc 0 D.T, microCoulombError D.T (D.F N) (D.S N) (P N)
-      (cut_coul_small_source (D.F N) D.χ N) s ≤ C * (N:ℝ)^ε
-
-noncomputable def cut_coul_mixture_outer (D : CutTrial) (N : ℕ) :=
-  bKernel (regularisedLinearisedKernel 2 D.χ (cut_coul_shell_top_at N) (D.F N))
+      (cut_small D N) s ≤ C * (N:ℝ)^ε
 
 def cut_coul_mixture_outer_data (D : CutTrial) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
@@ -30,19 +29,17 @@ def cut_coul_mixture_outer_data (D : CutTrial) : Prop :=
 
 set_option maxHeartbeats 720000 in
 theorem cut_coul_mixture_assemble (D : CutTrial)
-    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    (hm : CutMixture D.α D.T D.g D.flow.Φ D.F) (ha : cut_mix_symbol D)
+    (hα : D.α = 2) (hr : D.row = scalesRowCoulomb)
     {M : ℝ → (N : ℕ) → ConfigObservable N} (hM : cut_coul_mixture_midpoint_data D M)
     {U : (N : ℕ) → ConfigObservable N} (hU : cut_coul_mixture_small_data D U)
-    (hO : cut_coul_mixture_outer_data D)
-    (hbare : ∀ N s, s ∈ Icc 0 D.T →
-      Integrable (pairKernelAverage (N := N) (bKernel (linearisedKernel 2 (D.F N)) s))
-        (productLaw (D.F N) s N)) :
-    cut_coulomb_family_at D.T D.F D.S := by
+    (hO : cut_coul_mixture_outer_data D) :
+    cut_coulomb_symbol_family_at D := by
   let V := cut_coul_shell_correction M
-  let A := fun N => cut_coul_shell_kernel (D.F N) D.χ N
-  let B := fun N => cut_coul_small_source (D.F N) D.χ N
+  let A := fun N => cut_coul_mix_shell_kernel D N
+  let B := fun N => cut_small D N
   let C := cut_coul_mixture_outer D
-  let b := fun N => bKernel (linearisedKernel 2 (D.F N))
+  let b := fun N => cut_coul_mix_bare D N
   obtain ⟨_,_,H₀⟩ := hO 1 one_pos
   obtain ⟨N₁,hN₁⟩ := eventually_atTop.1
     (hU.regular.and ((cut_coul_mixture_shell_sup D hM).and
@@ -71,8 +68,7 @@ theorem cut_coul_mixture_assemble (D : CutTrial)
     obtain ⟨hMI,hErr⟩ := cut_coul_micro_add ht hae (cut_coul_transport_add hVt hUt) htd₀
       hUV (hOuter s hs).1
     have heq (z w : Phase) : A N s z w+B N s z w+C N s z w = b N s z w :=
-      (cut_coul_shell_telescope_of_integrable
-        (cut_coul_mix_spatial_integrable D hm N s ht) D.hχ (show 1 ≤ N by omega) z w).symm
+      (cut_coul_symbol_telescope D hm ha hα hr (show 1 ≤ N by omega) hs z w).symm
     have hK : (fun z w => A N s z w+B N s z w+C N s z w) = b N s := funext fun z => funext (heq z)
     simp only [add_zero] at hMI hErr
     refine ⟨fun Z => (abs_add_le _ _).trans (by linarith [hVsup s hs Z,hUSup Z]),
@@ -96,12 +92,12 @@ theorem cut_coul_mixture_assemble (D : CutTrial)
     by_cases hN : N₁ ≤ N
     · exact ((hData N hN).2.2 s hs).1 Z
     · simp [P,hN]
-  · intro N s hs
+  · intro N h1 s hs
     by_cases hN : N₁ ≤ N
     · exact ((hData N hN).2.2 s hs).2.1
     · rw [show P N = fun _ _ => 0 from ite_eq_right hN]
       refine ⟨integrable_zero _ _ _,?_⟩
-      simpa [particleTransportDerivative,derivWithin_const] using hbare N s hs
+      simpa [particleTransportDerivative,derivWithin_const] using cut_coul_symbol_bare_integrable D hm ha hα h1 hs
   · intro ε hε
     obtain ⟨C₁,hC₁,H₁⟩ := cut_coul_mixture_shell_error D hM ε hε
     obtain ⟨C₂,hC₂,H₂⟩ := hU.error ε hε

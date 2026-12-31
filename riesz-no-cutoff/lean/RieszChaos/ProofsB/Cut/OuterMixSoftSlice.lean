@@ -18,7 +18,7 @@ theorem cut_outer_score_split {c : ℝ} (hc : 0 < c) {f : ℝ → Phase → ℝ}
 
 set_option maxHeartbeats 680000 in
 theorem cut_outer_soft_slice (D : CutTrial) (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hn : 1 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hn : 1 ≤ N)
     {s : ℝ} (hs : s ∈ profileTimeInterval D.T) {c : ℝ} (hc : 0 < c)
     {G : Pos → Pos} (hG : Measurable G) {M : ℝ} (hb : ∀ x, ‖G x‖ ≤ M) :
     let μ := vlasovMeasure (D.F N) s

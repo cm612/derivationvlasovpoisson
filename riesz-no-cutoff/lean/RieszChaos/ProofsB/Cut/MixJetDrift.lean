@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetVelocityIntegral
 public import RieszChaos.ProofsB.M3.IntegralDrift
 
@@ -22,11 +23,11 @@ private theorem cut_mix_drift_integrand_meas {G : ℝ × Phase × Phase → ℝ}
 set_option maxHeartbeats 690000 in
 theorem cut_mix_drift_pointwise (U : CutTrial)
     (hm : CutMixture U.α U.T U.g U.flow.Φ U.F) {N : ℕ} (hN : 1 ≤ N)
-    (hd : ∀ t ∈ profileTimeInterval U.T, Differentiable ℝ (Real.log ∘ U.F N t))
+    (ha : cut_mix_symbol U)
     {C r h s : ℝ} (hC : 0 ≤ C)
-    (hvel : mthree_velocity_bound U.α U.T (U.F N) U.flow.Φ U.χ C)
+    (hvel : cut_mix_velocity_bound U N C)
     (hr : 0 < r) (hrh : r ≤ h) (hh1 : h ≤ 1) (hs : s ∈ Icc 0 U.T) :
-    let p := micTriDrift U.T h (shellSymmetrisedKernel U.α U.χ r (U.F N)) U.flow.Φ s
+    let p := micTriDrift U.T h (cut_mix_q U r N) U.flow.Φ s
     let g (i j : Phase) := fderiv ℝ (fun v : Pos => p (i.1, v) j) i.2
     let D (i j : Phase) := fderiv ℝ (fun v : Pos => g (i.1, v) j) i.2
     (∀ x : Pos, ∀ j : Phase, Differentiable ℝ (fun v : Pos => p (x, v) j)) ∧
@@ -42,15 +43,15 @@ theorem cut_mix_drift_pointwise (U : CutTrial)
   have hh := hr.trans_le hrh
   have hs' : s ∈ profileTimeInterval U.T := ⟨hs.1, by linarith [hs.2]⟩
   let J (x y : Pos) := fun q : Pos × Pos => p (x,q.1) (y,q.2)
-  have hjet (x y : Pos) := (cut_mix_velocity_integrals U hm hN hd hC hvel hr hrh hh1 hs x y).2
+  have hjet (x y : Pos) := (cut_mix_velocity_integrals U hm hN ha hC hvel hr hrh hh1 hs x y).2
   have hreg (x y : Pos) : ContDiff ℝ 3 (J x y) := (hjet x y).1
   have hpd (x : Pos) (j : Phase) :
       Differentiable ℝ (fun v : Pos => p (x,v) j) :=
     ((hreg x j.1).comp (contDiff_id.prodMk contDiff_const)).differentiable (by norm_num)
   have hpm : Measurable (Function.uncurry p) := by
     have hmG := cut_mix_drift_integrand_meas
-      (cut_mix_advected_shell_meas U hm hN hd hr s) hh.le
-    simpa only [p,micTriDrift,Function.uncurry_def,mthree_advected,add_zero,
+      (cut_mix_advected_shell_meas U hm ha hN hr s) hh.le
+    simpa only [p,micTriDrift,Function.uncurry_def,cut_mix_adv,add_zero,
       micClamp_of_mem hs',U.flow.characteristic.identity s hs'] using hmG
   have hmark (x : Pos) (j : Phase) :
       ContDiff ℝ 2 (fun v => g (x,v) j) ∧ ∀ v,

@@ -14,9 +14,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The pointwise support and derivative estimate before symmetrisation. -/
 theorem cut_mix_linearised_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
     {C F : ℝ} (hC : 0 ≤ C) (hF : 0 ≤ F) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (f : ℝ → Phase → ℝ) (t S : ℝ), 0 ≤ S →
-      (ContDiff ℝ 3 (velocityScore f t) ∧
-        ∀ m ≤ 3, ∀ z, ‖iteratedFDeriv ℝ m (velocityScore f t) z‖ ≤ S) →
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (ψ : Phase → Pos) (f : ℝ → Phase → ℝ) (t S : ℝ), 0 ≤ S →
+      (ContDiff ℝ 3 (ψ) ∧
+        ∀ m ≤ 3, ∀ z, ‖iteratedFDeriv ℝ m (ψ) z‖ ≤ S) →
       (∀ r : ℝ, 0 < r → ContDiff ℝ 4 (shellRieszField α χ r f t) ∧
         ∀ m ≤ 3, ∀ x, ‖iteratedFDeriv ℝ m (shellRieszField α χ r f t) x‖ ≤
           F*r^(3-α-(m:ℝ))) →
@@ -25,8 +25,10 @@ theorem cut_mix_linearised_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : Smoot
       (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j a q‖ ≤ C) →
       (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j (fun y => (a y).1) q‖ ≤ C * u) →
       (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j (fun y => (b y).1) q‖ ≤ C * u) →
-      ContDiff ℝ 3 (fun y => shellLinearisedKernel α χ r f t (a y) (b y)) ∧
-      ∀ k ≤ 3, ‖iteratedFDeriv ℝ k (fun y => shellLinearisedKernel α χ r f t (a y) (b y)) q‖ ≤
+      ContDiff ℝ 3 (fun y => ⟪ψ (a y), shellRieszKernel α χ r (position (a y) - position (b y)) -
+        shellRieszField α χ r f t (position (a y))⟫_ℝ) ∧
+      ∀ k ≤ 3, ‖iteratedFDeriv ℝ k (fun y => ⟪ψ (a y), shellRieszKernel α χ r (position (a y) - position (b y)) -
+        shellRieszField α χ r f t (position (a y))⟫_ℝ) q‖ ≤
         D * S * ((r + u) / r) ^ k *
           (r ^ (-α) * (if ‖(a q).1 - (b q).1‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α)) := by
   obtain ⟨K, hK, hk⟩ := mthree_kernel_jet_bounds (α := α) hχ 3
@@ -35,7 +37,7 @@ theorem cut_mix_linearised_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : Smoot
   have hA : 0 ≤ A := by dsimp [A]; positivity
   have hM : 0 ≤ M := by dsimp [M]; positivity
   refine ⟨8 * A * M * max K F, by positivity, ?_⟩
-  intro f t S hS hs he r u hr hu a b q ha hb haJ hxaJ hxbJ
+  intro ψ f t S hS hs he r u hr hu a b q ha hb haJ hxaJ hxbJ
   let X : E → Pos := fun y => (a y).1
   let Y : E → Pos := fun y => (b y).1
   let Z : E → Pos := fun y => X y - Y y
@@ -64,10 +66,10 @@ theorem cut_mix_linearised_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : Smoot
       change ‖iteratedFDeriv ℝ j X q‖ ≤ C * u at hx
       change ‖iteratedFDeriv ℝ j Y q‖ ≤ C * u at hy
       linarith)
-  let s := velocityScore f t ∘ a
+  let s := ψ ∘ a
   let d := shellRieszKernel α χ r ∘ Z
   let e := shellRieszField α χ r f t ∘ X
-  have hsc : ContDiff ℝ 3 (velocityScore f t) := hs.1
+  have hsc : ContDiff ℝ 3 (ψ) := hs.1
   have hdc : ContDiff ℝ 3 (shellRieszKernel α χ r) :=
     (mthree_kernel_smooth hχ hr).of_le (by simp)
   have hec : ContDiff ℝ 3 (shellRieszField α χ r f t) := (he r hr).1.of_le (by decide)
@@ -105,43 +107,5 @@ theorem cut_mix_linearised_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : Smoot
     8 * (A*S) * (M * max K F * (U + V)) * L ^ k by ring]
   gcongr
   exact (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hk').trans_eq (by norm_num)
-
-/-- Pointwise jets of the symmetrised shell kernel along two phase maps.
-The position jets of both maps carry the short-time factor `u`. -/
-theorem cut_mix_point_shell_jets {α : ℝ} {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
-    {C F : ℝ} (hC : 0 ≤ C) (hF : 0 ≤ F) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (f : ℝ → Phase → ℝ) (t S : ℝ), 0 ≤ S →
-      (ContDiff ℝ 3 (velocityScore f t) ∧
-        ∀ m ≤ 3, ∀ z, ‖iteratedFDeriv ℝ m (velocityScore f t) z‖ ≤ S) →
-      (∀ r : ℝ, 0 < r → ContDiff ℝ 4 (shellRieszField α χ r f t) ∧
-        ∀ m ≤ 3, ∀ x, ‖iteratedFDeriv ℝ m (shellRieszField α χ r f t) x‖ ≤
-          F*r^(3-α-(m:ℝ))) →
-      ∀ r u : ℝ, 0 < r → 0 ≤ u →
-      ∀ (a b : E → Phase) (q : E), ContDiff ℝ 3 a → ContDiff ℝ 3 b →
-      (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j a q‖ ≤ C) →
-      (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j b q‖ ≤ C) →
-      (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j (fun y => (a y).1) q‖ ≤ C * u) →
-      (∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j (fun y => (b y).1) q‖ ≤ C * u) →
-      ContDiff ℝ 3 (fun y => shellSymmetrisedKernel α χ r f t (a y) (b y)) ∧
-      ∀ k ≤ 3, ‖iteratedFDeriv ℝ k (fun y => shellSymmetrisedKernel α χ r f t (a y) (b y)) q‖ ≤
-        D * S * ((r + u) / r) ^ k *
-          (r ^ (-α) * (if ‖(a q).1 - (b q).1‖ ≤ 2 * r then 1 else 0) + r ^ (3 - α)) := by
-  obtain ⟨D, hD, h⟩ := cut_mix_linearised_shell_jets (E := E) (α := α) hχ hC hF
-  refine ⟨2 * D, by positivity, ?_⟩
-  intro f t S hS hs he r u hr hu a b q ha hb haJ hbJ hxa hxb
-  obtain ⟨hab, habJ⟩ := h f t S hS hs he r u hr hu a b q ha hb haJ hxa hxb
-  obtain ⟨hba, hbaJ⟩ := h f t S hS hs he r u hr hu b a q hb ha hbJ hxb hxa
-  let p := fun y => shellLinearisedKernel α χ r f t (a y) (b y)
-  let p' := fun y => shellLinearisedKernel α χ r f t (b y) (a y)
-  change ContDiff ℝ 3 (fun y => p y + p' y) ∧ _
-  refine ⟨hab.add hba, fun k hk => ?_⟩
-  change ‖iteratedFDeriv ℝ k (fun y => p y + p' y) q‖ ≤ _
-  rw [fun_iteratedFDeriv_add_apply (hab.of_le (by exact_mod_cast hk)).contDiffAt
-    (hba.of_le (by exact_mod_cast hk)).contDiffAt]
-  have h₁ := habJ k hk
-  have h₂ := hbaJ k hk
-  rw [norm_sub_rev (b q).1 (a q).1] at h₂
-  exact (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans_eq (by ring))
-
 
 end RieszChaos.ProofsB

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixNineGradient
 public import RieszChaos.ProofsB.Cut.MixJetZChord
 public import RieszChaos.ProofsB.Cut.MixDASecondRows
@@ -12,7 +13,7 @@ open RieszChaos RieszChaos.N2 Set Filter MeasureTheory
 open scoped ENNReal
 
 noncomputable def cut_mix_nine_defect (D : CutTrial) (a : MidScales) {N : ℕ} (s : ℝ) (X : Config N) : ℝ :=
-  cut_sub_mix_raw_residual D a s X - midPhysicalE2Density D.α D.T (D.F N) D.flow.Φ D.χ a s X
+  cut_sub_mix_raw_residual D a s X - cut_mix_E2Density D a s X
 
 def cut_mix_nine_A_derivative_meas (D : CutTrial) : Prop :=
   ∀ {N : ℕ}, 1≤N→∀ {c B ν L s : ℝ},0<c→c≤B→0<ν→0≤L→L≤1→s∈Icc 0 D.T →
@@ -25,7 +26,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 750000 in
 theorem cut_mix_nine_defect_row (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N,D.a N=velocityScore (D.F N)) (hα2 : D.α≤2)
+    (ha : cut_mix_symbol D) (hα2 : D.α≤2)
     (hAm : cut_mix_nine_A_derivative_meas D)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α) {η : ℝ} (hη : 0<η) :
@@ -46,9 +47,9 @@ theorem cut_mix_nine_defect_row (D : CutTrial)
   obtain ⟨hr,hh,hh1,hc,hcB,hν,hL,hL1⟩ := ha' z hz
   obtain ⟨hB,_,_,_,_,hBL,_,hν1,_⟩ := hb z hz
   have hd : 0≤a.d := hsc.d_nonneg z hz
-  let p := shlP D.T (a.h N) D.α D.χ (a.r N) (D.F N) D.flow.Φ s
+  let p := cut_mix_p D (a.h N) (a.r N) N s
   let A := n2A D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ
-  let F := micTriDrift D.T (a.h N) (shellSymmetrisedKernel D.α D.χ (a.r N) (D.F N)) D.flow.Φ s
+  let F := micTriDrift D.T (a.h N) (cut_mix_q D (a.r N) N) D.flow.Φ s
   let U (i k : Phase) := (a.L N)⁻¹ • n2LU D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) (a.L N) s D.flow.Φ i k
   let R := centredKernel D.α (D.F N) D.χ (a.B N) (a.c N) (a.nu N) D.flow.Φ s s
   let w : ℝ→ℝ := fun u=>1-u/a.L N
@@ -102,7 +103,7 @@ theorem cut_mix_nine_defect_row (D : CutTrial)
       midShiftedResidualDensity D.α D.g s p A F U R X i j k -
         midShiftedResidualDensity D.α (D.F N) s p A F U R X i j k) := by
     funext X
-    unfold V cut_mix_nine_defect cut_sub_mix_raw_residual midPhysicalE2Density
+    unfold V cut_mix_nine_defect cut_sub_mix_raw_residual cut_mix_E2Density
     rw [hA,←mul_sub]
     congr 1
     unfold midTripleSum

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetMarkedUniform
 public import RieszChaos.ProofsB.M3.MarkRows
 
@@ -11,7 +12,7 @@ open scoped ENNReal
 
 def cut_mix_M3_base_rows {K : Set ℝ} (sc : ℝ → MidScales) (D : CutTrial) : Prop :=
   ∀ η : ℝ,0<η→∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D.T,
-      let p := shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s
+      let p := cut_mix_p D ((sc z).h N) ((sc z).r N) N s
       let g := midPrimitiveG p
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let μ := vlasovMeasure (D.F N) s
@@ -26,7 +27,7 @@ def cut_mix_M3_base_rows {K : Set ℝ} (sc : ℝ → MidScales) (D : CutTrial) :
 
 def cut_mix_M3_marked_rows {K : Set ℝ} (sc : ℝ → MidScales) (D : CutTrial) (sourceJ : Bool) : Prop :=
   ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D.T,
-      let g := midMarkedGradient (shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s) sourceJ
+      let g := midMarkedGradient (cut_mix_p D ((sc z).h N) ((sc z).r N) N s) sourceJ
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let μ := vlasovMeasure (D.F N) s
       Measurable (Function.uncurry g) ∧ (∀ x j,ContDiff ℝ 1 (fun v : Pos=>g (x,v) j)) ∧
@@ -38,7 +39,7 @@ def cut_mix_M3_marked_rows {K : Set ℝ} (sc : ℝ → MidScales) (D : CutTrial)
 
 def cut_mix_M3_inner_rows {K : Set ℝ} (sc : ℝ → MidScales) (D : CutTrial) (sourceJ : Bool) : Prop :=
   ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D.T,
-      let g (i j : Phase) := midRieszCLM (midMarkedGradient (shlP D.T ((sc z).h N) D.α D.χ ((sc z).r N) (D.F N) D.flow.Φ s) sourceJ i j)
+      let g (i j : Phase) := midRieszCLM (midMarkedGradient (cut_mix_p D ((sc z).h N) ((sc z).r N) N s) sourceJ i j)
       let H (i j : Phase) := fderiv ℝ (fun v : Pos=>g (i.1,v) j) i.2
       let M (i j : Phase) := fderiv ℝ (fderiv ℝ (fun v : Pos=>g (i.1,v) j)) i.2
       let μ := vlasovMeasure (D.F N) s
@@ -56,7 +57,7 @@ variable {K : Set ℝ} {sc : ℝ → MidScales} (scData : ShellMidScaleData K sc
       MeasurePreserving (D.flow.Φ t s) (vlasovMeasure (D.F N) s) (vlasovMeasure (D.F N) t))
     (hp : ∀ ε > (0:ℝ), ∃ C ≥ 0, ∀ N ≥ 2, ∀ r h s, 0 < r → r ≤ h → h ≤ 1 →
       s ∈ Icc 0 D.T →
-        mthree_primitive_jets (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s)
+        mthree_primitive_jets (cut_mix_p D h r N s)
           (mthree_moment_envelope D.α (C*(N:ℝ)^ε) r h D.flow.Φ s) (2*(h/r)))
 
 include scData hm hα2 hd hpush hp

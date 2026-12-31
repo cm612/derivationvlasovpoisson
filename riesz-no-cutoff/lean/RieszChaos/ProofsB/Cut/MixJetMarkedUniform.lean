@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetMoments
 public import RieszChaos.ProofsB.M3.MarkUniform
 
@@ -18,14 +19,14 @@ theorem cut_mix_mark_uniform (D : CutTrial) {K : Set ℝ} {sc : ℝ → MidScale
       MeasurePreserving (D.flow.Φ t s) (vlasovMeasure (D.F N) s) (vlasovMeasure (D.F N) t))
     (hp : ∀ ε > (0:ℝ), ∃ C ≥ 0, ∀ N ≥ 2, ∀ r h s, 0 < r → r ≤ h → h ≤ 1 →
       s ∈ Icc 0 D.T →
-        mthree_primitive_jets (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s)
+        mthree_primitive_jets (cut_mix_p D h r N s)
           (mthree_moment_envelope D.α (C*(N:ℝ)^ε) r h D.flow.Φ s) (2*(h/r)))
     {η : ℝ} (hη : 0 < η) :
     ∃ Q ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, ∀ s ∈ Icc (0 : ℝ) D.T,
       let a := sc z
       let r := a.r N
       let h := a.h N
-      let p := shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s
+      let p := cut_mix_p D h r N s
       0 < r ∧ r ≤ h ∧
       ∃ E : Phase → Phase → ℝ,
         mthree_primitive_jets p E (2 * (h/r)) ∧

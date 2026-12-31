@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.SubMixturePrimitive
 public import RieszChaos.ProofsB.Cut.MixJetCanonicalCenter
 
@@ -8,25 +9,17 @@ namespace RieszChaos.ProofsB
 
 open Set MeasureTheory
 
-set_option maxHeartbeats 620000 in
 theorem cut_sub_mix_shell_center_at (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {N : ℕ} (hN : 2 ≤ N)
+    (ha : cut_mix_symbol D) {N : ℕ} (hN : 2 ≤ N)
     {r t : ℝ} (hr : 0 < r) (ht : t ∈ profileTimeInterval D.T) :
-    IsSeparatelyCentred (vlasovMeasure (D.F N) t) (shellSymmetrisedKernel D.α D.χ r (D.F N) t) := by
+    IsSeparatelyCentred (vlasovMeasure (D.F N) t) (cut_mix_q D r N t) := by
   have hN' : 1 ≤ N := by omega
   obtain ⟨L,hL,HL⟩ := cut_mix_canonical_score_jet D hm ha 3 one_pos
   have h := HL N hN t ht
-  rw [ha N] at h
-  have hS (z : Phase) : ‖velocityScore (D.F N) t z‖ ≤ L*(N:ℝ)^(1:ℝ) := by
+  have hS (z : Phase) : ‖D.a N t z‖ ≤ L*(N:ℝ)^(1:ℝ) := by
     simpa only [norm_iteratedFDeriv_zero] using h.2 0 (by omega) z
-  obtain ⟨B,hB,HB⟩ := cut_mix_density_bracket D hm 8
-  obtain ⟨A,hA,hc,hpos,hJ,_⟩ := cut_mix_slice_ratios D hm N hN' t ht
-  have hD (z : Phase) : ‖fderiv ℝ (D.F N t) z‖ ≤ (A*B)*japaneseBracket z^(-(8:ℝ)) := by
-    refine (hJ z).trans ?_
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (HB N t ht z).2 hA
-  exact cut_mix_shell_center D hm hN' ht hr hc hpos (mul_nonneg hA hB) hD h.1.continuous hS
+  exact cut_mix_shell_center D hm hN' ht hr h.1.continuous hS
 
 set_option maxHeartbeats 680000 in
 theorem cut_sub_hint_center_generic {T h s : ℝ} (hT : 0 < T) (hh : 0 < h)

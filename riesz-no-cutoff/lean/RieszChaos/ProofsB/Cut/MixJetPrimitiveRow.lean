@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Cut.MixJetCanonical
 public import RieszChaos.ProofsB.Cut.MixJetSpatialRows
 public import RieszChaos.ProofsB.IndCMom
@@ -14,11 +15,11 @@ open scoped ENNReal
 set_option maxHeartbeats 500000 in
 theorem cut_mix_primitive_row (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (ha : ∀ N, D.a N = velocityScore (D.F N)) {η : ℝ} (hη : 0 < η) :
+    (ha : cut_mix_symbol D) {η : ℝ} (hη : 0 < η) :
     ∃ H : ℝ, 0 < H ∧ H ≤ 1 ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 2 ≤ N → ∀ d : ℝ, 0 ≤ d → d ≤ 2-D.α →
       ∀ r h s : ℝ, 0 < r → r ≤ h → h ≤ H → s ∈ Icc 0 D.T →
       rowNorm (vlasovMeasure (D.F N) s)
-        (shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s) ≤
+        (cut_mix_p D h r N s) ≤
         ENNReal.ofReal (C*(N:ℝ)^η * (Real.sqrt h * r^d)) := by
   obtain ⟨C,hC,HC⟩ := cut_mix_flow_shell_jets D hm ha
     (cut_mix_canonical_field_jet D hm (m := 4) (by omega))
@@ -34,18 +35,18 @@ theorem cut_mix_primitive_row (D : CutTrial)
   have hh0 : 0 ≤ h := hr.le.trans hrh
   let B := C*(N:ℝ)^η
   have hB : 0 ≤ B := by dsimp [B]; positivity
-  have hvel : mthree_velocity_bound D.α D.T (D.F N) D.flow.Φ D.χ B := by
+  have hvel : cut_mix_velocity_bound D N B := by
     intro r hr s hs u hu x y
     have ht : s+u ∈ profileTimeInterval D.T := ⟨add_nonneg hs.1 hu.1,add_le_add hs.2 hu.2⟩
-    simpa only [mthree_advected,micClamp_of_mem ht,mthree_major] using
+    simpa only [cut_mix_adv,micClamp_of_mem ht,mthree_major] using
       HC N hN r hr s hs u hu x y
   have hj := cut_mix_velocity_integrals D hm hN₁
-    (fun t ht => (Hlog N hN t ht).1.differentiable (by simp)) hB hvel hr hrh hhi hs
+    ha hB hvel hr hrh hhi hs
   have hpm := (Hmeas N hN r h s hr hrh hhi hs).1
   unfold rowNorm
   refine iSup_le fun x => indc_eLpNorm_two_le _ _ (by positivity)
     (hpm.comp (measurable_prodMk_left (x := x))).aestronglyMeasurable ?_
-  have hJ (y : Phase) : |shlP D.T h D.α D.χ r (D.F N) D.flow.Φ s x y| ≤
+  have hJ (y : Phase) : |cut_mix_p D h r N s x y| ≤
       r*(∫ u in (0:ℝ)..h,mthree_spatial_bound D.α B r D.flow.Φ s x y u) := by
     have H' := (hj x.1 y.1).1.2 (x.2,y.2) 0 (by omega)
     rw [norm_iteratedFDeriv_zero,Real.norm_eq_abs] at H'
