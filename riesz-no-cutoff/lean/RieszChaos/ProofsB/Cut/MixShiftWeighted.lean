@@ -11,7 +11,7 @@ open scoped Interval ENNReal
 
 set_option maxHeartbeats 650000 in
 theorem cut_mix_shift_weighted (V : CutTrial)
-    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hαl : 3/2 < V.α) (hα2 : V.α ≤ 2)
+    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hα2 : V.α ≤ 2)
     {C₀ : ℝ} (hC₀ : 0≤C₀) :
     ∃ C : ℝ,0≤C ∧ ∃ u₀ : ℝ,0<u₀ ∧ u₀≤1 ∧
       ∀ N : ℕ,1≤N→∀ s∈Icc 0 V.T,∀ L : ℝ,0<L→L≤u₀→∀ B c d : ℝ,0<c→c≤B→4*B≤1→B≤L→0≤d→d<1/2→V.α≤2-d→
@@ -22,7 +22,7 @@ theorem cut_mix_shift_weighted (V : CutTrial)
         (∀ p ζ,Integrable (fun z=>‖rieszKernel V.α (ζ-position z)‖*M p z) μ ∧
           ∫ z,‖rieszKernel V.α (ζ-position z)‖*M p z ∂μ≤C*(shellJ B c : ℝ)*B^(2*d)) := by
   obtain ⟨C2,hC2,u2,hu2,hu21,H2⟩ := cut_mix_majorant_second V hm hα2 hC₀
-  obtain ⟨Cw,hCw,uw,huw,huw1,Hw⟩ := cut_mix_shift_enlarged V hm hαl hα2
+  obtain ⟨Cw,hCw,uw,huw,huw1,Hw⟩ := cut_mix_shift_enlarged V hm hα2
   obtain ⟨Ck,hCk,Hk⟩ := cut_swc_mix_kernel_row V hm
   let C := Cw+Ck*C₀
   have hC : 0≤C := by unfold C; positivity

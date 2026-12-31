@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 780000 in
 theorem cut_mix_shift_N8 (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    {d ε δ₀ : ℝ} (hαl : 3/2 < D.α) (hα2 : D.α ≤ 2) (hd : 0 ≤ d) (hdhalf : d < 1/2) (hdα : d ≤ 2-D.α)
+    {d ε δ₀ : ℝ} (hα2 : D.α ≤ 2) (hd : 0 ≤ d) (hdhalf : d < 1/2) (hdα : d ≤ 2-D.α)
     (hε : 0 < ε) (hδ : 0 < δ₀) :
     ∃ L₀ C K E Cw CR : ℝ,0<L₀ ∧ L₀≤1 ∧ 0≤C ∧ 0≤K ∧ 0<E ∧ 0≤Cw ∧ 0≤CR ∧
     ∀ᶠ N : ℕ in atTop, ∀ s∈Icc 0 D.T,∀ L : ℝ,0<L→L≤L₀→∀ c B ν : ℝ,0<c→c≤B→B≤L→4*B≤1→0<ν→ν≤1→
@@ -36,7 +36,7 @@ theorem cut_mix_shift_N8 (D : CutTrial)
     (∫ Z : Config N,(((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>V (Z i) (Z j) (Z k)))^2
       ∂(Measure.pi fun _ : Fin N=>μ))≤240*((N:ℝ)⁻¹*F^2+S^2+S^2+(N:ℝ)*D₀^2) := by
   obtain ⟨L₁,C,K,C₀,C₂,hL₁,hL₁1,hC,hK,hC₀,hC₂,HM⟩ := cut_mix_common_shift D hm hα2 hd hdhalf hdα hε hδ
-  obtain ⟨Cw,hCw,L₂,hL₂,hL₂1,HW⟩ := cut_mix_shift_weighted D hm hαl hα2 hC₀
+  obtain ⟨Cw,hCw,L₂,hL₂,hL₂1,HW⟩ := cut_mix_shift_weighted D hm hα2 hC₀
   obtain ⟨CI,hCI,L₃,hL₃,hL₃1,HR⟩ := cut_mix_impulse_norm_rows D hm hα2
   let E : ℝ := 32
   have hE : 0<E := by norm_num [E]

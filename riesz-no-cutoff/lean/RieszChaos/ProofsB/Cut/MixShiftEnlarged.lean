@@ -12,14 +12,14 @@ open scoped Interval ENNReal
 
 set_option maxHeartbeats 650000 in
 theorem cut_mix_shift_enlarged (V : CutTrial)
-    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hαl : 3/2 < V.α) (hα2 : V.α ≤ 2) :
+    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hα2 : V.α ≤ 2) :
     ∃ C : ℝ,0≤C ∧ ∃ u₀ : ℝ,0<u₀ ∧ u₀≤1 ∧
       ∀ N : ℕ,1≤N→∀ s∈Icc 0 V.T,∀ L : ℝ,0<L→L≤u₀→∀ B c : ℝ,0<c→c≤B→4*B≤1→B≤L→∀ ζ : Pos,∀ p : Phase,
         Integrable (fun z=>‖rieszKernel V.α (ζ-position z)‖*midEnlargedImpulse V.α V.flow.Φ s L B c p z)
           (vlasovMeasure (V.F N) s) ∧
         ∫ z,‖rieszKernel V.α (ζ-position z)‖*midEnlargedImpulse V.α V.flow.Φ s L B c p z
           ∂(vlasovMeasure (V.F N) s) ≤ C*(shellJ B c : ℝ)*B^(4-2*V.α) := by
-  obtain ⟨C,hC,u₀,hu₀,hu₁,hW⟩ := cut_mix_shift_shell V hm hαl hα2
+  obtain ⟨C,hC,u₀,hu₀,hu₁,hW⟩ := cut_mix_shift_shell V hm hα2
   refine ⟨(4:ℝ)^V.α*C*(4:ℝ)^(4-2*V.α),by positivity,u₀,hu₀,hu₁,?_⟩
   intro N hN s hs L hL hL0 B c hc hcB hB4 hBL ζ p
   have hB : 0<B := hc.trans_le hcB

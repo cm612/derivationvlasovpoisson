@@ -1,5 +1,5 @@
 module
-public import RieszChaos.ProofsB.Cut.MixDAVisit
+public import RieszChaos.ProofsB.Cut.MixShiftVisit
 public import RieszChaos.ProofsB.Cut.SwcMixField
 public import RieszChaos.ProofsB.Cut.MixJetMajorantSecond
 public import RieszChaos.ProofsB.Mid.MidEnlargedImpulse
@@ -11,13 +11,13 @@ open scoped Interval ENNReal
 
 set_option maxHeartbeats 650000 in
 theorem cut_mix_shift_shell (V : CutTrial)
-    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hαl : 3/2 < V.α) (hα2 : V.α ≤ 2) :
+    (hm : CutMixture V.α V.T V.g V.flow.Φ V.F) (hα2 : V.α ≤ 2) :
     ∃ C : ℝ,0≤C ∧ ∃ u₀ : ℝ,0<u₀ ∧ u₀≤1 ∧
       ∀ N : ℕ,1≤N→∀ s∈Icc 0 V.T,∀ L : ℝ,0<L→L≤u₀→∀ a : ℝ,0<a→a≤4*L→∀ ζ : Pos,∀ p : Phase,
         ∫ z,‖rieszKernel V.α (ζ-position z)‖*
           (∫ u in (0:ℝ)..L,({z : Phase | ‖relPos V.flow.Φ (s+u) s z p‖≤a}).indicator (fun _=>a^(-V.α)) z)
           ∂(vlasovMeasure (V.F N) s) ≤ C*a^(4-2*V.α) := by
-  obtain ⟨C,hC,L₀,hL₀,hL₀1,hW⟩ := cut_DA_weighted_visit V hm hαl hα2
+  obtain ⟨C,hC,L₀,hL₀,hL₀1,hW⟩ := cut_mix_shift_visit V hm hα2
   obtain ⟨Ck,hCk,hk⟩ := cut_swc_mix_kernel_row V hm
   let u₀ := L₀/2
   have hu₀ : 0<u₀ := by positivity

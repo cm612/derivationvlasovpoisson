@@ -15,7 +15,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N8_closed (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hαl : 3/2 < D.α) (hα2 : D.α≤2)
+    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : cut_mix_shift_part D K sc 8 := by
@@ -40,6 +40,6 @@ theorem cut_mix_N8_closed (D : CutTrial)
     have hVe : V=fun X=>((N:ℝ)^2)⁻¹*midTripleSum (fun i j k=>midShiftedEval N A g (fun i _ k=>U i k) true (X i) (X j) (X k)) := funext (mid_E2_mutual_eval D.α D.T (D.F N) D.flow.Φ D.χ a s)
     rw [hVe]
     exact mid_shifted_diff_fixed (μ:=μ) g A U hgm hAm hUm hP (by positivity : 0 ≤ a.B N^(-2+(0:ℝ))) hgb hUb
-  · exact cut_mix_N8_uniform D hm hscore hαl hα2 hsc hdα
+  · exact cut_mix_N8_uniform D hm hscore hα2 hsc hdα
 
 end RieszChaos.ProofsB

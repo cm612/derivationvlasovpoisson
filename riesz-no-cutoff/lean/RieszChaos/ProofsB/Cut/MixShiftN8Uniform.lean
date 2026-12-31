@@ -15,7 +15,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 790000 in
 theorem cut_mix_N8_uniform (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hαl : 3/2 < D.α) (hα2 : D.α≤2)
+    (hscore : ∀ N, D.a N = velocityScore (D.F N)) (hα2 : D.α≤2)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : UniformShellTimeStarBound K D.T (fun z N s=>midRawL2 (D.F N) s
@@ -28,7 +28,7 @@ theorem cut_mix_N8_uniform (D : CutTrial)
   have hε1 : ε<1 := (min_le_right _ _).trans_lt ((min_le_right _ _).trans_lt (by norm_num))
   obtain ⟨d₀,A₀,hd₀,hd₀half,hd₀α,hA,HA,Hpow⟩ := mid_uniform_all_exponent hsc hα2 hdα hε
   obtain ⟨L₀,C,Kc,E,Cw,CR,hL₀,hL₀1,hC,hK,hE,hCw,hCR,H⟩ := cut_mix_shift_N8
-    D hm hαl hα2 hd₀ hd₀half hd₀α hε (show 0<hsc.delta/2 by positivity [hsc.delta_pos])
+    D hm hα2 hd₀ hd₀half hd₀α hε (show 0<hsc.delta/2 by positivity [hsc.delta_pos])
   let h₀ : ℝ := 1
   have hh₀ : 0<h₀ := one_pos
   have Hc := cut_mix_common_scale hsc hε hεd hε1 hC hK Hpow (HA.mono fun N h z hz=>(h z hz).2.2.1)
