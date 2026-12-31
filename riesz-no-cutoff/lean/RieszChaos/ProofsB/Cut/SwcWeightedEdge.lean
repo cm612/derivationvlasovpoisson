@@ -22,8 +22,9 @@ private theorem cut_swc_edge_speed_meas {χ : ℝ → ℝ} (hχ : SmoothCutoff �
 set_option maxHeartbeats 750000 in
 /-- Fixed-offset switch-edge bound from the two conditional first moments
 on a measurable subevent. -/
-theorem cut_swc_weighted_edge_of_fibers (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
+theorem cut_swc_weighted_edge_of_fibers_field (D : CutTrial)
     (n : ℕ) {N : ℕ} (hN : 1 ≤ N) (s : ℝ) (hs : s ∈ Icc 0 D.T)
+    (hField : Measurable (rieszField D.α D.g s))
     {i j : Fin N} (hij : i ≠ j) {e : Fin N × Bool} (he : e ∈ cut_twoVisitFactors i j)
     (u : ℝ) (E : Set (Config N)) (hE : MeasurableSet E) (B₀ B₁ : ℝ≥0∞)
     (H : ∀ Z : Config N,
@@ -56,8 +57,12 @@ theorem cut_swc_weighted_edge_of_fibers (D : CutTrial) (hf : BaseProfile D.α D.
       ‖rieszKernel D.α (position (Z k) - position (Z q))‖)
   have hP : Measurable P := (measurable_const.mul
     (cut_visit_fixed_meas D n N hN s u i j)).abs.ennreal_ofReal.indicator hE
-  have hF' : Measurable F := ((m2_measurable_predictionDeltaNoJ_norm hf hs N q l).add
-    (m2_measurable_predictionDeltaNoJ_norm hf hs N q k)).ennreal_ofReal
+  have hForce (p : Fin N) : Measurable (fun Z : Config N =>
+      ‖predictionDeltaNoJ D.α D.g s N q Z p‖) := by
+    unfold predictionDeltaNoJ
+    exact ((m2_measurable_newtonAccelNoJ N q p).sub
+      (hField.comp ((measurable_pi_apply p).fst))).norm
+  have hF' : Measurable F := ((hForce l).add (hForce k)).ennreal_ofReal
   have hKm (p : Fin N) : Measurable (fun Z : Config N =>
       ‖rieszKernel D.α (position (Z p) - position (Z q))‖) :=
     ((measurable_rieszKernel D.α).comp ((measurable_pi_apply p).fst.sub
@@ -106,6 +111,35 @@ theorem cut_swc_weighted_edge_of_fibers (D : CutTrial) (hf : BaseProfile D.α D.
     rw [lintegral_add_left (show Measurable (fun z => L z * Q z) from hLm.mul hQ), two_mul]
     exact add_le_add ((H Z).2 (position (Z l)))
       ((H Z).2 (position (Z k)))
+
+/-- The profile version obtains force measurability from the generating
+profile. -/
+theorem cut_swc_weighted_edge_of_fibers (D : CutTrial) (hf : BaseProfile D.α D.T D.g)
+    (n : ℕ) {N : ℕ} (hN : 1 ≤ N) (s : ℝ) (hs : s ∈ Icc 0 D.T)
+    {i j : Fin N} (hij : i ≠ j) {e : Fin N × Bool} (he : e ∈ cut_twoVisitFactors i j)
+    (u : ℝ) (E : Set (Config N)) (hE : MeasurableSet E) (B₀ B₁ : ℝ≥0∞)
+    (H : ∀ Z : Config N,
+      let q := cut_swc_omitted i j e
+      let U := (update Z q) ⁻¹' E
+      let P (z : Phase) := ENNReal.ofReal |cutEta D.χ D.row N u * cut_raw D n N s i j u (update Z q z)|
+      let μ := vlasovMeasure (D.F N) s
+      (∫⁻ z in U, P z ∂μ) ≤ B₀ ∧
+      ∀ ζ : Pos, (∫⁻ z in U, ENNReal.ofReal ‖rieszKernel D.α (ζ-position z)‖ * P z ∂μ) ≤ B₁) :
+      let l := cut_twoVisitMark i j e.2
+      let k := e.1
+      let q := cut_swc_omitted i j e
+      let ρ := productLaw (D.F N) s N
+      let G (Z : Config N) :=
+        ENNReal.ofReal ‖fderiv ℝ (fun v : Pos => switchC D.χ D.row N ((Z l).1,v) (Z k)) (Z l).2‖
+      let F (Z : Config N) := ENNReal.ofReal
+        (‖predictionDeltaNoJ D.α D.g s N q Z l‖ + ‖predictionDeltaNoJ D.α D.g s N q Z k‖)
+      (∫⁻ Z in E, ENNReal.ofReal (cut_swc_edge D n s i j e u Z) ∂ρ) ≤
+        B₀ *
+          (∫⁻ Z, G Z * F Z ∂ρ) +
+        (N : ℝ≥0∞)⁻¹ * (2 * B₁ * (∫⁻ Z, G Z ∂ρ)) := by
+  have hs' : s ∈ profileTimeInterval D.T := profileTimeInterval_subset hs
+  exact cut_swc_weighted_edge_of_fibers_field D n hN s hs
+    (RieszChaos.Proofs.pr_field_measurable hf.toC2 hs') hij he u E hE B₀ B₁ H
 
 set_option maxHeartbeats 650000 in
 /-- The ordinary one-row good-event edge reduces to two retained-edge
