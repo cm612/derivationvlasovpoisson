@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.VarSup.ProcessOuterRad
+public import RieszChaos.ProofsB.Mid.MidN8OuterRadial
 public import RieszChaos.ProofsB.Cut.SwcMixBasicMoments
 public import RieszChaos.ProofsB.Cut.NineSoft
 
@@ -13,7 +14,7 @@ open scoped ENNReal
 set_option maxHeartbeats 690000 in
 private theorem cut_outer_mix_raw_rad (D : CutTrial)
     (hm : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    {d : ℝ} (hd : 0 < d) (hd2 : d < 1/2) (had : D.α ≤ 2-d) :
+    {d : ℝ} (hd : 0 ≤ d) (hd2 : d < 1/2) (had : D.α ≤ 2-d) :
     ∃ C ≥ 0, ∀ N ≥ 1, ∀ s ∈ Icc 0 D.T, ∀ b : ℝ, 0 < b → b ≤ 1 → ∀ x : Pos,
       (∫⁻ z : Phase, ENNReal.ofReal (‖ind_Kout D.α b (x - position z)‖ ^ 2)
         ∂vlasovMeasure (D.F N) s) ≤ ENNReal.ofReal (C * b ^ (-1 + 2 * d)) := by
@@ -22,7 +23,7 @@ private theorem cut_outer_mix_raw_rad (D : CutTrial)
   obtain ⟨_,ν,_,hν,_,H⟩ := cut_mix_forest_envelope D hm
   let _ := hν
   have hνf : ν univ ≠ ⊤ := measure_ne_top _ _
-  obtain ⟨Cr,hCr0,hCr⟩ := indeb_annulus_real d α hα.1 hd hd2 had
+  obtain ⟨Cr,hCr0,hCr⟩ := mid_annulus_real_nonneg d α hα.1 hd hd2 had
   let M := (ν univ).toReal
   have hMp : 0 ≤ max M 0 := le_max_right _ _
   refine ⟨max M 0 * Cr + 1,by positivity,?_⟩
@@ -110,9 +111,9 @@ private theorem cut_outer_mix_raw_rad (D : CutTrial)
         linarith
 
 set_option maxHeartbeats 690000 in
-theorem cut_outer_mix_rad (D : CutTrial)
+theorem cut_outer_mix_rad_nonneg (D : CutTrial)
     (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
-    {d : ℝ} (hd : 0 < d) (hd2 : d < 1/2) (had : D.α ≤ 2-d) :
+    {d : ℝ} (hd : 0 ≤ d) (hd2 : d < 1/2) (had : D.α ≤ 2-d) :
     ∃ C ≥ 0, ∀ N ≥ 1, ∀ s ∈ Icc 0 D.T, ∀ b : ℝ, 0 < b → b ≤ 1 → ∀ x : Phase,
       (∫⁻ z, ENNReal.ofReal (‖ind_kout D.α (D.F N) b s x z‖ ^ 2)
         ∂vlasovMeasure (D.F N) s) ≤ ENNReal.ofReal ((C*b^(-1/2+d))^2) := by
@@ -168,5 +169,13 @@ theorem cut_outer_mix_rad (D : CutTrial)
     ring
   rw [mul_pow, Real.sq_sqrt (by positivity), hpower]
   nlinarith [mul_nonneg (sq_nonneg M) (sub_nonneg.mpr he)]
+
+theorem cut_outer_mix_rad (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {d : ℝ} (hd : 0 < d) (hd2 : d < 1/2) (had : D.α ≤ 2-d) :
+    ∃ C ≥ 0, ∀ N ≥ 1, ∀ s ∈ Icc 0 D.T, ∀ b : ℝ, 0 < b → b ≤ 1 → ∀ x : Phase,
+      (∫⁻ z, ENNReal.ofReal (‖ind_kout D.α (D.F N) b s x z‖ ^ 2)
+        ∂vlasovMeasure (D.F N) s) ≤ ENNReal.ofReal ((C*b^(-1/2+d))^2) :=
+  cut_outer_mix_rad_nonneg D hmix hd.le hd2 had
 
 end RieszChaos.ProofsB
