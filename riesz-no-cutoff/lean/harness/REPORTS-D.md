@@ -322,3 +322,7 @@ The S5 uniform iterate derivative estimate and both path and Jacobian recurrence
 ### 00:47 UTC — determinant and symbol
 
 `sge_det_good_limit` gives the actual local S5 limit and tail under the uniform order-two force cap, which is supplied by `sge_force_input`. SgeDetContract and SgeDetGood each use local maxHeartbeats 790000. `sge_log_jet_cap` transfers entry bounds to all positive log determinant jets through a chosen order on the compact diagonal range. Uniform score and polynomial margin lemmas for S-4 also compile.
+
+### 00:55 UTC — generic data assembly
+
+`SgeEndpointCap.package` now compiles with standard axioms. Positive derivative bounds through 3(M+1)+1, the off-block gain, the N^-1000 diagonal error, and the graph lower bounds on the doubled neighbourhood yield the SgqData conclusion on its interior once the density jets are supplied. In particular the small log volume is proved, via interpolation with step N^(-500/k) for order k. The threshold for Q6 is chosen before shrinking the parameter family. D-6's blockwise log-density and scaling estimates are checked. Remaining work is the full path estimate, trial instantiation, and S-4.
