@@ -246,3 +246,35 @@ via the HS rate C(2R)^(β−α) for α < β < 2. D-5 `zsc_trace_row_bounds`,
 `zsc_trace_fixedR` and `zsc_trace_fixedR_modulus` give the needed fixed-R
 estimates. We are constructing a measurable centred reference evolution
 for f to instantiate these results. No changes to `ZsbRegular`.
+
+## 2026-12-31 00:08 UTC — corollary reduced, sign work started
+
+Proof head 3846a6037, accepted on main per 23:39 orders. The report
+update at 23:05 was interrupted by an execution environment reset.
+All 195 ZeroSub modules built. The audit covered 497 theorems and lemmas
+including private helpers, with only propext, Classical.choice and
+Quot.sound. No new heartbeat overrides. No contradiction of the TeX.
+
+| Job | Status | Result |
+|---|---|---|
+| D-1 | Closed | `zsb_kernel_limit` for 1 < α < 2, including fixed-R scalar convergence through T+1 and a common reference evolution |
+| D-2 | Closed | `zsb_backward`, unchanged `ZsbRegular` |
+| D-3 | Cancelled | No shell input |
+| D-4 | Chief's writers | `ZsbPairs`, stopped approximation given the backward and microscopic hypotheses |
+| D-5 | Closed | `zsb_clt` with all reference and covariance inputs proved |
+| D-6 | Closed | `zst_projection_mixture`, stopped field and projection implication |
+| TV, mutual contiguity, process | Conditional | `ZsbPairs` and `ZsbCutSubcritical` |
+| Overlap | Conditional | `ZsbCutCoulomb` |
+
+`ZsbConclusion` gives the four separate results. `ZsbFinal.zsb_corollary_reduced`
+(file ZsbFinal, namespace RieszChaos.ProofsB) supplies four of the seven
+hypotheses of `zsb_corollary`. Only `ZsbPairs`, `ZsbCutCoulomb` and
+`ZsbCutSubcritical` remain. The last now matches the wider
+`cut_upper_family` on main. The chief will integrate the frozen files.
+Note that ZerRed currently imports Variants.ZeroDensity directly.
+
+Following the 23:39 and 23:47 orders, copied the planned definitions
+into SgqDefs and SgwDefs. Both compile. S-1 and both parts of S-2
+are active. S-3 to S-5 follow in rotation. G1–G4 and Q6 are reserved
+for the chief. The fine row has only N^(-κ) to spare, so κ′ must
+be smaller than κ.
