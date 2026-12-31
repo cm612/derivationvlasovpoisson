@@ -217,3 +217,31 @@ the truncated symbol is uniform in every radius (`pse_difference_bound`,
 using the original definitions and centring lemma. Only propext,
 Classical.choice and Quot.sound appeared, with no heartbeat overrides.
 Full module verification is queued behind the cold dependency build.
+
+## 06:08 UTC — J3a proofs and joint radius
+
+All announced proofs are written. In a temporary Lean test the 20 new
+theorems passed with the original definitions and explicit hypotheses for
+the library lemmas. All 20 axiom checks there returned only propext,
+Classical.choice and Quot.sound. This is a preliminary check. The cold
+build against the actual imports is still running.
+
+| Job | Status |
+| --- | --- |
+| Rows, Reg, Second, Outer, Telescope | Proofs supplied for the varying law and symbol |
+| Product, TailPair, Diagonal, Radius | Proofs supplied for the varying law |
+| OrdSymbolSmall | Reuse `ord_symbol_small_witness` with `ord_E8a_at D` and `cut_E8b` |
+| Full singular tail | Added `pse_symbol_first`, `pse_full_tail`, `pse_joint_precision`, `pse_joint_radius` |
+| Truncated symbol | `pse_truncated_trial` gives outer data and the three-term identity at every positive N |
+
+For J2 use `pse_joint_radius D hmix ha D.hχ` on a seed mixture trial.
+It gives one R with R ≥ 1, the jet part of `cut_symbol_slow`, the shell
+estimate, and also the same arbitrary-power first-norm estimate for
+`pse_full_error` (full centred kernels, original minus truncated).
+Preserve the law, cutoff and time interval in the trial using that R.
+The singular first-moment bound costs a factor N for the pair average
+and a factor four for centring. The tail with exponent A+1 absorbs N.
+There is no positive lower bound on the profile in these arguments.
+
+Local heartbeat caps are Rows 630000, Second 680000, Outer 540000,
+Telescope 520000, Product 490000, TailPair 670000 and FullTail 640000.
