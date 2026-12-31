@@ -130,3 +130,16 @@ open: A1 the one-ball and two-ball average assertions, hence trkA1All remains op
 open: S2 C¹/volume/full flow; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:46 UTC Gate 1
+commit: 78ad3866a51b1875b24f733d5a3b1f0f8edbe055
+check.sh: PASS (last lines)
+  modules 93 (without private part 0), constants 1764, theorems 1079, problems 0, without source 0
+  files: 93 finished, 0 open
+  check: PASS
+proved: S2 variational-field measurability/subtraction, variational difference bound and finite-basis operator-norm estimate.
+proved: all four new S2 support proofs audit standard after independent repair.
+open: S2 derivative continuity/C¹, phase-volume preservation and complete trkS2Flow; density targets remain conditional on volume.
+open: A1 ball averages; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moment assembly.
+changed statements: none.
+questions: none; Gate 1 remains open.
