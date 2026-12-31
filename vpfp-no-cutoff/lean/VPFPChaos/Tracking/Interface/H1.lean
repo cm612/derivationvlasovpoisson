@@ -38,7 +38,7 @@ def trkH1Weak (k : ℕ) (σ : ℝ) (T : ℝ) (b : (Fin k → Phase) → Fin k �
     ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
       ∫ z, ψ z * g t z ≤ (∫ z, ψ z * g s z)
         + ∫ u in s..t, ((∫ z, (genK σ ψ z (b z) - Wf u z * ψ z) * g u z)
-          + ∫ z, S u z * ψ z
+          + (∫ z, S u z * ψ z)
           + ∑ i : Fin k, ∫ z, inner ℝ (J u i z)
               (gradient (fun v => ψ (Function.update z i ((z i).1, v))) (z i).2))
 

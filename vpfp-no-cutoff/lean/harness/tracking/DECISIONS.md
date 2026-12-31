@@ -43,3 +43,11 @@ agreement with `IsData.γ` is only almost everywhere under `oneLaw`.
 `trkX2All` exports `trkX2Shared`, which chooses one `c` and one `L0` for the omega tail,
 the `Z_*` moments and the `D_*` moments.  X3's pathwise estimate uses that same `R = cℓ`;
 three independent existentials would not provide a usable common component decomposition.
+
+## H1: parenthesize the source integral in the weak formulation
+
+`trkH1Weak` now writes `(∫ z, S u z * ψ z)` before the flux sum.  Without these
+parentheses Lean absorbs `∑ i, ...` into the source integrand; then `S=0`, `g=0` and a
+flux with nonzero velocity divergence satisfy the malformed weak predicate but violate the
+required mollified inequality.  The correction restores the paper's intended sum of the
+source integral and the flux integrals, and leaves every other H1 formula unchanged.
