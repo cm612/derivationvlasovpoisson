@@ -42,12 +42,12 @@ Radon–Nikodym and path-supremum interfaces used in its proof.
 * `pathLossTVLower` and `pathLossPathMaxLower` are the two right sides of the
   liminf bounds of TeX 2304–2312, extended by `1` at `λ = ∞` (encoded by
   `WithTop ℝ`, with no `EReal` arithmetic).
-* The analytic inputs of the paper's proof are separated as explicit open
-  nodes: `gaussian_quadratic_mgf_bound` records the Gaussian tail bound of
+* The analytic inputs of the paper's proof are separate
+  theorems: `gaussian_quadratic_mgf_bound` records the Gaussian tail bound of
   TeX 2383–2386, and `theorem_pathloss_gaussian` /
   `theorem_pathloss_mixture` are the full headline statements (the
   replacement argument `eq:quadraticloss` and the triangular CLT are
-  internal to these open analytic nodes).  `theorem_pathloss` packages both
+  internal to their proofs).  `theorem_pathloss` packages both
   reference-law cases, and `pathLoss_infiniteLambda_*` record the `λ = ∞`
   specialization with right sides equal to `1`.
 -/
@@ -61,7 +61,7 @@ namespace RieszChaos
 
 /-! ## The finite-`λ` and liminf conclusions of `theo:pathloss` -/
 
-/-- **Open headline node B12 (Gaussian reference law).**
+/-- **`theo:pathloss`, Gaussian reference law.**
 Theorem 12 (`theo:pathloss`) of `Coulomb-subcritical-rev1.tex`,
 TeX 2294–2313, for the reference law `Q_s = G_s = f_s^{⊗ N}`.
 
@@ -89,7 +89,7 @@ theorem theorem_pathloss_gaussian {T : ℝ} {f : ℝ → Phase → ℝ}
           PathLossLiminfPathMax f (fun _ => 0) .gaussian S a := by
   exact theorem_pathloss_gaussian_closed_gen hbase
 
-/-- **Open headline node B12 (mixture reference law).**
+/-- **`theo:pathloss`, mixture reference law.**
 Theorem 12 (`theo:pathloss`) of `Coulomb-subcritical-rev1.tex`,
 TeX 2294–2313, for the mixture reference law
 `Q_s = ((1 - N⁻¹) f_s + N⁻¹ W)^{⊗ N}` of TeX 2279–2281.

@@ -29,9 +29,8 @@ This module formalises the coefficient of TeX 3000–3018 of
 * `softBeta f t = π ∫_0^t I_s ds` and `softKappa f = π I_0`
   (TeX 3008–3009).
 
-The positivity `I_s > 0` of TeX 3013–3018 and continuity of `β` are stated
-as explicit OPEN analytic nodes with all hypotheses of the paper; they are
-not hidden as fields.  All definitions are total and the immediate
+The positivity `I_s > 0` of TeX 3013–3018 and continuity of `β` are separate
+theorems with all hypotheses of the paper.  All definitions are total and the immediate
 nonnegativity and degenerate-time lemmas are proved below.
 -/
 
@@ -173,7 +172,7 @@ lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBound
   exact landauCoefficient_nonneg
     (fun x v => le_of_lt (h.limiting.toSoftProfileCoulomb.positive (x, v)))
 
-/-! ## Open analytic nodes of TeX 3008–3018 -/
+/-! ## Positivity and continuity (TeX 3008–3018) -/
 
 /-- **Positivity of the Landau coefficient (TeX 3013–3018).**  If every
 projected score difference vanished, the velocity score would be affine;

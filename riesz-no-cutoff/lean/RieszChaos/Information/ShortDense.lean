@@ -19,7 +19,7 @@ open scoped Topology BigOperators ENNReal
 
 namespace RieszChaos
 
-/-- **Analytic node (`cor:short`, TeX 2767–2773).**
+/-- **`cor:short` (TeX 2767–2773).**
 
 Let `t_N ↓ 0`.  If `‖F_{t_N} − Q_{t_N}‖_TV → 0` for all data of the
 finite regularity class in `theo:fixed` with fixed `M ≥ 6`, then
@@ -43,7 +43,7 @@ theorem corollary_short (M : ℕ) (hM : 6 ≤ M) (t : ℕ → ℝ)
           ∀ choice : FixedQChoice, ShortTVLimitOneAlong t s choice x) := by
   exact ProofsB.corollary_short_proof M hM t ht
 
-/-- **Analytic node — B17 headline** (`cor:dense`, TeX 2793–2807,
+/-- **`cor:dense`** (`cor:dense`, TeX 2793–2807,
 proof TeX 2809–2888).
 
 For every `A > 0` there is `T_A > 0` such that, for every sequence

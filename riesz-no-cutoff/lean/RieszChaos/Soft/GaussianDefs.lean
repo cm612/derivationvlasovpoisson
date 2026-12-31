@@ -20,7 +20,7 @@ The structure `SoftGaussianLimit` carries the probability space, both
 Brownian motions, their independence, the continuous-path random variables,
 measurability of the pair, and the a.e. path identities.  The theorem
 `theorem_soft` quantifies over all such models, so no Brownian space or
-continuous modification is chosen silently.  The definitions are in this file; the open nodes, existence of a model
+continuous modification is chosen silently.  The definitions are in this file; the existence of a model
 (`exists_softGaussianLimit`) and uniqueness of its law
 (`softGaussianLimit_measure_unique`) are in `Soft/GaussianApprox.lean`; they use
 continuity of `β` (`continuousOn_softBeta`) and the standard Kolmogorov

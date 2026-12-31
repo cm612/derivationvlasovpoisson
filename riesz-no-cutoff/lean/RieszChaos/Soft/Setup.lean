@@ -535,7 +535,7 @@ structure IsRegularisedParticleFlow {N : ℕ} (χ : ℝ → ℝ) (d : ℝ)
   volume_preserving : ∀ t : ℝ,
     MeasurePreserving (S t) (volume : Measure (Config N)) (volume : Measure (Config N))
 
-/-- **OPEN existence node (regularised particle flow, Phase 3).**  For a
+/-- **Existence of the regularised particle flow.**  For a
 smooth cutoff `χ` and `d ≥ 0`, the regularised particle system has a global
 smooth volume-preserving flow in the sense of `IsRegularisedParticleFlow`.
 At `d = 0` the kernel vanishes and the flow is free transport; for `d > 0`

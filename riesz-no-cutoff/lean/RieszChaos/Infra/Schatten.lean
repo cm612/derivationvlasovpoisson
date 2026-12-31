@@ -55,7 +55,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 Hilbert–Schmidt if there exists a Hilbert basis `b` (indexed by a subtype
 `w : Set E`) for which the squared norms `‖A (b i)‖²` are summable.
 This is the existential-basis characterisation; basis independence is recorded
-as the open lemma `hsNormSqAlong_eq_of_basis`. (TeX 184–186, 476–481.) -/
+as the lemma `hsNormSqAlong_eq_of_basis`. (TeX 184–186, 476–481.) -/
 def IsHilbertSchmidt (A : E →L[ℝ] E) : Prop :=
   ∃ w : Set E, ∃ b : HilbertBasis w ℝ E, Summable fun i : w => ‖A (b i)‖ ^ 2
 

@@ -24,7 +24,7 @@ avoids the empty-set convention of `sSup` at `N = 0` and is equivalent to
 uniform convergence to zero.
 
 The bounds `-1 ≤ softTVMainTerm ≤ 1` are proved from the corresponding
-bounds on `Φ`; the analytic convergence is the open node `theorem_soft`.
+bounds on `Φ`; the analytic convergence is `theorem_soft`.
 -/
 
 @[expose] public section

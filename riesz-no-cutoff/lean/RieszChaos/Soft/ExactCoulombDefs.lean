@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 # Exact Coulomb: definitions and proved support lemmas
 
 Moved verbatim from `RieszChaos/Soft/ExactCoulomb.lean`, which keeps the
-statements of the open nodes, so that proof files can use the definitions.
+main statements, so that proof files can use the definitions.
 Proof files never import `Soft/ExactCoulomb.lean`.
 -/
 

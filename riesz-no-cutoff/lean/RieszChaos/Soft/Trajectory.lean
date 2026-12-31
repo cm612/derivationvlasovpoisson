@@ -155,7 +155,7 @@ theorem continuousOn_pathLogRatio_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {
 /-! ## Continuity of the scaled and initial-layer likelihoods -/
 
 /-- Continuity of the scaled likelihood process on `[0,T]` under the
-`SoftSetup` hypotheses, assuming continuity of `β` (the open analytic node
+`SoftSetup` hypotheses, assuming continuity of `β` (proved in
 `continuousOn_softBeta`). -/
 theorem continuousOn_softScaledLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}

@@ -33,7 +33,7 @@ The displayed identity of TeX 3361–3366 is formalised by
 `ExactCoulombStoppedRemainderSmall` together with `exactCoulombRHS`, with
 first passage of the exact likelihood `Λ_{N,s}` at `γ log N` defined inside
 the horizon `[0,T]` by `softFirstPassage`.  The estimates of TeX 3369–3392
-are stated separately as explicit OPEN analytic nodes:
+are separate theorems:
 
 * `exactCoulomb_first_integral_bound`: the first integral is bounded by
   `C t` (`‖P_{s,t}^d‖_∞ ≲ d^{-1}`, `‖K-K^d‖_1 ≲ d`, TeX 3369–3371);
@@ -66,8 +66,8 @@ All definitions are total.  Degenerate parameters: `N = 0, 1` have
 `ℓ_N = 0`, and `d_0 = 0`; the estimates are asserted eventually
 (`∀ᶠ N in atTop`), where `d_N > 0` and `a_N = N^{-2/3} > 0` for `N ≥ 2`.
 Existence of the exact Vlasov frame is proved in
-`ProofsB/SoftVlasovFrameCore.lean`; the regularised operator/Pkernel data
-remain explicit OPEN nodes.  No cited theorem is used as an axiom and no
+`ProofsB/SoftVlasovFrameCore.lean`, and that of the regularised operators in
+`exists_exactCoulombOperators`.  No cited theorem is used as an axiom and no
 hypothesis of `ExactCoulombSetup` is an assertion of the paper that is
 hidden inside the theorem's conclusion.
 -/
@@ -79,7 +79,7 @@ open scoped Topology NNReal ENNReal InnerProduct InnerProductSpace
 
 namespace RieszChaos
 
-/-- **OPEN existence node (exact-Coulomb operator data).**  Given the exact
+/-- **Existence of the exact-Coulomb operator data.**  Given the exact
 profile and exact Vlasov frame, the regularised operators `T^d`, the
 regularised propagator `U^d`, a continuous bounded kernel representative of
 `P^d = I-(U^d)^*U^d` with `‖P^d‖_∞ ≲ d^{-1}`, initial-time
@@ -87,14 +87,14 @@ differentiability of `P^d` and a uniform `O(d^{-3})` bound on its first
 phase derivative (TeX 3383), separate centring/symmetry, and spectral
 resolutions of `A_t^d = -P^d_{0,t}` exist on `[0,T0]`.  This is the
 regularised backward-data package of TeX 496–505/3357–3371 adapted to the
-exact profile and the interval `[0,T0]`; it is not proved here. -/
+exact profile and the interval `[0,T0]`. -/
 theorem exists_exactCoulombOperators {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (hb : ExactCoulombBase σ T0 χ f)
     {Φ : ℝ → ℝ → Phase → Phase} (hΦ : IsSoftVlasovFrameOn T0 f Φ) :
     Nonempty (ExactCoulombOperators T0 f χ σ Φ) :=
   RieszChaos.exists_exactCoulombOperators_proof hb hΦ
 
-/-- **Analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
+/-- **Exact-Coulomb identity (TeX 3356–3366).**  For
 every fixed horizon `T ∈ (0,T0]` (in particular the `T` of `theorem_soft`),
 there is `γ > 0` such that, uniformly up to the first passage of the exact
 likelihood `Λ_{N,s}` at `γ log N`,
@@ -112,7 +112,7 @@ theorem exactCoulomb_identity {σ T0 : ℝ} {χ : ℝ → ℝ}
     (exactCoulombTruncatedQuadraticSupBound_proved D hTpos hT)
     (ProofsB.exactCoulombDiscardedQuadraticSupBound_proved D hTpos hT)
 
-/-- **OPEN analytic node (first integral bound, TeX 3369–3371).**  The first
+/-- **First integral bound (TeX 3369–3371).**  The first
 integral in the exact-Coulomb identity is bounded by `C t`, uniformly in
 `N ≥ 1` and `t ∈ [0,T]`, using `‖P_{s,t}^d‖_∞ ≲ d^{-1}` and
 `‖K - K^d‖_1 ≲ d`. -/
@@ -123,7 +123,7 @@ theorem exactCoulomb_first_integral_bound {σ T0 : ℝ} {χ : ℝ → ℝ}
       |exactCoulombFirstIntegral D N t| ≤ C * t :=
   ProofsB.exactCoulomb_first_integral_bound_proof D hTpos hT
 
-/-- **OPEN analytic node (two-particle projection error, TeX 3374–3378).**
+/-- **Two-particle projection error (TeX 3374–3378).**
 The two-particle projection of the triple sum changes by a product of
 `P^d` with `T^a - T^d` and its transpose whose second norm is `O(d √ℓ)`,
 uniformly in `s,t ∈ [0,T]` and eventually in `N`. -/
@@ -137,7 +137,7 @@ theorem exactCoulomb_projection_bound {σ T0 : ℝ} {χ : ℝ → ℝ}
           C * softCutoffScale σ N * Real.sqrt (softLogScale σ N) :=
   ProofsB.exactCoulomb_projection_bound_of_setup_closed D hTpos hT
 
-/-- **OPEN analytic node (truncated `eq:softerror` bound, TeX 3379–3382).**
+/-- **Truncated `eq:softerror` bound (TeX 3379–3382).**
 For fixed `T ∈ (0,T0]`, the `L²(G_s)` norms (`G_s = productLaw f s N`) of
 the terminal suprema of the truncated exact-Coulomb backward error
 `E^trunc` are eventually bounded, uniformly in `s ∈ [0,T]`, by
@@ -157,7 +157,7 @@ theorem exactCoulomb_softerror_bound_truncated {σ T0 : ℝ} {χ : ℝ → ℝ}
     (ProofsB.ecr_truncatedMeasurable_proof D hTpos hT)
     (ProofsB.E4Inc.exactCoulombTruncatedIncrementBound_proved D hTpos hT)
 
-/-- **OPEN analytic node (discarded-force bound, TeX 3385–3392).** For
+/-- **Discarded-force bound (TeX 3385–3392).** For
 fixed `T ∈ (0,T0]`, the `L¹(G_s)` norms (`G_s = productLaw f s N`) of the
 terminal suprema of the discarded exact-Coulomb backward error
 `E^disc = E - E^trunc` are eventually bounded, uniformly in `s ∈ [0,T]`,
