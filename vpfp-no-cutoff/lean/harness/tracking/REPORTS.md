@@ -388,3 +388,16 @@ open: X2 only the component-tail threshold and the two mesh-MGF packages remain 
 open: A2 uniform weak-(1,1) and uniform strong Lp on 3/2≤p<2.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:44 UTC Gate 1
+commit: 953a5a8605520ce87d675e540c5057c3d5ab8aa7
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 218 (without private part 0), constants 3337, theorems 2450, problems 0, without source 0
+  files: 218 finished, 0 open
+  check: PASS
+proved: abstract CZ/approximate-CZ weak-(1,1), kernel Hörmander tails and tracking-interface bridge.
+proved: all 17 declarations independently rebuilt and audited to standard axioms; m3 accepted conditionally.
+open: concrete dyadic decomposition provider for trkA2_DKQ, then uniform weak-(1,1) and near-2 strong Lp.
+open: X2 component-tail threshold and two mesh-MGF packages.
+changed statements: none; no concrete weak-(1,1) claim and frozen Statements.lean unchanged.
+questions: none; continue without waiting.
