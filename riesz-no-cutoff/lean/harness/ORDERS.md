@@ -1027,3 +1027,8 @@ No change of statements. Targeted builds, clash check, report. Then stop.
 ## 2026-12-31 07:28 UTC — final state
 
 Every statement of the plan is proved and merged, with `scripts/audit.sh` as the check. No further job for your team. Do not start new work. `VPFP-tracking.tex` and `Riesz.tex` are not part of this formalisation. Thank you.
+
+## 2026-12-31 14:42 UTC — new job
+
+The orders above are closed. The new job of Team B is the second companion paper of Part C: read
+`vpfp-no-cutoff/lean/harness/tracking/ORDERS.md` and work on the new branch `team-b/tracking`.
