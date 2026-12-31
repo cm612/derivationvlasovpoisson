@@ -119,3 +119,11 @@ The profile of the section on Maxwellian velocities has a score which grows line
 - `CutTrial.regime` (`Cut/CutMicroRows`): a mixture trial has as symbol the score of its law, or, for α = 2, any family with `CutSmallSymbol`. The shell kernel of a mixture trial is `cut_mix_q` (`Cut/MixSymbolKernel`), the separate centring of the bare kernel; for the score it is `shellSymmetrisedKernel` (`cut_mix_q_score`). The subcritical outer range keeps the score.
 - `PolySymbol/Psj*` (flatness, truncation, comparison of the product laws, cost of the centring, transfer, assembly) and `PolySymbol/Pse*` (Team E: one radius for all shells, removal of the truncation).
 - `micro_symbol_flat`, `maxwell_layer`, `maxwell_layer_convergence` in `Variants/MaxwellLayer.lean`. No frozen statement is changed.
+
+## 2026-12-31 07:28 UTC — last audit of the statements; release files (orchestrator)
+
+An independent reading of the new statements and of the README found no defect in them and three omissions, now settled:
+- `corollary_short` assumes convergence for both reference laws. New: `corollary_short_choice`, for one of them. The two laws are asymptotically equal in total variation, uniformly on [0,T] (`ProofsB/InfoGram/ShortReference.lean`: W is cut to a ball, second moment on the ball).
+- The assertion of `theo:fixed` at a prescribed time (TeX 2506–2508) had the averaged bound as a hypothesis (`theorem_fixed_dyadic`). New: `theorem_fixed_prescribed`, without it.
+- The last clause of `lemma_micro_symbol` (locality in time) has no content. The README says that this sentence is not formalised.
+Comments which called proved theorems open are corrected. Release files: `Challenge.lean` (52 statements), `README.md`, `scripts/audit.sh` (words, Challenge, comparison, axioms, scan of all compiled modules).

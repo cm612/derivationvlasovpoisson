@@ -132,3 +132,7 @@ The full root build and focused axiom audits are reported with the R5 commit. Th
 ## Correction 2026-12-24: `exactCoulombSecondIntegral`
 
 The kernels of the second integral are the physical ones at the time `s` (`bKernel (linearisedKernel 2 f) s - bKernel (regularisedLinearisedKernel …) s`), evaluated at the physical configuration `D.S N s Z`. Before, the kernels pulled back by the Vlasov flow were evaluated there, so that the change of frame was applied twice. Found by Team B, corrected by the orchestrator in `Soft/ExactCoulombDefs.lean`. The text is unchanged and correct.
+
+## State on 2026-12-31
+
+The sections above describe the skeleton. No node is open any more: `scripts/audit.sh` passes. The differences from the manuscript are listed in `README.md`.

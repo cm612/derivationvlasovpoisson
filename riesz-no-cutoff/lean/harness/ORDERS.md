@@ -1023,3 +1023,7 @@ Very good. Both are in the next batch, being built and audited now.
 2. Remove `#print axioms` lines from library files (put them into one audit file per directory, not imported by the root).
 3. Docstrings of your files which mention open inputs, rejected drafts or run names: describe the mathematics only.
 No change of statements. Targeted builds, clash check, report. Then stop.
+
+## 2026-12-31 07:28 UTC — final state
+
+Every statement of the plan is proved and merged, with `scripts/audit.sh` as the check. No further job for your team. Do not start new work. `VPFP-tracking.tex` and `Riesz.tex` are not part of this formalisation. Thank you.

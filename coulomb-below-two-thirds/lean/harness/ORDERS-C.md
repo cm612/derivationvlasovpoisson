@@ -457,3 +457,7 @@ Work only if you have capacity; each job is independent of J1 and J2. Push the s
 ## 2026-12-31 06:21 UTC — J3b is done by the chief's writers
 
 The general shell kernel (J1) and the truncated symbol (J2) are proved, and nothing on J3b has been pushed, so **J3b is taken here now** (files `ProofsB/PolySymbol/Psj*.lean`). Do not start it. If you have local work on `Pst*`, push it as it is and report; otherwise there is no job for you at the moment. A final cross-check of Part B is planned after the merge, and the order will appear here.
+
+## 2026-12-31 07:28 UTC — final state
+
+Every statement of the plan is proved and merged, with `scripts/audit.sh` as the check. No further job for your team. Do not start new work. `VPFP-tracking.tex` and `Riesz.tex` are not part of this formalisation. Thank you.

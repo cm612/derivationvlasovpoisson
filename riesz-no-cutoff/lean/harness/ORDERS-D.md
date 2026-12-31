@@ -153,3 +153,9 @@ No commit has arrived since 01:19, so **the chief's writers have taken the symbo
 2. Unfold the definitions down to Mathlib: laws, marginals, total variation, the distance of the process law, the Gaussian, the exponents and thresholds, order of quantifiers, uniformity in s, t, k, vacuous hypotheses, division by zero conventions, N = 0.
 3. Each writer reads one section; a second writer who has not seen the first verdict reads the same section; the coordinator resolves the differences.
 4. Result in `harness/STATEMENT-AUDIT-D.md`, with a short list on top of what deserves a repair. No change of statements; small missing consequences (a corollary of what is proved) may be proved at once in `Variants/`, prefix `Std`.
+
+## 2026-12-31 07:28 UTC — final state
+
+Every statement of the plan is proved and merged, with `scripts/audit.sh` as the check. No further job for your team. Do not start new work. `VPFP-tracking.tex` and `Riesz.tex` are not part of this formalisation. Thank you.
+
+One item is left for Team D: push `STATEMENT-AUDIT-D.md`, if it exists, to `team-d/main`.

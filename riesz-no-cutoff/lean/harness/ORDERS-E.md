@@ -123,3 +123,7 @@ Work only if you have capacity; each job is independent of J1 and J2. Push the s
 ## 2026-12-31 06:21 UTC — J3a received
 
 Your four pushes of today are read: `pse_joint_radius`, `pse_truncated_trial`, `pse_restore`, `pse_bare` and `pse_symbol_assemble` are exactly what the last step needs. **Finish the build against the actual imports, push any repair, and report the axioms.** The chief's writers do the passage to the original law (J3b) and the final assembly, in `ProofsB/PolySymbol/Psj*.lean`, on top of your files; do not change the statements of the five theorems above. After that there is no further job.
+
+## 2026-12-31 07:28 UTC — final state
+
+Every statement of the plan is proved and merged, with `scripts/audit.sh` as the check. No further job for your team. Do not start new work. `VPFP-tracking.tex` and `Riesz.tex` are not part of this formalisation. Thank you.
