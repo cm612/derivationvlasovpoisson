@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MicroCanonical
 public import RieszChaos.ProofsB.Cut.SwcMixCases
 public import RieszChaos.ProofsB.Cut.SymbolMidTrim
 public import RieszChaos.ProofsB.Cut.SymbolFinal
@@ -167,10 +168,8 @@ theorem cut_micro_mixture
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
-    (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (hgood : cut_forest_mixture cut_mix_good_at)
-    (hscore : cut_forest_mixture cut_path_score_at)
-    (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
+    (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
@@ -180,35 +179,8 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have hgood := cut_mix_good_cases hgood
-  obtain ⟨h1,h5d,h5r,_⟩ := cut_path_consequences hgood hscore
-  have h2 : cut_E2 := by
-    apply cut_tri_E2_of_mixture_conditional
-    intro D hm ha
-    obtain ⟨_,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
-    exact cut_path_tri_polynomial_E2 D hm hl hA hT
-  have h1 := cut_repeat_cases.mpr h1
-  have h4 : cut_visit_tree := by
-    apply cut_visit_cases
-    intro D hm ha
-    obtain ⟨he,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
-    exact cut_path_E4 D he hl hA hT
-  have h6a := cut_tree_cases.mpr (cut_path_pair_tree_mixture hgood hscore)
-  have h5d := cut_forest_distinct_cases h5d
-  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
-  have triple := cut_E5_of_forest signed h1 h2 h5d h5r
-  have hsource := cut_path_source hscore
-  have h7 := cut_path_E7 signed h0m hgood hscore
-  have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have h3 : cut_forest_mixture cut_swc_at := by
-    apply cut_swc_mixture_of_bounds hgood
-    intro D hm ha ε hε
-    obtain ⟨L,hL,H⟩ := hscore D hm ha hε
-    exact ⟨L,hL,H.mono fun N hN t ht => (hN t ht).1⟩
-  have raw := h6b transport h0 (cut_swc_cases h3) (cut_visit_assembly h4 h2) triple
-    (cut_pair_assembly signed h1 h6a)
+  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
   have h8b := cut_discard_mixture_cases.mpr h8b
-  have clipped := cut_clip_assembly h0 raw h7 hsource
   exact cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
@@ -219,10 +191,8 @@ theorem cut_micro_of_sign
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid_truncated)
-    (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
     (hgood : cut_forest_mixture cut_mix_good_at)
-    (hscore : cut_forest_mixture cut_path_score_at)
-    (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
+    (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d) :
@@ -231,35 +201,8 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  have hgood := cut_mix_good_cases hgood
-  obtain ⟨h1,h5d,h5r,_⟩ := cut_path_consequences hgood hscore
-  have h2 : cut_E2 := by
-    apply cut_tri_E2_of_mixture_conditional
-    intro D hm ha
-    obtain ⟨_,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
-    exact cut_path_tri_polynomial_E2 D hm hl hA hT
-  have h1 := cut_repeat_cases.mpr h1
-  have h4 : cut_visit_tree := by
-    apply cut_visit_cases
-    intro D hm ha
-    obtain ⟨he,hl,_,hA,hT⟩ := cut_path_inputs D hm (hgood D) (hscore D hm ha)
-    exact cut_path_E4 D he hl hA hT
-  have h6a := cut_tree_cases.mpr (cut_path_pair_tree_mixture hgood hscore)
-  have h5d := cut_forest_distinct_cases h5d
-  have h5r : cut_triple_repeated_forest := cut_forest_cases cut_tree_repeated_ordinary h5r
-  have triple := cut_E5_of_forest signed h1 h2 h5d h5r
-  have hsource := cut_path_source hscore
-  have h7 := cut_path_E7 signed h0m hgood hscore
-  have h0 := cut_moving_E0 h0m h0t h7 hsource
-  have h3 : cut_forest_mixture cut_swc_at := by
-    apply cut_swc_mixture_of_bounds hgood
-    intro D hm ha ε hε
-    obtain ⟨L,hL,H⟩ := hscore D hm ha hε
-    exact ⟨L,hL,H.mono fun N hN t ht => (hN t ht).1⟩
-  have raw := h6b transport h0 (cut_swc_cases h3) (cut_visit_assembly h4 h2) triple
-    (cut_pair_assembly signed h1 h6a)
+  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
   have h8b := cut_discard_mixture_cases.mpr h8b
-  have clipped := cut_clip_assembly h0 raw h7 hsource
   obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
