@@ -401,3 +401,16 @@ open: concrete dyadic decomposition provider for trkA2_DKQ, then uniform weak-(1
 open: X2 component-tail threshold and two mesh-MGF packages.
 changed statements: none; no concrete weak-(1,1) claim and frozen Statements.lean unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:51 UTC Gate 1
+commit: 78ac1ad4b8e4a7f49345a98898b6faff57de19a2
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 235 (without private part 0), constants 3573, theorems 2657, problems 0, without source 0
+  files: 235 finished, 0 open
+  check: PASS
+proved: uniform weak-(1,1) for trkA2_DKQ from the concrete dyadic CZ, Hörmander tails and truncation; no Fourier route.
+proved: all 135 declarations independently rebuilt and audited to standard axioms; m2 accepted.
+open: A2 only the uniform strong Lp bound on 3/2≤p<2 remains before exact trkA2All.
+open: X2 component-tail threshold and two mesh-MGF packages.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
