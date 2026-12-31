@@ -357,3 +357,7 @@ Import RieszChaos.ProofsB.SignCore.SgePathFinal for sge_path_target (D : CutTria
 ### 01:15 UTC — dependency check for S-3 and S-4
 
 SgeDensity, SgeDataTarget (sge_data_of_path) and SgeSymbolLocal compile. The remaining common estimates concern log F_N and its symbol. I found a prospective import cycle if we import ZsbLog to prove them, since ZsbDefs reaches ZeroDensityDefs, TheoremMain and Estimates.Micro. We are applying the same argument directly at time zero and transporting by D.clamped, using SgePathCharacteristic. No change to the interfaces. SgmInputs and CutMicroRows already depend transitively on Estimates.Sign, so keep the statement import split in mind for final assembly.
+
+### 01:17 UTC — mixture derivatives
+
+sge_mix_initial gives positivity, smoothness and relative jets of every order with cost N^κ at time zero, including N=1. sge_mix_transport proves the identity D.F N t = D.F N 0 ∘ D.flow.Φ 0 t using the Vlasov equation within the closed interval. Both use only CutMicroRows and Mathlib. No assumption on g at the zeros. For the chief's eventual Sign split the existing shortest chain is CutMicroRows → TwoVisitSwitch → SwiCut → SwiMin → Estimates.Sign. SwiMin appears to use only the definitions.
