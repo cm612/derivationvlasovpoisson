@@ -326,3 +326,8 @@ The S5 uniform iterate derivative estimate and both path and Jacobian recurrence
 ### 00:55 UTC — generic data assembly
 
 `SgeEndpointCap.package` now compiles with standard axioms. Positive derivative bounds through 3(M+1)+1, the off-block gain, the N^-1000 diagonal error, and the graph lower bounds on the doubled neighbourhood yield the SgqData conclusion on its interior once the density jets are supplied. In particular the small log volume is proved, via interpolation with step N^(-500/k) for order k. The threshold for Q6 is chosen before shrinking the parameter family. D-6's blockwise log-density and scaling estimates are checked. Remaining work is the full path estimate, trial instantiation, and S-4.
+
+### 00:56 UTC — S-2 at fixed configuration
+
+The actual full-label derivative estimate `sge_path_at` and smoothness of the tested paths in all scaled marks are proved. The contracted graph fiber has cardinality ≤ 2^((6m)^2), independently of N. The final steps are the uniform choice of thresholds, pointwise contraction and change of mark coordinates. The common Sgm build is still warming Cut dependencies.
+The 00:55 mixture hint agrees with the estimate used here, via ZsbLog on the exact mixture. For the good-row passage the 3/2 comparison in SgeWeightMajorant suffices.
