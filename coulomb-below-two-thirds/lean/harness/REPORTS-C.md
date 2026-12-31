@@ -3837,3 +3837,10 @@ E7 ordinary incident assignment and incident moment closed in TreeOrdinaryRow. N
 ### 2026-12-30 23:53 UTC — Team C ordinary E7 closed and mixture transfer through E2 and E6a
 
 At 8725dafb4 both skeletons no longer take E1, E2, E4, E5, E6a, E7 or E8source. The remaining common chart data are the good-row estimate and arbitrarily small power growth of the score and its phase Lipschitz constant. The latter is being linked to the Zlg derivative estimates, alongside the E0 moving score. E8c now only needs its mixture case. E6b is being reduced to explicit integrable residuals. E8d work has started. All pushed declarations individually elaborated and audited using the slot harness. Combined rebuild against the new dependency closure is ongoing. No changes to sign or transport predicates.
+
+### 2026-12-31 00:04 UTC — Record the two independent-shell questions for E8d
+
+E8d. The ordinary independent shells now use the same projected source as the midpoint telescoping identity. The power estimate at d = .073, γ = .17, ξ = .0812/.5612 gives r^(1/10000) (OuterPower, OuterOrdinary). Two questions remain in this part.
+
+* Can the one-shell estimates be supplied uniformly for χ(|x|/R) − χ(|x|/a), a ≤ R < 2a, including the gradient and path estimates? The grid starts at the fixed R* of the sign row, whereas the frozen little-o statement quantifies over all small R. The existing IndTarget evaluates the ratio 2 only. Simply discarding the final annulus by the Hilbert–Schmidt bound costs R^(-1/2+d), which does not tend to zero. The exact terminal requirement is cut_outer_last_at.
+* For mixtures, which uniform weighted Schur and independent high-moment estimates can replace IndTarget when the law F N differs from the field generator? The score Lipschitz bound Cε N^ε is adequate in the shrinking shells but leaves an unbounded factor for N → ∞ at fixed R. The weights in rev1 around lines 2096–2115 need control independently of N. These estimates concern the independent correction as well as its transport error.
