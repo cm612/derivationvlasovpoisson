@@ -65,3 +65,16 @@ open: L force-tail assembly, TrackLowerClaim and the infinite order-3/2 moment.
 open: S2 C¹/volume/full flow; A1 Newton/balls; A2 L²/weak-(1,1)/interpolation; X2 Z_*/D_* moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:24 UTC Gate 1
+commit: 4a22b7ed08b1abbe1fd61f2cbdfa1dff1334ff46
+check.sh: PASS (last lines)
+  modules 79 (without private part 0), constants 1582, theorems 911, problems 0, without source 0
+  files: 79 finished, 0 open
+  check: PASS
+proved: A2 polar integration, Newton identity, mollified-field divergence and Newton-potential derivative support.
+proved: all 14 new A2 theorems audit standard; one unfinished derivative artifact was repaired before integration.
+open: A2 full convolution gradient identity, actual L² second-Riesz bound, weak-(1,1) and interpolation.
+open: S2 C¹/volume/full flow; A1 Newton/balls; L final lower/moment; X2 Z_*/D_* moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
