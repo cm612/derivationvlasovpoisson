@@ -262,3 +262,46 @@ This does not require changing the history or locality statements.
 Preliminary Lean checks against explicit library hypotheses passed for
 all 23 theorems, with the three allowed axioms only. Additional local
 heartbeat cap 780000 for assembly. The cold build is still running.
+
+## 2026-12-31 06:57 UTC — J3a closed against actual imports
+
+Verified the Team E tree at `dfc57b0f2`, based on `97cc94517`. The full
+build through `bash harness/leanslot.sh lake build RieszChaos.ProofsB.PolySymbol.PseAssemble`
+completed successfully (20280 Lake jobs). All 16 Pse modules built.
+The five requested theorem statements are unchanged. No repair was needed.
+The only Team E linter finding is redundant tactic sequencing at
+`PseFullTail.lean:79`. The clash checker and git diff checks passed.
+
+All 23 new theorems have a corresponding `#print axioms` result in the
+actual build. Each result is exactly `[propext, Classical.choice, Quot.sound]`.
+The following table lists all 23 by module, omitting the common `pse_` prefix.
+
+| Module | Checked theorems | Status |
+| --- | --- | --- |
+| PseWeight | polynomial_weight | Closed |
+| PseRows | symbol_meas, symbol_first, symbol_rows | Closed |
+| PseReg | symbol_reg_meas, symbol_reg_rows | Closed |
+| PseSecond | symbol_reg_second | Closed |
+| PseProduct | symbol_product | Closed |
+| PseTailPair | symbol_tail_pair | Closed |
+| PseCenter | center_first | Closed |
+| PseGrowth | difference_bound, truncated_growth | Closed |
+| PseFullTail | full_tail | Closed |
+| PseDiagonal | joint_precision, symbol_precision_eventually | Closed |
+| PseRadius | joint_radius, symbol_radius | Closed |
+| PseTelescope | symbol_telescope | Closed |
+| PseOuter | symbol_outer_bound | Closed |
+| PseTruncated | truncated_trial | Closed |
+| PseRestore | bare, restore | Closed |
+| PseAssemble | symbol_assemble | Proved from the stated trial, truncation, midpoint and small-scale inputs |
+
+The existing `ord_symbol_small_witness` takes arbitrary trials with the
+Coulomb row, `ord_E8a_at D` and `cut_E8b`. Its two output projections
+provide the small-scale arguments to the assembly. The midpoint argument
+is `cut_symbol_mid_data D M`. The error hypothesis comes from
+`pse_joint_radius` at zero. No open J3a job remains. Per the 06:21 order,
+J3b and final application of these results belong to the chief's writers.
+
+The old sign skeleton is superseded. Main's `SgmClosed.lean` supplies
+`cut_signed_all D` and `cut_sign_input_closed` with no remaining sign
+inputs. No mathematical contradiction was found in J3a.
