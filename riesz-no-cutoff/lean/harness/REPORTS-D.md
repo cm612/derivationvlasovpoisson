@@ -308,3 +308,7 @@ S-4 retained per the 00:30 assignment. Target names sge_nbhd, sge_data_target an
 ### 00:40 UTC — uniform force constants closed
 
 `SgeForceUniform.sge_force_uniform` is proved and audited. It has exactly the bound of `scaledPredictionQ_iteratedFDeriv_bound`, now with ∀ k ≥ 1, ∃ C ≥ 0, ∀ N ≥ 1, ∀ 0 < l ≤ h, ∀ p. This resolves the uniformity issue for both consumers. The proof follows the S5 chain from the radial and velocity scalar derivatives through the weighted cutoff and exterior estimates. No raised heartbeats. The path iteration with supplied time jets and comparison bounds is proved in `SgePathIteration`. The determinant rate under the geometric and limit hypotheses, the 3/2 majorant comparison and the mark-bracket transfer are proved.
+
+### 00:44 UTC — S-1 and S-2 progress
+
+The scaled flow bound, nearby weight comparison, sharp 3/2 H comparison, pairwise force variation and SgcPath order-one derivative package are checked. SgeWeightForce uses a local maxHeartbeats 400000. S-2 now has the scaled background and tested update identities and geometric comparisons for every update. The shared force cap `sge_force_input` uses a single sequence valid for all truncation orders.
