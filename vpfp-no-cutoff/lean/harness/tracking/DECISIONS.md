@@ -15,3 +15,11 @@ The fixed-noise `C¹` flow is stated for fields which are bounded and spatially 
 does not make the endpoint map `C¹`, and time measurability is needed for the integral equation.
 The initial density in `trkS2FInDensity` is measurable, as in frozen `IsData`.  Constants are
 chosen before `ν`, uniformly for `0 ≤ ν ≤ 1`.
+
+## F2: distributional `DK` in the response term
+
+`trkF2_DKQ` is the A2 distributional convolution based on the absolutely convergent pairing
+with `Dφ_a`.  The earlier nested Bochner integral of raw `fderiv kC` is divergent for ordinary
+nonzero smooth inputs and would make the response term vanish by Lean's default integral value.
+The reference flow is fixed before the particle solution and agrees with `IsData.γ` only almost
+everywhere under `oneLaw`.
