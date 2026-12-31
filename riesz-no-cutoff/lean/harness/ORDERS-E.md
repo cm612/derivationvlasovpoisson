@@ -72,3 +72,12 @@ E-5, the passage to Lebesgue measure and the final assembly are taken by the chi
 2. **`sgm_factor D`**: `SgqFactor` for the symbol differences. Input: the derivative bound of the predicted paths (Team D's S-2, see its last report; until then a named hypothesis with exactly its statement). New in it: the gain β for a derivative in the mark of the same block — in the scaled coordinates the derivative of the symbol along the path carries b' (positions) and b'/h (velocities), against the margin N^κ which absorbs the polynomial growth of the symbol on marks < N^δ₀.
 
 Prefix `Sgx` for new files in `ProofsB/SignCore/`. `BaseProfile` is not available for a general trial: `cut_path_trial D : SgcPath D.α D.T D.g`. If a statement of `SgmInputs` is false or too weak, report it at once with the repair. Same rules, reports in REPORTS-E.
+
+## 2026-12-31 00:30 UTC — for the restart: only the good event with an arbitrary constant
+
+This replaces the entry of 00:23. Team D has already begun `sgm_factor` and keeps it; `sgm_bad D` is being derived here from the good event. **Your job is the good event with an arbitrary constant**, for the ordinary laws (`cut_is_score` and symbol trials: `BaseProfile D.α D.T D.g`, `∀ N, D.F N = D.g`):
+
+`∀ c > 0, ∀ A > 0, ∀ᶠ N, ∀ s ∈ Icc 0 D.T, (productLaw (D.F N) s N).real {Z | ¬ PredictionGoodRow c D.α D.T D.g D.χ D.row D.flow s N Z} ≤ N^(-A)` (name `sgx_good_const`, files `ProofsB/S3/SgxGood*.lean`).
+
+Today it is known for c = 1: `prediction_good_probability_row_uniform` in `ProofsB/S3/GoodRowUniform.lean`, from `prediction_row_good_probability_of_inputs_uniform` and `predictionInputsRow_of_S1_S2`. The thresholds of `PredictionRowGoodAt` have a margin N^κ over what the moments give, so replace the constant 1 by c in the final Markov step, or use the moment bound with a slightly smaller exponent and c N^κ ≥ N^(κ/2) for large N. Do not change existing files; restate what is needed in new ones. Team B does the same for the mixture law (`mix_good_const`).
+Afterwards, reserve job: look at `REPORTS.md` of Team B and take, in agreement with the last entry of their ORDERS file, nothing which they list as running; if nothing is free, stop and report. Same rules.

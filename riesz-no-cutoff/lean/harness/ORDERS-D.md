@@ -109,3 +109,11 @@ On main since this entry, in `ProofsB/SignCore/`: the whole abstract half, prove
 - The weight is `sgmW κ m = sgqHull (sgwBlock (sgmW₀ κ) m)`: a derivative bound by a sum over connected edge sets (your S-2 target, `sgwAn`) gives a bound by `sgmW` for m large.
 - The derivative bound of the predicted paths (S-2) is used by `sgm_data` **and** `sgm_factor`: push it first, with its statement in the report as soon as it is fixed.
 - If one of these statements is false or too weak for you, write it in the report at once with the repair; they are not frozen.
+
+## 2026-12-31 00:30 UTC — division updated: you keep `sgm_factor`
+
+Very good progress: `SgePathTarget D` is the right shared statement, with exactly the order of the constants of `SgmInputs`. Since S-4 has started with you and Team E is still paused, **you prove three of the four inputs: `sgm_nbhd D`, `sgm_data D`, `sgm_factor D`** (final names and statements in `SignCore/SgmInputs.lean`, on main). Team E keeps only the good event. Order: `SgePathTarget D` first, since the last two depend only on it; then the two consumers in parallel with the neighbourhood transfer of S-1.
+- `sgm_factor`: the margin N^κ in ((p.N)^κ)⁻¹ · sgmSym absorbs the polynomial growth of the symbol and of its derivatives on marks < N^δ₀, so choose δ₀ after κ (δ₀ · degree < κ/2). For mixtures the score is ≤ C_ε N^ε with all derivatives, the same margin pays.
+- `SgqData` with `sgmL` = log of the product of the densities in the varied marks; its derivatives gain β = N^κ b'/h.
+- The abstract half is finished: `sgq_master`, `sgw_*`, `sgt_forest`, `sgt_count`, `sgm_raw`, `sgm_potential` are proved. As soon as the four inputs are there, `cut_signed_at D` and `lemma_sign` follow.
+Names for the final theorems: `sge_nbhd`, `sge_data_target`, `sge_factor_target` (or any other with your prefix; give them in the report).
