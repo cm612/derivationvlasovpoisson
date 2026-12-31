@@ -312,3 +312,7 @@ S-4 retained per the 00:30 assignment. Target names sge_nbhd, sge_data_target an
 ### 00:44 UTC — S-1 and S-2 progress
 
 The scaled flow bound, nearby weight comparison, sharp 3/2 H comparison, pairwise force variation and SgcPath order-one derivative package are checked. SgeWeightForce uses a local maxHeartbeats 400000. S-2 now has the scaled background and tested update identities and geometric comparisons for every update. The shared force cap `sge_force_input` uses a single sequence valid for all truncation orders.
+
+### 00:45 UTC — S-1 stability closed
+
+`sge_good_row_near` transfers all clauses of PredictionGoodRow from constant 1/2 to 1 for a fixed scaled radius, uniformly in N, on SgcPath. The remaining S-1 assembly into `sgm_nbhd` is written, awaiting the cold SgmInputs build. Also checked the compact-range log-determinant estimate, SgcPath first-derivative induction and geometric tail bound.
