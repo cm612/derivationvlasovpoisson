@@ -398,3 +398,14 @@ The new part of p is e(z_i) = ∫ (1−u/h)(J_r ∗ m_{s+u})(X_i(u)) du (and the
 
 **Order of work.** (1) item 2 and item 3 (they close h8c, `cut_symbol_mid`, `cut_sub_midpoint_shells` for mixtures); (2) item 1; (3) E0 for the mixture and `cut_mix_centring_at`; (4) the final cascade. For the last formula tell me in the report the exact names of the hypotheses which remain in `cut_micro_of_sign` and in the mixture version for Team D (`ZsbCutCoulomb`, `ZsbCutSubcritical` in `ProofsB/ZeroSub`).
 **News.** `ProofsB/SignCore/` on main has the core of `lemma_sign`; `cut_signed_at D` for every D follows from four analytic inputs, now with Teams B, D and E.
+
+## 2026-12-31 00:55 UTC — audit of your open hypotheses; the locality clause of the symbol part
+
+**Audit.** All named hypotheses which `cut_micro_of_sign` and the mixture version still take were read against the TeX: `cut_symbol_mid(_truncated)`, `cut_moving_regular_at`, `cut_moving_transport_integrable`, `cut_path_score_at`, `cut_mix_centring_at`, `cut_sub_midpoint_shells`, `cut_sub_independent_input`, `cut_outer_last_at`, `cut_coul_mixture_midpoint`, `cut_discard_mixture`, h3. All true, with a provable order of quantifiers. `ZsbCutSubcritical` and `ZsbCutCoulomb` are given exactly by your two conclusions. Remarks:
+- `cut_sub_midpoint_shells`: thin margin. At d = .073, z = .17 the term h^(-1/2) r^d is only N^(-0.00011), so δ < 1.1·10⁻⁴ and all losses N^η must be chosen below it.
+- `cut_path_score_at`, `cut_mixture_density_ratios`: F ≥ (g/2)^(1-θ)(ηG)^θ, θ = 2l, g₀ ≤ C G², loss N^(4l); take l ≤ ε/8.
+- `cut_moving_regular_at`: substitute t = s+u before differentiating; no time derivative of a.
+
+**The locality clause** of `lemma_micro_symbol` (and of `cut_symbol`, `cut_symbol_mid`): since `∃ P` comes after f and a, a family P which ignores its arguments satisfies it, so the clause does not yet express "only the values up to time s+N^(-2ω) are used" (TeX L415–417). The frozen statement stays as it is for now; **prove it first**. Afterwards, as a separate theorem `cut_symbol_local`, the faithful form: for fixed T and flows S,
+`∃ P, ∀ f a, (BaseProfile 2 T f → UniformPolynomialLogDerivativeBounds T f → UniformPolynomialSymbolBounds T a → [all the estimates for P N f a]) ∧ [the locality clause for all f', a']`.
+Your corrections are explicit functionals of f, a on [s, s+h] (`mthree_observed` for the midpoint part, the predicted pairs with the clipped primitive otherwise), so what has to be checked is that thresholds such as N₀ are numerical, or depend on f, a only through [0,s+N^(-2ω)]; for data which are not admissible put P = 0 by a condition on the same interval. Tell me in the report whether this is short with your files. If yes, I will replace the frozen statement by it.
