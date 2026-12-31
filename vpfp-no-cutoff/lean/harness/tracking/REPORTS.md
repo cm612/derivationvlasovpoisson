@@ -26,3 +26,17 @@ open: A1 Newton/ball averages; A2 L², weak-(1,1), interpolation; X2 Z_* and D_*
 open: L lower bound and infinite moment. Gate 1 is not ready.
 changed statements: H1 weak source integral parenthesized to exclude flux from the source integrand.
 questions: none; continue with focused proof packages.
+
+## 2026-12-31 19:14 UTC Gate 1
+commit: fbefe9ed112625b7e75678e72b5d4ded8b5ab81f
+check.sh: PASS (last lines)
+  modules 70 (without private part 0), constants 1486, theorems 819, problems 0, without source 0
+  files: 70 finished, 0 open
+  check: PASS
+proved: S1 complete; H1 complete by all mollification limits and trkH1_all : trkH1All.
+proved: S2 flow inversion, image density formula and both density targets conditional on phase-volume preservation.
+open: S2 C¹ dependence, phase-volume preservation and the complete trkS2Flow statement; spatial densities are conditional.
+open: A1 Newton/ball averages; A2 L², weak-(1,1), interpolation; X2 Z_* and D_* moments.
+open: L lower bound and infinite moment. Gate 1 is not ready; later core blocks remain open.
+changed statements: H1 conclusion source integral parenthesized so the quadratic flux is outside it; see DECISIONS.md.
+questions: none; continue the remaining independent blocks without waiting.
