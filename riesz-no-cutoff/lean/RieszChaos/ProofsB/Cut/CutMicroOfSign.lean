@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.SymbolFinal
 public import RieszChaos.ProofsB.Cut.PathTreePair
 public import RieszChaos.ProofsB.Cut.PathE2
 public import RieszChaos.ProofsB.Cut.PathE7
@@ -205,8 +206,8 @@ theorem cut_micro_mixture
   exact cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
-are the remaining shell assemblies, not consequences of the score estimate
-alone. Symbol and mixture transfers are explicit obligations. -/
+are separated into their shell estimates. The symbol assembly uses the
+symbol midpoint, the clipped primitive and the discard estimate. -/
 theorem cut_micro_of_sign
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
@@ -219,8 +220,7 @@ theorem cut_micro_of_sign
     (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
     (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
-    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
-    (h9 : cut_symbol_mid → cut_E0 → cut_E8a → cut_E8b → cut_symbol_pointwise) :
+    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed : cut_signed_rows := fun D => Classical.byCases
     (cut_signed_score hsign D) (hsigned D)
@@ -255,7 +255,7 @@ theorem cut_micro_of_sign
   · intro T f hf S hS
     exact hc (F := fun _ => f) (Or.inl ⟨f,hf,fun _ => rfl⟩) S hS
   · intro T f hf hp a ha S hS
-    obtain ⟨P,hm,ht,hb,hq,hi,he,hl⟩ := h9 hmid h0 clipped h8b hf hp a ha S hS
+    obtain ⟨P,hm,ht,hb,hq,hi,he,hl⟩ := cut_symbol_end hmid clipped h8b hf hp a ha S hS
     refine ⟨P,hm,ht,hb,hq,hi,fun ε hε => ?_,hl⟩
     obtain ⟨C,hC,H⟩ := he ε hε
     refine ⟨C,hC,H.mono fun N hN => sSup_le ?_⟩
