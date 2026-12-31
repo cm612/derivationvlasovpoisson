@@ -3931,3 +3931,17 @@ We have read the 01:05 note. No change to the symbol trial or shared structures 
 | hmid | Open. `cut_nine_symbol_rows` suffices via `cut_nine_symbol_close`. The slow truncation, projection jets and fixed-reference extension are checked for the frozen quantifiers. | Coordinator after the four preceding inputs |
 
 For the last two mixture midpoint residuals we have exact transport identities for the two generating fields, positive-slice velocity integration by parts, centered inner and slow triple bounds, normalized pair bound and first-mark outer projection. The general shifted residual estimate still needs the quantitative transfer of the N5–N8 estimates. These results do not assume that the sampling density solves the equation with its own field. The two existing signatures still match 67c3b5738. We will use the signed and good-event proofs when SgmClosed is on main and check the new import boundary.
+
+### 2026-12-31 01:58 UTC — Team C closes hlast and reduces the mixture shells
+
+The final fractional annulus is proved for every ordinary score trial by `cut_outer_last_score` (dc48b9615). Both public theorems now omit `hlast`.
+
+| Input | Status | Work |
+|---|---|---|
+| `hlast` | Closed | C3 and coordinator |
+| `houter` | Open, `cut_outer_mix_triple` | C3 proves the outer triple. Coordinator and C6 integrate the raw bound, clipping and restoration. |
+| `hmiddle` | Open, `cut_nine_subcritical` | C6 independent residual, C5 shifted rows, coordinator shifted residual |
+| `h8c` | Open, `cut_nine_mixture` | Same proof for the Coulomb scale family |
+| `hmid` | Open, `cut_nine_symbol_rows` | Coordinator and freed writers after the score families |
+
+For the transported mixtures we split the velocity score into a bounded softened score and a separately centred tail. The tail contributes at most C r³ in the pair average. The two losses in the gradient estimates use 0.0002 of the radial exponent, leaving 0.0728. The independent residual identity uses the generating field and includes the field difference explicitly.
