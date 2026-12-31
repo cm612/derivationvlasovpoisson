@@ -102,3 +102,9 @@ Same rules, reports in REPORTS-E. Files in `ProofsB/` must not import `Estimates
 ## 2026-12-31 02:05 UTC — `dense_data_exists` is taken by the chief's writers
 
 Do not do job 2 of the entry of 01:27: Part A gives a global solution for each of these data, and the construction in `ProofsB/StrongProfile/AlphaTwo` is being generalised to them here. **All your writers work on `eq:maxwell`** (entry of 01:05). The same construction gives the global solution for `MaxwellProfile` data, if you need one.
+
+## 2026-12-31 04:08 UTC — new job: the midpoint of the symbol lemma for the mixture law (replaces `eq:maxwell`)
+
+Since nothing on `eq:maxwell` had been pushed during your pause, **the chief's writers do it now**; if you have local work on it, push it at once and report. Your job is one half of the last large piece, together with Team C. Read the entry of today, 2026-12-31 04:08 UTC, in `coulomb-below-two-thirds/lean/harness/ORDERS-C.md` first.
+**Target:** the midpoint estimate `cut_symbol_mid_truncated` (`Cut/SymbolMidTrim`, proved in `Cut/SymNineClose` from `cut_sym_nine_trial cut_sym_nine_input`) for a general polynomial symbol under the law `F_N` of a `CutMixture 2 T f Φ F` in place of the fixed law of a `BaseProfile`. The two halves exist: the `Cut/Sym*` files treat the general symbol under the fixed law, the `Cut/Mix*`, `CoulMixture*`, `MixJet*`, `MixShift*`, `MixDA*` files treat the score under the mixture law. For each lemma of the first group say what it uses of the law (density bound, rapid decay, score ≤ C N^ε, transport by the flow) and take that from the second.
+Order: (a) list of the `Sym*` lemmas which use `BaseProfile` or `law` with the replacement, pushed as first report; (b) skeleton with exact statements, checked by your auditor; (c) proofs, six writers, disjoint files, prefix `Sxm` in `ProofsB/Cut/`. Same rules, reports in REPORTS-E.
