@@ -133,3 +133,14 @@ For the derivatives of log F_N in `sgm_data` and `sgm_factor`: do not divide by 
 4. The recurrence for the variation (Team B, B-II) is still being proved: take `M7BackgroundStepComparison`, `M7BackgroundStepIdentity`, `M7TestedStepIdentity` for D.g, D.flow as named hypotheses; `m7TestedStepComparison_eventually` is proved.
 5. Not yours: `m1_good_meas`, `m3_*`, `m4_bad_bound`, `m5_tail_bound` (Team B, running). If your job closes before them, look at the last entry of REPORTS.md and take those which are reported open.
 Same rules, reports in REPORTS-D. Files in `ProofsB/` must not import `Estimates.Sign`, `Estimates.Micro`, `Main.Theorem*`, `Variants.ZeroDensity`; the next batch has `Estimates.SignFacts`, `Main.OverlapError`, `Variants.ZeroDensityObjects` for the definitions.
+
+## 2026-12-31 02:27 UTC — job divided: you take the symbol trials, the chief's writers take the mixtures
+
+No commit has arrived from you since the last entry, so the chief's writers have begun part of the job. The division is by the regime of `D : CutTrial`:
+- **Chief's writers (drafts `Ctg*`, namespace `RieszChaos.ProofsB.Ctg`):** the geometric fields of `S11.M7ScoreInput` for a general law (`CtgLaw`: probability densities transported by the flow, bounded spatial density, rapid decay), and the case `CutMixture`. There the score is ≤ C_ε N^ε uniformly in z, so a pointwise constant works.
+- **Team D (new prefix `Cts`, files `ProofsB/CutTransport/Cts*.lean`):** the field `m5_m6_good_bound` for the **symbol trials**, i.e. `∀ N, D.F N = D.g`, `BaseProfile D.α D.T D.g`, α = 2, `UniformPolynomialSymbolBounds D.T A`, `∀ N, D.a N = A`. The case `StrongProfile`, a = score, is `m7sc_score_cutFields` of Team B: only the conversion to `cutGoodPart` is needed; do it too.
+1. Here the law is g itself, so Team B's fields apply without a port: `S11.m7sc_m7ScoreInput_of_bii` (`M7Score/M7ScoreInputBuild.lean`). Check where `StrongProfile` is really used there (`m7sc_m1_*_icc`; it seems only in the measure lemmas `oneParticleMeasure_*_of_strongProfile`) and replace it by `BaseProfile`.
+2. Truncate the marks: on |z_i|, |z_j| ≤ N^δ the symbol, and its derivatives in LT, are ≤ C N^(kδ); there the model `m7sc_eventually_cutLT_bound_row` (`M7Score/CutDetBound.lean`) gives the pointwise bound with the constant C N^(kδ), and δ is chosen after η.
+3. The complement {|z_i| > N^δ or |z_j| > N^δ} has probability smaller than every power of N; Cauchy–Schwarz with a crude polynomial second moment of LT on the good event. It is absorbed by the term N^η · transcostBound (which is ≥ a fixed negative power of N). Team B needs the same second moment for `m4_bad_bound` (REPORTS.md, last entries): share it.
+4. The two step identities still being proved by Team B are named hypotheses, as in the last entry.
+If you have already written other parts with the prefix `Ctg`, push them and list the statements in REPORTS-D.md: I shall use whichever is finished first, nothing is lost.
