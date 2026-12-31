@@ -181,3 +181,16 @@ open: X2 D_* component/row/speed/martingale bounds and shared-scale packaging; Z
 open: S2 phase-volume preservation; A2 gradient/L²; L force-tail/lower bound.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 20:32 UTC Gate 1
+commit: 7245d4b1604bc78ba7dadffd2a2dc69e9b957fbf
+check.sh: PASS (last lines)
+  modules 113 (without private part 0), constants 2054, theorems 1329, problems 0, without source 0
+  files: 113 finished, 0 open
+  check: PASS
+proved: A2 ∇g_a=-K_a, derivative/decay estimates, integration by parts and the smooth compact-support L² bound 4π‖Q‖₂.
+proved: all 74 new A2 proofs compile and audit to the three standard axioms.
+open: A2 extension from C¹ compact support to measurable L² Q, weak-(1,1), interpolation and duality for all r≥2.
+open: S2 phase-volume preservation; L force-tail/lower bound; X2 D_* components and shared scale.
+changed statements: none.
+questions: none; continue the remaining independent blocks.
