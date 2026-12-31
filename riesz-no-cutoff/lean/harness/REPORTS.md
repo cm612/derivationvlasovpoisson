@@ -7427,3 +7427,21 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Useful checked support left for review: m3's 43-declaration endpoint package (global offset continuity, t=0 continuous_variation and zero-offset identities), m8's exact offset `deriv` formulas, m6's global flow/path C¹ support, and m7's final adapters eliminating comparison hypotheses. m5/M1BackgroundReg and m2/M2BgSlice contain sorry and are explicitly excluded.
 - New run `smyaw4jnq`: 8 members, 1200 calls, 300 minutes, only `M7BackgroundStepIdentity` and `M7TestedStepIdentity` under SgcPath + the exact clamped-flow hypothesis. Rebuild all reused sources; no arbitrary-flow claim, no statement changes, small targeted builds.
 - ORDERS 01:27: general-D B-IV belongs to Team D. When B-III finishes, assemble `cut_transport_at D` with Team D's field. The seven M6 modules must be relocated to `RieszChaos/ProofsB/M6Uniform/` and the over-length file split on the next change to them; no such relocation has been done yet.
+
+
+## 2026-12-31 — B-III five fields CLOSED; downstream wiring integrated
+
+- Code `d255baf5cf6a95f746fad56aceb8bc6698cd5019`: repaired `CutM1` and `CutBIII` analytic chains, plus `CutAssemblyM6` wiring. All five frozen fields are proved for arbitrary `D : CutTrial`: `m1_good_meas_of_trial`, `m1_m3_integrable_LT_trial`, `m1_m3_intervalIntegrable_LT_trial`, `m4_bad_bound_of_cutTrial`, and `m5_tail_bound_of_cutTrial`. m4's `MixGoodRow` is discharged by `mix_good_const D 1`; the other four have no mixture-good hypothesis.
+- `CutAssemblyM6.FiveFields` and `m6_cutTransportField_of_five` match the frozen structure definitionally. Wiring gives `m6_wiring_fiveFields`, `m6_wiring_cutTransportField`, `cut_transport_at` (given the sixth field), transport rows and the non-score htransport adapters. **The sixth `m5_m6_good_bound` remains Team D's explicit input; no unconditional `cut_transport_at D` is claimed.**
+- The old three-conjunct regime destructuring is repaired throughout, including PB/ProfileCore and PB/MixFacts. Every submitted source was rebuilt from current source with strict options; stale artifacts were not used for acceptance.
+- Checks: all 85 review modules and the 79 integrated runtime/audit modules compile in production with both strict options. Axiom audits: 173 CutM1, 212 CutBIII, and 36 adapter/wiring declarations, all exactly `[propext, Classical.choice, Quot.sound]`. `harness/clash.py` and an independent full-name scan are clean. No sorry/custom axioms/native_decide/unsafe/blanket imports; heartbeat overrides are declaration-local <800000.
+- Four recovered CutM1 single-proof size exceptions are documented in DEVLOG (702, 597, 464, 454 lines); all other runtime files are below 450 lines. No full-root build was run; targeted production builds and audits are the completed checks. A mistakenly broad scratch dependency restoration hit quota and was discarded; only direct missing upstream modules were restored for the accepted build.
+- Next: B-II clamped identities, then score `cut_transcost_input`; final `cut_transport_at D` requires Team D's sixth field. General-D B-IV is not restarted by Team B.
+
+
+## 2026-12-31 — B-III `smyavlw3m` ended solved; all five submissions accepted
+
+- Accepted m1 (three m1/m3 fields), m2 (m4/m5), m4 (five-field recovery/wrapper), m6 (downstream wiring), and m8 (mechanical audit). All use current-source proofs and the exact frozen field shapes; no stale regime artifact remains.
+- Additional wrapper code `9fd1c3c3220b5fd1aa1b8e639395256053f3eff2`: `BIIIWrap.FiveField` proves `mixGoodRow_of_trial`, all five `*_trial` fields, `cutTransportFive_of_trial`, and `cutTransportField_update_five`. Its eight axiom reports are standard; production build and clash check pass.
+- Source identity checks: m1 matches production except for two intentionally omitted audit-only files; all 44 m2 files match exactly. m4's wrapper was compiled separately against integrated production modules.
+- Final status: B-III is closed for all five targets. The sixth field remains Team D's input, and full `cut_transport_at D` is not claimed until that field and B-II's clamped identities are available.

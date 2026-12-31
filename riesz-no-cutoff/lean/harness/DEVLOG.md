@@ -109,3 +109,6 @@ Open: `lemma_sign`, `lemma_micro_subcritical` (only α ≥ 9-√51), `lemma_micr
 
 ## 2026-12-31: positive-profile score single-proof module-size exceptions
 Three modules in the 68-module `M7ScoreFinal` dependency closure exceed 450 lines and are preserved verbatim rather than restructured during integration: `ProofsB/M7Score/Pair/S11PairCore01.lean` (737 lines, single theorem `m7sc_transcost_pair_eventually`), `M6RowBackgroundUniform.lean` (614 lines, main theorem `m6_row_background_proved` with one helper), and `ProofsB/M7RowFibre/S11/Weighted/WeightedLintegral.lean` (453 lines, `m7rf_lintegral_fiberGoodSingle_kernel_le`). The other 65 closure modules are below 450 lines. Heartbeat overrides are declaration-local and below 800000.
+
+## 2026-12-31: recovered CutM1 single-proof module-size exceptions
+The recovered `CutM1` analytic chain keeps four files above 450 lines verbatim to avoid restructuring reviewed proofs: `SymbolGrowth.lean` (702), `VarMeas.lean` (597), `CrudeCoord.lean` (464), and `CrudeVel.lean` (454). All other modules in the 74-file `CutAssemblyM6.WiringAll` runtime closure are below 450 lines. Heartbeat overrides are declaration-local and below 800000.
