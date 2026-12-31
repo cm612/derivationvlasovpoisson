@@ -58,3 +58,152 @@ continuity of the generating field directly from classical and Schwartz
 hypotheses in SglField, splitting the convolution into an integrable near
 kernel and a Lipschitz far kernel. No positivity or score was used.
 No heartbeat overrides, all axiom checks passed. Job status otherwise unchanged.
+
+## 2026-12-31 06:01 UTC — J3a first report
+
+The chief reports the sign lemma closed. This entry follows the 05:23 reassignment.
+Here are the proposed signatures, pending compilation. All new modules are in
+`RieszChaos.ProofsB.PolySymbol`, namespace `RieszChaos.ProofsB`. Take the law from
+a mixture trial D. The estimates up to radius selection are independent of
+D.a and work on an initial score trial, before constructing the truncated trial.
+Uniformity in the outer estimate requires a common polynomial difference bound
+for the symbol family. The scalar phase cutoff preserves such a bound for
+every radius. The telescope requires only measurability and growth at its own N.
+
+The law-free helper lemmas remain unchanged, including `cut_symbol_diagonal`,
+`cut_symbol_center_sub`, `cut_symbol_pair_L1` and `cut_symbol_reg_point`.
+The auditor confirmed that the existing small-scale witness already takes any
+trial. Its hypotheses are E8a for D and E8b, plus the Coulomb row equality.
+We reuse this exact declaration from `OrdMicro/OrdSymbolSmall`.
+
+```lean
+-- OrdSymbolSmall
+theorem ord_symbol_small_witness (D : CutTrial)
+    (hr : D.row = scalesRowCoulomb) (ha : ord_E8a_at D) (h8b : cut_E8b) :
+    ∃ P, cut_symbol_small_data D P
+
+-- PseWeight
+theorem pse_polynomial_weight (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ s ∈ profileTimeInterval D.T, ∀ z : Phase,
+      ENNReal.ofReal (D.F N s z * japaneseBracket z ^ k) ≤ cut_chart_weight C (velocity z)
+
+-- PseRows
+theorem pse_symbol_meas {a : ℝ → Phase → Pos} {s : ℝ} (ha : Measurable (a s)) :
+    Measurable (Function.uncurry (symbolKernel 2 a s))
+
+theorem pse_symbol_rows (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {N : ℕ} (hN : 1 ≤ N)
+    {a : ℝ → Phase → Pos} {k : ℕ} {M : ℝ} (hM : 0 ≤ M)
+    (ha : ∀ t ∈ profileTimeInterval D.T, Measurable (a t))
+    (hSym : ∀ t ∈ profileTimeInterval D.T, ∀ z w : Phase,
+      ‖a t z - a t w‖ ≤ M * japaneseBracket z ^ k * japaneseBracket w ^ k)
+    {s : ℝ} (hs : s ∈ profileTimeInterval D.T) :
+    let μ := vlasovMeasure (D.F N) s
+    (∀ z, Integrable (symbolKernel 2 a s z) μ) ∧
+    Integrable (Function.uncurry (symbolKernel 2 a s)) (μ.prod μ)
+
+-- PseReg
+theorem pse_symbol_reg_meas {a : ℝ → Phase → Pos} {s : ℝ} (ha : Measurable (a s))
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
+    Measurable (Function.uncurry (cut_symbol_reg a χ R s))
+
+theorem pse_symbol_reg_rows (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {N : ℕ} (hN : 1 ≤ N)
+    {a : ℝ → Phase → Pos} {k : ℕ} {M : ℝ} (hM : 0 ≤ M)
+    (ha : ∀ t ∈ profileTimeInterval D.T, Measurable (a t))
+    (hSym : ∀ t ∈ profileTimeInterval D.T, ∀ z w : Phase,
+      ‖a t z - a t w‖ ≤ M * japaneseBracket z ^ k * japaneseBracket w ^ k)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
+    {s : ℝ} (hs : s ∈ profileTimeInterval D.T) :
+    let μ := vlasovMeasure (D.F N) s
+    (∀ z, Integrable (cut_symbol_reg a χ R s z) μ) ∧
+    Integrable (Function.uncurry (cut_symbol_reg a χ R s)) (μ.prod μ)
+
+-- PseSecond
+theorem pse_symbol_reg_second (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {k : ℕ} {M : ℝ} (hM : 0 ≤ M) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 1 ≤ N → ∀ a : ℝ → Phase → Pos,
+      (∀ s ∈ profileTimeInterval D.T, ∀ z w : Phase,
+        ‖a s z - a s w‖ ≤ M * japaneseBracket z ^ k * japaneseBracket w ^ k) →
+      ∀ R : ℝ, 0 < R → R ≤ 1 → ∀ s ∈ profileTimeInterval D.T, ∀ z,
+        (∫⁻ w, ENNReal.ofReal (cut_symbol_reg a χ R s z w ^ 2)
+          ∂vlasovMeasure (D.F N) s) ≤
+          ENNReal.ofReal ((A * R ^ (-(1 : ℝ) / 2)) ^ 2 * (japaneseBracket z ^ k) ^ 2)
+
+-- PseProduct
+theorem pse_symbol_product (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ s ∈ profileTimeInterval D.T, ∀ N : ℕ, 1 ≤ N →
+    [IsProbabilityMeasure (vlasovMeasure (D.F N) s)] → ∀ K : Phase → Phase → ℝ,
+      (∀ z w, K z w = K w z) → Measurable (Function.uncurry K) →
+      ∀ B : ℝ, 0 ≤ B → (∀ z w, |K z w| ≤ B * japaneseBracket z ^ k * japaneseBracket w ^ k) →
+      let μ := vlasovMeasure (D.F N) s
+      let Q := pairKernelAverage (N := N) (separatelyCentredKernel μ K)
+      ((∀ z, Integrable (K z) μ) ∧ Integrable (Function.uncurry K) (μ.prod μ)) ∧
+      Integrable Q (productLaw (D.F N) s N) ∧ configL1Norm (D.F N) s Q ≤ C*B
+
+-- PseTailPair
+theorem pse_symbol_tail_pair (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {a : ℝ → Phase → Pos} (ha : UniformPolynomialSymbolBounds D.T a)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {τ : ℝ} (hτ : 0 < τ) (A : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N → ∀ s ∈ profileTimeInterval D.T,
+    [IsProbabilityMeasure (vlasovMeasure (D.F N) s)] → ∀ q ∈ cut_coul_midpoint_window,
+      let R := (expScalesCoulomb q).r N
+      let b := mthree_truncated_symbol χ ((N:ℝ)^τ) a
+      let L := fun Z : Config N => pairKernelAverage (cut_mid_Q D.T (D.F N) a χ R s) Z -
+        pairKernelAverage (cut_mid_Q D.T (D.F N) b χ R s) Z
+      Integrable L (productLaw (D.F N) s N) ∧ configL1Norm (D.F N) s L ≤ C*(N:ℝ)^(-A)
+
+-- PseDiagonal
+theorem pse_symbol_precision_eventually (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {a : ℝ → Phase → Pos} (ha : UniformPolynomialSymbolBounds D.T a)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) (m : ℕ) :
+    ∀ᶠ N in atTop, ∃ R, cut_symbol_precision D.T (D.F N) a χ m N R
+
+-- PseRadius
+theorem pse_symbol_radius (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {a : ℝ → Phase → Pos} (ha : UniformPolynomialSymbolBounds D.T a)
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) :
+    ∃ R : ℕ → ℝ, (∀ N, 1 ≤ R N) ∧
+    (∀ n : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop,
+      ∀ t ∈ profileTimeInterval D.T, ∀ z : Phase, ∀ j ≤ n,
+        ‖iteratedFDeriv ℝ j (mthree_truncated_symbol χ (R N) a t) z‖ ≤ (N:ℝ)^ε) ∧
+    (∀ A : ℝ, ∀ᶠ N : ℕ in atTop, ∀ t ∈ profileTimeInterval D.T,
+      [IsProbabilityMeasure (vlasovMeasure (D.F N) t)] → ∀ q ∈ cut_coul_midpoint_window,
+      let r := (expScalesCoulomb q).r N
+      let b := mthree_truncated_symbol χ (R N) a
+      let L := fun Z : Config N => pairKernelAverage (cut_mid_Q D.T (D.F N) a χ r t) Z -
+        pairKernelAverage (cut_mid_Q D.T (D.F N) b χ r t) Z
+      Integrable L (productLaw (D.F N) t N) ∧ configL1Norm (D.F N) t L ≤ (N:ℝ)^(-A))
+
+-- PseTelescope
+theorem pse_symbol_telescope (D : CutTrial) (hα : D.α = 2) (hr : D.row = scalesRowCoulomb)
+    {N : ℕ} (hN : 1 ≤ N) (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {k : ℕ} {M : ℝ} (hM : 0 ≤ M)
+    (ha : ∀ t ∈ profileTimeInterval D.T, Measurable (D.a N t))
+    (hSym : ∀ t ∈ profileTimeInterval D.T, ∀ z w : Phase,
+      ‖D.a N t z - D.a N t w‖ ≤ M * japaneseBracket z ^ k * japaneseBracket w ^ k)
+    {s : ℝ} (hs : s ∈ profileTimeInterval D.T)
+    (z w : Phase) :
+    cut_symbol_full D N s z w =
+      cut_symbol_shell_kernel D N s z w + cut_small D N s z w + cut_symbol_outer D N s z w
+
+-- PseOuter
+theorem pse_symbol_outer_bound (D : CutTrial)
+    (hmix : CutMixture D.α D.T D.g D.flow.Φ D.F)
+    {k : ℕ} {M : ℝ} (hM : 0 ≤ M)
+    (ha : ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, Measurable (D.a N t))
+    (hSym : ∀ N : ℕ, 1 ≤ N → ∀ t ∈ profileTimeInterval D.T, ∀ z w : Phase,
+      ‖D.a N t z - D.a N t w‖ ≤ M * japaneseBracket z ^ k * japaneseBracket w ^ k) :
+    cut_symbol_outer_data D
+```
+
+We are also checking the error from undoing the truncation in the full
+centred kernel, so the law transfer can use the original polynomial symbol.
