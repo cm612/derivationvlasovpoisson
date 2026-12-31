@@ -19,7 +19,7 @@ theorem cut_mix_complement_part_of_N7 (D : CutTrial) {K : Set ℝ} {sc : ℝ →
     (ha : cut_mix_symbol D)
     (hα₂ : D.α ≤ 2) (hdα : ∀ z ∈ K, (sc z).d ≤ 2-D.α) (sourceJ : Bool)
     (hN7 : ∀ η : ℝ, 0 < η → ∃ C ≥ 0, ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, ∀ s ∈ Icc 0 D.T,
-      midRawL2 (D.F N) s (cut_mix_ComplementOuter D (sc z) s sourceJ) ≤ C*(N:ℝ)^η*|midRawResidualScale (sc z) N|) :
+      midRawL2 (D.F N) s (cut_mix_ComplementOuter (N:=N) D (sc z) s sourceJ) ≤ C*(N:ℝ)^η*|midRawResidualScale (sc z) N|) :
     cut_mix_shift_part D K sc (if sourceJ then 5 else 4) := by
   intro η hη
   obtain ⟨C₁,hC₁,H₁⟩ := cut_mix_complement_N6 hsc D hm ha hα₂ hdα sourceJ η hη
@@ -46,7 +46,7 @@ theorem cut_mix_complement_part_of_N7 (D : CutTrial) {K : Set ℝ} {sc : ℝ →
   obtain ⟨hVm,hWm⟩ := cut_mix_complement_measurable (N:=N) sourceJ A g I O hAm hgm hIm hOm
   change Measurable V at hVm
   change Measurable W at hWm
-  have heq : cut_mix_E2Part D a s (if sourceJ then 5 else 4) =
+  have heq : cut_mix_E2Part (N:=N) D a s (if sourceJ then 5 else 4) =
       V+W := funext (cut_mix_complement_eval D hm hN a hs sourceJ)
   let T := 2*Real.sqrt ((a.e N)^(-(2*D.α)))
   have hT : 0 ≤ T := by dsimp [T]; positivity

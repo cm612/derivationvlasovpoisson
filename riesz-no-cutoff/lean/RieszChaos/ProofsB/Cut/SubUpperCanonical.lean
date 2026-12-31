@@ -15,7 +15,7 @@ theorem cut_sub_mixture_trial : cut_sub_mixture_trial_input := by
     norm_num [scalesRowSubcritical,maxSubcriticalAlpha] at hαmax ⊢
     linarith
   obtain ⟨D,hα',hT',_,_,hF,hχ',hr,hS',hD,ha⟩ := cut_mix_trial hα hT hm hΦ hχ (Or.inl rfl) hd hS
-  exact ⟨D,hD,ha,hα',hr,hT',hF,hχ',hS'⟩
+  exact ⟨D,hD,Or.inl ha,hα',hr,hT',hF,hχ',hS'⟩
 
 theorem cut_E8d_assembly (h0 : cut_E0) (ha : cut_E8a) (hb : cut_E8b)
     (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →

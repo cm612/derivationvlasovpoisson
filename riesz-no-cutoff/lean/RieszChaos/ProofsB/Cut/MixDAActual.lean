@@ -28,7 +28,7 @@ theorem cut_DA_actual (V : CutTrial)
       (∀ i (x : Pos),∫⁻ j,ENNReal.ofReal (‖g i j‖*‖rieszKernel V.α (x-position j)‖) ∂(vlasovMeasure (V.F N) s) ≤ W)→
       let R := ENNReal.ofReal (C*(shellJ (a.B N) (a.c N)+1 : ℕ)*a.L N^2*a.B N^d)
       let Rw := ENNReal.ofReal (Cw*(shellJ (a.B N) (a.c N)+1 : ℕ)*(a.c N^(-τ)*a.B N^(2-V.α)+(a.nu N)⁻¹*a.B N^(4-2*V.α)+a.L N^2*a.B N^d))
-      let Q := cut_mix_E2Part V a s 3
+      let Q := cut_mix_E2Part (N:=N) V a s 3
       Measurable Q ∧ (∫⁻ X,ENNReal.ofReal |Q X| ∂(productLaw (V.F N) s N)) ≤
       2*((N:ℝ≥0∞)*ENNReal.ofReal (CF*(N:ℝ)^(-(1+d)/3))*(D*R)+W*R+D*Rw+ENNReal.ofReal (3*CE)*(D*R)) := by
   obtain ⟨Cw,hCw,L₀,hL₀,hL₀1,HW⟩ := cut_DA_weighted_rows V hm hα2 hτ hτ1

@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.MixOuterSquare
 public import RieszChaos.ProofsB.Cut.MixSymbolKernel
 public import RieszChaos.ProofsB.Mid.MidOuterM3Rows
 public import RieszChaos.ProofsB.Mid.MidRawL2Bound
@@ -20,7 +21,7 @@ theorem cut_mix_complement_N7_uniform_second {K : Set ℝ} {sc : ℝ → MidScal
     (hScore : cut_mix_symbol D₀)
     (hα2 : D₀.α ≤ 2) (hdα : ∀ z∈K,(sc z).d ≤ 2-D₀.α) :
     ∀ η : ℝ,0<η → ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,∀ z∈K,∀ s∈Icc (0:ℝ) D₀.T,
-      midRawL2 (D₀.F N) s (cut_mix_ComplementOuter D₀ (sc z) s true) ≤
+      midRawL2 (D₀.F N) s (cut_mix_ComplementOuter (N:=N) D₀ (sc z) s true) ≤
         C*(N:ℝ)^η*|midRawResidualScale (sc z) N| := by
   intro η hη
   let ε := min (η/8) (hsc.delta/8)
@@ -146,6 +147,6 @@ theorem cut_mix_complement_N7_uniform_second {K : Set ℝ} {sc : ℝ → MidScal
     have hε' : ε ≤ η/8 := min_le_left _ _
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn (by norm_num; linarith only [hε',hη])) (by positivity)
   unfold midRawL2
-  rw [mid_physical_outer_square_eq]
+  rw [cut_mix_outer_square_eq]
   exact mid_N7_sqrt_budget a N hQ (by positivity : 0 ≤ E) hQpow hr hhpos hc hB hL he hν (HH.trans hbudget)
 end RieszChaos.ProofsB

@@ -22,7 +22,7 @@ theorem cut_mix_N8_uniform (D : CutTrial)
     {K : Set ℝ} {sc : ℝ→MidScales} (hsc : ShellMidScaleData K sc)
     (hdα : ∀ z∈K,(sc z).d≤2-D.α)
     : UniformShellTimeStarBound K D.T (fun z N s=>midRawL2 (D.F N) s
-      (cut_mix_E2Part D (sc z) s 8))
+      (cut_mix_E2Part (N:=N) D (sc z) s 8))
       (fun z N=>midRawResidualScale (sc z) N) := by
   intro η hη
   let ε := min (η/7) (min (hsc.delta/4) (1/2))
@@ -96,7 +96,7 @@ theorem cut_mix_N8_uniform (D : CutTrial)
     (cut_mix_shift_G_meas D hm hscore hN0 hr _ _)
   obtain ⟨hgd,hDm,⟨H₀,hH₀,hDb⟩,_,hMr,hPr,_,_⟩ := hg z hz s hs
   have HH := HN s hs _ hL (hL'.trans (min_le_left _ _)) _ _ _ hc hcB hBL hB4 hν hν1 hd hsmallL hsize g hgm hgd hDm Cp H₀ M P (by positivity) hH₀ hM hP hgb hgc hDb hMr hPr
-  have hnorm : midRawL2 (D.F N) s (cut_mix_E2Part D a s 8) ≤ Real.sqrt 960*Q^6*midRawResidualScale a N := by
+  have hnorm : midRawL2 (D.F N) s (cut_mix_E2Part (N:=N) D a s 8) ≤ Real.sqrt 960*Q^6*midRawResidualScale a N := by
     apply mid_raw_L2_of_sq (D.F N) s _
     · have h := (mid_residual_scale_positive a N hr hhpos hc hB hL he hν).1
       positivity
@@ -109,8 +109,8 @@ theorem cut_mix_N8_uniform (D : CutTrial)
     have hε' : ε ≤ η/7 := min_le_left _ _
     norm_num
     linarith
-  change |midRawL2 (D.F N) s (cut_mix_E2Part D a s 8)| ≤ _
-  rw [abs_of_nonneg (show 0 ≤ midRawL2 (D.F N) s (cut_mix_E2Part D a s 8) from Real.sqrt_nonneg _)]
+  change |midRawL2 (D.F N) s (cut_mix_E2Part (N:=N) D a s 8)| ≤ _
+  rw [abs_of_nonneg (show 0 ≤ midRawL2 (D.F N) s (cut_mix_E2Part (N:=N) D a s 8) from Real.sqrt_nonneg _)]
   refine hnorm.trans ?_
   change _ ≤ Real.sqrt 960*B₀^6*(N:ℝ)^η*|midRawResidualScale a N|
   calc
