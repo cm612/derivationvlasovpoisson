@@ -9,7 +9,7 @@ namespace RieszChaos.ProofsB
 
 open Set RieszChaos.Proofs
 
-private theorem cut_outer_annulus_derivative_aux {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+theorem cut_outer_annulus_derivative_aux {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (S : V × V → V) (K E : V → V) (hS : Differentiable ℝ S)
     (hk : Differentiable ℝ K) (he : Differentiable ℝ E) (x y w : V × V) :
     let d := x.1-y.1

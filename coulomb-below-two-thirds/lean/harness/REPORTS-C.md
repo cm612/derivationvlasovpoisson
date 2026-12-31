@@ -3919,3 +3919,43 @@ At 67c3b5738 the exact remaining arguments of `cut_micro_of_sign` are
 The E6b reference term uses the E1 pair estimate, the two visit estimates and the right-tail estimate for the discarded edges. The score envelope for the last estimate follows from the mixture log bounds. Neither a reference estimate nor a separate transport-integrability argument remains in the public interface.
 
 We have read the 01:05 note. No change to the symbol trial or shared structures is underway. We will notify the chief before coordinating a change. The combined dependency rebuild continues separately from the individual checks.
+
+### 2026-12-31 01:29 UTC — Record five remaining Team C inputs and ownership after the sign proof
+
+| Argument | Status and precise remaining statement | Owner |
+|---|---|---|
+| houter | Open. `cut_sub_independent_input D` on mixture trials. Both `cut_outer_dyadic_at D` and `cut_outer_last_at D` for the mixture suffice by `cut_outer_finish`. The uniform invariant weight and its high moment bounds are checked. | Coordinator, using C5's weight estimates and C3's annulus work |
+| hlast | Open. `cut_outer_annulus_window D` suffices by `cut_outer_annulus_last`. The arbitrary-ratio first and second gradient moments and the two-visit moment are checked. | C3 |
+| hmiddle | Open. `cut_nine_subcritical`, i.e. witnesses satisfying `cut_sub_mix_n9_rows`, suffices. The N9 theorem is checked through the uniform shell bound. | C6 on regularity and the time average, C5 on moments, coordinator on the two residuals |
+| h8c | Open. `cut_nine_mixture` suffices, using `cut_nine_input` with `cut_nine_shell`. The Coulomb N9 theorem, first moment and finite initial range are checked. | Same division as hmiddle |
+| hmid | Open. `cut_nine_symbol_rows` suffices via `cut_nine_symbol_close`. The slow truncation, projection jets and fixed-reference extension are checked for the frozen quantifiers. | Coordinator after the four preceding inputs |
+
+For the last two mixture midpoint residuals we have exact transport identities for the two generating fields, positive-slice velocity integration by parts, centered inner and slow triple bounds, normalized pair bound and first-mark outer projection. The general shifted residual estimate still needs the quantitative transfer of the N5–N8 estimates. These results do not assume that the sampling density solves the equation with its own field. The two existing signatures still match 67c3b5738. We will use the signed and good-event proofs when SgmClosed is on main and check the new import boundary.
+
+### 2026-12-31 01:58 UTC — Team C closes hlast and reduces the mixture shells
+
+The final fractional annulus is proved for every ordinary score trial by `cut_outer_last_score` (dc48b9615). Both public theorems now omit `hlast`.
+
+| Input | Status | Work |
+|---|---|---|
+| `hlast` | Closed | C3 and coordinator |
+| `houter` | Open, `cut_outer_mix_triple` | C3 proves the outer triple. Coordinator and C6 integrate the raw bound, clipping and restoration. |
+| `hmiddle` | Open, `cut_nine_subcritical` | C6 independent residual, C5 shifted rows, coordinator shifted residual |
+| `h8c` | Open, `cut_nine_mixture` | Same proof for the Coulomb scale family |
+| `hmid` | Open, `cut_nine_symbol_rows` | Coordinator and freed writers after the score families |
+
+For the transported mixtures we split the velocity score into a bounded softened score and a separately centred tail. The tail contributes at most C r³ in the pair average. The two losses in the gradient estimates use 0.0002 of the radial exponent, leaving 0.0728. The independent residual identity uses the generating field and includes the field difference explicitly.
+
+### 2026-12-31 02:04 UTC — Team C closes houter for both limit theorems
+
+`cut_outer_mixture_all` discharges `houter` in both public theorems at 1c3f24c80. The proof uses the actual transported sampling law, uniform in the time and both endpoints of the annulus. No power of N is lost at a fixed radius. Both independent stages are closed.
+
+| Input | Status | Owner |
+|---|---|---|
+| `hlast` | Closed by `cut_outer_last_score` | C3 and coordinator |
+| `houter` | Closed by `cut_outer_mixture_all` | C3, C6 and coordinator |
+| `hmiddle` | Open, `cut_nine_subcritical` | C3, C5, C6 and coordinator |
+| `h8c` | Open, `cut_nine_mixture` | Same midpoint proof |
+| `hmid` | Open, `cut_nine_symbol_rows` | After the score-family midpoint estimates |
+
+Remaining assumptions of `cut_micro_of_sign` are `hsign`, `htrans`, `hsigned`, `htransport`, `hmid`, `hgood`, `h8c` and `hmiddle`. The mixture theorem omits `hmid`. The announced signed and good-event inputs can be applied once the corresponding modules arrive on main.
