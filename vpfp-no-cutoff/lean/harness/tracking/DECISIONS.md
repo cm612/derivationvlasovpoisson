@@ -30,3 +30,10 @@ The comparison with `exp (k*l + j)` takes the integrated `Y_k` inequality and th
 `Y_k(0)` bound for every `k' ≤ n`, not just for one outer label.  This is required by the
 paper's descending induction and makes the H3 inputs explicit; the conclusions remain the
 frozen `eq:exp` and `eq:joint` bounds.
+
+## V4: measurability of the reference transition
+
+`trkV4_RefFlow` requires the terminal position to be `W`-aemeasurable in the fresh noise,
+as in F2.  This is necessary for `trkV4_P` and the first-marginal equation to use genuine
+Bochner expectations.  The flow is still chosen before the particle solution, and its
+agreement with `IsData.γ` is only almost everywhere under `oneLaw`.
