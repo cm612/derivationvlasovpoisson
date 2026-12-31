@@ -257,3 +257,16 @@ open: L still needs the time-zero continuity input discharged and exact uncondit
 open: A2 weak-(1,1), interpolation and duality; X2 component moment, speed, martingales and shared D_* scale.
 changed statements: none; the frozen Statements.lean hash is unchanged.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 21:40 UTC Gate 1
+commit: 3fff77cce92bbadd94808ae48bee46055c906c66
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 156 (without private part 0), constants 2560, theorems 1787, problems 0, without source 0
+  files: 156 finished, 0 open
+  check: PASS
+proved: X2 linear/exponential and real component-tail comparison support, salvaged and independently repaired.
+proved: both new lemmas compile from production source and audit to the three standard axioms.
+open: X2 actual component-size moment conversion, reference speed, martingales and shared D_* packaging.
+open: L time-zero continuity and exact unconditional trkLAll; A2 weak-(1,1), interpolation and duality.
+changed statements: none; no component-moment or D_* completion is claimed.
+questions: none; continue the remaining independent blocks.
