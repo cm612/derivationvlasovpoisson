@@ -1,13 +1,10 @@
 module
 
+public import RieszChaos.ProofsB.SignCore.SgqDefs
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Order.Partition.Finpartition
-public import Mathlib.Data.Real.Basic
 
 @[expose] public section
-
 namespace RieszChaos.ProofsB
-
 open scoped Classical in
 /-- The end points of the edges of `G`. -/
 noncomputable def sgwVerts {V : Type*} [Fintype V] (G : Finset (Sym2 V)) : Finset V :=

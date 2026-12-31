@@ -263,3 +263,9 @@ theorem sgw_forest (ι : Type) [Fintype ι] [DecidableEq ι] (m : ℕ) : ∃ (K 
           C * ∑ T : Finset (Sym2 (ι ⊕ L)), if SgwForest Q K T then ∏ e ∈ T, ω e else 0 := by
   sorry
 ```
+
+## State on 31 December: what is proved, what is assembled
+
+Proved and on main (`ProofsB/SignCore/`): the abstract accounting (`sgq_master`: signed cancellation with the price of the partitions; `sgq_cutoff`), the weights G1–G7 (`sgw_small` … `sgw_price`), the rooted forests (`sgt_root`, `sgt_edges`), the joint chart for positions at the initial time, along predicted paths and along independent paths (`sgt_chart`). `SgmDefs` contains the local coordinates, `SgmInputs` the four analytic inputs which are still asked from the teams, `SgmCDefs` the functions of the configuration which dominate the local integrals.
+
+In work by the chief's writers: `sgt_forest` (integral over the good set of a forest with visits, potentials and links), the change of variables in the varied marks, the smooth potential and the product formula, the domination of the local integral, the assembly `cut_signed_at D` from `sgm_nbhd`, `sgm_data`, `sgm_factor`, `sgm_bad`.

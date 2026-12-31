@@ -129,11 +129,14 @@ lemma continuous_flow_joint_curried {E : Type*} [TopologicalSpace E]
     continuous_fst.fst.prodMk (continuous_fst.snd.prodMk continuous_snd)
   exact h.comp hmap
 
-theorem exists_vlasovCharacteristicFamily_of_strongProfile {α T : ℝ}
+/-- The characteristic representative also solves the clamped vector
+field globally in time. -/
+theorem cut_exists_clamped_characteristic {α T : ℝ}
     {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α) (hf : StrongProfile α T f) :
     ∃ Φ : ℝ → ℝ → Phase → Phase,
       IsVlasovCharacteristicFamily α T f Φ ∧
-        Continuous (fun p : (ℝ × ℝ) × Phase => Φ p.1.1 p.1.2 p.2) := by
+        Continuous (fun p : (ℝ × ℝ) × Phase => Φ p.1.1 p.1.2 p.2) ∧
+        CoulombCutoff.IsTimeDepFlow (CoulombCutoff.vlasovField (flowClampedRieszField α T f)) Φ := by
   let B : C2Profile α T f := hf.toBaseProfile.toC2
   let clampT : ℝ → ℝ := flowClamp T
   let G : ℝ → Pos → Pos := fun t x => rieszField α f (clampT t) x
@@ -214,7 +217,7 @@ theorem exists_vlasovCharacteristicFamily_of_strongProfile {α T : ℝ}
     hφ.continuous_joint hLip
   have hjoint_cont' : Continuous (fun p : (ℝ × ℝ) × Phase => φ p.1.1 p.1.2 p.2) :=
     continuous_flow_joint_curried (φ := φ) hjoint_cont
-  refine ⟨fun t s z => φ t s z, ?_, hjoint_cont'⟩
+  refine ⟨φ, ?_, hjoint_cont', hφ⟩
   refine
     { identity := fun s hs z => hφ.self s z
       composition := fun t ht s hs r hr z =>
@@ -222,5 +225,14 @@ theorem exists_vlasovCharacteristicFamily_of_strongProfile {α T : ℝ}
       contDiffOn := hcont_forward
       contDiffOn_backward := hcont_backward
       deriv := hderiv }
+
+
+theorem exists_vlasovCharacteristicFamily_of_strongProfile {α T : ℝ}
+    {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α) (hf : StrongProfile α T f) :
+    ∃ Φ : ℝ → ℝ → Phase → Phase,
+      IsVlasovCharacteristicFamily α T f Φ ∧
+        Continuous (fun p : (ℝ × ℝ) × Phase => Φ p.1.1 p.1.2 p.2) := by
+  obtain ⟨Φ,hΦ,hC,_⟩ := cut_exists_clamped_characteristic hα hf
+  exact ⟨Φ,hΦ,hC⟩
 
 end RieszChaos.ProofsB

@@ -1,14 +1,24 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.Partition.Finpartition
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+
+/-! # Accounting for successive adjoints, abstract form (TeX L1786–1822)
+
+A block is an index `e : ι` with coordinates `κ`. `W E` is the weight of the
+connected graphs which join all the blocks of `E`. The class `SgqCl` contains
+the functions attached to the blocks `E`: a derivative in a mark of the block
+`k` attaches `k`. `P` is the space of all parameters (number of particles, time,
+frozen marks), so all constants are uniform in `P`. -/
 
 @[expose] public section
-
 namespace RieszChaos.ProofsB
-
-open scoped ContDiff
+open Set
 
 variable {ι κ P : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 

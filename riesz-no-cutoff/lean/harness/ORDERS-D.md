@@ -90,3 +90,22 @@ Two writers on S-2, one on each of the others; S-1 first. E-5 (integral of the w
 ## 2026-12-30 23:47 UTC — S-1 is reduced
 
 The combinatorics of the weights is taken by the chief's writers: see the last section of `PLAN-SIGN-CORE.md` (`sgwAn`, `sgwBlock`, G1–G6). Of **S-1** you keep only: the definition of ω on Sym2 (ι ⊕ L), its bounds 0 ≤ ω ≤ 1 and row sums ≤ N^-c for large N on the good neighbourhood, and comparability within the radius δ. **S-2** has the target ‖∂_A Ẑ_p‖ ≤ C · `sgwAn ω m (insert p A)` (scaled coordinates), by induction on the updates with G3 and G4. Copy the definitions literally into `ProofsB/SignCore/SgwDefs.lean`; use G1–G4 as named hypotheses until they are on main. If you already have equivalent lemmas of your own, keep them and report.
+
+## 2026-12-31 00:23 UTC — exact targets for the analytic half of `lemma_sign`
+
+On main since this entry, in `ProofsB/SignCore/`: the whole abstract half, proved. `Sgq1`–`Sgq9` (accounting; `sgq_inverse_bound` in `Sgq6`, `sgq_master` in `Sgq9`), `SgqCut` (`sgq_cutoff`), `Sgw1`–`Sgw7` (weights: `sgw_small`, `sgw_mono`, `sgw_mul`, `sgw_step`, `sgw_hull`, `sgw_forest`, `sgw_price`), and the definitions `SgqDefs`, `SgwDefs`, `SgtDefs`, `SgmDefs`, `SgmInputs`. Delete your copies of the definitions and import these.
+
+**`SgmInputs.lean` fixes the interface.** The final assembly, the integral over the good set, the change of variables and the potential are now all with the chief's writers (prefixes `Sgm`, `Sgt`: do not use them). What is asked from outside is exactly four statements for every `D : CutTrial`, in the notation of `SgmDefs` (local coordinates `SgmX r = Fin r × (Fin 3 ⊕ Fin 3) → ℝ`, parameters `SgmPar`):
+
+| Statement | Content | Who |
+|---|---|---|
+| `sgm_nbhd D` | near the strict good set (constant 1/2, marks < N^δ₀/2) one is in `cut_tri_good_marks`, and the contracted link weights are in [0,1] with row sums ≤ N^-κ (your S-1) | **Team D** |
+| `sgm_data D` | `SgqData` for the differential of the endpoint map and the logarithm of the density (your S-2, S-3) | **Team D** |
+| `sgm_factor D` | `SgqFactor` for the differences of the symbol (your S-4) | Team E when it restarts; Team D if it has a free writer before |
+| `sgm_bad D` | integrability, and everything outside the strict good set is ≤ N^-A | Team E when it restarts |
+
+- **S-5 (cut-off) is done** (`sgq_cutoff`): stop it if you have begun it.
+- `BaseProfile` is not available for a general trial. Use `cut_path_trial D : SgcPath D.α D.T D.g` and Team C's files `Cut/Path*.lean`.
+- The weight is `sgmW κ m = sgqHull (sgwBlock (sgmW₀ κ) m)`: a derivative bound by a sum over connected edge sets (your S-2 target, `sgwAn`) gives a bound by `sgmW` for m large.
+- The derivative bound of the predicted paths (S-2) is used by `sgm_data` **and** `sgm_factor`: push it first, with its statement in the report as soon as it is fixed.
+- If one of these statements is false or too weak for you, write it in the report at once with the repair; they are not frozen.
