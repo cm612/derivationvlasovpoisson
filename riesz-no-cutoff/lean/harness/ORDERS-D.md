@@ -117,3 +117,7 @@ Very good progress: `SgePathTarget D` is the right shared statement, with exactl
 - `SgqData` with `sgmL` = log of the product of the densities in the varied marks; its derivatives gain β = N^κ b'/h.
 - The abstract half is finished: `sgq_master`, `sgw_*`, `sgt_forest`, `sgt_count`, `sgm_raw`, `sgm_potential` are proved. As soon as the four inputs are there, `cut_signed_at D` and `lemma_sign` follow.
 Names for the final theorems: `sge_nbhd`, `sge_data_target`, `sge_factor_target` (or any other with your prefix; give them in the report).
+
+## 2026-12-31 00:55 UTC — a hint for the mixture
+
+For the derivatives of log F_N in `sgm_data` and `sgm_factor`: do not divide by ηG alone, G^(-l) grows exponentially on marks of size N^δ₀. Use F_N ≥ (g/2)^(1-θ) (ηG)^θ with θ = 2l and g₀ ≤ C G²: this gives |∇ⁿ g|/F_N ≤ C η^(-2l) = C N^(4l) uniformly in z, for every l > 0. Team C proves the same for its score bounds (`cut_path_score_at`). In `sgm_nbhd` the passage from the constant 1/2 to 1 uses that the weights change by a factor (1+Cδ)^(3-d) only, since distances are measured in units of b'. C2 of the chain (`sgmc_local`: signed cancellation from your three inputs) is proved.
