@@ -231,3 +231,16 @@ open: X2 component-size moment, reference speed, martingales and shared D_* pack
 open: A2 weak-(1,1), interpolation and duality; L force-tail/lower bound.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 21:16 UTC Gate 1
+commit: 17accd652521e66199739fc24127fdde4b1007cf
+check.sh: PASS (last lines)
+  modules 153 (without private part 0), constants 2533, theorems 1761, problems 0, without source 0
+  files: 153 finished, 0 open
+  check: PASS
+proved: L force-tail, unique-neighbour, fraction and conditional Lp lower bounds, plus nested telescoping.
+proved: all 87 new L proofs compile and audit to the three standard axioms.
+open: L TrackLowerClaim still needs its infinite 3/2 moment and the time-zero continuity input discharged.
+open: A2 weak-(1,1), interpolation and duality; X2 component moment, speed, martingales and shared D_* scale.
+changed statements: none.
+questions: none; continue the remaining independent blocks.
