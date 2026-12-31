@@ -304,3 +304,7 @@ Closed and audited: the independent path at each mark, derivative bounds under t
 
 Both S-2 and S-3 need a constant chosen before N and the radius l. In S5/ForceDeriv the current `scaledPredictionQ_iteratedFDeriv_bound` and `WBu_predictionQ_uniform` choose it after N and l. These statements are true but do not give the required uniformity. I am extracting the uniform constants from the proofs, in new SgeForce files. No change requested to the shared statements. The direct positive-order Jacobian criterion with Q6, the two orientations of contracted links, the hull product and lower bounds, and the elementary scale bounds are now proved.
 S-4 retained per the 00:30 assignment. Target names sge_nbhd, sge_data_target and sge_factor_target.
+
+### 00:40 UTC — uniform force constants closed
+
+`SgeForceUniform.sge_force_uniform` is proved and audited. It has exactly the bound of `scaledPredictionQ_iteratedFDeriv_bound`, now with ∀ k ≥ 1, ∃ C ≥ 0, ∀ N ≥ 1, ∀ 0 < l ≤ h, ∀ p. This resolves the uniformity issue for both consumers. The proof follows the S5 chain from the radial and velocity scalar derivatives through the weighted cutoff and exterior estimates. No raised heartbeats. The path iteration with supplied time jets and comparison bounds is proved in `SgePathIteration`. The determinant rate under the geometric and limit hypotheses, the 3/2 majorant comparison and the mark-bracket transfer are proved.
