@@ -7391,3 +7391,9 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Proof: stationary induction gives tested-path closeness for all iterates and final-background closeness; coarse b/b′ rescaling gives `1/(4(p+1))` closeness, from which `M≤9M_ind`, `3/4≤B/B_ind≤5/4` and `Yclose≤B_ind/4` follow. It assumes `SgcPath`, as allowed by the CutTrial/SgcPath interface, not an arbitrary-flow extension.
 - Checks: restored 19 missing upstream modules from current source, rebuilt the two new modules and then production; all six declarations print exactly `[propext, Classical.choice, Quot.sound]`. No sorry/custom axioms/native_decide/heartbeat overrides; both files <450 lines; `harness/clash.py` clean.
 - ORDERS 00:55 confirms the endpoint issue: background/tested **step identities are false for a bare IndependentVlasovFlow** and must be proved with the `D.clamped` hypothesis. The conditional recurrence theorems need no statement change. Background comparison and the two clamped identities remain open.
+
+
+## 2026-12-31 — B-II continuation `smyavehl7` started
+
+- Eight members, 1200 shared calls, 300 minutes. Remaining targets: `M7BackgroundStepComparison` under `SgcPath`, and `M7BackgroundStepIdentity`/`M7TestedStepIdentity` with the exact clamped-flow hypothesis of every CutTrial. No arbitrary-flow identity claim is permitted.
+- Reuses the integrated tested comparison and recovered Ts/integral-update/config-differentiability sources. Final goal is to instantiate the accepted recurrence packages without changing their statements. Small targeted builds only because of quota; B-III m1 and B-I `mix_good_const` continue independently.
