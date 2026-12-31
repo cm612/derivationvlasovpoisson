@@ -1007,3 +1007,10 @@ What remains for you is `cut_transport_at D`. Runs in progress (B-II `smyavehl7`
 If B-III runs out of budget again: integrate every single target which passes (m1, each m3 field, m4, m5 separately), not only the package, and write in REPORTS.md which are open, so that others can take them.
 **Location of files:** your seven modules `M6*Uniform.lean` in the root of `lean/` are moved to `RieszChaos/ProofsB/M6Uniform/` (modules `RieszChaos.ProofsB.M6Uniform.M6…`) in the next batch. Never put a module outside `RieszChaos/`. Files longer than 450 lines: split them when you touch them next.
 Imports: files in `ProofsB/` must not import `Estimates.Sign`, `Estimates.Micro`, `Main.Theorem*` or `Variants.ZeroDensity`; use `Estimates.SignFacts`, `Main.OverlapError`, `Variants.ZeroDensityDefs`, `Variants.ZeroDensityObjects`.
+
+## 2026-12-31 02:57 UTC — five fields and the background identity accepted
+
+Very good. Both are in the next batch, being built and audited now.
+- **Only `M7TestedStepIdentity` is left for you.** One writer of the chief works on it independently (prefix `idnb_`, by joint C¹ regularity on ℝ × ℝ × Config N and the operator as a directional derivative); whichever is finished first is used. Push at once when it compiles.
+- The sixth field `m5_m6_good_bound` is being finished by the chief's writers for all trials (two-law version of your `M7Score` chain). Not yours, not Team D's.
+- After the tested identity: instantiate `cut_transcost_input` for the score (`M7FinalInstantiation`), nothing else. Then stop, with a last report.

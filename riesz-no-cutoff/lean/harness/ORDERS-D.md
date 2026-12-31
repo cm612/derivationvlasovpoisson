@@ -144,3 +144,12 @@ No commit has arrived from you since the last entry, so the chief's writers have
 3. The complement {|z_i| > N^δ or |z_j| > N^δ} has probability smaller than every power of N; Cauchy–Schwarz with a crude polynomial second moment of LT on the good event. It is absorbed by the term N^η · transcostBound (which is ≥ a fixed negative power of N). Team B needs the same second moment for `m4_bad_bound` (REPORTS.md, last entries): share it.
 4. The two step identities still being proved by Team B are named hypotheses, as in the last entry.
 If you have already written other parts with the prefix `Ctg`, push them and list the statements in REPORTS-D.md: I shall use whichever is finished first, nothing is lost.
+
+## 2026-12-31 02:57 UTC — the transport job is taken over; new job: independent audit of the statements of Part B
+
+No commit has arrived since 01:19, so **the chief's writers have taken the symbol trials too** (they are half finished). Do not start `Ctg` or `Cts`; if you have unpushed files on this, push them and list the statements.
+**New job, only you do it: compare every public statement of Part B with the manuscript** `riesz-no-cutoff/Coulomb-subcritical-rev1.tex` (not `Riesz.tex`). Files: `Setting/`, `Estimates/`, `Main/`, `Variants/`, the statements added in `ProofsB/VarSup`, `VarCor`, `VarConc`, `DenseData`, and the list `harness/PLAN-ADDED.md`.
+1. One row per theorem, lemma, corollary, proposition and remark of the TeX with a mathematical claim: line numbers, Lean name, verdict (faithful / stronger / weaker / different / absent), and for the last three the exact difference in one sentence.
+2. Unfold the definitions down to Mathlib: laws, marginals, total variation, the distance of the process law, the Gaussian, the exponents and thresholds, order of quantifiers, uniformity in s, t, k, vacuous hypotheses, division by zero conventions, N = 0.
+3. Each writer reads one section; a second writer who has not seen the first verdict reads the same section; the coordinator resolves the differences.
+4. Result in `harness/STATEMENT-AUDIT-D.md`, with a short list on top of what deserves a repair. No change of statements; small missing consequences (a corollary of what is proved) may be proved at once in `Variants/`, prefix `Std`.
