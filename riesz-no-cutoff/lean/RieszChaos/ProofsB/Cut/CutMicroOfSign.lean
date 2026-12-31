@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.SymNineClose
 public import RieszChaos.ProofsB.Cut.MixShiftAll
 public import RieszChaos.ProofsB.Cut.OuterMixStage
 public import RieszChaos.ProofsB.Cut.OuterAnnulusMixTriple
@@ -203,7 +204,6 @@ theorem cut_micro_of_sign
     (hsign : cut_sign_input) (htrans : cut_transcost_input)
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
-    (hmid : cut_symbol_mid_truncated)
     (hgood : cut_forest_mixture cut_mix_good_at) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed : cut_signed_rows := fun D => Classical.byCases
@@ -221,7 +221,7 @@ theorem cut_micro_of_sign
   · intro T f hf S hS
     exact hc (F := fun _ => f) (Or.inl ⟨f,hf,fun _ => rfl⟩) S hS
   · intro T f hf hp a ha S hS
-    obtain ⟨P,hm,ht,hb,hq,hi,he,hl⟩ := cut_symbol_end (cut_symbol_mid_of_truncated hmid) clipped h8b hf hp a ha S hS
+    obtain ⟨P,hm,ht,hb,hq,hi,he,hl⟩ := cut_symbol_end (cut_symbol_mid_of_truncated cut_sym_mid_closed) clipped h8b hf hp a ha S hS
     refine ⟨P,hm,ht,hb,hq,hi,fun ε hε => ?_,hl⟩
     obtain ⟨C,hC,H⟩ := he ε hε
     refine ⟨C,hC,H.mono fun N hN => sSup_le ?_⟩
