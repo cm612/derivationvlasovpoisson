@@ -365,3 +365,43 @@ sge_mix_initial gives positivity, smoothness and relative jets of every order wi
 ### 01:18 UTC — I2 closed
 
 Import RieszChaos.ProofsB.SignCore.SgeDataFinal for sge_data_target (D : CutTrial) : sgm_data D. There are no additional hypotheses. The initial relative bound, relative_partition_log_N from VarSup.PicardAffine and the characteristic jet estimates give sge_factor_trial_log in all regimes. We use this bound for sgmL on the varied marks. The endpoint criterion uses S-2 on a doubled neighbourhood. No Estimates.Micro import is needed.
+
+## 2026-12-31 01:19 UTC — Team D analytic inputs complete
+
+Import `RieszChaos.ProofsB.SignCore.SgeFinal`. In namespace `RieszChaos.ProofsB` the exact results for any `D : CutTrial` are
+
+```lean
+sge_nbhd D          : sgm_nbhd D
+sge_path_target D   : SgePathTarget D
+sge_data_target D   : sgm_data D
+sge_factor_target D : sgm_factor D
+sge_trial_inputs D  : sgm_nbhd D ∧ sgm_data D ∧ sgm_factor D
+```
+
+No auxiliary hypotheses remain on these theorems. All 162 Sge modules built together (20318 jobs). All 298 theorems and lemmas, including private ones, have matching axiom checks. All 309 printouts, including repeat checks and definitions, give only propext, Classical.choice and Quot.sound. No TeX contradiction found. The final import closure avoids Estimates.Micro and the headline Main theorems. The only direct import of Estimates.Sign in the closure is the existing SwiMin file as noted above.
+
+| Job | Status | Result or remaining input |
+|---|---|---|
+| D-1 | Closed | zsb_kernel_limit |
+| D-2 | Closed | zsb_backward |
+| D-3 | Cancelled by chief | No shell hypothesis |
+| D-4 | Assigned to the chief | ZsbPairs |
+| D-5 | Closed | zsb_clt |
+| D-6 | Closed | zst_projection_mixture |
+| TV, contiguity, empirical process | Conditional | ZsbPairs and ZsbCutSubcritical |
+| Overlap | Conditional | ZsbCutCoulomb |
+| S-1 | Closed | sge_nbhd |
+| S-2 | Closed | sge_path_target |
+| S-3 | Closed | sge_data_target |
+| S-4 | Closed | sge_factor_target |
+| S-5 | Closed by chief | sgq_cutoff |
+
+The generic zsb_corollary takes ZsbKernelLimit, ZsbBackward, ZsbPairs, ZsbCLT, ZsbProjection, ZsbCutCoulomb and ZsbCutSubcritical. In zsb_corollary_reduced only ZsbPairs (chief), ZsbCutCoulomb and ZsbCutSubcritical (Team C) remain. The chief reserves the final frozen applications. The good-event input sgm_bad is assigned to Team E and the final signed assembly to the chief. No open Team D lemma remains under the 00:55 orders.
+
+Complete local maxHeartbeats inventory for Sge files, all scoped with in
+
+- 400000 in SgePathCompare and SgeWeightForce
+- 500000 in SgeCollapseSum, SgeDetLocal and SgeDetPathStep
+- 600000 in SgeStepInputs
+- 700000 in SgeStepUpdate
+- 790000 in SgeDetContract, SgeDetGood, SgeDetIntegral, SgeDetJacStep, SgeDetLimit, SgeDetLocal and SgeDetMargin
