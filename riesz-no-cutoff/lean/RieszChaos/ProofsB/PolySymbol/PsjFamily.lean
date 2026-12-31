@@ -83,7 +83,6 @@ theorem psj_symbol_of_clipped (h8a : cut_E8a) {T : ℝ} {f : ℝ → Phase → �
     cut_mix_trial hα hf.hT (zsb_cut_mixture hα hf hE) (zlgPhi_spec hα hf).2 hχ
       (row := scalesRowCoulomb) (Or.inr rfl) (by norm_num [scalesRowCoulomb]) hS
   have hT := hf.hT
-  clear hE hf
   subst hDT hDg hDχ hDS
   obtain ⟨R,hR₁,hRj,_,hfull⟩ := pse_joint_radius D₀ hm ha hχ
   let b := fun N => mthree_truncated_symbol D₀.χ (R N) a
