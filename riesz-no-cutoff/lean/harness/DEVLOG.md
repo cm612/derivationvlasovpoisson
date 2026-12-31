@@ -103,3 +103,9 @@ Merged: main team, Team B (to c4b09422), Team C (to 075d3e8b), dots W1, W2, P. T
 `Soft/TheoremSoft.lean` now takes its proof from `ProofsB/SoftReverse`: `sfc_theorem_soft_of_dynamics` (SfcFinal) reduces the theorem to `SfcDynamics`, and `sdz_dynamics` (SdzFinal) proves `SfcDynamics` without hypotheses. The statement is unchanged; the docstrings no longer call it open.
 Inputs of `sdz_dynamics`: uniform L² bound of the likelihood error on [0,T] (Sds*, Sde7*), its measurability in time (Sdme*), the forward estimates (Sdwf*, Sdwr*), absence of early stopping and tails (Sdsb*, Sdvd*), comparison of the regularised with the limiting profile (Sdpg*).
 Open: `lemma_sign`, `lemma_micro_subcritical` (only α ≥ 9-√51), `lemma_micro_coulomb`, `lemma_micro_symbol`, `corollary_zero_{tv,contiguity,process,overlap}`.
+
+## 2026-12-31: mixture time-square single-proof module-size exception
+`ProofsB/S3/MixGoodTime.lean` is 535 lines and contains the single long proof `mix_time_sq_fixed`. The reviewed proof is preserved verbatim rather than restructured during integration; the other 31 `MixGood*` modules are below 450 lines. Heartbeat overrides in the package are declaration-local and at most 700000.
+
+## 2026-12-31: positive-profile score single-proof module-size exceptions
+Three modules in the 68-module `M7ScoreFinal` dependency closure exceed 450 lines and are preserved verbatim rather than restructured during integration: `ProofsB/M7Score/Pair/S11PairCore01.lean` (737 lines, single theorem `m7sc_transcost_pair_eventually`), `M6RowBackgroundUniform.lean` (614 lines, main theorem `m6_row_background_proved` with one helper), and `ProofsB/M7RowFibre/S11/Weighted/WeightedLintegral.lean` (453 lines, `m7rf_lintegral_fiberGoodSingle_kernel_le`). The other 65 closure modules are below 450 lines. Heartbeat overrides are declaration-local and below 800000.

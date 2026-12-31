@@ -7341,3 +7341,67 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - **B-III `smyaqmmil`:** `m1_good_meas`, both m3 LT fields, `m4_bad_bound`, `m5_tail_bound` for general D (2 members, 1200 calls, 300 minutes). Uses `mix_good_row` as a named hypothesis; repairs rejected m4 with the fixed-power crude bound and `A>2k+200`, not a K_N-form.
 - **B-IV `smyaqmml4`:** positive-profile `M7ScoreCutFields`/`cut_transcost_input` and general-D `m5_m6_good_bound` (2 members, 1200 calls, 300 minutes). Uses the two B-II step predicates as named hypotheses; repairs the rejected uniform-symbol approach with the phase-truncated `K_N` estimate and no F/g density ratio.
 - All runs started in parallel. Each run verifies, integrates, reports and immediately starts its next remaining step until its target is closed or a written mathematical obstruction exists. Frozen statements unchanged, no sorry, only standard axioms, no work on lemma_sign or E1–E9. `main` is merged at `0be3d048`; `harness/clash.py` is clean.
+
+
+## 2026-12-31 — B-II `smyaqmmgh` ended: conditional background and tested recurrence support integrated
+
+- Code `9fe82539ddaeecb9691672017cd7f83c34c04ea9`: 13 `ProofsB/S11Migrate/M7` modules and two root exports. Accepted m1's background and m2's tested packages after independent clean rebuilds and production builds. `m7BackgroundSteps_eventually` and `m7TestedSteps_eventually` give `M7*Steps 2 K` on `PredictionGoodRow 1`, eventually in N and uniformly in `s∈[0,T]`, for K above their explicit `18*Cq` thresholds.
+- **Conditional, not unconditional B-II closure.** Background still requires `M7BackgroundStepIdentity` (successor velocity/position identities and continuity) and `M7BackgroundStepComparison`; tested still requires `M7TestedStepIdentity` (successor identities and interval integrability) and `M7TestedStepComparison`. The comparison inputs are the exact `M≤9M_ind`, radius `3/4≤B/B_ind≤5/4`, and `Yclose≤B_ind/4` statements. No positivity, score, BaseProfile or small-N hypothesis is hidden.
+- Proved support includes the N-independent split derivative constants/bounds, diagonal-inclusive boundary estimates, coefficient measurability/integrability, pointwise and integrated forcing bounds, `B*(J^K)` algebra, one-step inequalities and K-monotonicity. Frozen `signBPrime`/`signB`, `predictionJK K`, c=2 and zero-remainder statements are unchanged.
+- Checks: all 37 exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`; no sorry/custom axioms/native_decide/unsafe/blanket import. One declaration-local heartbeat 400000; every file <450 lines. Joint production import and `harness/clash.py` are clean; declaration bodies differ from the reviewed sources only in import qualification. Targeted production rebuild also passed after merging `main` `b4e291206`.
+- **Full-root build not completed:** repeated `lake build RieszChaos` attempts failed with system error 122 / `failed to create file` while writing Mathlib dependency artifacts (disk quota), not with a source error. One old 1.3GB scratch review build cache was reclaimed; dependency artifacts and member sources were not deleted. The targeted production builds and audits above are the completed checks.
+- Next B-II work is the four named analytic inputs, then instantiation of the two recurrence packages. B-I/B-III/B-IV continue independently. The new ORDERS 00:23 extension of B-I to `mix_good_const` for every `c>0` is noted; it does not change B-II.
+
+
+## 2026-12-31 — B-II analytic follow-up `smyatxjqm` started
+
+- Eight members, 1200 shared calls, 300 minutes. Targets are the exact `M7BackgroundStepIdentity`, `M7BackgroundStepComparison`, `M7TestedStepIdentity`, and `M7TestedStepComparison` left open by `9fe82539d`; successor differentiation, SgcPath comparison adapters, shared FTC/integrability infrastructure, and independent statement/counterexample audit are separated by direction.
+- No further conditional restatement counts as closure. Small direct targeted builds only because of the active EDQUOT condition; no full-root or Mathlib rebuilds. B-I/B-III/B-IV continue; ORDERS 00:23's arbitrary-constant `mix_good_const` belongs to B-I, not this run.
+
+
+## 2026-12-31 — B-I `smyaqmme3` ended: `mix_good_row` and law/centring/decay adapters integrated
+
+- Code `22a1abe10cee6ce847d44d9d876058dadbe093d3`: 32 `MixGood*` modules and ten additional `MixAdapters` modules, with root exports. `RieszChaos.ProofsB.mix_good_row` proves, for every `D : CutTrial` and `A>0`, eventually in N and uniformly in `s∈[0,D.T]`, the exact one-row bad-event bound `≤N^{-A}` under `D.F N`.
+- The mixture branch constructs uniform transport, rapid/Gaussian/velocity decay, spatial-density, moment, visit, cap and concentration inputs with constants before `∀ᶠN`. The law `F N` and profile `g` stay separate; the centring shift uses the exact convex measure decomposition and `η_N≤N^{-2}`, not total variation. Profile and mixture regime branches are both covered without fixing the old mixture-arm arity.
+- Adapter scope: `MixLawBounds` plus flat-field/flow growth, probability/mass/integrability, forward/backward transport, mean-shift, flat-bias, law-separated H-pair mean, force and centred-force second moments, and Taylor estimates. The three base adapter files are byte-identical to m1's snapshot and are not duplicated.
+- Checks: all 42 modules rebuilt in current production with both strict options. The full 125-declaration package audit is byte-identical to the independently rebuilt audit; all 33 additional adapter declarations also print exactly `[propext, Classical.choice, Quot.sound]`. Exact target application and `harness/clash.py` pass; expanded production+B-I full-name scan has 0 collisions. No sorry/custom axioms/native_decide/blanket imports; heartbeat overrides ≤700000. `MixGoodTime.lean` is a documented 535-line single-proof exception; all other modules <450 lines.
+- An initial member-image mixture exposed stale pre/post-refactor profile artifacts; it was not used for acceptance or production. The accepted checks above are current-production-only. Generated caches (not sources/reports) from already ended runs were reclaimed during quota cleanup. No full-root build was run in this cycle; targeted production builds are the completed verification.
+- The newer ORDERS 00:23 `mix_good_const` target for every `c>0` is still open and is the next B-I step. B-III m2's m4/m5 submission was rejected for the same old three-conjunct regime pattern in five supporting files; it is being repaired and is not integrated.
+
+
+## 2026-12-31 — B-I arbitrary-constant follow-up `smyauq75d` started
+
+- Eight members, 1200 shared calls, 300 minutes. Target: exact `mix_good_const` for every fixed `c>0` and `A>0`, eventually in N and uniformly in `s∈[0,D.T]`, plus the c=1 compatibility wrapper. The accepted 42-module law/adapter library is reused; fixed-c losses must be absorbed by the existing N^κ margins, with no stronger trial hypotheses or c restriction.
+- Small targeted builds only. B-III m2 is repairing the rejected old-regime destructuring and resubmitting its m4/m5 chain; B-II analytic inputs and B-IV remain active independently.
+
+
+## 2026-12-31 — B-IV `smyaqmml4` ended: conditional positive-profile score package integrated
+
+- Code `c3c30ee87a7df297ac2a413b076a44b2fe9a4fb0`: the 68-module dependency closure of `M7ScoreFinal`, including seven `M6*Uniform` root modules, one-row fibre support, corrected JK-trpred comparison, uniform score-input assembly and pair/good bounds. Fourteen unused auxiliary sources from the 82-module review were not integrated.
+- `S11.m7sc_score_cutFields` constructs the exact `M7ScoreCutFields`; `m7sc_cut_transcost_input` gives the fixed-data `cut_transcost_input` conclusion via the existing production closing theorem. **Conditional scope:** the named B-II background/tested step inputs remain hypotheses, as do `hIntLT`, `hIIntLT` and `hBad` (the separate B-III LT/bad fields). The tiny and good bounds are proved here. No unconditional `cut_transport_at` is claimed.
+- Proved support includes the zero-offset and closed-Icc one-row fibre estimates, `m7TrpredRHSJK` comparison to legacy soft+bare errors with fixed `Ctr`, uniform row_mean/background/source/bare/soft/tiny fields, and the repaired pair assembly.
+- Checks: all 82 submitted modules rebuilt during review, then the exact 68-module production closure rebuilt with both strict options. All 220 closure declarations print exactly `[propext, Classical.choice, Quot.sound]` (242 across the full review set); eight principal results were audited separately. `harness/clash.py` and an independent full-name scan are clean. No sorry/custom axioms/native_decide/blanket imports; heartbeat overrides are declaration-local and <800000.
+- Three single-proof size exceptions are documented in DEVLOG (737, 614 and 453 lines); the other 65 closure modules are <450 lines. No full-root build was run; targeted production compilation and audits are the completed checks.
+- B-II `smyatxjqm` ended without an accepted submission. Its board contains a promising tested-comparison proof, reusable Ts/integral-update infrastructure and an endpoint-extension issue; these are artifacts for independent triage, not accepted results. B-III m2 ended after its rejection without a corrected resubmission; B-III m1 and B-I `mix_good_const` remain active.
+
+
+## 2026-12-31 — B-II tested comparison recovered and CLOSED under `SgcPath`
+
+- Code `45e2324724de3aaa7a900ae3285c1f50b923cadf`: independently reviewed and integrated `M7TestedCloseness` and `M7TestedComparison` from the ended `smyatxjqm` artifacts. `m7TestedStepComparison_eventually` proves the exact comparison predicate eventually in N, uniformly in `s∈[0,T]`, on `PredictionGoodRow 1`, for every iterate, every relevant pair and also `i=j`.
+- Proof: stationary induction gives tested-path closeness for all iterates and final-background closeness; coarse b/b′ rescaling gives `1/(4(p+1))` closeness, from which `M≤9M_ind`, `3/4≤B/B_ind≤5/4` and `Yclose≤B_ind/4` follow. It assumes `SgcPath`, as allowed by the CutTrial/SgcPath interface, not an arbitrary-flow extension.
+- Checks: restored 19 missing upstream modules from current source, rebuilt the two new modules and then production; all six declarations print exactly `[propext, Classical.choice, Quot.sound]`. No sorry/custom axioms/native_decide/heartbeat overrides; both files <450 lines; `harness/clash.py` clean.
+- ORDERS 00:55 confirms the endpoint issue: background/tested **step identities are false for a bare IndependentVlasovFlow** and must be proved with the `D.clamped` hypothesis. The conditional recurrence theorems need no statement change. Background comparison and the two clamped identities remain open.
+
+
+## 2026-12-31 — B-II continuation `smyavehl7` started
+
+- Eight members, 1200 shared calls, 300 minutes. Remaining targets: `M7BackgroundStepComparison` under `SgcPath`, and `M7BackgroundStepIdentity`/`M7TestedStepIdentity` with the exact clamped-flow hypothesis of every CutTrial. No arbitrary-flow identity claim is permitted.
+- Reuses the integrated tested comparison and recovered Ts/integral-update/config-differentiability sources. Final goal is to instantiate the accepted recurrence packages without changing their statements. Small targeted builds only because of quota; B-III m1 and B-I `mix_good_const` continue independently.
+
+
+## 2026-12-31 — B-I `smyauq75d` ended: `mix_good_const` CLOSED
+
+- Code `24cfc1611a3c15970ab2e8e6f95366a6a143bd89`: 11 `MixGoodConst*` modules and root exports. `RieszChaos.ProofsB.mix_good_const` proves the exact arbitrary-`c>0`, arbitrary-`A>0` bound eventually in N and uniformly in `s∈[0,D.T]`; `mix_good_row_compat` recovers the accepted c=1 statement.
+- Both regimes are covered. The proof scales every target to `lam*predictionTarget`, generalizes all eventual cond/mix-bias, Bernstein/deviation and deterministic assembly statements, and uses `d/lam` in the existing positive-gap estimates. Fixed-c losses are absorbed by the N^κ margins; the exponential rate remains `exp(-N^predDelta)`. No total variation, c restriction or stronger trial hypothesis is used.
+- Checks: all 11 modules rebuilt independently and in production with both strict options; all 32 exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`. No sorry/custom axioms/native_decide/unsafe/blanket imports; only declaration-local heartbeat 600000; every file <450 lines; production collision scan clean. The all-N measurability/product-law toolkit treats N=0 correctly. No full-root build was run; targeted production builds and audits are the completed checks.
+- B-III `smyaqmmil` exhausted its 1200-call budget. Both m1 and m2 submissions were rejected because supporting files still used the obsolete three-conjunct mixture-regime pattern; neither is integrated. Their five targets (m1_good_meas, two m3 fields, m4_bad_bound, m5_tail_bound) require a corrected continuation, using `mix_good_row`/`mix_good_const` now available.

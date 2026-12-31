@@ -54,6 +54,12 @@ public import RieszChaos.ProofsB.S2.S2Shift
 public import RieszChaos.ProofsB.S3.GoodInputsS2
 public import RieszChaos.ProofsB.S3.GoodRowMain
 public import RieszChaos.ProofsB.S3.GoodRowUniform
+public import RieszChaos.ProofsB.S3.MixGoodMain
+public import RieszChaos.ProofsB.S3.MixGoodConstMain
+public import RieszChaos.ProofsB.S3.MixGoodConstMeas
+public import RieszChaos.ProofsB.S3.MixAdapters.MixSummary
+public import RieszChaos.ProofsB.S3.MixAdapters.MixMoments
+public import RieszChaos.ProofsB.S3.MixAdapters.MixForceVariance
 public import RieszChaos.ProofsB.S4.S4Statements
 public import RieszChaos.ProofsB.S4.S4GoodMeas
 public import RieszChaos.ProofsB.S5.S5Induction
@@ -128,6 +134,10 @@ public import RieszChaos.ProofsB.S11.OneRow.OneRowBadBound
 public import RieszChaos.ProofsB.S11.OneRow.OneRowTranscostSplit
 public import RieszChaos.ProofsB.CutAssembly.CutTransportInput
 public import RieszChaos.ProofsB.S11Migrate.M7.M7Main
+public import RieszChaos.ProofsB.M7Score.M7ScoreFinal
+public import RieszChaos.ProofsB.S11Migrate.M7.M7BackgroundFinal
+public import RieszChaos.ProofsB.S11Migrate.M7.M7TestedMain
+public import RieszChaos.ProofsB.S11Migrate.M7.M7TestedComparison
 public import RieszChaos.ProofsB.S11.M2.M2BareDecomp
 public import RieszChaos.ProofsB.S11.M2.M2RowBackgroundClosed
 public import RieszChaos.ProofsB.S11.GoodComplement.AlphaBound
