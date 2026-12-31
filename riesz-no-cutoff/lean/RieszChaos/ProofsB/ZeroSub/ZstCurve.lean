@@ -7,7 +7,6 @@ public import RieszChaos.ProofsB.ZeroSub.ZstChain
 public import RieszChaos.ProofsB.ZeroSub.ZstDysonProjection
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.VarSup.ProcessFieldPath
-public import RieszChaos.Main.TheoremProcess
 
 @[expose] public section
 
