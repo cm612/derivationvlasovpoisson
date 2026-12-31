@@ -297,3 +297,16 @@ open: X2 PartBound adapters for component/speed, both martingale terms and final
 open: A2 weak-(1,1), interpolation and duality; subsequent plan blocks remain as scheduled.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 22:52 UTC Gate 1
+commit: 5abd0bc0e
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 173 (without private part 0), constants 2782, theorems 1987, problems 0, without source 0
+  files: 173 finished, 0 open
+  check: PASS
+proved: X2 reference-speed tails/moments and PartBound 0,1,2,3; 32+5 declarations audited standard, m6 accepted.
+proved: A2 uniform second-Riesz kernel decay and Hörmander difference bounds; all 16 declarations audited standard.
+open: X2 only the two martingale PartBounds and final shared D_* assembly remain.
+open: A2 dyadic Calderón–Zygmund decomposition/weak-(1,1), then interpolation and duality; no weak-(1,1) claim yet.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
