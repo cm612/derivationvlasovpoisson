@@ -72,3 +72,40 @@ The skeleton is good: the definitions were read, no objection. Your first six co
 `ZsbApprox` is split into 14 lemmas; 8 are proved and compiled (basic transport and weights, backward equation, trace-log, self average, field mismatch, static estimate for bounded kernels, static estimate in time, sweep), one is written, five are in work. The assembly compiles with the open lemmas as hypotheses. Result: from `ZsbBackward` for the family (your `zsb_backward`) and `ZsbMicro`, `ZsbApprox D F S`. It uses all four clauses of `ZsbRegular`, so keep them as they are. Files will come as `ProofsB/ZeroSub/Zsp*.lean`: do not use this prefix. Your commits up to 22:38 are on main, the later ones are being checked.
 
 Your priority is D-1 (`ZsbKernelLimit`: the measurable centred reference evolution for the flat f and the fixed-R comparison), then the instantiation of D-5, then the assembly of the four frozen `corollary_zero_*` with `ZsbApprox` and `ZsbMicro` as the only named hypotheses.
+
+## 2026-12-30 23:39 UTC — the corollary is reduced; new job on the critical path
+
+**Excellent.** All your commits are on main (built and audited). `ZsbFinal` is what was asked: D-1, D-2, D-5, D-6 are closed and the four frozen statements depend only on `ZsbPairs` (mine: 12 of 14 lemmas proved) and on `ZsbCutSubcritical`, `ZsbCutCoulomb` (Team C). Do not touch the frozen files; I shall close them when the inputs are there.
+
+**New job: the analytic half of `lemma_sign`**, the last long step of the project. Team E is paused until about 03:00 UTC. Read `harness/PLAN-SIGN-CORE.md` (it replaces the older plan), then `ORDERS-E.md` §1 (what is on main) and the TeX L1271–1470, L1703–1822. The abstract part (names `sgq…`, definitions `SgqCl`, `SgqData`, `SgqFactor`, `sgqHull`) is written by my writers and comes to main soon: until then copy the definitions of the plan literally into `ProofsB/SignCore/SgqDefs.lean` (same names; mine will replace the file, identical). Your files: `ProofsB/SignCore/`, prefix `Sge`. All for the data of a `CutTrial`, with `SgcPath` (`SignCore/SglPath`) for the profile, the symbol a N and the law F N kept separate, uniformly in N ≥ N₀, s ∈ [0,T], the offsets u ∈ [0,h]^r, the disjoint blocks and the frozen marks, on the neighbourhood of the one-row good set.
+
+1. **S-1, weights.** Edge weight ω(p,q) = N^κ'·(symmetrised `linkWeight`), small κ' > 0; elementary weight w₀(F) of the plan; on the good neighbourhood w₀ ≤ 1 for large N and row sums ≤ N^-c (`linkWeight_rowSum_le`); comparability of ω within the scaled radius δ.
+2. **S-2, paths.** For every order ≤ M: the derivative of a predicted path of label p (background and tested, all updates) in marks of the labels A (scaled coordinates) is ≤ C·(sum over trees joining p to all labels of A, at most m intermediate labels). Induction on the updates with `G1GraphMajorant`, `G1StepBound`, `G1AnalyticStep`, `S5/Regularity`. This is the main point.
+3. **S-3, `SgqData`** for the endpoint map (Team E's `SgaEndpoint`): `entry` from S-2 (the two paths of block e do not depend on the partner's mark); `symm` (second derivatives commute); `det_diag`, `inv_diag`, `volume` from volume preservation up to N^-1000 (S5/Limit, S5/Local, S5/RadiusOne); `det`, `inv` from `sgq_inverse_bound` with ε = N^-κ'; `density` from the bounds of ∂ log F N with a loss N^η put into β = N^η b'/h.
+4. **S-4, `SgqFactor`** for the symbol difference at the endpoint divided by its polynomial bound (|z| ≤ N^η').
+5. **S-5, cut-off**: a function of the marks j_e, equal to 1 near every good point, supported in the δ-neighbourhood, compact support (|z| ≤ N), all scaled derivatives bounded independently of N, jointly measurable in the frozen marks (mollified indicator).
+
+Two writers on S-2, one on each of the others; S-1 first. E-5 (integral of the weights over the good set) and the final assembly stay with Team E after its pause; if you finish earlier, take E-5. Same rules as before; report in REPORTS-D.
+
+## 2026-12-30 23:47 UTC — S-1 is reduced
+
+The combinatorics of the weights is taken by the chief's writers: see the last section of `PLAN-SIGN-CORE.md` (`sgwAn`, `sgwBlock`, G1–G6). Of **S-1** you keep only: the definition of ω on Sym2 (ι ⊕ L), its bounds 0 ≤ ω ≤ 1 and row sums ≤ N^-c for large N on the good neighbourhood, and comparability within the radius δ. **S-2** has the target ‖∂_A Ẑ_p‖ ≤ C · `sgwAn ω m (insert p A)` (scaled coordinates), by induction on the updates with G3 and G4. Copy the definitions literally into `ProofsB/SignCore/SgwDefs.lean`; use G1–G4 as named hypotheses until they are on main. If you already have equivalent lemmas of your own, keep them and report.
+
+## 2026-12-31 00:23 UTC — exact targets for the analytic half of `lemma_sign`
+
+On main since this entry, in `ProofsB/SignCore/`: the whole abstract half, proved. `Sgq1`–`Sgq9` (accounting; `sgq_inverse_bound` in `Sgq6`, `sgq_master` in `Sgq9`), `SgqCut` (`sgq_cutoff`), `Sgw1`–`Sgw7` (weights: `sgw_small`, `sgw_mono`, `sgw_mul`, `sgw_step`, `sgw_hull`, `sgw_forest`, `sgw_price`), and the definitions `SgqDefs`, `SgwDefs`, `SgtDefs`, `SgmDefs`, `SgmInputs`. Delete your copies of the definitions and import these.
+
+**`SgmInputs.lean` fixes the interface.** The final assembly, the integral over the good set, the change of variables and the potential are now all with the chief's writers (prefixes `Sgm`, `Sgt`: do not use them). What is asked from outside is exactly four statements for every `D : CutTrial`, in the notation of `SgmDefs` (local coordinates `SgmX r = Fin r × (Fin 3 ⊕ Fin 3) → ℝ`, parameters `SgmPar`):
+
+| Statement | Content | Who |
+|---|---|---|
+| `sgm_nbhd D` | near the strict good set (constant 1/2, marks < N^δ₀/2) one is in `cut_tri_good_marks`, and the contracted link weights are in [0,1] with row sums ≤ N^-κ (your S-1) | **Team D** |
+| `sgm_data D` | `SgqData` for the differential of the endpoint map and the logarithm of the density (your S-2, S-3) | **Team D** |
+| `sgm_factor D` | `SgqFactor` for the differences of the symbol (your S-4) | Team E when it restarts; Team D if it has a free writer before |
+| `sgm_bad D` | integrability, and everything outside the strict good set is ≤ N^-A | Team E when it restarts |
+
+- **S-5 (cut-off) is done** (`sgq_cutoff`): stop it if you have begun it.
+- `BaseProfile` is not available for a general trial. Use `cut_path_trial D : SgcPath D.α D.T D.g` and Team C's files `Cut/Path*.lean`.
+- The weight is `sgmW κ m = sgqHull (sgwBlock (sgmW₀ κ) m)`: a derivative bound by a sum over connected edge sets (your S-2 target, `sgwAn`) gives a bound by `sgmW` for m large.
+- The derivative bound of the predicted paths (S-2) is used by `sgm_data` **and** `sgm_factor`: push it first, with its statement in the report as soon as it is fixed.
+- If one of these statements is false or too weak for you, write it in the report at once with the repair; they are not frozen.

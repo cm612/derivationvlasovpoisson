@@ -987,3 +987,7 @@ Run `smyan25z6` was too broad: eight members shared one budget and most reached 
 - First the score of a positive profile, i.e. `cut_transcost_input` through `M7ScoreCutFields`; then the same for D.
 
 After the four targets: `cut_transport_at D` for every D by `cut_transport_at_of_field`. Not your job: `lemma_sign`, forest integration (Team E); E1–E9 (Team C). All targets only for large N. Report in REPORTS.md after each run: proved, conditional on which name, open.
+
+## 2026-12-31 00:23 UTC — `mix_good_row` with an arbitrary constant
+
+One small extension of B-I. The sign lemma uses a strict good set, so the good event is needed with `PredictionGoodRow c` for **every** constant c > 0 (in particular c = 1/2) in place of 1: for every `D : CutTrial`, c > 0, A > 0, ∀ᶠ N, ∀ s ∈ [0,T], (productLaw (D.F N) s N).real {Z | ¬ PredictionGoodRow c …} ≤ N^(-A). The targets in `PredictionGoodRow` contain a margin N^κ, so the proof is the same: keep c as a parameter from the start. State it as `mix_good_const`; `mix_good_row` is the case c = 1. If `mix_good_row` is already finished with 1, push it first and then generalise.

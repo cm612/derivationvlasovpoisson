@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.ZeroSub.ZstStopped
 public import RieszChaos.ProofsB.ZeroSub.ZscPath
+public import RieszChaos.ProofsB.ZeroSub.ZstRepresentative
 public import RieszChaos.ProofsB.VarSup.ProcessFieldEnvelope
 
 @[expose] public section
@@ -30,10 +31,11 @@ def ZstFieldSweeps (D : LinearisedData α T f) (F : ℕ → ℝ → Phase → �
 theorem zst_stopped_of_sweeps (hf : FlatProfile α T f)
     (H : ZsbFamily α T f F (rieszField α f))
     (hS : ∀ n, IsRieszParticleFlow α (S n))
-    (ha : ∀ (φ : ProcessTest f T) (ψ : AdjointRepresentative D φ), ZstFieldSweeps D F S ψ) :
+    (ha : ∀ φ : ProcessTest f T, ∃ ψ : AdjointRepresentative D φ, ZstFieldSweeps D F S ψ) :
     ZsbStoppedField D F S := by
   classical
-  intro m φ ψ M _ ε he δ hd
+  intro m φ θ M _ ε he δ hd
+  choose ψ hψ using fun i => ha (φ i)
   let E (i : Fin m) (n : ℕ) : Set (Config n) := {z | ∃ t ∈ processTimeInterval T,
     (∀ u ∈ Ico (0 : ℝ) t, pathLogRatio (S n) (F n) (F n 0) u z < M) ∧
     ε < |processResidualValue D (S n) (φ i) (ψ i) t z|}
@@ -44,7 +46,7 @@ theorem zst_stopped_of_sweeps (hf : FlatProfile α T f)
     let η := d.toReal * ε / (T * Real.exp M)
     have hη : 0 < η :=
       div_pos (mul_pos (ENNReal.toReal_pos hd'.ne' htop) he) (mul_pos hf.hT (Real.exp_pos M))
-    filter_upwards [ha (φ i) (ψ i) η hη] with n hn
+    filter_upwards [hψ i η hη] with n hn
     obtain ⟨A, hAeq, hAb⟩ := hn
     let X (z : Config n) : C(processTimeInterval T, (Fin m → ℝ) × ℝ) :=
       (zeroEmpiricalPath hf.hT D (S n) (hS n) φ z).prodMk (zsc_log_path H (hS n) z)
@@ -108,11 +110,27 @@ theorem zst_stopped_of_sweeps (hf : FlatProfile α T f)
         · exact Or.inr ⟨j, hj', hz⟩
       exact (measure_mono hsub).trans ((measure_union_le _ _).trans
         ((add_le_add h1 h2).trans_eq (ENNReal.add_halves d)))
-  filter_upwards [hfinite Finset.univ δ hd] with n hn
-  refine (measure_mono ?_).trans hn
-  rintro z ⟨t, ht, hp, i, hi⟩
-  exact ⟨i, Finset.mem_univ i, t, ht, hp, hi⟩
-
+  let Ebad (n : ℕ) : Set (Config n) :=
+    {z | ¬ ∀ i j (t : processTimeInterval T), (θ i).ψ t (z j) = (ψ i).ψ t (z j)}
+  have hbad := zst_adjoint_samples hf H θ ψ
+  have hhalf := ENNReal.half_pos hd.ne'
+  filter_upwards [hfinite Finset.univ (δ / 2) hhalf, hbad.eventually_lt_const hhalf] with n hn hb
+  let A : Set (Config n) := {z | ∃ i ∈ (Finset.univ : Finset (Fin m)), z ∈ E i n}
+  refine le_trans (measure_mono (t := Ebad n ∪ A) ?_)
+    ((measure_union_le (μ := initialProductLaw (F n 0) n) (Ebad n) A).trans ?_)
+  · rintro z ⟨t, ht, hp, i, hi⟩
+    by_cases heq : z ∈ Ebad n
+    · exact Or.inl heq
+    · have heq' : ∀ i j (t : processTimeInterval T), (θ i).ψ t (z j) = (ψ i).ψ t (z j) :=
+        not_not.mp heq
+      have hr : processResidualValue D (S n) (φ i) (θ i) t z =
+          processResidualValue D (S n) (φ i) (ψ i) t z := by
+        have h0 : backwardCharacteristic D.Φ 0 = id :=
+          funext (D.frame.characteristics.identity 0 (zov_zero_mem hf.hT))
+        simp only [processResidualValue, pulledBackEmpiricalField_eq_sum, h0, id_eq]
+        rw [Finset.sum_congr rfl (fun j _ => heq' i j ⟨t, ht⟩)]
+      exact Or.inr ⟨i, Finset.mem_univ i, t, ht, hp, hr ▸ hi⟩
+  · exact (add_le_add hb.le hn).trans_eq (ENNReal.add_halves δ)
 /-- A uniformly bounded family of centred pair kernels and a smaller one-body
 term give a vanishing derivative envelope. The centred family may vary with N. -/
 theorem zst_field_sweeps_of_pairs (H : ZsbFamily α T f F (rieszField α f))

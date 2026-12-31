@@ -55,3 +55,20 @@ The good event under the mixture law (`sgl_good` in the entry of 22:44) has gone
 ## 2026-12-30 23:24 UTC — new design of the core: read `PLAN-SIGN-CORE.md` first
 
 E-3 and E-4 are **replaced** by an abstract accounting without graph enumeration and without a regularised inverse; my own writers prove it now (prefix `Sgq`, do not use it). Drop your drafts of `SgcIBPInput` and `SgcAccountingInput`. When you restart: two writers each on E-1 (`SgqData`), E-2 (`SgqFactor` and the derivative bound of the predicted paths) and E-5 (integral of the weights over the good set), with the targets of that file; the coordinator writes the concrete weight `W`, checks the three properties of `SgqWeight`, and assembles. Prove first the weights and E-2: E-1 uses them.
+
+## 2026-12-30 23:39 UTC — division with Team D
+
+Team D has finished its jobs and takes E-1 and E-2 (its items S-1 … S-5 in `ORDERS-D.md`, prefix `Sge`). When you restart: **E-5** (integral over the good set of potentials, visits and weights `sgqHull w₀`, for each partition of the blocks, with Team C's forest charts and `signG4_counting`; for every `CutTrial`), then the passage from the product law to Lebesgue measure in the marks j_e and the final assembly `cut_signed_at D` and `lemma_sign` from `sgq_ibp`, `sgq_account`, `sgq_crude`, S-1 … S-5 and E-5. Push first a skeleton of this assembly with named hypotheses.
+
+## 2026-12-30 23:47 UTC — E-5 is reduced to one forest
+
+See the last section of `PLAN-SIGN-CORE.md`: by G5 and G6 (chief's writers) the product of the weights is ≤ C times a sum over forests `SgwForest Q K T` with distinct labels. E-5 is then: for each partition Q of the blocks, the sum over these T of the integral over the good set of ∏_{e ∈ T} ω(e) · ∏ seeds ≤ C N^η M^{r'} R_*^{(2+d)r} ∏_{E ∈ Q, |E| ≥ 2} β^{|E|}. The sum over the intermediate labels is a sum over injections of at most K labels (N^k terms), against the integrals of the edges.
+
+## 2026-12-31 00:23 UTC — your job after the restart (replaces all earlier jobs)
+
+E-5, the passage to Lebesgue measure and the final assembly are taken by the chief's writers, since you were paused; do not work on them. The abstract half of the sign lemma is proved and on main (`ProofsB/SignCore/Sgq*.lean`, `Sgw*.lean`), and the interface is fixed in `SgmDefs.lean` and `SgmInputs.lean`: four statements for every `D : CutTrial`. Team D proves `sgm_nbhd D` and `sgm_data D`. **You prove:**
+
+1. **`sgm_bad D`** (first; independent of everybody). Outside the strict good set (`sgmGood`: `PredictionGoodRow` with the constant 1/2, and all marks < N^δ₀/2) the integral of |∏ block values| and the probability are ≤ N^-A. Cauchy–Schwarz: crude polynomial bound of the second moment of ∏ `cut_raw` (the predicted force is bounded by a power of N, the symbol grows polynomially, the law has all moments uniformly in N: Team C's `Cut/MixTail`, `MixMarkedTail`, `PathMarks`, `MixEnvelope`), times P(bad)^(1/2). P(bad): for the law `D.F N = D.g` the proof of `prediction_good_probability_row_uniform` with an arbitrary constant in place of 1 (the target has a margin N^κ, so any constant is allowed); for the mixture Team B proves the good event (`mix_good_row`), also with an arbitrary constant: take it as a named hypothesis `mix_good_const : ∀ D, ∀ c > 0, ∀ A > 0, …` until it is on main.
+2. **`sgm_factor D`**: `SgqFactor` for the symbol differences. Input: the derivative bound of the predicted paths (Team D's S-2, see its last report; until then a named hypothesis with exactly its statement). New in it: the gain β for a derivative in the mark of the same block — in the scaled coordinates the derivative of the symbol along the path carries b' (positions) and b'/h (velocities), against the margin N^κ which absorbs the polynomial growth of the symbol on marks < N^δ₀.
+
+Prefix `Sgx` for new files in `ProofsB/SignCore/`. `BaseProfile` is not available for a general trial: `cut_path_trial D : SgcPath D.α D.T D.g`. If a statement of `SgmInputs` is false or too weak, report it at once with the repair. Same rules, reports in REPORTS-E.
