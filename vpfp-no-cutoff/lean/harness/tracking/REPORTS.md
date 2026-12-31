@@ -143,3 +143,16 @@ open: S2 derivative continuity/C¹, phase-volume preservation and complete trkS2
 open: A1 ball averages; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moment assembly.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 20:00 UTC Gate 1
+commit: dbe560c21e080100d7615a7b20888ef77ddcf541
+check.sh: PASS (last lines)
+  modules 95 (without private part 0), constants 1780, theorems 1095, problems 0, without source 0
+  files: 95 finished, 0 open
+  check: PASS
+proved: A1 both one-ball clauses, including translation, theta∈[0,1] and the disjoint identity; accepted by verdict.
+proved: S2 variational continuity, ContDiff ℝ 1 of the canonical flow and trkS2Flow conditional only on volume preservation.
+open: S2 phase-volume preservation; once proved, flow and both density targets close by the integrated wrappers.
+open: A1 two-ball clauses; A2 gradient/L²; L force-tail/lower bound; X2 encoding and moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
