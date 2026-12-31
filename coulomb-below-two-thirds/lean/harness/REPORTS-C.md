@@ -3945,3 +3945,17 @@ The final fractional annulus is proved for every ordinary score trial by `cut_ou
 | `hmid` | Open, `cut_nine_symbol_rows` | Coordinator and freed writers after the score families |
 
 For the transported mixtures we split the velocity score into a bounded softened score and a separately centred tail. The tail contributes at most C r³ in the pair average. The two losses in the gradient estimates use 0.0002 of the radial exponent, leaving 0.0728. The independent residual identity uses the generating field and includes the field difference explicitly.
+
+### 2026-12-31 02:04 UTC — Team C closes houter for both limit theorems
+
+`cut_outer_mixture_all` discharges `houter` in both public theorems at 1c3f24c80. The proof uses the actual transported sampling law, uniform in the time and both endpoints of the annulus. No power of N is lost at a fixed radius. Both independent stages are closed.
+
+| Input | Status | Owner |
+|---|---|---|
+| `hlast` | Closed by `cut_outer_last_score` | C3 and coordinator |
+| `houter` | Closed by `cut_outer_mixture_all` | C3, C6 and coordinator |
+| `hmiddle` | Open, `cut_nine_subcritical` | C3, C5, C6 and coordinator |
+| `h8c` | Open, `cut_nine_mixture` | Same midpoint proof |
+| `hmid` | Open, `cut_nine_symbol_rows` | After the score-family midpoint estimates |
+
+Remaining assumptions of `cut_micro_of_sign` are `hsign`, `htrans`, `hsigned`, `htransport`, `hmid`, `hgood`, `h8c` and `hmiddle`. The mixture theorem omits `hmid`. The announced signed and good-event inputs can be applied once the corresponding modules arrive on main.
