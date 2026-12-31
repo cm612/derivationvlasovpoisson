@@ -361,3 +361,7 @@ SgeDensity, SgeDataTarget (sge_data_of_path) and SgeSymbolLocal compile. The rem
 ### 01:17 UTC — mixture derivatives
 
 sge_mix_initial gives positivity, smoothness and relative jets of every order with cost N^κ at time zero, including N=1. sge_mix_transport proves the identity D.F N t = D.F N 0 ∘ D.flow.Φ 0 t using the Vlasov equation within the closed interval. Both use only CutMicroRows and Mathlib. No assumption on g at the zeros. For the chief's eventual Sign split the existing shortest chain is CutMicroRows → TwoVisitSwitch → SwiCut → SwiMin → Estimates.Sign. SwiMin appears to use only the definitions.
+
+### 01:18 UTC — I2 closed
+
+Import RieszChaos.ProofsB.SignCore.SgeDataFinal for sge_data_target (D : CutTrial) : sgm_data D. There are no additional hypotheses. The initial relative bound, relative_partition_log_N from VarSup.PicardAffine and the characteristic jet estimates give sge_factor_trial_log in all regimes. We use this bound for sgmL on the varied marks. The endpoint criterion uses S-2 on a doubled neighbourhood. No Estimates.Micro import is needed.
