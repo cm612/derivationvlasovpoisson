@@ -244,3 +244,16 @@ open: L TrackLowerClaim still needs its infinite 3/2 moment and the time-zero co
 open: A2 weak-(1,1), interpolation and duality; X2 component moment, speed, martingales and shared D_* scale.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 21:36 UTC Gate 1
+commit: 3e345740855fd769b31014e62479effa40445e8b
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 155 (without private part 0), constants 2557, theorems 1784, problems 0, without source 0
+  files: 155 finished, 0 open
+  check: PASS
+proved: L infinite 3/2 moment and the uniformly quantified continuity-to-TrackLowerClaim wrapper.
+proved: all eight new declarations rebuilt from production sources and audited to the three standard axioms.
+open: L still needs the time-zero continuity input discharged and exact unconditional trkLAll; it is not closed.
+open: A2 weak-(1,1), interpolation and duality; X2 component moment, speed, martingales and shared D_* scale.
+changed statements: none; the frozen Statements.lean hash is unchanged.
+questions: none; continue the remaining independent blocks.
