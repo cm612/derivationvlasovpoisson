@@ -23,3 +23,10 @@ with `Dφ_a`.  The earlier nested Bochner integral of raw `fderiv kC` is diverge
 nonzero smooth inputs and would make the response term vanish by Lean's default integral value.
 The reference flow is fixed before the particle solution and agrees with `IsData.γ` only almost
 everywhere under `oneLaw`.
+
+## H4: hypotheses for the descending comparison
+
+The comparison with `exp (k*l + j)` takes the integrated `Y_k` inequality and the initial
+`Y_k(0)` bound for every `k' ≤ n`, not just for one outer label.  This is required by the
+paper's descending induction and makes the H3 inputs explicit; the conclusions remain the
+frozen `eq:exp` and `eq:joint` bounds.
