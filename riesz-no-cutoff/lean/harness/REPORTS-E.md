@@ -245,3 +245,20 @@ There is no positive lower bound on the profile in these arguments.
 
 Local heartbeat caps are Rows 630000, Second 680000, Outer 540000,
 Telescope 520000, Product 490000, TailPair 670000 and FullTail 640000.
+
+## 06:11 UTC — J3a assembly for J3b
+
+`PseAssemble.lean` exports `pse_symbol_assemble`. Given the mixture trial
+with the truncation identity, pass the full tail bound at exponent 0
+from `pse_joint_radius`, the trial midpoint data, and the two projections
+`hU.regular`, `hU.error` of the existing small-scale witness. The result
+`pse_symbol_at D.T D.F a D.S` uses the original symbol a and the varying
+sampling law. It includes measurability, transport differentiability,
+boundedness and MicroIntegrable at every N (including zero), and the
+eventual error estimate. `pse_restore` costs at most one in the scaled
+error. The midpoint and small-scale data remain explicit inputs.
+This does not require changing the history or locality statements.
+
+Preliminary Lean checks against explicit library hypotheses passed for
+all 23 theorems, with the three allowed axioms only. Additional local
+heartbeat cap 780000 for assembly. The cold build is still running.
