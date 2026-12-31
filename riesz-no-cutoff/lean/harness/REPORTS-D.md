@@ -278,3 +278,16 @@ into SgqDefs and SgwDefs. Both compile. S-1 and both parts of S-2
 are active. S-3 to S-5 follow in rotation. G1–G4 and Q6 are reserved
 for the chief. The fine row has only N^(-κ) to spare, so κ′ must
 be smaller than κ.
+
+## 00:21 UTC — first analytic interfaces
+
+S-1 `sge_block_edge` gives the block row bound N^(-(κ−κ′)/2)
+for 0 < κ′ < κ on the good event. Neighbourhood transfer remains.
+S-2 has the scaled independent seed, ordered directional chain rule,
+time integration, G1–G4 conditional update and restricted neighbour sum.
+S-3 `sge_data` produces the entire `SgqData` structure conditional on
+Q6, weights, diagonal and off-diagonal estimates, and directional bounds
+for endpoints, density and log determinant. The first interpolation lemma
+is `sge_chain_point`. S-4 has started. S-5 is queued in rotation.
+Local heartbeat settings in SgeStepInputs and SgeStepUpdate are 600000
+and 700000 respectively. No change to the shared definitions.
