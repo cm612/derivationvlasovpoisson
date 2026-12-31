@@ -139,6 +139,9 @@ public import RieszChaos.ProofsB.S11Migrate.M7.M7Main
 public import RieszChaos.ProofsB.M7Score.M7ScoreFinal
 public import RieszChaos.ProofsB.S11Migrate.M7.M7BackgroundFinal
 public import RieszChaos.ProofsB.S11Migrate.M7.M7BackgroundComparison
+public import RieszChaos.ProofsB.S11Migrate.M7.Identity.BgFinal
+public import RieszChaos.ProofsB.S11Migrate.M7.ClampedFlowUnique
+public import RieszChaos.ProofsB.S11Migrate.M7.M7FinalInstantiation
 public import RieszChaos.ProofsB.S11Migrate.M7.M7TestedMain
 public import RieszChaos.ProofsB.S11Migrate.M7.M7TestedComparison
 public import RieszChaos.ProofsB.S11.M2.M2BareDecomp
