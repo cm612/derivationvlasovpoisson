@@ -7351,3 +7351,9 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Checks: all 37 exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`; no sorry/custom axioms/native_decide/unsafe/blanket import. One declaration-local heartbeat 400000; every file <450 lines. Joint production import and `harness/clash.py` are clean; declaration bodies differ from the reviewed sources only in import qualification. Targeted production rebuild also passed after merging `main` `b4e291206`.
 - **Full-root build not completed:** repeated `lake build RieszChaos` attempts failed with system error 122 / `failed to create file` while writing Mathlib dependency artifacts (disk quota), not with a source error. One old 1.3GB scratch review build cache was reclaimed; dependency artifacts and member sources were not deleted. The targeted production builds and audits above are the completed checks.
 - Next B-II work is the four named analytic inputs, then instantiation of the two recurrence packages. B-I/B-III/B-IV continue independently. The new ORDERS 00:23 extension of B-I to `mix_good_const` for every `c>0` is noted; it does not change B-II.
+
+
+## 2026-12-31 — B-II analytic follow-up `smyatxjqm` started
+
+- Eight members, 1200 shared calls, 300 minutes. Targets are the exact `M7BackgroundStepIdentity`, `M7BackgroundStepComparison`, `M7TestedStepIdentity`, and `M7TestedStepComparison` left open by `9fe82539d`; successor differentiation, SgcPath comparison adapters, shared FTC/integrability infrastructure, and independent statement/counterexample audit are separated by direction.
+- No further conditional restatement counts as closure. Small direct targeted builds only because of the active EDQUOT condition; no full-root or Mathlib rebuilds. B-I/B-III/B-IV continue; ORDERS 00:23's arbitrary-constant `mix_good_const` belongs to B-I, not this run.
