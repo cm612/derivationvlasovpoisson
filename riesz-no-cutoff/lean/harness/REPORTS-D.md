@@ -341,3 +341,7 @@ SgeCollapseSum proves the connected-graph sum comparison, local maxHeartbeats 50
 ### 01:04 UTC — audit
 
 The independent review found no quantifier or zero-set obstruction in the concrete statements. Mixed derivatives retain the extra N^(-κ/2). The log estimate uses the positive mixture, and the symbol scaling estimate sge_factor_scale is checked.
+
+### 01:11 UTC — trial determinant and weights
+
+The Sgm coordinate map and its path derivatives, sge_mark_endpoint, and the equality sge_contract on all contracted edges are checked. SgeDetFinal gives sge_det_neighbourhood_rate_trial (the N^-1000 error) and sge_det_margin_trial for all trials with the good row and differentiable endpoint on the doubled neighbourhood. SgeDetMargin uses local maxHeartbeats 790000.
