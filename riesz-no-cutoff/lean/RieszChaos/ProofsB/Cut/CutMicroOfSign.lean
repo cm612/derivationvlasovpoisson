@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.OuterAnnulusClose
 public import RieszChaos.ProofsB.Cut.AsmRefRows
 public import RieszChaos.ProofsB.Cut.SubUpperCanonical
 public import RieszChaos.ProofsB.Cut.CoulMixtureClose
@@ -178,8 +179,6 @@ theorem cut_micro_mixture
       D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
     (houter : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
       D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D))
-    (hlast : ∀ D, cut_is_score D → D.row = scalesRowSubcritical →
-      D.α ≤ maxSubcriticalAlpha → cut_outer_last_at D)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
       cut_upper_family := by
   have signed : cut_signed_rows := fun D => Classical.byCases
@@ -191,7 +190,7 @@ theorem cut_micro_mixture
       (fun D hm ha _ he => cut_mix_score_phase_growth D hm ha he)) signed transport
   have h8b := cut_E8b_proof
   exact cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
-    (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
+    (cut_E8d_assembly h0 clipped h8b hmiddle houter (fun D hd _ hα => cut_outer_last_score D hd hα))
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
 are separated into their shell estimates. The symbol assembly uses the
@@ -206,9 +205,7 @@ theorem cut_micro_of_sign
     (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
       D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
     (houter : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
-      D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D))
-    (hlast : ∀ D, cut_is_score D → D.row = scalesRowSubcritical →
-      D.α ≤ maxSubcriticalAlpha → cut_outer_last_at D) :
+      D.α ≤ maxSubcriticalAlpha → cut_sub_independent_input D)) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
   have signed : cut_signed_rows := fun D => Classical.byCases
     (cut_signed_score hsign D) (hsigned D)
@@ -219,7 +216,7 @@ theorem cut_micro_of_sign
       (fun D hm ha _ he => cut_mix_score_phase_growth D hm ha he)) signed transport
   have h8b := cut_E8b_proof
   obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
-    (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
+    (cut_E8d_assembly h0 clipped h8b hmiddle houter (fun D hd _ hα => cut_outer_last_score D hd hα))
   refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
     exact hc (F := fun _ => f) (Or.inl ⟨f,hf,fun _ => rfl⟩) S hS
