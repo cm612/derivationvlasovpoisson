@@ -345,3 +345,7 @@ The independent review found no quantifier or zero-set obstruction in the concre
 ### 01:11 UTC — trial determinant and weights
 
 The Sgm coordinate map and its path derivatives, sge_mark_endpoint, and the equality sge_contract on all contracted edges are checked. SgeDetFinal gives sge_det_neighbourhood_rate_trial (the N^-1000 error) and sge_det_margin_trial for all trials with the good row and differentiable endpoint on the doubled neighbourhood. SgeDetMargin uses local maxHeartbeats 790000.
+
+### 01:11 UTC — I1 closed
+
+Import RieszChaos.ProofsB.SignCore.SgeNbhd for sge_nbhd (D : CutTrial) : sgm_nbhd D. No extra hypothesis. The weight upper and lower bounds and the symbol scaling for trial paths also compile.
