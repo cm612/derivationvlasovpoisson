@@ -7437,3 +7437,11 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - Checks: all 85 review modules and the 79 integrated runtime/audit modules compile in production with both strict options. Axiom audits: 173 CutM1, 212 CutBIII, and 36 adapter/wiring declarations, all exactly `[propext, Classical.choice, Quot.sound]`. `harness/clash.py` and an independent full-name scan are clean. No sorry/custom axioms/native_decide/unsafe/blanket imports; heartbeat overrides are declaration-local <800000.
 - Four recovered CutM1 single-proof size exceptions are documented in DEVLOG (702, 597, 464, 454 lines); all other runtime files are below 450 lines. No full-root build was run; targeted production builds and audits are the completed checks. A mistakenly broad scratch dependency restoration hit quota and was discarded; only direct missing upstream modules were restored for the accepted build.
 - Next: B-II clamped identities, then score `cut_transcost_input`; final `cut_transport_at D` requires Team D's sixth field. General-D B-IV is not restarted by Team B.
+
+
+## 2026-12-31 — B-III `smyavlw3m` ended solved; all five submissions accepted
+
+- Accepted m1 (three m1/m3 fields), m2 (m4/m5), m4 (five-field recovery/wrapper), m6 (downstream wiring), and m8 (mechanical audit). All use current-source proofs and the exact frozen field shapes; no stale regime artifact remains.
+- Additional wrapper code `9fd1c3c3220b5fd1aa1b8e639395256053f3eff2`: `BIIIWrap.FiveField` proves `mixGoodRow_of_trial`, all five `*_trial` fields, `cutTransportFive_of_trial`, and `cutTransportField_update_five`. Its eight axiom reports are standard; production build and clash check pass.
+- Source identity checks: m1 matches production except for two intentionally omitted audit-only files; all 44 m2 files match exactly. m4's wrapper was compiled separately against integrated production modules.
+- Final status: B-III is closed for all five targets. The sixth field remains Team D's input, and full `cut_transport_at D` is not claimed until that field and B-II's clamped identities are available.
