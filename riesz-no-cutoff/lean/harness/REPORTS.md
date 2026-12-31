@@ -7411,3 +7411,19 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 
 - Eight members, 1200 shared calls, 300 minutes. Targets: exact `m1_good_meas`, both m3 LT fields, `m4_bad_bound`, and `m5_tail_bound` for arbitrary CutTrial, reusing the exhausted CutM1/CutBIII sources. m4 may consume the now-proved `mix_good_row`; no mixture-good hypothesis is allowed on m1/m3/m5.
 - All obsolete three-conjunct regime patterns must be repaired branch-neutrally and every submission rebuilt from current source with strict options, full axiom and collision audits. m1/m3 analytic repair, m4/m5 crude-tail repair, independent verification, structure assembly, statement audit and integration preparation are split by direction. B-II continuation and B-IV's general-D remainder remain separate.
+
+
+## 2026-12-31 — B-II background comparison CLOSED under `SgcPath`
+
+- Code `42877c7abb1daad8c96f5902dd7fd04c7f41ec2b`: integrated `M7CompareLval`, `M7BackgroundClose`, and `M7BackgroundComparison`. `m7BackgroundStepComparison_eventually` proves the exact predicate eventually in N, uniformly in `s∈[0,T]`, on `PredictionGoodRow 1`, for every iterate and every `i,j` (including `i=j`), with constants 9, 3/4, 5/4, 1/4 unchanged.
+- The proof establishes stationary closeness of every background iterate: fine at `t=n`, coarse otherwise, using coarse/coarse, fine/coarse and coarse/fine update cases. Arbitrary-lval comparison plus the public target/ratio tendsto bounds handles the three scale conversions. No F, a, positivity, score, BaseProfile or arbitrary-flow extension is assumed.
+- Checks: all three modules rebuilt independently and in production with strict options. `StatementCheck`, `AxiomsCheck` and the direct adapter into `m7BackgroundSteps_eventually` pass in a production-only environment. All three exposed declarations print exactly `[propext, Classical.choice, Quot.sound]`; no forbidden constructs, heartbeat overrides or collisions; all files <450 lines. No full-root build was run.
+- Status: tested and background comparison predicates are now closed. The only remaining B-II inputs are `M7BackgroundStepIdentity` and `M7TestedStepIdentity` with the required clamped-flow hypothesis; `smyavehl7` continues them.
+
+
+## 2026-12-31 — B-II `smyavehl7` ended; final-identity run `smyaw4jnq` started
+
+- `smyavehl7` ended solved with one accepted result, the background comparison integrated at `42877c7ab`. Both comparison predicates are now closed; the two clamped step identities remain open. The run exhausted its 1200-call budget, so no identity submission was accepted.
+- Useful checked support left for review: m3's 43-declaration endpoint package (global offset continuity, t=0 continuous_variation and zero-offset identities), m8's exact offset `deriv` formulas, m6's global flow/path C¹ support, and m7's final adapters eliminating comparison hypotheses. m5/M1BackgroundReg and m2/M2BgSlice contain sorry and are explicitly excluded.
+- New run `smyaw4jnq`: 8 members, 1200 calls, 300 minutes, only `M7BackgroundStepIdentity` and `M7TestedStepIdentity` under SgcPath + the exact clamped-flow hypothesis. Rebuild all reused sources; no arbitrary-flow claim, no statement changes, small targeted builds.
+- ORDERS 01:27: general-D B-IV belongs to Team D. When B-III finishes, assemble `cut_transport_at D` with Team D's field. The seven M6 modules must be relocated to `RieszChaos/ProofsB/M6Uniform/` and the over-length file split on the next change to them; no such relocation has been done yet.
