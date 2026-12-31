@@ -11,6 +11,8 @@ public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Variants.ZeroDensityDefs
 public import RieszChaos.ProofsB.ZeroBasis
+public import RieszChaos.ProofsB.CutTransport.CutTransportAll
+public import RieszChaos.ProofsB.ZeroSub.ZsbCutClosed
 
 /-!
 # Product estimates for densities with zeros (`cor:zero`)
@@ -46,16 +48,16 @@ theorem corollary_zero_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hS : ∀ N, IsRieszParticleFlow α (S N))
     (D : LinearisedData α T f)
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
-    ZeroTVFormula D B S := by
-  sorry
+    ZeroTVFormula D B S :=
+  ProofsB.zsb_close_tv (ProofsB.cut_zero_closed ProofsB.cut_transport_all).2 hα1 hαmax hf S hS D B
 
 /-- Mutual contiguity for flat profiles (TeX 2051–2053). -/
 theorem corollary_zero_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hf : FlatProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (hS : ∀ N, IsRieszParticleFlow α (S N)) : ZeroMutualContiguity T f S := by
-  sorry
+    (hS : ∀ N, IsRieszParticleFlow α (S N)) : ZeroMutualContiguity T f S :=
+  ProofsB.zsb_close_contiguity (ProofsB.cut_zero_closed ProofsB.cut_transport_all).2 hα1 hαmax hf S hS
 
 /-- The empirical-field part of `cor:zero` (TeX 2051–2053). -/
 theorem corollary_zero_process {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -68,13 +70,13 @@ theorem corollary_zero_process {α T : ℝ} {f : ℝ → Phase → ℝ}
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
     (L : ZeroEmpiricalLimitModel D W φ)
     (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) :
-    ZeroEmpiricalConclusion hf S hS φ D W L ψ := by
-  sorry
+    ZeroEmpiricalConclusion hf S hS φ D W L ψ :=
+  ProofsB.zsb_close_process (ProofsB.cut_zero_closed ProofsB.cut_transport_all).2 hα1 hαmax hf S hS φ D W L ψ
 
 /-- The Coulomb overlap estimate for flat profiles (TeX 2053–2054). -/
 theorem corollary_zero_overlap {T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : FlatProfile 2 T f) : ZeroOverlapEstimate T f := by
-  sorry
+    (hf : FlatProfile 2 T f) : ZeroOverlapEstimate T f :=
+  ProofsB.zsb_corollary_zero_overlap hf (ProofsB.cut_zero_closed ProofsB.cut_transport_all).1
 
 /-- The subcritical form of `cor:zero`. -/
 theorem corollary_zero_subcritical {α T : ℝ} {f : ℝ → Phase → ℝ}

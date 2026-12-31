@@ -2,6 +2,8 @@ module
 
 public import RieszChaos.Estimates.MicroDefs
 public import RieszChaos.ProofsB.VarSup.ProcessMicroBelow
+public import RieszChaos.ProofsB.CutTransport.CutTransportAll
+public import RieszChaos.ProofsB.OrdMicro.OrdMicroClosed
 
 /-! # Headline statements of `Estimates/Micro`
 
@@ -35,8 +37,8 @@ theorem lemma_micro_subcritical {α T : ℝ} {f : ℝ → Phase → ℝ}
         (𝓝[>] 0) (𝓝 0) := by
   by_cases h : α < shortProofThreshold
   · exact ProofsB.varSup_micro_below hα1 h hbase hχ S hS
-  · -- open: the range `9 - √51 ≤ α`, through `lemma_mid` and `lemma_sign`
-    sorry
+  · exact ProofsB.ord_upper_closed (fun D _ => ProofsB.cut_transport_all D) hα1 hαmax hbase hstrong χ hχ S hS
+      (not_lt.mp h)
 
 /-- The Coulomb part of `lem:micro`, `eq:microC` for the score kernel
 `b_s = T_s + T_s^*` (TeX 403–406).  The bound is uniform in `N` and time,
@@ -54,8 +56,8 @@ theorem lemma_micro_coulomb {T : ℝ} {f : ℝ → Phase → ℝ}
         MicroIntegrable T f (S N) (P N) (bKernel (linearisedKernel 2 f)) s) ∧
       ∀ ε : ℝ, 0 < ε → LessSimENNReal
         (fun N : ℕ => microCoulombSupremum T f S P (bKernel (linearisedKernel 2 f)) N)
-        (fun N : ℕ => (N : ℝ) ^ ε) := by
-  sorry
+        (fun N : ℕ => (N : ℝ) ^ ε) := 
+  ProofsB.ord_coulomb_closed (fun D _ => ProofsB.cut_transport_all D) hf S hS
 
 /-- The general-symbol part of `lem:micro` (TeX 405–417, 1997–2016).
 The log-density derivatives may grow polynomially. The last conjunct is the
@@ -96,7 +98,7 @@ theorem lemma_micro_symbol {T : ℝ} {f : ℝ → Phase → ℝ}
                 (separatelyCentredKernel (vlasovMeasure f r) (symbolKernel 2 a r)) Z =
             particleTransportDerivative T (S N) (P N f' a') r Z +
               pairKernelAverage
-                (separatelyCentredKernel (vlasovMeasure f' r) (symbolKernel 2 a' r)) Z) := by
-  sorry
+                (separatelyCentredKernel (vlasovMeasure f' r) (symbolKernel 2 a' r)) Z) :=
+  ProofsB.ord_symbol_closed (fun D _ _ _ _ => ProofsB.cut_transport_all D) hbase hpoly a ha S hS
 
 end RieszChaos
