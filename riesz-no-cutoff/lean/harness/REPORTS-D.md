@@ -331,3 +331,5 @@ The S5 uniform iterate derivative estimate and both path and Jacobian recurrence
 
 The actual full-label derivative estimate `sge_path_at` and smoothness of the tested paths in all scaled marks are proved. The contracted graph fiber has cardinality ≤ 2^((6m)^2), independently of N. The final steps are the uniform choice of thresholds, pointwise contraction and change of mark coordinates. The common Sgm build is still warming Cut dependencies.
 The 00:55 mixture hint agrees with the estimate used here, via ZsbLog on the exact mixture. For the good-row passage the 3/2 comparison in SgeWeightMajorant suffices.
+
+SgeCollapseSum proves the connected-graph sum comparison, local maxHeartbeats 500000.
