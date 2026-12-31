@@ -1,8 +1,6 @@
 module
-
 public import RieszChaos.ProofsB.Cut.MixJetAnnulusVariation
 public import RieszChaos.ProofsB.Mid.MidCenteredBounds
-
 @[expose] public section
 namespace RieszChaos.ProofsB
 open RieszChaos RieszChaos.Proofs RieszChaos.N2 Set MeasureTheory Filter
@@ -115,8 +113,6 @@ theorem cut_mix_active_residence {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ�
   rw [Real.volume_Icc]
   congr 1
   ring
-
-
 set_option maxHeartbeats 700000 in
 theorem cut_mix_active_shell_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hfieldData : UniformBoundedLipschitzField α T f) (hframe : IsVlasovFrame α T f Φ) :
@@ -139,8 +135,6 @@ theorem cut_mix_active_shell_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ :
     _ ≤ ENNReal.ofReal M * volume E := lintegral_indicator_const_le _ _
     _ ≤ ENNReal.ofReal M * ENNReal.ofReal (10*r/ν) := mul_le_mul_of_nonneg_left hE bot_le
     _ = ENNReal.ofReal (M*(10*r/ν)) := (ENNReal.ofReal_mul hM).symm
-
-
 set_option maxHeartbeats 700000 in
 theorem cut_mix_dyadic_active_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hfieldData : UniformBoundedLipschitzField α T f) (hframe : IsVlasovFrame α T f Φ) :
@@ -193,8 +187,6 @@ theorem cut_mix_dyadic_active_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ 
       rw [tsum_mul_left,tsum_geometric_of_lt_one hq hq1]
       unfold K q
       simp only [div_eq_mul_inv]
-
-
 set_option maxHeartbeats 700000 in
 theorem cut_mix_singular_active_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hfieldData : UniformBoundedLipschitzField α T f) (hframe : IsVlasovFrame α T f Φ) :
@@ -264,8 +256,6 @@ theorem cut_mix_singular_active_integral {α T : ℝ} {f : ℝ→Phase→ℝ} {�
       exact bot_le
   refine (lintegral_mono hmajor).trans ?_
   exact H s hs L hL hLL₀ htime z z' c ν (M*2^p) p hc hν (by positivity) hp a ham (fun _ _=>le_rfl)
-
-
 set_option maxHeartbeats 700000 in
 theorem cut_mix_annulus_raw_impulse {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hα : 1<α) (hfieldData : UniformBoundedLipschitzField α T f) (hframe : IsVlasovFrame α T f Φ) :
@@ -318,8 +308,6 @@ theorem cut_mix_annulus_raw_impulse {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : �
   have hq : (2:ℝ)^(1-α)<1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
   refine hm.trans ((ENNReal.toReal_mono ENNReal.ofReal_ne_top hIe).trans_eq ?_)
   exact ENNReal.toReal_ofReal (by positivity)
-
-
 set_option maxHeartbeats 700000 in
 theorem cut_mix_raw_impulse_common_lip {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hα : 1<α) (hfieldData : UniformBoundedLipschitzField α T f) (hframe : IsVlasovFrame α T f Φ)
@@ -452,5 +440,4 @@ theorem cut_mix_raw_impulse_common_lip {α T : ℝ} {f : ℝ→Phase→ℝ} {Φ 
     ring
   exact (norm_integral_le_lintegral_norm (μ:=volume.restrict (Ioc 0 L)) R).trans
     ((ENNReal.toReal_mono ENNReal.ofReal_ne_top hmain).trans_eq (ENNReal.toReal_ofReal (by positivity)))
-
 end RieszChaos.ProofsB
