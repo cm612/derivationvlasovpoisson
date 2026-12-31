@@ -7,12 +7,10 @@ public import RieszChaos.ProofsB.CutAssembly.CutTransportInput
 /-!
 # Exact field-shape wrappers for m4 and m5
 
-The recovered proofs `m4_bad_bound_of_cutTrial` (conditional on the named
-`MixGoodRow D`) and `m5_tail_bound_of_cutTrial` are matched against the
-frozen fields of `CutAssembly.CutTransportField`.  The accepted good-row
+The bounds `m4_bad_bound_of_cutTrial` and `m5_tail_bound_of_cutTrial` are
+stated in the exact `CutAssembly.CutTransportField` shape. The good-row
 theorem `RieszChaos.ProofsB.mix_good_row` supplies `MixGoodRow D`
-unconditionally, so `m4_bad_bound_of_cutTrial` needs no remaining
-hypothesis, and `m5_tail_bound_of_cutTrial` was already unconditional.
+unconditionally, and `m5_tail_bound_of_cutTrial` is unconditional as well.
 -/
 
 set_option autoImplicit false
@@ -31,7 +29,7 @@ open RieszChaos.ProofsB.S10
 open RieszChaos.ProofsB.S11
 open RieszChaos.ProofsB.CutAssembly
 
-/-- The accepted c = 1 mixture good-row theorem proves the named B-I
+/-- The c = 1 mixture good-row theorem proves the named B-I
 hypothesis for every `CutTrial`. -/
 theorem mixGoodRow_of_cutTrial (D : CutTrial) : MixGoodRow D :=
   mix_good_row D

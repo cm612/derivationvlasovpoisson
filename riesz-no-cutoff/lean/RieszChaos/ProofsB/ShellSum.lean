@@ -1616,7 +1616,7 @@ variable {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- **`ShellKernelBound` from the two analytic shell estimates.** The
 decomposition, a.e. convergence of the finite partial sums, and linearity of
-the time integrals are all proved above, so the only remaining inputs are the
+the time integrals are all proved above, so the analytic bounds used next are the
 Hilbert--Schmidt norm bounds for the smooth dyadic shells and for the
 far/centring part (the outputs of `ShellTime`/`ShellNorm`). -/
 theorem shellKernelBound_proof_of_shells_and_far

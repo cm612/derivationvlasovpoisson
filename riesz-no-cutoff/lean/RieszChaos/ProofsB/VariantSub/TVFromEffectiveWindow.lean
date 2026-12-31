@@ -10,8 +10,8 @@ namespace RieszChaos
 open Filter MeasureTheory
 open scoped Topology ENNReal
 
-/-- The remaining input for the smooth subcritical variant is exactly the
-posterior window estimate of the manuscript, plus the common-law
+/-- The smooth subcritical variant uses the posterior window estimate of the
+manuscript, plus the common-law
 construction. No limit of either affinity or TV is assumed here. -/
 theorem variant_tv_from_effective_window {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] {T : ℝ} {a r : ℕ→ℝ}

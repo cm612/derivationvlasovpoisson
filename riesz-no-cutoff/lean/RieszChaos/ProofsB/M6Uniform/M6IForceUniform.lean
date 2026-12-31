@@ -1,9 +1,8 @@
 module
 
 public import RieszChaos.ProofsB.S11.M2.M2IForce
-public import M6KernelUniform
-public import M6RowSumsUniform
-
+public import RieszChaos.ProofsB.M6Uniform.M6KernelUniform
+public import RieszChaos.ProofsB.M6Uniform.M6RowSumsUniform
 /-!
 # m6: uniform-in-`s` bare force term directed at the row base `i`
 

@@ -13,7 +13,7 @@ For the shell kernel `β = shellSymmetrisedKernel α χ rr f` and the triangular
 `BaseProfile`, `IsVlasovFrame`, the shell lemmas of `MshKernel`/`MshKernelFub` and the
 pair-differentiability lemmas of `MshPair`.
 
-The only remaining inputs are:
+The additional hypotheses are:
 * `hprob`: unit mass of every time slice on `[0, T+1]`. `BaseProfile` only fixes mass one at
   `t = 0`; for `α = 2` the later-time mass one is `BaseProfile.isProbabilityMeasure_vlasovMeasure`,
   which is used in the corollary `msh_shell_lag_alpha2`;

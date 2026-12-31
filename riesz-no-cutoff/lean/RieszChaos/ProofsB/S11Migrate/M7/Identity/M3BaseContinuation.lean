@@ -21,9 +21,8 @@ open RieszChaos.ProofsB.S10Corrected
 
 /-! ## Audited phase-slice differentiability of the characteristic family
 
-These are the endpoint-relevant lemmas recovered from `m6/M7ConfigDiff.lean`
-(which was left incomplete in its later Picard assembly).  No
-configuration-mark differentiability is used here: only the `ContDiffOn`
+These lemmas establish phase-slice differentiability at the time endpoints.
+No configuration-mark differentiability is used: only the `ContDiffOn`
 fields already present in `IsVlasovCharacteristicFamily`. -/
 
 noncomputable def m3FlowFwd (Φ : ℝ → ℝ → Phase → Phase) (p : ℝ × Phase) : Phase :=

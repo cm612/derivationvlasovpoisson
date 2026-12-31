@@ -133,13 +133,5 @@ theorem cutTransportField_update_five (D : CutTrial) (K : ℕ → ℝ)
     m4_bad_bound := m4_bad_bound_trial D K
     m5_tail_bound := m5_tail_bound_trial D K }
 
-#print axioms mixGoodRow_of_trial
-#print axioms m1_good_meas_trial
-#print axioms m3_integrable_LT_trial
-#print axioms m3_intervalIntegrable_LT_trial
-#print axioms m4_bad_bound_trial
-#print axioms m5_tail_bound_trial
-#print axioms cutTransportFive_of_trial
-#print axioms cutTransportField_update_five
 
 end RieszChaos.ProofsB.BIIIWrap

@@ -8,8 +8,8 @@ public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepGeom03
 /-!
 # Crude path bounds for an arbitrary profile bundle
 
-Adapted from the rejected `CutM4/CrudePaths` and `S11/GoodComplement/Crude4`;
-the `BaseProfile` argument is replaced by explicit field continuity and bound.
+The path estimates use `S11/GoodComplement/Crude4`; the profile hypothesis is
+explicit field continuity and bound.
 -/
 
 set_option autoImplicit false

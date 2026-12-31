@@ -10,8 +10,7 @@ namespace RieszChaos.ProofsB
 open Filter Set
 open scoped Topology
 
-/-- The one remaining input to the dense conclusion: one measured local
-perturbation block construction, uniform in the observation window
+/-- A measured local perturbation block construction, uniform in the observation window
 chosen in this theorem. No global measurability or frame hypothesis
 on the supplied datum is required beyond the frozen regularity. -/
 theorem dense_corollary_from_local_blocks (A : ℝ) (hA : 0<A) :

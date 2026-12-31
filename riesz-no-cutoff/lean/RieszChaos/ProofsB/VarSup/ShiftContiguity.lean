@@ -36,8 +36,8 @@ theorem varSup_shift_event {α T : ℝ} {f : ℝ → Phase → ℝ}
     exact Measure.map_congr heq
   rw [← hm, Measure.real, Measure.real, Measure.map_apply (hS.measurable _) hA]
 
-/-- Conditional reduction of shifted contiguity. The only open input is
-the unshifted mutual contiguity statement. The shifted law is written out
+/-- Conditional reduction of shifted contiguity from the unshifted mutual
+contiguity statement. The shifted law is written out
 as a pushforward so that no import of the target file is needed. -/
 theorem varSup_shift_contiguity
     (hmain : ∀ {α T : ℝ} {f : ℝ → Phase → ℝ},

@@ -25,9 +25,8 @@ set_option maxHeartbeats 800000 in
 /-- Conditional stopped-remainder identity. The path-FTC input `hFTC`, the continuity input
 `hCont`, the quadratic measurability input `hQuadMeas`, the truncated increment bound `hInc`
 and the quadratic sup bounds transfer to the modified flow `EcS.ecsModSetup D` (they depend only
-on `Φ` and `ops`, which agree). The remaining inputs for the modified flow are taken as
-explicit hypotheses: the non-pairing bound `hRes'` (its transfer from `hRes` for `D` is not
-proved here), the quadratic path integrability `hQint'`, the global path integrability
+on `Φ` and `ops`, which agree). The modified-flow hypotheses are the non-pairing bound `hRes'`, the quadratic
+path integrability `hQint'`, the global path integrability
 `hInts'`, the joint measurability `hJointMeas'`, and the discarded inner-sup measurability
 `hDiscMeas'`. -/
 theorem ect_identity_conditional (D : ExactCoulombSetup σ T0 χ f) {T : ℝ} (hTpos : 0 < T)

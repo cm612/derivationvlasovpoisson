@@ -9,9 +9,8 @@ public import RieszChaos.ProofsB.CutAssembly.CutTransportDefs
 /-!
 # Bad-part `StarBound` for an arbitrary trial density `F` and symbol `a`
 
-Adapted from the rejected `CutM4/BadMain`: the `BaseProfile` argument is used
-only for one-row good-event measurability and is replaced by that explicit
-eventual measurability (supplied for an arbitrary `CutTrial` by `PB.m1_good_meas_of_trial`).
+The proof uses explicit eventual one-row good-event measurability, supplied
+for an arbitrary `CutTrial` by `PB.m1_good_meas_of_trial`.
 -/
 
 set_option autoImplicit false

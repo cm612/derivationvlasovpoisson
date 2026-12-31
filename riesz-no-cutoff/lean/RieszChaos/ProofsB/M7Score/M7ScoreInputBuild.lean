@@ -16,9 +16,8 @@ public import RieszChaos.ProofsB.S11.Fields.TinySupport
 public import RieszChaos.ProofsB.S11.Fields.M3Base
 public import RieszChaos.ProofsB.S9.A4VlasovFrame
 public import RieszChaos.ProofsB.S10.Corrected.Defs
-public import M6RowBackgroundUniform
-public import M6RowSourceUniform
-
+public import RieszChaos.ProofsB.M6Uniform.M6RowBackgroundUniform
+public import RieszChaos.ProofsB.M6Uniform.M6RowSourceUniform
 @[expose] public section
 
 open MeasureTheory Set Filter Topology

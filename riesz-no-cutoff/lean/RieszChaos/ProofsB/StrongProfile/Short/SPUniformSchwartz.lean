@@ -16,7 +16,7 @@ fixed field `E` of `sp_exists_fixedField_transportContDiff`:
   jointly continuous spatial derivatives of all orders, then
   `spTransDens E` is uniformly Schwartz on `[0, spTau]`.
 
-The missing bootstrap estimate is the all-order jet regularity of the fixed
+The bootstrap estimate is the all-order jet regularity of the fixed
 field itself (`hEjet`), i.e. the convolution gain for `E = K_α * ρ` from the
 regularity of the transported density `ρ`.
 -/
@@ -31,7 +31,7 @@ namespace RieszChaos.I1
 
 open RieszChaos
 
-/-- **The precise missing estimate.**  All spatial derivatives of the fixed
+/-- **The fixed-field jet estimate.**  All spatial derivatives of the fixed
 field `E` are jointly continuous and uniformly bounded on the whole time
 axis, packaged as jets of every finite order.  Equivalently, the convolution
 `E = K_α * ρ` has to gain spatial regularity from the density `ρ`. -/
@@ -115,7 +115,7 @@ theorem sp_uniformSchwartz_of_fixedField_jet {α : ℝ} (hα : 1 < α) (hα2 : �
   exact spTransDens_uniformSchwartz_of_jet hL0 hcont hlip hbound hτpos.le hτ1 hMτ hEjet
 
 /-- Existential form: the accepted fixed field supplies the base solution,
-and the all-order jet hypothesis is the exact remaining input for short-time
+and the all-order jet hypothesis used for short-time
 `UniformSchwartz`. -/
 theorem sp_exists_fixedField_uniformSchwartzCondition (α : ℝ) (hα : 1 < α)
     (hα2 : α < 2) :
