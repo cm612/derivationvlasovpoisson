@@ -218,3 +218,16 @@ proved: all 22 extension proofs compile and audit to the three standard axioms.
 open: A2 weak-(1,1), interpolation and duality for r>2; L force-tail/lower bound; X2 D_* components.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 21:05 UTC Gate 1
+commit: 161805bbad2b3711b275df54e2878fb3d0a2ac2b
+check.sh: PASS (last lines)
+  modules 137 (without private part 0), constants 2319, theorems 1566, problems 0, without source 0
+  files: 137 finished, 0 open
+  check: PASS
+proved: X2 row mean/MGF/tail and maximal-row moment bounds; parent codes and geometric component-size tails.
+proved: all 79 row/component proofs compile and audit standard; the 1058-line prep file was split into five modules.
+open: X2 component-size moment, reference speed, martingales and shared D_* packaging; Z_* is closed.
+open: A2 weak-(1,1), interpolation and duality; L force-tail/lower bound.
+changed statements: none.
+questions: none; continue the remaining independent blocks.
