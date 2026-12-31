@@ -316,3 +316,5 @@ The scaled flow bound, nearby weight comparison, sharp 3/2 H comparison, pairwis
 ### 00:45 UTC — S-1 stability closed
 
 `sge_good_row_near` transfers all clauses of PredictionGoodRow from constant 1/2 to 1 for a fixed scaled radius, uniformly in N, on SgcPath. The remaining S-1 assembly into `sgm_nbhd` is written, awaiting the cold SgmInputs build. Also checked the compact-range log-determinant estimate, SgcPath first-derivative induction and geometric tail bound.
+
+The S5 uniform iterate derivative estimate and both path and Jacobian recurrences now compile. Local maxHeartbeats 500000 and 790000 in SgeDetLocal, 790000 in SgeDetJacStep, 500000 in SgeDetPathStep.
