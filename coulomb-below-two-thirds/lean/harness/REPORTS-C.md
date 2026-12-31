@@ -3959,3 +3959,19 @@ For the transported mixtures we split the velocity score into a bounded softened
 | `hmid` | Open, `cut_nine_symbol_rows` | After the score-family midpoint estimates |
 
 Remaining assumptions of `cut_micro_of_sign` are `hsign`, `htrans`, `hsigned`, `htransport`, `hmid`, `hgood`, `h8c` and `hmiddle`. The mixture theorem omits `hmid`. The announced signed and good-event inputs can be applied once the corresponding modules arrive on main.
+
+### 2026-12-31 02:28 UTC — Close the two mixture midpoint inputs and report the symbol work
+
+The eleven shifted terms are closed for both mixture scale families in `cut_mix_shift_all`. The raw independent residual, the field defect, the two norms of the primitive and the cutoff estimates now give `cut_mix_subcritical_middle` and `cut_mix_coul_middle` in `MixShiftAll` (bc0f697d7). Both microscopic theorems use them directly as of 354808877. The midpoint estimates use the whole interval 1 < α ≤ 1.927 in the subcritical case.
+
+| Input | Status | Responsible |
+|---|---|---|
+| `hlast` | Closed by `cut_outer_last_score` | C3 and coordinator |
+| `houter` | Closed by `cut_outer_mixture_all` | C3, C6 and coordinator |
+| `hmiddle` | Closed by `cut_mix_subcritical_middle` | C3, C5, C6 and coordinator |
+| `h8c` | Closed by `cut_mix_coul_middle` | Same midpoint proof |
+| `hmid` | Open, `cut_nine_symbol_rows` | C3 complementary forces, C5 jets and moments, C6 regularity and independent residual, coordinator remaining shifts and assembly |
+
+`cut_micro_mixture` now takes `hsign`, `htrans`, `hsigned`, `htransport`, `hgood`. `cut_micro_of_sign` also takes `hmid`. We have not yet received the announced signed and good-event closures in the merged tree. The latest combined snapshot before the last midpoint files passed 2,256 axiom checks in 1,100 modules.
+
+For the current symbol profile, two velocity slices suffice to control the full phase gradient of log f. We matched positions after a short flight by changing the initial velocity (`cut_sym_endpoint`), used the score twice and transported the full log bound along the flow (`cut_sym_profile_of_base`). This step relies on the present bounded velocity score assumption. The future weaker profile will require a replacement.
