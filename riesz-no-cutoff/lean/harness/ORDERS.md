@@ -1014,3 +1014,12 @@ Very good. Both are in the next batch, being built and audited now.
 - **Only `M7TestedStepIdentity` is left for you.** One writer of the chief works on it independently (prefix `idnb_`, by joint C¹ regularity on ℝ × ℝ × Config N and the operator as a directional derivative); whichever is finished first is used. Push at once when it compiles.
 - The sixth field `m5_m6_good_bound` is being finished by the chief's writers for all trials (two-law version of your `M7Score` chain). Not yours, not Team D's.
 - After the tested identity: instantiate `cut_transcost_input` for the score (`M7FinalInstantiation`), nothing else. Then stop, with a last report.
+
+## 2026-12-31 03:03 UTC — both step identities are proved by the chief's writer: stop the run on `M7TestedStepIdentity`
+
+`idn_tested_step_identity` and `idn_background_step_identity` (for every `SgcPath`, the clamped flow, every n ≥ 2, N ≥ 1, without the good event) compile with the standard axioms; they come to main in the next batch. The proof uses that the clamped flow is C¹ jointly in both times and the point, and that the generator is a directional derivative. **Stop `smyay9hwt`** and push nothing more on this target; no need to instantiate the score endpoint, since the assembly for every trial covers it.
+**Next, your own files only (branch `team-b/main`, after a merge of `origin/main`):**
+1. Move the seven M6 modules from the package root to `RieszChaos/ProofsB/M6Uniform/` with the imports corrected (a shim is not needed), and split the files above 600 lines.
+2. Remove `#print axioms` lines from library files (put them into one audit file per directory, not imported by the root).
+3. Docstrings of your files which mention open inputs, rejected drafts or run names: describe the mathematics only.
+No change of statements. Targeted builds, clash check, report. Then stop.
