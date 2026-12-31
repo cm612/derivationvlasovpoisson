@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.DiscardMixtureClose
 public import RieszChaos.ProofsB.Cut.MicroCanonical
 public import RieszChaos.ProofsB.Cut.SwcMixCases
 public import RieszChaos.ProofsB.Cut.SymbolMidTrim
@@ -170,7 +171,6 @@ theorem cut_micro_mixture
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
-    (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
     : (∀ {T : ℝ} {F : ℕ → ℝ → Phase → ℝ}, cut_score_family 2 T F → cut_zov T F) ∧
@@ -180,7 +180,7 @@ theorem cut_micro_mixture
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
-  have h8b := cut_discard_mixture_cases.mpr h8b
+  have h8b := cut_E8b_proof
   exact cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
 
 /-- The arrows specify the available earlier estimates. E8c, E8d and E9
@@ -193,7 +193,6 @@ theorem cut_micro_of_sign
     (hmid : cut_symbol_mid_truncated)
     (hgood : cut_forest_mixture cut_mix_good_at)
     (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
-    (h8b : cut_discard_mixture)
     (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
     (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d) :
     cut_coulomb ∧ cut_symbol ∧ cut_upper := by
@@ -202,7 +201,7 @@ theorem cut_micro_of_sign
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
   obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
-  have h8b := cut_discard_mixture_cases.mpr h8b
+  have h8b := cut_E8b_proof
   obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (h8c h0 clipped h8b) clipped h8b) (h8d h0 clipped h8b)
   refine ⟨?_, ?_, ?_⟩
   · intro T f hf S hS
