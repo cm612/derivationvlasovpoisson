@@ -14,7 +14,7 @@ open MeasureTheory Filter Set
 namespace RieszChaos.ProofsB
 
 /-- The two estimates for the mixtures which `cor:zero` needs. -/
-theorem cut_zero_closed (H : CutOpenInputs) : ZsbCutCoulomb ∧ ZsbCutSubcritical :=
-  ⟨(cut_micro_mixture_closed H).1, (cut_micro_mixture_closed H).2⟩
+theorem cut_zero_closed (hT : ∀ D : CutTrial, cut_transport_at D) : ZsbCutCoulomb ∧ ZsbCutSubcritical :=
+  ⟨(cut_micro_mixture_closed hT).1, (cut_micro_mixture_closed hT).2⟩
 
 end RieszChaos.ProofsB

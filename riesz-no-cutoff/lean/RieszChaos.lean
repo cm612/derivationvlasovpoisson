@@ -145,6 +145,7 @@ public import RieszChaos.ProofsB.S11.OneRow.OneRowTranscostSplit
 public import RieszChaos.ProofsB.CutAssembly.CutTransportInput
 public import RieszChaos.ProofsB.CutAssemblyM6.WiringAll
 public import RieszChaos.ProofsB.BIIIWrap.FiveField
+public import RieszChaos.ProofsB.OrdMicro.OrdMicroClosed
 public import RieszChaos.ProofsB.S11Migrate.M7.M7Main
 public import RieszChaos.ProofsB.M7Score.M7ScoreFinal
 public import RieszChaos.ProofsB.S11Migrate.M7.M7BackgroundFinal
