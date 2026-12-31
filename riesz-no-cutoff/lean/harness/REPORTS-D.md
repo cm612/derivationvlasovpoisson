@@ -297,3 +297,71 @@ and 700000 respectively. No change to the shared definitions.
 For the two consumers S-3 and S-4 the precise target is `SgePathTarget D` in `SgePathTarget.lean` (build pending). For r ≤ 64, J,n fixed, m ≥ m₀(r,J,n), sufficiently small κ,δ₀,δ in that order and all large N, each left or right scaled endpoint path P = `sgeMarkPath n p e k` is smooth on sgmU and
 ‖∂ₐ P(x)‖ ≤ C · (1 if all aᵢ are in e, else N^(-κ/2)) · sgmW κ m p ({e} ∪ labels(a)) x
 for 1 ≤ |a| ≤ J. C and N₀ precede p,e,k,x and a. Use J=M+1 for the matrix, higher J for interpolation. The underlying induction uses κ/2. This remains a target. One force update with the actual scales, the S5 integral limit, the symbol composition estimate and the mixed interpolation inequality are proved. Local maxHeartbeats 400000 in SgePathCompare and 790000 in SgeDetIntegral and SgeDetLimit. Merged the canonical definitions from main. S-5 stopped.
+
+Closed and audited: the independent path at each mark, derivative bounds under the two time integrals, summation over neighbour contributions, and the full single regularized force update for each of the coarse, fine and tested steps. The single update assumes the time jets needed to differentiate under the integral and the relative-path closeness needed for the uniform comparison with the independent force majorant. `SgePathCompare` uses a local 400000 heartbeat budget. The actual coordinate recursion, iteration of the constants and graph budgets, and the passage to contracted weights in the target remain open.
+
+### 00:33 UTC — uniformity in the regularised force estimates
+
+Both S-2 and S-3 need a constant chosen before N and the radius l. In S5/ForceDeriv the current `scaledPredictionQ_iteratedFDeriv_bound` and `WBu_predictionQ_uniform` choose it after N and l. These statements are true but do not give the required uniformity. I am extracting the uniform constants from the proofs, in new SgeForce files. No change requested to the shared statements. The direct positive-order Jacobian criterion with Q6, the two orientations of contracted links, the hull product and lower bounds, and the elementary scale bounds are now proved.
+S-4 retained per the 00:30 assignment. Target names sge_nbhd, sge_data_target and sge_factor_target.
+
+### 00:40 UTC — uniform force constants closed
+
+`SgeForceUniform.sge_force_uniform` is proved and audited. It has exactly the bound of `scaledPredictionQ_iteratedFDeriv_bound`, now with ∀ k ≥ 1, ∃ C ≥ 0, ∀ N ≥ 1, ∀ 0 < l ≤ h, ∀ p. This resolves the uniformity issue for both consumers. The proof follows the S5 chain from the radial and velocity scalar derivatives through the weighted cutoff and exterior estimates. No raised heartbeats. The path iteration with supplied time jets and comparison bounds is proved in `SgePathIteration`. The determinant rate under the geometric and limit hypotheses, the 3/2 majorant comparison and the mark-bracket transfer are proved.
+
+### 00:44 UTC — S-1 and S-2 progress
+
+The scaled flow bound, nearby weight comparison, sharp 3/2 H comparison, pairwise force variation and SgcPath order-one derivative package are checked. SgeWeightForce uses a local maxHeartbeats 400000. S-2 now has the scaled background and tested update identities and geometric comparisons for every update. The shared force cap `sge_force_input` uses a single sequence valid for all truncation orders.
+
+### 00:45 UTC — S-1 stability closed
+
+`sge_good_row_near` transfers all clauses of PredictionGoodRow from constant 1/2 to 1 for a fixed scaled radius, uniformly in N, on SgcPath. The remaining S-1 assembly into `sgm_nbhd` is written, awaiting the cold SgmInputs build. Also checked the compact-range log-determinant estimate, SgcPath first-derivative induction and geometric tail bound.
+
+The S5 uniform iterate derivative estimate and both path and Jacobian recurrences now compile. Local maxHeartbeats 500000 and 790000 in SgeDetLocal, 790000 in SgeDetJacStep, 500000 in SgeDetPathStep.
+
+### 00:47 UTC — determinant and symbol
+
+`sge_det_good_limit` gives the actual local S5 limit and tail under the uniform order-two force cap, which is supplied by `sge_force_input`. SgeDetContract and SgeDetGood each use local maxHeartbeats 790000. `sge_log_jet_cap` transfers entry bounds to all positive log determinant jets through a chosen order on the compact diagonal range. Uniform score and polynomial margin lemmas for S-4 also compile.
+
+### 00:55 UTC — generic data assembly
+
+`SgeEndpointCap.package` now compiles with standard axioms. Positive derivative bounds through 3(M+1)+1, the off-block gain, the N^-1000 diagonal error, and the graph lower bounds on the doubled neighbourhood yield the SgqData conclusion on its interior once the density jets are supplied. In particular the small log volume is proved, via interpolation with step N^(-500/k) for order k. The threshold for Q6 is chosen before shrinking the parameter family. D-6's blockwise log-density and scaling estimates are checked. Remaining work is the full path estimate, trial instantiation, and S-4.
+
+### 00:56 UTC — S-2 at fixed configuration
+
+The actual full-label derivative estimate `sge_path_at` and smoothness of the tested paths in all scaled marks are proved. The contracted graph fiber has cardinality ≤ 2^((6m)^2), independently of N. The final steps are the uniform choice of thresholds, pointwise contraction and change of mark coordinates. The common Sgm build is still warming Cut dependencies.
+The 00:55 mixture hint agrees with the estimate used here, via ZsbLog on the exact mixture. For the good-row passage the 3/2 comparison in SgeWeightMajorant suffices.
+
+SgeCollapseSum proves the connected-graph sum comparison, local maxHeartbeats 500000.
+
+### 01:01 UTC — uniform label estimate and recheck
+
+`sge_path_trial_all` is proved for all orders through J and all n, including n = 0, with constants preceding N. SgeCollapse and SgeCollapseHull give the κ/2 to κ comparison with the gain when at least two blocks occur. The 123 Sge modules preceding SgePathTrial were rebuilt together on the merged definitions. All 233 axiom printouts (including definitions) contain only propext, Classical.choice, Quot.sound. The concrete trial wrappers still await their cold Cut closure.
+
+### 01:04 UTC — audit
+
+The independent review found no quantifier or zero-set obstruction in the concrete statements. Mixed derivatives retain the extra N^(-κ/2). The log estimate uses the positive mixture, and the symbol scaling estimate sge_factor_scale is checked.
+
+### 01:11 UTC — trial determinant and weights
+
+The Sgm coordinate map and its path derivatives, sge_mark_endpoint, and the equality sge_contract on all contracted edges are checked. SgeDetFinal gives sge_det_neighbourhood_rate_trial (the N^-1000 error) and sge_det_margin_trial for all trials with the good row and differentiable endpoint on the doubled neighbourhood. SgeDetMargin uses local maxHeartbeats 790000.
+
+### 01:11 UTC — I1 closed
+
+Import RieszChaos.ProofsB.SignCore.SgeNbhd for sge_nbhd (D : CutTrial) : sgm_nbhd D. No extra hypothesis. The weight upper and lower bounds and the symbol scaling for trial paths also compile.
+
+### 01:12 UTC — S-2 closed
+
+Import RieszChaos.ProofsB.SignCore.SgePathFinal for sge_path_target (D : CutTrial) : SgePathTarget D. No extra hypothesis. The definition SgePathTarget is in the module of the same name. For each r ≤ 64, derivative cutoff J and iteration count n, m₀ precedes κ, the mark exponents, neighbourhood, N₀ and C. All later predictions use those same constants. Both tested labels are covered. Any mixed derivative involving another block gains N^(-κ/2). The S-4 assembly sge_factor_of_bounds now needs only symbol estimates after applying sge_path_target and sge_nbhd.
+
+### 01:15 UTC — dependency check for S-3 and S-4
+
+SgeDensity, SgeDataTarget (sge_data_of_path) and SgeSymbolLocal compile. The remaining common estimates concern log F_N and its symbol. I found a prospective import cycle if we import ZsbLog to prove them, since ZsbDefs reaches ZeroDensityDefs, TheoremMain and Estimates.Micro. We are applying the same argument directly at time zero and transporting by D.clamped, using SgePathCharacteristic. No change to the interfaces. SgmInputs and CutMicroRows already depend transitively on Estimates.Sign, so keep the statement import split in mind for final assembly.
+
+### 01:17 UTC — mixture derivatives
+
+sge_mix_initial gives positivity, smoothness and relative jets of every order with cost N^κ at time zero, including N=1. sge_mix_transport proves the identity D.F N t = D.F N 0 ∘ D.flow.Φ 0 t using the Vlasov equation within the closed interval. Both use only CutMicroRows and Mathlib. No assumption on g at the zeros. For the chief's eventual Sign split the existing shortest chain is CutMicroRows → TwoVisitSwitch → SwiCut → SwiMin → Estimates.Sign. SwiMin appears to use only the definitions.
+
+### 01:18 UTC — I2 closed
+
+Import RieszChaos.ProofsB.SignCore.SgeDataFinal for sge_data_target (D : CutTrial) : sgm_data D. There are no additional hypotheses. The initial relative bound, relative_partition_log_N from VarSup.PicardAffine and the characteristic jet estimates give sge_factor_trial_log in all regimes. We use this bound for sgmL on the varied marks. The endpoint criterion uses S-2 on a doubled neighbourhood. No Estimates.Micro import is needed.
