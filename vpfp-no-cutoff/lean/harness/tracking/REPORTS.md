@@ -336,3 +336,16 @@ open: positive-time density wrappers remain conditional and are not needed for t
 open: X2 mesh-MGF/path-continuity inputs; A2 dyadic weak-(1,1), interpolation and duality.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue the remaining A2 artifacts and open blocks.
+
+## 2026-12-31 23:16 UTC Gate 1
+commit: 1c6827e0fa9ea56c5fb6cc67d0b45249dd642c70
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 204 (without private part 0), constants 3192, theorems 2355, problems 0, without source 0
+  files: 204 finished, 0 open
+  check: PASS
+proved: A2 weak-(1,1)-conditional Marcinkiewicz Lp bound, self-adjointness and dual smooth Lr estimate.
+proved: all 52 salvaged declarations independently rebuilt and audited to standard axioms; no weak-(1,1) input claimed.
+open: A2 actual weak-(1,1), all-measurable Lr extension and final trkA2All constant assembly.
+open: X2 mesh-MGF/path-continuity inputs and final shared D_* theorem.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue from these completed interpolation/duality components.
