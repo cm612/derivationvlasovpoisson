@@ -52,3 +52,16 @@ open: X2 actual component, row, reference-speed and martingale bounds, and the c
 open: S2 C¹/volume/full flow; A1 Newton/balls; A2 L²/weak-(1,1)/interpolation; L lower/infinite moment.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:20 UTC Gate 1
+commit: 08dc2a7ccf940c3b06b502652949ac550f849a7c
+check.sh: PASS (last lines)
+  modules 76 (without private part 0), constants 1547, theorems 878, problems 0, without source 0
+  files: 76 finished, 0 open
+  check: PASS
+proved: L radial/exterior kernel integrals, close-pair lower bound, and spatial first/second kernel moments.
+proved: all 20 new L theorems compile and audit to the three standard axioms.
+open: L force-tail assembly, TrackLowerClaim and the infinite order-3/2 moment.
+open: S2 C¹/volume/full flow; A1 Newton/balls; A2 L²/weak-(1,1)/interpolation; X2 Z_*/D_* moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
