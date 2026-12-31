@@ -207,3 +207,13 @@ theorem pse_symbol_outer_bound (D : CutTrial)
 
 We are also checking the error from undoing the truncation in the full
 centred kernel, so the law transfer can use the original polynomial symbol.
+
+## 06:04 UTC — J3a centring and cutoff
+
+The first norm of a centred symmetric kernel is at most four times its
+raw first norm (`pse_center_first`). The polynomial difference bound for
+the truncated symbol is uniform in every radius (`pse_difference_bound`,
+`pse_truncated_growth`). These three proofs passed an isolated slot check
+using the original definitions and centring lemma. Only propext,
+Classical.choice and Quot.sound appeared, with no heartbeat overrides.
+Full module verification is queued behind the cold dependency build.
