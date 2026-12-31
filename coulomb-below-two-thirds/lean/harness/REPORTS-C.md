@@ -3852,3 +3852,25 @@ At 582af4ee2 the skeleton no longer takes h9. SymbolRows and SymbolCenter give a
 M3 questions for the remaining inputs:
 * For mixtures the sampling law F N moves with the field of g. The strong midpoint theorem uses one profile for the transported density, centring and generating field. In MidRawShiftedResidual the physical velocity defect now contains E_(F N) − E_g. The pair part looks small by the first marked row bound, O(N^(-1+ε) h²r^d). What weighted row estimate for the derivative of the shifted triple absorbs the analogous E2 contraction, uniformly down to r=N^(-.5612)? Which bounds on derivatives through order four of log(F N) are available after the shift and change of variables? The relevant inputs are cut_coul_mixture_midpoint and cut_sub_midpoint_shells.
 * For cut_symbol_mid, M3/SymCutoff, SymShell and SymProject control the truncated jets and identify the two projections. How should the additional convolution J*(∫ a f dv) and its shifted derivatives be inserted into the Z and E2 estimates when the velocity integral need not vanish? The strong construction takes a velocity score, and the primitive with the second projection removed is no longer its centred source. A bound for the uncentred remainder alone does not justify the shifted triple cancellation. We are continuing on the projection and tail estimates.
+
+### 2026-12-31 00:38 UTC — Record the two micro interfaces and projection progress
+
+At d02797e8d the exact remaining binders shared by cut_micro_of_sign and cut_micro_mixture are
+
+```
+    (hsign : cut_sign_input) (htrans : cut_transcost_input)
+    (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
+    (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
+    (h0m : cut_forest_mixture cut_moving_regular_at) (h0t : cut_moving_transport_integrable)
+    (hgood : cut_forest_mixture cut_mix_good_at)
+    (hscore : cut_forest_mixture cut_path_score_at)
+    (h3 : (∀ D, cut_mix_good_at D) → cut_transcost_input → cut_forest_mixture cut_swc_at)
+    (h6b : cut_transport_rows → cut_E0 → cut_E3 → cut_E4 → cut_E5 → cut_E6a → cut_E6b)
+    (h8b : cut_discard_mixture)
+    (h8c : cut_E0 → cut_E8a → cut_E8b → cut_E8c_mixture)
+    (h8d : cut_E0 → cut_E8a → cut_E8b → cut_E8d)
+```
+
+Only cut_micro_of_sign also has (hmid : cut_symbol_mid_truncated), immediately after htransport. The family output of cut_micro_mixture is (∀ {T F}, cut_score_family 2 T F → cut_zov T F) ∧ cut_upper_family. This is the interface for Team D. E1, E2, E4, E5, E6a, E7, E8a and E9 are no longer separate hypotheses.
+
+On the 00:27 proposals, cut_symbol_field_uniform now gives every fixed spatial jet of the projected truncated symbol with bound C r^(3-α) independent of the truncation radius ≥ 1. All ten numerical M3 moment bounds have additive stability. An arbitrary addition e(i) with small jets cannot preserve a zero mean in the other mark, since its derivative survives averaging. We use exact double centring and the separate derivative centring argument in M3/MarkOuter for that clause. For independent shells λ must depend on the finite moment budget. A single positive λ would fail F W^p ≤ C_p ⟨z⟩^(-8) when p ≥ 1/λ. The density and shift bounds and absolute defect estimates are in progress. Rechecking the combined import closure after the clamped-flow dependency update.
