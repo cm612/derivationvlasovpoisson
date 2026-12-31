@@ -283,3 +283,17 @@ open: X2 reference speed, both martingale terms and shared D_* packaging; compon
 open: L time-zero continuity and exact unconditional trkLAll; A2 weak-(1,1), interpolation and duality.
 changed statements: none; the frozen Statements.lean hash is unchanged.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 22:44 UTC Gate 1
+commit: 1ca4babb3
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 167 (without private part 0), constants 2695, theorems 1905, problems 0, without source 0
+  files: 167 finished, 0 open
+  check: PASS
+proved: block L exactly, including time-zero field continuity and unconditional trkL_all : Interface.trkLAll; m1 accepted.
+proved: X2 six-part/quantifier assembly, 1+Z_* and maximal-row part bounds; 48 declarations audited standard, m8 accepted.
+proved: Gate 1 interfaces+Assembly and independent blocks L,S1,S2,A1 are complete.
+open: X2 PartBound adapters for component/speed, both martingale terms and final shared D_* theorem.
+open: A2 weak-(1,1), interpolation and duality; subsequent plan blocks remain as scheduled.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
