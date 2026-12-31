@@ -375,3 +375,16 @@ open: A2 only uniform weak-(1,1) and the uniform strong Lp bound on 3/2≤p<2 re
 open: X2 mesh-MGF/path-continuity inputs and final shared D_* theorem.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2026-12-31 23:42 UTC Gate 1
+commit: f07381d2bb63af30cc540dd491052dc1cc339dc5
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 213 (without private part 0), constants 3236, theorems 2395, problems 0, without source 0
+  files: 213 finished, 0 open
+  check: PASS
+proved: X2 budget growth, local C²/genK continuity and PartBound 4/5 adapters; continuity is now unconditional.
+proved: all 29 declarations independently rebuilt and audited to standard axioms; m6 accepted.
+open: X2 only the component-tail threshold and the two mesh-MGF packages remain before final trkX2All.
+open: A2 uniform weak-(1,1) and uniform strong Lp on 3/2≤p<2.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
