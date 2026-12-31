@@ -353,3 +353,7 @@ Import RieszChaos.ProofsB.SignCore.SgeNbhd for sge_nbhd (D : CutTrial) : sgm_nbh
 ### 01:12 UTC — S-2 closed
 
 Import RieszChaos.ProofsB.SignCore.SgePathFinal for sge_path_target (D : CutTrial) : SgePathTarget D. No extra hypothesis. The definition SgePathTarget is in the module of the same name. For each r ≤ 64, derivative cutoff J and iteration count n, m₀ precedes κ, the mark exponents, neighbourhood, N₀ and C. All later predictions use those same constants. Both tested labels are covered. Any mixed derivative involving another block gains N^(-κ/2). The S-4 assembly sge_factor_of_bounds now needs only symbol estimates after applying sge_path_target and sge_nbhd.
+
+### 01:15 UTC — dependency check for S-3 and S-4
+
+SgeDensity, SgeDataTarget (sge_data_of_path) and SgeSymbolLocal compile. The remaining common estimates concern log F_N and its symbol. I found a prospective import cycle if we import ZsbLog to prove them, since ZsbDefs reaches ZeroDensityDefs, TheoremMain and Estimates.Micro. We are applying the same argument directly at time zero and transporting by D.clamped, using SgePathCharacteristic. No change to the interfaces. SgmInputs and CutMicroRows already depend transitively on Estimates.Sign, so keep the statement import split in mind for final assembly.
