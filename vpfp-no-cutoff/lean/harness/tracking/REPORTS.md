@@ -194,3 +194,15 @@ open: A2 extension from C¹ compact support to measurable L² Q, weak-(1,1), int
 open: S2 phase-volume preservation; L force-tail/lower bound; X2 D_* components and shared scale.
 changed statements: none.
 questions: none; continue the remaining independent blocks.
+
+## 2026-12-31 20:40 UTC Gate 1
+commit: ba56f89d1c9e720a4b7c5337117929cf8abbfd9d
+check.sh: PASS (last lines)
+  modules 119 (without private part 0), constants 2098, theorems 1372, problems 0, without source 0
+  files: 119 finished, 0 open
+  check: PASS
+proved: S2 complete; determinant Liouville formula, phase-volume preservation and both frozen density targets.
+proved: trkS2_all : trkS2All exactly; all 30 new volume/assembly proofs use only standard axioms.
+open: L force-tail/lower bound; X2 D_* components and shared scale; A2 general-Q/all-r extension.
+changed statements: none; the over-strong auxiliary volume predicate was not used or altered.
+questions: none; continue the remaining independent blocks.
