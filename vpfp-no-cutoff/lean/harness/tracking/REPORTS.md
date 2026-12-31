@@ -40,3 +40,15 @@ open: A1 Newton/ball averages; A2 L², weak-(1,1), interpolation; X2 Z_* and D_*
 open: L lower bound and infinite moment. Gate 1 is not ready; later core blocks remain open.
 changed statements: H1 conclusion source integral parenthesized so the quadratic flux is outside it; see DECISIONS.md.
 questions: none; continue the remaining independent blocks without waiting.
+
+## 2026-12-31 19:17 UTC Gate 1
+commit: 15e57e129927641bdd23719ba0ff1a55b54c2d3f
+check.sh: PASS (last lines)
+  modules 72 (without private part 0), constants 1493, theorems 826, problems 0, without source 0
+  files: 72 finished, 0 open
+  check: PASS
+proved: X2 six-component D_* moment reduction and Gaussian-tail to moment estimate; all seven theorems audit standard.
+open: X2 actual component, row, reference-speed and martingale bounds, and the complete Z_* and D_* moments.
+open: S2 C¹/volume/full flow; A1 Newton/balls; A2 L²/weak-(1,1)/interpolation; L lower/infinite moment.
+changed statements: none.
+questions: none; Gate 1 remains open.
