@@ -7,7 +7,7 @@ public import RieszChaos.ProofsB.SignCore.SgmFromGood
 public import RieszChaos.ProofsB.ZeroSub.ZsbClose
 public import RieszChaos.Basic
 public import RieszChaos.ProofsB.VarCor.VarCorPath
-public import RieszChaos.ProofsB.VarCor.VarCorDenseMain
+public import RieszChaos.ProofsB.DenseData.DenseLawData
 public import RieszChaos.ProofsB.VarCor.VarCorFixed
 public import RieszChaos.ProofsB.VarCor.VarCorSoft
 public import RieszChaos.ProofsB.RieszFlowAux
