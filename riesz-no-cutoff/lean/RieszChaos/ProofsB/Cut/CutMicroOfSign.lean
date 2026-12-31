@@ -1,4 +1,5 @@
 module
+public import RieszChaos.ProofsB.Cut.AsmRefRows
 public import RieszChaos.ProofsB.Cut.SubUpperCanonical
 public import RieszChaos.ProofsB.Cut.CoulMixtureClose
 public import RieszChaos.ProofsB.Cut.DiscardMixtureClose
@@ -172,7 +173,6 @@ theorem cut_micro_mixture
     (hsigned : ∀ D, ¬ cut_is_score D → cut_signed_at D)
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hgood : cut_forest_mixture cut_mix_good_at)
-    (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
     (h8c : cut_coul_mixture_midpoint)
     (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
       D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
@@ -186,7 +186,9 @@ theorem cut_micro_mixture
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
+  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood
+    (cut_asm_ref_all cut_path_flow_all cut_path_symbol_all
+      (fun D hm ha _ he => cut_mix_score_phase_growth D hm ha he)) signed transport
   have h8b := cut_E8b_proof
   exact cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
     (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
@@ -200,7 +202,6 @@ theorem cut_micro_of_sign
     (htransport : ∀ D, ¬ cut_is_score D → cut_transport_at D)
     (hmid : cut_symbol_mid_truncated)
     (hgood : cut_forest_mixture cut_mix_good_at)
-    (hRef : cut_E1 → cut_E4 → cut_E5 → ∀ D, cut_asm_ref_at D)
     (h8c : cut_coul_mixture_midpoint)
     (hmiddle : cut_forest_mixture (fun D => D.row = scalesRowSubcritical →
       D.α ≤ maxSubcriticalAlpha → cut_sub_midpoint_shells D))
@@ -213,7 +214,9 @@ theorem cut_micro_of_sign
     (cut_signed_score hsign D) (hsigned D)
   have transport : cut_transport_rows := fun D => Classical.byCases
     (cut_transport_score htrans D) (htransport D)
-  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood hRef signed transport
+  obtain ⟨h0,clipped⟩ := cut_micro_canonical hgood
+    (cut_asm_ref_all cut_path_flow_all cut_path_symbol_all
+      (fun D hm ha _ he => cut_mix_score_phase_growth D hm ha he)) signed transport
   have h8b := cut_E8b_proof
   obtain ⟨hc,hd⟩ := cut_score_limits (cut_E8c_of_mixture (cut_E8c_mixture_of_midpoint h8c clipped h8b) clipped h8b)
     (cut_E8d_assembly h0 clipped h8b hmiddle houter hlast)
