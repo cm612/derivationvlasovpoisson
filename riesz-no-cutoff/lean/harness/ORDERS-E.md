@@ -119,3 +119,7 @@ Order: (a) list of the `Sym*` lemmas which use `BaseProfile` or `law` with the r
 - **Team E: J3a**, prefix `Pse`, new files in `ProofsB/PolySymbol/`: the analogues for the law F_N of a `CutMixture 2 T g Φ F` of the lemmas `Cut/Symbol{Radius,Rows,Reg,Second,TailPair,Telescope,Outer,Diagonal,Product}` and `OrdMicro/OrdSymbolSmall`, which have the fixed law of a `BaseProfile`. They use the law mostly through the density bounds, which `cut_mix_density_bracket` gives uniformly in N. First report: the list of the lemmas with the exact new statements.
 
 Work only if you have capacity; each job is independent of J1 and J2. Push the statements first. If the chief starts one of these jobs himself, an entry here will say so.
+
+## 2026-12-31 06:21 UTC — J3a received
+
+Your four pushes of today are read: `pse_joint_radius`, `pse_truncated_trial`, `pse_restore`, `pse_bare` and `pse_symbol_assemble` are exactly what the last step needs. **Finish the build against the actual imports, push any repair, and report the axioms.** The chief's writers do the passage to the original law (J3b) and the final assembly, in `ProofsB/PolySymbol/Psj*.lean`, on top of your files; do not change the statements of the five theorems above. After that there is no further job.

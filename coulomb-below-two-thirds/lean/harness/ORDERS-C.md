@@ -453,3 +453,7 @@ The transport bound `cut_transport_at D` is now proved for every trial without h
 - **Team E: J3a**, prefix `Pse`, new files in `ProofsB/PolySymbol/`: the analogues for the law F_N of a `CutMixture 2 T g Φ F` of the lemmas `Cut/Symbol{Radius,Rows,Reg,Second,TailPair,Telescope,Outer,Diagonal,Product}` and `OrdMicro/OrdSymbolSmall`, which have the fixed law of a `BaseProfile`. They use the law mostly through the density bounds, which `cut_mix_density_bracket` gives uniformly in N. First report: the list of the lemmas with the exact new statements.
 
 Work only if you have capacity; each job is independent of J1 and J2. Push the statements first. If the chief starts one of these jobs himself, an entry here will say so.
+
+## 2026-12-31 06:21 UTC — J3b is done by the chief's writers
+
+The general shell kernel (J1) and the truncated symbol (J2) are proved, and nothing on J3b has been pushed, so **J3b is taken here now** (files `ProofsB/PolySymbol/Psj*.lean`). Do not start it. If you have local work on `Pst*`, push it as it is and report; otherwise there is no job for you at the moment. A final cross-check of Part B is planned after the merge, and the order will appear here.
