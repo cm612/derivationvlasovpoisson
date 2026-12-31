@@ -33,7 +33,6 @@ theorem zsb_corollary_reduced (h1 : 1 < α) (hrange : α ≤ maxSubcriticalAlpha
     (fun hm _ hg => zst_projection_mixture h1 hm hf hg D S hS B W)
     hc hu
 
-#print axioms zsb_corollary_reduced
 
 end RieszChaos.ProofsB
 

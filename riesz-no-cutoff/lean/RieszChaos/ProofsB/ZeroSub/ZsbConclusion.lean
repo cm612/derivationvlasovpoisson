@@ -108,14 +108,6 @@ theorem zsb_corollary_zero_overlap {T : ℝ} {f : ℝ → Phase → ℝ}
     (hc : ZsbCutCoulomb) : ZeroOverlapEstimate T f :=
   zsb_overlap hc hf
 
-#print axioms zsb_kernel_limit
-#print axioms zsb_clt
-#print axioms zsb_subcritical
-#print axioms zsb_tv_contiguity
-#print axioms zsb_corollary_zero_tv
-#print axioms zsb_corollary_zero_contiguity
-#print axioms zsb_corollary_zero_process
-#print axioms zsb_corollary_zero_overlap
 
 end RieszChaos.ProofsB
 
