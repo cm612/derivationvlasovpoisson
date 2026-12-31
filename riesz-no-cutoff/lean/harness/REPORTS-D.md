@@ -318,3 +318,7 @@ The scaled flow bound, nearby weight comparison, sharp 3/2 H comparison, pairwis
 `sge_good_row_near` transfers all clauses of PredictionGoodRow from constant 1/2 to 1 for a fixed scaled radius, uniformly in N, on SgcPath. The remaining S-1 assembly into `sgm_nbhd` is written, awaiting the cold SgmInputs build. Also checked the compact-range log-determinant estimate, SgcPath first-derivative induction and geometric tail bound.
 
 The S5 uniform iterate derivative estimate and both path and Jacobian recurrences now compile. Local maxHeartbeats 500000 and 790000 in SgeDetLocal, 790000 in SgeDetJacStep, 500000 in SgeDetPathStep.
+
+### 00:47 UTC — determinant and symbol
+
+`sge_det_good_limit` gives the actual local S5 limit and tail under the uniform order-two force cap, which is supplied by `sge_force_input`. SgeDetContract and SgeDetGood each use local maxHeartbeats 790000. `sge_log_jet_cap` transfers entry bounds to all positive log determinant jets through a chosen order on the compact diagonal range. Uniform score and polynomial margin lemmas for S-4 also compile.
