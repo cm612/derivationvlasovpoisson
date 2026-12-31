@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.S11.M2.M2FiberNoIJ
-public import M6KernelUniform
+public import RieszChaos.ProofsB.M6Uniform.M6KernelUniform
 
 /-!
 # m6: uniform-in-`s` fibre bound for `∑_k J_{ik} Verr^{NoIJ}_k`

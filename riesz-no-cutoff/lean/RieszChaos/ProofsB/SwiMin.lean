@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Estimates.Sign
+public import RieszChaos.Estimates.SignFacts
 
 @[expose] public section
 

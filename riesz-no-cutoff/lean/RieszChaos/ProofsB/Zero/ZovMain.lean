@@ -3,7 +3,7 @@ module
 public import RieszChaos.ProofsB.Zero.ZovBound
 public import RieszChaos.ProofsB.VarSup.OverlapUniform
 public import RieszChaos.ProofsB.VarSup.OverlapRate
-public import RieszChaos.Main.TheoremOverlap
+public import RieszChaos.Main.OverlapError
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,9 +1,9 @@
 module
 
 public import RieszChaos.ProofsB.S11.M2.M2RowBackground
-public import M6FiberNoIJUniform
-public import M6IForceUniform
-public import M6TailForceUniform
+public import RieszChaos.ProofsB.M6Uniform.M6FiberNoIJUniform
+public import RieszChaos.ProofsB.M6Uniform.M6IForceUniform
+public import RieszChaos.ProofsB.M6Uniform.M6TailForceUniform
 
 /-!
 # m6: uniform-in-`s` `row_background` field

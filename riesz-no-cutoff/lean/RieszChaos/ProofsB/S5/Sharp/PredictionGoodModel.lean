@@ -4,7 +4,7 @@ public import RieszChaos.ProofsB.S10.S10Defs
 public import RieszChaos.ProofsB.S4.S4GoodDefs
 public import RieszChaos.ProofsB.StrongProfile.AlphaTwo.TwoStrong
 public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpDatum
-public import RieszChaos.Estimates.Sign
+public import RieszChaos.Estimates.SignFacts
 
 /-!
 # `PredictionGood` with `Delta = 0` and prescribed velocity

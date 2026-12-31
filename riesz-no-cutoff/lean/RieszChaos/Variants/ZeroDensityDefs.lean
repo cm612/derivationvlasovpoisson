@@ -1,8 +1,50 @@
 module
 
-public import RieszChaos.Main.TheoremMain
-public import RieszChaos.Main.TheoremOverlap
-public import RieszChaos.Main.TheoremProcess
+public import RieszChaos.ProofsB.VarSup.UniformTV
+public import RieszChaos.ProofsB.VarSup.CylinderProcess
+public import RieszChaos.ProofsB.VarSup.LikelihoodContiguity
+public import RieszChaos.ProofsB.VarSup.ShiftFixed
+public import RieszChaos.ProofsB.VarSup.BlockSuffices
+public import RieszChaos.ProofsB.VarSup.BlockNecessary
+public import RieszChaos.ProofsB.VarSup.ShiftNecessary
+public import RieszChaos.ProofsB.VarSup.ShiftError
+public import RieszChaos.ProofsB.VarSup.ShiftContiguity
+public import RieszChaos.ProofsB.VarSup.OverlapConclusion
+public import RieszChaos.Setting.ProfileDefs
+public import RieszChaos.Setting.ParticleFlow
+public import RieszChaos.Setting.Measures
+public import RieszChaos.Infra.TV
+public import RieszChaos.Infra.Asymptotics
+public import RieszChaos.ProofsB.VarSup.ProcessFinal
+public import RieszChaos.Main.ProcessData
+public import RieszChaos.Main.CovarianceDefect
+public import RieszChaos.Main.FieldPath
+public import RieszChaos.ProofsB.AdjointRepDefs
+public import RieszChaos.ProofsB.AdjointRep
+public import RieszChaos.ProofsB.CovarianceModulus.CovarianceModulus
+public import RieszChaos.ProofsB.I1TraceLog.TraceLogModulus
+public import RieszChaos.Setting.Linearised
+public import RieszChaos.Setting.Empirical
+public import RieszChaos.Infra.CentredL2
+public import RieszChaos.Infra.Gaussian
+public import RieszChaos.Infra.Isonormal
+public import RieszChaos.Infra.TraceLog
+public import RieszChaos.Infra.SecondChaos
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import RieszChaos.ProofsB.VarSup.LossStrict
+public import RieszChaos.Main.CentredSigma
+public import RieszChaos.ProofsB.EqUClosing
+public import RieszChaos.Infra.Schatten
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import RieszChaos.Estimates.MicroDefs
 
 /-! # Flat profiles (`eq:flat`): definition and elementary facts, used by `Variants/ZeroDensity.lean` and its proof files. -/
 

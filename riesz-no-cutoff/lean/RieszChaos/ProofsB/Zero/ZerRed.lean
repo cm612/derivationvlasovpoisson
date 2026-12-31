@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Variants.ZeroDensity
+public import RieszChaos.Variants.ZeroDensityObjects
 public import RieszChaos.Infra.Asymptotics
 
 set_option autoImplicit false
