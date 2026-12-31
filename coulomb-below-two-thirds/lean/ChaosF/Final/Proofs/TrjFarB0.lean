@@ -7,7 +7,7 @@ public import ChaosF.Final.Proofs.TbaA
 /-! # Part F, `F3` (fixed-time centred estimate), helper file B0: mean field, row identity, mass bound
 (prefix `trf_`)
 
-Definitions and proved lemmas used by `TrjFarB` (the two open theorems `trf_mean_field`, `trf_key`), by
+Definitions and proved lemmas used by `TrjFarB` (the theorems `trf_mean_field`, `trf_key`), by
 `TrjFarD`-`TrjFarG` (the proof of `trf_key`) and by `TrjFarC`.
 
 * `trfM f t N x = ∫ K_D(x - y) ρ_t(y) dy` (the mean of the cutoff kernel under the spatial marginal),

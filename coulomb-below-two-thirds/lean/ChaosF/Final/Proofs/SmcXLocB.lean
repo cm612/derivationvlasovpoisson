@@ -290,7 +290,7 @@ theorem smx_F5_of (β T pad C₀ c₀ C₁ : ℝ) (hH : flx_HessStmt T pad C₀ 
 end Last
 
 /-- **F5** (`smx_F5Stmt`): the local bound for `rho_N(t,·)`. It is `smx_F5_of` applied to the Hessian bound `flx_hessian`
-(sorry-free, standard axioms only). -/
+(no `sorry`, standard axioms only). -/
 theorem smx_F5_proof (β T pad C₀ c₀ C₁ : ℝ) : smx_F5Stmt β T pad C₀ c₀ C₁ :=
   smx_F5_of β T pad C₀ c₀ C₁ (flx_hessian T pad C₀ c₀)
 

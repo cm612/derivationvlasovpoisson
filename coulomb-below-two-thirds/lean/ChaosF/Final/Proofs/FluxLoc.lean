@@ -539,7 +539,7 @@ theorem flx_F5_of (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ
 end Last
 
 /-- **F5** (`flx_F5Stmt`): the local bound for `rho_N(t,·)`. It is `flx_F5_of` applied to the Hessian bound `flx_hessian`
-(step A, still `sorry` in `FluxHes.lean`); the translation step (B) and the density argument (C) are complete. -/
+(step A, proved in `FluxHes.lean`); the translation step (B) and the density argument (C) are complete. -/
 theorem flx_F5_proof (ζ : ℝ → ℝ) (β T pad C₀ c₀ : ℝ) (hζ : Cutoff ζ) : flx_F5Stmt ζ β T pad C₀ c₀ :=
   flx_F5_of ζ β T pad C₀ c₀ hζ (flx_hessian T pad C₀ c₀)
 

@@ -5,7 +5,7 @@ public import ChaosF.Final.Proofs.ThbR
 
 /-! # Thermal part: statements of B1-B5 (skeleton).
 
-Proved elsewhere (no sorry): B1 (`thb_V_contDiff`, `thb_V_hasGradientAt`, `thb_V_nonneg`, `thb_V_le_C`,
+Proved elsewhere (no `sorry`): B1 (`thb_V_contDiff`, `thb_V_hasGradientAt`, `thb_V_nonneg`, `thb_V_le_C`,
 `thb_V_le_inv`, `thb_V_eq_inv`; files ThbA, ThbB), B2 sup bound (`thb_cen_abs_le`, file ThbC), B2 row bound (`thb_row_L2`, file ThbD).
 
 Here: `thb_upper_tail` (B3), `thb_lower_tail` (B4) and `thb_B_deriv` (B5), each closed by its proof file. -/

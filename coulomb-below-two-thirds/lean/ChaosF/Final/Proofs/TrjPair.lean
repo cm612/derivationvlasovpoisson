@@ -11,7 +11,8 @@ For a step `I` in time with `0 < h ≤ 1` and `0 < r ≤ h`, the product of two 
 gives the event "the reference paths of the two labels come within `2r` on `I`" probability at most
 `C h r²`, with `C` depending only on `T, pad, Cf, cf`.
 
-Proof plan (not yet completed; the analytic sub-lemmas are `sorry`):
+Proof (the analytic sub-lemmas are proved: `trj_pair_indicator` and `trj_pair_weight` in this file, and
+`coarse_reference_transport` in `ChaosF/Section6/Proofs/CoarseLawTransport.lean`):
 * pointwise time-union bound: if `‖Δ u‖ ≤ 2r` for some `u ∈ [a,b]`, then `‖Δ a‖ ≤ 3r` or
   `r ≤ ∫_{[a,b]} ‖Δ'‖ 1{‖Δ‖ ≤ 3r}` (`trj_pair_indicator`; last exit time from `3r`, then FTC);
 * transport of the product law by the reference flow to each time `τ` (`coarse_reference_transport`,

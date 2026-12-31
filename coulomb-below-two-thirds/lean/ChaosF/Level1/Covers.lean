@@ -19,8 +19,9 @@ public import RepulsiveChaos.Blocks.MixedBounds
 /-!
 # Part F, Level1: 1.3-1.4: exceptional spatial cover, recipients of impulse from displaced labels
 
-Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic; see the header of that file
-for the conventions: every proof is `sorry` except where marked **proved**).  8 theorems.
+Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic).
+Every theorem of this file is proved, with no `sorry` in the library: the proofs are in
+this file or reduce to lemmas of the modules imported above.  8 theorems.
 -/
 
 open MeasureTheory ProbabilityTheory Set Metric

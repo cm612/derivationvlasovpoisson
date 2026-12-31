@@ -14,8 +14,9 @@ public import RepulsiveChaos.Infra.Product
 /-!
 # Part F, Level0: T2-T5: disjoint witnesses, near-identity push-forward, Faa di Bruno scaling, moment cancellation, generalised Vandermonde, moment matrix
 
-Statements and docstrings VERBATIM from `harness/blueprint/lean/Level0.lean` (library split by topic; see the header of that file
-for the conventions: every proof is `sorry` except where marked **proved**).  6 theorems.
+Statements and docstrings VERBATIM from `harness/blueprint/lean/Level0.lean` (library split by topic).
+Every theorem of this file is proved, with no `sorry` in the library: the proofs are in
+this file or reduce to lemmas of the modules imported above.  6 theorems.
 -/
 
 open MeasureTheory ProbabilityTheory Set Metric

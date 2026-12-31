@@ -7,12 +7,12 @@ public import ChaosF.Final.Proofs.TrjFarE
 public import ChaosF.Final.Proofs.TrjFarF
 public import ChaosF.Final.Proofs.TbaA
 
-/-! # Part F, `F3` (fixed-time centred estimate), helper file B: the two open inputs (prefix `trf_`)
+/-! # Part F, `F3` (fixed-time centred estimate), helper file B: the two inputs of the centred estimate (prefix `trf_`)
 
-Definitions and proved lemmas are in `TrjFarB0`. Here the two remaining theorems:
+Definitions and proved lemmas are in `TrjFarB0`. Here the two remaining theorems, both proved:
 
 * `trf_mean_field` (proved from `TrjFarG`): `‖m(x) - E(x)‖ ≤ C D` (ball integral of `‖z‖⁻²` and bounded density).
-* `trf_key` (sorry): the probabilistic core, the centred sums `∑_i ‖∑_{j≠i} Φ(Z_i,Z_j)‖ ≤ C N D` with confidence
+* `trf_key`: the probabilistic core, the centred sums `∑_i ‖∑_{j≠i} Φ(Z_i,Z_j)‖ ≤ C N D` with confidence
   `a + 1`. -/
 
 @[expose] public section

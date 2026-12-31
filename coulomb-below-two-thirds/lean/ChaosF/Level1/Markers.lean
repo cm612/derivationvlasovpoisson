@@ -17,8 +17,9 @@ public import RepulsiveChaos.Blocks.MixedBounds
 /-!
 # Part F, Level1: 1.10-1.13: time markers, marker excess, inner current, erased-list pair counting
 
-Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic; see the header of that file
-for the conventions: every proof is `sorry` except where marked **proved**).  7 theorems.
+Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic).
+Every theorem of this file is proved, with no `sorry` in the library: the proofs are in
+this file or reduce to lemmas of the modules imported above.  7 theorems.
 -/
 
 open MeasureTheory ProbabilityTheory Set Metric
@@ -55,7 +56,7 @@ theorem marker_properties {R Cω : ℝ} (hR : 0 < R) (E : ℝ → ℝ) (hE : ∀
 `|∏_{k∈s}(1 - w k) - ∏_{k∈s}(1 - w' k)| ≤ Σ_{k∈s} |w k - w' k|` (so the change of `d_ij = ∏_{k≠i,j}(1-w_ik)(1-w_jk)` is at most the sum of the changes of the `w`, and
 only the `O_L(1)` indices `k` with `w_ik` or `w'_ik` non-zero count: the degree bound).  Route: induction on `s` with `|ab - a'b'| ≤ |a-a'| + |b-b'|` for `a,a',b,b' ∈ [0,1]`.  15 lines.
 Edges: `s = ∅` (`0 ≤ 0`); the hypotheses `0 ≤ w, w' ≤ 1` are necessary (for `w = 2`, `w' = 0`, `s` a singleton the left side is `2 > |2 - 0|`? equal; for two factors `(1-2)(1-2) = 1` vs `1·1`: `0 ≤ 4`, still true; the real obstruction is `w = 3`, two factors: `4` vs `1`, `|...| = 3 ≤ 6`;
-the claim is kept with `[0,1]` as in the paper).  **proved** below if the induction goes through; otherwise `sorry`. -/
+the claim is kept with `[0,1]` as in the paper).  **proved** below, by induction on `s`. -/
 theorem prod_one_sub_diff_le {ι : Type*} (s : Finset ι) (w w' : ι → ℝ) (hw : ∀ k, 0 ≤ w k ∧ w k ≤ 1)
     (hw' : ∀ k, 0 ≤ w' k ∧ w' k ≤ 1) :
     |∏ k ∈ s, (1 - w k) - ∏ k ∈ s, (1 - w' k)| ≤ ∑ k ∈ s, |w k - w' k| := by
@@ -145,7 +146,7 @@ theorem scalar_bernstein_independent {α : Type u} [MeasurableSpace α] (μ : Me
 /-- **1.13b `catalogue_family_tail`** (W2, W3: T2 plus the union over the prescribed grid family).  `F` is a finite family of grid-rounded catalogues (prescribed before the marks, `|F| ≤ exp(C ℓ₀ log N)`), for each `c ∈ F` and each tuple index `a`
 (a label for W2; the launch group of a target, of size `≤ m_0`, for W3: the tuple is the group, Level 2) an event `W c a` depending on the marks of `support c a` only.  If for every `c` the mean `Σ_a P(W c a) ≤ m` with `e² m ≤ b`, then
 `P(∃ c ∈ F, ∃ b pairwise disjoint witnessed tuples) ≤ |F| e^{-b}`.
-Route: Level 0 `disjoint_witness_tail` (T2) for each `c`, `factorial_tail_arith`, `measure_iUnion_fintype_le`.  About 20 lines.  **This statement restates T2 inside a union, so it is proved from T2 once Level 0 is proved; here `sorry`.**
+Route: Level 0 `disjoint_witness_tail` (T2) for each `c`, `factorial_tail_arith`, `measure_iUnion_fintype_le`.  About 20 lines.  **This statement restates T2 inside a union; its proof is `ChaosF.Proofs.catalogue_family_tail_final`, which is proved.**
 Edges: `F = ∅` (probability `0`); `b = 0` excluded by `1 ≤ b` (for `b = 0` the event is everything and the bound `|F|` is false when `|F| = 0`... the event is then empty, and when `|F| ≥ 1` bound `≥ 1`: true; kept `1 ≤ b` for `factorial_tail_arith`);
 `support c a = ∅` allowed; the realised catalogue belongs to `F` only after rounding (Level 2: rounding error `≤ N^{-C}` below the mesh).  ABSTRACTED: the events `E_i(c)` (path of `i` visits `c` twice) are not defined here; the mean `m ≤ p N^{-c₀}` is a certificate row (`F118` rows of `Certificates.lean`).
 W1 (existence of the catalogue) is `random_subset_hits` (1.4a) with `π = ρ_Q`, `A r, B r` = the first and the last quarter of the partner pairs of the target `r`. [R] (the family must be independent of the marks) -/

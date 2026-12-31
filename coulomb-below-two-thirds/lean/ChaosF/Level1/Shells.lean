@@ -19,8 +19,9 @@ public import RepulsiveChaos.Blocks.MixedBounds
 /-!
 # Part F, Level1: 1.1-1.2: shell majorants, product estimate, moment kernels, signed outer shift
 
-Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic; see the header of that file
-for the conventions: every proof is `sorry` except where marked **proved**).  5 theorems.
+Statements and docstrings VERBATIM from `harness/blueprint/lean/Level1.lean` (library split by topic).
+Every theorem of this file is proved, with no `sorry` in the library: the proofs are in
+this file or reduce to lemmas of the modules imported above.  5 theorems.
 -/
 
 open MeasureTheory ProbabilityTheory Set Metric

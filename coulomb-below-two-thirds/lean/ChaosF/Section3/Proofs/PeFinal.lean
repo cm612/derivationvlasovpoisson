@@ -8,7 +8,7 @@ public import ChaosF.Section3.Proofs.PeFinB
 (the statement of `displaced_recipients`), and proves the statement of `push_entries` (Mixed.lean, not imported).
 The bad labels `K` are the non-omitted labels of the bad groups (`pe_count_sec`, `pe_count_med`, the set of
 `displaced_recipients`, `Bd` of `pe_bd_sized`, the family of `pe_fast`); `Ex` is the union of their groups.
-All helper lemmas are proved (no sorry in this file).
+All helper lemmas are proved (no `sorry` in this file).
 -/
 
 @[expose] public section

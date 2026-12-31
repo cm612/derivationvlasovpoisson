@@ -2,10 +2,10 @@ module
 
 public import ChaosF.Section3.MixedDefs
 
-/-! # Part F, Section 3: the open inputs of `reach_bound` (prefix `rch_`)
+/-! # Part F, Section 3: the inputs of `reach_bound` (prefix `rch_`)
 
-The three open theorems used by `reach_bound` are recorded as explicit propositions, with the bodies
-of `mixed_impulse`, `velocity_centres` and `weighted_tubes` of Mixed.lean (L28-75).  The quantifiers
+The three theorems used by `reach_bound` are recorded as explicit propositions, with the bodies
+of `mixed_impulse`, `velocity_centres` and `weighted_tubes` of Mixed.lean (proved there).  The quantifiers
 over `ζ`, `T`, `pad`, `Cf`, `cf`, `m₀`, `m₁` are fixed; all others are inside.
 -/
 

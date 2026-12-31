@@ -6,7 +6,7 @@ public import ChaosF.Final.Proofs.TbaA
 /-! # Part F, `F3` (fixed-time centred estimate): the main theorem `trf_centred` (prefix `trf_`)
 
 Assembly from `TrjFarA` (kernel and colour identities, proved) and `TrjFarB` (row split and mass bound
-proved; `trf_mean_field` and `trf_key` are the open inputs, stated with `sorry` there).
+proved; `trf_mean_field` and `trf_key`, the two inputs of `TrjFarB`, are proved there).
 
 * `trf_absorb`: the confidence `a + 1` with constant `C₀` is absorbed into `a` with constant `1` for large `N`
   (`C₀ ≤ exp(p)`, `p = N^(100315 η) → ∞`).
