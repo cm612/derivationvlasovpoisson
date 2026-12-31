@@ -91,3 +91,16 @@ open: A1 actual g≥0, A=-∇g and norm bound, plus both frozen ball-average sta
 open: S2 C¹/volume/full flow; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 Z_*/D_* moments.
 changed statements: none.
 questions: none; Gate 1 remains open.
+
+## 2026-12-31 19:29 UTC Gate 1
+commit: c9b27fc626245eb2812348228e8099e0fa1961dc
+check.sh: PASS (last lines)
+  modules 87 (without private part 0), constants 1707, theorems 1023, problems 0, without source 0
+  files: 87 finished, 0 open
+  check: PASS
+proved: S2 variational-solution algebra, endpoint Taylor remainder bound and endpoint differentiability.
+proved: all 16 new S2 proofs audit standard; the oversized artifact was split at its section boundary.
+open: S2 derivative continuity/C¹, phase-volume preservation and the complete trkS2Flow statement.
+open: A1 Newton identities/ball averages; A2 L²/weak-(1,1)/interpolation; L final lower/moment; X2 moments.
+changed statements: none.
+questions: none; Gate 1 remains open.
