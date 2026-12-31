@@ -27,7 +27,7 @@ theorem cut_outer_annulus_sup_bound (D : CutTrial) (hα : D.α ≤ 2)
 
 set_option maxHeartbeats 680000 in
 theorem cut_outer_mix_force_data (D : CutTrial) (hα : D.α ≤ 2)
-    {N : ℕ} (hn : 1 ≤ N) {s : ℝ} (hs : s ∈ Icc 0 D.T) (hf : ∀ z, 0 ≤ D.F N s z)
+    {N : ℕ} (hn : 1 ≤ N) {s : ℝ} (hs : s ∈ profileTimeInterval D.T) (hf : ∀ z, 0 ≤ D.F N s z)
     {a r : ℝ} (ha : 0 < a) (har : a ≤ r) (hra : r ≤ 2*a) (hr : r ≤ 1) :
     let F := cut_outer_mix_force D N a r s
     let μ := vlasovMeasure (D.F N) s
@@ -35,7 +35,7 @@ theorem cut_outer_mix_force_data (D : CutTrial) (hα : D.α ≤ 2)
     (∀ x y, ‖F x y‖ ≤ 16/r^2) ∧
     ∀ x, Integrable (fun z => F x (position z)) μ ∧ (∫ z, F x (position z) ∂μ) = 0 := by
   intro F μ
-  have ht := profileTimeInterval_subset hs
+  have ht := hs
   haveI : IsProbabilityMeasure μ := D.prob N hn s ht
   let J (x y : Pos) := cut_annulus D.α D.χ a r (x-y)
   have hJ : Measurable (Function.uncurry J) :=
