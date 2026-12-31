@@ -16,8 +16,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 /-!
 # Recovered auxiliary estimates for the scaled force derivative layer
 
-Compiled auxiliary development recovered from the exhausted S5 higher-order
-force member (`smy3c5f10/m1`: `TestScalar3.lean` and `TestForce.lean`):
+Auxiliary higher-order force estimates for predicted paths:
 derivative bounds for `predictionRadius`, `predictionQGamma`,
 `predictionQAlpha`, `predictionQL`, the weighted `WB` calculus, the explicit
 formula `predictionQ_eq_explicit`, and the kernel/cross-product identities.

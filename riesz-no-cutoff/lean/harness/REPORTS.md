@@ -7458,3 +7458,14 @@ lemma_mid_frozen_of_M3 has the original frozen argument list and unchanged concl
 - The saved member audit omitted `BgFinal` and had three unknown-constant errors; it was replaced by a fresh complete audit. Two trailing-whitespace defects were removed before commit. No full root build was run; targeted production compilation and audits are the completed checks.
 - **Open:** `M7TestedStepIdentity` remains unproved. Consequently the final score instantiation remains conditional, and no `cut_transcost_input` or `cut_transport_at D` closure is claimed. Team D's sixth `m5_m6_good_bound` field is also still required for general transport.
 - Tested-only continuation `smyay9hwt` is active: 8 members, 1200 shared calls, 300 minutes, reusing the M9/M4/M5 support and the now-verified background template. Small targeted builds only.
+
+
+
+## 2026-12-31 — ORDERS 03:03 cleanup complete
+
+- Code `2c0784c16718e8f62550192608ecf8bfe3ca0830`. `smyay9hwt` was stopped as ordered. The locally verified tested-identity and score-endpoint commits were **not** included in this cleanup branch and are not being pushed; the chief's independently proved identities are used instead.
+- Relocated all seven root `M6*Uniform.lean` modules to `RieszChaos/ProofsB/M6Uniform/` and qualified their imports, including the two imports in `M7Score/M7ScoreInputBuild.lean`. No root-module shim remains.
+- Split `M6RowBackgroundUniform.lean`: the 69-line `M6RowBackgroundUniformCore.lean` contains `m2_forceTerm_le_target`, and the main module is 562 lines with the complete `m6_row_background_proved` proof. Both proofs are textually unchanged; no declaration was cut. DEVLOG records the new sizes.
+- Moved the eight `#print axioms` commands out of `BIIIWrap/FiveField.lean` into the root-unimported `BIIIWrap/Audit.lean`. Consolidated `CutBIII/Audit.lean` into the existing root-unimported `CutBIII/AuditAll.lean` and removed the duplicate file. Team E `SignCore` and Team D `ZeroSub` files were not touched.
+- Cleaned run names, rejected-draft references and open/remaining-input wording from 37 Team B source files. A comment-stripping comparison against HEAD confirms that only comments changed in those files; declarations, statements and proofs are unchanged. Pre-existing untracked `ECM1*` files remain untracked and untouched.
+- Checks: all 13 structural targets compiled with both strict options (eight relocated M6 modules plus the new core, `M7ScoreInputBuild`, both audit modules and `M3BaseContinuation`). `harness/clash.py` is clean and `git diff --check` passes. No full root build was run. The completed work is limited to the ordered relocation, audit and documentation cleanup.

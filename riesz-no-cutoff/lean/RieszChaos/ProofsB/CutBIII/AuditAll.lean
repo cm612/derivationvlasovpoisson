@@ -1,6 +1,7 @@
 module
 
-public import RieszChaos.ProofsB.CutBIII.Audit
+public import RieszChaos.ProofsB.CutBIII.TrialMain
+public import RieszChaos.ProofsB.CutBIII.TailBound
 public import RieszChaos.ProofsB.CutBIII.BadHolder
 public import RieszChaos.ProofsB.CutBIII.BadInt
 public import RieszChaos.ProofsB.CutBIII.BadMain

@@ -9,8 +9,8 @@ public import RieszChaos.ProofsB.StrongProfile.SFClassical
 The local classical solution of `SFClassical.lean` lives on `[0, spTau]`
 with `spTau ≤ 1/4`.  The dilation `spDil α μ` converts it into a classical
 solution on any prescribed strip `[0, T + 1]`, `T > 0`, with positivity,
-mass one and Gaussian decay preserved.  The remaining inputs for
-`StrongProfile` are isolated as the short-interval bounds
+mass one and Gaussian decay preserved. The `StrongProfile` hypotheses are the
+short-interval bounds
 `UniformSchwartz`, `UniformBoundedLipschitzScore` and
 `UniformLogDerivativeBounds`; the theorem `spDil_strongProfile` reduces
 their long-interval versions to them without loss.

@@ -8,9 +8,8 @@ public import RieszChaos.ProofsB.S11.GoodComplement.Crude7
 /-!
 # Crude bounds on tested-path derivatives and on `testedVariation`
 
-Adapted from `S11/GoodComplement/Crude5`, `Crude6`, `Crude7` and the rejected
-`CutM4/CrudeVar`: the `BaseProfile` argument is replaced by the explicit
-field continuity and bound.
+The crude derivative bounds use `S11/GoodComplement/Crude5`, `Crude6` and
+`Crude7`. The profile hypothesis is the explicit field continuity and bound.
 -/
 
 set_option autoImplicit false

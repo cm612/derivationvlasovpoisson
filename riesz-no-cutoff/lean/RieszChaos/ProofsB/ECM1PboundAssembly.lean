@@ -19,8 +19,8 @@ open RieszChaos RieszChaos.Proofs RieszChaos.ProofsB
 
 /-- Assembly of the frozen exact-Coulomb operator record from the two uniform
 analytic bounds.  The full-range `C / d_N` bound is unconditional
-(`m4_canonP_bounded_all`); the sole remaining input is the full-range
-`C / d_N^3` phase-derivative bound on `m6CanonP`. -/
+(`m4_canonP_bounded_all`); the phase-derivative hypothesis is the full-range
+`C / d_N^3` bound on `m6CanonP`. -/
 theorem m6_exists_exactCoulombOperators_of_phase_deriv_bound
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (hb : ExactCoulombBase σ T0 χ f)

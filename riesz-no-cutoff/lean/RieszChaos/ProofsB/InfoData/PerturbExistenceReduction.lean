@@ -59,9 +59,9 @@ theorem w1_field_boundedLipschitz {f : ℝ → Phase → ℝ} {T L K : ℝ}
     (fun x _ => hd x) (fun x _ => hDE t x) (mem_univ _) (mem_univ _)).trans
       (mul_le_mul_of_nonneg_left (w1_position_dist_le z z') (by positivity))
 
-/-- Conditional closure of the exact finite datum interface. The
-sole remaining input is W1PhaseBootstrap, not the score comparison,
-field control, particle flow, mass, positivity, or initial regularity. -/
+/-- Closure of the exact finite datum interface from `W1PhaseBootstrap`.
+The score comparison, field control, particle flow, mass, positivity and
+initial regularity are supplied by the construction. -/
 theorem w1_perturb_existence_of_phase_bootstrap (M : ℕ) (C : ℕ → ℝ)
     (hboot : W1PhaseBootstrap M C) : W1PerturbExistence M C := by
   obtain ⟨τ,K,hτ,hK,hsol⟩ := w1_perturb_classical_global M C

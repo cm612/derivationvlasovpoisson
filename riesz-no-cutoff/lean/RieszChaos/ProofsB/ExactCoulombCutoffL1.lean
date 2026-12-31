@@ -24,10 +24,8 @@ Reusable cutoff/integration infrastructure for `Soft/ExactCoulomb.lean`:
   `regularisedPulledBackKernel a - regularisedPulledBackKernel d` used by the
   projection reduction in `ProjectionL2.lean`.
 
-Import exception: the definitions of `ExactCoulombSetup`, `Pkernel` fields,
-etc. live in the statement file `RieszChaos.Soft.ExactCoulomb` without a
-separate definitions module, so this proof file imports it (no open theorem
-statement is used in any proof; `#print axioms` reports standard axioms only).
+The definitions of `ExactCoulombSetup` and the `Pkernel` fields are used
+through the statement file `RieszChaos.Soft.ExactCoulomb`.
 -/
 
 @[expose] public section

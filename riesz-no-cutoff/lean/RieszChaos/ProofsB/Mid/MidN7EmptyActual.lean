@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 /-- Physical N7 empty projection column, for either force source,
 with actual A/N and centered outer force. M3's derivative second
-row and fixed-cutoff legitimacy are the only remaining inputs. -/
+row and fixed-cutoff legitimacy are the analytic hypotheses. -/
 theorem mid_N7_empty_actual {α T d : ℝ} {f : ℝ→Phase→ℝ} {Φ : ℝ→ℝ→Phase→Phase}
     (hα : IsRieszExponent α) (hα2 : α≤2) (hd : 0≤d) (hdhalf : d<1/2) (hdα : d≤2-α)
     (hb : BaseProfile α T f) (hframe : IsVlasovFrame α T f Φ)

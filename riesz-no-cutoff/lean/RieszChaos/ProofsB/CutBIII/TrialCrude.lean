@@ -8,9 +8,8 @@ public import RieszChaos.ProofsB.CutBIII.PB.DerivPoly
 /-!
 # Pointwise crude majorant for an arbitrary profile bundle
 
-Adapted from the rejected `CutM4/CrudePoint`: the `BaseProfile` argument is
-replaced by explicit field continuity and bound plus the path bound
-`m1_japaneseBracket_testedPath_le`.
+The majorant uses explicit field continuity and bound together with the path
+bound `m1_japaneseBracket_testedPath_le`.
 -/
 
 set_option autoImplicit false

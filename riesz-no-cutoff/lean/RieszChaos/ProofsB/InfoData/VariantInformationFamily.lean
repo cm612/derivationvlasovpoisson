@@ -22,7 +22,7 @@ theorem w1_all_variant_blocks_in_box (ell : ℕ → ℕ) (a : ℕ → ℝ) (ha :
     ⟨measurable_pi_apply _,Measure.infinitePi_map_eval _ _⟩
   exact hmp.quasiMeasurePreserving.ae (ae_mem_parameterBox (ha j))
 
-/-- The exact remaining analytic information family. Constants preceding
+/-- The analytic information family. Constants preceding
 L are genuinely uniform; a single law and a single short horizon are
 used across N. The certificate contains the exact Fisher gap on the
 doubled box, not an averaged-affinity assumption. -/
@@ -42,8 +42,8 @@ def W1VariantInformationFamily (M : ℕ) (α ρ : ℕ → ℝ) (χ : ℝ → ℝ
           (Measure.infinitePi fun k : {k : ℕ // k≠j N}=>uniformParameterMeasure (a k.1) (ell k.1))))
 
 /-- Exact conversion of the genuine block-level information to the
-effective ensemble bound. The only remaining input is the analytic
-Fisher gap plus a compatible common measurable family. -/
+effective ensemble bound from the analytic Fisher gap and a compatible
+common measurable family. -/
 theorem w1_variant_effective_of_information {M : ℕ} {α ρ : ℕ → ℝ} {χ : ℝ → ℝ}
     (hα : ∀ N≥2,α N ≤ 2) (hρ : ∀ N≥2,0 ≤ ρ N)
     (bcut Bpow : ℝ) (hbcut : 0 < bcut) (hBpow : 0 < Bpow)

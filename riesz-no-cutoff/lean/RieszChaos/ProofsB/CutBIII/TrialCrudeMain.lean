@@ -7,8 +7,8 @@ public import RieszChaos.ProofsB.CutBIII.PB.TrialVar
 /-!
 # General-D deterministic crude majorant for `cut_LT` (arbitrary trial)
 
-Adapted from the rejected `CutM4/CrudeMainGen`: `BaseProfile` is replaced by
-explicit field continuity/bound and the shifted-flow Lipschitz constant.
+The majorant uses explicit field continuity/bound and the shifted-flow
+Lipschitz constant.
 -/
 
 set_option autoImplicit false

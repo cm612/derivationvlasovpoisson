@@ -356,7 +356,7 @@ lemma eventually_rowJ_le_half_and_tail {row : ScalesRow} (hrow : IsSignScaleRow 
   exact le_trans hC0row htail'
 
 /-- Assembled `eq:trpred` on the good event, conditional only on the
-explicit open inputs `S9JInput` (for the row comparison `J ≤ K H`) and
+named hypotheses `S9JInput` (for the row comparison `J ≤ K H`) and
 `S5VariationInput` (the predicted-path variation equations). -/
 theorem eq_trpred_good
     {α T : ℝ} {f : ℝ → Phase → ℝ} {χ : ℝ → ℝ}

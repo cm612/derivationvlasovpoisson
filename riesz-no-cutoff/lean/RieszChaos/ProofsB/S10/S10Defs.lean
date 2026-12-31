@@ -322,9 +322,9 @@ noncomputable def testedVariation (α : ℝ) (χ : ℝ → ℝ) (row : ScalesRow
     (t : ℕ) (u : ℝ) (Z : Config N) : Phase :=
   mathcalT α N u Z (fun r Z' => testedPath α χ row Φ n s N i j start t r Z')
 
-/-! ## Explicit open inputs: S9 (`eq:J`) and S5 (variation equations) -/
+/-! ## Named S9 (`eq:J`) and S5 (variation equation) hypotheses -/
 
-/-- The exact open inputs of S9 used by S10: `l ≤ h`, the comparison
+/-- The S9 hypotheses used by S10: `l ≤ h`, the comparison
 `J^l ≲ H^l` (TeX 1579--1585), and the two `eq:J` expectation estimates
 (TeX 1588--1590), with arbitrary `N^η` losses as in `≲_*`. -/
 structure S9JInput (α T : ℝ) (f : ℝ → Phase → ℝ) (χ : ℝ → ℝ)

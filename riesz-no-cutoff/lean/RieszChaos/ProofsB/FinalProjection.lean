@@ -54,7 +54,7 @@ lemma projectionKernel_eq_exactCoulombProjectionKernel
 
 /-- **Frozen `exactCoulomb_projection_bound`, conditional on the regularised
 `eq:U` shell estimate.**  All record fields of the exact-Coulomb operator
-package are discharged; the only remaining input is
+package are discharged; the regularised shell hypothesis is
 `ExactCoulombTruncatedShellHSBound D.ops.Td T`. -/
 theorem exactCoulomb_projection_bound_of_shell_setup
     {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
