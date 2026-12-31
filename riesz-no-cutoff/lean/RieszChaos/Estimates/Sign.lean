@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Estimates.SignFacts
+public import RieszChaos.ProofsB.SignCore.SgmClosed
 
 @[expose] public section
 
@@ -45,6 +46,6 @@ theorem lemma_sign {α T : ℝ} {f : ℝ → Phase → ℝ}
               ∂(productLaw f s N)| ≤
               C * (N : ℝ) ^ η * signM row N ^ signTripleCount blocks *
                 (signRstar row N ^ (2 + (row.d : ℝ)) / signH row N) ^ r := by
-  sorry
+  exact ProofsB.sgf_lemma_sign' ProofsB.cut_signed_all hα hf row hrow hd χ hχ r hr
 
 end RieszChaos

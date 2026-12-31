@@ -447,6 +447,9 @@ public import CoulombCutoff.Long.S1Intro.Remark9Aux
 public import CoulombCutoff.Long.S1Intro.Remark9
 public import CoulombCutoff.Long.S1Intro.Remark9Measurable
 public import CoulombCutoff.Long.S1Intro.VisitCorollary
+public import CoulombCutoff.Long.Consequences.CountLimitProof
+public import CoulombCutoff.Long.Consequences.PathLimitProof
+public import CoulombCutoff.Long.S1Intro.BumpDatum
 
 /-!
 # CoulombCutoff

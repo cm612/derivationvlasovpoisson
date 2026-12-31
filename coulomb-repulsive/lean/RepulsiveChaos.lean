@@ -13,3 +13,4 @@ public import RepulsiveChaos.Final.Main
 public import RepulsiveChaos.Final.Headline
 public import RepulsiveChaos.Final.ExampleHeadline
 public import RepulsiveChaos.Final.Claims
+public import RepulsiveChaos.Final.ChaosCorollary

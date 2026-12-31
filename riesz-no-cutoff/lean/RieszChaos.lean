@@ -6,6 +6,9 @@ public import RieszChaos.Variants.ZeroDensityObjects
 public import RieszChaos.ProofsB.SignCore.SgmFromGood
 public import RieszChaos.ProofsB.ZeroSub.ZspFinal
 public import RieszChaos.Basic
+public import RieszChaos.ProofsB.VarCor.VarCorPath
+public import RieszChaos.ProofsB.VarCor.VarCorFixed
+public import RieszChaos.ProofsB.VarCor.VarCorSoft
 public import RieszChaos.ProofsB.RieszFlowAux
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.ProofsB.KernelGeometry

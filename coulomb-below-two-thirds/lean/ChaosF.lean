@@ -41,3 +41,6 @@ import ChaosF.Section7.OuterNodes
 import ChaosF.Section7.ArrayNodes
 import ChaosF.Section7.PathNodes
 import ChaosF.Section7.SignedNodes
+import ChaosF.Final.TaggedRadius
+import ChaosF.Final.SmoothCoreExists
+import ChaosF.Final.BarrierMore
