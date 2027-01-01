@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Tracking.RefDataDefect
+public import VPFPChaos.Tracking.MollifyTimeHolder
 
 /-!
 # P3 support: every `IsData` datum is approximated by `RefData`
@@ -207,7 +208,8 @@ theorem trkP3_isData_approx : trkP3_IsDataApprox := by
         E_smooth := ?_
         field_le := ?_
         field_lip := ?_
-        defect := ?_ }
+        defect := ?_
+        time_holder := ?_ }
     · have hzeroW : ∀ᵐ w ∂W, noiseAt w 0 = 0 := by
         filter_upwards [wiener_ae_zero hD.wiener] with w hw
         simpa [noiseAt] using hw
@@ -231,6 +233,8 @@ theorem trkP3_isData_approx : trkP3_IsDataApprox := by
       exact trkP3_mollField_lip hT hD n mm t x y
     · intro t ht x
       exact hDefectBound t ht x
+    · refine ⟨Cfin, hCfinpos.le, ?_⟩
+      exact trkP3_mollField_time_holder hT hD hCfin_nn hHolder n mm
   refine ⟨E', γ', hRefData, ?_, ?_⟩
   · intro t ht x
     have h := (hErrEst t ht x).trans herr_eta

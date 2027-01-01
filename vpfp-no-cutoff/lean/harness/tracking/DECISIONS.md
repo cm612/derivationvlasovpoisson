@@ -283,3 +283,15 @@ Thus the literal source was the TeX source plus
 `trkH2_source_const`.  The outer interaction sum is now parenthesized, matching
 TeX lines 283--285 and the proved weighted-generator identity.  No coefficient,
 quantifier or frozen `Statements.lean` declaration changes.
+
+## P3 follow-up: preserve the time-Hölder field in `RefData`
+
+The F3 mesh modulus needs more than smoothness and the defect bound: at step
+`N^{-5}`, an uncontrolled `N^{-1/3}` defect dwarfs `h^{1/4}`.  `trkP3_RefData`
+therefore also carries `time_holder : ∃ Cfin ≥ 0, ∀ s,t ∈ [0,T],
+‖E s x - E t x‖ ≤ Cfin |s-t|^{1/4}`.  `trkP3_mollField_time_holder` proves that
+the clamped joint space-time mollification preserves exactly the same `Cfin`:
+the difference is an average of differences at clamped times, clamping is
+nonexpansive, and the bump kernel is nonnegative with integral one.
+`RefDataApprox` discharges the new field with that lemma, leaving every former
+conclusion unchanged.  No F3 block closure is claimed.

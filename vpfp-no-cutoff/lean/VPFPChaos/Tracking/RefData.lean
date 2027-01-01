@@ -106,6 +106,10 @@ structure trkP3_RefData (T C₀ m κ ν C₀' : ℝ) (N : ℕ)
   /-- The defect bound `‖K * ρ_t - E_t‖ ≤ C₀' N^{-1/3}` on `[0,T]`. -/
   defect : ∀ t ∈ Icc 0 T, ∀ x,
     ‖trkP3_conv (trkP3_rho fIn W γ t) x - E t x‖ ≤ C₀' * (N : ℝ) ^ (-(1 / 3 : ℝ))
+  /-- Uniform `1/4`-Hölder modulus of `E` in time on `[0,T]`. -/
+  time_holder : ∃ Cfin : ℝ, 0 ≤ Cfin ∧
+    ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : Pos,
+      ‖E s x - E t x‖ ≤ Cfin * |s - t| ^ (1 / 4 : ℝ)
 
 /-- The repaired backward-test predicate: joint `C²` on `[0,t] × Phase`, the backward
 equation on `[0,t]`, `G = ∇_v u`, and uniform bounds for `u` and `∇_v u` on
