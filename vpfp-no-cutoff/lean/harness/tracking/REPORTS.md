@@ -756,3 +756,16 @@ open: trkR3Main and R2 remain open; R3 is not closed and Gate 3 is not ready.
 open: F1 nu>0 energy/stops, A4 actual energy/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged; five missing declaration docstrings were added.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:09 UTC Gate 2
+commit: dfffd92dbe0c79bae6949618eed59bb7fb8ed3be
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 434 (without private part 0), constants 5445, theorems 4407, problems 0, without source 0
+  files: 434 finished, 0 open
+  check: PASS
+proved: A4 pointwise/integrated energy identities, real and lintegral weak inequalities, and conditional final reductions.
+proved: ten-module chain independently rebuilt; all 75 declarations audited to the three standard axioms.
+open: actual trkA4_BackwardSmoothCore/Regularity and U2 remain unproved; A4 is not closed.
+open: F1 nu>0 energy/stops, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged and conditional results are reported only as such.
+questions: none; continue without waiting.
