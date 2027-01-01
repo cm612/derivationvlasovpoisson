@@ -78,3 +78,22 @@ Cauchy–Schwarz and change-of-density arguments.  The a.e. measurability also l
 proofs replace `U,Z` by measurable representatives without changing any integral
 or a.e. hypothesis.  No conclusion, constant or quantifier in `Statements.lean`
 changes, and there were no existing V2 proof files to migrate.
+
+## H3: the one-variable `A`-norm requires `q ≥ 4`
+
+The original H3 interface allowed `q = 3`.  That is false for every H3 mollifier:
+A1 gives `A = (1 - θ(|x|)) K`, and continuity with `θ(0) = 0` gives
+`‖A(x)‖ ≥ |x|⁻² / 2` on a punctured ball around the origin.  Thus the `L^{3/2}`
+norm is infinite.  A Lean proof of `trkH3_A_norm_q3_eq_top` and the literal
+negation of the `q = 3` inequality was independently rebuilt; all 16 declarations
+in that proof and the companion `q ≥ 4` estimate use only standard axioms.
+
+The case is not vacuous: for `N = 8, …, 17`, `q = ⌈log(e+N)⌉ = 3` and `InRange`
+is nonempty (for `L₀` sufficiently close to `2b+1`).  `trkH3All` therefore now
+requires `4 ≤ q`.  The new `trkH3_ANorm_clause_q4` proves the repaired fourth
+conjunct with `C = max (12π) (exp 1)`; `trkH3_A_norm_le` supplies the `12π`
+estimate and `trkH3_a_rpow_le_exp_mul` the elementary comparison.
+
+The projection weight `wtensor m (lam T)` was also checked against TeX lines
+305--319: the paper defines `λ_* = λ(T)` for `w`, so its use is intentional and
+is not changed by this repair.  No final `Statements.lean` declaration changes.

@@ -329,7 +329,7 @@ def trkH3All : Prop :=
   ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
-  ∀ (q : ℕ), 3 ≤ q → q = trkH3_q N →
+  ∀ (q : ℕ), 4 ≤ q → q = trkH3_q N →
   ∀ (lam : ℝ → ℝ), (∀ s ∈ Icc (0 : ℝ) T, 0 < lam s) →
   lam 0 < min (κ / 2) (1 / 2) →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
