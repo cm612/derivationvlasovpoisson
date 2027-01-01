@@ -2,6 +2,7 @@ module
 
 public import VPFPChaos.Tracking.R2.R2Basic
 public import VPFPChaos.Tracking.R2.R2Kernel
+public import VPFPChaos.Tracking.Interface.H3
 
 /-!
 # Block R2: identification of the R2 stopping objects with the H4 stopping objects
@@ -122,5 +123,39 @@ lemma trkR2_good_iff_trkH4_chi_T {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) 
     rw [ite_eq_right hgood] at h
     norm_num at h
 
+
+
+/-- An R1 mollifier is an H4 mollifier. -/
+lemma trkR2_isMollifier_to_H4 {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
+    trkH4_Mollifier φ where
+  nonneg := hφ.2.1
+  radial := hφ.2.2.2.2
+  contDiff := hφ.1.of_le le_top
+  support := by
+    intro x hx
+    by_contra h
+    exact hx (hφ.2.2.2.1 x (by linarith [not_le.mp h]))
+  integral := hφ.2.2.1
+
+/-- An R1 mollifier is an H3 mollifier. -/
+lemma trkR2_isMollifier_to_H3 {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
+    trkH3_Mollifier φ where
+  nonneg := hφ.2.1
+  radial := hφ.2.2.2.2
+  contDiff := hφ.1.of_le le_top
+  support := by
+    intro x hx
+    by_contra h
+    exact hx (hφ.2.2.2.1 x (by linarith [not_le.mp h]))
+  integral := hφ.2.2.1
+
+/-- The H4 and H3 mollified kernels coincide definitionally. -/
+lemma trkR2_H4Ka_eq_H3Ka (φ : Pos → ℝ) (a : ℝ) (x : Pos) :
+    trkH4_Ka φ a x = trkH3_Ka φ a x := rfl
+
+/-- The R1 and H3 mollified kernels coincide. -/
+lemma trkR2Ka_eq_trkH3Ka {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) {a : ℝ} (ha : 0 < a)
+    (x : Pos) : trkR1Ka φ a x = trkH3_Ka φ a x := by
+  rw [trkR2Ka_eq_trkH4Ka hφ ha x, trkR2_H4Ka_eq_H3Ka]
 
 end VPFPChaos.Tracking.R2
