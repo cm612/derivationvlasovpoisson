@@ -834,3 +834,16 @@ open: actual backward smooth energy and U2 inputs remain open; A4 is not closed.
 open: F1 nu>0 energy/stops, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:26 UTC Gate 3
+commit: 51d066a67b3977cdbfff193a1e3b749de2814dfe
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 444 (without private part 0), constants 5573, theorems 4528, problems 0, without source 0
+  files: 444 finished, 0 open
+  check: PASS
+proved: R2 good-event bounds, double-mollified Fubini identity and exact R2/H4 stopping-object bridge.
+proved: three modules independently rebuilt; all 30 declarations audited to the three standard axioms.
+open: trkR2Excess and trkR2Stars remain open; R2 is not closed and Gate 3 is not ready.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
