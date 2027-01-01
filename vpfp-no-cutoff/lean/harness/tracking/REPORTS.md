@@ -504,3 +504,16 @@ open: S3 mollification, defect, Holder and trkS3All; A4 residuals and F1-F3/H2-H
 open: V2 has a confirmed measurability statement issue, to be repaired and reported separately; no V2 proof claim.
 changed statements: none in this increment; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 01:43 UTC Gate 3
+commit: 3813568756830ac01b8c9acf0331fcf0c97284dc
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 276 (without private part 0), constants 3973, theorems 3028, problems 0, without source 0
+  files: 276 finished, 0 open
+  check: PASS
+proved: machine-checked three-point counterexample to the old V2 statement, with standard axioms only.
+open: repaired trkV2Linear/trkV2Tag still need proofs; no V2 block claim is made.
+open: A4 residuals, F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
+changed statements: trkV2GaussianFacts now requires AEMeasurable U Q and AEMeasurable Z Q; see DECISIONS.md.
+changed statements: frozen Statements.lean is unchanged; the repair addresses a false interface, not a weakened final claim.
+questions: none; continue without waiting.
