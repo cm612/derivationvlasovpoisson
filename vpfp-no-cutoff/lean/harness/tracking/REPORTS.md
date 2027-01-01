@@ -860,3 +860,16 @@ open: interacting adaptedness and two q-th star moment bounds, plus trkR2Excess,
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged and trkR2Stars remains conditional on trkR2StarMomentBounds.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:38 UTC Gate 2
+commit: 62a4195d3b9985d2832ed2afee2d0987ea37008e
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 458 (without private part 0), constants 5699, theorems 4648, problems 0, without source 0
+  files: 458 finished, 0 open
+  check: PASS
+proved: F3 canonical time slices, rational stopping characterization, chi/c measurability and survival bound without extra hypotheses.
+proved: pathwise stop mesh cover and conditional eq:stop; eight modules, 39 declarations independently audited standard.
+open: density failure, Volterra iteration, time-zero c-stop and scalar absorption remain; F3 is not closed.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged; one missing declaration docstring was added.
+questions: none; continue without waiting.
