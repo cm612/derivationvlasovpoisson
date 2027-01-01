@@ -713,3 +713,18 @@ open: no block interface is closed by this infrastructure; overlapping audit hel
 open: F1 nu>0 energy/stops, A4 actual energy/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 04:54 UTC Gate 2
+commit: c72c4b1fb5f00dc826e2c774b7be114dab9d1a84
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 408 (without private part 0), constants 5242, theorems 4226, problems 0, without source 0
+  files: 408 finished, 0 open
+  check: PASS
+proved: H3 top-index initial bound for every allowed alpha, H4 transfers, and k=0/alpha=0 comparison support.
+proved: three modules independently rebuilt; all 18 declarations audited to the three standard axioms.
+open: H3 initial alpha=±a² for k<n, projection/flux; H2/H4 and backward growth/uniqueness remain open.
+open: F1 nu>0 energy/stops, F2 response/tails/point, A4 actual energy/U2 and X2 mesh-MGF.
+changed statements: H3 flux is an existential canonical representative, since gradient pairing does not determine pointwise norm.
+changed statements: H4 comparison additionally requires C(1+qB²/ν)<C1; see STATEMENT_ISSUE entries in DECISIONS.md.
+changed statements: projection was not changed: its extra Gaussian dual weight is ≤1; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
