@@ -40,7 +40,7 @@ open VPFPChaos.Tracking.A3
 /-- The R1 mollifier predicate implies the A2 mollifier predicate. -/
 lemma trkR1_to_A2_mollifier {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
     trkA2_Mollifier φ := by
-  refine ⟨hφ.1.of_le le_top, hφ.2.1, hφ.2.2.2.2, ?_, hφ.2.2.1⟩
+  refine ⟨hφ.1, hφ.2.1, hφ.2.2.2.2, ?_, hφ.2.2.1⟩
   intro x hx
   by_contra hle
   exact hx (hφ.2.2.2.1 x (lt_of_not_ge hle))

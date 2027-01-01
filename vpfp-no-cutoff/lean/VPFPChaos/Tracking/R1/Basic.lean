@@ -31,7 +31,7 @@ open VPFPChaos.Tracking.A1
 /-- The R1 mollifier predicate implies the A1 mollifier predicate. -/
 lemma trkR1_to_A1_mollifier {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
     trkA1_Mollifier φ := by
-  have hsm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ := hφ.1.of_le le_top
+  have hsm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ := hφ.1
   refine ⟨hsm, hφ.2.1, hφ.2.2.2.2, ?_, hφ.2.2.1⟩
   intro x hx
   by_contra hle

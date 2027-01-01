@@ -147,6 +147,21 @@ remains open and requires the exterior kinetic-energy estimate from TeX lines 31
 The current projection statement is retained pending that analytic input; no false
 monotonicity proof is claimed.
 
+## STATEMENT_ISSUE R1: the mollifier is smooth, not analytic
+
+`trkR1IsMollifier` used `ContDiff ℝ ⊤ φ` without a type ascription. In Mathlib
+4.37.0 the differentiability index is `WithTop ℕ∞`: its bare `⊤` is the analytic
+index `ω`, whereas `(⊤ : ℕ∞)` coerces to the smooth index `∞`. Thus the old R1
+predicate required an analytic function vanishing outside a ball. The identity
+theorem forces such a function to vanish identically, contradicting `∫ φ = 1`;
+R1 and the R2/R3 statements using this predicate were therefore vacuous.
+
+The predicate now uses `ContDiff ℝ (⊤ : ℕ∞) φ`, exactly as the A1, A2, A4, H3,
+H4 and other tracking mollifier predicates already do. This matches the smooth
+mollifier in TeX line 178. No conclusion, constant, quantifier or frozen
+`Statements.lean` declaration changes; the repair strengthens the R1/R2/R3
+universal statements from an empty analytic class to the intended smooth class.
+
 ## STATEMENT_ISSUE H4: absorb the complete constant comparison coefficient
 
 The descending comparison must absorb `C k (1 + q B² / ν)` from `trkH4_Yineq`.

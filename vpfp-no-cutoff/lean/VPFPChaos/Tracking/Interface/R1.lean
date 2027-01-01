@@ -42,7 +42,7 @@ noncomputable def trkR1LittleA (N : ℕ) : ℝ :=
 /-- A mollifier as in Section 2: smooth, radial, nonnegative, a probability density
 supported in `B_{1/2}`. -/
 def trkR1IsMollifier (φ : Pos → ℝ) : Prop :=
-  ContDiff ℝ ⊤ φ ∧ (∀ x, 0 ≤ φ x) ∧ (∫ x, φ x = 1) ∧
+  ContDiff ℝ (⊤ : ℕ∞) φ ∧ (∀ x, 0 ≤ φ x) ∧ (∫ x, φ x = 1) ∧
     (∀ x, 1 / 2 < ‖x‖ → φ x = 0) ∧ (∃ f : ℝ → ℝ, ∀ x, φ x = f ‖x‖)
 
 /-- `φ_a = a^{-3} φ(·/a)`. -/

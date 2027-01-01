@@ -130,7 +130,7 @@ lemma trkR2_isMollifier_to_H4 {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
     trkH4_Mollifier φ where
   nonneg := hφ.2.1
   radial := hφ.2.2.2.2
-  contDiff := hφ.1.of_le le_top
+  contDiff := hφ.1
   support := by
     intro x hx
     by_contra h
@@ -142,7 +142,7 @@ lemma trkR2_isMollifier_to_H3 {φ : Pos → ℝ} (hφ : trkR1IsMollifier φ) :
     trkH3_Mollifier φ where
   nonneg := hφ.2.1
   radial := hφ.2.2.2.2
-  contDiff := hφ.1.of_le le_top
+  contDiff := hφ.1
   support := by
     intro x hx
     by_contra h
