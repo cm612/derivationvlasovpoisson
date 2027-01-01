@@ -1,7 +1,7 @@
 module
 
-public import M7.Assembly
-public import M7.InfiniteMoment
+public import VPFPChaos.Tracking.M7.Assembly
+public import VPFPChaos.Tracking.M7.InfiniteMoment
 
 /-!
 # Block L: the lower claim under time-zero continuity

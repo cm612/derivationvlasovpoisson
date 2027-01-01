@@ -1,7 +1,7 @@
 module
 
-public import M7.PowerArith
-public import M7.SingleTag
+public import VPFPChaos.Tracking.M7.PowerArith
+public import VPFPChaos.Tracking.M7.SingleTag
 
 /-!
 # Block L (m7): explicit numerical choice of the scale `δ`

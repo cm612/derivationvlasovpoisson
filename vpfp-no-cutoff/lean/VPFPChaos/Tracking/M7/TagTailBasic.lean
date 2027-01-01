@@ -1,6 +1,6 @@
 module
 
-public import M7.SumTail
+public import VPFPChaos.Tracking.M7.SumTail
 public import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

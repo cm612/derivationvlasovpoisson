@@ -1,6 +1,6 @@
 module
 
-public import M7.Chebyshev
+public import VPFPChaos.Tracking.M7.Chebyshev
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Probability.Independence.Basic
 

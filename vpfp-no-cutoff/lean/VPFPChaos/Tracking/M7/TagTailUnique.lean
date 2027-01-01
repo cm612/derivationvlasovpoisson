@@ -1,6 +1,6 @@
 module
 
-public import M7.TagTailBasic
+public import VPFPChaos.Tracking.M7.TagTailBasic
 public import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

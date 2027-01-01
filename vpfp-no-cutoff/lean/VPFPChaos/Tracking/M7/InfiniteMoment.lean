@@ -1,7 +1,7 @@
 module
 
-public import M7.Assembly
-public import M7.Telescope
+public import VPFPChaos.Tracking.M7.Assembly
+public import VPFPChaos.Tracking.M7.Telescope
 
 /-!
 # Block L (m7): the infinite moment of order `3/2` in `TrackLowerClaim`

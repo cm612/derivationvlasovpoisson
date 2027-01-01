@@ -1,6 +1,6 @@
 module
 
-public import M7.FractionBasic
+public import VPFPChaos.Tracking.M7.FractionBasic
 
 /-!
 # Block L (m7): symmetrisation over labels and the fraction argument

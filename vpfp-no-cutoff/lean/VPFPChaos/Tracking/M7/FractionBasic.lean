@@ -1,6 +1,6 @@
 module
 
-public import M7.TagAverage
+public import VPFPChaos.Tracking.M7.TagAverage
 
 /-!
 # Block L (m7): symmetrisation over labels and the fraction argument

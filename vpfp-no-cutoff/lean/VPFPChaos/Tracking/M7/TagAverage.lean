@@ -1,7 +1,7 @@
 module
 
-public import M7.SingleTag
-public import M7.Fubini
+public import VPFPChaos.Tracking.M7.SingleTag
+public import VPFPChaos.Tracking.M7.Fubini
 
 /-!
 # Block L (m7): integrating the single-tag bound over centres and tags

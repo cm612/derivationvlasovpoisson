@@ -1,6 +1,6 @@
 module
 
-public import M7.NumericBasic
+public import VPFPChaos.Tracking.M7.NumericBasic
 
 /-!
 # Block L (m7): explicit numerical choice of the scale `δ`
