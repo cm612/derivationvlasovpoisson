@@ -273,3 +273,13 @@ identities and `C¹` endpoint regularity are proved.  The remaining
 not a proved theorem.  The first-marginal, B2, projection and TV claims remain
 open.  Deterministic V1 shell/cost reductions are also included; V1Shell and
 V1Cost themselves remain open.
+
+## STATEMENT_ISSUE H2: parenthesize the outer interaction sum
+
+Without parentheses around the sum scaled by `α/N`, Lean parsed the final
+`ν * α² * ∑_{j>k} |G_j|²` inside the `else` branch of the outer interaction sum.
+Thus the literal source was the TeX source plus
+`((k*α/N) - 1) * ν*α²*∑_{j>k}|G_j|²`, as independently proved by
+`trkH2_source_const`.  The outer interaction sum is now parenthesized, matching
+TeX lines 283--285 and the proved weighted-generator identity.  No coefficient,
+quantifier or frozen `Statements.lean` declaration changes.

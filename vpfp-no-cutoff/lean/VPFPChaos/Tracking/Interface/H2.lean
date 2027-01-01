@@ -206,14 +206,14 @@ noncomputable def trkH2_source (φ : Pos → ℝ) (N : ℕ) (ν : ℝ) (E : ℝ 
   -α * ∑ i : Fin k,
       inner ℝ (trkH2_c φ (trkH2_a N) N E (Z ω) s (Fin.castLE hk i))
         (Gfun s (Z ω s (Fin.castLE hk i)))
-    + (α / (N : ℝ)) * ∑ j : Fin n,
+    + (α / (N : ℝ)) * (∑ j : Fin n,
         if k ≤ (j : ℕ) then
           ∑ i : Fin n,
             if i ≠ j then
               inner ℝ (trkH2_A φ (trkH2_a N) ((Z ω s j).1 - (Z ω s i).1))
                 (Gfun s (Z ω s j))
             else 0
-        else 0
+        else 0)
     + ν * α ^ 2 * ∑ j : Fin n,
         if k ≤ (j : ℕ) then ‖Gfun s (Z ω s j)‖ ^ 2 else 0
 
