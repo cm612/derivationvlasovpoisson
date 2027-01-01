@@ -465,3 +465,16 @@ open: explicit A2 gradient bound and exact trkA3All; m3 left partial artifacts o
 open: A4 residuals, F1-F3 and actual X2 localisation/mesh-MGF packages remain.
 changed statements: none; frozen Statements.lean is unchanged and block A3 is not closed.
 questions: none; continue without waiting.
+
+## 2027-01-01 01:04 UTC Gate 2
+commit: 073a01e1743f47133e6f950bb0239a032b68bf7e
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 262 (without private part 0), constants 3872, theorems 2931, problems 0, without source 0
+  files: 262 finished, 0 open
+  check: PASS
+proved: A4 Gaussian-kernel and finite-mixture derivative identities, radial gradients, joint measurability and explicit 4/sigma L1 bounds.
+proved: both modules independently rebuilt; all 48 declarations audited to standard axioms; coordinator-verified m4 package.
+open: A4 volume preservation, second U branch, energy L2 input and exact trkA4All remain.
+open: A3 final gradient/coupling assembly and F1-F3; no final A4 claim is made.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
