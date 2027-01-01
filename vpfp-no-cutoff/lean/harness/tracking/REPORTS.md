@@ -673,3 +673,16 @@ open: these are conditional on trkA4_WeightedIBPIntegrable; actual backward ener
 open: F1 nu>0 maximal energy and last-three stops, F2/F3, H2/H3/H4 and actual X2 mesh-MGF.
 changed statements: none; four Lean-only errors in the old artifact were repaired, and frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 04:41 UTC Gate 2
+commit: 9db704af1fcd8020baf8305a81549a2336f1f234
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 397 (without private part 0), constants 5051, theorems 4038, problems 0, without source 0
+  files: 397 finished, 0 open
+  check: PASS
+proved: exact F2 bias conjunct O(a), via dominated reference density and the A1 regular-kernel integral bound 4πMa.
+proved: one module independently rebuilt; all 15 declarations audited to the three standard axioms.
+open: F2 flow, response formula, two exponential tails and eq:point; trkF2All is not closed.
+open: F1 nu>0 energy/last-three stops, A4 actual energy/U2, H2/H3/H4 and actual X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
