@@ -138,10 +138,14 @@ weighted marginal in TeX lines 311--318, and is the form needed to prove the int
 inequality in H4.  The projection, initial-bound and A-norm clauses, all constants and
 all frozen `Statements.lean` declarations are unchanged.
 
-The reported projection concern does not require a repair.  Hölder supplies the inverse
-spatial weight `⟨x⟩⁻ᵐ`; the additional factor `exp (-λ(T) |v|²)` in `trkH3_wtensor` is at
-most one because `λ(T)>0`.  Monotonicity of `lintegral` therefore gives the stated
-smaller dual-weight norm from the natural Hölder estimate.
+Correction to the earlier projection note: the monotonicity argument was backwards.
+Since `trkH3_wtensor` is smaller than the inverse spatial weight, its dual norm is
+smaller, so the natural inverse-spatial Hölder estimate does not by itself imply the
+stated bound.  The additional factor `exp (-λ(T) |v|²)` is not free.  The projection
+remains open and requires the exterior kinetic-energy estimate from TeX lines 313--315:
+`𝔥_{k+j}-𝔥_k` must absorb the extra Gaussian factor, or an equivalent moment bound.
+The current projection statement is retained pending that analytic input; no false
+monotonicity proof is claimed.
 
 ## STATEMENT_ISSUE H4: absorb the complete constant comparison coefficient
 
