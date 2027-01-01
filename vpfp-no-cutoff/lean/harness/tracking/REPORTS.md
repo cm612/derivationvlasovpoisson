@@ -635,3 +635,15 @@ open: H2-H4 Backward growth/uniqueness hypotheses need separate audit before fin
 changed statements: trkH4_Yineq takes outer horizon t and uses r<=t; comparison uses Icc 0 t; H4 uses 4<=q.
 changed statements: trkX3PathwiseS is now a.e. under sampleLaw, matching Solves and TeX usage; frozen Statements.lean unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 03:28 UTC Gate 3
+commit: 17f9f4ee4f0dc1a9643a6abb0343448fb0fb96e0
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 368 (without private part 0), constants 4767, theorems 3775, problems 0, without source 0
+  files: 368 finished, 0 open
+  check: PASS
+proved: block R1 exactly; trkR1Sample_exact and trkR1All_exact, including collision case and five-term estimate.
+proved: nineteen modules independently rebuilt; all 109 declarations audited to standard axioms; m5 accepted.
+open: A4 energy/U2, F1 stops and F2/F3/H2-H4, actual X2 mesh-MGF, R2/R3 and V1/V3/V4/X1/X3.
+changed statements: none; frozen Statements.lean is unchanged and Gate 3 is not ready.
+questions: none; continue without waiting.
