@@ -742,3 +742,17 @@ open: F2 response/tails/point; F3 density failure, Volterra/iteration, modulus, 
 open: F1 nu>0 energy/stops, A4 actual energy/U2, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged and neither F2 nor F3 is closed.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:05 UTC Gate 3
+commit: 4508c7dd442475c6bcbff3dc4711b48fe20dfb6f
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 427 (without private part 0), constants 5363, theorems 4345, problems 0, without source 0
+  files: 427 finished, 0 open
+  check: PASS
+proved: exact trkR3Epath via force averaging, Minkowski and Grönwall; full measurability and fixed-sample support.
+proved: fourteen modules independently rebuilt; all 45 declarations audited to the three standard axioms.
+proved: missing Limit.Minkowski and Hierarchy.Comparison oleans rebuilt from unchanged pinned sources.
+open: trkR3Main and R2 remain open; R3 is not closed and Gate 3 is not ready.
+open: F1 nu>0 energy/stops, A4 actual energy/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged; five missing declaration docstrings were added.
+questions: none; continue without waiting.
