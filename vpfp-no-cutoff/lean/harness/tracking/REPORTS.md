@@ -885,3 +885,17 @@ open: the Gaussian dual weight is smaller, so inverse-spatial Hölder alone does
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, F3 Volterra/stop and X2 packaging.
 changed statements: no Lean statement changed; the projection remains open and the earlier monotonicity claim is withdrawn.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:46 UTC Gate 2
+commit: 1607cf5b5ca42da553ef2d0a4b2efdcc4c29a032
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 470 (without private part 0), constants 5786, theorems 4728, problems 0, without source 0
+  files: 470 finished, 0 open
+  check: PASS
+proved: H3 weighted projection Hölder core and its reduction to an exterior kinetic-moment bound.
+proved: H3 nonzero-alpha initial bound from a uniform backward bound and from the paper's centered single-particle MGF.
+proved: twelve modules independently rebuilt; all 44 declarations audited to the three standard axioms.
+open: actual exterior kinetic estimate, backward regularity/uniqueness, canonical flux and H2/H4 remain open.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining and X2 packaging.
+changed statements: none; frozen Statements.lean is unchanged and H3 is not closed; two coordinate docstrings were added.
+questions: none; continue without waiting.
