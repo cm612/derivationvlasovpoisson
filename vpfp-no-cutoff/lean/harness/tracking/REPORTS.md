@@ -439,3 +439,16 @@ open: A3 Riesz/oscillation/coupling and exact trkA3All; A4 and F1-F3 remain.
 open: X2 component-tail threshold and actual mesh-MGF packages remain.
 changed statements: none; frozen Statements.lean is unchanged and block A3 is not closed.
 questions: none; continue without waiting.
+
+## 2027-01-01 00:55 UTC Gate 1
+commit: c985c0de3ae1a7a8c7542a0567f1ef84dccfc717
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 254 (without private part 0), constants 3728, theorems 2800, problems 0, without source 0
+  files: 254 finished, 0 open
+  check: PASS
+proved: generic X2 signed-Dynkin, stopped-clock, Gaussian-MGF, adaptedness, mesh-reduction and conditional-Fatou support.
+proved: ten modules independently rebuilt; all 35 public declarations audited to standard axioms; m7 accepted.
+open: actual frozen cutoffs, sqrt chain-rule/genK identities, localisation/Fatou passage and trkX2MeshHypHJ/E.
+open: X2 component-tail threshold and final shared D_*; no mesh-MGF or trkX2All claim is made.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; return to A3/A4 and continue without waiting.
