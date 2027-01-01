@@ -926,3 +926,17 @@ open: Gate 3 is not ready; X1/X3 and the remaining R2/R3 work are still open.
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining and H2-H4.
 changed statements: none; frozen Statements.lean is unchanged; the coordinator completed the stopped conditional-MGF split without changing its conclusion.
 questions: none; continue without waiting.
+
+## 2027-01-01 06:40 UTC Gate 3
+commit: 1e140f6cefd5ba6f5d98ae06382c6f679b2ceae4
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 517 (without private part 0), constants 6300, theorems 5176, problems 0, without source 0
+  files: 517 finished, 0 open
+  check: PASS
+proved: V1/V3/V4 F1/F3 bridges, solution/chi/shell measurability and explicit smooth radial mollifier witnesses.
+proved: V4 reference-flow existence from F2 and backward-operator measurability/integrability/norm bounds.
+proved: three modules independently rebuilt; all 52 public declarations audited to the three standard axioms.
+open: no V block is closed; V1 quantitative shell/cost, V3 swap density and V4 first-marginal/B2/projection/TV remain.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4, R2/R3 and X1/X3.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
