@@ -808,3 +808,16 @@ open: F3 density failure, Volterra/iteration, survival measurability and eq:stop
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:21 UTC Gate 2
+commit: 9b85df5d494d31a607dbf867c3622e3e85b31405
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 439 (without private part 0), constants 5527, theorems 4482, problems 0, without source 0
+  files: 439 finished, 0 open
+  check: PASS
+proved: F1 smooth cutoff energy, compact position/energy truncations, compactly supported IsC3b tests and nonnegative live-set generator.
+proved: two modules independently rebuilt; all 23 declarations audited to the three standard axioms.
+open: F1 stopped/maximal positive-diffusivity estimate and last-three stops remain open; no trkF1All claim.
+open: A4 actual regularity/U2, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
