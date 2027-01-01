@@ -364,6 +364,7 @@ def trkH4All : Prop :=
           C ^ k' * Real.exp (C * (N : ℝ) * α ^ 2 / trkH4_a N)) →
       ∀ (C1 C2 : ℝ),
         3 * C < C1 →
+        C * (1 + (q : ℝ) * (trkH4_B b N) ^ 2 / ν) < C1 →
         3 * C * Real.exp (2 * (Real.log C + C1 * T + 1)) < C2 →
         ∀ (l j : ℝ → ℝ),
           l 0 = Real.log C →

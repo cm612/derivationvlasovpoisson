@@ -347,9 +347,9 @@ def trkH3All : Prop :=
     (∀ s ∈ Icc (0 : ℝ) t, ∀ (j : ℕ), (j = 1 ∨ j = 2) → ∀ (hkj : k + j ≤ n)
         (Φ : (Fin k → Phase) → (Fin j → Phase) → ℝ),
       trkH3_projection φ m N b M0 T E k hk q α u Gfun mfun fIn W Z lam t s C j hkj Φ) ∧
-    -- weighted flux norm
-    (∀ (J : ℝ → Fin k → (Fin k → Phase) → Pos),
-      trkH3_Jrepr φ m N b M0 T E k hk α u Gfun mfun fIn W Z t J →
+    -- existence of a canonical weighted flux representative and its norm bound
+    (∃ (J : ℝ → Fin k → (Fin k → Phase) → Pos),
+      trkH3_Jrepr φ m N b M0 T E k hk α u Gfun mfun fIn W Z t J ∧
       ∀ s ∈ Icc (0 : ℝ) t, ∀ i : Fin k,
         trkH3_fluxNorm φ m N q lam s k (fun z => J s i z)
           ≤ trkH3_B b N * trkH3_Y φ m N b M0 T E k hk q α u Gfun mfun fIn W Z lam t s

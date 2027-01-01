@@ -123,3 +123,36 @@ and component terms remain finite.  Thus the old pointwise proposition was false
 The a.e. form is the way TeX lines 800--801 use the estimate.  This is a documented
 source-counterexample audit, not a new Lean counterexample module, and no frozen
 `Statements.lean` declaration changes.
+
+## STATEMENT_ISSUE H3: the flux needs a canonical representative
+
+The flux clause of `trkH3All` formerly universally quantified over every `J` satisfying
+`trkH3_Jrepr`.  That pairing only tests `J` against velocity gradients.  Adding a
+compactly supported vector field independent of velocity leaves the pairing unchanged
+by integration by parts, but changes `trkH3_fluxNorm`; arbitrary amplitudes are allowed.
+Thus the gradient pairing does not determine the pointwise norm in the old clause.
+
+The clause now asserts the existence of one `J` satisfying both `trkH3_Jrepr` and the
+weighted norm estimate.  This is the representative obtained by disintegrating the
+weighted marginal in TeX lines 311--318, and is the form needed to prove the integrated
+inequality in H4.  The projection, initial-bound and A-norm clauses, all constants and
+all frozen `Statements.lean` declarations are unchanged.
+
+The reported projection concern does not require a repair.  Hölder supplies the inverse
+spatial weight `⟨x⟩⁻ᵐ`; the additional factor `exp (-λ(T) |v|²)` in `trkH3_wtensor` is at
+most one because `λ(T)>0`.  Monotonicity of `lintegral` therefore gives the stated
+smaller dual-weight norm from the natural Hölder estimate.
+
+## STATEMENT_ISSUE H4: absorb the complete constant comparison coefficient
+
+The descending comparison must absorb `C k (1 + q B² / ν)` from `trkH4_Yineq`.
+The old premise only required `3*C < C1`, which does not uniformly dominate that
+coefficient.  For example, `N=27`, `b=1/100`, `L0=103/100`, `ν=3/5` satisfy
+`InRange` (the lower endpoint is approximately `0.52222`) and give `q=4` and
+`q*B²/ν ≈ 3.89001`.  Hence `1+q*B²/ν > 3` in an attainable case.
+
+The comparison now additionally requires `C * (1 + q*B²/ν) < C1`.  This is precisely
+the coefficient used by the integrated inequality; the original `3*C < C1` and the C2
+condition are retained.  The separate `eq:exp` and `eq:joint` conjuncts, the frozen
+headline claims, and `trkH4_Yineq` itself are unchanged.  A proof may still choose
+larger C1,C2 when deriving the headline bounds.
