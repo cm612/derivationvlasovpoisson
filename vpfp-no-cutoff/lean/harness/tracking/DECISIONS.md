@@ -306,9 +306,13 @@ This is the Q1 repair: it preserves every prescribed positive tolerance and chan
 conclusion, rather than hiding an existential choice of `C₀'` inside the particle/data
 scope.  H2, H3, H4 and V1Shell need no such repair and are unchanged.
 
-F3 additionally takes an explicit time-Hölder constant `CS ≥ 0` before its existential
-block and assumes the corresponding `CS |s-t|^{1/4}` bound after `RefData`.  Its
-modulus, survival and stopping constants can consequently depend on `CS`.  The X3 stop
-bridge exposes the same two inputs.  The terminal `IsData` clauses, `TVClaim` and the
-Assembly proposition are unchanged; P3(i) supplies the explicit time-Hölder bound when
-those terminal clauses are instantiated.  No F2/F3 or V-block closure is claimed.
+F3, V1Cost, V3Swap and the three nonterminal V4 clauses also take an explicit
+time-Hölder constant `CS ≥ 0` before their existential output blocks and assume the
+corresponding `CS |s-t|^{1/4}` bound after `RefData`.  F3's modulus, survival and
+stopping constants depend on `CS`; the V-clauses inherit that dependence through
+`eq:stop` (TeX 482, 528--541 and 566--568).  Leaving `CS` as a per-datum existential
+witness after those output constants would not permit the paper's composition.  F2 and
+V1Shell do not consume `eq:stop` and need no `CS` binder.  The X3 stop bridge exposes
+the same F3 inputs.  The terminal `IsData` clauses, `TVClaim` and the Assembly
+proposition are unchanged; P3(i) supplies the explicit time-Hölder bound when those
+terminal clauses are instantiated.  No F2/F3 or V-block closure is claimed.

@@ -256,12 +256,14 @@ def trkV1Cost : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
     ∀ (φ : Pos → ℝ), trkV1_Mollifier φ → ∃ M0 : ℝ, 0 < M0 ∧
       ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 →
-        ∀ (C₀' : ℝ), 0 < C₀' → ∃ C : ℝ, 0 < C ∧
+        ∀ (CS : ℝ), 0 ≤ CS → ∀ (C₀' : ℝ), 0 < C₀' → ∃ C : ℝ, 0 < C ∧
         ∀ (N k : ℕ), 2 ≤ N → 1 ≤ k → k ≤ N →
           ∀ (ν : ℝ), InRange L0 ν N → k * trkV1_gamma N ν ≤ 1 →
           ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
             (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
             trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
+            (∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : Pos,
+              ‖E s x - E t x‖ ≤ CS * |s - t| ^ (1 / 4 : ℝ)) →
           ∀ Z : Config (N - k) × Noise (N - k) → ℝ → Config (N - k),
             (∀ᵐ ω ∂(sampleLaw (N - k) fIn W),
               trkV1_IsSolN N ν T ω.1 ω.2 (Z ω)) →
