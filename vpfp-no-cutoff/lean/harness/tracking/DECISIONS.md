@@ -175,3 +175,22 @@ the coefficient used by the integrated inequality; the original `3*C < C1` and t
 condition are retained.  The separate `eq:exp` and `eq:joint` conjuncts, the frozen
 headline claims, and `trkH4_Yineq` itself are unchanged.  A proof may still choose
 larger C1,C2 when deriving the headline bounds.
+
+## P2: H1 has a time-dependent drift
+
+The static H1 drift could not be instantiated by the H2/H4 drift, which contains
+`E t`.  The new `VPFPChaos.Tracking.H1Time.Interface` defines `trkH1WeakTime` and
+`trkH1AllTime` for `b : ℝ → (Fin k → Phase) → Fin k → Pos`: the generator and the
+energy bracket evaluate `b u z`.  Every time slice has the same spatial Lipschitz
+constant, the drift is jointly measurable, and compact phase sets have bounds
+uniform for `u ∈ [0,T]`.  The existing position-only hypothesis is retained at
+every time because `energy_static` requires velocity divergence zero; it holds
+for the intended external-field plus interaction drift.  `E` is not added to the
+flux.
+
+`trkH1_all_time : trkH1AllTime` proves the repaired statement by the same
+mollified-energy and dominated-convergence argument with uniform time bounds.
+`trkH1_all_of_time : trkH1AllTime → trkH1All` recovers the original static-drift
+theorem by taking a constant family.  The proof uses the compact bound only on
+the support of `g` and its thickenings.  The old interface and Assembly are
+unchanged, and no frozen `Statements.lean` declaration changes.
