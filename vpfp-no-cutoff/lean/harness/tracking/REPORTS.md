@@ -686,3 +686,16 @@ open: F2 flow, response formula, two exponential tails and eq:point; trkF2All is
 open: F1 nu>0 energy/last-three stops, A4 actual energy/U2, H2/H3/H4 and actual X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 04:44 UTC Gate 2
+commit: 115b2d12cbcbde60ea98542e84daab4eab9fbf0d
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 401 (without private part 0), constants 5099, theorems 4083, problems 0, without source 0
+  files: 401 finished, 0 open
+  check: PASS
+proved: H3 initial-bound clause at alpha=0, with a uniform explicit constant from the retained-set density and one-particle bounds.
+proved: four modules independently rebuilt; all 27 declarations audited to the three standard axioms.
+open: H3 alpha=±a² initial bounds, projection and weighted flux; backward growth/uniqueness remains under audit.
+open: F1 nu>0 energy/last-three stops, F2 response/tails/point, A4 actual energy/U2 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged and H3 is not closed.
+questions: none; continue without waiting.
