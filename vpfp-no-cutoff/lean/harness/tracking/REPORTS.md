@@ -660,3 +660,16 @@ open: F1 nu>0 maximal energy and last-three-stop O(1/N), then trkF1All; F2/F3 fo
 open: A4 weak-backward energy/U2, actual X2 mesh-MGF, H2/H3/H4, R2/R3 and V1/V3/V4/X1/X3.
 changed statements: none; frozen Statements.lean is unchanged and F1 is not closed.
 questions: none; continue without waiting.
+
+## 2027-01-01 04:36 UTC Gate 2
+commit: bb55e2ed44f6057f4d95748164502c7697564da8
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 396 (without private part 0), constants 5024, theorems 4011, problems 0, without source 0
+  files: 396 finished, 0 open
+  check: PASS
+proved: A4 weighted first/second-order integration by parts and position, field and Laplacian energy-term identities.
+proved: three modules independently rebuilt; all 33 declarations audited to the three standard axioms.
+open: these are conditional on trkA4_WeightedIBPIntegrable; actual backward energy and U2 inputs remain open.
+open: F1 nu>0 maximal energy and last-three stops, F2/F3, H2/H3/H4 and actual X2 mesh-MGF.
+changed statements: none; four Lean-only errors in the old artifact were repaired, and frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
