@@ -795,3 +795,16 @@ open: pre-existing prefix/docstring conventions remain audit cleanup, not concea
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:19 UTC Gate 2
+commit: 7a1cff6f24975b2b69d81491a927a28fce86fd96
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 437 (without private part 0), constants 5486, theorems 4448, problems 0, without source 0
+  files: 437 finished, 0 open
+  check: PASS
+proved: exact F3 pre-exit modulus conjunct and double-mollified kernel Lipschitz bound, independent of F2/H4.
+proved: two modules independently rebuilt; all 12 declarations audited to the three standard axioms.
+open: F3 density failure, Volterra/iteration, survival measurability and eq:stop; F3 is not closed.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
