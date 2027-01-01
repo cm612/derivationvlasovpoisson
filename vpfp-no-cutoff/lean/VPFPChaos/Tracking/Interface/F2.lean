@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Tracking.Interface.F1
+public import VPFPChaos.Tracking.RefData
 public import VPFPChaos.Tracking.Interface.A2
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
@@ -159,7 +160,8 @@ def trkF2All : Prop :=
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
         ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
           (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-          IsData T C0 m κ ν fIn W E γ →
+        ∀ (C₀' : ℝ), 0 < C₀' →
+          trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
           ∀ (n : ℕ) (_hn : (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ))
             (_hnN : (n : ℝ) ≤ (N : ℝ)),
             ∃ G : trkF2_FlowMap, trkF2_Flow ν T E W G ∧

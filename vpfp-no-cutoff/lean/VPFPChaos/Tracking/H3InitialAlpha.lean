@@ -28,6 +28,8 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 /-- Pointwise comparison of the H3 weight at time `0` for `α` and `α = 0`,
 assuming the backward test minus its mean is bounded by `B`. -/
 lemma trkH3_weight_zero_alpha_le (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (b M0 T : ℝ)
@@ -100,8 +102,8 @@ lemma trkH3_weight_zero_alpha_le (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (b M0 T 
 lemma trkH3_ae_Z_zero_eq_init
     {T C0 m κ ν : ℝ} {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)}
     {E : ℝ → Pos → Pos} {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
-    (hT : 0 < T) (hD : IsData T C0 m κ ν fIn W E γ)
-    (N : ℕ) (n : ℕ) (Z : Config n × Noise n → ℝ → Config n)
+    (hT : 0 < T) (N : ℕ) (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
+    (n : ℕ) (Z : Config n × Noise n → ℝ → Config n)
     (hZ : ∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) :
     ∀ᵐ ω ∂(sampleLaw n fIn W), Z ω 0 = ω.1 := by
   have hnoise := trkH3_init0_ae_noise_zero (N := n) hD.wiener fIn hD.mass
@@ -123,7 +125,7 @@ lemma trkH3_hk_zero_alpha_le
     (φ : Pos → ℝ) (b M0 : ℝ) (N : ℕ) (hN : 2 ≤ N)
     (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase)
-    (hD : IsData T C0 m κ ν fIn W E γ)
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
     (n : ℕ) (hnhi : (n : ℝ) ≤ (N : ℝ))
     (Z : Config n × Noise n → ℝ → Config n)
     (hZ : ∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω))
@@ -179,7 +181,7 @@ lemma trkH3_hk_zero_alpha_le
     simpa [μw0, MeasureTheory.withDensity_one] using hmono
   have hfg_s : fK =ᵐ[μs] gK := by
     have hZ0 := trkH3_ae_Z_zero_eq_init (T := T) (C0 := C0) (m := m) (κ := κ) (ν := ν)
-      (fIn := fIn) (W := W) (E := E) (γ := γ) hT hD N n Z hZ
+      (fIn := fIn) (W := W) (E := E) (γ := γ) hT N hD n Z hZ
     filter_upwards [hZ0] with ω hω
     funext i
     exact congrFun hω (Fin.castLE hk i)

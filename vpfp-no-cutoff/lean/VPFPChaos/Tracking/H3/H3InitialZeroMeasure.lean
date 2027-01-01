@@ -21,6 +21,8 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 /-- Almost every sample noise vanishes at time `0`. -/
 lemma trkH3_init0_ae_noise_zero {N : ℕ} {W : Measure C(ℝ≥0, Pos)} (hW : IsWienerMeasure W)
     (fIn : Phase → ℝ) (hmass : ∫⁻ z : Phase, ENNReal.ofReal (fIn z) = 1) :
@@ -67,7 +69,7 @@ theorem trkH3_init0_hk_density_le (T C0 m κ ν : ℝ) (hT : 0 < T)
     (φ : Pos → ℝ) (b M0 : ℝ) (N : ℕ) (hN : 2 ≤ N)
     (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase)
-    (hD : IsData T C0 m κ ν fIn W E γ)
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
     (n : ℕ) (hnlo : (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ))
     (hnhi : (n : ℝ) ≤ (N : ℝ))
     (Z : Config n × Noise n → ℝ → Config n)

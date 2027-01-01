@@ -201,7 +201,8 @@ theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
             ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
               ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
                 (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-                IsData T C0 m κ ν fIn W E γ →
+                ∀ (C₀' : ℝ), 0 < C₀' →
+                  Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
                 ∀ Z : Config N × Noise N → ℝ → Config N,
                   Solves T ν fIn W Z →
                     (sampleLaw N fIn W) {ω | Interface.trkX1_tau φ m N b M0 T E (Z ω) ≤ T}
@@ -215,7 +216,7 @@ theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
     have : 2 * b + 2 ≤ L0' := le_max_right _ _
     linarith
   refine ⟨M0, C, b, L0', hM0, hC, hb, hL0', h2b, ?_⟩
-  intro N ν hN hRange fIn W E γ hData Z hSol
+  intro N ν hN hRange fIn W E γ C₀' hC₀' hData Z hSol
   have hRange0 : InRange L0 ν N :=
     VPFPChaos.Tracking.X2.trkX2_InRange_mono (le_max_left L0 (2 * b + 2)) hRange
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
@@ -223,7 +224,7 @@ theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
     have hnonneg : 0 ≤ (N : ℝ) ^ (1 / 3 : ℝ) := Real.rpow_nonneg hNpos.le _
     linarith
   obtain ⟨_G, _hflow, hZall⟩ :=
-    hrest N ν hN hRange0 fIn W E γ hData N hn le_rfl
+    hrest N ν hN hRange0 fIn W E γ C₀' hC₀' hData N hn le_rfl
   have hIsSolN : ∀ᵐ ω ∂(sampleLaw N fIn W),
       Interface.trkF1_IsSolN N ν T ω.1 ω.2 (Z ω) :=
     hSol.mono fun ω hω => (trkX3_isSol_iff_isSolN).mp hω

@@ -25,6 +25,8 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 set_option maxHeartbeats 800000 in
 /-- **H3 initial bound at `α = ± a²` modulo the uniform backward bound.** -/
 theorem trkH3_initial_alpha_q4
@@ -38,7 +40,7 @@ theorem trkH3_initial_alpha_q4
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
       ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
         (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-        IsData T C0 m κ ν fIn W E γ →
+        Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
       ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
       ∀ Z : Config n × Noise n → ℝ → Config n,
         (∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →

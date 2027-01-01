@@ -26,6 +26,8 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 set_option maxHeartbeats 800000 in
 /-- **H3 initial bound at `α = ± a²` modulo the uniform backward bound.** -/
 theorem trkH3_initial_alpha_q4_of_mgf
@@ -39,7 +41,7 @@ theorem trkH3_initial_alpha_q4_of_mgf
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
       ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
         (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-        IsData T C0 m κ ν fIn W E γ →
+        Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
       ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
       ∀ Z : Config n × Noise n → ℝ → Config n,
         (∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
@@ -98,7 +100,7 @@ theorem trkH3_initial_alpha_q4_of_mgf
   have hr_nn : 0 ≤ r := hrpos.le
   have hdens_r_le := trkH3_hdens_alpha_of_mgf_le (φ := φ) (b := b) (M0 := M0) (N := N)
     (T := T) (C0 := C0) (m := m) (κ := κ) (ν := ν) hT hD n Z hZ k hk α
-    (u := u) (Gfun := Gfun) (mfun := mfun) (t := t) hB hRpos
+    (u := u) (Gfun := Gfun) (mfun := mfun) (t := t) hB ht.1 hRpos
     (by simpa [R] using hMGF)
   have hdensα_le_G : ∀ᵐ z ∂(volume : Measure (Fin k → Phase)),
       Interface.trkH3_hdens φ m N b M0 T E k hk α u Gfun mfun fIn W Z t 0 z ≤ r * G z := by

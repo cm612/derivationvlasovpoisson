@@ -17,6 +17,7 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
 set_option maxHeartbeats 800000 in
 /-- Pushforward bound for the weighted marginal `h_k(0)` from a single-particle
 exponential moment bound. -/
@@ -25,12 +26,12 @@ lemma trkH3_hk_alpha_le_of_mgf
     {φ : Pos → ℝ} {b M0 : ℝ} {N : ℕ}
     {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)}
     {E : ℝ → Pos → Pos} {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
-    (hD : IsData T C0 m κ ν fIn W E γ)
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
     (n : ℕ) (Z : Config n × Noise n → ℝ → Config n)
     (hZ : ∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω))
     (k : ℕ) (hk : k ≤ n) (α : ℝ)
     {u : ℝ → Phase → ℝ} {Gfun : ℝ → Phase → Pos} {mfun : ℝ → ℝ} {t : ℝ}
-    (hB : Interface.trkH3_Backward ν t E u Gfun)
+    (hB : Interface.trkH3_Backward ν t E u Gfun) (ht : 0 ≤ t)
     {R : ℝ} (hRpos : 0 < R)
     (hMGF : (∫⁻ z : Phase,
         ENNReal.ofReal (Real.exp (α * (u 0 z - mfun t))) *
@@ -41,11 +42,10 @@ lemma trkH3_hk_alpha_le_of_mgf
           (fun z => ENNReal.ofReal ((trkH3_init0_retS N M0 k).indicator
             (fun z : Fin k → Phase => ∏ i : Fin k, fIn (z i)) z)) := by
   classical
-  -- basic measurability
   have hu0_cont : Continuous (fun z : Phase => u 0 z) := by
-    have hslice : Continuous (fun z : Phase => ((0 : ℝ), z)) :=
-      continuous_const.prodMk continuous_id
-    exact hB.contDiff.continuous.comp hslice
+    exact continuousOn_univ.mp (hB.contDiffOn.continuousOn.comp
+      (continuous_const.prodMk continuous_id).continuousOn
+      (fun z _ => ⟨⟨le_rfl, ht⟩, Set.mem_univ z⟩))
   let Eα : Phase → ℝ := fun z => Real.exp (α * (u 0 z - mfun t))
   have hE_cont : Continuous Eα :=
     Real.continuous_exp.comp (continuous_const.mul (hu0_cont.sub continuous_const))
@@ -92,7 +92,7 @@ lemma trkH3_hk_alpha_le_of_mgf
     Interface.trkH3_weight φ m N b M0 T E k hk α u Gfun mfun Z t 0 ω
   -- pointwise comparison of the weight with the initial product density
   have hwt_le_B : ∀ᵐ ω ∂μs, ENNReal.ofReal (wtα ω) ≤ B ω.1 := by
-    have hZ0 := trkH3_ae_Z_zero_eq_init hT hD N n Z hZ
+    have hZ0 := trkH3_ae_Z_zero_eq_init hT N hD n Z hZ
     filter_upwards [hZ0] with ω hω
     let X : Config n := ω.1
     have hZ0eq : Z ω 0 = X := hω
@@ -186,7 +186,7 @@ lemma trkH3_hk_alpha_le_of_mgf
   have hgK_meas : Measurable gK :=
     measurable_pi_iff.2 fun i => (measurable_pi_apply (Fin.castLE hk i)).comp measurable_fst
   have hfg_s : fK =ᵐ[μs] gK := by
-    have hZ0 := trkH3_ae_Z_zero_eq_init hT hD N n Z hZ
+    have hZ0 := trkH3_ae_Z_zero_eq_init hT N hD n Z hZ
     filter_upwards [hZ0] with ω hω
     funext i
     exact congrFun hω (Fin.castLE hk i)

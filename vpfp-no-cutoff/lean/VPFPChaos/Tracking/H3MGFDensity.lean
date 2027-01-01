@@ -18,6 +18,8 @@ namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 set_option maxHeartbeats 800000 in
 /-- The `α`-weighted density at time `0` is bounded by `R ^ (n - k)` times the
 retained-set initial density whenever the single-particle exponential moment
@@ -27,12 +29,12 @@ lemma trkH3_hdens_alpha_of_mgf_le
     {φ : Pos → ℝ} {b M0 : ℝ} {N : ℕ}
     {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)}
     {E : ℝ → Pos → Pos} {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
-    (hD : IsData T C0 m κ ν fIn W E γ)
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
     (n : ℕ) (Z : Config n × Noise n → ℝ → Config n)
     (hZ : ∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω))
     (k : ℕ) (hk : k ≤ n) (α : ℝ)
     {u : ℝ → Phase → ℝ} {Gfun : ℝ → Phase → Pos} {mfun : ℝ → ℝ} {t : ℝ}
-    (hB : Interface.trkH3_Backward ν t E u Gfun)
+    (hB : Interface.trkH3_Backward ν t E u Gfun) (ht : 0 ≤ t)
     {R : ℝ} (hRpos : 0 < R)
     (hMGF : (∫⁻ z : Phase,
         ENNReal.ofReal (Real.exp (α * (u 0 z - mfun t))) *
@@ -63,7 +65,7 @@ lemma trkH3_hdens_alpha_of_mgf_le
     (volume : Measure (Fin k → Phase)).withDensity (fun z => ENNReal.ofReal (G z))
   have hle := trkH3_hk_alpha_le_of_mgf (φ := φ) (b := b) (M0 := M0) (N := N)
     (T := T) (C0 := C0) (m := m) (κ := κ) (ν := ν) hT hD n Z hZ k hk α
-    (u := u) (Gfun := Gfun) (mfun := mfun) (t := t) hB hRpos hMGF
+    (u := u) (Gfun := Gfun) (mfun := mfun) (t := t) hB ht hRpos hMGF
   have hνS_finite : IsFiniteMeasure νS := by
     refine ⟨?_⟩
     unfold νS

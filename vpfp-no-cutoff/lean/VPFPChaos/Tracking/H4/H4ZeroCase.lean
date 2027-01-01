@@ -22,6 +22,8 @@ open VPFPChaos.Tracking.Interface
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 /-- `trkH4_Y` is nonnegative. -/
 lemma trkH4_Y_nonneg (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (b M0 T : ℝ)
     (E : ℝ → Pos → Pos) {n : ℕ} (k : ℕ) (hk : k ≤ n) (q : ℕ) (α : ℝ)
@@ -57,7 +59,7 @@ theorem trkH4_comparison_zero_alpha_zero
     (N : ℕ) (ν : ℝ) (hN : 2 ≤ N) (hrange : InRange L0 ν N)
     (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase)
-    (hD : IsData T C0 m κ ν fIn W E γ)
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
     (n : ℕ) (hnlo : (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ))
     (hnhi : (n : ℝ) ≤ (N : ℝ))
     (Z : Config n × Noise n → ℝ → Config n)

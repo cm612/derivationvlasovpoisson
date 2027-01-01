@@ -225,3 +225,28 @@ The variant retaining `4 ≤ q` was independently compiled and proved
 equivalent; the old-order statements imply the repaired ones.  `Assembly`
 still closes with the repaired interfaces (it only uses terminal bundles).
 No frozen `Statements.lean` declaration changes.
+
+## P3: common `RefData` and local backward regularity
+
+The common file `VPFPChaos.Tracking.RefData` defines `trkP3_RefData`: the frozen
+`IsData` fields without `field_eq`, joint smoothness of `E` in `(t,x)`, and the
+defect bound `‖K*ρ_t - E_t‖ ≤ C₀' N^{-1/3}`.  H2, H3, H4, F2 and F3 now take
+`∀ C₀' > 0, trkP3_RefData ...` after `InRange`.  The terminal claims retain
+`IsData`; the approximation is used only at their limits.  Existing downstream
+F3 consumers were migrated where required.
+
+The common `trkP3_Backward` replaces global `ContDiff ℝ 2` by joint `C²`
+regularity on `[0,t] × Phase`, keeps the backward equation and `G = ∇_v u`,
+and adds uniform bounds for `u` and `G` on that slab.  H2/H3/H4 use this
+predicate by abbreviation.  The MGF support proof explicitly takes `0 ≤ t`
+when restricting to the slab boundary; no global smoothness is inferred.
+
+P3(i) is proved by `trkP3_isData_approx`: joint space-time mollification and a
+scale choice give `RefData` with defect at most `C₀' N^{-1/3}`, uniformly small
+field error and small `L¹` reference-position error.  P3(ii) is reduced, not
+closed: `trkP3_u_bounded` and `trkP3_grad_bounded` are proved, and
+`trkP3_backward_of_RefData_core` discharges the obligation from
+`trkP3_BackwardCore_of_RefData`.  The remaining core is precisely joint `C²`
+regularity and the backward Kolmogorov equation for `P_{s,t}J_a`, shared with
+A4's analytic backward-regularity obstruction.  No H2–H4 or A4 block closure
+is claimed, and no frozen `Statements.lean` declaration changes.

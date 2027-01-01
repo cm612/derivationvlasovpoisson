@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Tracking.Statements
+public import VPFPChaos.Tracking.RefData
 public import VPFPChaos.Tracking.Interface.H4
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -157,20 +158,11 @@ noncomputable def trkH3_chi (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (b M0 : ℝ) 
     (E : ℝ → Pos → Pos) {n : ℕ} (Z : ℝ → Config n) (t : ℝ) : ℝ :=
   if t < trkH3_tau φ m N b M0 T E Z then 1 else 0
 
-/-- The backward test `u(s) = P_{s,t} J_a` and `G = ∇_v u`: `u` solves the frozen
-backward equation `∂_s u + v·∇_x u + E·∇_v u + ν Δ_v u = 0` on `[0,t]`. -/
-structure trkH3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Phase → ℝ)
-    (Gfun : ℝ → Phase → Pos) : Prop where
-  /-- Joint `C²` regularity in time and phase. -/
-  contDiff : ContDiff ℝ 2 (fun p : ℝ × Phase => u p.1 p.2)
-  /-- The backward equation. -/
-  pde : ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase,
-    fderiv ℝ (fun r : ℝ => u r z) s 1
-      + inner ℝ z.2 (gradient (fun x => u s (x, z.2)) z.1)
-      + inner ℝ (E s z.1) (gradient (fun v => u s (z.1, v)) z.2)
-      + ν * Laplacian.laplacian (fun v => u s (z.1, v)) z.2 = 0
-  /-- `G` is the velocity gradient of `u`. -/
-  grad_eq : ∀ s z, Gfun s z = gradient (fun v => u s (z.1, v)) z.2
+/-- The backward test `u(s) = P_{s,t} J_a` and `G = ∇_v u`: the repaired P3 predicate
+`trkP3_Backward`, with joint `C²` regularity and uniform bounds on `[0,t] × Phase` only. -/
+abbrev trkH3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Phase → ℝ)
+    (Gfun : ℝ → Phase → Pos) : Prop :=
+  trkP3_Backward ν t E u Gfun
 
 /-- The exponential weight of the `k`-th marginal at time `s` and fixed horizon `t`:
 `χ_s exp(α ∑_{j>k}(u(s,Z_j)-m_t) - α ∫_0^s ∑_j c_j · G(r,Z_j) dr)`. -/
@@ -327,7 +319,8 @@ def trkH3All : Prop :=
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
   ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-    IsData T C0 m κ ν fIn W E γ →
+  ∀ (C₀' : ℝ), 0 < C₀' →
+    trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
   ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →

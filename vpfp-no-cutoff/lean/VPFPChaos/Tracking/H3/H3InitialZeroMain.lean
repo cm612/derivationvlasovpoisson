@@ -14,11 +14,13 @@ give `Y_k(0) ≤ C^k`, with `C` independent of `N, ν, k, q, λ, Z`.
 namespace VPFPChaos.Tracking.H3
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
+
+variable {C₀' : ℝ}
 /-- From the `IsData` bound and unit mass, the density constant `C₀` is positive. -/
-lemma trkH3_init0_C0_pos {T C0 m κ ν : ℝ} {fIn : Phase → ℝ}
+lemma trkH3_init0_C0_pos {T C0 m κ ν : ℝ} {N : ℕ} {fIn : Phase → ℝ}
     {W : Measure C(ℝ≥0, Pos)} {E : ℝ → Pos → Pos}
     {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
-    (hD : IsData T C0 m κ ν fIn W E γ) : 0 < C0 := by
+    (hD : Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ) : 0 < C0 := by
   by_contra h
   have hC0 : C0 ≤ 0 := le_of_not_gt h
   have hzero : ∀ z : Phase, fIn z = 0 := by
@@ -49,7 +51,7 @@ theorem trkH3_initial_zero_q4
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
       ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
         (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-        IsData T C0 m κ ν fIn W E γ →
+        Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
       ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
       ∀ Z : Config n × Noise n → ℝ → Config n,
         (∀ᵐ ω ∂(sampleLaw n fIn W), Interface.trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →

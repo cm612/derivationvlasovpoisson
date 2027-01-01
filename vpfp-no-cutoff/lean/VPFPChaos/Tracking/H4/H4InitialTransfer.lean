@@ -21,6 +21,8 @@ open VPFPChaos.Tracking.Interface
 open CoulombCutoff MeasureTheory Set
 open scoped NNReal ENNReal
 
+variable {C₀' : ℝ}
+
 /-- `trkH4_L` agrees with `trkH3_L`. -/
 lemma trkH4_L_eq (N : ℕ) : trkH4_L N = trkH3_L N := by
   simp only [trkH4_L, trkH3_L]
@@ -59,9 +61,9 @@ lemma trkH4_Backward_iff_trkH3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos)
     trkH4_Backward ν t E u Gfun ↔ trkH3_Backward ν t E u Gfun := by
   constructor
   · intro h
-    exact ⟨h.contDiff, h.pde, h.grad_eq⟩
+    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded⟩
   · intro h
-    exact ⟨h.contDiff, h.pde, h.grad_eq⟩
+    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded⟩
 
 /-- `trkH4_Ja` agrees with `trkH3_Ja`. -/
 lemma trkH4_Ja_eq_trkH3_Ja (φ : Pos → ℝ) (a : ℝ) (y x : Pos) (jc : Fin 3) :
@@ -110,7 +112,7 @@ theorem trkH4_initial_zero_q4
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
       ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
         (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-        IsData T C0 m κ ν fIn W E γ →
+        Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
       ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
       ∀ Z : Config n × Noise n → ℝ → Config n,
         (∀ᵐ ω ∂(sampleLaw n fIn W), trkH4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
@@ -182,7 +184,7 @@ theorem trkH4_initial_top_q4
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
       ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
         (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-        IsData T C0 m κ ν fIn W E γ →
+        Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
       ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
       ∀ Z : Config n × Noise n → ℝ → Config n,
         (∀ᵐ ω ∂(sampleLaw n fIn W), trkH4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
