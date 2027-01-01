@@ -556,3 +556,16 @@ open: trkA4_U2Branch and trkA4_EnergyL2Bound; no unconditional trkA4All claim is
 open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 02:25 UTC Gate 2
+commit: 82447fff4961ccd8e6623964d84c2ceb41437291
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 323 (without private part 0), constants 4299, theorems 3335, problems 0, without source 0
+  files: 323 finished, 0 open
+  check: PASS
+proved: exact U2 reductions from averaged-kernel and Dynkin inputs, including complementary regime and s=t cases.
+proved: three modules and eight declarations independently rebuilt/audited to standard axioms.
+open: trkA4_KernelU2Input or trkA4_DynkinU2Inputs, plus trkA4_EnergyL2Bound, before trkA4All.
+open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
+changed statements: none; no unconditional U2 or A4 claim is made and frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
