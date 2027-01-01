@@ -569,3 +569,17 @@ open: trkA4_KernelU2Input or trkA4_DynkinU2Inputs, plus trkA4_EnergyL2Bound, bef
 open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
 changed statements: none; no unconditional U2 or A4 claim is made and frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 03:08 UTC Gate 2
+commit: 8899c76a6f3cce44c6ca63fee517adc62c051e26
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 325 (without private part 0), constants 4330, theorems 3364, problems 0, without source 0
+  files: 325 finished, 0 open
+  check: PASS
+proved: H3 A-norm clause for q>=4 with uniform max(12pi,e) constant; q=3 divergence is machine-checked.
+proved: ANorm/Q3 independently rebuilt; all 16 declarations audited to standard axioms; m1 accepted as partial H3 only.
+open: H3 initial/projection/weighted-flux obligations and H2/H4 remain.
+open: A4 scalar energy and U2 inputs, F1 stops, actual X2 mesh-MGF remain.
+changed statements: trkH3All now requires 4<=q because q=3 is attainable and false; see DECISIONS.md.
+changed statements: frozen Statements.lean unchanged; projection lam T checked against TeX and intentionally retained.
+questions: none; continue without waiting.
