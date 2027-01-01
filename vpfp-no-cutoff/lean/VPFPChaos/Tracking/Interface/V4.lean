@@ -1,6 +1,8 @@
 module
 
 public import VPFPChaos.Tracking.Statements
+public import VPFPChaos.Tracking.RefData
+public import VPFPChaos.Tracking.BackwardRefData
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -21,6 +23,12 @@ the drift change onto the tags, and finally the frozen headline claim `TVClaim`
 
 The terminal bundle `trkV4All` exposes `TVClaim` as its first literal conjunct.
 The file contains definitions only, no proofs.
+
+P3 migration: the data assumptions are `trkP3_RefData`, `trkV4FirstMarginal`
+uses the canonical `S2` reference flow `trkV4_canonicalFlow` of the smooth field
+`E` in place of an existentially chosen flow `G`, and the flow-derivative term
+`gradient (trkV4_P W G ξ)` is controlled by the P3 `trkP3_Backward` hypothesis
+for the canonical backward test `P_{s,t} ξ`.
 
 Main declarations: `trkV4FirstMarginal`, `trkV4B2`, `trkV4Projection`,
 `trkV4All`.
@@ -242,6 +250,36 @@ structure trkV4_RefFlow (ν T : ℝ) (E : ℝ → Pos → Pos)
   agrees : ∀ᵐ p ∂(oneLaw fIn W), noiseAt p.2 0 = 0 →
     ∀ t ∈ Icc (0 : ℝ) T, (G 0 t p.1 p.2) t = γ p t
 
+/-- A `RefData` field is an `S2` reference field. -/
+lemma trkP3_RefData_fieldData {T C₀ m κ ν C₀' : ℝ} {N : ℕ}
+    {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)} {E : ℝ → Pos → Pos}
+    {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
+    (h : trkP3_RefData T C₀ m κ ν C₀' N fIn W E γ) :
+    VPFPChaos.Tracking.S2.trkS2_FieldData T C₀ E where
+  bounded := h.field_le
+  lip := h.field_lip
+  cont t _ := (trkP3_RefData_field_contDiff_x h t).continuous
+  meas x := h.E_smooth.continuous.measurable.comp
+    (measurable_id.prodMk (measurable_const : Measurable fun _ : ℝ => x))
+
+/-- The canonical `S2` reference flow of a `RefData` field, in the two-parameter
+path format of `trkV4_RefFlow`.  It is the deterministic flow of `E`, not an
+existential choice, and replaces the arbitrary `G` of the frozen V4 interface. -/
+noncomputable def trkV4_canonicalFlow {T C0 m κ ν C₀' : ℝ} {N : ℕ}
+    {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)} {E : ℝ → Pos → Pos}
+    {γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase}
+    (hD : trkP3_RefData T C0 m κ ν C₀' N fIn W E γ)
+    (hT : 0 ≤ T) (hν0 : 0 ≤ ν) :
+    ℝ → ℝ → Phase → C(ℝ≥0, Pos) → ℝ → Phase :=
+  VPFPChaos.Tracking.P3.trkP3_flowA4 (trkP3_RefData_fieldData hD) hT hν0
+
+/-- The lower bound in `InRange` makes the diffusivity nonnegative. -/
+lemma trkV4_nu_nonneg_of_inRange {L0 ν : ℝ} {N : ℕ} (h : InRange L0 ν N) :
+    0 ≤ ν := by
+  have hleft : 0 ≤ (N : ℝ) ^ (-(2 / 3) : ℝ) *
+      Real.exp (L0 * Real.log (Real.exp 1 + N) ^ (1 / 3 : ℝ)) := by positivity
+  exact le_trans hleft h.1
+
 /-- The backward transition operator `P_{s,t}ξ(z) = E[ξ((G_{s,t}(z))_t)]`. -/
 noncomputable def trkV4_P (W : Measure C(ℝ≥0, Pos))
     (G : ℝ → ℝ → Phase → C(ℝ≥0, Pos) → ℝ → Phase)
@@ -278,18 +316,25 @@ noncomputable def trkV4_pR (φ : Pos → ℝ) (m : ℝ) (N : ℕ) {n : ℕ} (b M
     ∂(sampleLaw n fIn W)).toReal
 
 /-- **V4 target (first marginal).** The first marginal equation for spatial tests,
-the loss measure bound `mass(λ_t) = O((k+1)/N)`, and `‖σ_t‖₂ ≲ 1`. -/
+the loss measure bound `mass(λ_t) = O((k+1)/N)`, and `‖σ_t‖₂ ≲ 1`.  The reference
+flow is the canonical `S2` flow of the smooth `RefData` field `E`. -/
 def trkV4FirstMarginal : Prop :=
-  ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
+  ∀ (T C0 m κ : ℝ), ∀ (hT : 0 < T), 3 < m → 0 < κ →
     ∀ (φ : Pos → ℝ), trkV4_Mollifier φ → ∃ M0 : ℝ, 0 < M0 ∧
       ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 → ∃ C : ℝ, 0 < C ∧
         ∀ (N k : ℕ), 2 ≤ N → 1 ≤ k → k ≤ N →
-          ∀ (ν : ℝ), InRange L0 ν N → k * trkV4_gamma N ν ≤ 1 →
+          ∀ (ν : ℝ), ∀ (hRange : InRange L0 ν N), k * trkV4_gamma N ν ≤ 1 →
           ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
             (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-            IsData T C0 m κ ν fIn W E γ →
-          ∃ G : ℝ → ℝ → Phase → C(ℝ≥0, Pos) → ℝ → Phase,
-            trkV4_RefFlow ν T E γ fIn W G ∧
+          ∀ (C₀' : ℝ), 0 < C₀' → ∀ (hD : trkP3_RefData T C0 m κ ν C₀' N fIn W E γ),
+          let G : ℝ → ℝ → Phase → C(ℝ≥0, Pos) → ℝ → Phase :=
+            trkV4_canonicalFlow hD hT.le (trkV4_nu_nonneg_of_inRange hRange)
+          (∀ (t : ℝ), t ∈ Icc (0 : ℝ) T → ∀ ξ : Pos → ℝ,
+            ContDiff ℝ (⊤ : ℕ∞) ξ →
+            (∃ R : ℝ, ∀ x : Pos, R < ‖x‖ → ξ x = 0) →
+            trkP3_Backward ν t E (fun s z => trkV4_P W G ξ s t z)
+              (fun s z => gradient (fun v : Pos => trkV4_P W G ξ s t (z.1, v)) z.2)) →
+          trkV4_RefFlow ν T E γ fIn W G ∧
             ∀ Z : Config (N - k) × Noise (N - k) → ℝ → Config (N - k),
               (∀ᵐ ω ∂(sampleLaw (N - k) fIn W), trkV4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
               ((∀ (i : Fin (N - k)) (t : ℝ), t ∈ Icc (0 : ℝ) T →
@@ -318,7 +363,8 @@ def trkV4B2 : Prop :=
         ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
         ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
           (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-          IsData T C0 m κ ν fIn W E γ →
+        ∀ (C₀' : ℝ), 0 < C₀' →
+          trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
         ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
         ∀ Z : Config n × Noise n → ℝ → Config n,
           (∀ᵐ ω ∂(sampleLaw n fIn W), trkV4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
@@ -365,7 +411,8 @@ def trkV4Projection : Prop :=
           ∀ (ν : ℝ), InRange L0 ν N → k * trkV4_gamma N ν ≤ 1 →
           ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
             (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-            IsData T C0 m κ ν fIn W E γ →
+          ∀ (C₀' : ℝ), 0 < C₀' →
+            trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
           ∀ Z : Config (N - k) × Noise (N - k) → ℝ → Config (N - k),
             (∀ᵐ ω ∂(sampleLaw (N - k) fIn W), trkV4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
           (∀ t : ℝ, t ∈ Icc (0 : ℝ) T →

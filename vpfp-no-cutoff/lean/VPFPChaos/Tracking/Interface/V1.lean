@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Tracking.Statements
+public import VPFPChaos.Tracking.RefData
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -164,9 +165,10 @@ def trkV1Shell : Prop :=
     ∀ (φ : Pos → ℝ), trkV1_Mollifier φ → ∃ M0 : ℝ, 0 < M0 ∧
       ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 → ∃ C : ℝ, 0 < C ∧
         ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
+        ∀ (C₀' : ℝ), 0 < C₀' →
         ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
           (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-          IsData T C0 m κ ν fIn W E γ →
+          trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
         ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
         ∀ Z : Config n × Noise n → ℝ → Config n,
           (∀ᵐ ω ∂(sampleLaw n fIn W), trkV1_IsSolN N ν T ω.1 ω.2 (Z ω)) →
@@ -256,9 +258,10 @@ def trkV1Cost : Prop :=
       ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 → ∃ C : ℝ, 0 < C ∧
         ∀ (N k : ℕ), 2 ≤ N → 1 ≤ k → k ≤ N →
           ∀ (ν : ℝ), InRange L0 ν N → k * trkV1_gamma N ν ≤ 1 →
+          ∀ (C₀' : ℝ), 0 < C₀' →
           ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
             (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-            IsData T C0 m κ ν fIn W E γ →
+            trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
           ∀ Z : Config (N - k) × Noise (N - k) → ℝ → Config (N - k),
             (∀ᵐ ω ∂(sampleLaw (N - k) fIn W),
               trkV1_IsSolN N ν T ω.1 ω.2 (Z ω)) →

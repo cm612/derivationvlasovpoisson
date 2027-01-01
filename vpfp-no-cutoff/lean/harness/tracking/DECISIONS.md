@@ -250,3 +250,26 @@ closed: `trkP3_u_bounded` and `trkP3_grad_bounded` are proved, and
 regularity and the backward Kolmogorov equation for `P_{s,t}J_a`, shared with
 A4's analytic backward-regularity obstruction.  No H2–H4 or A4 block closure
 is claimed, and no frozen `Statements.lean` declaration changes.
+
+## P3: nonterminal V/R/X interfaces and the canonical V4 flow
+
+The nonterminal V1, V3 and V4 interfaces now use
+`∀ C₀' > 0, trkP3_RefData ...` after the existing range hypotheses.  These are
+interface migrations only, not new Gate 3 proof directions.  V1 has no backward
+flow derivative and needs no additional `Backward` premise.  The terminal
+`TVClaim`, `TrackUpperClaim`, `PathClaim` and `WpClaim` retain `IsData`.
+R2, R3, X1, X2 and X3 retain their current interfaces pending migration of their
+proof libraries: the mechanical interface edit is not sufficient, notably for R3's
+exact `field_eq` argument.  No weaker replacement proof is claimed.
+
+V4 required a structural repair: `trkV4FirstMarginal` no longer existentially
+chooses an arbitrary reference flow.  It uses `trkV4_canonicalFlow`, the
+canonical S2 flow of the smooth `RefData` field, and explicitly assumes the P3
+backward-test predicate for that flow's transition tests.
+`trkV4_canonicalFlow_refFlow` proves the reference equations, terminal
+measurability and almost-every agreement with `γ`; the transition and gradient
+identities and `C¹` endpoint regularity are proved.  The remaining
+`trkV4_BackwardTests_of_RefData` is the general-`ξ` joint-C²/backward-PDE core,
+not a proved theorem.  The first-marginal, B2, projection and TV claims remain
+open.  Deterministic V1 shell/cost reductions are also included; V1Shell and
+V1Cost themselves remain open.
