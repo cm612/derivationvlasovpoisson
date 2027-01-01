@@ -873,3 +873,15 @@ open: density failure, Volterra iteration, time-zero c-stop and scalar absorptio
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged; one missing declaration docstring was added.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:41 UTC Gate 2
+commit: 4531fef7c03f2426c455e0110cc80bdf8b6e920d
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 458 (without private part 0), constants 5699, theorems 4648, problems 0, without source 0
+  files: 458 finished, 0 open
+  check: PASS
+proved: no new block; corrected the earlier H3 projection monotonicity note in DECISIONS.md.
+open: the Gaussian dual weight is smaller, so inverse-spatial Hölder alone does not prove projection; exterior kinetic control is required.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2 response/tails/point, F3 Volterra/stop and X2 packaging.
+changed statements: no Lean statement changed; the projection remains open and the earlier monotonicity claim is withdrawn.
+questions: none; continue without waiting.
