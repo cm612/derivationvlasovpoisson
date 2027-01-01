@@ -821,3 +821,16 @@ open: F1 stopped/maximal positive-diffusivity estimate and last-three stops rema
 open: A4 actual regularity/U2, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:24 UTC Gate 2
+commit: a0aecfcf922091c61d5313a2898e8e8ebb06f28e
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 441 (without private part 0), constants 5537, theorems 4492, problems 0, without source 0
+  files: 441 finished, 0 open
+  check: PASS
+proved: A4 phase-volume preservation for measurable Lipschitz fields via smoothing and dominated convergence.
+proved: second weighted-density proof and compact-test measure comparison; nine declarations audited standard after independent rebuild.
+open: actual backward smooth energy and U2 inputs remain open; A4 is not closed.
+open: F1 nu>0 energy/stops, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
