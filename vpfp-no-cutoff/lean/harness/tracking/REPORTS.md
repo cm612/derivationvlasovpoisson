@@ -899,3 +899,16 @@ open: actual exterior kinetic estimate, backward regularity/uniqueness, canonica
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining and X2 packaging.
 changed statements: none; frozen Statements.lean is unchanged and H3 is not closed; two coordinate docstrings were added.
 questions: none; continue without waiting.
+
+## 2027-01-01 06:02 UTC Gate 3
+commit: 997d34855cf8ec65fb5ea1773b472f0b00b30292
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 470 (without private part 0), constants 5786, theorems 4728, problems 0, without source 0
+  files: 470 finished, 0 open
+  check: PASS
+proved: R1 is re-established for the intended non-vacuous smooth mollifier class; five exported R1/R2 declarations audit standard.
+open: R2 excess/star moments and R3Main remain open; the repair is not a new R2/R3 closure.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 packaging.
+changed statements: R1 `ContDiff ℝ ⊤` (analytic) → `ContDiff ℝ (⊤ : ℕ∞)` (smooth), as in TeX line 178; the old compact-support predicate was empty and made R1/R2/R3 vacuous.
+changed statements: frozen Statements.lean unchanged; four proof-only coercions updated; full rationale recorded in DECISIONS.md.
+questions: none; continue without waiting.
