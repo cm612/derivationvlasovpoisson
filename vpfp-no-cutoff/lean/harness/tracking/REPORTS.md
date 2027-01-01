@@ -452,3 +452,16 @@ open: actual frozen cutoffs, sqrt chain-rule/genK identities, localisation/Fatou
 open: X2 component-tail threshold and final shared D_*; no mesh-MGF or trkX2All claim is made.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; return to A3/A4 and continue without waiting.
+
+## 2027-01-01 01:03 UTC Gate 2
+commit: e81f4aedb0772ea7809ca82f27679131869934b9
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 260 (without private part 0), constants 3792, theorems 2860, problems 0, without source 0
+  files: 260 finished, 0 open
+  check: PASS
+proved: A3 smooth-test Lp duality, Coulomb pairing, potential smoothness and symmetric-convolution differentiation support.
+proved: six modules independently rebuilt; all 41 named declarations audited to standard axioms; coordinator-verified m2 package.
+open: explicit A2 gradient bound and exact trkA3All; m3 left partial artifacts only.
+open: A4 residuals, F1-F3 and actual X2 localisation/mesh-MGF packages remain.
+changed statements: none; frozen Statements.lean is unchanged and block A3 is not closed.
+questions: none; continue without waiting.
