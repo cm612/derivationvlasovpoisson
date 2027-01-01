@@ -70,7 +70,7 @@ def trkX3PathwiseS : Prop :=
                 (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
                 IsData T C0 m κ ν fIn W E γ →
                 ∀ Z : Config N × Noise N → ℝ → Config N, Solves T ν fIn W Z →
-                  ∀ ω : Config N × Noise N,
+                  ∀ᵐ ω ∂(sampleLaw N fIn W),
                     trkX1_tau φ m N b M0 T E (Z ω) ≤ T →
                       trackSup p T Z γ ω ≤
                         ENNReal.ofReal (C * (N : ℝ) ^ (1 / 3 : ℝ))

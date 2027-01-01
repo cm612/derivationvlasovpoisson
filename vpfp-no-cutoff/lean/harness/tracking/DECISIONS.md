@@ -97,3 +97,29 @@ estimate and `trkH3_a_rpow_le_exp_mul` the elementary comparison.
 The projection weight `wtensor m (lam T)` was also checked against TeX lines
 305--319: the paper defines `λ_* = λ(T)` for `w`, so its use is intentional and
 is not changed by this repair.  No final `Statements.lean` declaration changes.
+
+## H4: horizon of the integrated inequality and comparison
+
+`trkH4_Yineq` now takes the outer backward horizon `t` explicitly and quantifies
+`0 ≤ s ≤ r ≤ t`.  Previously it quantified over every internal horizon up to `T`,
+so `trkH4All` demanded the inequality even where `trkH4_Backward` supplies no PDE.
+The integrated comparison now concludes only for `r ∈ Icc 0 t`, as in TeX lines
+320--359, rather than `Icc 0 T`.  The premise and conclusion receive the same
+horizon; no coefficient or frozen headline claim is changed.
+
+H4 also uses `4 ≤ q`, matching the repaired H3 projection estimate on which its
+proof depends.  The original `3 ≤ q` is invalid for the required one-variable
+`A`-norm argument documented above; this is a dependency repair, not a separate
+claim that every H4 conjunct is false at `q = 3`.
+
+## X3: the exceptional pathwise bound is almost sure
+
+`trkX3PathwiseS` now requires its inequality only for almost every sample under
+`sampleLaw`, rather than for every sample.  `Solves` itself is an a.e. statement.
+On a null sample one can move a particle's position at a positive time arbitrarily
+far while leaving velocities and other points fixed: this preserves `Solves`, can
+trigger `trkX1_tau ≤ T`, and makes `trackSup` infinite while the right-hand energy
+and component terms remain finite.  Thus the old pointwise proposition was false.
+The a.e. form is the way TeX lines 800--801 use the estimate.  This is a documented
+source-counterexample audit, not a new Lean counterexample module, and no frozen
+`Statements.lean` declaration changes.

@@ -305,27 +305,27 @@ def trkH4_Yineq (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (ν : ℝ) (b M0 T : ℝ)
     (E : ℝ → Pos → Pos) {n : ℕ} (k : ℕ) (hk : k ≤ n) (q : ℕ) (α C : ℝ)
     (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos) (mfun : ℝ → ℝ)
     (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
-    (Z : Config n × Noise n → ℝ → Config n) (lam : ℝ → ℝ) : Prop :=
-  ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
+    (Z : Config n × Noise n → ℝ → Config n) (lam : ℝ → ℝ) (t : ℝ) : Prop :=
+  ∀ s r : ℝ, 0 ≤ s → s ≤ r → r ≤ t →
     let Yk : ℝ → ℝ := fun r =>
       trkH4_Y φ m N b M0 T E k hk q α u Gfun mfun fIn W Z lam t r
     let Yk1 : ℝ → ℝ := fun r =>
       trkH4_Yc φ m N b M0 T E (k + 1) q α u Gfun mfun fIn W Z lam t r
     let Yk2 : ℝ → ℝ := fun r =>
       trkH4_Yc φ m N b M0 T E (k + 2) q α u Gfun mfun fIn W Z lam t r
-    Yk t ^ q - Yk s ^ q ≤
-      ∫ r in s..t, (q : ℝ) * Yk r ^ (q - 1) *
+    Yk r ^ q - Yk s ^ q ≤
+      ∫ v in s..r, (q : ℝ) * Yk v ^ (q - 1) *
         (if k = 0 then
-           C * (N : ℝ) * |α| * trkH4_a N * trkH4_gj m q 1 (lam T) Gfun r * Yk2 r
-            + C * (N : ℝ) * ν * α ^ 2 * trkH4_gj m q 2 (lam T) Gfun r * Yk1 r
+           C * (N : ℝ) * |α| * trkH4_a N * trkH4_gj m q 1 (lam T) Gfun v * Yk2 v
+            + C * (N : ℝ) * ν * α ^ 2 * trkH4_gj m q 2 (lam T) Gfun v * Yk1 v
          else
            C * (k : ℝ) * (1 + (q : ℝ) * (trkH4_B b N) ^ 2 / ν
-              + |α| * trkH4_B b N * trkH4_U Gfun r) * Yk r
+              + |α| * trkH4_B b N * trkH4_U Gfun v) * Yk v
             + C * (k : ℝ) * ((q : ℝ) * (trkH4_a N) ^ 2 / ν) *
-                (Yk1 r) ^ 2 / Yk r
-            + C * (k : ℝ) * |α| * trkH4_a N * trkH4_U Gfun r * Yk1 r
-            + C * (N : ℝ) * |α| * trkH4_a N * trkH4_gj m q 1 (lam T) Gfun r * Yk2 r
-            + C * (N : ℝ) * ν * α ^ 2 * trkH4_gj m q 2 (lam T) Gfun r * Yk1 r)
+                (Yk1 v) ^ 2 / Yk v
+            + C * (k : ℝ) * |α| * trkH4_a N * trkH4_U Gfun v * Yk1 v
+            + C * (N : ℝ) * |α| * trkH4_a N * trkH4_gj m q 1 (lam T) Gfun v * Yk2 v
+            + C * (N : ℝ) * ν * α ^ 2 * trkH4_gj m q 2 (lam T) Gfun v * Yk1 v)
 
 /-- **Block H4** (TeX lines 320--359): the `Y_k` inequality, comparison with
 `e^{kl+j}`, and the conclusions `eq:exp` and `eq:joint`. -/
@@ -343,7 +343,7 @@ def trkH4All : Prop :=
   ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
-  ∀ (q : ℕ), 3 ≤ q → q = trkH4_q N →
+  ∀ (q : ℕ), 4 ≤ q → q = trkH4_q N →
   ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T →
   lam 0 < min (κ / 2) (1 / 2) →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
@@ -355,10 +355,10 @@ def trkH4All : Prop :=
   ∀ (k : ℕ) (hk : k ≤ n) (α : ℝ),
     (α = 0 ∨ α = (trkH4_a N) ^ 2 ∨ α = -((trkH4_a N) ^ 2)) →
     -- the integrated Y_k inequality
-    trkH4_Yineq φ m N ν b M0 T E k hk q α C u Gfun mfun fIn W Z lam ∧
+    trkH4_Yineq φ m N ν b M0 T E k hk q α C u Gfun mfun fIn W Z lam t ∧
     -- comparison with e^{k l + j}
     ((∀ (k' : ℕ) (hk' : k' ≤ n),
-        trkH4_Yineq φ m N ν b M0 T E k' hk' q α C u Gfun mfun fIn W Z lam) →
+        trkH4_Yineq φ m N ν b M0 T E k' hk' q α C u Gfun mfun fIn W Z lam t) →
       (∀ (k' : ℕ) (hk' : k' ≤ n),
         trkH4_Y φ m N b M0 T E k' hk' q α u Gfun mfun fIn W Z lam t 0 ≤
           C ^ k' * Real.exp (C * (N : ℝ) * α ^ 2 / trkH4_a N)) →
@@ -374,7 +374,7 @@ def trkH4All : Prop :=
             HasDerivAt j (C2 * (N : ℝ) *
               (|α| * trkH4_a N * trkH4_gj m q 1 (lam T) Gfun r +
                 ν * α ^ 2 * trkH4_gj m q 2 (lam T) Gfun r)) r) →
-          ∀ (k' : ℕ) (hk' : k' ≤ n), ∀ r ∈ Icc (0 : ℝ) T,
+          ∀ (k' : ℕ) (hk' : k' ≤ n), ∀ r ∈ Icc (0 : ℝ) t,
             trkH4_Y φ m N b M0 T E k' hk' q α u Gfun mfun fIn W Z lam t r ≤
               Real.exp ((k' : ℝ) * l r + j r)) ∧
     -- eq:exp
