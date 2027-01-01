@@ -543,3 +543,16 @@ open: A4 scalar energy inequality and U2Branch, then final trkA4All assembly.
 open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
 changed statements: none; frozen Statements.lean is unchanged and A4 is not closed.
 questions: none; continue without waiting.
+
+## 2027-01-01 02:22 UTC Gate 2
+commit: b4ccd824d967df68ec5d2ddff339af80fd707536
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 320 (without private part 0), constants 4273, theorems 3312, problems 0, without source 0
+  files: 320 finished, 0 open
+  check: PASS
+proved: conditional A4 g1/g2 and trkA4_all_of_U2_energy_of_preimage with density discharged by the preimage theorem.
+proved: exact energy slice/TeX measurability and adapters reducing EnergyL2Input to one scalar bound; 23 modules, 97 declarations standard.
+open: trkA4_U2Branch and trkA4_EnergyL2Bound; no unconditional trkA4All claim is made.
+open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
