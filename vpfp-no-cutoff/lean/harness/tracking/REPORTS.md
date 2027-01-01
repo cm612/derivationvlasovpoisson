@@ -530,3 +530,16 @@ open: A4 U2/energy and final assembly; F1-F3/H2-H4; actual X2 mesh-MGF packages.
 open: S3 mollification/defect/Holder and V1/V3/V4/R/X endgame blocks remain; Gate 3 is not ready.
 changed statements: none here; uses repaired Interface.V2 and unchanged frozen Statements.lean.
 questions: none; continue without waiting.
+
+## 2027-01-01 02:18 UTC Gate 2
+commit: 180e0c3420774ac00baa5c2ce1652682d988c7b3
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 297 (without private part 0), constants 4108, theorems 3155, problems 0, without source 0
+  files: 297 finished, 0 open
+  check: PASS
+proved: A4 weighted spatial density without spatial C1 via backward antilipschitz/preimage bounds and Radon-Nikodym.
+proved: start continuity and exact weighted-G energy-slice measurability; 18 modules, 81 declarations standard; m7 accepted.
+open: A4 scalar energy inequality and U2Branch, then final trkA4All assembly.
+open: F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
+changed statements: none; frozen Statements.lean is unchanged and A4 is not closed.
+questions: none; continue without waiting.
