@@ -968,3 +968,17 @@ open: actual backward centred mean/second moment, exterior projection and canoni
 open: H4 `Yineq`, coefficient inequality and complete comparison remain.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 06:50 UTC Gate 3
+commit: c887c175871e5e1d9eb8b07ef26ddac92a1a6f88
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 530 (without private part 0), constants 6429, theorems 5299, problems 0, without source 0
+  files: 530 finished, 0 open
+  check: PASS
+proved: X1/F1/F3 stopping bridges, monotonicity, initial omega measurability and conditional F3 stop transport.
+proved: sample-law permutation invariance, canonical/deviation symmetry and equal stopped-event moments across labels.
+proved: explicit smooth radial mollifier witnesses for X1, F1, H4 and repaired R1; five modules, all 45 declarations standard.
+open: X1/X3 remain open, including pathwise bounds, TrackUpper/Wp moment assembly and remaining measurability.
+open: F1/F2/F3/H2-H4, A4 and R2/R3 remain as reported above.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
