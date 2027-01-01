@@ -647,3 +647,16 @@ proved: nineteen modules independently rebuilt; all 109 declarations audited to 
 open: A4 energy/U2, F1 stops and F2/F3/H2-H4, actual X2 mesh-MGF, R2/R3 and V1/V3/V4/X1/X3.
 changed statements: none; frozen Statements.lean is unchanged and Gate 3 is not ready.
 questions: none; continue without waiting.
+
+## 2027-01-01 04:18 UTC Gate 2
+commit: f9f54c245a2a92b9dea7aaea849cf66a49d6a8f5
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 393 (without private part 0), constants 4977, theorems 3972, problems 0, without source 0
+  files: 393 finished, 0 open
+  check: PASS
+proved: exact F1 existence and initial-restriction O(1/N) bound, uniform initial energy, and energy maximum at nu=0.
+proved: 25 modules independently rebuilt; all 96 public declarations audited to standard axioms.
+open: F1 nu>0 maximal energy and last-three-stop O(1/N), then trkF1All; F2/F3 follow.
+open: A4 weak-backward energy/U2, actual X2 mesh-MGF, H2/H3/H4, R2/R3 and V1/V3/V4/X1/X3.
+changed statements: none; frozen Statements.lean is unchanged and F1 is not closed.
+questions: none; continue without waiting.
