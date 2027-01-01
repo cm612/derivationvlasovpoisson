@@ -414,3 +414,15 @@ open: A2 only the uniform strong Lp bound on 3/2≤p<2 remains before exact trkA
 open: X2 component-tail threshold and two mesh-MGF packages.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 00:13 UTC Gate 2
+commit: d2106bec98ec08fea4329c204eeab836cdf81e6e
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 239 (without private part 0), constants 3600, theorems 2684, problems 0, without source 0
+  files: 239 finished, 0 open
+  check: PASS
+proved: block A2 exactly, including uniform weak-(1,1), all-measurable Lr estimates and trkA2All_exact.
+proved: all ten final declarations independently rebuilt and audited to standard axioms; m6 accepted.
+open: next plan blocks A3,A4,F1-F3; X2 component-tail threshold and two mesh-MGF packages.
+changed statements: none; frozen Statements.lean is unchanged and Gate 2 is not ready.
+questions: none; continue without waiting.
