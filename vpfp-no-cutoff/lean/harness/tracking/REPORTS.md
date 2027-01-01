@@ -426,3 +426,16 @@ proved: all ten final declarations independently rebuilt and audited to standard
 open: next plan blocks A3,A4,F1-F3; X2 component-tail threshold and two mesh-MGF packages.
 changed statements: none; frozen Statements.lean is unchanged and Gate 2 is not ready.
 questions: none; continue without waiting.
+
+## 2027-01-01 00:52 UTC Gate 2
+commit: 242e7649cecc7fb122e409c7bce9d95a230cec5f
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 244 (without private part 0), constants 3663, theorems 2739, problems 0, without source 0
+  files: 244 finished, 0 open
+  check: PASS
+proved: A3 polar coordinates, centred maximal weak-(1,1) with constant 125, strong Lp and abstract Marcinkiewicz support.
+proved: all five modules independently rebuilt; all 40 named declarations audited to standard axioms; m1 accepted.
+open: A3 Riesz/oscillation/coupling and exact trkA3All; A4 and F1-F3 remain.
+open: X2 component-tail threshold and actual mesh-MGF packages remain.
+changed statements: none; frozen Statements.lean is unchanged and block A3 is not closed.
+questions: none; continue without waiting.
