@@ -478,3 +478,16 @@ open: A4 volume preservation, second U branch, energy L2 input and exact trkA4Al
 open: A3 final gradient/coupling assembly and F1-F3; no final A4 claim is made.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 01:33 UTC Gate 2
+commit: f429bdc3d5540f904ca55e78ac243f93927b76c9
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 275 (without private part 0), constants 3964, theorems 3019, problems 0, without source 0
+  files: 275 finished, 0 open
+  check: PASS
+proved: block A3 exactly; trkA3All_exact uses closed A2, maximal/oscillation/coupling and smooth-test duality.
+proved: thirteen modules independently rebuilt; all 53 new public declarations audited to standard axioms; m1 accepted.
+open: A4 volume preservation, second U branch and energy L2 input before exact trkA4All.
+open: F1-F3/H2-H4 critical path and actual X2 localisation, component-tail threshold and mesh-MGF packages.
+changed statements: none; frozen Statements.lean is unchanged and Gate 2 is not ready.
+questions: none; continue without waiting.
