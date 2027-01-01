@@ -61,3 +61,20 @@ integral non-integrable and hence zero in Lean, so the malformed conclusion can 
 positive flux term needed in the energy estimate.  The correction is the unique parsing
 change matching the separate source and flux terms in the mollified inequality and the
 paper (TeX 329--345); no hypothesis, coefficient or quantifier is changed.
+
+## V2: measurability in the finite Gaussian facts
+
+The original `trkV2GaussianFacts` did not require `Z` or `U` to be measurable.
+That made `trkV2Linear` false: on `Fin 3` with the σ-algebra whose fibres are
+`{0}` and `{1,2}` and `Q = (1/2) δ₀ + (1/2) δ₁`, take `A = ∅`, `M = 0`,
+`Z = (2,2,0)` and `U = (0,0,2)`.  The original Gaussian facts hold, but the first
+linear conclusion has left side `1` and right side `0`.  A Lean proof of
+`¬ trkV2Linear` and `¬ trkV2All` was independently compiled before this repair;
+its axioms were only `propext`, `Classical.choice` and `Quot.sound`.
+
+`trkV2GaussianFacts` now includes `AEMeasurable U Q` and `AEMeasurable Z Q`.
+These are required for the lintegrals to be genuine expectations and for the
+Cauchy–Schwarz and change-of-density arguments.  The a.e. measurability also lets
+proofs replace `U,Z` by measurable representatives without changing any integral
+or a.e. hypothesis.  No conclusion, constant or quantifier in `Statements.lean`
+changes, and there were no existing V2 proof files to migrate.
