@@ -517,3 +517,16 @@ open: A4 residuals, F1-F3/H2-H4 and actual X2 mesh-MGF packages remain.
 changed statements: trkV2GaussianFacts now requires AEMeasurable U Q and AEMeasurable Z Q; see DECISIONS.md.
 changed statements: frozen Statements.lean is unchanged; the repair addresses a false interface, not a weakened final claim.
 questions: none; continue without waiting.
+
+## 2027-01-01 02:13 UTC Gate 3
+commit: 397a658a62c97af0bffeb7ad862f62e7a38b9527
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 279 (without private part 0), constants 3986, theorems 3040, problems 0, without source 0
+  files: 279 finished, 0 open
+  check: PASS
+proved: repaired block V2 exactly; trkV2_linear_proved, trkV2_tag_proved and trkV2_all_proved.
+proved: three modules independently rebuilt; all ten declarations audited to standard axioms; m5 accepted.
+open: A4 U2/energy and final assembly; F1-F3/H2-H4; actual X2 mesh-MGF packages.
+open: S3 mollification/defect/Holder and V1/V3/V4/R/X endgame blocks remain; Gate 3 is not ready.
+changed statements: none here; uses repaired Interface.V2 and unchanged frozen Statements.lean.
+questions: none; continue without waiting.
