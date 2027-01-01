@@ -940,3 +940,17 @@ open: no V block is closed; V1 quantitative shell/cost, V3 swap density and V4 f
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4, R2/R3 and X1/X3.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 06:44 UTC Gate 2
+commit: 200bba0f6f760806649ee8ae9350cb6b922ca605
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 521 (without private part 0), constants 6350, theorems 5224, problems 0, without source 0
+  files: 521 finished, 0 open
+  check: PASS
+proved: abstract ENNReal Volterra iteration to `A cosh (sqrt K * t)` with the exact additive constant.
+proved: `C_r ≤ B` and the exact F3 `cosh` iteration conditional only on `eq:volterra`.
+proved: scalar modulus absorption for `eq:stop` by choosing `L0` large; four modules, all 28 declarations standard.
+open: the actual density-failure estimate and `eq:volterra` remain; F3 and `eq:stop` are not closed.
+open: time-zero c-stop, F1 initial/last-stop inputs and the other open core blocks remain.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
