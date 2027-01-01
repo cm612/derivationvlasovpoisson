@@ -196,27 +196,29 @@ raising `L0` (which only strengthens `InRange`). -/
 theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
     ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
       ∀ (φ : Pos → ℝ), Interface.trkX1_Mollifier φ →
+        ∀ (CS : ℝ), 0 ≤ CS → ∀ (C₀' : ℝ), 0 < C₀' →
         ∃ M0 C b L0 : ℝ,
           0 < M0 ∧ 0 < C ∧ 0 < b ∧ 0 < L0 ∧ 2 * b + 1 < L0 ∧
             ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
               ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
                 (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
-                ∀ (C₀' : ℝ), 0 < C₀' →
                   Interface.trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →
+                  (∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : Pos,
+                    ‖E s x - E t x‖ ≤ CS * |s - t| ^ (1 / 4 : ℝ)) →
                 ∀ Z : Config N × Noise N → ℝ → Config N,
                   Solves T ν fIn W Z →
                     (sampleLaw N fIn W) {ω | Interface.trkX1_tau φ m N b M0 T E (Z ω) ≤ T}
                       ≤ ENNReal.ofReal (C / (N : ℝ)) := by
-  intro T C0 m κ hT hm hκ φ hφ
+  intro T C0 m κ hT hm hκ φ hφ CS hCS C₀' hC₀'
   obtain ⟨M0, hM0, C, hC, _c, _hc, _CT, _hCT, b, hb, L0, hL0, hrest⟩ :=
-    hF3 T C0 m κ hT hm hκ φ (trkX3_mollifier_toF1 φ hφ)
+    hF3 T C0 m κ hT hm hκ φ (trkX3_mollifier_toF1 φ hφ) CS hCS C₀' hC₀'
   let L0' : ℝ := max L0 (2 * b + 2)
   have hL0' : 0 < L0' := lt_of_lt_of_le hL0 (le_max_left _ _)
   have h2b : 2 * b + 1 < L0' := by
     have : 2 * b + 2 ≤ L0' := le_max_right _ _
     linarith
   refine ⟨M0, C, b, L0', hM0, hC, hb, hL0', h2b, ?_⟩
-  intro N ν hN hRange fIn W E γ C₀' hC₀' hData Z hSol
+  intro N ν hN hRange fIn W E γ hData hTime Z hSol
   have hRange0 : InRange L0 ν N :=
     VPFPChaos.Tracking.X2.trkX2_InRange_mono (le_max_left L0 (2 * b + 2)) hRange
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
@@ -224,7 +226,7 @@ theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
     have hnonneg : 0 ≤ (N : ℝ) ^ (1 / 3 : ℝ) := Real.rpow_nonneg hNpos.le _
     linarith
   obtain ⟨_G, _hflow, hZall⟩ :=
-    hrest N ν hN hRange0 fIn W E γ C₀' hC₀' hData N hn le_rfl
+    hrest N ν hN hRange0 fIn W E γ hData hTime N hn le_rfl
   have hIsSolN : ∀ᵐ ω ∂(sampleLaw N fIn W),
       Interface.trkF1_IsSolN N ν T ω.1 ω.2 (Z ω) :=
     hSol.mono fun ω hω => (trkX3_isSol_iff_isSolN).mp hω

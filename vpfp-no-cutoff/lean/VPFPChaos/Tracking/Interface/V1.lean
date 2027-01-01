@@ -255,10 +255,10 @@ def trkV1_Aevent (φ : Pos → ℝ) (m : ℝ) (N k : ℕ) (b M0 T ν : ℝ)
 def trkV1Cost : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
     ∀ (φ : Pos → ℝ), trkV1_Mollifier φ → ∃ M0 : ℝ, 0 < M0 ∧
-      ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 → ∃ C : ℝ, 0 < C ∧
+      ∀ (b : ℝ), 0 < b → ∀ (L0 : ℝ), 2 * b + 1 < L0 →
+        ∀ (C₀' : ℝ), 0 < C₀' → ∃ C : ℝ, 0 < C ∧
         ∀ (N k : ℕ), 2 ≤ N → 1 ≤ k → k ≤ N →
           ∀ (ν : ℝ), InRange L0 ν N → k * trkV1_gamma N ν ≤ 1 →
-          ∀ (C₀' : ℝ), 0 < C₀' →
           ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
             (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
             trkP3_RefData T C0 m κ ν C₀' N fIn W E γ →

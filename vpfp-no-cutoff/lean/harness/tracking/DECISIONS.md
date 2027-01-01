@@ -295,3 +295,20 @@ the difference is an average of differences at clamped times, clamping is
 nonexpansive, and the bump kernel is nonnegative with integral one.
 `RefDataApprox` discharges the new field with that lemma, leaving every former
 conclusion unchanged.  No F3 block closure is claimed.
+
+## Q1: defect and time-Hölder inputs precede output constants
+
+The defect terms in F2, F3, V1Cost, V3Swap and the three nonterminal V4 clauses can
+contain the prescribed `C₀'`.  Their existential output constants must therefore be
+allowed to depend on `C₀'`.  In each of these interfaces `∀ C₀' > 0` now occurs before
+the relevant existential output block, while remaining outside `∀ N, ν` and the data.
+This is the Q1 repair: it preserves every prescribed positive tolerance and changes no
+conclusion, rather than hiding an existential choice of `C₀'` inside the particle/data
+scope.  H2, H3, H4 and V1Shell need no such repair and are unchanged.
+
+F3 additionally takes an explicit time-Hölder constant `CS ≥ 0` before its existential
+block and assumes the corresponding `CS |s-t|^{1/4}` bound after `RefData`.  Its
+modulus, survival and stopping constants can consequently depend on `CS`.  The X3 stop
+bridge exposes the same two inputs.  The terminal `IsData` clauses, `TVClaim` and the
+Assembly proposition are unchanged; P3(i) supplies the explicit time-Hölder bound when
+those terminal clauses are instantiated.  No F2/F3 or V-block closure is claimed.
