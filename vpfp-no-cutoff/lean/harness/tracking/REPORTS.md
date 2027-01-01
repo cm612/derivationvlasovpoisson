@@ -954,3 +954,17 @@ open: the actual density-failure estimate and `eq:volterra` remain; F3 and `eq:s
 open: time-zero c-stop, F1 initial/last-stop inputs and the other open core blocks remain.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 06:47 UTC Gate 2
+commit: c6e52de8182dc4ee2cd84c6290e01fe234ed65ec
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 525 (without private part 0), constants 6366, theorems 5240, problems 0, without source 0
+  files: 525 finished, 0 open
+  check: PASS
+proved: H3 single-particle MGF from centred mean, second-moment and uniform first-moment bounds.
+proved: H3/H4 initial bounds at `α=±a²` from centred moments, H4 all-α packaging and uniform-bound transfer.
+proved: nondifferentiable scalar comparison for the H4 integrated inequality; four modules, all eight declarations standard.
+open: actual backward centred mean/second moment, exterior projection and canonical flux remain; H3/H4 are not closed.
+open: H4 `Yineq`, coefficient inequality and complete comparison remain.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
