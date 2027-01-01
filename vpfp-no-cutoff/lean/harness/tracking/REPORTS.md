@@ -622,3 +622,16 @@ open: actual endpoint heat-density bound and weak-backward energy inequality rem
 open: F1 stops and F2/F3/H2-H4; actual X2 mesh-MGF packages remain.
 changed statements: none; no unconditional U2/A4 claim and frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 03:23 UTC Gate 2
+commit: 812acfe44d7e6e38bb9c067fc678ea7bf5ba9fab
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 349 (without private part 0), constants 4538, theorems 3559, problems 0, without source 0
+  files: 349 finished, 0 open
+  check: PASS
+proved: no new block; interface audit repairs H4 horizon and X3 exceptional-event quantification.
+open: H2-H4 proofs, A4 energy/U2, F1 stops and actual X2 mesh-MGF remain.
+open: H2-H4 Backward growth/uniqueness hypotheses need separate audit before final assembly.
+changed statements: trkH4_Yineq takes outer horizon t and uses r<=t; comparison uses Icc 0 t; H4 uses 4<=q.
+changed statements: trkX3PathwiseS is now a.e. under sampleLaw, matching Solves and TeX usage; frozen Statements.lean unchanged.
+questions: none; continue without waiting.
