@@ -491,3 +491,16 @@ open: A4 volume preservation, second U branch and energy L2 input before exact t
 open: F1-F3/H2-H4 critical path and actual X2 localisation, component-tail threshold and mesh-MGF packages.
 changed statements: none; frozen Statements.lean is unchanged and Gate 2 is not ready.
 questions: none; continue without waiting.
+
+## 2027-01-01 01:36 UTC Gate 1
+commit: b49c7572255d5fe3cf1dfc74f0cfc329d6aad45a
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 276 (without private part 0), constants 3973, theorems 3028, problems 0, without source 0
+  files: 276 finished, 0 open
+  check: PASS
+proved: exact S3 fourth conjunct trkS3TVLsc by Hahn decomposition, regularity, Urysohn tests and weak limits.
+proved: five declarations independently rebuilt and audited to standard axioms; m7 accepted.
+open: S3 mollification, defect, Holder and trkS3All; A4 residuals and F1-F3/H2-H4 remain.
+open: V2 has a confirmed measurability statement issue, to be repaired and reported separately; no V2 proof claim.
+changed statements: none in this increment; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
