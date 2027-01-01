@@ -847,3 +847,16 @@ open: trkR2Excess and trkR2Stars remain open; R2 is not closed and Gate 3 is not
 open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:34 UTC Gate 3
+commit: 3787126e937f6daa5809d5c8ad36d4e4c97ae8b5
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 450 (without private part 0), constants 5626, theorems 4580, problems 0, without source 0
+  files: 450 finished, 0 open
+  check: PASS
+proved: R2 reference product law/density, star measurability, greedy selection and exact moment-bound reduction.
+proved: nine modules independently rebuilt; all 57 public declarations audited to the three standard axioms.
+open: interacting adaptedness and two q-th star moment bounds, plus trkR2Excess, remain open.
+open: F1 nu>0 energy/stops, A4 actual regularity/U2, F2/F3 remaining, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged and trkR2Stars remains conditional on trkR2StarMomentBounds.
+questions: none; continue without waiting.
