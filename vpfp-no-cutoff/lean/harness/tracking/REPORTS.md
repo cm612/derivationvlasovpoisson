@@ -728,3 +728,17 @@ changed statements: H3 flux is an existential canonical representative, since gr
 changed statements: H4 comparison additionally requires C(1+qB²/ν)<C1; see STATEMENT_ISSUE entries in DECISIONS.md.
 changed statements: projection was not changed: its extra Gaussian dual weight is ≤1; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:00 UTC Gate 2
+commit: d2da5a9a07d7396b57a2913656ffc04cef0b29fb
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 413 (without private part 0), constants 5271, theorems 4255, problems 0, without source 0
+  files: 413 finished, 0 open
+  check: PASS
+proved: F2 two-parameter flow existence/measurability and a.e. reference agreement, plus arbitrary-start continuity.
+proved: F3 deterministic M≲a^-3, real/ENNReal survival N^-10 and conditional Markov survival bounds.
+proved: five modules independently rebuilt; all 20 declarations audited to the three standard axioms.
+open: F2 response/tails/point; F3 density failure, Volterra/iteration, modulus, eq:stop and survival measurability.
+open: F1 nu>0 energy/stops, A4 actual energy/U2, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged and neither F2 nor F3 is closed.
+questions: none; continue without waiting.
