@@ -335,7 +335,7 @@ def trkH4All : Prop :=
   ∀ (M0 : ℝ), 0 < M0 →
   ∃ C : ℝ, 0 < C ∧
   ∀ (b : ℝ), 0 < b →
-  ∀ (L0 : ℝ), 2 * b + 1 < L0 →
+  ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
   ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
@@ -343,7 +343,7 @@ def trkH4All : Prop :=
   ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
-  ∀ (q : ℕ), 4 ≤ q → q = trkH4_q N →
+  ∀ (q : ℕ), q = trkH4_q N →
   ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T →
   lam 0 < min (κ / 2) (1 / 2) →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →

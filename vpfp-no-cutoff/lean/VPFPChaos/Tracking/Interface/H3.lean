@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Tracking.Statements
+public import VPFPChaos.Tracking.Interface.H4
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
@@ -298,9 +299,10 @@ def trkH3_projection (φ : Pos → ℝ) (m : ℝ) (N : ℕ) (b M0 T : ℝ)
     (j : ℕ) (hkj : k + j ≤ n)
     (Φ : (Fin k → Phase) → (Fin j → Phase) → ℝ) : Prop :=
   (∀ z y, 0 ≤ Φ z y) →
+  Measurable (Function.uncurry Φ) →
     (∫⁻ z : Fin k → Phase,
         (∫⁻ y : Fin j → Phase,
-            ENNReal.ofReal (Real.exp (lam s * trkH3_Hk φ N (k + j) (Fin.append z y)) *
+            ENNReal.ofReal (Real.exp (lam s * trkH3_Hk φ N k z) *
               trkH3_hdens φ m N b M0 T E (k + j) hkj α u Gfun mfun fIn W Z t s
                 (Fin.append z y) * Φ z y) ∂volume) ^ q
           * ENNReal.ofReal (trkH3_Wcal m q k z)) ^ (1 / (q : ℝ) : ℝ)
@@ -321,7 +323,7 @@ def trkH3All : Prop :=
   ∀ (M0 : ℝ), 0 < M0 →
   ∃ C : ℝ, 0 < C ∧
   ∀ (b : ℝ), 0 < b →
-  ∀ (L0 : ℝ), 2 * b + 1 < L0 →
+  ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
   ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos))
     (E : ℝ → Pos → Pos) (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
@@ -329,8 +331,8 @@ def trkH3All : Prop :=
   ∀ (n : ℕ), (N : ℝ) - (N : ℝ) ^ (1 / 3 : ℝ) ≤ (n : ℝ) → (n : ℝ) ≤ (N : ℝ) →
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
-  ∀ (q : ℕ), 4 ≤ q → q = trkH3_q N →
-  ∀ (lam : ℝ → ℝ), (∀ s ∈ Icc (0 : ℝ) T, 0 < lam s) →
+  ∀ (q : ℕ), q = trkH3_q N →
+  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T →
   lam 0 < min (κ / 2) (1 / 2) →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos),

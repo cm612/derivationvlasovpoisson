@@ -194,3 +194,34 @@ mollified-energy and dominated-convergence argument with uniform time bounds.
 theorem by taking a constant family.  The proof uses the compact bound only on
 the support of `g` and its thickenings.  The old interface and Assembly are
 unchanged, and no frozen `Statements.lean` declaration changes.
+
+## P1: repair the H3 projection and its test measurability
+
+The old projection used `𝔥_{k+j}(z,y)` in the left exponential and assumed only
+positivity of `lam`.  It is false: the chief's linear backward test and
+`Φ = 1_{|v|≥1}` give a fixed positive left side while the right side tends to
+zero as `lam T → ∞`.  The left exponential is now `𝔥_k(z)`, and `trkH3All`
+assumes `trkH4_lamODE lam T` (with `Interface.H3` importing `Interface.H4`).
+This permits the entropy/Gaussian domination followed by Hölder; no exterior
+kinetic-moment estimate is assumed.
+
+The projection also requires `Measurable (Function.uncurry Φ)` in addition to
+`Φ ≥ 0`: weighted Hölder and the product-lintegral computation cannot be made
+for an arbitrary nonmeasurable test.  Identifying the real Bochner `Y` with the
+corresponding ENNReal moment requires integrability of the weighted marginal;
+this must be derived from the stopped bounds and the repaired backward growth
+hypotheses and remains an explicit proof obligation, not a hidden interface
+assumption.  No frozen `Statements.lean` declaration changes.
+
+## P4: constant order in H3 and H4
+
+`trkH3All` and `trkH4All` now read
+`∃ C, 0 < C ∧ ∀ b > 0, ∃ L0 > 2*b+1, ∀ N ν, 2 ≤ N → InRange L0 ν N → ...`
+instead of quantifying `∀ L0 > 2*b+1` after `∃ C` and `∀ b`.  The comparison
+needs `l ≤ l_*`, hence `L0` large depending on `C`; the old universal order
+was too strong.  The explicit `4 ≤ q` hypothesis is dropped: for the new
+existential `L0` one may force `N ≥ 28`, hence `q = ⌈log(e+N)⌉ ≥ 4`.
+The variant retaining `4 ≤ q` was independently compiled and proved
+equivalent; the old-order statements imply the repaired ones.  `Assembly`
+still closes with the repaired interfaces (it only uses terminal bundles).
+No frozen `Statements.lean` declaration changes.
