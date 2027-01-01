@@ -90,8 +90,9 @@ independently of `Z`. -/
 def trkF3All : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
     ∀ (φ : Pos → ℝ), trkF1_Mollifier φ →
+      ∃ M0 : ℝ, 0 < M0 ∧
       ∀ (CS : ℝ), 0 ≤ CS → ∀ (C₀' : ℝ), 0 < C₀' →
-      ∃ M0 : ℝ, 0 < M0 ∧ ∃ C : ℝ, 0 < C ∧ ∃ c : ℝ, 0 < c ∧ ∃ CT : ℝ, 0 < CT ∧
+      ∃ C : ℝ, 0 < C ∧ ∃ c : ℝ, 0 < c ∧ ∃ CT : ℝ, 0 < CT ∧
       ∃ b : ℝ, 0 < b ∧ ∃ L0 : ℝ, 0 < L0 ∧
       ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
         ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)

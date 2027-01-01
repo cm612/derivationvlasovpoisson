@@ -316,3 +316,31 @@ V1Shell do not consume `eq:stop` and need no `CS` binder.  The X3 stop bridge ex
 the same F3 inputs.  The terminal `IsData` clauses, `TVClaim` and the Assembly
 proposition are unchanged; P3(i) supplies the explicit time-Hölder bound when those
 terminal clauses are instantiated.  No F2/F3 or V-block closure is claimed.
+
+## P5: the backward equation is interior to the time slab
+
+`trkP3_Backward` and `trkP3_BackwardCore` now require the backward Kolmogorov equation
+only for `s ∈ Ioo 0 t`, while retaining joint `C²` regularity on the closed slab
+`[0,t] × Phase`.  A two-sided `fderiv` equation at `s = 0` is false in general: with
+noise frozen for negative times, the left derivative misses at least the term
+`-ν Δ_v u`.  Continuity on the closed slab supplies the endpoint statements needed by
+the integrated arguments.  The H2 and F2 consumers already use the equation only on
+the interior; no frozen headline claim changes.
+
+## P6: bounded derivatives of the regular field
+
+`trkP3_RefData` now asks, for every `j : ℕ`, for some real `M_j` bounding
+`iteratedFDeriv ℝ j (fun p : ℝ × Pos => E p.1 p.2)` on `[0,T] × Pos`.  Smoothness
+alone does not control `E[D²X]`; the joint space-time mollified field has these
+bounds.  They are qualitative inputs only: they remain existentially quantified per
+datum and no constant in a conclusion may depend on `M_j`.  The sole production
+constructor in `RefDataApprox` must discharge this field, with no change to its
+approximation error or to any frozen headline claim.
+
+## P7: F1's threshold precedes the F3 regularity tolerances
+
+`trkF3All` now chooses `M0 > 0` before `CS` and `C₀'`, since `M0` comes only from F1.
+The remaining F3 constants may still depend on those two inputs.  The X3 bridge keeps
+its existing proposition but obtains `M0` from F3 before introducing `CS` and `C₀'`.
+The V1/V3/V4 constant-order repair is deferred until those blocks start; no V, R2, R3
+or X block is started by this change, and no terminal `IsData` claim changes.

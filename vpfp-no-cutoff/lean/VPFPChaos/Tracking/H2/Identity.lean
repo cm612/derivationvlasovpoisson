@@ -34,7 +34,7 @@ lemma trkH2_pde_identity {ν t : ℝ} {E : ℝ → Pos → Pos} {u : ℝ → Pha
       + inner ℝ (β j) (Gfun s (z j))
       + ν * Laplacian.laplacian (fun v : Pos => u s ((z j).1, v)) (z j).2 =
     inner ℝ (β j - E s (z j).1) (Gfun s (z j)) := by
-  have hp := hB.pde s ⟨hs.1.le, hs.2.le⟩ (z j)
+  have hp := hB.pde s hs (z j)
   have hg := hB.grad_eq s (z j)
   rw [← hg] at hp
   rw [inner_sub_left]

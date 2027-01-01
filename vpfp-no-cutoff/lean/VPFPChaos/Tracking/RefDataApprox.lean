@@ -2,6 +2,7 @@ module
 
 public import VPFPChaos.Tracking.RefDataDefect
 public import VPFPChaos.Tracking.MollifyTimeHolder
+public import VPFPChaos.Tracking.MollifyDerivatives
 
 /-!
 # P3 support: every `IsData` datum is approximated by `RefData`
@@ -206,6 +207,7 @@ theorem trkP3_isData_approx : trkP3_IsDataApprox := by
         solves := ?_
         aemeasurable := ?_
         E_smooth := ?_
+        E_deriv_bounded := ?_
         field_le := ?_
         field_lip := ?_
         defect := ?_
@@ -227,6 +229,11 @@ theorem trkP3_isData_approx : trkP3_IsDataApprox := by
         exact h1.comp hswap
       exact hmeas.aemeasurable
     · exact trkP3_mollField_contDiff hT hD n mm
+    · intro j
+      obtain ⟨M, _hM0, hM⟩ := trkP3_mollField_iteratedFDeriv_bound hT hD n mm j
+      refine ⟨M, fun q hq => ?_⟩
+      rcases q with ⟨t, x⟩
+      exact hM t hq.1 x
     · intro t ht x
       exact trkP3_mollField_bounded hT hD n mm t x
     · intro t ht x y

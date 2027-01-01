@@ -209,9 +209,12 @@ theorem trkX3_stop_bound_of_F3 (hF3 : Interface.trkF3All) :
                   Solves T ν fIn W Z →
                     (sampleLaw N fIn W) {ω | Interface.trkX1_tau φ m N b M0 T E (Z ω) ≤ T}
                       ≤ ENNReal.ofReal (C / (N : ℝ)) := by
-  intro T C0 m κ hT hm hκ φ hφ CS hCS C₀' hC₀'
-  obtain ⟨M0, hM0, C, hC, _c, _hc, _CT, _hCT, b, hb, L0, hL0, hrest⟩ :=
-    hF3 T C0 m κ hT hm hκ φ (trkX3_mollifier_toF1 φ hφ) CS hCS C₀' hC₀'
+  intro T C0 m κ hT hm hκ φ hφ
+  obtain ⟨M0, hM0, hF3rest⟩ :=
+    hF3 T C0 m κ hT hm hκ φ (trkX3_mollifier_toF1 φ hφ)
+  intro CS hCS C₀' hC₀'
+  obtain ⟨C, hC, _c, _hc, _CT, _hCT, b, hb, L0, hL0, hrest⟩ :=
+    hF3rest CS hCS C₀' hC₀'
   let L0' : ℝ := max L0 (2 * b + 2)
   have hL0' : 0 < L0' := lt_of_lt_of_le hL0 (le_max_left _ _)
   have h2b : 2 * b + 1 < L0' := by

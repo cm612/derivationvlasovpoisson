@@ -20,7 +20,7 @@ This file is the common P3 repair of the tracking interfaces (chief answer of
   parts of V, R, X: the fields of frozen `IsData` without `field_eq`, with `E` smooth
   in `(t,x)` and with the defect bound `‖K * ρ_t - E_t‖ ≤ C₀' N^{-1/3}`;
 * `trkP3_Backward`, the repaired backward-test predicate: joint `C²` regularity on
-  `[0,t] × Phase` only, the backward equation on `[0,t]`, `G = ∇_v u`, and uniform
+  `[0,t] × Phase`, the backward equation on `Ioo 0 t`, `G = ∇_v u`, and uniform
   bounds for `u` and `∇_v u` on `[0,t] × Phase`;
 * the two P3 obligations as propositions: `trkP3_IsDataApprox` (every `IsData` datum
   is approximated by `RefData`, with time mollification) and
@@ -99,6 +99,10 @@ structure trkP3_RefData (T C₀ m κ ν C₀' : ℝ) (N : ℕ)
   aemeasurable : ∀ t ∈ Icc 0 T, AEMeasurable (fun p => γ p t) (oneLaw fIn W)
   /-- The field `E` is smooth in `(t,x)`. -/
   E_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2)
+  /-- Every joint derivative of `E` is bounded on `[0,T] × Pos`, qualitatively. -/
+  E_deriv_bounded : ∀ j : ℕ, ∃ M : ℝ,
+    ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
+      ‖iteratedFDeriv ℝ j (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M
   /-- The field is bounded by `C₀` on `[0,T]`. -/
   field_le : ∀ t ∈ Icc 0 T, ∀ x, ‖E t x‖ ≤ C₀
   /-- The field is `C₀`-Lipschitz in `x` on `[0,T]`. -/
@@ -112,14 +116,14 @@ structure trkP3_RefData (T C₀ m κ ν C₀' : ℝ) (N : ℕ)
       ‖E s x - E t x‖ ≤ Cfin * |s - t| ^ (1 / 4 : ℝ)
 
 /-- The repaired backward-test predicate: joint `C²` on `[0,t] × Phase`, the backward
-equation on `[0,t]`, `G = ∇_v u`, and uniform bounds for `u` and `∇_v u` on
+equation on `Ioo 0 t`, `G = ∇_v u`, and uniform bounds for `u` and `∇_v u` on
 `[0,t] × Phase`. -/
 structure trkP3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Phase → ℝ)
     (Gfun : ℝ → Phase → Pos) : Prop where
   /-- Joint `C²` regularity on the slab `[0,t] × Phase`. -/
   contDiffOn : ContDiffOn ℝ 2 (fun p : ℝ × Phase => u p.1 p.2) (Icc 0 t ×ˢ univ)
-  /-- The backward equation on `[0,t]`. -/
-  pde : ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase,
+  /-- The backward equation on `Ioo 0 t`. -/
+  pde : ∀ s ∈ Ioo (0 : ℝ) t, ∀ z : Phase,
     fderiv ℝ (fun r : ℝ => u r z) s 1
       + inner ℝ z.2 (gradient (fun x => u s (x, z.2)) z.1)
       + inner ℝ (E s z.1) (gradient (fun v => u s (z.1, v)) z.2)

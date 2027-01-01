@@ -272,12 +272,12 @@ lemma trkP3_grad_bounded {T C₀ m κ ν C₀' : ℝ} {N : ℕ}
     (mul_nonneg hK0 (Real.rpow_nonneg ha.le _))
 
 /-- The analytic core of the repaired `Backward` predicate: joint `C²` regularity on
-`[0,t] × Phase` and the backward Kolmogorov equation on `[0,t]`. -/
+`[0,t] × Phase` and the backward Kolmogorov equation on `Ioo 0 t`. -/
 structure trkP3_BackwardCore (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Phase → ℝ) : Prop where
   /-- Joint `C²` regularity on `[0,t] × Phase`. -/
   contDiffOn : ContDiffOn ℝ 2 (fun p : ℝ × Phase => u p.1 p.2) (Icc 0 t ×ˢ univ)
-  /-- The backward equation on `[0,t]`. -/
-  pde : ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase,
+  /-- The backward equation on `Ioo 0 t`. -/
+  pde : ∀ s ∈ Ioo (0 : ℝ) t, ∀ z : Phase,
     fderiv ℝ (fun r : ℝ => u r z) s 1
       + inner ℝ z.2 (gradient (fun x => u s (x, z.2)) z.1)
       + inner ℝ (E s z.1) (gradient (fun v => u s (z.1, v)) z.2)
