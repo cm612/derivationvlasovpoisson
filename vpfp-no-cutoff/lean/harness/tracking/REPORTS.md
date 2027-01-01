@@ -769,3 +769,16 @@ open: actual trkA4_BackwardSmoothCore/Regularity and U2 remain unproved; A4 is n
 open: F1 nu>0 energy/stops, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
 changed statements: none; frozen Statements.lean is unchanged and conditional results are reported only as such.
 questions: none; continue without waiting.
+
+## 2027-01-01 05:12 UTC Gate 2
+commit: 946eafa2cc3880ecaf19cdef883f8be86d820cdf
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 435 (without private part 0), constants 5453, theorems 4415, problems 0, without source 0
+  files: 435 finished, 0 open
+  check: PASS
+proved: F1 scaled-energy update, collision-free smoothness, directional/liftPV derivatives and slot Laplacian 6/N.
+proved: exact generator identity genK(energyReal)=6νn/N; eight declarations independently rebuilt and axiom-audited standard.
+open: F1 positive-diffusivity maximal energy and last-three stops remain open; no trkF1All claim.
+open: A4 actual regularity/U2, F2 response/tails/point, F3 Volterra/stop, H2-H4 and X2 mesh-MGF.
+changed statements: none; frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
