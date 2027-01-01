@@ -596,3 +596,16 @@ open: A4 scalar energy and U2 inputs; F1 stops and F2/F3/H2-H4; actual X2 mesh-M
 open: V1/V3/V4/R1-R3/X1/X3 and later V4 assembly remain.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-01 03:16 UTC Gate 2
+commit: 26d6774f9259ff22c03a4c531aebea80e5bcc02f
+check.sh: PASS (last lines; temporary logs redirected to .scratch)
+  modules 346 (without private part 0), constants 4508, theorems 3530, problems 0, without source 0
+  files: 346 finished, 0 open
+  check: PASS
+proved: kernel L2 and weighted Jensen bounds, exact adjoint identity, and energy reduction to WeakBackwardEnergyInequality.
+proved: six modules, 25 declarations independently rebuilt/audited to standard axioms; conditional support only.
+open: actual trkA4_WeakBackwardEnergyInequality and U2 input remain before trkA4All.
+open: F1 stops and F2/F3/H2-H4; actual X2 mesh-MGF packages remain.
+changed statements: none; no unconditional energy/A4 claim and frozen Statements.lean is unchanged.
+questions: none; continue without waiting.
