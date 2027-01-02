@@ -364,3 +364,13 @@ derivatives of orders 1, 2, 3 bounded on `[0,t] × Phase` by one constant. This 
 It is qualitative: no constant in a conclusion may depend on it.
 `Core/Interface.lean` splits the proof of the backward core: `trkC_FlowSmooth` (flow for fixed noise), then
 `trkC_FlowSmooth → trkP3_BackwardCore_of_RefData`.
+
+## P10: the error of H1 must be of first order in `q` (made by the chief)
+
+`trkH1AllTime` has the error `ν Δ_v w / w + (q/2)|∇_v log w|²`. For `w = exp(q λ 𝔥_k) 𝒲_k` this is of order `q³ λ² |v|²`, while
+`λ' = -64 λ²` gives only `-64 q λ² |v|²`. As `q = q_N` grows with `N`, `trkH1AllTime` cannot give `trkH4_Yineq`.
+The TeX conjugates the Laplacian with the weight; the error is then at most `6 q λ² |v|²`. This is `trkH1SharpTime`
+(`H1Sharp/Interface.lean`). It is an additional statement: `trkH1AllTime` stays and no headline claim changes.
+
+H1 also needs a `C²` weight and a Lipschitz drift, whereas `g_a` and `A` are singular at `0`. `H4/Close/Defs.lean` changes them below
+`N^{-4}/2`, where the stopped densities vanish, as the TeX does.
