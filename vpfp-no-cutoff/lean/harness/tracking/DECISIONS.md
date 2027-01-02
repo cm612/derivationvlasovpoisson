@@ -333,8 +333,8 @@ the interior; no frozen headline claim changes.
 `iteratedFDeriv ℝ j (fun p : ℝ × Pos => E p.1 p.2)` on `[0,T] × Pos`.  Smoothness
 alone does not control `E[D²X]`; the joint space-time mollified field has these
 bounds.  They are qualitative inputs only: they remain existentially quantified per
-datum and no constant in a conclusion may depend on `M_j`.  The sole production
-constructor in `RefDataApprox` must discharge this field, with no change to its
+datum and no constant in a conclusion may depend on `M_j`.  `RefDataApprox` discharges
+this field through `trkP3_mollField_iteratedFDeriv_bound`, with no change to its
 approximation error or to any frozen headline claim.
 
 ## P7: F1's threshold precedes the F3 regularity tolerances
@@ -344,3 +344,25 @@ The remaining F3 constants may still depend on those two inputs.  The X3 bridge 
 its existing proposition but obtains `M0` from F3 before introducing `CS` and `C₀'`.
 The V1/V3/V4 constant-order repair is deferred until those blocks start; no V, R2, R3
 or X block is started by this change, and no terminal `IsData` claim changes.
+
+## P8: fix the initial backward-growth rate before H3/H4 constants
+
+`trkH3All` and `trkH4All`, and all four `trkH3Close` residual propositions, now write
+`∀ lam0, 0 < lam0 → lam0 < min (κ/2) (1/2) → ∃ C, …` before their output constants.
+The later backward weight still satisfies `trkH4_lamODE lam T`, with the new premise
+`lam 0 = lam0` replacing the former inequality.  In particular
+`trkH3Close_ExtNormInput` need not provide one constant uniform in `lam0`: its
+`Cext` may depend on the fixed initial rate.  This makes the finite Gaussian factor
+`∫ exp (-lam T * ‖v‖²) dv` available together with `trkH3_m6_fluxNorm_ext_bound` and
+the `A`-norm estimate.  The closing assembly preserves this order and reconstructs the
+old inequality only for its stronger helper lemmas.  No frozen headline claim changes.
+
+## P9: spatial `C³` regularity of backward tests
+
+`trkP3_Backward` and `trkP3_BackwardCore` now also require every slice `u s` for
+`s ∈ [0,t]` to be `C³` on `Phase`, and require one qualitative real constant bounding
+`iteratedFDeriv ℝ j (u s)` for `j = 1,2,3` over the whole slab.  This is the regularity
+needed by `IsC3b` in the killed Dynkin formula; it is separate from joint `C²` on the
+slab and from the interior backward equation.  The bound is existential and no
+constant in a conclusion may depend on it.  The core-to-full bridge and the F2 adapter
+transport both fields without changing any frozen headline claim.

@@ -276,6 +276,11 @@ lemma trkP3_grad_bounded {T C₀ m κ ν C₀' : ℝ} {N : ℕ}
 structure trkP3_BackwardCore (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Phase → ℝ) : Prop where
   /-- Joint `C²` regularity on `[0,t] × Phase`. -/
   contDiffOn : ContDiffOn ℝ 2 (fun p : ℝ × Phase => u p.1 p.2) (Icc 0 t ×ˢ univ)
+  /-- Every time slice is `C³` on phase space. -/
+  contDiff_z : ∀ s ∈ Icc (0 : ℝ) t, ContDiff ℝ 3 (u s)
+  /-- The first three spatial derivatives have one qualitative bound on the slab. -/
+  deriv_bounded_z : ∃ M : ℝ, ∀ j : ℕ, 1 ≤ j → j ≤ 3 →
+    ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase, ‖iteratedFDeriv ℝ j (u s) z‖ ≤ M
   /-- The backward equation on `Ioo 0 t`. -/
   pde : ∀ s ∈ Ioo (0 : ℝ) t, ∀ z : Phase,
     fderiv ℝ (fun r : ℝ => u r z) s 1
@@ -291,6 +296,8 @@ lemma trkP3_backward_of_core {ν t : ℝ} {E : ℝ → Pos → Pos} {u : ℝ →
     (hgb : ∃ M : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase, ‖Gfun s z‖ ≤ M) :
     trkP3_Backward ν t E u Gfun :=
   { contDiffOn := hcore.contDiffOn
+    contDiff_z := hcore.contDiff_z
+    deriv_bounded_z := hcore.deriv_bounded_z
     pde := hcore.pde
     grad_eq := hgrad
     u_bounded := hub

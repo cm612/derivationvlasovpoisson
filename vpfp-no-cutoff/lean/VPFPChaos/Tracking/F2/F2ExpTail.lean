@@ -182,7 +182,7 @@ lemma trkF2_backward_of_P3Core {T C0 m κ ν C₀' : ℝ} {N : ℕ} {φ : Pos �
       funext v
       exact hu s (z.1, v)
     rw [hv]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have heq : (fun p : ℝ × Phase => trkF2_u φ (trkF1_a N) W G p.1 t y k p.2) =
         (fun p : ℝ × Phase => (fun s z => ∫ w : C(ℝ≥0, Pos),
           trkP3_Ja φ (trkP3_a N) y
@@ -191,6 +191,23 @@ lemma trkF2_backward_of_P3Core {T C0 m κ ν C₀' : ℝ} {N : ℕ} {φ : Pos �
       exact hu p.1 p.2
     rw [heq]
     exact hcore.contDiffOn
+  · intro s hs
+    have heq : (fun z => trkF2_u φ (trkF1_a N) W G s t y k z) =
+        (fun z => ∫ w : C(ℝ≥0, Pos),
+          trkP3_Ja φ (trkP3_a N) y (trkS2_flowMap hField hT.le hν0 w s t z).1 k ∂W) := by
+      funext z
+      exact hu s z
+    rw [heq]
+    exact hcore.contDiff_z s hs
+  · obtain ⟨M, hM⟩ := hcore.deriv_bounded_z
+    refine ⟨M, fun j hj1 hj3 s hs z => ?_⟩
+    have heq : (fun z => trkF2_u φ (trkF1_a N) W G s t y k z) =
+        (fun z => ∫ w : C(ℝ≥0, Pos),
+          trkP3_Ja φ (trkP3_a N) y (trkS2_flowMap hField hT.le hν0 w s t z).1 k ∂W) := by
+      funext z
+      exact hu s z
+    rw [heq]
+    exact hM j hj1 hj3 s hs z
   · intro s hs z
     let P3u : ℝ → Phase → ℝ := fun s z => ∫ w : C(ℝ≥0, Pos),
       trkP3_Ja φ (trkP3_a N) y (trkS2_flowMap hField hT.le hν0 w s t z).1 k ∂W

@@ -16,8 +16,9 @@ public import VPFPChaos.Tracking.P3ProjectionClause
 
 Assembles the first, second and fourth conjuncts of `Interface.trkH3All`
 from the uniform centred-moment residual `trkH3Close_MomentInput` and the
-weighted-moment finiteness residual `trkH3Close_FiniteInput`.  The constant is
-chosen before `b`, `L0`, `N`, `ν`, `C₀'`, the data and `λ`.
+weighted-moment finiteness residual `trkH3Close_FiniteInput`.  The initial rate
+`lam0` is fixed before the constant, which is then chosen before `b`, `L0`, `N`, `ν`,
+`C₀'` and the data.
 -/
 
 @[expose] public section
@@ -53,6 +54,7 @@ theorem trkH3Close_part_init
     ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
     ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
     ∀ (M0 : ℝ), 0 < M0 →
+    ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
     ∃ C : ℝ, 0 < C ∧ 1 ≤ C ∧
     ∀ (b : ℝ), 0 < b → ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
     ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
@@ -64,7 +66,7 @@ theorem trkH3Close_part_init
     ∀ Z : Config n × Noise n → ℝ → Config n,
       (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
     ∀ (q : ℕ), q = trkH3_q N →
-    ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 < min (κ / 2) (1 / 2) →
+    ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 = lam0 →
     ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
     ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos), trkH3_Backward ν t E u Gfun →
     ∀ (y0 : Pos) (jc0 : Fin 3) (mfun : ℝ → ℝ),
@@ -80,12 +82,13 @@ theorem trkH3Close_part_init
       (trkH3_A_norm φ N q ≤
           ENNReal.ofReal (C * (trkH3_a N) ^ (1 - 3 / (q : ℝ))) ∧
         (trkH3_a N) ^ (1 - 3 / (q : ℝ)) ≤ C * trkH3_a N) := by
-  intro T C0 m κ hT hm hκ φ hφ M0 hM0
+  intro T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt
   obtain ⟨Cz, hCzpos, hZero⟩ :=
     trkH3Close_initial_zero_uniform T C0 m κ hT hm hκ φ hφ M0 hM0
   obtain ⟨Ct, hCtpos, hTop⟩ :=
     trkH3Close_initial_top_uniform T C0 m κ hT hm hκ φ hφ M0 hM0
-  obtain ⟨Cmom, K, hCmom, hK, hMomB⟩ := hMom T C0 m κ hT hm hκ φ hφ M0 hM0
+  obtain ⟨Cmom, K, hCmom, hK, hMomB⟩ :=
+    hMom T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt
   obtain ⟨Ca, hCapos, hAlpha⟩ :=
     trkH3Close_initial_alpha_of_moments_uniform T C0 m κ hT hm hκ φ hφ M0 hM0
       Cmom K hCmom hK
@@ -103,7 +106,7 @@ theorem trkH3Close_part_init
   refine ⟨C, hCpos, hC1, fun b hb => ?_⟩
   obtain ⟨L0m, hL0m, hMomB'⟩ := hMomB b hb
   obtain ⟨L0f, hL0f, hFinB'⟩ :=
-    (hFin T C0 m κ hT hm hκ φ hφ M0 hM0) b hb
+    (hFin T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt) b hb
   obtain ⟨L0an, hL0an, hAnB⟩ := hAn b hb
   let L0 : ℝ := max (max L0m L0f) (max L0an Lbig)
   have hL0mle : L0m ≤ L0 := le_trans (le_max_left _ _) (le_max_left _ _)
@@ -112,7 +115,8 @@ theorem trkH3Close_part_init
   have hLbigle : Lbig ≤ L0 := le_trans (le_max_right _ _) (le_max_right _ _)
   refine ⟨L0, by linarith, ?_⟩
   intro N ν hN hrange fIn W E γ C₀' hC₀' hD n hnlo hnhi Z hZ q hqeq
-    lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
+    lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
+  have hlam0 : lam 0 < min (κ / 2) (1 / 2) := by rwa [hlam0eq]
   have hrange_m : InRange L0m ν N := trkH3Close_inRange_mono hL0mle hrange
   have hrange_f : InRange L0f ν N := trkH3Close_inRange_mono hL0fle hrange
   have hrange_an : InRange L0an ν N := trkH3Close_inRange_mono hL0anle hrange
@@ -143,7 +147,7 @@ theorem trkH3Close_part_init
         C ^ k * Real.exp (C * (N : ℝ) * α ^ 2 / trkH3_a N) := by
     intro hαpm
     have hmom := hMomB' N ν hN hrange_m fIn W E γ C₀' hC₀' hD n hnlo hnhi
-      Z hZ q hqeq lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf
+      Z hZ q hqeq lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf
     obtain ⟨hXint, hX2int, hmean, hL2, hsup0⟩ := hmom
     have hsup : ∀ z : Phase, |α * (u 0 z - mfun t)| ≤ K := by
       intro z
@@ -165,7 +169,7 @@ theorem trkH3Close_part_init
   refine ⟨hinit, ?_, ?_⟩
   · intro s hs j hj hkj Φ
     have hfin := hFinB' N ν hN hrange_f fIn W E γ C₀' hC₀' hD n hnlo hnhi
-      Z hZ q hqeq lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf s hs
+      Z hZ q hqeq lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf s hs
       (k + j) hkj α hα
     exact trkP3_H3_projection_of_finite (φ := φ) hφ (m := m) (N := N) hN
       (b := b) (M0 := M0) (T := T) (E := E) (n := n) (k := k) hk
