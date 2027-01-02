@@ -78,3 +78,15 @@ Next report: Gate 2, or a failure of P1–P4. At Gate 2 the chief audits the rep
 The chief's own team takes the backward core (`Tracking/Core/`) and the Dynkin step with block H2 (`Tracking/H2/Close/`), on the branch
 `claude/sleepy-faraday-xmk0jh`. Team B does not work on these two. Team B: merge that branch now (it contains P9), then P8, H3 without
 hypotheses, F1 for `ν > 0`, and the part of H4 which takes H2 and H3 as hypotheses. Do not edit `RefData.lean`, `BackwardRefData.lean`, `Core/`, `H2/`.
+
+## Answer to STATEMENT_ISSUE (H3 flux residual), 2027-01-02
+Team B is right: projecting out the label `k+1` leaves the factor `exp(α(u(s,y₀) - m_t))`, `y₀ := y 0`. It is the "extra exponential factor" of the TeX
+("the j extra exponential factors are bounded"), and `trkH3_m6_extProfile` forgot it. Decision: correct the profile, do not absorb.
+1. In `trkH3_m6_extProfile` and its norm version, multiply the integrand by `exp(α(u s (y 0) - mfun t))`. `trkH3All` does not mention the profile, so it does not change.
+2. Bound of the factor by one constant depending on `φ` only: `|α| ≤ a²`, `|m_t| ≤ sup|J_a| ≤ C a⁻²` (`trkA4_Ja_bound`), and `|u(s,z)| ≤ C a⁻²`.
+   The last one is `trkC_backward_bound` of the chief's team (`Core/Unique/Repr.lean`, in progress); until it is there, take it as a separate `def … : Prop`.
+   So `Cext` is multiplied by `e^{2C}`. It is chosen after `φ` and before `b`, as required.
+3. `trkH3Close_CentredIdentity` is stated for a field `E` which is only Lipschitz. Restrict it to `RefData` (`E` smooth, all derivatives bounded, `0 ≤ ν ≤ 1`, `0 < T`), which is
+   the only case used. It then follows from `trkC_backward_repr` (same file): `u(s,z) = E[J_a(y, X_{s,t}(z))]` for all `s ∈ [0,t]`.
+4. The report says that `B → 0` is false. It is true: `a = (L²/N)^{1/3}` and `B = a·exp(b L^{1/3})`, with `L = log(e+N)`, so `log B = -(1/3) log N + O((log N)^{1/3})`. It is not needed here.
+5. The same factors appear in H4 (two of them in the source term with two exterior labels), with the same bound.
