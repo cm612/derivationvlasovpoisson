@@ -364,3 +364,18 @@ derivatives of orders 1, 2, 3 bounded on `[0,t] × Phase` by one constant. This 
 It is qualitative: no constant in a conclusion may depend on it.
 `Core/Interface.lean` splits the proof of the backward core: `trkC_FlowSmooth` (flow for fixed noise), then
 `trkC_FlowSmooth → trkP3_BackwardCore_of_RefData`.
+
+## H3: restore the exterior exponential and restrict the centred identity
+
+Projecting out the first exterior label leaves the factor
+`exp (α * (u s (y 0) - mfun t))`, exactly the extra exponential of the TeX.  The
+original `trkH3_m6_extProfile` omitted it.  Both that profile and the right side of
+`trkH3_m6_extProfile_norm_le` now multiply their integrands by this factor.  Its bound
+uses `|α| ≤ a²`, `|m_t| ≤ C a⁻²` from `trkA4_Ja_bound`, and the same bound on `u(s,z)`
+from `trkC_backward_bound`; hence the factor is bounded by `e^{2C}`.  `Cext` is still
+chosen after `φ` and before `b`.  The headline `trkH3All` does not mention the profile.
+
+`trkH3Close_CentredIdentity` is now restricted to `trkP3_RefData` with `0 < T` and
+`0 ≤ ν ≤ 1`, the only case consumed.  It is to be proved from `trkC_backward_repr`;
+the centred mean and second-moment packages retain their previous statements.  This
+repairs the exchangeability route rather than hiding the mismatch in the retained flux.
