@@ -379,3 +379,13 @@ chosen after `φ` and before `b`.  The headline `trkH3All` does not mention the 
 `0 ≤ ν ≤ 1`, the only case consumed.  It is to be proved from `trkC_backward_repr`;
 the centred mean and second-moment packages retain their previous statements.  This
 repairs the exchangeability route rather than hiding the mismatch in the retained flux.
+
+## P10: the error of H1 must be of first order in `q` (made by the chief)
+
+`trkH1AllTime` has the error `ν Δ_v w / w + (q/2)|∇_v log w|²`. For `w = exp(q λ 𝔥_k) 𝒲_k` this is of order `q³ λ² |v|²`, while
+`λ' = -64 λ²` gives only `-64 q λ² |v|²`. As `q = q_N` grows with `N`, `trkH1AllTime` cannot give `trkH4_Yineq`.
+The TeX conjugates the Laplacian with the weight; the error is then at most `6 q λ² |v|²`. This is `trkH1SharpTime`
+(`H1Sharp/Interface.lean`). It is an additional statement: `trkH1AllTime` stays and no headline claim changes.
+
+H1 also needs a `C²` weight and a Lipschitz drift, whereas `g_a` and `A` are singular at `0`. `H4/Close/Defs.lean` changes them below
+`N^{-4}/2`, where the stopped densities vanish, as the TeX does.

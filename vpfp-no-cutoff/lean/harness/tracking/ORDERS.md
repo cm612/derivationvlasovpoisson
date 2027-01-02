@@ -97,3 +97,19 @@ Team B is right: projecting out the label `k+1` leaves the factor `exp(α(u(s,y�
 - The fields `contDiff_z`, `deriv_bounded_z` are removed (in the merge commit); `trkP3_Backward.contDiff_z` is now a theorem, so `hB.contDiff_z` still works.
 - H3: open are the corrected exterior profile with `FluxRepInput` and `ExtNormInput` for it, and `MomentInput` by means of `trkC_backward_repr`. The bound of the profile without the factor is not accepted as progress on `ExtNormInput`.
 - `Core/` and `H2/` are finished and may be imported; do not edit them.
+
+# New division of work, 2027-01-02 (replaces the earlier one)
+
+**Chief's team: H4.** New files only in `Tracking/H1Sharp/` and `Tracking/H4/Close/`. Targets of the first round:
+`trkH1SharpTime` (`H1Sharp/Interface.lean`), `trkH4c_WeightClaim` and `trkH4c_WeakClaim` (`H4/Close/Defs.lean`).
+Then `trkH4All`, with `trkH3All` and `trkA4All` as hypotheses until Team B has closed them.
+
+**Team B, in this order, as far as possible in parallel:**
+1. **H3: close `trkH3All`.** Correct the profile `trkH3_m6_extProfile` (factor `exp(α(u s (y 0) − mfun t))`, see the answer above) and bound it with
+   `trkC_backward_bound`. Restrict `trkH3Close_CentredIdentity` to `trkP3_RefData`: as stated it is too general. Obtain it from
+   `trkC_backward_repr`. Then `FluxRepInput`, `MomentInput`, and the final assembly.
+2. **A4: close `trkA4All`**, using the backward core (`trkC_backwardCore_proved`, `trkC_backward_bound`). H4 needs it for `eq:exp`.
+3. **F1 for `ν > 0`.**
+
+Team B does not edit `RefData.lean`, `BackwardRefData.lean`, `Core/`, `H1Sharp/`, `H2/`, `H4/`, and does not start F2, F3, V, R2, R3, X.
+On a STATEMENT_ISSUE: report it, push, and go on with the next item; do not stop the whole team.
