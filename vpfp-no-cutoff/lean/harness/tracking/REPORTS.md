@@ -982,3 +982,22 @@ open: X1/X3 remain open, including pathwise bounds, TrackUpper/Wp moment assembl
 open: F1/F2/F3/H2-H4, A4 and R2/R3 remain as reported above.
 changed statements: none; frozen Statements.lean is unchanged.
 questions: none; continue without waiting.
+
+## 2027-01-02 07:57 UTC STATEMENT_ISSUE (H3 flux residual route)
+commit: 577500d4b2eccefd4078d0216b13e18b350de3be
+check.sh: PASS (last lines)
+  modules 649 (without private part 0), constants 7576, theorems 6366, problems 0, without source 0
+  files: 649 finished, 0 open
+  check: PASS
+proved: `trkH3Fin_finiteInput`; `trkH3Close_extNormInput_of_finite`; centred first/second moment estimates.
+open: `trkH3All`; `MomentInput` is reduced to `trkH3Close_CentredIdentity`; `FluxRepInput` is open.
+failing step: exchangeability produces the level-`k` exterior density with the tilt
+  `exp (α * (u s (y 0) - mfun t))`, because
+  `weight_k = weight_(k+1) * exp (α * (u s (Z_s k) - mfun t))`.
+  The required `trkH3_m6_extProfile` omits that factor. The ratio lemma was rebuilt and
+  its axioms are exactly `propext, Classical.choice, Quot.sound`.
+assessment: this proves failure of the untilted exchangeability route, not yet falsity of
+  the residual. In particular the supplementary claim `B → 0` is false:
+  `B = a * exp (b * L^(1/3))` grows for `b > 0`. Absorption into `Jc` is unresolved.
+questions: replace the exterior profile by the weight-corrected one, or supply a separate
+  absorption estimate. Do not claim `trkH3All` from the current route.
