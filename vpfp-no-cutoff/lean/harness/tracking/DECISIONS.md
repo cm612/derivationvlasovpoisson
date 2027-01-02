@@ -374,3 +374,8 @@ The TeX conjugates the Laplacian with the weight; the error is then at most `6 q
 
 H1 also needs a `C²` weight and a Lipschitz drift, whereas `g_a` and `A` are singular at `0`. `H4/Close/Defs.lean` changes them below
 `N^{-4}/2`, where the stopped densities vanish, as the TeX does.
+
+## P11: `eq:joint` for measurable `Φ` (made by the chief)
+
+The clause `eq:joint` of `trkH4All` has the new hypothesis `Measurable Φ`. The TeX takes this for granted; without it both sides are lower integrals of
+non-measurable functions. No headline claim changes. Users of `eq:joint` (F2, F3) must give the measurability of `Φ`.

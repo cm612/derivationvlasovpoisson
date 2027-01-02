@@ -383,7 +383,7 @@ def trkH4All : Prop :=
           ENNReal.ofReal (Real.exp (C * (N : ℝ) * (trkH4_a N) ^ 3 * trkH4_L N))) ∧
     -- eq:joint
     (∀ s ∈ Icc (0 : ℝ) T, ∀ (k' : ℕ) (hk' : k' ≤ n), 1 ≤ k' →
-      ∀ (Φ : (Fin k' → Phase) → ℝ), (∀ z, 0 ≤ Φ z) →
+      ∀ (Φ : (Fin k' → Phase) → ℝ), Measurable Φ → (∀ z, 0 ≤ Φ z) →
         trkH4_jointExp φ m N b M0 T E fIn W k' hk' Z s Φ ≤
           ENNReal.ofReal (C ^ k') * trkH4_Lqprime m q k' (lam T) Φ)
 
