@@ -109,4 +109,73 @@ theorem trkCK_Fy_integral {E : ℝ → Pos → Pos} {ν : ℝ} (hν : 0 ≤ ν) 
     hτ, probReal_univ, one_smul]
   ring
 
+section ContBil
+
+variable {Φ : Type*} [NormedAddCommGroup Φ] [NormedSpace ℝ Φ]
+
+lemma trkCK_cont_bil_left (B : Φ →L[ℝ] Φ →L[ℝ] ℝ) (L : Pos →L[ℝ] Φ) (v : Φ) :
+    Continuous (fun y : Pos => B (L y) v) :=
+  ((ContinuousLinearMap.flip B v).continuous).comp L.continuous
+
+lemma trkCK_cont_bil_right (B : Φ →L[ℝ] Φ →L[ℝ] ℝ) (L : Pos →L[ℝ] Φ) (v : Φ) :
+    Continuous (fun y : Pos => B v (L y)) :=
+  ((B v).continuous).comp L.continuous
+
+lemma trkCK_cont_bil_diag (B : Φ →L[ℝ] Φ →L[ℝ] ℝ) (L : Pos →L[ℝ] Φ) :
+    Continuous (fun y : Pos => B (L y) (L y)) :=
+  B.continuous₂.comp (L.continuous.prodMk L.continuous)
+
+end ContBil
+
+/-- The kick polynomial is continuous in the noise variable. -/
+lemma trkCK_Fy_continuous (g : Pos × Pos → ℝ) (z : Pos × Pos) (E : ℝ → Pos → Pos) (ν s h : ℝ) :
+    Continuous (trkCK_Fy g z E ν s h) := by
+  have hL : Continuous (trkCK_Lmap ν) := (trkCK_Lmap ν).continuous
+  have c1 : Continuous (fun y : Pos => fderiv ℝ g z (trkCK_Lmap ν y)) :=
+    (fderiv ℝ g z).continuous.comp hL
+  have c3 : Continuous (fun y : Pos =>
+      (1 / 2 : ℝ) * trkCK_bil (iteratedFDeriv ℝ 2 g z) (trkCK_Lmap ν y) (trkCK_Lmap ν y)) :=
+    continuous_const.mul (trkCK_cont_bil_diag _ _)
+  have c4 : Continuous (fun y : Pos =>
+      (h / 2) * (trkCK_bil (iteratedFDeriv ℝ 2 g z) (trkCK_Lmap ν y) (z.2, E s z.1)
+        + trkCK_bil (iteratedFDeriv ℝ 2 g z) (z.2, E s z.1) (trkCK_Lmap ν y))) :=
+    continuous_const.mul ((trkCK_cont_bil_left _ _ _).add (trkCK_cont_bil_right _ _ _))
+  have c2 : Continuous (fun _ : Pos => h * fderiv ℝ g z (z.2, E s z.1)) := continuous_const
+  have c5 : Continuous (fun _ : Pos =>
+      (h ^ 2 / 2) * trkCK_bil (iteratedFDeriv ℝ 2 g z) (z.2, E s z.1) (z.2, E s z.1)) :=
+    continuous_const
+  exact (((c1.add c2).add c3).add c4).add c5
+
+/-- The kick polynomial is integrable under the Gaussian. -/
+lemma trkCK_Fy_integrable (g : Pos × Pos → ℝ) (z : Pos × Pos) (E : ℝ → Pos → Pos) (ν s h : ℝ)
+    (hh : 0 ≤ h) : Integrable (trkCK_Fy g z E ν s h) (gaussPos h.toNNReal) := by
+  set M := iteratedFDeriv ℝ 2 g z with hM
+  set b : Pos × Pos := (z.2, E s z.1) with hb
+  set τ := h.toNNReal with hτdef
+  have hτ : (τ : ℝ) = h := Real.coe_toNNReal h hh
+  set ℓ := fderiv ℝ g z with hℓ
+  set L := trkCK_Lmap ν with hL
+  set B := trkCK_bil M with hBdef
+  have hI1 : Integrable (fun y => ℓ (L y)) (gaussPos τ) := trkCK_integrable_lin τ (ℓ.comp L)
+  have hI2 : Integrable (fun y => (1 / 2 : ℝ) * B (L y) (L y)) (gaussPos τ) :=
+    (trkCK_integrable_bil τ B L).const_mul _
+  have hI3 : Integrable (fun y => B (L y) b) (gaussPos τ) :=
+    trkCK_integrable_lin τ ((ContinuousLinearMap.flip B b).comp L)
+  have hI4 : Integrable (fun y => B b (L y)) (gaussPos τ) :=
+    trkCK_integrable_lin τ ((B b).comp L)
+  have hI12 : Integrable (fun y => ℓ (L y) + (1 / 2 : ℝ) * B (L y) (L y)) (gaussPos τ) :=
+    hI1.add hI2
+  have hI34 : Integrable (fun y => ((τ : ℝ) / 2) * (B (L y) b + B b (L y))) (gaussPos τ) :=
+    (hI3.add hI4).const_mul _
+  have hIP : Integrable (fun y => ℓ (L y) + (1 / 2 : ℝ) * B (L y) (L y)
+      + ((τ : ℝ) / 2) * (B (L y) b + B b (L y))) (gaussPos τ) := hI12.add hI34
+  have hfun : trkCK_Fy g z E ν s h = fun y =>
+      (ℓ (L y) + (1 / 2 : ℝ) * B (L y) (L y) + ((τ : ℝ) / 2) * (B (L y) b + B b (L y)))
+        + (h * ℓ b + (h ^ 2 / 2) * B b b) := by
+    funext y
+    simp only [trkCK_Fy, hτ, hℓ, hL, hM, hb, hBdef]
+    ring
+  rw [hfun]
+  exact hIP.add (integrable_const _)
+
 end VPFPChaos.Tracking.Core
