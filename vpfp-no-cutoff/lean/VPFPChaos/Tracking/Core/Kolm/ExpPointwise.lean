@@ -48,7 +48,7 @@ theorem trkCK_pointwise {T C₀ ν : ℝ} {E : ℝ → Pos → Pos} (hE : trkS2_
     (hT : 0 < T) (hν : 0 ≤ ν) {M : ℝ}
     (hM : ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
       ‖iteratedFDeriv ℝ 1 (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M)
-    (hS : ContDiff ℝ ⊤ (fun p : ℝ × Pos => E p.1 p.2)) {K : ℝ} (hK : 0 ≤ K)
+    (hS : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2)) {K : ℝ} (hK : 0 ≤ K)
     {g : Pos × Pos → ℝ} (hg : ContDiff ℝ 3 g)
     (hg1 : ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∀ y : Pos × Pos, ‖iteratedFDeriv ℝ j g y‖ ≤ K)
     (z : Pos × Pos) (w : C(ℝ≥0, Pos)) {s h : ℝ} (hs : 0 ≤ s) (hh : 0 < h) (hh1 : h ≤ 1)

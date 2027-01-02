@@ -24,7 +24,7 @@ open Set
 /-- (L7) The one-step generator expansion, uniform in the test function of the class. -/
 theorem trkCK_gen_proved {T C₀ ν : ℝ} {E : ℝ → Pos → Pos} {W : Measure C(ℝ≥0, Pos)}
     (hW : IsWienerMeasure W) (hν1 : ν ≤ 1)
-    (hE_smooth : ContDiff ℝ ⊤ (fun p : ℝ × Pos => E p.1 p.2))
+    (hE_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2))
     (hE_bd : ∀ j : ℕ, ∃ M : ℝ, ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
       ‖iteratedFDeriv ℝ j (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M)
     (hField : trkS2_FieldData T C₀ E) (hT : 0 < T) (hν0 : 0 ≤ ν) :

@@ -27,13 +27,13 @@ open scoped NNReal
 /-- Lipschitz bound for `E` in time and space from a uniform bound on its first derivative on
 `[0,T] × Pos`. -/
 lemma trkCK_E_lip {T : ℝ} {E : ℝ → Pos → Pos}
-    (hS : ContDiff ℝ ⊤ (fun p : ℝ × Pos => E p.1 p.2)) {M : ℝ}
+    (hS : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2)) {M : ℝ}
     (hM : ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
       ‖iteratedFDeriv ℝ 1 (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M)
     {r s : ℝ} (hr : r ∈ Icc (0 : ℝ) T) (hs : s ∈ Icc (0 : ℝ) T) (x y : Pos) :
     ‖E r y - E s x‖ ≤ M * (|r - s| + ‖y - x‖) := by
   set f : ℝ × Pos → Pos := fun p => E p.1 p.2 with hf
-  have hS1 : ContDiff ℝ 1 f := hS.of_le le_top
+  have hS1 : ContDiff ℝ 1 f := hS.of_le (by norm_num)
   have hd : Differentiable ℝ f := hS1.differentiable (by norm_num)
   have hconv : Convex ℝ (Icc (0 : ℝ) T ×ˢ (univ : Set Pos)) :=
     (convex_Icc 0 T).prod convex_univ
@@ -127,7 +127,7 @@ lemma trkCK_R_bound {T C₀ ν : ℝ} {E : ℝ → Pos → Pos} (hE : trkS2_Fiel
     {M : ℝ}
     (hM : ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
       ‖iteratedFDeriv ℝ 1 (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M)
-    (hS : ContDiff ℝ ⊤ (fun p : ℝ × Pos => E p.1 p.2))
+    (hS : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2))
     (w : C(ℝ≥0, Pos)) {s h : ℝ} (hs : 0 ≤ s) (hh : 0 < h) (hh1 : h ≤ 1) (hsT : s + h ≤ T)
     (z : Phase) :
     ‖trkS2_flowMap hE hT hν w s (s + h) z -

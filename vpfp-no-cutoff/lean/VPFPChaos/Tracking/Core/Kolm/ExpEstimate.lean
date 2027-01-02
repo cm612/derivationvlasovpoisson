@@ -108,7 +108,7 @@ theorem trkCK_estimate {T C₀ ν : ℝ} {E : ℝ → Pos → Pos} {W : Measure 
     (hν1 : ν ≤ 1) {M : ℝ}
     (hM : ∀ q ∈ Icc (0 : ℝ) T ×ˢ (univ : Set Pos),
       ‖iteratedFDeriv ℝ 1 (fun p : ℝ × Pos => E p.1 p.2) q‖ ≤ M)
-    (hS : ContDiff ℝ ⊤ (fun p : ℝ × Pos => E p.1 p.2)) {K : ℝ} (hK : 0 ≤ K)
+    (hS : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Pos => E p.1 p.2)) {K : ℝ} (hK : 0 ≤ K)
     {g : Pos × Pos → ℝ} (hg : ContDiff ℝ 3 g)
     (hg1 : ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∀ y : Pos × Pos, ‖iteratedFDeriv ℝ j g y‖ ≤ K)
     (hg0 : ∀ y : Pos × Pos, |g y| ≤ K) (z : Pos × Pos) {β C1 : ℝ} (hβ0 : 0 ≤ β) (hC10 : 0 ≤ C1)
