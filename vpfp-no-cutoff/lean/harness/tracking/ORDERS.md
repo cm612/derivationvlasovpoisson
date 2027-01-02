@@ -90,3 +90,10 @@ Team B is right: projecting out the label `k+1` leaves the factor `exp(α(u(s,y�
    the only case used. It then follows from `trkC_backward_repr` (same file): `u(s,z) = E[J_a(y, X_{s,t}(z))]` for all `s ∈ [0,t]`.
 4. The report says that `B → 0` is false. It is true: `a = (L²/N)^{1/3}` and `B = a·exp(b L^{1/3})`, with `L = log(e+N)`, so `log B = -(1/3) log N + O((log N)^{1/3})`. It is not needed here.
 5. The same factors appear in H4 (two of them in the source term with two exterior labels), with the same bound.
+
+## State on 2027-01-02, branch `claude/sleepy-faraday-xmk0jh` with `team-b/tracking` (de2f7f12) merged
+- **P3(ii) closed:** `trkC_backwardCore_proved : trkP3_BackwardCore_of_RefData`. **H2 closed:** `trkH2_all : trkH2All`. Both audited by someone other than the writers.
+- Closed blocks: 12 of 25: L, S1, S2, S3, A1, A2, A3, H1, H2, V2, R1, X2 (the Gate 1 answer above said 8 and forgot A2, A3, R1). Claims: T0, T4.
+- The fields `contDiff_z`, `deriv_bounded_z` are removed (in the merge commit); `trkP3_Backward.contDiff_z` is now a theorem, so `hB.contDiff_z` still works.
+- H3: open are the corrected exterior profile with `FluxRepInput` and `ExtNormInput` for it, and `MomentInput` by means of `trkC_backward_repr`. The bound of the profile without the factor is not accepted as progress on `ExtNormInput`.
+- `Core/` and `H2/` are finished and may be imported; do not edit them.

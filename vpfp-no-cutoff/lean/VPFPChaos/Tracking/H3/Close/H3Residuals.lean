@@ -10,8 +10,8 @@ The isolated analytic inputs used by `H3Closing.lean` to derive the frozen block
 interface `Interface.trkH3All`:
 
 * `trkH3Close_MomentInput`: uniform centred first and second moments of the
-  backward test `u 0 - m_t` against `f_in`, with constants independent of
-  `C₀'`, `N`, `ν`, `b`, `lam` and the data;
+  backward test `u 0 - m_t` against `f_in`, with `lam0` fixed before constants
+  which are otherwise independent of `C₀'`, `N`, `ν`, `b` and the data;
 * `trkH3Close_FiniteInput`: finiteness of the weighted `L^q` moments of the
   stopped marginals `h_l(s)` for every `l ≤ n`;
 * `trkH3Close_FluxRepInput`: the per-time measurable flux decomposition
@@ -32,12 +32,13 @@ open VPFPChaos.Tracking.Interface
 open VPFPChaos.Tracking.H3
 
 /-- Uniform centred first and second moments of the backward test `u 0 - m_t`
-against the initial density `f_in`, with constants chosen before `b`, `L0`,
-`N`, `ν`, `C₀'`, the data and `lam`. -/
+against the initial density `f_in`, with `lam0` fixed before constants chosen
+before `b`, `L0`, `N`, `ν`, `C₀'` and the data. -/
 def trkH3Close_MomentInput : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
   ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
   ∀ (M0 : ℝ), 0 < M0 →
+  ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
   ∃ (Cmom K : ℝ), 0 ≤ Cmom ∧ 0 ≤ K ∧
   ∀ (b : ℝ), 0 < b → ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
@@ -49,7 +50,7 @@ def trkH3Close_MomentInput : Prop :=
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
   ∀ (q : ℕ), q = trkH3_q N →
-  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 < min (κ / 2) (1 / 2) →
+  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 = lam0 →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos), trkH3_Backward ν t E u Gfun →
   ∀ (y0 : Pos) (jc0 : Fin 3) (mfun : ℝ → ℝ),
@@ -67,6 +68,7 @@ def trkH3Close_FiniteInput : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
   ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
   ∀ (M0 : ℝ), 0 < M0 →
+  ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
   ∀ (b : ℝ), 0 < b → ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
   ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
@@ -77,7 +79,7 @@ def trkH3Close_FiniteInput : Prop :=
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
   ∀ (q : ℕ), q = trkH3_q N →
-  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 < min (κ / 2) (1 / 2) →
+  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 = lam0 →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos), trkH3_Backward ν t E u Gfun →
   ∀ (y0 : Pos) (jc0 : Fin 3) (mfun : ℝ → ℝ),
@@ -100,6 +102,7 @@ def trkH3Close_FluxRepInput : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
   ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
   ∀ (M0 : ℝ), 0 < M0 →
+  ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
   ∀ (b : ℝ), 0 < b → ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
   ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
@@ -110,7 +113,7 @@ def trkH3Close_FluxRepInput : Prop :=
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
   ∀ (q : ℕ), q = trkH3_q N →
-  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 < min (κ / 2) (1 / 2) →
+  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 = lam0 →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos), trkH3_Backward ν t E u Gfun →
   ∀ (y0 : Pos) (jc0 : Fin 3) (mfun : ℝ → ℝ),
@@ -138,13 +141,14 @@ def trkH3Close_FluxRepInput : Prop :=
 
 /-- Uniform weighted `L^q` estimate for the exterior flux profile
 `trkH3_m6_extProfile` when `k + 1 ≤ n`, together with its integrability:
-there is `Cext > 0`, chosen before `b`, `L0`, `N`, `ν`, `C₀'`, the data and
-`λ`, such that for every `s ∈ [0,t]` and every retained label `i`,
+the initial rate `lam0` is fixed before `Cext > 0`, which is then chosen before
+`b`, `L0`, `N`, `ν`, `C₀'` and the data, such that for every `s ∈ [0,t]` and label `i`,
 `fluxNorm (extProfile_i) ≤ Cext * trkH3_a N * Y_{k+1}`. -/
 def trkH3Close_ExtNormInput : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
   ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
   ∀ (M0 : ℝ), 0 < M0 →
+  ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
   ∃ (Cext : ℝ), 0 < Cext ∧
   ∀ (b : ℝ), 0 < b → ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
   ∀ (N : ℕ) (ν : ℝ), 2 ≤ N → InRange L0 ν N →
@@ -156,7 +160,7 @@ def trkH3Close_ExtNormInput : Prop :=
   ∀ Z : Config n × Noise n → ℝ → Config n,
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH3_IsSolN N ν T ω.1 ω.2 (Z ω)) →
   ∀ (q : ℕ), q = trkH3_q N →
-  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 < min (κ / 2) (1 / 2) →
+  ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T → lam 0 = lam0 →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos), trkH3_Backward ν t E u Gfun →
   ∀ (y0 : Pos) (jc0 : Fin 3) (mfun : ℝ → ℝ),

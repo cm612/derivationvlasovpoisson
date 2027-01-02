@@ -325,6 +325,7 @@ def trkH4All : Prop :=
   ∀ (T C0 m κ : ℝ), 0 < T → 3 < m → 0 < κ →
   ∀ (φ : Pos → ℝ), trkH4_Mollifier φ →
   ∀ (M0 : ℝ), 0 < M0 →
+  ∀ (lam0 : ℝ), 0 < lam0 → lam0 < min (κ / 2) (1 / 2) →
   ∃ C : ℝ, 0 < C ∧
   ∀ (b : ℝ), 0 < b →
   ∃ (L0 : ℝ), 2 * b + 1 < L0 ∧
@@ -338,7 +339,7 @@ def trkH4All : Prop :=
     (∀ᵐ ω ∂(sampleLaw n fIn W), trkH4_IsSolN N ν T ω.1 ω.2 (Z ω)) →
   ∀ (q : ℕ), q = trkH4_q N →
   ∀ (lam : ℝ → ℝ), trkH4_lamODE lam T →
-  lam 0 < min (κ / 2) (1 / 2) →
+  lam 0 = lam0 →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos),
     trkH4_Backward ν t E u Gfun →

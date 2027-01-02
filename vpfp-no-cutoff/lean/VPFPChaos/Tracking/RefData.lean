@@ -139,6 +139,13 @@ structure trkP3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Pha
   phase_reg : ∃ K : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ContDiff ℝ 3 (u s) ∧
     ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∀ z : Phase, ‖iteratedFDeriv ℝ j (u s) z‖ ≤ K
 
+/-- Every time slice is `C³` on phase space (part of `phase_reg`). -/
+theorem trkP3_Backward.contDiff_z {ν t : ℝ} {E : ℝ → Pos → Pos} {u : ℝ → Phase → ℝ}
+    {Gfun : ℝ → Phase → Pos} (h : trkP3_Backward ν t E u Gfun) :
+    ∀ s ∈ Icc (0 : ℝ) t, ContDiff ℝ 3 (u s) := by
+  obtain ⟨_, hK⟩ := h.phase_reg
+  exact fun s hs => (hK s hs).1
+
 /-- `RefData` fields give a jointly measurable field. -/
 lemma trkP3_RefData_field_measurable {T C₀ m κ ν C₀' : ℝ} {N : ℕ}
     {fIn : Phase → ℝ} {W : Measure C(ℝ≥0, Pos)} {E : ℝ → Pos → Pos}

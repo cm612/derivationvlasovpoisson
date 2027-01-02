@@ -11,10 +11,10 @@ public import VPFPChaos.Tracking.Support.SupportY
 
 Assembles `Interface.trkH3All` from the four residual analytic inputs of
 `H3Residuals`: uniform centred moments, finiteness of the weighted moments,
-the canonical flux decomposition, and the `λ(T)`-uniform dual estimate for the
-exterior Newton kernel.  The closing constant is chosen before `b`, `L0`, `N`,
-`ν`, `C₀'`, the data and `λ`; in particular the initial constants are uniform
-in `C₀'`.
+the canonical flux decomposition, and the dual estimate for the exterior Newton kernel.
+The initial rate `lam0` is fixed before the closing constant; that constant is then
+chosen before `b`, `L0`, `N`, `ν`, `C₀'` and the data.  In particular the initial
+constants are uniform in `C₀'`.
 -/
 
 @[expose] public section
@@ -31,10 +31,11 @@ open VPFPChaos.Tracking.Support
 theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
     Interface.trkH3All := by
   obtain ⟨hMom, hFin, hFluxRep, hExt⟩ := hRes
-  intro T C0 m κ hT hm hκ φ hφ M0 hM0
+  intro T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt
   obtain ⟨C1, hC1pos, hC1ge1, hP1⟩ :=
-    trkH3Close_part_init hMom hFin T C0 m κ hT hm hκ φ hφ M0 hM0
-  obtain ⟨Cext, hCextpos, hExtB⟩ := hExt T C0 m κ hT hm hκ φ hφ M0 hM0
+    trkH3Close_part_init hMom hFin T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt
+  obtain ⟨Cext, hCextpos, hExtB⟩ :=
+    hExt T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt
   let C : ℝ := max C1 (Cext + 1)
   have hC1le : C1 ≤ C := le_max_left _ _
   have hCextle : Cext ≤ C := by
@@ -44,8 +45,10 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
   have hCpos : 0 < C := lt_of_lt_of_le hC1pos hC1le
   refine ⟨C, hCpos, fun b hb => ?_⟩
   obtain ⟨L01, hL01, hP1b⟩ := hP1 b hb
-  obtain ⟨L0f, hL0f, hFinb⟩ := (hFin T C0 m κ hT hm hκ φ hφ M0 hM0) b hb
-  obtain ⟨L0r, hL0r, hRepb⟩ := (hFluxRep T C0 m κ hT hm hκ φ hφ M0 hM0) b hb
+  obtain ⟨L0f, hL0f, hFinb⟩ :=
+    (hFin T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt) b hb
+  obtain ⟨L0r, hL0r, hRepb⟩ :=
+    (hFluxRep T C0 m κ hT hm hκ φ hφ M0 hM0 lam0 hlam0pos hlam0lt) b hb
   obtain ⟨L0d, hL0d, hExtb⟩ := hExtB b hb
   let L0 : ℝ := max (max L01 L0f) (max L0r L0d)
   have hL01le : L01 ≤ L0 := le_trans (le_max_left _ _) (le_max_left _ _)
@@ -58,7 +61,8 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
     linarith
   refine ⟨L0, hL0gt, ?_⟩
   intro N ν hN hrange fIn W E γ C₀' hC₀' hD n hnlo hnhi Z hZ q hqeq
-    lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
+    lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
+  have hlam0 : lam 0 < min (κ / 2) (1 / 2) := by rwa [hlam0eq]
   have hr1 : InRange L01 ν N := trkH3Close_inRange_mono hL01le hrange
   have hrf : InRange L0f ν N := trkH3Close_inRange_mono hL0fle hrange
   have hrr : InRange L0r ν N := trkH3Close_inRange_mono hL0rle hrange
@@ -66,7 +70,7 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
   have ha_pos : 0 < trkH3_a N := trkH3_a_pos hN
   have hNnonneg : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
   obtain ⟨hinit1, hproj1, hAn1⟩ := hP1b N ν hN hr1 fIn W E γ C₀' hC₀' hD
-    n hnlo hnhi Z hZ q hqeq lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
+    n hnlo hnhi Z hZ q hqeq lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf k hk α hα
   -- initial bound upgraded to `C`
   have hinitC : trkH3_Y φ m N b M0 T E k hk q α u Gfun mfun fIn W Z lam t 0 ≤
       C ^ k * Real.exp (C * (N : ℝ) * α ^ 2 / trkH3_a N) :=
@@ -131,7 +135,7 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
             trkH3_fluxPair φ m N b M0 T E k hk α u Gfun mfun fIn W Z t s ψ) := by
     intro s hs
     exact hRepb N ν hN hrr fIn W E γ C₀' hC₀' hD n hnlo hnhi Z hZ q hqeq
-      lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα
+      lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα
   classical
   let J : ℝ → Fin k → (Fin k → Phase) → Pos := fun s i z =>
     if hs : s ∈ Icc (0 : ℝ) t then
@@ -159,7 +163,7 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
           trkH3_hdens φ m N b M0 T E k hk α u Gfun mfun fIn W Z t s z) ^ q *
           trkH3_Wcal m q k z) ∂(volume : Measure (Fin k → Phase))) ≠ ⊤ :=
       hFinb N ν hN hrf fIn W E γ C₀' hC₀' hD n hnlo hnhi Z hZ q hqeq
-        lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα
+        lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα
     have hJdefi : (fun z => J s i z) = fun z => Jc i z + Jext i z := by
       funext z
       simp only [J, Jc, Jext, dif_pos hs]
@@ -184,7 +188,7 @@ theorem trkH3Close_all_of_residuals (hRes : trkH3Close_Residuals) :
         hJext_eqext i hk1
       obtain ⟨hIntExtProfile, hExtBound⟩ :=
         hExtb N ν hN hre fIn W E γ C₀' hC₀' hD n hnlo hnhi Z hZ q hqeq
-          lam hlam hlam0 t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα hk1 i
+          lam hlam hlam0eq t ht u Gfun hB y0 jc0 mfun hu hmf s hs k hk α hα hk1 i
       have hIntJext : Integrable (fun z : Fin k → Phase =>
           (Real.exp (lam s * trkH3_Hk φ N k z) * ‖Jext i z‖) ^ q *
             trkH3_Wcal m q k z) (volume : Measure (Fin k → Phase)) := by
