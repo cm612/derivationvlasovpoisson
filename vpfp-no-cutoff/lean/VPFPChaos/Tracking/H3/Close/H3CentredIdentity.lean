@@ -34,20 +34,21 @@ repaired predicate `trkH3_Backward` with terminal value `J_a(y0, ·, jc0)`,
 the initial value is the expectation of `J_a` along the canonical fixed-noise
 reference flow started at `z` at time `0` and evaluated at time `t`. -/
 def trkH3Close_CentredIdentity : Prop :=
-  ∀ (T C₀ ν : ℝ) (E : ℝ → Pos → Pos) (hField : trkS2_FieldData T C₀ E)
-    (hT : 0 ≤ T) (hν0 : 0 ≤ ν),
-  ∀ (W : Measure C(ℝ≥0, Pos)), IsWienerMeasure W →
+  ∀ (T C₀ m κ ν C₀' : ℝ) (N : ℕ) (hT : 0 < T) (hν0 : 0 ≤ ν) (hν1 : ν ≤ 1)
+    (hN : 2 ≤ N),
+  ∀ (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (E : ℝ → Pos → Pos)
+    (γ : Phase × C(ℝ≥0, Pos) → ℝ → Phase),
+    (hD : trkP3_RefData T C₀ m κ ν C₀' N fIn W E γ) →
   ∀ (t : ℝ), t ∈ Icc (0 : ℝ) T →
   ∀ (u : ℝ → Phase → ℝ) (Gfun : ℝ → Phase → Pos),
     trkH3_Backward ν t E u Gfun →
   ∀ (φ : Pos → ℝ), trkH3_Mollifier φ →
-  ∀ (N : ℕ), 2 ≤ N →
   ∀ (y0 : Pos) (jc0 : Fin 3),
     (∀ z : Phase, u t z = trkH3_Ja φ (trkH3_a N) y0 z.1 jc0) →
   ∀ z : Phase,
     u 0 z = ∫ w : C(ℝ≥0, Pos),
       trkH3_Ja φ (trkH3_a N) y0
-        (trkS2_flowMap hField hT hν0 w 0 t z).1 jc0 ∂W
+        (trkS2_flowMap (trkP3_RefData_s2Field hD) hT.le hν0 w 0 t z).1 jc0 ∂W
 
 /-- Integrals against `initialMeasure fIn` are integrals against `fIn dz`. -/
 lemma trkH3Cent_integral_initialMeasure (fIn g : Phase → ℝ)
@@ -115,8 +116,8 @@ theorem trkH3Cent_integral_mul_eq_m
   have hcent_z : ∀ z : Phase,
       u 0 z = ∫ w : C(ℝ≥0, Pos), g (z, w) ∂W := by
     intro z
-    exact hCent T C0 ν E (trkP3_RefData_s2Field hD) hT.le hν0 W hD.wiener
-      t ht u Gfun hB φ hφ N hN y0 jc0 hJa z
+    exact hCent T C0 m κ ν C₀' N hT hν0 hν1 hN fIn W E γ hD
+      t ht u Gfun hB φ hφ y0 jc0 hJa z
   -- Measurability and boundedness of `g` on the product space.
   have hX_cont : Continuous (fun p : Phase × C(ℝ≥0, Pos) =>
       (trkS2_flowMap (trkP3_RefData_s2Field hD) hT.le hν0 p.2 0 t p.1).1) := by
