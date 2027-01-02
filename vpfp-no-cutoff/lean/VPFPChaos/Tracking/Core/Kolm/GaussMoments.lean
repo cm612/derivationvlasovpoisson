@@ -23,6 +23,7 @@ open MeasureTheory ProbabilityTheory VPFPChaos.Dynkin CoulombCutoff
 open scoped NNReal
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The bilinear form `(u, v) ↦ M ![u, v]` of a continuous two-argument multilinear map. -/
 noncomputable def trkCK_bil (M : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => F) ℝ) :
@@ -41,7 +42,7 @@ theorem trkCK_bil_apply (M : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => F) �
   rw [continuousMultilinearCurryFin1_apply, continuousMultilinearCurryLeftEquiv_apply, hv]
 
 /-- Expansion of a linear map in an orthonormal basis: `L x = ∑ᵢ ⟪bᵢ, x⟫ • L bᵢ`. -/
-theorem trkCK_expand_L (b : OrthonormalBasis (Fin 3) ℝ Pos) (L : Pos →L[ℝ] F) (x : Pos) :
+theorem trkCK_expand_L (b : OrthonormalBasis ι ℝ Pos) (L : Pos →L[ℝ] F) (x : Pos) :
     L x = ∑ i, inner ℝ (b i) x • L (b i) := by
   conv_lhs => rw [← b.sum_repr' x]
   rw [map_sum]
@@ -49,12 +50,12 @@ theorem trkCK_expand_L (b : OrthonormalBasis (Fin 3) ℝ Pos) (L : Pos →L[ℝ]
   rw [map_smul]
 
 /-- Application of a finite sum of continuous linear functionals. -/
-theorem trkCK_sum_apply {ι : Type*} (s : Finset ι) (f : ι → F →L[ℝ] ℝ) (w : F) :
+theorem trkCK_sum_apply (s : Finset ι) (f : ι → F →L[ℝ] ℝ) (w : F) :
     (∑ i ∈ s, f i) w = ∑ i ∈ s, f i w :=
   map_sum (ContinuousLinearMap.apply ℝ ℝ w) f s
 
 /-- Bilinear expansion: `B (∑ aᵢ vᵢ) (∑ aⱼ vⱼ) = ∑ᵢ ∑ⱼ aᵢ aⱼ B(vᵢ, vⱼ)`. -/
-theorem trkCK_bil_sum (B : F →L[ℝ] F →L[ℝ] ℝ) {ι : Type*} (s : Finset ι) (a : ι → ℝ)
+theorem trkCK_bil_sum (B : F →L[ℝ] F →L[ℝ] ℝ) (s : Finset ι) (a : ι → ℝ)
     (v : ι → F) :
     B (∑ i ∈ s, a i • v i) (∑ j ∈ s, a j • v j) =
       ∑ i ∈ s, ∑ j ∈ s, a i * a j * B (v i) (v j) := by
@@ -85,7 +86,7 @@ theorem trkCK_integrable_inner_mul (c c' : Pos) (h : ℝ≥0) :
       _ = ‖c‖ * ‖c'‖ * ‖x‖ ^ 2 := by ring
 
 /-- A continuous linear functional of `L x` has zero mean under `gaussPos h`. -/
-theorem trkCK_gauss_mean_lin (h : ℝ≥0) (b : OrthonormalBasis (Fin 3) ℝ Pos)
+theorem trkCK_gauss_mean_lin (h : ℝ≥0) (b : OrthonormalBasis ι ℝ Pos)
     (L : Pos →L[ℝ] F) (ℓ : F →L[ℝ] ℝ) :
     ∫ x, ℓ (L x) ∂(gaussPos h) = 0 := by
   have hfun : (fun x : Pos => ℓ (L x)) = fun x : Pos =>
@@ -99,7 +100,7 @@ theorem trkCK_gauss_mean_lin (h : ℝ≥0) (b : OrthonormalBasis (Fin 3) ℝ Pos
   rw [integral_const_mul, integral_inner_gaussPos, mul_zero]
 
 /-- Quadratic Gaussian moment: `E[B(Lx, Lx)] = h · ∑ᵢ B(L bᵢ, L bᵢ)`. -/
-theorem trkCK_gauss_quad (h : ℝ≥0) (b : OrthonormalBasis (Fin 3) ℝ Pos)
+theorem trkCK_gauss_quad (h : ℝ≥0) (b : OrthonormalBasis ι ℝ Pos)
     (L : Pos →L[ℝ] F) (B : F →L[ℝ] F →L[ℝ] ℝ) :
     ∫ x, B (L x) (L x) ∂(gaussPos h) = (h : ℝ) * ∑ i, B (L (b i)) (L (b i)) := by
   have hfun : (fun x : Pos => B (L x) (L x)) = fun x : Pos =>
@@ -110,11 +111,11 @@ theorem trkCK_gauss_quad (h : ℝ≥0) (b : OrthonormalBasis (Fin 3) ℝ Pos)
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     dsimp only
   have horth := orthonormal_iff_ite.mp b.orthonormal
-  have hint : ∀ i j : Fin 3,
+  have hint : ∀ i j : ι,
       Integrable (fun x : Pos => (inner ℝ (b i) x * inner ℝ (b j) x) * B (L (b i)) (L (b j)))
         (gaussPos h) :=
     fun i j => (trkCK_integrable_inner_mul (b i) (b j) h).mul_const _
-  have hi : ∀ i : Fin 3,
+  have hi : ∀ i : ι,
       ∫ x : Pos, ∑ j, (inner ℝ (b i) x * inner ℝ (b j) x) * B (L (b i)) (L (b j)) ∂(gaussPos h)
         = (h : ℝ) * ∑ j, inner ℝ (b i) (b j) * B (L (b i)) (L (b j)) := by
     intro i
