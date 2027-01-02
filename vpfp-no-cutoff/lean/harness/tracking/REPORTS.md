@@ -1001,3 +1001,23 @@ assessment: this proves failure of the untilted exchangeability route, not yet f
   `B = a * exp (b * L^(1/3))` grows for `b > 0`. Absorption into `Jc` is unresolved.
 questions: replace the exterior profile by the weight-corrected one, or supply a separate
   absorption estimate. Do not claim `trkH3All` from the current route.
+
+## 2027-01-02 15:25 UTC Gate 2
+commit: deec888b971b3f4677ac0835bc1dc62020945f39
+check.sh: PASS (last lines)
+  modules 770 (without private part 0), constants 8478, theorems 7163, problems 0, without source 0
+  files: 770 finished, 0 open
+  check: PASS
+proved: `H3Close.trkH3All_proved : Interface.trkH3All`, with no residual hypotheses.
+proved: `MomentInput`, `FluxRepInput`, and tilt-corrected `ExtNormInput`; the existing
+  `FiniteInput` is assembled by `trkH3Close_all_of_residuals`.
+proved: the exterior tilt is bounded using `trkA4_Ja_bound` and `trkC_backward_bound`;
+  exchangeability, measurable path selection, vector density and boundary cases are closed.
+audit: production-only `#print axioms` for the final theorem and principal components gives
+  exactly `propext, Classical.choice, Quot.sound`; all new files are at most 447 lines.
+open: A4 (`trkA4All`) and F1 for `ν > 0`; their swarm artifacts are partial reductions,
+  not closures. Gate 2 is not ready while A4, F1–F3 and H4 remain open.
+changed statements: the H3 exterior profile includes the ordered exponential tilt;
+  `trkH3Close_CentredIdentity` is restricted to `RefData`, as already recorded in DECISIONS.
+  The unused untilted projection/total-norm helpers were removed; no frozen statement changed.
+questions: none; continue with A4, then F1.
