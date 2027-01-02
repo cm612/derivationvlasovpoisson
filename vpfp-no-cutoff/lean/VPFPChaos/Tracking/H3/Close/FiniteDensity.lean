@@ -1,17 +1,13 @@
 module
-
 public import VPFPChaos.Tracking.H3.Close.FiniteWeight
 public import VPFPChaos.Hierarchy.Density
 public import VPFPChaos.Tracking.S1.PosExistence
-
 /-!
 # H3 finite-input density bound
-
 The stopped weighted marginal `h_l(s)` is dominated by a finite multiple of Lebesgue
 measure on `Fin l → Phase`, its Radon--Nikodym derivative is bounded by the same
 constant, and it vanishes outside the compact separated support `trkH3Fin_support`.
 -/
-
 @[expose] public section
 
 namespace VPFPChaos.Tracking.H3Close
@@ -40,6 +36,9 @@ lemma trkH3Fin_density_bound
     {l : ℕ} (hl : l ≤ n) {α : ℝ}
     (hα : α = 0 ∨ α = (trkH3_a N) ^ 2 ∨ α = -((trkH3_a N) ^ 2)) :
     ∃ D : ℝ≥0∞, D ≠ ⊤ ∧
+      trkH3_hk φ m N b M0 T E l hl α u Gfun mfun fIn W Z t s ≤
+        D • (volume : Measure (Fin l → Phase)) ∧
+      trkH3_hk φ m N b M0 T E l hl α u Gfun mfun fIn W Z t s Set.univ < ⊤ ∧
       (∀ᵐ z ∂(volume : Measure (Fin l → Phase)),
         (trkH3_hk φ m N b M0 T E l hl α u Gfun mfun fIn W Z t s).rnDeriv
           (volume : Measure (Fin l → Phase)) z ≤ D) ∧
@@ -445,6 +444,6 @@ lemma trkH3Fin_density_bound
         hsupport_zero]
     exact (setLIntegral_eq_zero_iff (trkH3Fin_support_measurable N m l).compl
       (Measure.measurable_rnDeriv _ _)).1 h0
-  exact ⟨Dk, hDk_ne, hdens_le_D, hdens_zero⟩
+  exact ⟨Dk, hDk_ne, hμle, measure_lt_top _ Set.univ, hdens_le_D, hdens_zero⟩
 
 end VPFPChaos.Tracking.H3Close

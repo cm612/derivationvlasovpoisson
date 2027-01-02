@@ -31,7 +31,7 @@ theorem trkH3Fin_finiteInput : trkH3Close_FiniteInput := by
   have hlam_s_pos : 0 < lam s := hlam.1 s hsT
   have hq2 : 2 ≤ q := trkP3_q_ge_two hN hqeq
   have hqne : q ≠ 0 := by omega
-  obtain ⟨D, hDne, hdens_le, hdens_zero⟩ :=
+  obtain ⟨D, hDne, _hle, _hfin, hdens_le, hdens_zero⟩ :=
     trkH3Fin_density_bound (M0 := M0) (L0 := 2 * b + 2) hT hm hκ hφ (by linarith) hN hrange
       hD hnlo hZ ht hB mfun hs hl hα
   let h_l := trkH3_hk φ m N b M0 T E l hl α u Gfun mfun fIn W Z t s
