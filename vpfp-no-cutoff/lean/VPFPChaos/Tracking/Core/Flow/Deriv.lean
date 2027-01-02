@@ -68,7 +68,7 @@ theorem trkCF_hasFDerivAt {G : ℝ → V → V} {Dg : ℝ → V → V →L[ℝ] 
     (hlip : ∀ r ∈ Icc (0 : ℝ) T, ∀ y y' : V, ‖G r y - G r y'‖ ≤ L * ‖y - y'‖)
     (hL : 0 ≤ L)
     (hd : ∀ r ∈ Icc (0 : ℝ) T, ∀ y, HasFDerivAt (G r) (Dg r y) y)
-    (hDc : ContinuousOn (fun p : ℝ × V => Dg p.1 p.2) (Icc 0 T ×ˢ univ))
+    (hDc : ContinuousOn (fun q : ℝ × V × V => Dg q.1 q.2.1 q.2.2) (Icc 0 T ×ˢ univ ×ˢ univ))
     (hDn : ∀ r ∈ Icc (0 : ℝ) T, ∀ y, ‖Dg r y‖ ≤ L)
     (hDl : ∀ r ∈ Icc (0 : ℝ) T, ∀ y y' : V, ‖Dg r y - Dg r y'‖ ≤ K₂ * ‖y - y'‖)
     (hK₂ : 0 ≤ K₂)
@@ -84,16 +84,12 @@ theorem trkCF_hasFDerivAt {G : ℝ → V → V} {Dg : ℝ → V → V →L[ℝ] 
   have hγ₀c : ContinuousOn (fun r => γ₀ (trkCF_clamp s t r)) univ :=
     hγ₀.1.comp hcl.continuousOn (fun r _ => trkCF_clamp_mem hst r)
   have hCc : ContinuousOn (fun p : ℝ × V => C p.1 p.2) (Icc 0 T ×ˢ univ) := by
-    have h1 : ContinuousOn (fun p : ℝ × V => (p.1, γ₀ (trkCF_clamp s t p.1)))
+    have h1 : ContinuousOn (fun p : ℝ × V => (p.1, γ₀ (trkCF_clamp s t p.1), p.2))
         (Icc 0 T ×ˢ univ) :=
       continuous_fst.continuousOn.prodMk
-        (hγ₀c.comp continuous_fst.continuousOn (fun p _ => mem_univ _))
-    have h2 : ContinuousOn (fun p : ℝ × V => Dg p.1 (γ₀ (trkCF_clamp s t p.1)))
-        (Icc 0 T ×ˢ univ) :=
-      hDc.comp h1 (fun p hp => ⟨hp.1, mem_univ _⟩)
-    have happ : Continuous (fun q : (V →L[ℝ] V) × V => q.1 q.2) :=
-      isBoundedBilinearMap_apply.continuous
-    exact happ.comp_continuousOn (h2.prodMk continuousOn_snd)
+        ((hγ₀c.comp continuous_fst.continuousOn (fun p _ => mem_univ _)).prodMk
+          continuous_snd.continuousOn)
+    exact hDc.comp h1 (fun p hp => ⟨hp.1, mem_univ _, mem_univ _⟩)
   have hCn : ∀ r ∈ Icc (0 : ℝ) T, ‖C r‖ ≤ L := fun r hr => hDn r hr _
   have hClip : ∀ r ∈ Icc (0 : ℝ) T, ∀ v v' : V, ‖C r v - C r v'‖ ≤ L * ‖v - v'‖ := by
     intro r hr v v'
