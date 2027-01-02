@@ -282,6 +282,10 @@ structure trkP3_BackwardCore (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ →
       + inner ℝ z.2 (gradient (fun x => u s (x, z.2)) z.1)
       + inner ℝ (E s z.1) (gradient (fun v => u s (z.1, v)) z.2)
       + ν * Laplacian.laplacian (fun v => u s (z.1, v)) z.2 = 0
+  /-- Qualitative regularity in phase (repair P9): `u s` is `C³` with derivatives of orders
+  `1, 2, 3` bounded on `[0,t] × Phase` by one constant. -/
+  phase_reg : ∃ K : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ContDiff ℝ 3 (u s) ∧
+    ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∀ z : Phase, ‖iteratedFDeriv ℝ j (u s) z‖ ≤ K
 
 /-- Filling the `Backward` predicate from its core and the two uniform bounds. -/
 lemma trkP3_backward_of_core {ν t : ℝ} {E : ℝ → Pos → Pos} {u : ℝ → Phase → ℝ}
@@ -294,7 +298,8 @@ lemma trkP3_backward_of_core {ν t : ℝ} {E : ℝ → Pos → Pos} {u : ℝ →
     pde := hcore.pde
     grad_eq := hgrad
     u_bounded := hub
-    grad_bounded := hgb }
+    grad_bounded := hgb
+    phase_reg := hcore.phase_reg }
 
 /-- P3 obligation (ii) reduced to the analytic core: joint `C²` regularity and the
 backward Kolmogorov equation for the backward test `P_{s,t} J_a` of a `RefData` datum. -/

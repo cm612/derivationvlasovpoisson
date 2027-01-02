@@ -134,6 +134,10 @@ structure trkP3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos) (u : ℝ → Pha
   u_bounded : ∃ M : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase, |u s z| ≤ M
   /-- Uniform bound of `G = ∇_v u` on `[0,t] × Phase`. -/
   grad_bounded : ∃ M : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ∀ z : Phase, ‖Gfun s z‖ ≤ M
+  /-- Qualitative regularity in phase (repair P9): `u s` is `C³` with derivatives of orders
+  `1, 2, 3` bounded on `[0,t] × Phase` by one constant. -/
+  phase_reg : ∃ K : ℝ, ∀ s ∈ Icc (0 : ℝ) t, ContDiff ℝ 3 (u s) ∧
+    ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∀ z : Phase, ‖iteratedFDeriv ℝ j (u s) z‖ ≤ K
 
 /-- `RefData` fields give a jointly measurable field. -/
 lemma trkP3_RefData_field_measurable {T C₀ m κ ν C₀' : ℝ} {N : ℕ}

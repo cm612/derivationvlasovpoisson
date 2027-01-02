@@ -182,7 +182,7 @@ lemma trkF2_backward_of_P3Core {T C0 m κ ν C₀' : ℝ} {N : ℕ} {φ : Pos �
       funext v
       exact hu s (z.1, v)
     rw [hv]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · have heq : (fun p : ℝ × Phase => trkF2_u φ (trkF1_a N) W G p.1 t y k p.2) =
         (fun p : ℝ × Phase => (fun s z => ∫ w : C(ℝ≥0, Pos),
           trkP3_Ja φ (trkP3_a N) y
@@ -226,6 +226,14 @@ lemma trkF2_backward_of_P3Core {T C0 m κ ν C₀' : ℝ} {N : ℕ} {φ : Pos �
     refine ⟨M, fun s hs z => ?_⟩
     rw [hG s z]
     exact hM s hs z
+  · obtain ⟨K, hK⟩ := hcore.phase_reg
+    refine ⟨K, fun s hs => ?_⟩
+    have hfun : trkF2_u φ (trkF1_a N) W G s t y k = fun z => ∫ w : C(ℝ≥0, Pos),
+        trkP3_Ja φ (trkP3_a N) y (trkS2_flowMap hField hT.le hν0 w s t z).1 k ∂W :=
+      funext fun z => hu s z
+    have := hK s hs
+    rw [hfun]
+    exact this
 
 
 /-- `a^3 = L^2 / N` for the F1 scale `a = (L^2/N)^{1/3}`. -/

@@ -72,3 +72,9 @@ Record each repair in `DECISIONS.md`. `Assembly` must still close. If one of P1�
 ## Reports
 One report per gate, headed with the gate it concerns, or for a blocker S1. No running log in `REPORTS.md`: 75 entries are too many.
 Next report: Gate 2, or a failure of P1–P4. At Gate 2 the chief audits the repaired interfaces and the interfaces not yet audited.
+
+---
+# Division of work, 2027-01-02
+The chief's own team takes the backward core (`Tracking/Core/`) and the Dynkin step with block H2 (`Tracking/H2/Close/`), on the branch
+`claude/sleepy-faraday-xmk0jh`. Team B does not work on these two. Team B: merge that branch now (it contains P9), then P8, H3 without
+hypotheses, F1 for `ν > 0`, and the part of H4 which takes H2 and H3 as hypotheses. Do not edit `RefData.lean`, `BackwardRefData.lean`, `Core/`, `H2/`.

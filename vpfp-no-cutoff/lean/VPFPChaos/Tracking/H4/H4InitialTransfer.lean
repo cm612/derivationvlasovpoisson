@@ -61,9 +61,9 @@ lemma trkH4_Backward_iff_trkH3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos)
     trkH4_Backward ν t E u Gfun ↔ trkH3_Backward ν t E u Gfun := by
   constructor
   · intro h
-    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded⟩
+    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded, h.phase_reg⟩
   · intro h
-    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded⟩
+    exact ⟨h.contDiffOn, h.pde, h.grad_eq, h.u_bounded, h.grad_bounded, h.phase_reg⟩
 
 /-- `trkH4_Ja` agrees with `trkH3_Ja`. -/
 lemma trkH4_Ja_eq_trkH3_Ja (φ : Pos → ℝ) (a : ℝ) (y x : Pos) (jc : Fin 3) :

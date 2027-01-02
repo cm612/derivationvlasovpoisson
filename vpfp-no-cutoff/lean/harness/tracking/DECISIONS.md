@@ -344,3 +344,11 @@ The remaining F3 constants may still depend on those two inputs.  The X3 bridge 
 its existing proposition but obtains `M0` from F3 before introducing `CS` and `C₀'`.
 The V1/V3/V4 constant-order repair is deferred until those blocks start; no V, R2, R3
 or X block is started by this change, and no terminal `IsData` claim changes.
+
+## P9: phase regularity of the backward test (made by the chief)
+
+`trkP3_Backward` and `trkP3_BackwardCore` have the new field `phase_reg`: for `s ∈ [0,t]`, `u s` is `C³` on `Phase`, with
+derivatives of orders 1, 2, 3 bounded on `[0,t] × Phase` by one constant. This is what `IsC3b` of the Dynkin formula needs.
+It is qualitative: no constant in a conclusion may depend on it.
+`Core/Interface.lean` splits the proof of the backward core: `trkC_FlowSmooth` (flow for fixed noise), then
+`trkC_FlowSmooth → trkP3_BackwardCore_of_RefData`.
