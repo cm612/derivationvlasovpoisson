@@ -62,10 +62,10 @@ lemma trkH4_Backward_iff_trkH3_Backward (ν t : ℝ) (E : ℝ → Pos → Pos)
   constructor
   · intro h
     exact ⟨h.contDiffOn, h.contDiff_z, h.deriv_bounded_z, h.pde, h.grad_eq, h.u_bounded,
-      h.grad_bounded⟩
+      h.grad_bounded, h.phase_reg⟩
   · intro h
     exact ⟨h.contDiffOn, h.contDiff_z, h.deriv_bounded_z, h.pde, h.grad_eq, h.u_bounded,
-      h.grad_bounded⟩
+      h.grad_bounded, h.phase_reg⟩
 
 /-- `trkH4_Ja` agrees with `trkH3_Ja`. -/
 lemma trkH4_Ja_eq_trkH3_Ja (φ : Pos → ℝ) (a : ℝ) (y x : Pos) (jc : Fin 3) :

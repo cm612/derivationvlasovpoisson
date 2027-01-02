@@ -357,12 +357,10 @@ The later backward weight still satisfies `trkH4_lamODE lam T`, with the new pre
 the `A`-norm estimate.  The closing assembly preserves this order and reconstructs the
 old inequality only for its stronger helper lemmas.  No frozen headline claim changes.
 
-## P9: spatial `C³` regularity of backward tests
+## P9: phase regularity of the backward test (made by the chief)
 
-`trkP3_Backward` and `trkP3_BackwardCore` now also require every slice `u s` for
-`s ∈ [0,t]` to be `C³` on `Phase`, and require one qualitative real constant bounding
-`iteratedFDeriv ℝ j (u s)` for `j = 1,2,3` over the whole slab.  This is the regularity
-needed by `IsC3b` in the killed Dynkin formula; it is separate from joint `C²` on the
-slab and from the interior backward equation.  The bound is existential and no
-constant in a conclusion may depend on it.  The core-to-full bridge and the F2 adapter
-transport both fields without changing any frozen headline claim.
+`trkP3_Backward` and `trkP3_BackwardCore` have the new field `phase_reg`: for `s ∈ [0,t]`, `u s` is `C³` on `Phase`, with
+derivatives of orders 1, 2, 3 bounded on `[0,t] × Phase` by one constant. This is what `IsC3b` of the Dynkin formula needs.
+It is qualitative: no constant in a conclusion may depend on it.
+`Core/Interface.lean` splits the proof of the backward core: `trkC_FlowSmooth` (flow for fixed noise), then
+`trkC_FlowSmooth → trkP3_BackwardCore_of_RefData`.
